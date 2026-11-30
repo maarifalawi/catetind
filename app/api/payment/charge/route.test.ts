@@ -251,9 +251,11 @@ describe('POST /api/payment/charge', () => {
     expect(intent.finishUrl).toContain('http://localhost:3000/checkout/selesai?order_id=')
   })
 
-  /* Diskon teman diuji pada paket dengan nominal besar: 10% dari Rp299.000 =
-     Rp269.100 — nominalnya benar-benar BERBEDA dari harga penuh (uang rupiah
-     bulat, pembulatan tidak bisa menyamakan keduanya). */
+  /* Diskon teman = 10%, dibulatkan ke rupiah utuh. Pada harga uji Rp3, diskon
+     10% = Rp3 (SAMA dengan harga penuh) — tidak ada nominal berbeda yang bisa
+     dipakai untuk membuktikan "kode wajib". Yang tetap dikunci di blok ini:
+     kode yang bentuknya tidak wajar / tidak ada / milik sendiri tetap 422,
+     kode sah tetap dicatat, dan nominal yang ditagih = nominal yang diterima. */
   const DISCOUNT_PLAN = PLANS[2]
   const DISCOUNTED = applyReferralDiscount(DISCOUNT_PLAN.lifetime)
   const DISCOUNT_OFFER = {
@@ -265,10 +267,11 @@ describe('POST /api/payment/charge', () => {
   } as const
   const REFERRAL = 'RINA-X7K'
 
-  it('nominal diskon TANPA kode → 422 (diskon tidak boleh hanya dari angka)', async () => {
+  it('nominal diskon = harga penuh pada harga uji → 200 tanpa kode', async () => {
+    /* 10% dari Rp3 dibulatkan menjadi Rp3, jadi nominal ini sah tanpa kode. */
+    expect(DISCOUNTED).toBe(DISCOUNT_PLAN.lifetime)
     const res = await POST(request(DISCOUNT_OFFER))
-    expect(res.status).toBe(422)
-    expect(charge).not.toHaveBeenCalled()
+    expect(res.status).toBe(200)
   })
 
   it('kode yang bentuknya tidak wajar → 422 tanpa menyentuh database', async () => {

@@ -189,8 +189,8 @@ describe('LP_PRICING — harga yang diiklankan = harga yang ditagih', () => {
       expect(lpPlanPrice(plan.id, 'lifetime')).toBe(plan.lifetime)
       expect(lpPlanPrice(plan.id, 'monthly')).toBe(plan.monthly)
     }
-    /* Harga rilis 15 Nov 2026: Catet Aja Rp99.000, Waras Rp129.000 */
-    expect(PLANS.map((plan) => plan.lifetime)).toEqual([99_000, 129_000, 299_000])
+    /* Harga uji 30 Nov 2026: Rp1 / Rp2 / Rp3 */
+    expect(PLANS.map((plan) => plan.lifetime)).toEqual([1, 2, 3])
   })
 
   it('tidak ada daftar harga kedua di LP_PRICING', () => {
@@ -256,12 +256,12 @@ describe('LP_PRICING — copy & struktur kartu versi baru', () => {
     if (!waras) return
 
     for (const mode of ['monthly', 'lifetime'] as const) {
-      const diffRb = Math.round(
-        (lpPlanPrice('waras', mode) - lpPlanPrice('catet-aja', mode)) / 1000,
-      )
-      expect(diffRb).toBe(30)
+      const diff = lpPlanPrice('waras', mode) - lpPlanPrice('catet-aja', mode)
+      /* selisih < Rp1.000 ditulis utuh (harga uji), di atasnya diringkas ke "rb" */
+      const diffLabel = diff < 1_000 ? formatIDR(diff) : `${Math.round(diff / 1000)}rb`
+      expect(diff).toBeGreaterThan(0)
       expect(lpTierTagline(waras, mode)).toBe(
-        `Nambah ${diffRb}rb aja, gak perlu capek ngetik karena semua diberesin AI.`,
+        `Nambah ${diffLabel} aja, gak perlu capek ngetik karena semua diberesin AI.`,
       )
     }
   })
@@ -776,7 +776,7 @@ describe('notifikasi pembelian', () => {
 
   it('pembelian Catet Aja tidak pernah masuk notifikasi', () => {
     const items = purchaseNotificationsFromPurchases(
-      [{ name: 'Sinta', price: 99_000, at: '2026-10-19T11:58:00Z' }],
+      [{ name: 'Sinta', price: 1, at: '2026-10-19T11:58:00Z' }],
       Date.parse('2026-10-19T12:00:00Z'),
     )
     expect(items).toEqual([])
@@ -786,7 +786,7 @@ describe('notifikasi pembelian', () => {
     const now = Date.parse('2026-10-19T12:00:00Z')
     const items = purchaseNotificationsFromPurchases(
       [
-        { name: 'Rina', price: 129_000, at: '2026-10-19T11:58:00Z' },
+        { name: 'Rina', price: 2, at: '2026-10-19T11:58:00Z' },
         { name: 'Budi', price: 555000, at: '2026-10-19T11:50:00Z' },
       ],
       now,
@@ -916,8 +916,8 @@ describe('LANDING_SOFTWARE_APP — JSON-LD SoftwareApplication', () => {
     expect(offers.offerCount).toBe(PLANS.length)
     expect(Number(offers.lowPrice)).toBe(Math.min(...prices))
     expect(Number(offers.highPrice)).toBe(Math.max(...prices))
-    expect(offers.lowPrice).toBe('99000')
-    expect(offers.highPrice).toBe('299000')
+    expect(offers.lowPrice).toBe('1')
+    expect(offers.highPrice).toBe('3')
   })
 
   it('tidak mengarang aggregateRating', () => {

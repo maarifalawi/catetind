@@ -107,12 +107,13 @@ export const PLANS: PlanDefinition[] = [
     name: 'Paket Catet Aja',
     subtitle: 'Catat manual, tanpa AI',
     monthly: 49_000,
-    /* Harga rilis (keputusan pemilik produk, 15 Nov 2026): Paket Catet Aja
-       Rp99.000 sekali bayar. Angka ini dipakai DUA sisi sekaligus — kartu
+    /* HARGA UJI (sementara, 30 Nov 2026): Paket Catet Aja Rp1 sekali bayar.
+       Pemilik produk menurunkannya ke nominal uji supaya alur bayar Midtrans
+       bisa dicoba langsung. Angka ini dipakai DUA sisi sekaligus — kartu
        paket/checkout DAN verifikasi nominal `/api/payment/charge` lewat
        `priceFor()`, jadi tidak ada harga tampilan yang berbeda dari tagihan.
        `monthly` tetap harga WARISAN untuk pembelian lama. */
-    lifetime: 99_000,
+    lifetime: 1,
     features: [
       'Catat pemasukan & pengeluaran',
       'Budget & kategori manual',
@@ -127,11 +128,10 @@ export const PLANS: PlanDefinition[] = [
     name: 'Paket Waras',
     subtitle: 'AI yang bantu kamu waras finansial',
     monthly: 79_000,
-    /* Harga rilis (keputusan pemilik produk, 15 Nov 2026): Paket Waras
-       Rp129.000 sekali bayar — SELISIH upgrade dari Catet Aja = Rp30.000.
-       Dipakai bersama oleh tampilan dan server (`priceFor`), bukan angka
-       terpisah di JSX. */
-    lifetime: 129_000,
+    /* HARGA UJI (sementara, 30 Nov 2026): Paket Waras Rp2 sekali bayar —
+       SELISIH upgrade dari Catet Aja = Rp1. Dipakai bersama oleh tampilan dan
+       server (`priceFor`), bukan angka terpisah di JSX. */
+    lifetime: 2,
     features: [
       'Semua fitur Paket Catet Aja',
       'Minca (chat & saran proaktif)',
@@ -153,7 +153,8 @@ export const PLANS: PlanDefinition[] = [
     name: 'Paket Sultan',
     subtitle: 'Unlimited AI, tanpa batas',
     monthly: 199_000,
-    lifetime: 299_000,
+    /* HARGA UJI (sementara, 30 Nov 2026): Paket Sultan Rp3 sekali bayar. */
+    lifetime: 3,
     features: [
       'Semua fitur Paket Waras',
       'AI tanpa batas kuota',

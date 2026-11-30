@@ -7,9 +7,9 @@
      1. Landing lama sudah dihapus; `app/page.tsx` sekarang merender section baru
         di `components/landing/lp/*`.
      2. HARGA (`LANDING_TIERS`/`LP_PRICING`) HANYA DIBACA dari `PLANS` di
-        `lib/data/pricing.ts`: lifetime 99k/129k/299k (sekali bayar, akses
-        selamanya). Paket bulanan sudah tidak dijual. Jangan menulis nominal
-        di komponen.
+        `lib/data/pricing.ts`: lifetime 1/2/3 rupiah (harga uji sementara,
+        sekali bayar, akses selamanya). Paket bulanan sudah tidak dijual.
+        Jangan menulis nominal di komponen.
    ────────────────────────────────────────────────────────────────────────── */
 
 import { SITE_ORIGIN } from '../site'
@@ -754,11 +754,17 @@ export interface LandingTier {
 
 /**
  * Selisih harga Paket Waras terhadap Paket Catet Aja pada periode aktif,
- * dalam ribuan rupiah. Satu sumber untuk copy kartu: kalau harga di `PLANS`
- * berubah, kalimat "Nambah Xrb" ikut berubah — tidak ada hitungan tangan.
+ * sebagai label siap tampil. Satu sumber untuk copy kartu: kalau harga di
+ * `PLANS` berubah, kalimat "Nambah X" ikut berubah — tidak ada hitungan tangan.
+ *
+ * Selisih di bawah Rp1.000 ditulis dalam rupiah utuh (mis. "Rp 1"), karena
+ * pembulatan ke ribuan akan menghasilkan "0rb" yang menyesatkan saat harga uji
+ * dipakai. Selisih ribuan tetap diringkas menjadi "30rb" supaya kalimat kartu
+ * tidak bertele-tele.
  */
-function warasUpgradeRb(mode: LpPricingMode): number {
-  return Math.round((lpPlanPrice('waras', mode) - lpPlanPrice('catet-aja', mode)) / 1000)
+function warasUpgradeLabel(mode: LpPricingMode): string {
+  const diff = lpPlanPrice('waras', mode) - lpPlanPrice('catet-aja', mode)
+  return diff < 1_000 ? formatIDR(diff) : `${Math.round(diff / 1000)}rb`
 }
 
 /** harga & nama paket DIBACA dari satu sumber (PLANS) — tidak ada angka tulis tangan di sini */
@@ -793,12 +799,12 @@ export const LANDING_TIERS: LandingTier[] = [
   landingTier(
     'waras',
     {
-      /* Selisih DIHITUNG dari PLANS (`warasUpgradeRb`), jadi kalau harga berubah
-         kalimatnya ikut berubah. Tanpa em-dash (aturan copy landing). */
-      tagline: `Nambah ${warasUpgradeRb('lifetime')}rb aja, gak perlu capek ngetik karena semua diberesin AI.`,
+      /* Selisih DIHITUNG dari PLANS (`warasUpgradeLabel`), jadi kalau harga
+         berubah kalimatnya ikut berubah. Tanpa em-dash (aturan copy landing). */
+      tagline: `Nambah ${warasUpgradeLabel('lifetime')} aja, gak perlu capek ngetik karena semua diberesin AI.`,
       taglines: {
-        monthly: `Nambah ${warasUpgradeRb('monthly')}rb aja, gak perlu capek ngetik karena semua diberesin AI.`,
-        lifetime: `Nambah ${warasUpgradeRb('lifetime')}rb aja, gak perlu capek ngetik karena semua diberesin AI.`,
+        monthly: `Nambah ${warasUpgradeLabel('monthly')} aja, gak perlu capek ngetik karena semua diberesin AI.`,
+        lifetime: `Nambah ${warasUpgradeLabel('lifetime')} aja, gak perlu capek ngetik karena semua diberesin AI.`,
       },
       badge: 'Paling Dipilih (98% User)',
       recommended: true,
@@ -1628,9 +1634,10 @@ export const LP_MISSION = {
 }
 
 /* ── SECTION #pricing ───────────────────────────────────────────────────────
-   SATU PERIODE: Lifetime → `PLANS[].lifetime` (99k/129k/299k), sekali
-   bayar untuk akses selamanya. CTA membawa `period=lifetime`. Paket 30 hari
-   sudah tidak dijual. Tidak ada nominal di JSX.
+   SATU PERIODE: Lifetime → `PLANS[].lifetime` (1/2/3 rupiah — harga uji
+   sementara), sekali bayar untuk akses selamanya. CTA membawa
+   `period=lifetime`. Paket 30 hari sudah tidak dijual. Tidak ada nominal di
+   JSX.
 
    Slot "Khusus Pasangan" tetap diganti fakta nyata: Joint Wallet termasuk di
    Paket Waras. Tidak ada dua akun, tidak ada harga baru. */

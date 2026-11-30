@@ -19,11 +19,11 @@ import { LandingReveal } from './reveal'
    Tiga kartu, satu periode: akses selamanya (sekali bayar). Struktur harga
    mengikuti psikologi "anchor + hero + premium":
 
-     Catet Aja (99rb)   → pintu masuk, fitur AI dikunci
-     Waras (129rb)      → kartu hero: +30rb untuk semua fitur AI
-     Sultan (299rb)     → plafon harga, membuat Waras terasa murah
+     Catet Aja (Rp1)   → pintu masuk, fitur AI dikunci
+     Waras (Rp2)       → kartu hero: +Rp1 untuk semua fitur AI
+     Sultan (Rp3)      → plafon harga, membuat Waras terasa murah
 
-   CATATAN: harga rilis 15 Nov 2026 = 99rb / 129rb / 299rb (lihat `PLANS` di
+   CATATAN: harga uji sementara 30 Nov 2026 = Rp1 / Rp2 / Rp3 (lihat `PLANS` di
    `lib/data/pricing.ts`). Angka yang diiklankan = angka yang ditagih Midtrans.
 
    ATURAN YANG MENGIKAT:
