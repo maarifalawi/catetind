@@ -1,17 +1,21 @@
-import {
-  BarChart3,
-  Heart,
-  ScanLine,
-} from 'lucide-react'
 import { LP_MISSION, type LpMissionCard } from '@/lib/data/landing'
 import { cn } from '@/lib/utils'
-import { LandingReveal } from './reveal'
 
 /* ── SECTION #mission ────────────────────────────────────────────────────────
    EMPAT kartu (card-1..card-4), statis — bukan 4 × 100vh sticky seperti versi
    lama. Tidak ada sticky/h-screen, jadi tidak mungkin terpotong di layar
    720-800px. Tipografi: judul 24 mobile / 36 desktop, body 16, satu copy untuk
    semua breakpoint (tidak ada duplikasi mobile/desktop).
+
+   PAKET 111 (permintaan pemilik produk): judul section ("Bebas jajan apa aja,
+   yang penting kamu tau ke mana uang kamu lari.") dan tiga tile benefit
+   ("Gak Buang Waktu" / "Biar AI Mikir" / "Sadar Sebelum Habis") DIHAPUS.
+   Section sekarang langsung dibuka kartu #card-1. Satu-satunya sisa judulnya
+   adalah H2 `sr-only` di bawah: tidak terlihat mata, tapi menjaga
+   `aria-labelledby` section tetap punya nama dan struktur heading halaman
+   (H1 hero → H2 per fitur) tidak kehilangan batas section. Jangan diganti jadi
+   teks yang tampil tanpa permintaan baru, dan jangan menaruh copy benefit-nya
+   kembali di JSX — datanya juga sudah dihapus dari `lib/data/landing.ts`.
 
    GAMBAR: visual tampil PENUH di separuh kartu — tanpa panel latar, tanpa
    padding, tanpa frame tambahan. `h-auto w-full` menjaga rasio aslinya; jangan
@@ -32,12 +36,6 @@ import { LandingReveal } from './reveal'
 
    Aturan data tetap: semua string di `lib/data/landing.ts`. */
 
-const BENEFIT_ICON = {
-  time: BarChart3,
-  ai: ScanLine,
-  aware: Heart,
-} as const
-
 export function LandingMissionLp() {
   return (
     <section
@@ -45,42 +43,10 @@ export function LandingMissionLp() {
       aria-labelledby="landing-mission-title"
       className="w-full scroll-mt-24 bg-canvas px-5 py-16 landing-tab:px-10 landing:py-24"
     >
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-10 landing-tab:gap-12">
-        <div className="flex flex-col items-start gap-6 landing-tab:items-center landing-tab:gap-8">
-          <LandingReveal y={24} className="w-full">
-            <h2
-              id="landing-mission-title"
-              className="mx-auto max-w-[860px] text-balance font-display text-[24px] leading-[1.25] font-medium tracking-[-0.03em] text-forest landing-tab:text-center landing-tab:text-[36px] landing:text-[40px]"
-            >
-              {LP_MISSION.heading}
-            </h2>
-          </LandingReveal>
-
-          <div aria-hidden className="h-px w-full max-w-[900px] bg-soil/10" />
-
-          <ul className="grid w-full max-w-[900px] grid-cols-1 gap-4 landing-tab:grid-cols-3 landing-tab:gap-6">
-            {LP_MISSION.benefits.map((benefit, index) => {
-              const Icon = BENEFIT_ICON[benefit.icon]
-              return (
-                <li key={benefit.title}>
-                  <LandingReveal y={24} delay={index * 0.15} className="flex items-center gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-forest text-cream">
-                      <Icon className="size-5" strokeWidth={1.75} aria-hidden />
-                    </span>
-                    <span className="flex min-w-0 flex-col">
-                      <span className="text-[16px] leading-[1.5] font-medium text-forest">
-                        {benefit.title}
-                      </span>
-                      <span className="text-[14px] leading-[1.5] text-forest-muted">
-                        {benefit.detail}
-                      </span>
-                    </span>
-                  </LandingReveal>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-5 landing-tab:gap-6">
+        <h2 id="landing-mission-title" className="sr-only">
+          Fitur utama CatetInd
+        </h2>
 
         <div id="fitur" className="flex scroll-mt-24 flex-col gap-5 landing-tab:gap-6">
           {LP_MISSION.cards.map((card) => (

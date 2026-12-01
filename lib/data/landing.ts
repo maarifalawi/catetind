@@ -1547,9 +1547,14 @@ export const REGISTERED_COPY = {
    menampilkan SATU copy per slot di tiap breakpoint — tidak pernah dua-duanya
    sekaligus. Copy Inggris template ("Know what you've already committed to",
    "Track your company progress over time", "Makro shows growth…") sudah
-   diterjemahkan ke nada CatetInd; nama "Makro" tidak dipakai. */
+   diterjemahkan ke nada CatetInd; nama "Makro" tidak dipakai.
 
-export type LpMissionBenefitIcon = 'time' | 'ai' | 'aware'
+   PAKET 111 (permintaan pemilik produk): judul section ("Bebas jajan apa aja,
+   yang penting kamu tau ke mana uang kamu lari.") dan tiga tile benefit
+   ("Gak Buang Waktu", "Biar AI Mikir", "Sadar Sebelum Habis") DIHAPUS.
+   Section sekarang langsung menampilkan empat kartu fitur. Tidak ada field
+   `heading`/`benefits` lagi di sini — jangan dihidupkan kembali tanpa
+   permintaan baru, dan jangan menaruh copy-nya di JSX. */
 
 export interface LpMissionCard {
   id: string
@@ -1570,18 +1575,13 @@ export interface LpMissionCard {
 }
 
 export const LP_MISSION = {
-  heading: 'Bebas jajan apa aja, yang penting kamu tau ke mana uang kamu lari.',
-  benefits: [
-    { icon: 'time', title: 'Gak Buang Waktu', detail: '4 detik beres' },
-    { icon: 'ai', title: 'Biar AI Mikir', detail: 'Kamu terima beres' },
-    { icon: 'aware', title: 'Sadar Sebelum Habis', detail: 'Keliatan semua bocornya' },
-  ],
   /* EMPAT FITUR UTAMA — tiap kartu dirender sebagai <h2> (lihat
-     `mission.tsx`), bukan <h3>. Satu H1 (hero) → empat H2 fitur + H2 mission
-     membuat struktur judul halaman terbaca mesin pencari: satu topik per
-     blok. Judulnya sengaja memuat nama fitur apa adanya ("voice note", "scan
-     struk", "jatah harian", "Minca") karena itulah kata yang dicari orang,
-     tanpa mengubah nada bicara brand. */
+     `mission.tsx`), bukan <h3>. Satu H1 (hero) → H2 section (sr-only, karena
+     judul tampilnya sudah dihapus) + empat H2 fitur membuat struktur judul
+     halaman terbaca mesin pencari: satu topik per blok. Judulnya sengaja
+     memuat nama fitur apa adanya ("voice note", "scan struk", "jatah harian",
+     "Minca") karena itulah kata yang dicari orang, tanpa mengubah nada bicara
+     brand. */
   cards: [
     {
       id: 'card-1',
@@ -1628,8 +1628,6 @@ export const LP_MISSION = {
     },
   ],
 } as const satisfies {
-  heading: string
-  benefits: readonly { icon: LpMissionBenefitIcon; title: string; detail: string }[]
   cards: readonly LpMissionCard[]
 }
 
