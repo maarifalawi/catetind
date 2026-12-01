@@ -53,7 +53,7 @@ Total **38 route halaman** (`page.tsx`) + halaman sistem. Dikelompokkan jadi
 | # | Route | File | Komponen | Peran |
 |---|---|---|---|---|
 | 1 | [`/`](https://catetind.com/) | `app/page.tsx` | `landing/*` | **Landing page** pemasaran (root). Hero, Pain Calculator, Wealth Gap, Social Proof, Pricing, FAQ, Sticky CTA. |
-| 2 | [`/welcome`](https://catetind.com/welcome) | `app/welcome/page.tsx` | `welcome-screen.tsx` | Halaman depan **editorial gelap** sebelum punya akun. CTA daftar + masuk + tautan legal. |
+| 2 | ~~`/welcome`~~ | — | — | **DIHAPUS** — 301 ke [`/`](https://catetind.com/) (`next.config.mjs`). Dulu halaman depan editorial gelap; sejak landing baru hidup di `/` ia tidak dipakai satu tautan pun, tetapi tetap terdaftar di sitemap `priority 0.9` sehingga Google mengindeks dua halaman merek sekaligus. |
 | 3 | [`/registered`](https://catetind.com/registered) | `app/registered/page.tsx` | (inline server) | **"Terima kasih"** setelah registrasi dari landing. Bawa `?email=` & `?plan=`. CTA lanjut bayar. |
 | 4 | [`/privacy`](https://catetind.com/privacy) | `app/privacy/page.tsx` | `legal-shell.tsx` + `lib/legal/privacy.ts` | Kebijakan Privasi (data = dokumen). |
 | 5 | [`/terms`](https://catetind.com/terms) | `app/terms/page.tsx` | `legal-shell.tsx` + `lib/legal/terms.ts` | Syarat & Ketentuan. |
@@ -187,7 +187,7 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
 
 ### FLOW 2 — Masuk untuk user yang sudah punya akun
 
-1. Dari [`/welcome`](https://catetind.com/welcome) / [`/`](https://catetind.com/) / halaman mana pun yang butuh sesi
+1. Dari [`/`](https://catetind.com/) / halaman mana pun yang butuh sesi
    - → [`/login`](https://catetind.com/login) — ketik email → kirim kode 6 angka
      - → [`/login/verify`](https://catetind.com/login/verify)`?email=…&next=…` *(opsi magic link dari inbox)*
        - `resolveAuthLanding(next)`:
@@ -195,7 +195,7 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
          - → [`/app`](https://catetind.com/app) (bila tidak ada `?next=`)
 
 - [`/login`](https://catetind.com/login) juga dibuka **otomatis** oleh middleware saat user anonim membuka halaman app: [`/wallet`](https://catetind.com/wallet) 🔒 → [`/login`](https://catetind.com/login)`?next=/wallet`.
-- Pintu lain ke [`/login`](https://catetind.com/login): tombol "Masuk" di [`/welcome`](https://catetind.com/welcome), navbar landing, navbar situs, layar kunci (lupa PIN), [`/settings/notifications`](https://catetind.com/settings/notifications).
+- Pintu lain ke [`/login`](https://catetind.com/login): navbar landing, navbar situs, layar kunci (lupa PIN), [`/settings/notifications`](https://catetind.com/settings/notifications).
 - Setelah keluar ([`/settings/logout`](https://catetind.com/settings/logout) → `signOut`) → [`/login`](https://catetind.com/login).
 
 ### FLOW 3 — Checkout & pembayaran (detail)
@@ -399,8 +399,8 @@ Kapan pun koneksi putus (halaman app mana pun)
 
 ### FLOW 21 — Halaman legal & 404 / error
 
-- [`/login`](https://catetind.com/login), [`/welcome`](https://catetind.com/welcome), footer landing, [`/registered`](https://catetind.com/registered)
-  - → [`/privacy`](https://catetind.com/privacy) *(Kebijakan Privasi — logo = pintu ke [`/welcome`](https://catetind.com/welcome))*
+- [`/login`](https://catetind.com/login), footer landing, [`/registered`](https://catetind.com/registered)
+  - → [`/privacy`](https://catetind.com/privacy) *(Kebijakan Privasi — logo = pintu ke [`/`](https://catetind.com/))*
   - → [`/terms`](https://catetind.com/terms) *(Syarat & Ketentuan)*
 - URL apa pun yang tidak dikenal → `app/not-found.tsx` (HTTP **404**)
 - error render di [`/app`](https://catetind.com/app), [`/wallet`](https://catetind.com/wallet), [`/budget`](https://catetind.com/budget), [`/history`](https://catetind.com/history), [`/joint`](https://catetind.com/joint), [`/wealth`](https://catetind.com/wealth) → `error.tsx` per segmen (tombol reset)
@@ -428,20 +428,21 @@ daftar yang sama supaya hierarki desktop & mobile tidak pernah beda.
 FAB (input transaksi / pindah dana) · menu "Lainnya" (laci berisi semua grup
 kecuali Menu Utama = `MOBILE_MENU_GROUPS`).
 
-**Navigasi non-app (navbar SITUS, `public-navbar`)** — dipakai di
-[welcome](https://catetind.com/welcome), [login](https://catetind.com/login),
-[verify](https://catetind.com/login/verify), [checkout](https://catetind.com/checkout),
-[help](https://catetind.com/help), [privacy](https://catetind.com/privacy),
-[terms](https://catetind.com/terms), [join](https://catetind.com/join/A7K2M9),
-[share](https://catetind.com/share/1): logo → [welcome](https://catetind.com/welcome)
-· "Harga" → [checkout](https://catetind.com/checkout) · "Bantuan" →
-[help](https://catetind.com/help) · "Masuk" → [login](https://catetind.com/login)
-· "Daftar gratis" → [checkout](https://catetind.com/checkout).
+**Navigasi non-app** — semua halaman publik/pre-app memakai `LandingNavbarLp`
+(`components/landing/lp/navbar.tsx`): logo → [`/`](https://catetind.com/),
+"Cara Kerja" / "Harga" / "FAQ" (anchor landing; di halaman non-landing
+diarahkan ke `/#…` lewat prop `basePath`), "Masuk" →
+[login](https://catetind.com/login), "Pilih Paket" →
+[checkout](https://catetind.com/checkout).
+
+> `PublicNavbar` + `lib/data/public-nav.ts` **DIHAPUS** bersama `/welcome`:
+> navbar itu hanya dipakai halaman depan editorial yang sekarang 301 ke `/`,
+> jadi tidak ada lagi dua navbar situs yang berbeda di repo ini.
 
 **Halaman tanpa navigasi app (`FOCUS_ROUTES` di `MobileBottomNav.tsx`):**
 [`/`](https://catetind.com/), [`/registered`](https://catetind.com/registered),
 [`/app/onboarding`](https://catetind.com/app/onboarding),
-[`/welcome`](https://catetind.com/welcome), [`/checkout`](https://catetind.com/checkout),
+[`/checkout`](https://catetind.com/checkout),
 [`/login`](https://catetind.com/login), [`/join/[code]`](https://catetind.com/join/A7K2M9),
 [`/share/[id]`](https://catetind.com/share/1), [`/privacy`](https://catetind.com/privacy),
 [`/terms`](https://catetind.com/terms).
@@ -455,11 +456,10 @@ kecuali Menu Utama = `MOBILE_MENU_GROUPS`).
 | Dari halaman | Bisa pergi ke |
 |---|---|
 | [`/`](https://catetind.com/) | [checkout](https://catetind.com/checkout) (CTA/daftar), [login](https://catetind.com/login), [privacy](https://catetind.com/privacy), [terms](https://catetind.com/terms) |
-| [`/welcome`](https://catetind.com/welcome) | [checkout](https://catetind.com/checkout), [login](https://catetind.com/login), [privacy](https://catetind.com/privacy), [terms](https://catetind.com/terms) |
 | [`/registered`](https://catetind.com/registered) | [checkout/bayar](https://catetind.com/checkout/bayar)`?plan=…` · [`/`](https://catetind.com/) |
 | [`/login`](https://catetind.com/login) | [login/verify](https://catetind.com/login/verify) · [checkout](https://catetind.com/checkout) · ⟲ [app](https://catetind.com/app) / `?next=` |
 | [`/login/verify`](https://catetind.com/login/verify) | ⟲ [app](https://catetind.com/app) atau `?next=` |
-| [`/checkout`](https://catetind.com/checkout) | [login](https://catetind.com/login) · [registered](https://catetind.com/registered) · [checkout/bayar](https://catetind.com/checkout/bayar) · [welcome](https://catetind.com/welcome) |
+| [`/checkout`](https://catetind.com/checkout) | [login](https://catetind.com/login) · [registered](https://catetind.com/registered) · [checkout/bayar](https://catetind.com/checkout/bayar) |
 | [`/checkout/bayar`](https://catetind.com/checkout/bayar) | ⟲ [checkout](https://catetind.com/checkout) · [login](https://catetind.com/login)`?next=…` · [checkout/selesai](https://catetind.com/checkout/selesai) |
 | [`/checkout/selesai`](https://catetind.com/checkout/selesai) | [app](https://catetind.com/app) · [checkout](https://catetind.com/checkout) |
 | [`/app/onboarding`](https://catetind.com/app/onboarding) | [app](https://catetind.com/app) |
@@ -477,7 +477,7 @@ kecuali Menu Utama = `MOBILE_MENU_GROUPS`).
 | [`/referral`](https://catetind.com/referral) | [r](https://catetind.com/r/A7K2M9) ⟲ [checkout](https://catetind.com/checkout)`?kode=…` |
 | [`/r/[code]`](https://catetind.com/r/A7K2M9) | ⟲ [checkout](https://catetind.com/checkout)`?kode=<KODE>` · ⟲ [checkout](https://catetind.com/checkout) |
 | [`/share/[id]`](https://catetind.com/share/1) | halaman publik lain (empty state hangat bila id tak dikenal) |
-| [`/help`](https://catetind.com/help) | navbar situs → [checkout](https://catetind.com/checkout), [login](https://catetind.com/login), [welcome](https://catetind.com/welcome) |
+| [`/help`](https://catetind.com/help) | navbar situs → [checkout](https://catetind.com/checkout), [login](https://catetind.com/login) |
 | [`/install`](https://catetind.com/install) | sidebar & bottom-nav aktif (semua halaman app) |
 | [`/settings`](https://catetind.com/settings) | seluruh `/settings/*` · [logout](https://catetind.com/settings/logout) |
 | [`/settings/billing`](https://catetind.com/settings/billing) | [checkout/bayar](https://catetind.com/checkout/bayar)`?…&upgrade=1&dari=…` · top-up token |
@@ -485,7 +485,7 @@ kecuali Menu Utama = `MOBILE_MENU_GROUPS`).
 | [`/settings/security`](https://catetind.com/settings/security) | layar kunci app (PIN) · hapus akun |
 | [`/settings/data`](https://catetind.com/settings/data) | unduh JSON (tidak pindah halaman) |
 | [`/settings/logout`](https://catetind.com/settings/logout) | [login](https://catetind.com/login) (setelah signOut) |
-| [`/privacy`](https://catetind.com/privacy), [`/terms`](https://catetind.com/terms) | [welcome](https://catetind.com/welcome) (logo = pintu pulang) |
+| [`/privacy`](https://catetind.com/privacy), [`/terms`](https://catetind.com/terms) | [`/`](https://catetind.com/) (logo = pintu pulang) |
 | [`/palette`](https://catetind.com/palette) | halaman internal review |
 
 ---
@@ -506,11 +506,15 @@ Gerbang hidup di root layout / middleware, bukan di tiap halaman:
 
 `PUBLIC_ROUTES`: [`/`](https://catetind.com/),
 [`/registered`](https://catetind.com/registered),
-[`/welcome`](https://catetind.com/welcome), [`/login`](https://catetind.com/login),
+[`/login`](https://catetind.com/login),
 [`/checkout`](https://catetind.com/checkout), [`/privacy`](https://catetind.com/privacy),
 [`/terms`](https://catetind.com/terms), [`/join`](https://catetind.com/join/A7K2M9),
 [`/share`](https://catetind.com/share/1),
 [`/app/onboarding`](https://catetind.com/app/onboarding).
+
+> `/welcome` **masih terdaftar** di `PUBLIC_ROUTES` walau halamannya sudah
+> dihapus — disengaja: kalau redirect 301 di `next.config.mjs` suatu hari
+> hilang, pengunjung lama tidak jatuh ke `307 /login?next=/welcome`.
 
 ---
 

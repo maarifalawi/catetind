@@ -22,7 +22,7 @@
 
    Halaman PUBLIK/pre-app tidak didaftarkan di sini: gerbangnya adalah
    `lib/public-routes.ts` (sesi), bukan paket. Jadi `/`, `/login`, `/checkout`,
-   `/welcome`, `/join`, `/share`, `/bantuan`, dll. selalu bisa dibuka tanpa
+   `/join`, `/share`, `/bantuan`, dll. selalu bisa dibuka tanpa
    paket — dan memang harus begitu.
 
    Pemakaian:

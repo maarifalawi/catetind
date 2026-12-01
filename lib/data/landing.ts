@@ -1,7 +1,8 @@
 /* ── LANDING PAGE PUBLIK (/) — copy, seed, & logika MURNI ────────────────────
-   Halaman pemasaran di ROOT. Sama seperti `lib/data/welcome.ts`, `auth.ts`, dan
-   `pricing.ts`: file ini murni (TANPA React) supaya komponen section nol string
-   user-facing.
+   Halaman pemasaran di ROOT — SATU-SATUNYA halaman merek. Sama seperti
+   `lib/data/auth.ts` dan `pricing.ts`: file ini murni (TANPA React) supaya
+   komponen section nol string user-facing. (`/welcome` yang dulu halaman depan
+   editorial sudah dihapus dan 301 ke sini.)
 
    Dua aturan yang mengikat:
      1. Landing lama sudah dihapus; `app/page.tsx` sekarang merender section baru
@@ -173,6 +174,64 @@ export const LANDING_SOFTWARE_APP = {
     offerCount: PLANS.length,
     url: `${SITE_ORIGIN}/checkout`,
   },
+} as const
+
+/* ── STRUCTURED DATA (JSON-LD) — ENTITAS MEREK ────────────────────────────────
+   `LANDING_SOFTWARE_APP` di atas menjelaskan PRODUK; blok ini menjelaskan
+   MEREK-nya. Keduanya dipasang `app/page.tsx` sebagai dua `<script
+   type="application/ld+json">`.
+
+   KENAPA ENTITAS MEREK PERLU BLOK SENDIRI: orang mencari dengan NAMA MEREK
+   ("catetind"), dan Google memutuskan nama itu milik siapa dari entitas yang
+   paling konsisten — bukan dari halaman yang paling sering mengulang katanya.
+   Sebelum blok ini ada, satu-satunya entitas bernama "CatetInd" yang dikenali
+   Google adalah akun Instagram @catetind, sehingga hasil pencarian "catetind"
+   dipenuhi akun sosial dan halaman legal, bukan situsnya.
+
+     · `alternateName` memuat ejaan yang BENAR-BENAR dipakai orang: tanpa spasi
+       ("Catetind"), dua kata ("Catet Ind"), dan nama akun sosialnya
+       ("Catet Indonesia"). Tidak ada nama karangan.
+     · `sameAs` HANYA berisi akun yang benar-benar milik produk ini —
+       `instagram.com/catetind`, tautan yang sama dengan footer landing
+       (dikunci `lib/data/landing.test.ts`). Menambahkan akun orang lain di
+       sini adalah cara tercepat membuat Google menggabungkan dua entitas yang
+       berbeda.
+     · `logo` menunjuk `/icon.png` 512×512 yang benar-benar ada (berkas yang
+       sama dipakai sebagai ikon hasil pencarian, lihat `app/layout.tsx`).
+     · Kedua node diberi `@id` dan `WebSite.publisher` menunjuk Organization,
+       jadi Google membacanya sebagai SATU entitas: situs ini milik CatetInd.
+   ────────────────────────────────────────────────────────────────────────── */
+export const LANDING_SITE_ENTITY = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_ORIGIN}/#organization`,
+      name: 'CatetInd',
+      alternateName: ['Catet Ind', 'Catetind', 'Catet Indonesia'],
+      url: SITE_ORIGIN,
+      logo: `${SITE_ORIGIN}/icon.png`,
+      description:
+        'CatetInd — aplikasi pencatatan keuangan pribadi buat Gen Z Indonesia: catet 4 detik lewat voice note atau foto struk, tanpa menyambung rekening bank.',
+      sameAs: ['https://instagram.com/catetind'],
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'customer support',
+          email: LP_SUPPORT_EMAIL,
+          availableLanguage: ['id'],
+        },
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_ORIGIN}/#website`,
+      name: 'CatetInd',
+      url: SITE_ORIGIN,
+      inLanguage: 'id-ID',
+      publisher: { '@id': `${SITE_ORIGIN}/#organization` },
+    },
+  ],
 } as const
 
 /* ── NAVBAR ─────────────────────────────────────────────────────────────────
@@ -1378,7 +1437,14 @@ export const LP_HERO = {
   headlineBefore: 'Aplikasi catet keuangan buat kamu yang ',
   headlineEmphasis: 'males',
   headlineAfter: ' nyatet',
-  subheadline: 'Cuma butuh 4 detik. Tinggal kirim voice note atau foto struk',
+  /* Subheadline memuat NAMA MEREK. Alasan SEO, bukan alasan desain: satu-
+     satunya H1 halaman ini sengaja berisi frasa pencarian ("aplikasi catet
+     keuangan"), jadi nama merek tidak muncul di H1. Kalau nama merek juga tidak
+     ada di subheadline, seluruh teks di atas lipatan tidak pernah menyebut
+     "CatetInd" — dan Google menilai halaman ini tidak membahas mereknya
+     sendiri. Kalimatnya tetap satu janji: 4 detik. */
+  subheadline:
+    'CatetInd catet pengeluaranmu dalam 4 detik: kirim voice note atau foto struk',
   /* aset visual hero (dekoratif → ringkasannya di `visualAlt`) */
   /* Desktop memakai GAMBARDEPAN; ponsel/tablet memakai phoneImage. Semua
      varian WebP dihasilkan `scripts/landing/make-landing-webp.mjs` (canvas

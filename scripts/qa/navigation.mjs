@@ -46,7 +46,8 @@ const PUBLIC_PAGES = [
   '/privacy',
   '/terms',
   '/security',
-  '/welcome',
+  /* `/welcome` DIKELUARKAN: halaman itu sudah dihapus dan 301 ke `/`
+     (`next.config.mjs`). Yang diuji sekarang redirect-nya, lihat blok di bawah. */
   '/checkout',
   '/registered',
 ]
@@ -84,6 +85,19 @@ try {
     )
     for (const href of hrefs) internal.add(href.split('#')[0] || '/')
   }
+
+  /* URL LAMA `/welcome` → 301 ke beranda (`next.config.mjs`). Halaman depan
+     editorial itu sudah dihapus, jadi yang diuji SEKARANG adalah redirect-nya.
+     Kalau aturan ini hilang, Google mengindeks dua halaman merek sekaligus dan
+     pengunjung lama mendarat di halaman yang tidak dipakai. */
+  await page.goto(`${BASE}/welcome`, { waitUntil: 'domcontentloaded', timeout: 60_000 })
+  const legacy = new URL(page.url())
+  record(
+    'redirect lama',
+    '/welcome → /',
+    legacy.pathname === '/' && legacy.search === '',
+    page.url(),
+  )
 
   /* URL tak dikenal untuk pengunjung ANONIM: gerbang sesi middleware
      mengarahkan ke /login?next=… (bukan 404). Halaman 404 asli diuji di bagian

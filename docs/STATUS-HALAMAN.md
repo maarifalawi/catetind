@@ -94,7 +94,7 @@ Route ini **nyata ada di repo** tetapi **tidak** termasuk 32 kanon inventaris
 
 | Route | File | Kenapa ada | Status |
 |---|---|---|---|
-| `/welcome` | `app/welcome/page.tsx` | Halaman depan publik (editorial gelap) sebelum punya akun — layar pertama. | ✅ |
+| `/welcome` | — | **DIHAPUS** — 301 ke `/` (`next.config.mjs`); halaman depan editorial gelap tidak dipakai lagi dan membuat Google mengindeks dua halaman merek. | ✅ (redirect) |
 | `/registered` | `app/registered/page.tsx` | Halaman "Terima kasih" setelah registrasi dari landing (`?email=`). | ✅ |
 | `/insight` | `app/insight/page.tsx` | Rute lama → `redirect('/history')` (jaga bookmark lama). | ✅ (redirect) |
 | `/settings/data` | `app/settings/data/page.tsx` | "Export Data Saya" (mendukung **Key Flow #4**). | ✅ |

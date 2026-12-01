@@ -8,6 +8,7 @@ import { LandingSectionDivider } from '@/components/landing/lp/section-divider'
 import {
   LANDING_META,
   LANDING_SECTION_MARKERS,
+  LANDING_SITE_ENTITY,
   LANDING_SOFTWARE_APP,
 } from '@/lib/data/landing'
 
@@ -75,9 +76,16 @@ export const metadata: Metadata = {
   },
 }
 
-/* ── JSON-LD (structured data) ────────────────────────────────────────────────
-   Satu blok `SoftwareApplication` untuk halaman `/` saja. Sumbernya
-   `LANDING_SOFTWARE_APP` di `lib/data/landing.ts` (harga dibaca dari `PLANS`).
+/* ── JSON-LD (structured data) ───────────────────────────────────────────────
+   DUA blok, hanya untuk halaman `/`:
+
+     1. `LANDING_SITE_ENTITY` — Organization + WebSite. Inilah yang memberi tahu
+        Google bahwa situs ini milik merek "CatetInd", termasuk ejaan alternatif
+        (Catetind, Catet Ind, Catet Indonesia) dan akun Instagram resminya.
+        Tanpa blok ini, pencarian "catetind" hanya menemukan akun sosial —
+        bukan situsnya.
+     2. `LANDING_SOFTWARE_APP` — SoftwareApplication: produk, fitur, dan harga
+        (harga dibaca dari `PLANS`, bukan ditulis tangan).
 
    Kenapa `<script>` dan bukan komponen React biasa: mesin pencari membaca
    JSON mentah dari `<script type="application/ld+json">`, dan React hanya
@@ -88,11 +96,22 @@ export const metadata: Metadata = {
    TIDAK ADA `aggregateRating`: rating bintang hanya boleh dipasang kalau
    benar-benar ada ulasan pengguna yang tersimpan (lihat catatan di
    `lib/data/landing.ts`). */
-const SOFTWARE_APP_JSON_LD = JSON.stringify(LANDING_SOFTWARE_APP).replace(/</g, '\\u003c')
+function jsonLdScript(value: unknown): string {
+  /* `<` di-escape jadi `\u003c` supaya JSON tidak pernah bisa menutup tag
+     `<script>` lebih awal. */
+  return JSON.stringify(value).replace(/</g, '\\u003c')
+}
+
+const SITE_ENTITY_JSON_LD = jsonLdScript(LANDING_SITE_ENTITY)
+const SOFTWARE_APP_JSON_LD = jsonLdScript(LANDING_SOFTWARE_APP)
 
 export default function LandingPage() {
   return (
     <main id="top" className="w-full bg-canvas font-sans text-forest">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: SITE_ENTITY_JSON_LD }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: SOFTWARE_APP_JSON_LD }}

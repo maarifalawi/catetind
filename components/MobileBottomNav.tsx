@@ -66,16 +66,13 @@ import { NavLockBadge } from '@/components/catetind/nav-lock-badge'
  *      orang yang ingin tahu datanya aman sebelum daftar. Bottom nav + FAB di
  *      sini bukan cuma mengganggu bacaan panjang, tapi juga menyiratkan user
  *      sudah punya data di dalam app.
- *   7. `/welcome` — halaman depan PUBLIK (inventaris #2): layar pertama sebelum
- *      punya akun. Navigasi app di sini akan menawarkan halaman yang datanya
- *      belum ada — CTA-nya sendiri sudah menuju daftar/masuk.
- *   8. `/` — LANDING PAGE publik (inventaris #1–#2): sejak dashboard pindah ke
+ *   7. `/` — LANDING PAGE publik (inventaris #1–#2): sejak dashboard pindah ke
  *      `/app`, root adalah halaman pemasaran. Pengunjung di sini belum punya
  *      akun, jadi navigasi app di sini salah tempat. Pencocokannya EXACT `/`
  *      (lihat `isFocusRoute` di bawah) supaya tidak menyerap `/app`, `/wallet`.
- *   9. `/registered` — halaman "Terima kasih" setelah registrasi dari landing:
+ *   8. `/registered` — halaman "Terima kasih" setelah registrasi dari landing:
  *      satu layar penutup alur, tanpa navigasi app.
- *  10. `/changelog` — riwayat rilis produk publik: dibaca seperti dokumen,
+ *   9. `/changelog` — riwayat rilis produk publik: dibaca seperti dokumen,
  *      bukan layar app.
  */
 const FOCUS_ROUTES = [
@@ -87,7 +84,6 @@ const FOCUS_ROUTES = [
   '/bantuan',
   '/registered',
   '/app/onboarding',
-  '/welcome',
   '/checkout',
   '/login',
   /* `/join/[code]` = halaman undangan PUBLIK. PENTING: pencocokannya memakai

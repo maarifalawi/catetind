@@ -43,6 +43,11 @@ export const PUBLIC_ROUTES = [
   '/bantuan',
   /* Changelog publik — riwayat rilis produk, dibaca sebelum orang punya akun. */
   '/changelog',
+  /* `/welcome` BUKAN halaman lagi: ia sudah 301 ke `/` (`next.config.mjs`) dan
+     berkas rutenya dihapus. Entri ini SENGAJA dipertahankan supaya kalau
+     redirect itu suatu hari hilang, permintaan tidak jatuh ke
+     `307 /login?next=/welcome` — pengunjung lama yang membuka tautan `/welcome`
+     tetap dilayani sebagai rute publik, bukan dianggap pelanggaran sesi. */
   '/welcome',
   '/login',
   '/checkout',

@@ -43,9 +43,11 @@ export const NOT_FOUND_SHORTCUTS: NotFoundShortcut[] = [
   /* `/bantuan` = Pusat Bantuan PUBLIK. `/help` butuh login, jadi tidak boleh
      jadi pintasan di halaman 404 yang dibuka tanpa sesi. */
   { href: '/bantuan', label: 'Pusat Bantuan', blurb: 'Jawaban cepat' },
-  /* dua pintu SITUS — supaya pengunjung yang belum punya akun (mis. membuka
-     tautan lama `/r/<kode>`) tidak buntu di halaman yang isinya semua app */
-  { href: '/welcome', label: 'Halaman Depan', blurb: 'Belum punya akun?' },
+  /* pintu SITUS — supaya pengunjung yang belum punya akun (mis. membuka
+     tautan lama `/r/<kode>`) tidak buntu di halaman yang isinya semua app.
+     Hanya `/`: halaman depan editorial lama `/welcome` sudah dihapus dan
+     sekarang 301 ke sini (`next.config.mjs`), jadi menautkannya berarti
+     menaruh tautan yang selalu melempar pengunjung satu lompatan ekstra. */
   { href: '/', label: 'Situs CatetInd', blurb: 'Info produk & harga' },
 ]
 

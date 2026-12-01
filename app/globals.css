@@ -449,9 +449,8 @@ html {
      Satu-satunya efek samping yang perlu diingat: karena tanpa layer, latar ini
      juga mengalahkan utility `bg-*` yang dipasang di `html`/`body`. Tidak ada
      satu pun tempat di repo ini yang mewarnai `html`/`body` dari sisi JSX —
-     dan memang tidak boleh, karena halaman yang butuh latar gelap (mis.
-     `/welcome`) mewarnai elemennya sendiri (`bg-ink` di `<main>`), bukan
-     dokumennya.
+     dan memang tidak boleh, karena halaman yang butuh latar gelap mewarnai
+     elemennya sendiri (`bg-ink` di `<main>`), bukan dokumennya.
 
      Kalau nanti app punya mode gelap yang sungguhan (permukaan kartu ikut
      gelap), aturan inilah yang harus dibuka kembali. */

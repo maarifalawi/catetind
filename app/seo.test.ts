@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import fs from 'node:fs'
+import path from 'node:path'
 import robots from './robots'
 import sitemap from './sitemap'
 import { SITE_ORIGIN } from '@/lib/site'
@@ -92,6 +94,19 @@ describe('sitemap()', () => {
     }
   })
 
+  it('/welcome TIDAK didaftar — halaman itu sudah 301 ke beranda', () => {
+    /* Selama `/welcome` ada di sitemap (dulu priority 0.9), Google mengindeks
+       DUA halaman merek sekaligus dan yang tampil di hasil pencarian
+       "catetind" justru halaman yang tidak dipakai. */
+    expect(urls.some((url) => url.startsWith(`${SITE_ORIGIN}/welcome`))).toBe(false)
+  })
+
+  it('setiap entri membawa lastModified supaya recrawl punya acuan', () => {
+    for (const entry of entries) {
+      expect(entry.lastModified).toBeInstanceOf(Date)
+    }
+  })
+
   it('halaman app yang di balik sesi TIDAK didaftar', () => {
     const appPaths = [
       '/app',
@@ -117,5 +132,25 @@ describe('sitemap()', () => {
       expect(entry.priority).toBeGreaterThan(0)
       expect(entry.priority).toBeLessThanOrEqual(1)
     }
+  })
+})
+
+/* ── REDIRECT HALAMAN YANG DIHAPUS ───────────────────────────────────────────
+   `/welcome` bukan lagi halaman: berkas rutenya dihapus dan `next.config.mjs`
+   memasang 301 ke beranda. Aturan ini dibaca langsung dari sumber konfigurasi
+   (bukan dari hasil build) supaya tes ini juga menjaga `next.config.mjs` —
+   file yang tidak pernah dieksekusi oleh tes unit lain. */
+describe('redirect halaman lama', () => {
+  const config = fs.readFileSync(path.join(process.cwd(), 'next.config.mjs'), 'utf8')
+
+  it('/welcome → / memakai 301', () => {
+    expect(config).toContain("source: '/welcome'")
+    expect(config).toContain("destination: '/'")
+    expect(config).toContain('statusCode: 301')
+  })
+
+  it('rute halaman /welcome sudah tidak ada di app/', () => {
+    const route = path.join(process.cwd(), 'app', '(public)', 'welcome', 'page.tsx')
+    expect(fs.existsSync(route), 'app/(public)/welcome/page.tsx masih ada').toBe(false)
   })
 })

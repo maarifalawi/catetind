@@ -3,7 +3,6 @@ import {
   CircleHelp,
   Home,
   PieChart,
-  Sprout,
   Target,
   Wallet,
   type LucideIcon,
@@ -55,7 +54,6 @@ const SHORTCUT_ICON: Record<string, LucideIcon> = {
   '/history': PieChart,
   '/budget': Target,
   '/bantuan': CircleHelp,
-  '/welcome': Sprout,
   '/': Home,
 }
 

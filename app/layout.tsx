@@ -100,10 +100,11 @@ export const metadata: Metadata = {
 
      `alternates.canonical` di root = halaman utama (`https://catetind.com`).
      Halaman publik lain WAJIB memasang canonical-nya sendiri (`/contact`,
-     `/changelog`, `/bantuan`, `/privacy`, `/terms`, `/security`, `/checkout`,
-     `/welcome`) — kalau tidak, ia mewarisi nilai ini dan Google menganggapnya
-     duplikat dari beranda. Halaman `noindex` (`/login`, `/registered`,
-     `/share/[id]`, `/join/[code]`) aman karena tetap tidak diindeks. */
+     `/changelog`, `/bantuan`, `/privacy`, `/terms`, `/security`, `/checkout`)
+     — kalau tidak, ia mewarisi nilai ini dan Google menganggapnya duplikat
+     dari beranda. Halaman `noindex` (`/login`, `/registered`, `/share/[id]`,
+     `/join/[code]`) aman karena tetap tidak diindeks. `/welcome` tidak lagi
+     halaman: ia 301 ke sini (`next.config.mjs`). */
   metadataBase: new URL(SITE_ORIGIN),
   title: LANDING_META.title,
   description: LANDING_META.description,

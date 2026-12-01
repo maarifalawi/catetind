@@ -13,6 +13,7 @@ import {
   LANDING_DEFAULT_PERIOD,
   LANDING_META,
   LANDING_SECTION_MARKERS,
+  LANDING_SITE_ENTITY,
   LANDING_SOFTWARE_APP,
   LIVE_FEED_SEED,
   LIVE_FEED_VISIBLE,
@@ -524,9 +525,12 @@ describe('LP_HERO — satu janji, CTA jujur, tanpa bukti sosial karangan', () =>
     expect(headline).toContain('catet keuangan')
     expect(headline.endsWith('.')).toBe(false)
     expect(LP_HERO.headlineEmphasis).toBe('males')
+    /* subheadline WAJIB menyebut merek: H1 sengaja berisi frasa pencarian,
+       jadi ini satu-satunya tempat nama "CatetInd" muncul di atas lipatan. */
     expect(LP_HERO.subheadline).toBe(
-      'Cuma butuh 4 detik. Tinggal kirim voice note atau foto struk',
+      'CatetInd catet pengeluaranmu dalam 4 detik: kirim voice note atau foto struk',
     )
+    expect(LP_HERO.subheadline).toContain('CatetInd')
   })
 
   it('hero tanpa CTA: tombol "Cobain" dihapus, badge privasi + paket default harga', () => {
@@ -932,6 +936,47 @@ describe('LANDING_SOFTWARE_APP — JSON-LD SoftwareApplication', () => {
 
     const file = path.join(process.cwd(), 'public', url.replace('https://catetind.com/', ''))
     expect(fs.existsSync(file), `${url} tidak ada`).toBe(true)
+  })
+})
+
+describe('LANDING_SITE_ENTITY — JSON-LD entitas merek', () => {
+  const [organization, website] = LANDING_SITE_ENTITY['@graph']
+
+  it('Organization menyebut merek + ejaan yang benar-benar dipakai orang', () => {
+    expect(LANDING_SITE_ENTITY['@context']).toBe('https://schema.org')
+    expect(organization['@type']).toBe('Organization')
+    expect(organization.name).toBe('CatetInd')
+    expect(organization.url).toBe('https://catetind.com')
+    for (const variant of ['Catet Ind', 'Catetind', 'Catet Indonesia']) {
+      expect(organization.alternateName).toContain(variant)
+    }
+  })
+
+  it('sameAs hanya akun yang juga ditautkan footer landing', () => {
+    /* Aturan yang dijaga: entitas tidak boleh mengklaim akun yang bukan milik
+       produk. Satu-satunya akun sosial resmi adalah yang tertaut di footer. */
+    const connected = LP_FOOTER.columns.find((column) => column.title === 'Terhubung')
+    const footerHrefs = connected?.links.map((link) => link.href) ?? []
+
+    expect(organization.sameAs).toEqual(['https://instagram.com/catetind'])
+    for (const href of organization.sameAs) expect(footerHrefs).toContain(href)
+  })
+
+  it('logo & email menunjuk aset/alamat yang benar-benar ada', () => {
+    expect(organization.logo).toBe('https://catetind.com/icon.png')
+    const icon = path.join(process.cwd(), 'app', 'icon.png')
+    expect(fs.existsSync(icon), 'app/icon.png tidak ada').toBe(true)
+
+    const [contact] = organization.contactPoint
+    expect(contact.email).toBe(LP_SUPPORT_EMAIL)
+  })
+
+  it('WebSite adalah penerbit-terhubung ke Organization yang sama', () => {
+    expect(website['@type']).toBe('WebSite')
+    expect(website.name).toBe('CatetInd')
+    expect(website.url).toBe('https://catetind.com')
+    expect(website.inLanguage).toBe('id-ID')
+    expect(website.publisher['@id']).toBe(organization['@id'])
   })
 })
 
