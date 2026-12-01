@@ -190,3 +190,27 @@ atas — di 28 px kecil tapi masih terbaca sebagai goresan.
   perilaku aset brand lain yang sudah ada.
 - **29 pemakaian `Sparkles` lain di kartu/chip** (24 berkas) masih ada dan memang
   di luar cakupan keputusan ini.
+- **29 pemakaian `Sparkles` lain di kartu/chip** (24 berkas) masih ada dan memang
+  di luar cakupan keputusan ini.
+
+## Revisi PAKET 111 — ditutup: mark tidak lagi 2,6 MB
+
+Catatan "Filenya 2,6 MB untuk avatar 28–32 px" di atas SUDAH TIDAK BERLAKU.
+Pemilik produk mengeluh di HP "menu lain udah pada muncul, tapi gambarnya
+delay": dua PNG 1916 px (2,6 MB + 2,5 MB) diunduh hanya untuk kotak 28–48 px.
+
+Yang dikerjakan sekarang (tanpa mengubah artwork, tanpa crop, tanpa latar):
+
+```text
+public/logo-ai.png        2.582 KB  →  public/brand/minca-mark-192.webp     6 KB
+public/Buka AI Coach.png  2.484 KB  →  public/brand/minca-fab-192.webp      6 KB
+```
+
+- generator: `scripts/brand/make-ai-mark-webp.mjs` (`pnpm brand:mark`), sharp +
+  WebP alpha, 192 px = 48 px × layar 3×;
+- `components/catetind/ai-avatar.tsx` & `ai-chat-widget.tsx` memuat varian WebP
+  (PNG sumber tetap disimpan sebagai bahan regenerasi);
+- `public/sw.js` men-cache `/brand/` (stale-while-revalidate) supaya kunjungan
+  berikutnya tidak mengunduh ulang;
+- penjaga: `lib/brand-assets.test.ts` (aset harus ada, < 60 KB, dan komponen
+  tidak boleh kembali ke `src="/logo-ai.png"`).

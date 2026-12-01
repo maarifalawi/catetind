@@ -394,18 +394,27 @@ export function AIChatWidget() {
               : AI_CHAT_COPY.openLabel
           }
           /* PAKET 95 (permintaan pemilik produk): tombol ini PURE GAMBAR dari
-             `public/Buka AI Coach.png` yang ditaruh langsung pemilik produk —
-             artwork-nya SUDAH membawa cakram + stroke sendiri, jadi tidak ada lagi
-             `bg-forest`, `ring`, shadow, atau glif tambahan. Ukuran & target sentuh
-             tetap sama (48px ≥ 44px) plus animasi hover/scale yang lama. */
+             artwork `public/Buka AI Coach.png` yang ditaruh langsung pemilik
+             produk — artwork-nya SUDAH membawa cakram + stroke sendiri, jadi tidak
+             ada lagi `bg-forest`, `ring`, shadow, atau glif tambahan. Ukuran &
+             target sentuh tetap sama (48px ≥ 44px) plus animasi hover/scale yang
+             lama.
+
+             PAKET 111: yang dimuat varian WebP 192 px
+             (`public/brand/minca-fab-192.webp`, dibuat `pnpm brand:mark`), bukan
+             PNG 1916 px ±2,5 MB. Tombol ini tampil 48 px; mengunduh 2,5 MB untuk
+             kotak 48 px membuat tombolnya kosong beberapa detik di HP padahal
+             nav/menu sudah muncul. Artwork tetap sama, hanya diperkecil. */
           className="animate-bubble-in fixed bottom-24 right-5 z-50 block size-12 transition-transform duration-150 hover:scale-105 active:scale-95 lg:bottom-8 lg:right-8"
         >
           <Image
-            src="/Buka AI Coach.png"
+            src="/brand/minca-fab-192.webp"
             alt=""
             aria-hidden
-            width={1916}
-            height={1930}
+            width={192}
+            height={193}
+            loading="eager"
+            decoding="async"
             className="size-full"
           />
           {aiLocked ? (
@@ -445,8 +454,9 @@ export function AIChatWidget() {
                 di `lg`, saat panel mengecil jadi kartu kecil mengambang. */}
             <header className="flex items-center gap-3 border-b border-soil/12 bg-cream px-4 py-3 lg:bg-cream/85 lg:backdrop-blur">
               {/* PAKET 94 (revisi): avatar panel = mark AI dari
-                  `public/logo-ai.png` (lewat `AIAvatar`), bukan lagi teks "AI" —
-                  satu sumber mark untuk FAB, bubble, dan header ini. */}
+                  `public/brand/minca-mark-192.webp` (lewat `AIAvatar`; sumber
+                  aslinya `public/logo-ai.png`), bukan lagi teks "AI" — satu
+                  sumber mark untuk FAB, bubble, dan header ini. */}
               <AIAvatar className="size-9" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline justify-between gap-2">

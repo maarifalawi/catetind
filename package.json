@@ -23,6 +23,7 @@
     "landing:dialog": "node scripts/landing/make-dialog-preview.mjs",
     "landing:og-image": "node scripts/landing/make-og-image.mjs",
     "landing:spec": "node scripts/landing/extract-framer-spec.mjs",
+    "brand:mark": "node scripts/brand/make-ai-mark-webp.mjs",
     "supabase:migrate": "node scripts/supabase/apply-migrations.mjs",
     "supabase:emails": "node scripts/supabase/apply-email-templates.mjs",
     "brand:bimi": "node scripts/brand/validate-bimi-svg.mjs",

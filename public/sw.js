@@ -39,8 +39,12 @@
 const CACHE_VERSION = 'catetind-shell-v5'
 /** dokumen yang disiapkan supaya app setidaknya bisa DIBUKA saat benar-benar offline */
 const SHELL_DOCUMENT = '/'
-/** aset ber-hash: aman disajikan dari cache lalu diperbarui di belakang */
-const STATIC_PREFIXES = ['/_next/static/', '/icons/', '/fonts/']
+/** aset statis: di-cache lalu diperbarui di belakang (stale-while-revalidate).
+ *  `/_next/static/`, `/icons/`, `/fonts/` ber-hash / bernama tetap. `/brand/`
+ *  ditambahkan paket 111: mark AI di sana hanya ±6 KB dan dipakai di setiap
+ *  layar app, jadi mengunduhnya ulang tiap buka terasa sebagai "gambar telat".
+ *  Kalau artwork-nya diganti, versi baru menyusul di kunjungan berikutnya. */
+const STATIC_PREFIXES = ['/_next/static/', '/icons/', '/fonts/', '/brand/']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -13,12 +13,22 @@ import { cn } from '@/lib/utils'
  * dari artwork resmi (brush "A!i" hitam) — bukan lagi ikon kilau Lucide
  * `Sparkles`, bukan teks "AI".
  *
- * File yang dipasang: `public/logo-ai.png` — artwork yang ditaruh langsung oleh
- * pemilik produk (1916×1930, PNG ber-alpha, ±2,6 MB). Permintaannya eksplisit:
- * dipakai APA ADANYA — "gausah di tambahin apa apa, gausah di tambahin
- * background2". Karena itu tidak ada pemrosesan/generate untuk file ini lagi
- * (langkah `pnpm icons` yang dulu memperkecilnya sudah dicabut dari
- * `scripts/generate-icons.mjs`), dan komponen ini TIDAK menambah apa pun:
+ * File yang dipakai: `public/brand/minca-mark-192.webp` — turunan WebP dari
+ * artwork yang ditaruh langsung oleh pemilik produk
+ * (`public/logo-ai.png`, 1916×1930, PNG ber-alpha, ±2,6 MB). PNG sumbernya
+ * TIDAK diubah/dihapus; varian 192 px dibuat `scripts/brand/make-ai-mark-webp.mjs`
+ * (`pnpm brand:mark`).
+ *
+ * KENAPA BUKAN PNG 2,6 MB (paket 111 — "gambarnya delay di HP"): avatar ini
+ * tampil 28 px (kepala bubble), 36 px (header panel), dan 48 px (FAB). Memuat
+ * file 1916 px untuk kotak 28 px berarti HP mengunduh ±2,6 MB dulu, sehingga
+ * menu/nav sudah muncul sementara wajah AI-nya masih kosong beberapa detik.
+ * Varian 192 px (48 px × layar 3×) hanya ±6 KB — perbedaan 99%+ — dan secara
+ * visual identik pada ukuran pakai karena hanya diperkecil, bukan di-crop.
+ *
+ * Permintaan pemilik produk tetap dipatuhi APA ADANYA — "gausah di tambahin apa
+ * apa, gausah di tambahin background2". Karena itu komponen ini TIDAK menambah
+ * apa pun:
  *   • tidak ada bentuk yang dipaksakan CSS — cakram putih + sudut transparannya
  *     bagian dari artwork; tepi bulatnya dibawa alpha file itu,
  *   • tidak ada `rounded-full`, ring, atau hairline,
@@ -29,28 +39,31 @@ import { cn } from '@/lib/utils'
  * bubble chatnya) cakram putih itu melebur dengan latarnya sehingga yang terlihat
  * hanya mark-nya; di atas tombol forest (FAB), tepi cakram dibawa alpha artwork.
  *
- * `width`/`height` di bawah ditulis SAMA dengan ukuran file (1916×1930) supaya
+ * `width`/`height` di bawah ditulis SAMA dengan ukuran file WebP (192×193) supaya
  * rasio yang ditebak `next/image` jujur (repo ini `images.unoptimized`, jadi
- * yang dikirim ke browser ya file itu sendiri). Kalau file-nya diganti dengan
- * ukuran lain, perbarui dua angka ini — ukuran TAMPILAN tetap dari kelas
- * `size-*` di pemanggil, bukan dari angka ini.
+ * yang dikirim ke browser ya file itu sendiri). Ukuran TAMPILAN tetap dari kelas
+ * `size-*` di pemanggil, bukan dari angka ini. Kalau artwork sumbernya diganti
+ * dengan ukuran lain, jalankan `pnpm brand:mark` lalu perbarui dua angka ini
+ * dengan hasil yang dicetak skripnya.
  *
  * `alt=""` + `aria-hidden`: gambar ini murni hiasan, persis seperti ikon lucide
  * sebelumnya (lucide-react otomatis memberi `aria-hidden="true"` pada ikon tanpa
  * anak) — maknanya dibawa `aria-label`/judul pemanggilnya.
  *
  * Ukuran bawaan `size-7` (28px) = ukuran di kepala bubble; pemanggil yang butuh
- * lebih besar cukup menimpanya (header panel `size-9`, FAB `size-8`) karena
+ * lebih besar cukup menimpanya (header panel `size-9`, FAB `size-12`) karena
  * `cn()` memakai tailwind-merge.
  */
 export function AIAvatar({ className }: { className?: string }) {
   return (
     <Image
-      src="/logo-ai.png"
+      src="/brand/minca-mark-192.webp"
       alt=""
       aria-hidden
-      width={1916}
-      height={1930}
+      width={192}
+      height={193}
+      loading="lazy"
+      decoding="async"
       className={cn('shrink-0', className ?? 'size-7')}
     />
   )
