@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import robots from './robots'
 import sitemap from './sitemap'
-import { SITE_ORIGIN } from '@/lib/site'
+import { GOOGLE_SITE_VERIFICATION, SITE_ORIGIN } from '@/lib/site'
 
 /* ── SEO TEKNIS: robots.txt & sitemap.xml ────────────────────────────────────
    Dua berkas ini menentukan halaman mana yang BOLEH dibaca crawler dan mana
@@ -152,5 +152,22 @@ describe('redirect halaman lama', () => {
   it('rute halaman /welcome sudah tidak ada di app/', () => {
     const route = path.join(process.cwd(), 'app', '(public)', 'welcome', 'page.tsx')
     expect(fs.existsSync(route), 'app/(public)/welcome/page.tsx masih ada').toBe(false)
+  })
+})
+
+/* ── VERIFIKASI KEPEMILIKAN GOOGLE SEARCH CONSOLE ────────────────────────────
+   Token ini satu-satunya bukti kepemilikan situs di Search Console. Salah satu
+   karakter saja membuat verifikasi gagal, dan gejalanya tidak terlihat di mana
+   pun — Google hanya menjawab "tidak dapat memverifikasi". Karena itu bentuknya
+   dikunci di sini, dan root layout wajib memakainya (bukan menulis token
+   ulang). */
+describe('verifikasi Google Search Console', () => {
+  it('token berformat token GSC (43 karakter base64url)', () => {
+    expect(GOOGLE_SITE_VERIFICATION).toMatch(/^[A-Za-z0-9_-]{43}$/)
+  })
+
+  it('root layout memasangnya sebagai meta google-site-verification', () => {
+    const layout = fs.readFileSync(path.join(process.cwd(), 'app', 'layout.tsx'), 'utf8')
+    expect(layout).toContain('verification: { google: GOOGLE_SITE_VERIFICATION }')
   })
 })

@@ -2,7 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { LANDING_META } from '@/lib/data/landing'
-import { SITE_ORIGIN } from '@/lib/site'
+import { GOOGLE_SITE_VERIFICATION, SITE_ORIGIN } from '@/lib/site'
 import './globals.css'
 
 /* ── LAYOUT AKAR — KERANGKA DOKUMEN SAJA (TANPA CANGKANG APLIKASI) ───────────
@@ -109,6 +109,13 @@ export const metadata: Metadata = {
   title: LANDING_META.title,
   description: LANDING_META.description,
   alternates: { canonical: LANDING_META.ogUrl },
+  /* ── VERIFIKASI KEPEMILIKAN GOOGLE SEARCH CONSOLE ──────────────────────────
+     Menghasilkan `<meta name="google-site-verification" content="…">` di semua
+     halaman (root layout). Tokennya SAMA dengan TXT record DNS yang ditampilkan
+     Search Console (lihat `lib/site.ts`), jadi verifikasi sah lewat DNS, meta
+     tag, atau keduanya sekaligus. Jangan dihapus selama property Search
+     Console masih dipakai: Google memeriksa ulang token ini secara berkala. */
+  verification: { google: GOOGLE_SITE_VERIFICATION },
   /* ── OPEN GRAPH & TWITTER CARD ────────────────────────────────────────────
      Satu gambar 1200×630 untuk kedua kartu (`public/og-image.png`, digenerate
      `scripts/landing/make-og-image.mjs`). `twitter.card: summary_large_image`
