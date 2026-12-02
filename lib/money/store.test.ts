@@ -1115,6 +1115,7 @@ describe('antrean offline (paket 42)', () => {
         syncedWalletIds: [],
         pendingWalletIds: [],
         hydrated: false,
+        purged: false,
       },
     )
 
@@ -1234,6 +1235,7 @@ describe('edit catatan = satu pintu tulis lintas halaman (paket 48)', () => {
         syncedWalletIds: [],
         pendingWalletIds: [],
         hydrated: false,
+        purged: false,
       },
     )
 

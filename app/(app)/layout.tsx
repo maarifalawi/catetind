@@ -4,6 +4,7 @@ import { AppLockProvider } from '@/components/catetind/app-lock-provider'
 import { DemoSeedGate } from '@/components/catetind/demo-seed-gate'
 import { SettingsSync } from '@/components/catetind/settings-sync'
 import { OnboardingGate } from '@/components/catetind/onboarding-gate'
+import { OnboardingWalletRepair } from '@/components/catetind/onboarding-wallet-repair'
 import { OnboardingWelcomeToast } from '@/components/catetind/onboarding-welcome-toast'
 import { MobileBottomNav } from '@/components/MobileBottomNav'
 import { MoneyContextProvider } from '@/components/catetind/money-context-provider'
@@ -85,6 +86,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                           (paket 13): tanpa ini, pindah perangkat = Jatah Hari
                           Ini kembali "belum diatur" & limit kategori hilang. */}
                       <SettingsSync />
+                      {/* Pemulih dompet hasil onboarding: akun yang terlanjur
+                          kosong (dompet langkah 2 tidak pernah tertulis) diisi
+                          ulang dari hasil onboarding yang tersimpan. No-op untuk
+                          akun yang sudah punya data / sudah dihapus. */}
+                      <OnboardingWalletRepair />
                       {/* Panaskan rute Riwayat & Budget setelah idle (paket 110). */}
                       <RouteWarmup />
                       <SubscriptionBanner />

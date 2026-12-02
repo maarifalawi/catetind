@@ -35,6 +35,7 @@
     "qa:navigation": "node scripts/qa/navigation.mjs",
     "qa:crud": "node scripts/qa/crud.mjs",
     "qa:money": "node scripts/qa/money-flow.mjs",
+    "qa:onboarding-skip": "node scripts/qa/onboarding-skip.mjs",
     "qa:offline": "node scripts/qa/offline-flow.mjs",
     "qa:visual": "node scripts/qa/visual-audit.mjs",
     "qa:finance": "node scripts/qa/finance-flow.mjs",

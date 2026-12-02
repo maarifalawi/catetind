@@ -12,7 +12,6 @@ import {
   KeyRound,
   LoaderCircle,
   Lock,
-  Mail,
   ServerOff,
   ShieldCheck,
   Smartphone,
@@ -33,7 +32,6 @@ import {
 import { LOGIN_PATH } from '@/lib/data/auth'
 import { deleteAccount } from '@/lib/account'
 import { downloadMoneyExport } from '@/lib/money/export'
-import { useSessionUser } from '@/hooks/use-session-user'
 import { fetchSessionUser } from '@/lib/session-client'
 import { PRIVACY_LINK_COPY } from '@/lib/legal/privacy'
 import { TERMS_LINK_COPY } from '@/lib/legal/terms'
@@ -53,16 +51,8 @@ import {
    • PIN       → toggle + tombol Ubah PIN (PIN hanya di perangkat, tidak di server).
    • Biometrik → HANYA tampil kalau perangkat benar-benar punya platform
                  authenticator (WebAuthn `isUserVerifyingPlatformAuthenticatorAvailable`).
-   • Hapus akun → wajib mengetik email dulu; tombolnya tetap disabled sampai cocok.
-   • Export    → satu tombol, data dikirim HANYA ke email user sendiri. */
-
-/**
- * Email tujuan export. Dulu konstanta demo dipajang sebagai "Alamat tujuan"
- * milik user (perbaikan audit K4). Nilainya sekarang dibaca dari sesi di
- * komponen yang memakainya; sebelum sesi terbaca, yang tampil adalah tanda
- * hubung — bukan alamat orang lain.
- */
-const EMAIL_UNKNOWN = '-'
+   • Hapus akun → wajib mengetik kata kunci dulu; tombolnya tetap disabled sampai cocok.
+   • Export    → satu tombol, filenya turun di perangkat user sendiri. */
 
 /** ikon kebijakan retensi → ikon lucide (copy-nya di `lib/data/account.ts`) */
 const RETENTION_ICONS = {
@@ -332,7 +322,8 @@ export function SecuritySettingsPanel() {
       <SettingsCard tone="danger" title="Zona Berbahaya">
         {/* KEBIJAKAN RETENSI — ditulis di UI, bukan disembunyikan di komentar kode.
             User yang mau menghapus akun berhak tahu apa yang hilang, apa yang
-            tersisa, dan apakah ada salinan di tempat lain (di demo ini: tidak ada). */}
+            tersisa, dan apakah masih ada salinannya. Empat poin ini menyebut
+            keadaan yang benar-benar terjadi (perangkat + database). */}
         {/* AUDIT "CLEAN UI" (paket 63): empat poin retensi dulu membuka masing-masing
             dua baris penjelasan — Zona Berbahaya jadi terasa seperti dokumen
             hukum. Sekarang yang tampil cuma judulnya; detailnya di balik tap. */}
@@ -593,17 +584,10 @@ export function SecuritySettingsPanel() {
 }
 
 /* ── Panel: Export Data Saya (inventaris #24, Domain 4C) ───────────────────────
-   Satu tombol, satu janji, dan sejak paket 43 janji itu BENAR-BENAR ditepati:
-   file `.json`-nya terunduh di perangkat user sendiri. Sebelumnya handler-nya
-   cuma `setTimeout` + toast "Data berhasil dikirim ke emailmu" tanpa file dan
-   tanpa email (temuan audit Stage 6 #1).
-
-   Dua jalur ditampilkan berdampingan, dan bedanya DIKATAKAN, bukan disamarkan:
-     · UNDUH  -> benar-benar bekerja (Blob + URL.createObjectURL)
-     · EMAIL  -> diberi badge DEMO, karena butuh server pengirim yang belum ada */
+   Satu tombol, satu janji, dan janji itu BENAR-BENAR ditepati: file `.json`-nya
+   terunduh di perangkat user sendiri. Tidak ada jalur email — tombol yang tidak
+   bisa mengirim apa pun cuma menambah kebisingan. */
 export function DataExportSettingsPanel() {
-  /* identitas dari SESI (perbaikan audit K4) — lihat catatan `EMAIL_UNKNOWN` */
-  const { user } = useSessionUser()
   const [busy, setBusy] = useState(false)
 
   /**
@@ -629,17 +613,6 @@ export function DataExportSettingsPanel() {
         result.counts.wallets,
         result.counts.ledgerRows,
       ),
-    })
-  }
-
-  /**
-   * Jalur email — SENGAJA tidak berpura-pura berhasil. Yang dikatakan adalah
-   * kenyataannya: belum ada server pengirim, jadi tidak ada email yang dikirim,
-   * dan datanya tetap bisa diambil lewat tombol unduh di atas.
-   */
-  function handleEmailPath() {
-    toast.error(EXPORT_DATA_COPY.emailToastTitle, {
-      description: EXPORT_DATA_COPY.emailToastDescription,
     })
   }
 
@@ -677,31 +650,6 @@ export function DataExportSettingsPanel() {
             <Download className="size-4" strokeWidth={2.4} aria-hidden />
           )}
           {busy ? EXPORT_DATA_COPY.preparingCta : EXPORT_DATA_COPY.downloadCta}
-        </button>
-      </SettingsCard>
-
-      {/* JALUR EMAIL — tetap ada supaya bentuk produk produksinya terlihat, tapi
-          diberi badge DEMO dan penjelasan mengapa tombolnya belum mengirim apa pun. */}
-      <SettingsCard title={EXPORT_DATA_COPY.emailTitle}>
-        <p className="mt-2 inline-flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-hud-amber/30 px-2 py-0.5 text-[11.5px] font-medium tracking-wide text-hud-terracotta uppercase">
-            {EXPORT_DATA_COPY.emailDemoBadge}
-          </span>
-        </p>
-        <p className="mt-2 text-[14px] leading-relaxed text-forest-muted">{EXPORT_DATA_COPY.emailBody}</p>
-
-        <p className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] text-forest-muted">
-          <Mail className="size-3.5 shrink-0" strokeWidth={2.2} aria-hidden />
-          {EXPORT_DATA_COPY.emailTargetLabel}: {user?.email ?? EMAIL_UNKNOWN}
-        </p>
-
-        <button
-          type="button"
-          onClick={handleEmailPath}
-          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-cream py-3.5 text-sm font-medium text-forest ring-1 ring-soil/12 transition-colors hover:bg-sage sm:w-auto sm:px-6"
-        >
-          <Mail className="size-4" strokeWidth={2.4} aria-hidden />
-          {EXPORT_DATA_COPY.emailCta}
         </button>
       </SettingsCard>
     </SettingsPanel>

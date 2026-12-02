@@ -196,6 +196,21 @@ export interface MoneySnapshot {
   pendingWalletIds: readonly string[]
   /** true setelah state dari IndexedDB selesai dibaca */
   hydrated: boolean
+  /**
+   * true = daftar dompet yang kosong ini SENGAJA kosong karena user menghapus
+   * akunnya (`purgeDeviceData()` → `purgeMoneyStore()`).
+   *
+   * Kenapa ikut snapshot, bukan cuma variabel modul: Home perlu MEMBEDAKAN dua
+   * keadaan yang angkanya sama-sama nol —
+   *
+   *   · akun baru (belum pernah punya data) → "akunmu belum punya dompet";
+   *   · akun yang baru dihapus (`purged`) → "datanya sudah dihapus".
+   *
+   * Sebelum ini kartu keadaan kosong memakai kalimat kedua untuk SEMUA akun
+   * kosong, sehingga user yang baru selesai onboarding (dan melewati langkah
+   * transaksi pertama) membaca klaim palsu "datanya sudah dihapus".
+   */
+  purged: boolean
 }
 
 /**
@@ -263,6 +278,7 @@ const SERVER_SNAPSHOT: MoneySnapshot = Object.freeze({
   syncedWalletIds: [],
   pendingWalletIds: [],
   hydrated: false,
+  purged: false,
 })
 
 /**
@@ -281,6 +297,7 @@ const SEED_SNAPSHOT: MoneySnapshot = Object.freeze({
   syncedWalletIds: [],
   pendingWalletIds: [],
   hydrated: false,
+  purged: false,
 })
 
 let live: MoneySnapshot = SERVER_SNAPSHOT
@@ -307,6 +324,9 @@ const EMPTY_SNAPSHOT: MoneySnapshot = Object.freeze({
   syncedWalletIds: [],
   pendingWalletIds: [],
   hydrated: true,
+  /* satu-satunya snapshot yang `purged` — dipakai Home untuk memilih kalimat
+     "datanya sudah dihapus", bukan "akunmu belum punya dompet" */
+  purged: true,
 })
 
 /**
@@ -885,6 +905,9 @@ export function mergeMoneySnapshot(
     syncedWalletIds,
     pendingWalletIds,
     hydrated: true,
+    /* penanda "akun dihapus" ikut snapshot: Home memakainya untuk memilih
+       kalimat yang jujur (lihat `MoneySnapshot.purged`) */
+    purged,
   }
 }
 
@@ -1080,6 +1103,9 @@ export function mergeWithRemote(
       (id) => keptIds.has(id) && !tombstonedWallets.has(id),
     ),
     hydrated: true,
+    /* rekonsiliasi tidak pernah MENGOSONGKAN akun: `purged` hanya lahir dari
+       `purgeMoneyStore()`, jadi nilainya diwarisi dari state yang sedang hidup */
+    purged: current.purged,
   }
 }
 
@@ -3376,17 +3402,59 @@ export function addWalletAccount(input: NewWalletInput): WalletSeed | null {
     context: input.context ?? 'pribadi',
     ...walletRecipeFor(live.wallets.length),
   }
+  /* ── PENANDA "AKUN DIHAPUS" DICABUT (perbaikan sinkronisasi) ────────────────
+     Selama penandanya menyala, dua jalur yang membuat data sampai ke server
+     sengaja dimatikan: `flushMoneyQueues()`/`flushPendingSync()` langsung
+     pulang, dan hidrasi tidak membaca server sama sekali. Akibatnya user yang
+     menghapus akun lalu memulai lagi (onboarding ulang / tambah dompet) hanya
+     punya dompet di perangkat ini, tanpa satu pun percobaan kirim — dan
+     perangkat lain melihat akun kosong.
+
+     Menambah dompet adalah bukti paling jelas bahwa akunnya dipakai lagi, jadi
+     di titik inilah penandanya dicabut. HARUS sebelum `commit()`: `commit()`
+     menulis `purged: accountPurged` ke penyimpanan, jadi membalik urutannya
+     membuat penanda lama tetap tersimpan dan bug-nya kembali setelah refresh.
+     `purgeMoneyStore()` tetap menyalakannya lagi saat user benar-benar menghapus. */
+  accountPurged = false
   commit({
     ...live,
     wallets: [...live.wallets, record],
     /* dompet baru = perubahan yang belum terkirim → masuk antrean sampai
        server mengonfirmasi (`flushWalletOutbox`) */
     pendingWalletIds: pendingWith(live.pendingWalletIds, record.id),
+    purged: false,
   })
   /* dompet baru langsung naik ke server supaya perangkat kedua melihatnya; kalau
      kiriman ini gagal, dompetnya TETAP di sini sebagai antrean (`flushWalletOutbox`) */
   pushWalletAndMark(record, live.wallets.length - 1)
   return record
+}
+
+/**
+ * PASTIKAN dompet dengan nama ini ADA — buat kalau belum, pakai yang sudah ada
+ * kalau sudah. Idempoten.
+ *
+ * Kenapa perlu, padahal `addWalletAccount()` sudah ada: `addWalletAccount()`
+ * menolak nama kembar dengan `null` (paket 103), dan pemanggil yang butuh
+ * "dompet ini harus ada" tidak bisa membedakan "ditolak karena sudah ada"
+ * dengan "ditolak karena input tidak sah". Onboarding adalah pemanggil seperti
+ * itu: user sudah mengisi nama + saldo di langkah 2, jadi dompetnya WAJIB ada
+ * walau fungsinya dipanggil dua kali (mis. "Lanjut" lalu "Catat Pertama", atau
+ * onboarding diulang lewat `?ulang=1`).
+ *
+ * ATURAN PENTING: dompet yang SUDAH ada dikembalikan APA ADANYA — `opening`
+ * tidak pernah ditimpa. Saldo dompet hidup adalah `opening + Σ baris`, jadi
+ * menulis ulang `opening` dari formulir akan menggeser saldo user tanpa satu
+ * baris pun yang menjelaskannya (dan bisa membuat invariant ledger gagal).
+ *
+ * `null` = nama kosong, atau store menolak pembuatan (lihat `addWalletAccount`).
+ */
+export function ensureWalletAccount(input: NewWalletInput): WalletSeed | null {
+  const name = input.name.trim()
+  if (!name) return null
+  const existingId = walletIdOfName(live, name)
+  if (existingId) return walletSeedOf(live, existingId)
+  return addWalletAccount({ ...input, name })
 }
 
 /** bentuk perubahan identitas dompet — semuanya opsional */

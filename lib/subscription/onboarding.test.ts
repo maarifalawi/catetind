@@ -9,6 +9,7 @@ import {
   isOnboardingComplete,
   isOnboardingPayload,
   onboardingDecision,
+  onboardingWalletFrom,
   readCallerOnboarding,
 } from './onboarding'
 import { restConfigured, restFetch } from '@/lib/supabase/rest'
@@ -40,7 +41,14 @@ describe('onboardingDecision()', () => {
         onboarding: null,
         walletCount: 0,
       }),
-    ).toEqual({ configured: false, known: false, onboarded: null, hasWallets: false, legacy: false })
+    ).toEqual({
+      configured: false,
+      known: false,
+      onboarded: null,
+      hasWallets: false,
+      legacy: false,
+      wallet: null,
+    })
   })
 
   it('salah satu query gagal → unknown, bukan "belum onboarding"', () => {
@@ -142,6 +150,7 @@ describe('readCallerOnboarding()', () => {
       onboarded: null,
       hasWallets: false,
       legacy: false,
+      wallet: null,
     })
     expect(fetchRest).not.toHaveBeenCalled()
   })
@@ -172,5 +181,84 @@ describe('readCallerOnboarding()', () => {
     fetchRest.mockResolvedValue({ ok: false, status: 500, data: null })
     const status = await readCallerOnboarding('t')
     expect(status).toMatchObject({ configured: true, known: false, onboarded: null })
+  })
+
+  /* ── DOMPET DARI SERVER (Fase C: pemulihan lintas perangkat) ────────────────
+     Hasil onboarding juga tersimpan di `user_settings.onboarding`. Saat cache
+     perangkat hilang (HP/browser lain, data situs dibersihkan), inilah
+     satu-satunya salinan dompet + saldo awal yang tersisa — jadi GET harus
+     membawanya, bukan cuma status "sudah onboarding". */
+  it('mengembalikan dompet + saldo awal dari payload onboarding di server', async () => {
+    configured.mockReturnValue(true)
+    fetchRest.mockImplementation((path: string) =>
+      Promise.resolve(
+        path.startsWith('user_settings')
+          ? {
+              ok: true,
+              status: 200,
+              data: [
+                {
+                  onboarding: {
+                    completedAt: '2026-10-21T10:00:00.000Z',
+                    wallet: { name: ' BCA ', balance: 500_000 },
+                  },
+                },
+              ],
+            }
+          : { ok: true, status: 200, data: [] },
+      ),
+    )
+
+    const status = await readCallerOnboarding('t')
+
+    expect(status.wallet).toEqual({ name: 'BCA', balance: 500_000 })
+    /* belum ada dompet di tabel = justru keadaan yang harus dipulihkan */
+    expect(status).toMatchObject({ known: true, onboarded: true, hasWallets: false })
+  })
+
+  it('tanpa dompet di payload → wallet null (tidak mengarang)', async () => {
+    configured.mockReturnValue(true)
+    fetchRest.mockImplementation((path: string) =>
+      Promise.resolve(
+        path.startsWith('user_settings')
+          ? { ok: true, status: 200, data: [{ onboarding: { completedAt: '2026-10-21T10:00:00.000Z' } }] }
+          : { ok: true, status: 200, data: [] },
+      ),
+    )
+
+    expect((await readCallerOnboarding('t')).wallet).toBeNull()
+  })
+})
+
+describe('onboardingWalletFrom()', () => {
+  it('menerima bentuk yang dipakai aplikasi & merapikan nilainya', () => {
+    expect(onboardingWalletFrom({ wallet: { name: '  BCA  ', balance: 500_000 } })).toEqual({
+      name: 'BCA',
+      balance: 500_000,
+    })
+    /* saldo 0 sah: dompet baru boleh kosong */
+    expect(onboardingWalletFrom({ wallet: { name: 'Jago', balance: 0 } })).toEqual({
+      name: 'Jago',
+      balance: 0,
+    })
+  })
+
+  it('saldo tidak sah dijepit ke 0, pecahan dibulatkan', () => {
+    expect(onboardingWalletFrom({ wallet: { name: 'OVO', balance: -1 } })?.balance).toBe(0)
+    expect(onboardingWalletFrom({ wallet: { name: 'OVO', balance: 'abc' } })?.balance).toBe(0)
+    expect(onboardingWalletFrom({ wallet: { name: 'OVO', balance: 500_000.7 } })?.balance).toBe(
+      500_001,
+    )
+  })
+
+  it('bentuk rusak → null', () => {
+    expect(onboardingWalletFrom(null)).toBeNull()
+    expect(onboardingWalletFrom('x')).toBeNull()
+    expect(onboardingWalletFrom([])).toBeNull()
+    expect(onboardingWalletFrom({})).toBeNull()
+    expect(onboardingWalletFrom({ wallet: null })).toBeNull()
+    expect(onboardingWalletFrom({ wallet: [] })).toBeNull()
+    expect(onboardingWalletFrom({ wallet: { name: '   ', balance: 500_000 } })).toBeNull()
+    expect(onboardingWalletFrom({ wallet: { name: 42, balance: 500_000 } })).toBeNull()
   })
 })

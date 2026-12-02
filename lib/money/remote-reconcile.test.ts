@@ -44,6 +44,7 @@ function snapshot(rows: MoneyRow[], syncedIds: string[], syncedWalletIds: string
     syncedWalletIds,
     pendingWalletIds: [],
     hydrated: true,
+    purged: false,
   }
 }
 

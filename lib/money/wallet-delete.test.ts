@@ -248,6 +248,7 @@ describe('tombstone bertahan setelah refresh & hidrasi dari server', () => {
       syncedWalletIds: [],
       pendingWalletIds: [],
       hydrated: false,
+      purged: false,
     })
 
     expect(isWalletRemoved(merged, 'tunai')).toBe(true)

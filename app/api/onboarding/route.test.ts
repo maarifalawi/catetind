@@ -60,6 +60,35 @@ describe('GET /api/onboarding', () => {
     )
     const body = await (await GET(request('GET'))).json()
     expect(body).toMatchObject({ known: true, onboarded: false, hasWallets: false })
+    expect(body.wallet).toBeNull()
+  })
+
+  /* Fase C: dompet + saldo awal dari onboarding ikut dikirim, jadi perangkat baru
+     (atau perangkat yang cache-nya dibersihkan) bisa memulihkan dompetnya tanpa
+     meminta user mengisi ulang. */
+  it('mengirim dompet & saldo awal dari payload onboarding di server', async () => {
+    guard.mockReturnValue({ ok: true, user: USER, token: 't' })
+    configured.mockReturnValue(true)
+    fetchRest.mockImplementation((path: string) =>
+      Promise.resolve(
+        path.startsWith('user_settings')
+          ? {
+              ok: true,
+              status: 200,
+              data: [
+                {
+                  onboarding: {
+                    completedAt: '2026-10-21T10:00:00.000Z',
+                    wallet: { name: 'BCA', balance: 500_000 },
+                  },
+                },
+              ],
+            }
+          : { ok: true, status: 200, data: [] },
+      ),
+    )
+    const body = await (await GET(request('GET'))).json()
+    expect(body.wallet).toEqual({ name: 'BCA', balance: 500_000 })
   })
 })
 

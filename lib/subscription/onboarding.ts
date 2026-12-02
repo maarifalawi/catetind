@@ -35,6 +35,42 @@ export interface CallerOnboarding {
   hasWallets: boolean
   /** true = akun lama yang belum punya penanda `onboarding` */
   legacy: boolean
+  /**
+   * Dompet yang diisi user di langkah 2 onboarding (`{ name, balance }`), dibaca
+   * dari `user_settings.onboarding` di server. `null` = tidak ada / bentuknya
+   * tidak bisa dipakai.
+   *
+   * Kenapa ikut dikirim ke klien: hasil onboarding yang sama juga disimpan di
+   * perangkat, dan itulah yang dipakai pemulih dompet (`OnboardingWalletRepair`).
+   * Begitu cache perangkat hilang (ganti HP, ganti browser, bersihkan data),
+   * satu-satunya salinan yang tersisa ada di server — tanpa field ini dompetnya
+   * tidak bisa dipulihkan dan akun tetap terlihat kosong.
+   */
+  wallet: OnboardingWalletSnapshot | null
+}
+
+/** bentuk dompet yang bisa dipakai ulang dari hasil onboarding di server */
+export interface OnboardingWalletSnapshot {
+  name: string
+  balance: number
+}
+
+/**
+ * Ambil dompet dari payload onboarding yang tersimpan di server.
+ *
+ * Murni & defensif: payload adalah JSON yang ditulis versi app mana pun, jadi
+ * bentuknya tidak boleh dipercaya. Nama kosong / bukan string → `null`; saldo
+ * negatif atau bukan angka → 0 (dompet baru boleh tanpa saldo).
+ */
+export function onboardingWalletFrom(value: unknown): OnboardingWalletSnapshot | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const wallet = (value as { wallet?: unknown }).wallet
+  if (!wallet || typeof wallet !== 'object' || Array.isArray(wallet)) return null
+  const name = (wallet as { name?: unknown }).name
+  if (typeof name !== 'string' || name.trim() === '') return null
+  const raw = Number((wallet as { balance?: unknown }).balance)
+  const balance = Number.isFinite(raw) && raw > 0 ? Math.round(raw) : 0
+  return { name: name.trim(), balance }
 }
 
 const UNKNOWN: CallerOnboarding = {
@@ -43,6 +79,7 @@ const UNKNOWN: CallerOnboarding = {
   onboarded: null,
   hasWallets: false,
   legacy: false,
+  wallet: null,
 }
 
 /** hasil onboarding dianggap selesai hanya kalau `completedAt` berisi tanggal */
@@ -63,19 +100,43 @@ export function onboardingDecision(input: {
   rowCount?: number
 }): CallerOnboarding {
   if (!input.configured) return UNKNOWN
+  /* dompet dari payload onboarding ikut diteruskan: ini satu-satunya salinan
+     yang tersisa saat cache perangkat hilang (lihat `CallerOnboarding.wallet`) */
+  const wallet = onboardingWalletFrom(input.onboarding)
   if (!input.settingsOk || !input.walletsOk) {
-    return { configured: true, known: false, onboarded: null, hasWallets: false, legacy: false }
+    return {
+      configured: true,
+      known: false,
+      onboarded: null,
+      hasWallets: false,
+      legacy: false,
+      wallet,
+    }
   }
   const hasWallets = input.walletCount > 0
   if (isOnboardingComplete(input.onboarding)) {
-    return { configured: true, known: true, onboarded: true, hasWallets, legacy: false }
+    return { configured: true, known: true, onboarded: true, hasWallets, legacy: false, wallet }
   }
   /* Akun lama: sudah punya dompet/catatan tetapi belum punya penanda onboarding.
      Jangan paksa onboarding ulang — itu akan terasa seperti kehilangan data. */
   if (hasWallets || (input.rowCount ?? 0) > 0) {
-    return { configured: true, known: true, onboarded: true, hasWallets, legacy: true }
+    return {
+      configured: true,
+      known: true,
+      onboarded: true,
+      hasWallets,
+      legacy: true,
+      wallet,
+    }
   }
-  return { configured: true, known: true, onboarded: false, hasWallets: false, legacy: false }
+  return {
+    configured: true,
+    known: true,
+    onboarded: false,
+    hasWallets: false,
+    legacy: false,
+    wallet,
+  }
 }
 
 interface SettingsRow {

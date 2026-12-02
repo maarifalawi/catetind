@@ -44,6 +44,7 @@ const EMPTY: MoneySnapshot = {
   syncedWalletIds: [],
   pendingWalletIds: [],
   hydrated: true,
+  purged: false,
 }
 
 describe('mergeWithRemote · server jadi sumber, antrean lokal tidak hilang', () => {

@@ -62,6 +62,14 @@ const SKIP_FILES = new Set([
   'audit-palette.mjs',
   'apply-palette.mjs',
   'tokenize-literal-colors.mjs',
+  /**
+   * `scripts/landing/make-dialog-preview.mjs` MENIMPA PIKsel gambar contoh
+   * (`#ededed` pil tombol & `#b2b9b5` teks nonaktif) supaya kata "Simpan"
+   * berubah jadi "Catet". Dua nilai itu DIAMBIL dari bitmap sumbernya — bukan
+   * keputusan desain, bukan token, dan tidak pernah dipakai UI. Menggantinya
+   * dengan warna palet justru membuat tambalan pikselnya tidak menyatu.
+   */
+  'make-dialog-preview.mjs',
 ])
 
 const files = []

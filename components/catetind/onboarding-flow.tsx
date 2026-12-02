@@ -18,6 +18,7 @@ import {
   ONBOARDING_RELOAD_KEY,
   POST_ONBOARDING_ROUTE,
   saveOnboardingResult,
+  walletTypeOf,
   type DashboardPeriod,
   type OnboardingModule,
   type OnboardingResult,
@@ -27,7 +28,12 @@ import { OnboardingStepSituation } from './onboarding-step-situation'
 import { OnboardingStepIncome } from './onboarding-step-income'
 import { OnboardingStepFirstTransaction } from './onboarding-step-first-transaction'
 import type { TransactionTypeId } from '@/components/dashboard/transaction-input-engine'
-import { addWalletAccount, flushMoneyQueues, getMoneySnapshot, walletIdOfName } from '@/lib/money/store'
+import {
+  ensureWalletAccount,
+  flushMoneyQueues,
+  getMoneySnapshot,
+  walletIdOfName,
+} from '@/lib/money/store'
 import { recordTransaction } from '@/lib/transaction-bus'
 import {
   TRANSACTION_DEFAULT_NAME,
@@ -172,6 +178,31 @@ export function OnboardingFlow() {
     setWalletBalance(null)
   }
 
+  /* ── DOMPET LANGKAH 2 → LEDGER (perbaikan "akun kosong") ───────────────────
+     Nama + saldo yang diketik user di langkah 2 dulu baru ditulis ke ledger di
+     dalam langkah 3. Akibatnya user yang memilih "Lewati dulu, catat nanti"
+     selesai onboarding TANPA satu dompet pun: 500k yang ia isi tidak pernah jadi
+     saldo, dan Home menampilkan keadaan kosong.
+
+     Sekarang satu pintu: `ensureWalletAccount()` (idempoten — dompet yang sudah
+     ada dipakai apa adanya, `opening` tidak pernah ditimpa). Dipanggil dari
+     "Catat Pertama" (sebelum baris ditulis) DAN dari `finishOnboarding()`
+     (termasuk saat langkah 3 dilewati). `true` = dompetnya ada setelah panggilan. */
+  function ensureOnboardingWallet(): boolean {
+    const created = ensureWalletAccount({
+      name: walletName,
+      /* tipe mengikuti kartu yang dipilih (BCA = Bank, GoPay = E-Wallet, …).
+         Sebelumnya di sini tertulis keras 'Cash', jadi BCA tercatat sebagai tunai. */
+      type: walletTypeOf(walletName),
+      opening: walletBalance ?? 0,
+      context: 'pribadi',
+    })
+    if (created) return true
+    /* store menolak karena namanya sudah dipakai dompet lain (mis. onboarding
+       diulang setelah user menambah dompet manual) → dompetnya MEMANG ADA */
+    return Boolean(walletIdOfName(getMoneySnapshot(), walletName))
+  }
+
   /** 4B — simpan transaksi pertama: tulis LEDGER, lalu haptic + toast + upacara. */
   function handleFirstTransaction() {
     if (!canSubmitTransaction) {
@@ -183,23 +214,13 @@ export function OnboardingFlow() {
        Dulu langkah ini cuma menampilkan toast "berhasil" TANPA menulis satu baris
        pun — klaim tanpa jejak. Sekarang ia menulis lewat pintu yang sama dengan
        app (`recordTransaction` → `postTransaction`), dan dompet dari langkah 2
-       dibuat lewat `addWalletAccount()` supaya saldo awalnya benar-benar ada.
+       dibuat lewat `ensureWalletAccount()` supaya saldo awalnya benar-benar ada.
        Kalau penulisan gagal, user diberi tahu apa adanya (bukan toast sukses). */
     let recorded = false
     try {
-      const snapshot = getMoneySnapshot()
-      if (!walletIdOfName(snapshot, walletName)) {
-        const created = addWalletAccount({
-          name: walletName,
-          type: 'Cash',
-          opening: walletBalance ?? 0,
-          context: 'pribadi',
-        })
-        /* nama yang sudah dipakai = store menolak; jangan lanjut menulis
-           catatan ke dompet yang tidak ada */
-        if (!created && !walletIdOfName(getMoneySnapshot(), walletName)) {
-          throw new Error('Dompet onboarding tidak bisa dibuat')
-        }
+      /* dompetnya belum ada = catatan pertama tidak punya tempat menempel */
+      if (!ensureOnboardingWallet()) {
+        throw new Error('Dompet onboarding tidak bisa dibuat')
       }
       recordTransaction({
         name: txNote.trim() || TRANSACTION_DEFAULT_NAME[txType],
@@ -240,6 +261,19 @@ export function OnboardingFlow() {
 
   /** Simpan hasil onboarding → masuk dashboard (toast sambutan muncul di sana) */
   function finishOnboarding() {
+    /* ── DOMPET LANGKAH 2 SELALU DITULIS (perbaikan "akun kosong") ────────────
+       Ini kesempatan TERAKHIR menulis dompet sebelum user masuk Dashboard, dan
+       satu-satunya untuk user yang MELEWATI langkah 3. Tanpa panggilan ini,
+       "Lewati dulu, catat nanti" menghasilkan akun tanpa dompet: nama + saldo
+       yang sudah user isi di langkah 2 (mis. Rp 500.000) hanya tersimpan sebagai
+       teks di `OnboardingResult`, tidak pernah jadi saldo — lalu Home berkata
+       "akun ini kosong". Idempoten: kalau langkah 3 sudah membuatnya, dompet yang
+       ada dipakai apa adanya (saldo tidak pernah ditimpa).
+
+       Kiriman ke server tidak ditunggu: antrean dompet yang menyelesaikannya
+       (`flushMoneyQueues`), dan user tidak boleh tertahan di layar ini. */
+    if (ensureOnboardingWallet()) void flushMoneyQueues()
+
     const result: OnboardingResult = {
       situations: selectedSituations,
       modules: selectedModules,

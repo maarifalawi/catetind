@@ -325,6 +325,62 @@ export function readOnboardingResult(): OnboardingResult | null {
   }
 }
 
+/* ── DOMPET DARI HASIL ONBOARDING ─────────────────────────────────────────────
+   Langkah 2 mengumpulkan NAMA DOMPET + SALDO AWALNYA, tetapi selama ini dompet
+   itu baru benar-benar ditulis ke ledger di dalam langkah 3 (`handleFirstTransaction`).
+   Akibatnya user yang menekan "Lewati dulu, catat nanti" selesai onboarding
+   dengan akun yang BENAR-BENAR kosong: 500k yang ia isi hanya tersimpan sebagai
+   teks di `OnboardingResult.wallet`, tidak pernah jadi saldo. Home lalu
+   menampilkan keadaan kosong (dan, karena copy-nya copy "Hapus Akun", kalimat
+   "datanya sudah dihapus" — klaim palsu untuk akun baru).
+
+   Dua helper di bawah adalah SATU sumber untuk membentuk dompet dari hasil
+   onboarding, dipakai jalur "selesai onboarding" (`onboarding-flow.tsx`) dan
+   jalur pemulihan akun yang terlanjur kosong
+   (`components/catetind/onboarding-wallet-repair.tsx`). Ditaruh di file data
+   (bukan di komponen) supaya bisa diuji vitest tanpa DOM. */
+
+/** tipe dompet quick-pick berdasarkan NAMANYA (fallback: Tunai/'Cash') */
+export function walletTypeOf(name: string): 'Bank' | 'E-Wallet' | 'Cash' {
+  const key = name.trim().toLowerCase()
+  const pick = QUICK_WALLET_PICKS.find((item) => item.name.toLowerCase() === key)
+  return pick?.type ?? 'Cash'
+}
+
+/** bentuk dompet yang harus ada di ledger, dari hasil onboarding */
+export interface OnboardingWalletDraft {
+  name: string
+  type: 'Bank' | 'E-Wallet' | 'Cash'
+  opening: number
+}
+
+/**
+ * Bentuk minimum yang dibutuhkan `onboardingWalletDraft()`: hasil onboarding
+ * LOKAL (`OnboardingResult`) maupun dompet dari SERVER (`GET /api/onboarding`
+ * → `wallet`). Keduanya memakai nama field yang sama, jadi satu pembaca cukup.
+ */
+export interface OnboardingWalletSource {
+  wallet?: { name?: unknown; balance?: unknown } | null
+}
+
+/**
+ * `null` = hasil onboarding tidak memuat dompet yang bisa dipakai (belum
+ * onboarding, nama kosong, atau data rusak) — pemanggil TIDAK boleh menulis apa pun.
+ *
+ * `balance` negatif/NaN diperlakukan 0 (sama dengan `addWalletAccount`, yang
+ * menjepit `opening` ke ≥ 0). `0` tetap menghasilkan draf: user boleh menambah
+ * rekening yang baru dibuka tanpa saldo — yang wajib hanya dompetnya ada.
+ */
+export function onboardingWalletDraft(
+  result: OnboardingWalletSource | null | undefined,
+): OnboardingWalletDraft | null {
+  const name = typeof result?.wallet?.name === 'string' ? result.wallet.name.trim() : ''
+  if (!name) return null
+  const balance = Number(result?.wallet?.balance)
+  const opening = Number.isFinite(balance) && balance > 0 ? Math.round(balance) : 0
+  return { name, type: walletTypeOf(name), opening }
+}
+
 /* ── Helper angka ─────────────────────────────────────────────────────────────
    Satu-satunya sumber kebenaran format Rupiah input = string DIGIT mentah
    (tanpa titik), sama seperti Transaction Input Engine. */
