@@ -36,7 +36,11 @@
    `ChunkLoadError` + layar "Halaman ini berhenti di tengah jalan". Menaikkan
    versi membuat cache lama dihapus di `activate` dan shell `/` diambil ulang
    dari build yang sedang aktif. */
-const CACHE_VERSION = 'catetind-shell-v5'
+/* v6: nama cache dinaikkan setelah IKON & WARNA PWA diganti (kanvas putih +
+   wordmark resmi, `theme_color` putih). Ikon disajikan stale-while-revalidate
+   dari `/icons/`, jadi tanpa kenaikan versi user yang sudah memasang app masih
+   melihat ikon hijau lama sampai dua kali buka. */
+const CACHE_VERSION = 'catetind-shell-v6'
 /** dokumen yang disiapkan supaya app setidaknya bisa DIBUKA saat benar-benar offline */
 const SHELL_DOCUMENT = '/'
 /** aset statis: di-cache lalu diperbarui di belakang (stale-while-revalidate).

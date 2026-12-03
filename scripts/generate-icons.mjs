@@ -1,25 +1,31 @@
-/* ── Generator ikon aset brand (favicon TIDAK digenerate — sekarang langsung
-   `/LOGO.png`, lihat app/layout.tsx; yang di sini: ikon HOME SCREEN) ────────
-   Membuat ikon kotak penuh (full-bleed) dari wordmark resmi `Dashboard.png`
-   (PAKET 70 — dulu `LOGO CATETIND.png`; dua-duanya artwork gelap di kanvas
-   transparan dengan rasio ±3.63:1, jadi tata letaknya sama):
-   latar gradien forest + aurora mint, wordmark cream di tengah. Karena latarnya
-   penuh (bukan transparan), ikon tampil rapi baik sebagai apple-touch-icon iOS
-   maupun ikon maskable Android — tidak ada lagi ikon "polos".
+/* ── Generator ikon Home Screen / APK (putih polos + logo resmi) ─────────────
+   PERMINTAAN PEMILIK PRODUK: "pas mau install kok warna latar belakang APK-nya
+   ijo? maunya polos putih, terus sama logo CatetInd."
 
-   Pakai: node scripts/generate-icons.mjs
-   Output: public/icons/icon-192.png, public/icons/icon-512.png,
-           public/icons/apple-icon.png (180×180) + public/apple-icon.png
+   Sebelumnya skrip ini menyusun LATAR GRADEN FOREST (`#52685c` → `#1f2823`)
+   dengan wordmark krem di tengah. Ikon kotak penuh berwarna gelap itulah yang
+   muncul di dialog "Instal aplikasi" Chrome dan di splash PWA saat app dibuka —
+   jadi terlihat seperti "APK hijau".
 
-   Mark AI Coach (`public/logo-ai.png`) TIDAK digenerate di sini. PAKET 94
-   (revisi 3): pemilik produk menaruh artwork-nya sendiri di `public/logo-ai.png`
-   dan memintanya dipakai APA ADANYA — tanpa crop, tanpa resize, tanpa latar
-   tambahan — jadi skrip ini tidak boleh menyentuh file itu lagi. Kalau isinya
-   diganti, tidak ada yang perlu dijalankan di sini; cukup pastikan `width`/
-   `height` di `components/catetind/ai-avatar.tsx` ikut ukuran file barunya.
+   Sekarang: kanvas PUTIH POLOS + wordmark resmi apa adanya (hijau tua, artwork
+   `public/faviconn.png`). Wordmark dipotong dari kanvas aslinya lalu diskalakan
+   ke ~64% sisi ikon supaya:
+     · tetap di dalam SAFE ZONE ikon `maskable` Android (lingkaran 80%),
+     · tidak menyentuh tepi saat peluncur memotong sudut (squircle/lingkaran).
 
-   Catatan: `sharp` bukan dependency langsung project (dia ikut bawaan Next),
-   jadi modulnya dicari dulu di node_modules, lalu di store pnpm (.pnpm). */
+   Output (semua kotak penuh, jadi tidak ada ikon "polos transparan"):
+     • public/icons/icon-512.png
+     • public/icons/icon-192.png   (dipakai manifest + notifikasi + splash)
+     • public/icons/apple-icon.png (180×180, iOS)
+     • public/apple-icon.png       (cadangan iOS di root)
+
+   Mark AI Coach (`public/logo-ai.png`) TIDAK disentuh di sini (lihat paket 94).
+
+   Pakai: node scripts/generate-icons.mjs   (atau `pnpm icons`)
+   Kalau artwork berubah: ganti `public/faviconn.png`, lalu jalankan ulang.
+
+   Catatan: `sharp` bukan dependency langsung project (ikut bawaan Next), jadi
+   modulnya dicari dulu di node_modules, lalu di store pnpm (.pnpm). */
 
 import { createRequire } from 'node:module'
 import { mkdirSync, readdirSync } from 'node:fs'
@@ -43,53 +49,87 @@ function loadSharp() {
 
 const sharp = loadSharp()
 
-const LOGO = path.join(root, 'public', 'Dashboard.png')
+/** artwork resmi: wordmark hijau tua di kanvas PUTIH 1080×1080 */
+const SOURCE = path.join(root, 'public', 'faviconn.png')
 const OUT_DIR = path.join(root, 'public', 'icons')
 
-/** rasio lebar wordmark terhadap sisi ikon — aman di dalam safe zone maskable */
-const LOGO_RATIO = 0.7
-/** warna wordmark di atas latar gelap (krem khas brand) */
-const WORDMARK_TINT = '#fbf6d9'
+/** lebar wordmark terhadap sisi ikon — aman di dalam safe zone maskable */
+const LOGO_RATIO = 0.64
+/** warna kanvas ikon: putih kanon (`--color-canvas`) */
+const CANVAS = '#ffffff'
+/** batas terang/gelap saat mencari kotak wordmark (0–255, makin kecil = makin ketat) */
+const INK_THRESHOLD = 200
 
-/** latar kotak penuh: gradien forest + aurora mint kanan atas */
-function background(size) {
-  return Buffer.from(`<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#52685c"/>
-      <stop offset="52%" stop-color="#45594e"/>
-      <stop offset="100%" stop-color="#1f2823"/>
-    </linearGradient>
-    <radialGradient id="mint" cx="0.82" cy="0.14" r="0.72">
-      <stop offset="0%" stop-color="#91bb9e" stop-opacity="0.34"/>
-      <stop offset="60%" stop-color="#91bb9e" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#91bb9e" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="shade" cx="0.12" cy="0.92" r="0.8">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="${size}" height="${size}" fill="url(#base)"/>
-  <rect width="${size}" height="${size}" fill="url(#mint)"/>
-  <rect width="${size}" height="${size}" fill="url(#shade)"/>
-</svg>`)
+/**
+ * Kotak pembatas wordmark di artwork aslinya.
+ *
+ * `trim()` milik sharp TIDAK bisa dipakai di sini: artwork `faviconn.png`
+ * punya latar putih bertekstur tipis sampai ke tepi kanvas, jadi tidak ada satu
+ * baris/kolom pun yang seragam dan trim tidak memotong apa pun. Karena itu
+ * kotaknya dicari dengan memindai piksel GELAP (tinta wordmark) — hasilnya
+ * deterministik dan tidak bergantung pada versi sharp.
+ */
+async function inkBox() {
+  const { data, info } = await sharp(SOURCE)
+    .flatten({ background: CANVAS })
+    .greyscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+
+  let minX = info.width
+  let minY = info.height
+  let maxX = -1
+  let maxY = -1
+
+  for (let y = 0; y < info.height; y += 1) {
+    for (let x = 0; x < info.width; x += 1) {
+      if (data[y * info.width + x] >= INK_THRESHOLD) continue
+      if (x < minX) minX = x
+      if (x > maxX) maxX = x
+      if (y < minY) minY = y
+      if (y > maxY) maxY = y
+    }
+  }
+
+  if (maxX < 0 || maxY < 0) throw new Error('wordmark tidak ditemukan di public/faviconn.png')
+
+  /* margin 2% supaya anti-alias tepi huruf tidak terpotong */
+  const pad = Math.round(info.width * 0.02)
+  const left = Math.max(0, minX - pad)
+  const top = Math.max(0, minY - pad)
+  const right = Math.min(info.width, maxX + 1 + pad)
+  const bottom = Math.min(info.height, maxY + 1 + pad)
+
+  return { left, top, width: right - left, height: bottom - top }
 }
 
-/** wordmark hitam → putih/krem, latar transparan tetap transparan */
+/** wordmark saja (dipotong dari kanvasnya), diskalakan ke LOGO_RATIO × size */
 async function wordmark(size) {
-  return sharp(LOGO)
-    .ensureAlpha()
-    .negate({ alpha: false })
-    .tint(WORDMARK_TINT)
-    .resize({ width: Math.round(size * LOGO_RATIO) })
+  const box = await inkBox()
+  const cropped = await sharp(SOURCE)
+    .flatten({ background: CANVAS })
+    .extract(box)
+    .png()
+    .toBuffer()
+
+  return sharp(cropped)
+    .resize({
+      width: Math.round(size * LOGO_RATIO),
+      height: Math.round(size * LOGO_RATIO),
+      fit: 'inside',
+      withoutEnlargement: false,
+      background: CANVAS,
+    })
     .png()
     .toBuffer()
 }
 
+/** ikon kotak penuh: kanvas putih + wordmark di tengah */
 async function build(size) {
   const logo = await wordmark(size)
-  return sharp(background(size))
+  return sharp({
+    create: { width: size, height: size, channels: 4, background: CANVAS },
+  })
     .composite([{ input: logo, gravity: 'centre' }])
     .png({ compressionLevel: 9, palette: true })
     .toBuffer()
@@ -104,12 +144,11 @@ const targets = [
 ]
 
 for (const { file, size } of targets) {
-  const png = await build(size)
-  await sharp(png).toFile(path.join(OUT_DIR, file))
-  console.log(`✓ public/icons/${file} (${size}×${size})`)
+  await sharp(await build(size)).toFile(path.join(OUT_DIR, file))
+  console.log(`✓ public/icons/${file} (${size}×${size}) — putih + wordmark`)
 }
 
 /* iOS juga mengecek /apple-icon.png di root sebagai cadangan kalau tag
    apple-touch-icon hilang — jadi file lama (ikon v0 polos) ditimpa di sini. */
 await sharp(await build(180)).toFile(path.join(root, 'public', 'apple-icon.png'))
-console.log('✓ public/apple-icon.png (180×180)')
+console.log('✓ public/apple-icon.png (180×180) — putih + wordmark')

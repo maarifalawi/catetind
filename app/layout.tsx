@@ -153,11 +153,13 @@ export const metadata: Metadata = {
      dideklarasikan hanya `/LOGO.png` (wordmark 1080px dengan latar putih),
      sehingga Google menampilkan ikon globe tanpa logo.
      Entri 192px sengaja memakai `/favicon-192.png`, BUKAN
-     `/icons/icon-192.png`: yang di `public/icons/` adalah ikon Home Screen /
-     notifikasi PWA (kotak penuh berlatar gelap, digenerate
-     `scripts/generate-icons.mjs`) dan tidak boleh berubah jadi artwork terang
-     hanya karena favicon berganti. Ikon Home Screen tetap public/icons/*.png
-     supaya saat di-Add to Home Screen logonya kotak penuh, bukan ikon polos. */
+     `/icons/icon-192.png`: yang di `public/icons/` adalah ikon HOME SCREEN /
+     APK (kotak penuh, digenerate `scripts/generate-icons.mjs`) dan tidak boleh
+     berubah hanya karena favicon berganti. Sejak permintaan pemilik produk
+     ("latar APK polos putih + logo CatetInd"), ikon Home Screen itu juga
+     kanvas PUTIH dengan wordmark resmi — bukan lagi kotak gradien forest.
+     Ikon Home Screen tetap public/icons/*.png supaya saat di-Add to Home
+     Screen logonya kotak penuh, bukan ikon polos transparan. */
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

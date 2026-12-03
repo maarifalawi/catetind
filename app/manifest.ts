@@ -38,7 +38,13 @@ export default function manifest(): MetadataRoute.Manifest {
       { name: 'Budget', short_name: 'Budget', url: '/budget' },
     ],
     background_color: '#ffffff',
-    theme_color: '#45594e',
+    /* `theme_color` putih (dulu `#45594e`): warna ini dipakai browser untuk
+       chrome/status bar mode standalone DAN sebagai warna sekitar splash saat
+       PWA dibuka di Android. Hijau tua di sini membuat app terpasang terasa
+       "APK hijau" padahal seluruh app putih — permintaan pemilik produk:
+       polos putih + logo CatetInd. Ikonnya sendiri kini kanvas putih dengan
+       wordmark resmi (lihat scripts/generate-icons.mjs). */
+    theme_color: '#ffffff',
     icons: [
       { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
