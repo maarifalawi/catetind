@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, CheckCircle2, Clock, RotateCw, XCircle } from 'lucide-react'
 import { PAY_DONE_COPY } from '@/lib/data/pricing'
+import { ONBOARDING_ROUTE, POST_ONBOARDING_ROUTE } from '@/lib/onboarding'
 
 /* SELESAI BAYAR (/checkout/selesai) -------------------------------------------
    Halaman setelah pembayaran. Statusnya DIBACA dari database
@@ -37,8 +38,14 @@ interface SubscriptionResponse {
 /** jeda antar percobaan otomatis (±1 menit total, cukup untuk webhook telat) */
 const POLL_MS = 3000
 const MAX_AUTO_ATTEMPTS = 20
-/** jeda kecil sebelum pindah ke Dashboard supaya status “aktif” sempat terbaca */
+/** jeda kecil sebelum pindah halaman supaya status "aktif" sempat terbaca */
 const REDIRECT_MS = 1800
+/**
+ * Batas tunggu jawaban `/api/onboarding` sebelum tujuan diputuskan.
+ * Kalau backend lambat/tidak terjangkau, user TIDAK ditahan di halaman ini —
+ * ia tetap diantar ke Dashboard, dan gerbang onboarding yang memindahkannya.
+ */
+const ONBOARDING_LOOKUP_MS = 2500
 
 export function PaymentDoneScreen({ orderId, failed }: { orderId: string | null; failed: boolean }) {
   const router = useRouter()
@@ -49,6 +56,11 @@ export function PaymentDoneScreen({ orderId, failed }: { orderId: string | null;
   const [busy, setBusy] = useState(false)
   /** keterangan setelah pemeriksaan MANUAL, supaya tombolnya tidak terasa bisu */
   const [note, setNote] = useState<string | null>(null)
+  /**
+   * Tujuan setelah akses aktif. `null` = belum diputuskan (status onboarding
+   * masih ditanyakan), jadi halaman ini belum menjanjikan tujuan apa pun.
+   */
+  const [nextRoute, setNextRoute] = useState<string | null>(null)
 
   const readSubscription = useCallback(async (): Promise<SubscriptionResponse | null> => {
     try {
@@ -128,15 +140,46 @@ export function PaymentDoneScreen({ orderId, failed }: { orderId: string | null;
     return () => clearTimeout(timer)
   }, [state, busy, attempts, check])
 
-  /* Akses aktif → langsung ke Dashboard. `/app` tetap dijaga middleware, jadi
-     kalau sesinya sudah habis user mendarat di `/login?next=/app` — bukan
-     halaman kosong. Dulu tautannya selalu ke `/login`, sehingga user yang SUDAH
-     masuk diminta memasukkan kode email sekali lagi. */
+  /* Akses aktif → tujuannya DIPUTUSKAN DARI SERVER, bukan ditebak.
+     `/app` tetap dijaga middleware, jadi kalau sesinya sudah habis user mendarat
+     di `/login?next=…` — bukan halaman kosong. */
   useEffect(() => {
     if (state !== 'active') return
-    const timer = setTimeout(() => router.replace('/app'), REDIRECT_MS)
+    let active = true
+    /* jaring pengaman: backend lambat/bisu tidak boleh menahan user di sini */
+    const fallback = window.setTimeout(() => {
+      if (active) setNextRoute((current) => current ?? POST_ONBOARDING_ROUTE)
+    }, ONBOARDING_LOOKUP_MS)
+
+    void fetch('/api/onboarding', { cache: 'no-store' })
+      .then((res) =>
+        res.ok ? (res.json() as Promise<{ known?: boolean; onboarded?: boolean }>) : null,
+      )
+      .then((body) => {
+        if (!active) return
+        const needsSetup = body?.known === true && body.onboarded === false
+        setNextRoute(needsSetup ? ONBOARDING_ROUTE : POST_ONBOARDING_ROUTE)
+      })
+      .catch(() => {
+        /* tidak tahu = jangan menahan/mengunci: antar ke Dashboard seperti biasa */
+        if (active) setNextRoute(POST_ONBOARDING_ROUTE)
+      })
+      .finally(() => window.clearTimeout(fallback))
+
+    return () => {
+      active = false
+      window.clearTimeout(fallback)
+    }
+  }, [state])
+
+  /* Redirect otomatis menunggu `nextRoute` pasti. Sebelum ini SELALU `/app`,
+     sehingga akun yang belum onboarding sempat melihat Dashboard (dan popup
+     bulanan) sekejap sebelum gerbang memindahkannya ke layar setup. */
+  useEffect(() => {
+    if (state !== 'active' || nextRoute === null) return
+    const timer = setTimeout(() => router.replace(nextRoute), REDIRECT_MS)
     return () => clearTimeout(timer)
-  }, [state, router])
+  }, [state, nextRoute, router])
 
   const showFailed = failed && state === 'pending'
   const title =
@@ -226,27 +269,45 @@ export function PaymentDoneScreen({ orderId, failed }: { orderId: string | null;
               </p>
             )}
             {state === 'active' && (
-              <p className="mt-3 text-[12.5px] text-forest-muted">{PAY_DONE_COPY.autoRedirectNote}</p>
+              <p className="mt-3 text-[12.5px] text-forest-muted">
+                {nextRoute === ONBOARDING_ROUTE
+                  ? PAY_DONE_COPY.autoRedirectSetupNote
+                  : PAY_DONE_COPY.autoRedirectNote}
+              </p>
             )}
 
             <div className="mt-8 flex flex-col items-center justify-center gap-2 landing-tab:flex-row">
               {state === 'active' ? (
-                /* Tautan LANGSUNG ke Dashboard. `/app` tetap dijaga middleware:
-                   pengunjung tanpa sesi otomatis dipindah ke `/login?next=/app`.
-                   Sebelumnya tautan ini SELALU ke `/login`, sehingga user yang
-                   baru membayar (dan masih punya sesi) diminta memasukkan kode
-                   email sekali lagi. */
-                <Link
-                  href="/app"
-                  className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-forest px-6 text-[14.5px] font-medium text-cream shadow-landing-cta transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-soft motion-reduce:transition-none landing-tab:w-auto landing-tab:min-w-[220px]"
-                >
-                  {PAY_DONE_COPY.appCta}
-                  <ArrowRight
-                    className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                    strokeWidth={2.4}
-                    aria-hidden
-                  />
-                </Link>
+                nextRoute === null ? (
+                  /* tujuan belum pasti → jangan menjanjikan halaman apa pun.
+                     Jendelanya pendek (maks 2,5 dtk), dan menekan tombol yang
+                     belum jelas tujuannya justru mengembalikan kedipan yang
+                     sedang diperbaiki. */
+                  <span
+                    aria-live="polite"
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-forest/70 px-6 text-[14.5px] font-medium text-cream landing-tab:w-auto landing-tab:min-w-[220px]"
+                  >
+                    {PAY_DONE_COPY.appCtaPreparing}
+                  </span>
+                ) : (
+                  /* Tautan ke tujuan yang SUDAH diputuskan server: `/app/onboarding`
+                     untuk akun yang belum menyelesaikan setup, `/app` untuk yang
+                     sudah. Keduanya tetap dijaga middleware, jadi sesi yang habis
+                     mendarat di `/login?next=…`. */
+                  <Link
+                    href={nextRoute}
+                    className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-forest px-6 text-[14.5px] font-medium text-cream shadow-landing-cta transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-soft motion-reduce:transition-none landing-tab:w-auto landing-tab:min-w-[220px]"
+                  >
+                    {nextRoute === ONBOARDING_ROUTE
+                      ? PAY_DONE_COPY.appCtaSetup
+                      : PAY_DONE_COPY.appCta}
+                    <ArrowRight
+                      className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                      strokeWidth={2.4}
+                      aria-hidden
+                    />
+                  </Link>
+                )
               ) : (
                 <>
                   <button

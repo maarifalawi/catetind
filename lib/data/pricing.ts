@@ -840,6 +840,12 @@ export const PAY_DONE_COPY = {
     'Midtrans belum melaporkan pembayaran untuk order ini. Kalau kamu baru saja membayar, tunggu sebentar lalu tekan Cek lagi, tidak perlu membayar ulang.',
   /** keterangan di bawah CTA saat akses sudah aktif */
   autoRedirectNote: 'Membuka dashboard…',
+  /** keterangan yang sama saat akun ini belum onboarding → layar setup dulu */
+  autoRedirectSetupNote: 'Menyiapkan akunmu…',
   appCta: 'Masuk ke dashboard',
+  /** CTA saat akun belum onboarding (dibaca dari `/api/onboarding`, bukan ditebak) */
+  appCtaSetup: 'Lanjut setup akun',
+  /** CTA sementara selagi tujuan ditentukan — tidak pernah menjanjikan halaman */
+  appCtaPreparing: 'Menyiapkan…',
   homeCta: 'Kembali ke checkout',
 } as const

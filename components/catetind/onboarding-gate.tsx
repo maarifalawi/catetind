@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { isPublicRoute } from '@/lib/public-routes'
 import {
@@ -97,6 +97,30 @@ function clearLocalOnboardingMarkers(): void {
   }
 }
 
+/* ── STATUS GERBANG UNTUK ISI HALAMAN ────────────────────────────────────────
+   Gerbang ini sengaja TETAP merender halaman selama status masih `checking`
+   (tidak ada layar kosong baru), tetapi justru karena itu halaman sempat hidup
+   sebelum status diketahui: pada tanggal 1–3, `useMonthlyReview()` di Dashboard
+   langsung memunculkan popup "Bulan baru, lembaran baru", lalu gerbang
+   memindahkan user ke onboarding — popup itu berkedip ~1 detik dan terasa
+   seperti bug (keluhan pemilik produk setelah membayar).
+
+   Perbaikannya BUKAN menahan render (itu menambah satu roundtrip kosong di
+   setiap buka app), melainkan memberi tahu isi halaman bahwa statusnya belum
+   pasti. Komponen yang punya overlay otomatis (popup bulanan, perayaan)
+   menunggu `status === 'done'`.
+
+   Nilai default `'done'`: komponen yang dipakai di luar gerbang (preview
+   onboarding, halaman publik) tidak boleh ikut terkunci oleh konteks ini. */
+export type OnboardingGateStatus = 'checking' | 'done' | 'needed' | 'skipped'
+
+const OnboardingStatusContext = createContext<OnboardingGateStatus>('done')
+
+/** status onboarding untuk isi halaman (lihat catatan di atas). */
+export function useOnboardingGateStatus(): OnboardingGateStatus {
+  return useContext(OnboardingStatusContext)
+}
+
 export function OnboardingGate({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const router = useRouter()
@@ -188,5 +212,5 @@ export function OnboardingGate({ children }: { children: ReactNode }) {
   if (publicRoute) return <>{children}</>
   if (status === 'needed' && !onboardingRoute && !isEscapeRoute(pathname)) return null
   if (status === 'done' && onboardingRoute) return null
-  return <>{children}</>
+  return <OnboardingStatusContext.Provider value={status}>{children}</OnboardingStatusContext.Provider>
 }

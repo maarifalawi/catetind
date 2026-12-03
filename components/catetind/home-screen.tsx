@@ -23,6 +23,7 @@ import { MonthlyTargetCard } from './monthly-target-card'
 import { MilestoneCelebration } from './milestone-celebration'
 import { useMonthlyReview } from '@/hooks/use-monthly-review'
 import { useMilestoneCelebration } from '@/hooks/use-milestone-celebration'
+import { useOnboardingGateStatus } from './onboarding-gate'
 import { ExpenseDistributionCard } from './expense-distribution-card'
 import { MyGoalsCard } from './my-goals-card'
 import { RecentTransactionsCard } from './recent-transactions-card'
@@ -162,8 +163,19 @@ export function HomeScreen() {
     [router, searchQuery],
   )
   /* ritual bulanan (task 15): trigger tanggal 1–3 + target tersimpan.
-     Logikanya juga di hook; Home cuma memasang kartu & modalnya. */
-  const monthly = useMonthlyReview()
+     Logikanya juga di hook; Home cuma memasang kartu & modalnya.
+
+     ── KENAPA MENUNGGU GERBANG ONBOARDING ────────────────────────────────────
+     Gerbang onboarding masih memeriksa status saat halaman ini pertama hidup
+     (dan sengaja TIDAK menahan render). Kalau ritual bulanan langsung menyala,
+     user yang baru selesai bayar melihat popup "Bulan baru, lembaran baru"
+     sekejap sebelum dipindahkan ke `/app/onboarding` — kedipan yang terasa
+     seperti bug. Jadi overlay OTOMATIS (bulanan & perayaan) baru boleh muncul
+     setelah statusnya pasti `done`; pintu manual (kartu Target) tetap hidup
+     kapan saja. */
+  const onboardingStatus = useOnboardingGateStatus()
+  const overlaysAllowed = onboardingStatus === 'done'
+  const monthly = useMonthlyReview({ auto: overlaysAllowed })
   /* perayaan milestone (inventaris #k, task 16): streak 7/14/21/30 dari state
      mock `lib/data/milestones.ts`. Logikanya di hook — Home cuma memasang
      overlay & meneruskan pintu "Lihat perayaan" ke Plant Detail. */
@@ -177,7 +189,7 @@ export function HomeScreen() {
     () => milestoneStateFromRecords(recordedTransactions(snapshot), todayISO),
     [snapshot, todayISO],
   )
-  const celebration = useMilestoneCelebration(milestoneState)
+  const celebration = useMilestoneCelebration(milestoneState, { auto: overlaysAllowed })
 
   /* "Atur target nabung" di recap mingguan menyambung ke alur target yang SUDAH
      ada di app (modal Target bulanan yang dikelola `useMonthlyReview`). Recap
@@ -450,7 +462,10 @@ export function HomeScreen() {
                 bercahaya), BUKAN lebar kolomnya: kartu tetap 6/12 supaya barisnya
                 tidak menyisakan lubang. Di MOBILE (order-8). */}
             <div className="order-8 h-full lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-5">
-              <PlantWidget onReplayCelebration={celebration.replay} />
+              <PlantWidget
+                onReplayCelebration={celebration.replay}
+                canReplayCelebration={celebration.hasReplay}
+              />
             </div>
           </div>
         </div>

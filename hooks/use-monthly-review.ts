@@ -97,10 +97,15 @@ export function useMonthlyReview({
        `auto: false` (mis. /history) melewati pemeriksaan ini sepenuhnya: modalnya
        hanya boleh dibuka oleh aksi user di halaman itu. */
     if (auto && shouldShowMonthlyReview(state.closed ? key : undefined, iso)) setOpen(true)
-    /* sengaja jalan sekali saat mount: penanda hanya perlu dibaca sekali per
-       kunjungan halaman, dan `auto` milik konsumen tidak berubah saat runtime */
+    /* Efek ini dijalankan sekali saat mount, lalu SEKALI LAGI kalau `auto` baru
+       menyala (gerbang onboarding selesai memeriksa). Tanpa dependensi `auto`,
+       Home yang mount selagi status onboarding masih `checking` tidak akan
+       pernah memunculkan ritual bulanan setelah statusnya jelas — dan kalau
+       dipaksa memakai `auto` awal, popupnya berkedip sebelum user dipindahkan
+       ke onboarding. Membuka ulang aman: `open` yang sudah ditutup user
+       meninggalkan penanda `closed`, jadi bulan itu tidak ditagih dua kali. */
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [auto])
 
   /* Recap dihitung ulang setiap store uang berubah (hidrasi awal, catatan baru,
      edit, hapus) — KECUALI pemakai `recapOnDemand` yang modalnya masih tertutup:
