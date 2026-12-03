@@ -66,10 +66,10 @@ const EDITS = [
   ['components/catetind/referral-screen.tsx', 'Pencapaian Lo', 'Pencapaian Kamu'],
 
   /* ── Landing ───────────────────────────────────────────────────────────── */
-  ['lib/data/landing.ts', 'buat lo yang ', 'buat kamu yang '],
+  /* H1 hero DIBIARKAN memakai "lo" (permintaan pemilik produk), jadi aturan
+     "buat lo yang" → "buat kamu yang" sengaja tidak ada di sini. */
   ['lib/data/landing.ts', 'Lo terima beres', 'Kamu terima beres'],
   ['lib/data/landing.ts', 'tanpa di-judge', 'tanpa nyalahin'],
-  ['lib/data/landing.ts', 'Aplikasi catet keuangan buat lo yang males nyatet', 'Aplikasi catet keuangan buat kamu yang males nyatet'],
   ['lib/data/landing.ts', "'harus-paham-keuangan'", "'perlu-paham-keuangan'"],
   ['lib/data/landing.ts', 'Harus ngerti keuangan dulu ngga', 'Perlu ngerti keuangan dulu ngga'],
   ['lib/data/landing.ts', 'atau harus di-download?', 'atau perlu di-download?'],

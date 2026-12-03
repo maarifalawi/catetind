@@ -520,17 +520,20 @@ describe('LP_CONTACT — tiga field, WhatsApp utama + email fallback', () => {
 describe('LP_HERO — satu janji, CTA jujur, tanpa bukti sosial karangan', () => {
   it('headline memuat "catet keuangan", tanpa titik & tanpa latar highlight', () => {
     const headline = `${LP_HERO.headlineBefore}${LP_HERO.headlineEmphasis}${LP_HERO.headlineAfter}`
-    expect(headline).toBe('Aplikasi catet keuangan buat kamu yang males nyatet')
+    expect(headline).toBe('Aplikasi catet keuangan buat lo yang males nyatet')
     /* frasa kunci halaman utama — H1 satu-satunya di `/` */
     expect(headline).toContain('catet keuangan')
     expect(headline.endsWith('.')).toBe(false)
     expect(LP_HERO.headlineEmphasis).toBe('males')
-    /* subheadline WAJIB menyebut merek: H1 sengaja berisi frasa pencarian,
-       jadi ini satu-satunya tempat nama "CatetInd" muncul di atas lipatan. */
+    /* subheadline = kalimat kedua versi pemilik produk. Tanpa em-dash dan
+       tanpa penanda merek di depan; merek tetap dibawa judul/deskripsi meta,
+       JSON-LD, dan wordmark navbar. */
     expect(LP_HERO.subheadline).toBe(
-      'CatetInd catet pengeluaranmu dalam 4 detik: kirim voice note atau foto struk',
+      'Tinggal kirim voice note atau foto struk. 4 detik beres, langsung rapi sendiri.',
     )
-    expect(LP_HERO.subheadline).toContain('CatetInd')
+    expect(LP_HERO.subheadline).toContain('voice note atau foto struk')
+    expect(LP_HERO.subheadline).toContain('4 detik beres')
+    expect(LP_HERO.subheadline).not.toContain('—')
   })
 
   it('hero tanpa CTA: tombol "Cobain" dihapus, badge privasi + paket default harga', () => {
@@ -627,7 +630,7 @@ describe('LP_* — tidak ada sisa copy template Inggris / nama Makro', () => {
     expect(serialized).not.toContain(phrase)
   })
 
-  it('copy landing bebas em-dash, "lu", dan "lo" — menyapa dengan "kamu"', () => {
+  it('copy landing bebas em-dash dan "lu" — sapaan "lo" cuma di headline hero', () => {
     const copy = JSON.stringify({
       hero: LP_HERO,
       nav: LP_NAV,
@@ -639,8 +642,11 @@ describe('LP_* — tidak ada sisa copy template Inggris / nama Makro', () => {
     })
     expect(copy).not.toContain('—')
     expect(copy).not.toMatch(/\blu\b/i)
-    expect(copy).not.toMatch(/\blo\b/i)
+    /* "kamu" tetap sapaan default seluruh halaman. H1 hero sengaja memakai
+       "lo" sesuai permintaan pemilik produk, jadi satu-satunya pengecualian
+       dikunci di sini supaya "lo" tidak menyebar tanpa keputusan sadar. */
     expect(copy).toMatch(/\bkamu\b/i)
+    expect(LP_HERO.headlineBefore).toContain('buat lo yang ')
   })
 })
 

@@ -1433,18 +1433,24 @@ export const LP_HERO = {
      H1 WAJIB memuat frasa "catet keuangan" (SEO halaman utama): itulah satu
      satunya H1 di `/`, dan frasa itu yang dicari orang ("aplikasi catet
      keuangan"). Kalau headline diubah, jaga frasa tersebut tetap ada —
-     `lib/data/landing.test.ts` menguncinya. */
-  headlineBefore: 'Aplikasi catet keuangan buat kamu yang ',
+     `lib/data/landing.test.ts` menguncinya.
+
+     Sapaan "lo" (bukan "kamu") di H1 ini permintaan pemilik produk: bahasa
+     sehari-hari target pembaca justru yang bikin kalimatnya terasa ngobrol. */
+  headlineBefore: 'Aplikasi catet keuangan buat lo yang ',
   headlineEmphasis: 'males',
   headlineAfter: ' nyatet',
-  /* Subheadline memuat NAMA MEREK. Alasan SEO, bukan alasan desain: satu-
-     satunya H1 halaman ini sengaja berisi frasa pencarian ("aplikasi catet
-     keuangan"), jadi nama merek tidak muncul di H1. Kalau nama merek juga tidak
-     ada di subheadline, seluruh teks di atas lipatan tidak pernah menyebut
-     "CatetInd" — dan Google menilai halaman ini tidak membahas mereknya
-     sendiri. Kalimatnya tetap satu janji: 4 detik. */
+  /* Subheadline = kalimat kedua permintaan pemilik produk: satu tindakan
+     (kirim voice note / foto struk) lalu hasilnya (4 detik beres, rapi
+     sendiri). TANPA em-dash: tanda pisah diganti titik supaya kalimatnya
+     dibaca dua tarikan napas, bukan satu kalimat panjang. Sapaan "lo" di
+     headline & subheadline ini SENGAJA dipakai (permintaan pemilik produk);
+     sisa copy halaman tetap "kamu".
+
+     Nama merek tidak lagi dibawa subheadline. Merek tetap terbaca mesin lewat
+     judul/deskripsi meta, JSON-LD, dan wordmark navbar di atas lipatan. */
   subheadline:
-    'CatetInd catet pengeluaranmu dalam 4 detik: kirim voice note atau foto struk',
+    'Tinggal kirim voice note atau foto struk. 4 detik beres, langsung rapi sendiri.',
   /* aset visual hero (dekoratif → ringkasannya di `visualAlt`) */
   /* Desktop memakai GAMBARDEPAN; ponsel/tablet memakai phoneImage. Semua
      varian WebP dihasilkan `scripts/landing/make-landing-webp.mjs` (canvas

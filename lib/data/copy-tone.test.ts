@@ -40,9 +40,18 @@ function read(file: string): string {
   return stripComments(readFileSync(file, 'utf8'))
 }
 
+/* Satu pengecualian yang diputuskan pemilik produk: H1 landing memakai "lo"
+   ("Aplikasi catet keuangan buat lo yang males nyatet"). Kalimat itu dibuang
+   sebelum pemindaian supaya sapaan "lo" di tempat lain tetap ketahuan. */
+const APPROVED_LO_LINES = ['Aplikasi catet keuangan buat lo yang ']
+
+function readWithoutApprovedLines(file: string): string {
+  return APPROVED_LO_LINES.reduce((code, line) => code.split(line).join(''), read(file))
+}
+
 describe('nada copy tujuh area', () => {
   it.each(AREA_FILES)('%s bebas "gue/lo/lu/Anda"', (file) => {
-    const code = read(file)
+    const code = readWithoutApprovedLines(file)
     expect(code).not.toMatch(/\bgue\b/i)
     expect(code).not.toMatch(/\blo\b/i)
     expect(code).not.toMatch(/\blu\b/i)
