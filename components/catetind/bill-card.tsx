@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, Pencil, RotateCcw, Trash2, Wallet } from 'lucide-react'
+import { ArrowRight, Check, MoreHorizontal, Pencil, RotateCcw, Trash2, Wallet } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
   BILL_CARD_ACTION_COPY,
@@ -15,6 +15,7 @@ import {
   type BillStatus,
 } from '@/lib/data/bills'
 import { BillGlyph } from './bill-glyph'
+import { MenuOption, MenuPanel } from './menu-panel'
 
 /* ── Kartu tagihan: geser untuk aksi + stempel LUNAS ─────────────────────────
    - Geser KANAN → area sage 'Tandai Lunas' — membuka pemilih DOMPET (paket 51).
@@ -117,10 +118,35 @@ export function BillCard({
   const [dragging, setDragging] = useState(false)
   const startX = useRef<number | null>(null)
   const moved = useRef(false)
+  /* menu "⋯" — pintu aksi yang SELALU terlihat (tidak bergantung pada gestur).
+     Ini satu-satunya jalan menghapus tagihan LUNAS, karena geser kiri dulu
+     dimatikan untuk baris lunas. */
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLSpanElement>(null)
 
-  /* kartu lunas tidak bisa digeser lagi — hanya tagihan aktif yang punya aksi */
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    const onPointerDown = (event: MouseEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('mousedown', onPointerDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('mousedown', onPointerDown)
+    }
+  }, [menuOpen])
+
+  /* kartu lunas: geser KANAN (Tandai Lunas) memang tidak berlaku lagi, tetapi
+     geser KIRI ke Edit/Hapus tetap harus bisa — tagihan yang sudah dibayar pun
+     berhak dihapus. */
   const clamp = (value: number) =>
-    paid ? 0 : Math.max(-REVEAL_ACTIONS, Math.min(REVEAL_PAY, value))
+    paid
+      ? Math.max(-REVEAL_ACTIONS, Math.min(0, value))
+      : Math.max(-REVEAL_ACTIONS, Math.min(REVEAL_PAY, value))
 
   const onPointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
     startX.current = event.clientX
@@ -165,7 +191,7 @@ export function BillCard({
       transition={{ type: 'spring', stiffness: 340, damping: 34 }}
       className="scroll-mt-[180px] select-none"
     >
-      <div className="flex items-stretch gap-2">
+      <div className="flex items-stretch gap-1.5">
         {/* pembungkus kartu: area aksi tersingkap DIKLIP di sini supaya tingginya
             persis setinggi permukaan kartu. Tombol aksi tetap ada DI LUAR. */}
         <div className="relative min-h-[56px] min-w-0 flex-1 overflow-hidden rounded-xl">
@@ -191,40 +217,41 @@ export function BillCard({
             </button>
           )}
 
-          {/* aksi KANAN — amber Edit + terracotta Hapus, tersingkap saat geser KIRI */}
-          {!paid && (
-            <div
-              className="absolute inset-y-1 right-0 flex gap-1"
-              style={{ opacity: dx < 0 ? exposed : 0, pointerEvents: dx < -24 ? 'auto' : 'none' }}
+          {/* aksi KANAN — amber Edit + terracotta Hapus, tersingkap saat geser
+              KIRI. TIDAK lagi digerbang `!paid`: tagihan yang sudah dibayar juga
+              harus bisa diedit/dihapus (dulu tombol ini hilang total untuk baris
+              lunas, jadi satu-satunya jalan adalah "Bersihkan" massal). */}
+          <div
+            className="absolute inset-y-1 right-0 flex gap-1"
+            style={{ opacity: dx < 0 ? exposed : 0, pointerEvents: dx < -24 ? 'auto' : 'none' }}
+          >
+            <button
+              type="button"
+              aria-label={BILL_CARD_ACTION_COPY.editA11y(bill.name)}
+              data-catetind-bill-edit={bill.name}
+              onClick={() => {
+                setDx(0)
+                onEdit(bill)
+              }}
+              className="flex w-[82px] flex-col items-center justify-center gap-1 rounded-2xl bg-hud-amber text-forest focus-visible:z-20 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-forest/40"
             >
-              <button
-                type="button"
-                aria-label={BILL_CARD_ACTION_COPY.editA11y(bill.name)}
-                data-catetind-bill-edit={bill.name}
-                onClick={() => {
-                  setDx(0)
-                  onEdit(bill)
-                }}
-                className="flex w-[82px] flex-col items-center justify-center gap-1 rounded-2xl bg-hud-amber text-forest focus-visible:z-20 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-forest/40"
-              >
-                <Pencil className="size-4" strokeWidth={2.4} aria-hidden />
-                <span className="text-[11px] font-medium">{BILL_CARD_ACTION_COPY.edit}</span>
-              </button>
-              <button
-                type="button"
-                aria-label={BILL_CARD_ACTION_COPY.deleteA11y(bill.name)}
-                data-catetind-bill-delete={bill.name}
-                onClick={() => {
-                  setDx(0)
-                  onDelete(bill)
-                }}
-                className="flex w-[82px] flex-col items-center justify-center gap-1 rounded-2xl bg-hud-terracotta text-cream focus-visible:z-20 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-forest/40"
-              >
-                <Trash2 className="size-4" strokeWidth={2.4} aria-hidden />
-                <span className="text-[11px] font-medium">{BILL_CARD_ACTION_COPY.delete}</span>
-              </button>
-            </div>
-          )}
+              <Pencil className="size-4" strokeWidth={2.4} aria-hidden />
+              <span className="text-[11px] font-medium">{BILL_CARD_ACTION_COPY.edit}</span>
+            </button>
+            <button
+              type="button"
+              aria-label={BILL_CARD_ACTION_COPY.deleteA11y(bill.name)}
+              data-catetind-bill-delete={bill.name}
+              onClick={() => {
+                setDx(0)
+                onDelete(bill)
+              }}
+              className="flex w-[82px] flex-col items-center justify-center gap-1 rounded-2xl bg-hud-terracotta text-cream focus-visible:z-20 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-forest/40"
+            >
+              <Trash2 className="size-4" strokeWidth={2.4} aria-hidden />
+              <span className="text-[11px] font-medium">{BILL_CARD_ACTION_COPY.delete}</span>
+            </button>
+          </div>
 
           {/* permukaan kartu — inilah yang digeser & ditempeli stempel LUNAS */}
           <button
@@ -332,6 +359,62 @@ export function BillCard({
             <RotateCcw className="size-3.5" strokeWidth={2.4} aria-hidden />
           </button>
         )}
+        {/* AKSI "⋯" — SELALU TERLIHAT, TIDAK BERGANTUNG PADA GESTUR ──────────
+            Ini pintu resmi Edit/Hapus untuk SEMUA tagihan, termasuk yang sudah
+            lunas (geser kiri dulu dimatikan untuk baris lunas, jadi tagihan
+            lunas mustahil dihapus satu per satu). Panel-nya `MenuPanel` yang
+            sama dengan menu "⋯" di halaman lain, memakai `role="menu"`, target
+            sentuh 48px, dan nada `danger` untuk Hapus. */}
+        <span className="relative shrink-0 self-center" ref={menuRef}>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            aria-label={BILL_CARD_ACTION_COPY.moreA11y(bill.name)}
+            title={BILL_CARD_ACTION_COPY.more}
+            data-catetind-bill-menu={bill.name}
+            /* visual 28px (hemat lebar, baris tagihan sudah padat) tetapi area
+               sentuh diperluas `after:-inset-1.5` → 40px, pola yang sama dengan
+               tombol "Batal lunas" di sampingnya. */
+            className="relative flex size-7 items-center justify-center rounded-full text-forest-muted transition-colors after:absolute after:-inset-1.5 after:content-[''] hover:bg-sage/60 hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30 active:scale-95"
+          >
+            <MoreHorizontal className="size-4" strokeWidth={2.4} aria-hidden />
+          </button>
+          {menuOpen && (
+            <div className="absolute right-0 top-full z-30 mt-1.5">
+              <MenuPanel
+                role="menu"
+                label={BILL_CARD_ACTION_COPY.menuLabel}
+                className="w-[15rem]"
+              >
+                <MenuOption
+                  icon={Pencil}
+                  label={BILL_CARD_ACTION_COPY.edit}
+                  helper={BILL_CARD_ACTION_COPY.editHelper}
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    setDx(0)
+                    onEdit(bill)
+                  }}
+                />
+                <MenuOption
+                  icon={Trash2}
+                  label={BILL_CARD_ACTION_COPY.delete}
+                  helper={BILL_CARD_ACTION_COPY.deleteHelper}
+                  tone="danger"
+                  role="menuitem"
+                  onClick={() => {
+                    setMenuOpen(false)
+                    setDx(0)
+                    onDelete(bill)
+                  }}
+                />
+              </MenuPanel>
+            </div>
+          )}
+        </span>
       </div>
     </motion.li>
   )

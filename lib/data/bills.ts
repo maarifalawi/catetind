@@ -717,6 +717,18 @@ export const BILL_CARD_ACTION_COPY = {
   editA11y: (name: string) => `Edit ${name}`,
   delete: 'Hapus',
   deleteA11y: (name: string) => `Hapus ${name}`,
+  /* ── MENU "⋯" YANG SELALU TERLIHAT ──────────────────────────────────────────
+     KELUHAN YANG DITUTUP: hapus tagihan hanya hidup di balik geser KIRI, dan
+     geser itu dimatikan untuk baris LUNAS. Akibatnya tagihan yang sudah
+     dibayar tidak bisa dihapus satu per satu sama sekali (hanya lewat tombol
+     "Bersihkan" untuk semua baris lunas), dan di desktop tidak ada afordans
+     apa pun selain drag. Menu ini memberi pintu yang terlihat, bisa dijangkau
+     keyboard, dan berlaku untuk lunas maupun belum lunas. */
+  more: 'Aksi lain',
+  moreA11y: (name: string) => `Aksi lain untuk ${name}`,
+  menuLabel: 'Aksi tagihan',
+  editHelper: 'Betulkan isi tagihan',
+  deleteHelper: 'Bisa di-Undo 5 detik',
   /** penanda di baris meta untuk tagihan contoh yang stempelnya tidak punya baris kas */
   paidSeedNote: 'Lunas contoh (tanpa catatan dompet)',
 } as const
