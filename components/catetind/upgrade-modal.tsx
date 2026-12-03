@@ -1,8 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, Check, Lock } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { ArrowRight, Check, Lock, X } from 'lucide-react'
 import { useBodyScrollLock } from '@/hooks/use-body-scroll-lock'
 import {
   CAPABILITY_LABEL,
@@ -57,6 +56,24 @@ export function UpgradeModal({
     : []
 
   return (
+    /* ── KERANGKA PANEL: KEPALA TETAP → BADAN GULIR → (isi) ────────────────────
+       KELUHAN YANG DITUTUP: di HP isi panel ini lebih tinggi dari layar, tetapi
+       yang dijadikan wadah gulir adalah SELURUH panel — tanpa `min-h-0`, tanpa
+       `overscroll-contain`, dan tanpa `data-lenis-prevent`. Akibatnya daftar
+       paket & catatan "masih terkunci" terpotong di bawah dan tombol
+       "Nanti aja" tidak pernah bisa dijangkau.
+
+       Sekarang polanya SAMA dengan sheet lain yang sudah terbukti jalan di HP
+       (`budget-sheet.tsx`, `joint-invite-flow.tsx`):
+         · panel = flex-col dengan `max-h`, TIDAK menggulir sendiri;
+         · kepala (judul + tombol tutup) `shrink-0` — selalu terlihat, jadi user
+           bisa keluar tanpa harus menggulir ke bawah dulu;
+         · BADAN = `min-h-0 flex-1 overflow-y-auto overscroll-contain
+           touch-pan-y` + `data-lenis-prevent` supaya gestur gulir di dalamnya
+           tidak dirampas smooth-scroll halaman.
+
+       Backdrop sengaja `-z-10`: ia tetap tombol tutup yang jujur, tapi tidak
+       lagi berada DI ATAS panel sehingga tidak mungkin menyerobot gestur. */
     <div
       role="dialog"
       aria-modal="true"
@@ -68,113 +85,124 @@ export function UpgradeModal({
         type="button"
         aria-label={UPGRADE_COPY.closeLabel}
         onClick={onClose}
-        className="absolute inset-0 cursor-default"
+        className="absolute inset-0 -z-10 cursor-default"
       />
 
-      <div
-        className={cn(
-          'relative w-full max-w-[520px] rounded-t-[1.75rem] bg-canvas p-5 ring-1 ring-soil/12 sm:rounded-[1.75rem]',
-          'max-h-[88dvh] overflow-y-auto',
-        )}
-      >
-        <h2 className="font-display text-xl font-semibold tracking-tight text-forest">
-          {plan ? UPGRADE_COPY.title : UPGRADE_COPY.noPurchaseTitle}
-        </h2>
-        {/* Catatan kecil hanya muncul saat user belum punya paket aktif. Untuk
-            user yang sudah punya paket, panel cukup menampilkan judul + daftar
-            fitur — tanpa paragraf pengantar yang mengulang informasi. */}
-        {!plan && (
-          <p className="mt-2 text-[14px] leading-relaxed text-forest-muted">
-            {UPGRADE_COPY.noPurchaseBody}
-          </p>
-        )}
+      <div className="relative flex max-h-[92dvh] w-full max-w-[520px] flex-col overflow-hidden rounded-t-[1.75rem] bg-canvas ring-1 ring-soil/12 sm:max-h-[88dvh] sm:rounded-[1.75rem]">
+        <div className="flex shrink-0 items-start justify-between gap-3 px-5 pt-5">
+          <h2 className="font-display text-xl font-semibold tracking-tight text-forest">
+            {plan ? UPGRADE_COPY.title : UPGRADE_COPY.noPurchaseTitle}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={UPGRADE_COPY.closeLabel}
+            className="-mr-1.5 -mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full text-forest-muted ring-1 ring-soil/12 transition-colors hover:bg-sage/60 hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/25"
+          >
+            <X className="size-4" strokeWidth={2.4} aria-hidden />
+          </button>
+        </div>
 
-        {reason && (
-          <p className="mt-3 flex items-start gap-2 rounded-2xl bg-hud-amber/20 px-3.5 py-2.5 text-[13px] font-medium leading-relaxed text-forest ring-1 ring-hud-amber/30">
-            <Lock className="mt-0.5 size-3.5 shrink-0" strokeWidth={2.4} aria-hidden />
-            {reason}
-          </p>
-        )}
-
-        {plan && (
-          <p className="mt-3 flex items-center gap-2 rounded-2xl bg-sage/50 px-3.5 py-2.5 text-[13px] text-forest ring-1 ring-soil/10">
-            Paketmu sekarang: <b className="font-medium">{plan.name}</b>
-          </p>
-        )}
-
-        {/* ── NILAI YANG DIDAPAT, BUKAN CUMA HARGA (paket 100) ──────────────
-            Dulu modal ini hanya menampilkan baris paket + nominal. User yang
-            merasa "cukup" tidak punya alasan untuk menekan tombol. Sekarang
-            daftar kemampuan yang BARU terbuka diturunkan dari matriks
-            `PLAN_CAPABILITIES` — bukan copy kedua. */}
-        {plan && hero && heroFeatures.length > 0 && (
-          <section className="mt-4 rounded-2xl bg-cream p-4 ring-1 ring-soil/12">
-            <p className="text-[13.5px] font-medium text-forest">
-              Yang kamu dapat di {hero.name}
+        <div
+          data-lenis-prevent
+          className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+        >
+          {/* Catatan kecil hanya muncul saat user belum punya paket aktif. Untuk
+              user yang sudah punya paket, panel cukup menampilkan judul + daftar
+              fitur — tanpa paragraf pengantar yang mengulang informasi. */}
+          {!plan && (
+            <p className="mt-2 text-[14px] leading-relaxed text-forest-muted">
+              {UPGRADE_COPY.noPurchaseBody}
             </p>
-            <ul className="mt-2 grid gap-1.5">
-              {heroFeatures.map((feature) => (
-                <li
-                  key={feature}
-                  className="flex items-start gap-2 text-[13px] leading-relaxed text-forest-soft"
-                >
-                  <Check
-                    className="mt-0.5 size-3.5 shrink-0 text-forest"
-                    strokeWidth={2.8}
-                    aria-hidden
-                  />
-                  {feature}
-                </li>
+          )}
+
+          {reason && (
+            <p className="mt-3 flex items-start gap-2 rounded-2xl bg-hud-amber/20 px-3.5 py-2.5 text-[13px] font-medium leading-relaxed text-forest ring-1 ring-hud-amber/30">
+              <Lock className="mt-0.5 size-3.5 shrink-0" strokeWidth={2.4} aria-hidden />
+              {reason}
+            </p>
+          )}
+
+          {plan && (
+            <p className="mt-3 flex items-center gap-2 rounded-2xl bg-sage/50 px-3.5 py-2.5 text-[13px] text-forest ring-1 ring-soil/10">
+              Paketmu sekarang: <b className="font-medium">{plan.name}</b>
+            </p>
+          )}
+
+          {/* ── NILAI YANG DIDAPAT, BUKAN CUMA HARGA (paket 100) ──────────────
+              Dulu modal ini hanya menampilkan baris paket + nominal. User yang
+              merasa "cukup" tidak punya alasan untuk menekan tombol. Sekarang
+              daftar kemampuan yang BARU terbuka diturunkan dari matriks
+              `PLAN_CAPABILITIES` — bukan copy kedua. */}
+          {plan && hero && heroFeatures.length > 0 && (
+            <section className="mt-4 rounded-2xl bg-cream p-4 ring-1 ring-soil/12">
+              <p className="text-[13.5px] font-medium text-forest">
+                Yang kamu dapat di {hero.name}
+              </p>
+              <ul className="mt-2 grid gap-1.5">
+                {heroFeatures.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-start gap-2 text-[13px] leading-relaxed text-forest-soft"
+                  >
+                    <Check
+                      className="mt-0.5 size-3.5 shrink-0 text-forest"
+                      strokeWidth={2.8}
+                      aria-hidden
+                    />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              {stillLocked.length > 0 && (
+                <p className="mt-2.5 flex items-start gap-1.5 border-t border-soil/10 pt-2.5 text-[12px] leading-relaxed text-forest-muted">
+                  <Lock className="mt-0.5 size-3 shrink-0" strokeWidth={2.6} aria-hidden />
+                  Masih terkunci setelah upgrade ini: {stillLocked.join(', ')}.
+                </p>
+              )}
+            </section>
+          )}
+
+          {!plan && (
+            <Link
+              href={CHECKOUT_PATH}
+              className="mt-5 flex h-13 w-full items-center justify-between gap-3 rounded-full bg-forest px-6 text-cream transition-colors hover:bg-forest-soft"
+            >
+              <span className="text-[15.5px] font-medium">{UPGRADE_COPY.ctaLabel}</span>
+              <ArrowRight className="size-4" strokeWidth={2.4} aria-hidden />
+            </Link>
+          )}
+
+          {plan && hero === null && (
+            <div className="mt-5 rounded-2xl bg-sage/40 p-4 ring-1 ring-soil/10">
+              <p className="text-[14px] font-medium text-forest">{UPGRADE_COPY.topTierTitle}</p>
+              <p className="mt-1 text-[13px] leading-relaxed text-forest-muted">
+                {UPGRADE_COPY.topTierBody}
+              </p>
+            </div>
+          )}
+
+          {plan && targets.length > 0 && (
+            <ul className="mt-5 flex flex-col gap-2.5">
+              {targets.map((target) => (
+                <UpgradeTargetRow
+                  key={target.id}
+                  target={target}
+                  ownedPlanId={planId}
+                  ownedIsLifetime={isLifetime}
+                />
               ))}
             </ul>
-            {stillLocked.length > 0 && (
-              <p className="mt-2.5 flex items-start gap-1.5 border-t border-soil/10 pt-2.5 text-[12px] leading-relaxed text-forest-muted">
-                <Lock className="mt-0.5 size-3 shrink-0" strokeWidth={2.6} aria-hidden />
-                Masih terkunci setelah upgrade ini: {stillLocked.join(', ')}.
-              </p>
-            )}
-          </section>
-        )}
+          )}
 
-        {!plan && (
-          <Link
-            href={CHECKOUT_PATH}
-            className="mt-5 flex h-13 w-full items-center justify-between gap-3 rounded-full bg-forest px-6 text-cream transition-colors hover:bg-forest-soft"
-          >
-            <span className="text-[15.5px] font-medium">{UPGRADE_COPY.ctaLabel}</span>
-            <ArrowRight className="size-4" strokeWidth={2.4} aria-hidden />
-          </Link>
-        )}
-
-        {plan && hero === null && (
-          <div className="mt-5 rounded-2xl bg-sage/40 p-4 ring-1 ring-soil/10">
-            <p className="text-[14px] font-medium text-forest">{UPGRADE_COPY.topTierTitle}</p>
-            <p className="mt-1 text-[13px] leading-relaxed text-forest-muted">
-              {UPGRADE_COPY.topTierBody}
-            </p>
-          </div>
-        )}
-
-        {plan && targets.length > 0 && (
-          <ul className="mt-5 flex flex-col gap-2.5">
-            {targets.map((target) => (
-              <UpgradeTargetRow
-                key={target.id}
-                target={target}
-                ownedPlanId={planId}
-                ownedIsLifetime={isLifetime}
-              />
-            ))}
-          </ul>
-        )}
-
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-4 w-full rounded-full px-4 py-2.5 text-[14px] font-medium text-forest-muted transition-colors hover:bg-sage/50"
-        >
-          {UPGRADE_COPY.laterLabel}
-        </button>
+            <button
+              type="button"
+              onClick={onClose}
+              className="mt-4 w-full rounded-full px-4 py-2.5 text-[14px] font-medium text-forest-muted transition-colors hover:bg-sage/50"
+            >
+              {UPGRADE_COPY.laterLabel}
+            </button>
+        </div>
       </div>
     </div>
   )

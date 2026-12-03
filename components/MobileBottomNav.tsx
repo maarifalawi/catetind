@@ -20,6 +20,7 @@ import {
   type NavItem,
 } from '@/lib/navigation'
 import { useSubscriptionGate } from '@/components/catetind/subscription-gate-provider'
+import { useUpgradeGate } from '@/components/catetind/upgrade-gate-provider'
 import { TransactionBottomSheet } from '@/components/dashboard/transaction-bottom-sheet'
 import { TransferFlow } from '@/components/catetind/transfer-flow'
 import { NavLockBadge } from '@/components/catetind/nav-lock-badge'
@@ -148,6 +149,13 @@ export function MobileBottomNav() {
   /* paket belum aktif → FAB ini satu-satunya pintu input dari bottom nav, jadi
      ia yang dikunci. Membaca data, pindah halaman, & menu "Lainnya" tetap jalan. */
   const { inputLocked, lockedPageCapability } = useSubscriptionGate()
+  /* ── PAYWALL TERBUKA = NAV TIDAK AKTIF (keluhan pemilik produk) ────────────
+     Nav ini `fixed` di atas SEMUA halaman, jadi tanpa penjaga ia tetap terlihat
+     di bawah panel upgrade (dan, karena backdrop panel adalah tombol tutup,
+     menyentuhnya justru menutup paywall — terbaca sebagai "nav masih aktif").
+     Selama popup upgrade terbuka, nav (termasuk FAB) tidak dirender sama sekali:
+     satu-satunya hal yang bisa ditekan di layar itu adalah isi panel. */
+  const { isOpen: upgradeOpen } = useUpgradeGate()
   /* NAV SATU TINGGI, SATU BENTUK, DI SEMUA HALAMAN (revisi pemilik produk).
      Sebelumnya (paket 75) nav ini MENYUSUT saat digulir ke bawah (h-16 → h-14,
      ikon 22px → 18px). Di halaman panjang seperti `/wallet` efeknya terasa
@@ -183,6 +191,8 @@ export function MobileBottomNav() {
      komponen. */
 
   if (isFocusRoute) return null
+  /* paywall/popup upgrade menutupi layar → nav tidak ikut menempel di bawahnya */
+  if (upgradeOpen) return null
 
   return (
     <>

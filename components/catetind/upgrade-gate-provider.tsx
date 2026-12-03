@@ -43,6 +43,16 @@ interface UpgradeGateValue {
    * (pemanggil WAJIB `preventDefault()`). Selain itu `false` → navigasi normal.
    */
   openUpgradeForPage: (href: string) => boolean
+  /**
+   * true = popup upgrade sedang terbuka.
+   *
+   * Dipakai lapisan chrome global (bottom nav & FAB) untuk MENYEMBUNYIKAN diri.
+   * Sebelum ini nav bawah tetap `fixed` di balik backdrop: terlihat "nyangkut"
+   * di bawah panel dan — karena backdrop adalah tombol tutup — menyentuhnya
+   * justru menutup paywall. Selama paywall terbuka, nav memang tidak boleh
+   * aktif (keluhan pemilik produk).
+   */
+  isOpen: boolean
 }
 
 const UpgradeGateContext = createContext<UpgradeGateValue | null>(null)
@@ -77,8 +87,8 @@ export function UpgradeGateProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo<UpgradeGateValue>(
-    () => ({ openUpgrade, openUpgradeForPage }),
-    [openUpgrade, openUpgradeForPage],
+    () => ({ openUpgrade, openUpgradeForPage, isOpen: request !== null }),
+    [openUpgrade, openUpgradeForPage, request],
   )
 
   /* ── SATU PINTU UNTUK SEMUA TAUTAN INTERNAL ─────────────────────────────────
