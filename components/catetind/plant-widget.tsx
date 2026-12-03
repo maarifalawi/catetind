@@ -35,10 +35,13 @@ import { stageBandProgress, stageFromPercent } from './my-goals-card'
  *  puzzle) tetap bekerja normal karena state itu ada DI DALAM komponen ini. */
 export const PlantWidget = memo(function PlantWidget({
   onReplayCelebration,
+  canReplayCelebration = true,
 }: {
   /** pintu "Lihat perayaan" di Plant Detail — perayaan otomatis memang hanya
    *  muncul sekali (inventaris #k), jadi meninjau ulang butuh jalan yang wajar */
   onReplayCelebration?: () => void
+  /** false = belum ada perayaan untuk diputar (detail menjelaskan, bukan diam) */
+  canReplayCelebration?: boolean
 }) {
   const [detailOpen, setDetailOpen] = useState(false)
   /* paket belum aktif → papan puzzle masuk mode "menunggu" (inventaris state VI · PRD 4542).
@@ -94,13 +97,15 @@ export const PlantWidget = memo(function PlantWidget({
         aria-label="Puzzle kamu"
         className={cn(
           'relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-cream p-6 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] ring-1 ring-soil/12',
-          fullBloom && 'min-h-[400px] lg:min-h-[460px]',
         )}
       >
-        {/* PUZZLE LENGKAP (tahap 4): papan jadi LATAR PENUH kartu — satu bidang
-            bercahaya, bukan ikon kecil di tengah. Kartunya sendiri tetap 6/12
-            (sepasang dengan Tabungan Impian); yang berubah hanya bentuk di
-            dalamnya. Konten di atasnya dipaku `relative z-10` supaya terbaca. */}
+        {/* PUZZLE LENGKAP (tahap 4): kartunya diberi cahaya — hangat dari atas,
+            mint dari bawah — TANPA lagi memasang papan sebagai poster latar.
+            Dulu di sini ada `PlantIllustration` raksasa (`absolute h-[120%]`)
+            karena ilustrasinya masih berupa siluet tanaman yang bisa dipotong
+            tepi kartu. Papan puzzle tidak boleh diperlakukan begitu: kepingan
+            yang terpotong tepi kartu terbaca seperti gambar rusak. Papannya
+            sekarang digambar SEKALI, di dalam area tap, ukuran wajar. */}
         {fullBloom && (
           <>
             {/* langit lembut + dua glow: hangat dari atas, mint dari bawah */}
@@ -115,20 +120,6 @@ export const PlantWidget = memo(function PlantWidget({
             <span
               aria-hidden
               className="pointer-events-none absolute -bottom-12 left-1/2 h-56 w-72 -translate-x-1/2 rounded-full bg-mint/30 blur-3xl"
-            />
-            <PlantIllustration
-              stage={4}
-              progress={100}
-              className="pointer-events-none absolute -bottom-8 left-1/2 h-[120%] w-auto max-w-none -translate-x-1/2 opacity-95 lg:h-[128%]"
-            />
-            {/* scrim atas & bawah supaya teks header + kaki kartu tetap terbaca */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-cream via-cream/70 to-transparent"
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cream/70 to-transparent"
             />
           </>
         )}
@@ -179,20 +170,16 @@ export const PlantWidget = memo(function PlantWidget({
           onClick={() => setDetailOpen(true)}
           aria-label={sleeping ? PLANT_SLEEP_COPY.detailHint : 'Lihat detail puzzle'}
           className={cn(
-            'group relative mt-3 flex flex-1 flex-col items-center rounded-2xl px-3 pt-3 pb-4 ring-1 transition-all duration-300',
-            fullBloom
-              ? /* puzzle lengkap: tombol jadi lapisan bening di atas latar full-bleed */
-                'z-10 justify-end bg-transparent ring-transparent'
-              : sleeping
-                ? 'justify-center bg-gradient-to-b from-soil/[0.06] via-cream to-cream ring-soil/8'
-                : 'justify-center bg-gradient-to-b from-sage/50 via-cream to-cream ring-soil/8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] hover:from-sage/70 hover:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.12)]',
+            'group relative z-10 mt-3 flex flex-1 flex-col items-center justify-center rounded-2xl px-3 pt-3 pb-4 ring-1 transition-all duration-300',
+            sleeping
+              ? 'bg-gradient-to-b from-soil/[0.06] via-cream to-cream ring-soil/8'
+              : 'bg-gradient-to-b from-sage/50 via-cream to-cream ring-soil/8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] hover:from-sage/70 hover:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.12)]',
           )}
         >
-          {/* glow + ilustrasi HANYA saat BELUM lengkap: saat puzzle lengkap
-              ilustrasinya sudah jadi latar kartu, jadi jangan digambar dua kali
-              di dalam tombol */}
-          {!fullBloom && (
-            <>
+          {/* papan + glow SELALU digambar di sini — juga saat tahap 4. Satu-
+              satunya tempat papan muncul, jadi tidak ada poster latar kedua yang
+              kepingannya terpotong tepi kartu. */}
+          <>
               {/* glow mint lembut di belakang papan — dimatikan saat menunggu
                   supaya tidak ada kesan "siap" yang menyesatkan */}
               {!sleeping && (
@@ -219,8 +206,7 @@ export const PlantWidget = memo(function PlantWidget({
                   !sleeping && 'transition-transform duration-300 group-hover:scale-[1.02]',
                 )}
               />
-            </>
-          )}
+          </>
                     <span className="mt-4 text-[12px] font-medium text-forest-muted transition-colors group-hover:text-forest">
             {sleeping ? PLANT_SLEEP_COPY.detailHint : 'Tap untuk lihat detail'}
           </span>
@@ -270,6 +256,7 @@ export const PlantWidget = memo(function PlantWidget({
         onClose={() => setDetailOpen(false)}
         plant={{ stage, hp, activeDays, wilted }}
         onReplay={onReplayCelebration}
+        canReplay={canReplayCelebration}
       />
     </>
   )

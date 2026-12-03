@@ -373,6 +373,17 @@ export const CELEBRATION_COPY = {
   /** pintu meninjau ulang di Plant Detail (inventaris #j) */
   replayLabel: 'Lihat perayaan',
   replayHint: 'Putar ulang momen perayaan terakhirmu',
+  /**
+   * Kalimat JUJUR saat belum ada perayaan yang bisa diputar.
+   *
+   * Tombol "Lihat perayaan" dulu selalu dirender — juga untuk akun yang belum
+   * punya satu pun milestone (streak < 7 hari, tahap < 3, target belum lunas).
+   * Menekannya memang tidak melakukan apa pun karena `bestMilestone()` bernilai
+   * `null`, dan itu terbaca sebagai tombol rusak. Sekarang tombolnya hanya
+   * muncul kalau ada isi; kalau tidak, pintunya menjelaskan dirinya.
+   */
+  replayEmpty:
+    'Belum ada momen buat dirayakan. Catat 7 hari berturut-turut atau penuhi satu target celengan — nanti pintu ini hidup sendiri.',
   closeBackdropLabel: 'Tutup perayaan',
   /** caption tahap puzzle di bawah ilustrasi */
   stageCaption: (stageName: string) => `Puzzle-mu, ${stageName}`,

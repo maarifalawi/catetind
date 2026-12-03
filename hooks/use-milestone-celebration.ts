@@ -95,5 +95,18 @@ export function useMilestoneCelebration(
    */
   const replay = useCallback(() => setMilestone(bestMilestone(state)), [state])
 
-  return { milestone, open: milestone !== null, ready, dismiss, replay }
+  /**
+   * true = ada perayaan yang benar-benar bisa diputar ulang untuk state ini.
+   *
+   * Dipakai Plant Detail untuk memutuskan apakah tombol "Lihat perayaan"
+   * dirender. Menampilkannya tanpa isi membuat tombol terasa mati (keluhan
+   * pemilik produk), padahal perilakunya sudah benar: `bestMilestone()` `null`
+   * berarti belum ada pencapaian nyata yang layak dirayakan.
+   *
+   * Dihitung langsung (bukan `useMemo`) karena murah — paling banyak tiga objek
+   * kecil — dan `state` selalu berupa objek stabil dari pemanggil.
+   */
+  const hasReplay = bestMilestone(state) !== null
+
+  return { milestone, open: milestone !== null, ready, dismiss, replay, hasReplay }
 }

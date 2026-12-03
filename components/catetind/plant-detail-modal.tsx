@@ -30,12 +30,22 @@ export function PlantDetailModal({
   onClose,
   plant,
   onReplay,
+  canReplay = true,
 }: {
   open: boolean
   onClose: () => void
   plant: PlantState
   /** buka lagi overlay perayaan terakhir; kosong = tombolnya tidak dirender */
   onReplay?: () => void
+  /**
+   * false = belum ada perayaan yang bisa diputar untuk state ini.
+   *
+   * WAJIB dibedakan dari "tidak ada `onReplay`": dulu tombolnya selalu muncul
+   * dan menekannya tidak melakukan apa pun (karena `bestMilestone()` = `null`),
+   * sehingga terasa seperti tombol rusak. Sekarang tombol hanya muncul kalau
+   * ada isi; kalau tidak, pintunya menjelaskan dirinya dengan jujur.
+   */
+  canReplay?: boolean
 }) {
 
   if (!open) return null
@@ -135,8 +145,10 @@ export function PlantDetailModal({
         </div>
 
         {/* pintu meninjau ulang perayaan (inventaris #k) — bukan aksi utama,
-            jadi gayanya sekunder; hanya muncul kalau pemanggil menyediakannya */}
-        {onReplay && (
+            jadi gayanya sekunder; hanya muncul kalau pemanggil menyediakannya
+            DAN memang ada perayaan yang layak diputar. Kalau belum ada, jangan
+            gambar tombol yang diam: jelaskan keadaannya. */}
+        {onReplay && canReplay && (
           <button
             type="button"
             onClick={onReplay}
@@ -145,6 +157,11 @@ export function PlantDetailModal({
           >
             {CELEBRATION_COPY.replayLabel}
           </button>
+        )}
+        {onReplay && !canReplay && (
+          <p className="mt-3 rounded-2xl bg-sage/40 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-forest-muted ring-1 ring-soil/10">
+            {CELEBRATION_COPY.replayEmpty}
+          </p>
         )}
       </div>
     </div>
