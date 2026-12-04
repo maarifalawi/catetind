@@ -9,6 +9,11 @@ import {
 import { TransferFlow } from '@/components/catetind/transfer-flow'
 import { useMoneyContext } from '@/components/catetind/money-context-provider'
 import { usePrivacy } from '@/components/catetind/privacy-provider'
+import { useIsBottomSheet } from '@/hooks/use-sheet-drag'
+import {
+  useSheetBackgroundIsolation,
+  useSheetViewportCage,
+} from '@/hooks/use-sheet-viewport-cage'
 import { defaultWalletNameFor } from '@/lib/money/store'
 import { useTransactionSubmit } from '@/hooks/use-transaction-submit'
 
@@ -78,6 +83,24 @@ export function TransactionBottomSheet({
   const { masked } = usePrivacy()
   const submit = useTransactionSubmit(walletName ?? defaultWalletNameFor(context), masked)
 
+  /* ── KEYBOARD VIRTUAL × BOTTOM SHEET (keluhan pemilik produk, 4 Des 2026) ───
+     Shell ini dulu satu-satunya sheet di app yang TIDAK memakai kandang visual
+     viewport — akibatnya di iOS Safari (layout viewport tidak menyusut saat
+     keyboard naik) dasarnya tertinggal di belakang keyboard: Kategori, Sumber
+     Dompet, dan tombol Catat tidak pernah bisa dilihat sekaligus, dan di
+     Android baris Catat terpotong tepi layar.
+
+     Sekarang perilakunya sama dengan `budget-sheet.tsx`:
+       · `useSheetViewportCage` menyematkan sheet ke ruang yang BENAR-BENAR
+         terlihat (event `resize` + `scroll` milik `window.visualViewport`);
+       · `useSheetBackgroundIsolation` membekukan latar (overflow hidden + inert)
+         supaya elemen fixed/sticky dashboard tidak ikut bergeser/terbocor;
+       · `repositionInputs={false}` mematikan hitungan keyboard bawaan Vaul yang
+         menulis tinggi/`bottom` relatif ke layout viewport. */
+  const isBottomSheet = useIsBottomSheet()
+  const cageRef = useSheetViewportCage(open && isBottomSheet)
+  useSheetBackgroundIsolation(open)
+
   /* Pintu "Pindah Dana" dari engine (paket 70): tutup sheet ini DULU, baru buka
      alur pindah dana yang sebenarnya — lihat `TRANSFER_HANDOFF_MS` di atas. */
   const [transferOpen, setTransferOpen] = useState(false)
@@ -95,7 +118,13 @@ export function TransactionBottomSheet({
 
   return (
     <>
-      <Drawer.Root open={open} onOpenChange={setOpen} autoFocus={false}>
+      <Drawer.Root
+        open={open}
+        onOpenChange={setOpen}
+        autoFocus={false}
+        /* keyboard virtual ditangani kandang di bawah — bukan oleh Vaul */
+        repositionInputs={false}
+      >
         <Drawer.Trigger asChild>{trigger}</Drawer.Trigger>
 
         <Drawer.Portal>
@@ -110,10 +139,22 @@ export function TransactionBottomSheet({
           className="fixed inset-0 z-[70] bg-ink/60"
         />
 
+        {/* KANDANG VISUAL VIEWPORT — `top` & tingginya diisi dari
+            `window.visualViewport` (event `resize` + `scroll`); gaya
+            `position`/`transform` ada di app/globals.css
+            (`[data-catetind-sheet-cage]`). Karena kandang punya `transform`, sheet
+            `fixed` di dalamnya berhenti di dasar KANDANG — bukan di dasar layout
+            viewport yang tidak ikut menyusut di iOS. */}
+        <div ref={cageRef} data-catetind-sheet-cage="true">
         <Drawer.Content
           data-catetind-sheet="true"
           aria-label="Catat transaksi"
-          className="fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-[94dvh] w-full max-w-md flex-col rounded-t-[2rem] bg-cream shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.55)] outline-none"
+          /* `max-h-full` (bukan `94dvh`): satu-satunya batas tinggi yang benar
+             adalah KANDANG di bawah — tingginya = ruang yang benar-benar terlihat.
+             `dvh` statis di iOS, jadi ia tidak pernah tahu keyboard sudah naik.
+             `overflow-hidden` wajib supaya isi tidak pernah meluber keluar kotak
+             sheet (itu penyebab tombol "kepotong setengah" di Android). */
+          className="pointer-events-auto fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-full w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-cream shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.55)] outline-none"
         >
           {/* drag handle khas Vaul — nuansa warm white */}
           <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-ink/10" />
@@ -125,8 +166,15 @@ export function TransactionBottomSheet({
           </Drawer.Description>
 
           <div
+            data-catetind-sheet-body="true"
             data-lenis-prevent
-            className="overflow-y-auto px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+            /* BADAN GULIR — satu-satunya bagian yang boleh menyusut & menggulir.
+               `min-h-0 flex-1` wajib: tanpa itu flex item menolak mengecil di
+               bawah tinggi kontennya (Safari), sehingga isinya meluber dan
+               terpotong. `data-catetind-sheet-body` dipakai `revealFieldInSheet`
+               untuk menggeser field yang sedang fokus, tanpa pernah menggeser
+               window (menggeser window = menggeser visual viewport di iOS). */
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-3 pb-2"
           >
             {/* Radix melepas isi Content setelah animasi tutup selesai, jadi
                 state form otomatis fresh; prop `active` tetap dikirim sebagai
@@ -145,6 +193,7 @@ export function TransactionBottomSheet({
             />
           </div>
         </Drawer.Content>
+        </div>
         </Drawer.Portal>
       </Drawer.Root>
 

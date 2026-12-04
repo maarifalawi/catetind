@@ -4,9 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, ty
 import { AnimatePresence, motion } from 'framer-motion'
 import { toast } from 'sonner'
 import {
-  ArrowLeftRight, Camera, Check, Lock, Mic, PiggyBank, ScanLine, Tag, TrendingDown, TrendingUp, Wallet, X, type LucideIcon } from 'lucide-react'
+  ArrowLeftRight, Camera, Check, ChevronDown, Lock, Mic, PiggyBank, ScanLine, Tag, TrendingDown, TrendingUp, Wallet, X, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { newClientTxId } from '@/lib/client-tx'
+import { useIsBottomSheet } from '@/hooks/use-sheet-drag'
 import { AI_QUOTA_EXHAUSTED_COPY } from '@/lib/ai-quota'
 import {
   AMOUNT_MAX_DIGITS,
@@ -23,6 +24,10 @@ import {
   transactionFormResume,
   type TransactionFormResume,
 } from '@/lib/data/transaction-form-reset'
+import {
+  shouldCompactTransactionForm,
+  shouldPinTransactionActions,
+} from '@/lib/data/transaction-form-density'
 import { useSubscriptionGate } from '@/components/catetind/subscription-gate-provider'
 import { useUpgradeGate } from '@/components/catetind/upgrade-gate-provider'
 import { SubscriptionLockNote } from '@/components/catetind/subscription-lock-note'
@@ -111,7 +116,23 @@ import { defaultWalletNameFor, captureWalletChoice, useMoneyStore, walletFundsCh
         kecuali Tabungan/Transfer, yang kategorinya memang aturan dan alasannya
         ditulis di layar (bukan tebakan, bukan pilihan).
    Aturan nilainya tinggal di `manualCategoryChoice()` (`lib/data/history.ts`),
-   jadi yang diuji murni & yang dipakai engine adalah aturan yang sama. */
+   jadi yang diuji murni & yang dipakai engine adalah aturan yang sama.
+
+   MODE RAPAT SAAT KEYBOARD TERBUKA (keluhan pemilik produk, 4 Des 2026).
+   Di HP, keyboard menutupi 40-50% layar; dengan form penuh baris tombol Catat
+   tertinggal di belakang keyboard (iOS) atau terpotong tepi layar (Android).
+   Karena itu engine sekarang punya dua kepadatan, dan aturannya MURNI di
+   `lib/data/transaction-form-density.ts` (+ test-nya):
+     · `compact` — hanya di layout sheet, layar sempit, mode tambah, tanpa
+       `extraFields`, dan selama field nominal DIFOKUS: label pemilih
+       disembunyikan, kategori & dompet duduk sebaris (`compact` di kedua
+       pemilih), kolom catatan ditutup, tinggi kosong stage dihapus, dan tombol
+       chevron "buka detail" tersedia. Blur = form penuh kembali.
+     · `pinActions` — di layout sheet, baris 📸/Catat/🎤 + semua penjelasan
+       paket/kuota dibungkus wadah `sticky bottom-0`, jadi TIDAK PERNAH ikut
+       tergulir keluar layar. Area gulir tinggal badan form-nya saja.
+   Layout dialog (modal web, sheet kalender, sheet edit) tidak berubah sama
+   sekali: baik `compact` maupun `pinActions` selalu false di sana. */
 
 export type TransactionTypeId = 'expense' | 'income' | 'saving' | 'transfer'
 
@@ -394,6 +415,10 @@ export function TransactionInputEngine({
 }) {
   const isDialog = layout === 'dialog'
   const isEdit = initial !== null
+  /* layar SEMPIT (< lg) — penanda yang sama dengan `useIsBottomSheet` di shell.
+     Mode rapat hanya untuk HP: di desktop bottom sheet ini tidak pernah tertutup
+     keyboard, jadi form penuh tetap bentuk yang benar. */
+  const narrowViewport = useIsBottomSheet()
   /* Paket belum aktif → engine ini pintu input uang, jadi tombol "Catat" mati.
      Ditempel DI ENGINE, bukan di tiap shell (bottom sheet, modal web, joint,
      kalender, edit transaksi), supaya nol titik yang bisa terlewat. Form-nya
@@ -474,6 +499,30 @@ export function TransactionInputEngine({
    * user membetulkan angkanya, pesan lama tidak menempel di layar.
    */
   const [amountSettled, setAmountSettled] = useState(false)
+  /**
+   * Field nominal sedang DIFOKUS = keyboard virtual kemungkinan besar terbuka.
+   *
+   * Penanda ini yang menyalakan "mode rapat" di bottom sheet mobile
+   * (`lib/data/transaction-form-density.ts`): label pemilih disembunyikan,
+   * kategori & dompet duduk sebaris, catatan ditutup, dan baris tombol
+   * menempel di dasar — supaya TIDAK ADA tombol yang kepotong keyboard.
+   * Begitu field ditinggalkan (blur / tombol "Detail"), form penuh kembali.
+   */
+  const [amountFocused, setAmountFocused] = useState(false)
+  /**
+   * MODE RAPAT — satu layar penuh tanpa gulir saat user mengetik nominal.
+   * Aturannya murni & diuji di `lib/data/transaction-form-density.ts`; di sini
+   * kita hanya memakainya. `pinActions` menempelkan baris 📸/Catat/🎤 di dasar
+   * area gulir, jadi tombol tidak pernah ikut tergulir keluar layar.
+   */
+  const compact = shouldCompactTransactionForm({
+    layout,
+    amountFocused,
+    editing: isEdit,
+    hasExtraFields: Boolean(extraFields),
+    narrowViewport,
+  })
+  const pinActions = shouldPinTransactionActions(layout)
   const [note, setNote] = useState('')
   /* tiga field yang HANYA hidup di mode edit — nilainya dari transaksi aslinya */
   const [category, setCategory] = useState('')
@@ -884,6 +933,11 @@ export function TransactionInputEngine({
     if (!active) {
       lastOpenKey.current = null
       cancelAiWork()
+      /* panel ditutup: mode rapat dimatikan di sini (bukan di badan reset).
+         Kalau ia di-reset SETELAH commit pembukaan, ia menimpa status fokus yang
+         baru saja dilaporkan `onFocus`/autoFocus — dan mode rapat tidak pernah
+         menyala sama sekali. */
+      setAmountFocused(false)
       return
     }
     if (!shouldResetTransactionForm(lastOpenKey.current, openKey)) return
@@ -933,7 +987,16 @@ export function TransactionInputEngine({
        karena keyboard yang muncul sendiri menutupi tombol "Catat" dan user
        datang ke sini untuk melanjutkan, bukan mengetik ulang. */
     if (initial || !resumed.focusAmount) return
-    const id = window.setTimeout(() => amountRef.current?.focus(), 110)
+    const id = window.setTimeout(() => {
+      const field = amountRef.current
+      if (!field) return
+      field.focus()
+      /* Laporkan keadaan SEBENARNYA, bukan asumsi: kalau `focus()` tidak
+         menghasilkan fokus (mis. elemen sedang inert), mode rapat tidak boleh
+         menyala. Ini juga yang membuat mode rapat benar sejak frame pertama
+         saat panel dibuka, tanpa menunggu ketukan user. */
+      setAmountFocused(document.activeElement === field)
+    }, 110)
     return () => window.clearTimeout(id)
   }, [active, cancelAiWork, defaultType, initial, offeredTypes, openKey])
 
@@ -981,6 +1044,9 @@ export function TransactionInputEngine({
    */
   function handleAmountBlur() {
     setAmountSettled(true)
+    /* keyboard turun = mode rapat selesai: label, catatan, dan pemilih lebar
+       kembali tampil (lihat `lib/data/transaction-form-density.ts`) */
+    setAmountFocused(false)
     const next = parseAmountInput(amountText)
     if (next.problem) return
     setAmountText(next.amount === null ? next.display : formatAmountDigits(next.amount))
@@ -1225,7 +1291,14 @@ export function TransactionInputEngine({
   }
 
   return (
-    <div className="flex flex-col">
+    <div
+      className="flex flex-col"
+      /* PENANDA KEPADATAN (dibaca QA otomatis `scripts/qa/tx-sheet-fit.mjs`):
+         membuktikan dari DOM apakah engine benar-benar memakai mode rapat dan
+         apakah field nominal memang sedang fokus — tanpa menebak dari ukuran. */
+      data-tx-density={compact ? 'compact' : 'full'}
+      data-tx-amount-focused={amountFocused ? 'true' : 'false'}
+    >
       {/* sumber dana terpilih (opsional) — halaman Joint Wallet memakai ini untuk
           menegaskan dompet bersama sudah otomatis jadi sumber transaksi */}
       {sourceLabel && (
@@ -1322,17 +1395,27 @@ export function TransactionInputEngine({
 
       {/* ── 2. STAGE — manual ⇄ OCR loading ⇄ voice listening ─────────── */}
       <div
+        data-tx-stage="true"
         className={cn(
-          'mt-4 flex flex-col justify-center',
-          /* saat ada field tambahan (halaman Joint), stage diringkas supaya
-             tombol Catat & opsi pembagian tetap muat satu layar tanpa scroll */
-          extraFields
-            ? isDialog
-              ? 'min-h-[150px]'
-              : 'min-h-[140px]'
-            : isDialog
-              ? 'min-h-[210px]'
-              : 'min-h-[188px]',
+          'flex flex-col justify-center',
+          compact
+            ? /* MODE RAPAT: tidak ada tinggi kosong sama sekali. Kotak setinggi
+                 188px inilah yang dulu (screenshot pemilik produk, 4 Des 2026)
+                 tampak sebagai jurang putih lalu mendorong baris tombol keluar
+                 layar begitu keyboard naik. */
+              'mt-3'
+            : cn(
+                'mt-4',
+                /* saat ada field tambahan (halaman Joint), stage diringkas supaya
+                   tombol Catat & opsi pembagian tetap muat satu layar tanpa scroll */
+                extraFields
+                  ? isDialog
+                    ? 'min-h-[150px]'
+                    : 'min-h-[140px]'
+                  : isDialog
+                    ? 'min-h-[210px]'
+                    : 'min-h-[188px]',
+              ),
         )}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -1386,6 +1469,7 @@ export function TransactionInputEngine({
                   autoFocus={active && !isEdit}
                   value={display}
                   onChange={handleAmountChange}
+                  onFocus={() => setAmountFocused(true)}
                   onBlur={handleAmountBlur}
                   onKeyDown={handleAmountKeyDown}
                   inputMode="numeric"
@@ -1481,113 +1565,193 @@ export function TransactionInputEngine({
                   Di mode edit blok ini tidak tampil: nilainya sudah ada di data
                   dan dikoreksi lewat field Kategori di bawah. */}
               {!isEdit && (
-                <div className="mt-4 w-full text-left">
-                  {fixedCategory ? (
-                    <div className="rounded-2xl bg-cream px-3.5 py-2.5 ring-1 ring-soil/12">
-                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-forest">
-                        <Tag className="size-3.5 shrink-0 text-forest" strokeWidth={2.3} aria-hidden />
-                        {TRANSACTION_INPUT_COPY.categoryLabel}
-                        <span className="inline-flex items-center rounded-full bg-sage px-2.5 py-0.5 text-[12.5px] font-medium text-forest">
-                          {fixedCategory.category}
-                        </span>
-                      </p>
-                      <p className="mt-1.5 text-[12px] leading-relaxed text-forest-muted">
-                        {fixedCategory.reason}
-                      </p>
-                    </div>
-                  ) : (
-                    <>
-                      {/* PAKET 69: kategori dipilih lewat CategoryPicker 3
-                          layer (Quick Pick -> 9 grup -> fuzzy search). Nilainya
-                          TETAP kategori kanon yang sama (paket 54); yang berubah
-                          cuma cara memilihnya. Varian mengikuti tipe:
-                          Pengeluaran pakai 9 grup, Pemasukan pakai 7 chips. */}
-                      <EditField label={TRANSACTION_INPUT_COPY.categoryLabel}>
-                        <CategoryPicker
-                          value={category}
-                          onChange={(next) => {
-                            setCategory(next)
-                            setAiNotice(null)
-                            reportDraft({ category: next })
-                          }}
-                          variant={typeId === 'income' ? 'income' : 'expense'}
-                          invalid={showCategoryNeeded}
-                          ariaLabel={TRANSACTION_INPUT_COPY.categoryLabel}
+                <div
+                  className={cn(
+                    'w-full text-left',
+                    /* MODE RAPAT: kategori & sumber dompet duduk SEBARIS, jadi
+                       keduanya tetap terlihat tanpa menggulir. Di form penuh,
+                       pembungkus ini cuma blok biasa — dua anaknya tetap
+                       bertumpuk persis seperti sebelum mode rapat ada, sehingga
+                       pemilih yang sedang terbuka tidak pernah ter-unmount saat
+                       mode berganti (turunnya keyboard). */
+                    compact && 'mt-3 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-start gap-2',
+                  )}
+                >
+                  <div className={cn('w-full', !compact && 'mt-4')}>
+                    {fixedCategory ? (
+                      compact ? (
+                        <CompactFact
+                          icon={Tag}
+                          label={TRANSACTION_INPUT_COPY.categoryLabel}
+                          value={fixedCategory.category}
                         />
-                      </EditField>
-                    </>
+                      ) : (
+                        <div className="rounded-2xl bg-cream px-3.5 py-2.5 ring-1 ring-soil/12">
+                          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-forest">
+                            <Tag className="size-3.5 shrink-0 text-forest" strokeWidth={2.3} aria-hidden />
+                            {TRANSACTION_INPUT_COPY.categoryLabel}
+                            <span className="inline-flex items-center rounded-full bg-sage px-2.5 py-0.5 text-[12.5px] font-medium text-forest">
+                              {fixedCategory.category}
+                            </span>
+                          </p>
+                          <p className="mt-1.5 text-[12px] leading-relaxed text-forest-muted">
+                            {fixedCategory.reason}
+                          </p>
+                        </div>
+                      )
+                    ) : (
+                      <>
+                        {/* PAKET 69: kategori dipilih lewat CategoryPicker 3
+                            layer (Quick Pick -> 9 grup -> fuzzy search). Nilainya
+                            TETAP kategori kanon yang sama (paket 54); yang berubah
+                            cuma cara memilihnya. Varian mengikuti tipe:
+                            Pengeluaran pakai 9 grup, Pemasukan pakai 7 chips. */}
+                        <EditField label={TRANSACTION_INPUT_COPY.categoryLabel} compact={compact}>
+                          <CategoryPicker
+                            value={category}
+                            onChange={(next) => {
+                              setCategory(next)
+                              setAiNotice(null)
+                              reportDraft({ category: next })
+                            }}
+                            variant={typeId === 'income' ? 'income' : 'expense'}
+                            invalid={showCategoryNeeded}
+                            ariaLabel={TRANSACTION_INPUT_COPY.categoryLabel}
+                            compact={compact}
+                          />
+                        </EditField>
+                        {/* Petunjuk "Kategorinya belum dipilih." — dulu teksnya
+                            ada di `TRANSACTION_INPUT_COPY` tapi TIDAK PERNAH
+                            dirender, padahal tombol Catat menunjuk ke id ini lewat
+                            `aria-describedby`. Sekarang benar-benar tampil tepat
+                            di bawah pemilihnya, termasuk di mode rapat (di situ
+                            tombol Catat juga masih tertahan sampai kategori ada). */}
+                        {showCategoryNeeded && (
+                          <p
+                            id="tx-category-help"
+                            className={cn(
+                              'mt-1.5 font-medium leading-relaxed text-forest-soft',
+                              compact ? 'text-[11.5px]' : 'text-[12px]',
+                            )}
+                          >
+                            {TRANSACTION_INPUT_COPY.categoryNeeded}
+                          </p>
+                        )}
+                      </>
+                    )}
+                  </div>
+
+                  {/* PAKET 69 - SUMBER DOMPET: form TAMBAH sekarang menanyakan
+                      dompetnya (dulu tidak ada, jadi user tidak pernah tahu uangnya
+                      keluar dari mana). Kalau shell sudah menetapkannya
+                      (`sourceLabel`), yang tampil baris TETAP + alasannya - bukan
+                      pemilih mati tanpa penjelasan. */}
+                  <div className={cn('w-full', !compact && 'mt-4')}>
+                    {walletIsFixed ? (
+                      compact ? (
+                        <div className="w-full">
+                          <CompactFact
+                            icon={Wallet}
+                            label={TRANSACTION_INPUT_COPY.walletLabel}
+                            value={sourceLabel ?? ''}
+                          />
+                          {showFundsShort && (
+                            <p className="mt-1 text-[11.5px] font-medium leading-relaxed text-forest-soft">
+                              {typeId === 'saving'
+                                ? TRANSACTION_INSUFFICIENT_FUNDS_COPY.savingBody(decidedWallet)
+                                : TRANSACTION_INSUFFICIENT_FUNDS_COPY.body(decidedWallet)}
+                            </p>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="rounded-2xl bg-cream px-3.5 py-2.5 ring-1 ring-soil/12">
+                          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-forest">
+                            <Wallet className="size-3.5 shrink-0 text-forest" strokeWidth={2.3} aria-hidden />
+                            {TRANSACTION_INPUT_COPY.walletLabel}
+                            <span className="inline-flex items-center rounded-full bg-sage px-2.5 py-0.5 text-[12.5px] font-medium text-forest">
+                              {sourceLabel}
+                            </span>
+                          </p>
+                          {showFundsShort && (
+                            <p className="mt-1.5 text-[12px] font-medium leading-relaxed text-forest-soft">
+                              {typeId === 'saving'
+                                ? TRANSACTION_INSUFFICIENT_FUNDS_COPY.savingBody(decidedWallet)
+                                : TRANSACTION_INSUFFICIENT_FUNDS_COPY.body(decidedWallet)}
+                            </p>
+                          )}
+                        </div>
+                      )
+                    ) : (
+                      <>
+                        <EditField label={TRANSACTION_INPUT_COPY.walletLabel} compact={compact}>
+                          <WalletPicker
+                            value={wallet}
+                            selectedId={walletId}
+                            options={pickerWalletOptions}
+                            onChange={(nextName, nextId) => {
+                              setWallet(nextName)
+                              setWalletId(nextId)
+                              setAiNotice(null)
+                            }}
+                            masked={masked}
+                            invalid={showWalletNeeded || showFundsShort}
+                            describedBy="tx-wallet-help"
+                            compact={compact}
+                          />
+                        </EditField>
+                        {(showWalletNeeded || showFundsShort) && (
+                          <p
+                            id="tx-wallet-help"
+                            className={cn(
+                              'mt-1.5 font-medium leading-relaxed text-forest-soft',
+                              compact ? 'text-[11.5px]' : 'text-[12px]',
+                            )}
+                          >
+                            {showWalletNeeded
+                              ? TRANSACTION_INPUT_COPY.walletNeeded
+                              : TRANSACTION_INSUFFICIENT_FUNDS_COPY.body(decidedWallet)}
+                          </p>
+                        )}
+                      </>
+                    )}
+                  </div>
+
+                  {/* PINTU KE FORM PENUH (khusus mode rapat): menutup keyboard
+                      dengan meng-blur nominal, sehingga label, kolom catatan, dan
+                      pemilih lebar muncul lagi — tanpa user harus menebak "sentuh
+                      area kosong untuk menutup keyboard". */}
+                  {compact && (
+                    <button
+                      type="button"
+                      onClick={() => amountRef.current?.blur()}
+                      aria-label="Tutup keyboard dan tampilkan semua kolom"
+                      title="Tutup keyboard dan tampilkan semua kolom"
+                      className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-soil/[0.09] text-forest-muted transition-colors hover:bg-soil/[0.12] active:scale-95"
+                    >
+                      <ChevronDown className="size-4" strokeWidth={2.2} aria-hidden />
+                    </button>
                   )}
                 </div>
               )}
 
-              {/* PAKET 69 - SUMBER DOMPET: form TAMBAH sekarang menanyakan
-                  dompetnya (dulu tidak ada, jadi user tidak pernah tahu uangnya
-                  keluar dari mana). Kalau shell sudah menetapkannya
-                  (`sourceLabel`), yang tampil baris TETAP + alasannya - bukan
-                  pemilih mati tanpa penjelasan. */}
-              {!isEdit && (
-                <div className="mt-4 w-full text-left">
-                  {walletIsFixed ? (
-                    <div className="rounded-2xl bg-cream px-3.5 py-2.5 ring-1 ring-soil/12">
-                      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-forest">
-                        <Wallet className="size-3.5 shrink-0 text-forest" strokeWidth={2.3} aria-hidden />
-                        {TRANSACTION_INPUT_COPY.walletLabel}
-                        <span className="inline-flex items-center rounded-full bg-sage px-2.5 py-0.5 text-[12.5px] font-medium text-forest">
-                          {sourceLabel}
-                        </span>
-                      </p>
-                      {showFundsShort && (
-                        <p className="mt-1.5 text-[12px] font-medium leading-relaxed text-forest-soft">
-                          {typeId === 'saving'
-                            ? TRANSACTION_INSUFFICIENT_FUNDS_COPY.savingBody(decidedWallet)
-                            : TRANSACTION_INSUFFICIENT_FUNDS_COPY.body(decidedWallet)}
-                        </p>
-                      )}
-                    </div>
-                  ) : (
-                    <>
-                      <EditField label={TRANSACTION_INPUT_COPY.walletLabel}>
-                        <WalletPicker
-                          value={wallet}
-                          selectedId={walletId}
-                          options={pickerWalletOptions}
-                          onChange={(nextName, nextId) => {
-                            setWallet(nextName)
-                            setWalletId(nextId)
-                            setAiNotice(null)
-                          }}
-                          masked={masked}
-                          invalid={showWalletNeeded || showFundsShort}
-                          describedBy="tx-wallet-help"
-                        />
-                      </EditField>
-                      {(showWalletNeeded || showFundsShort) && (
-                        <p
-                          id="tx-wallet-help"
-                          className="mt-1.5 text-[12px] font-medium leading-relaxed text-forest-soft"
-                        >
-                          {showWalletNeeded
-                            ? TRANSACTION_INPUT_COPY.walletNeeded
-                            : TRANSACTION_INSUFFICIENT_FUNDS_COPY.body(decidedWallet)}
-                        </p>
-                      )}
-                    </>
-                  )}
-                </div>
+              {/* catatan opsional — satu baris, tidak wajib diisi.
+                  MODE RAPAT menutupnya sementara: kolom ini opsional, sedangkan
+                  ruang di atas keyboard tidak cukup untuk menampung semuanya
+                  sekaligus. Nilainya tetap hidup di state engine, dan user bisa
+                  membukanya lagi lewat tombol chevron di samping pemilih. */}
+              {!compact && (
+                <input
+                  value={note}
+                  onChange={(event) => {
+                    setNote(event.target.value)
+                    setAiNotice(null)
+                    reportDraft({ note: event.target.value })
+                  }}
+                  placeholder={TRANSACTION_INPUT_COPY.notePlaceholder}
+                  aria-label={TRANSACTION_INPUT_COPY.noteLabel}
+                  className="mt-4 h-12 w-full rounded-2xl bg-soil/[0.09] px-4 text-[14.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all placeholder:text-forest-muted focus:bg-cream focus:ring-forest/15"
+                />
               )}
-
-              {/* catatan opsional — satu baris, tidak wajib diisi */}
-              <input
-                value={note}
-                onChange={(event) => {
-                  setNote(event.target.value)
-                  setAiNotice(null)
-                  reportDraft({ note: event.target.value })
-                }}
-                placeholder={TRANSACTION_INPUT_COPY.notePlaceholder}
-                aria-label={TRANSACTION_INPUT_COPY.noteLabel}
-                className="mt-4 h-12 w-full rounded-2xl bg-soil/[0.09] px-4 text-[14.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all placeholder:text-forest-muted focus:bg-cream focus:ring-forest/15"
-              />
               {/* H3-4 (audit UI/UX) sempat menambahkan dorongan "Tambah 1 kata
                   aja…" di bawah field catatan. Baris itu DIHAPUS atas permintaan
                   pemilik produk: placeholder sudah cukup menjelaskan, dan form yang
@@ -1741,7 +1905,17 @@ export function TransactionInputEngine({
           ruangnya lega; layout sheet (mobile): tetap ikon bulat 56px.
 
           Catatan urutan (Stage 2): baris aksinya sengaja berada SETELAH field
-          tambahan di bawah ini — opsi pembagian dulu, baru tombol simpan. */}
+          tambahan di bawah ini — opsi pembagian dulu, baru tombol simpan.
+
+          BARIS AKSI MENEMPEL (paket keyboard, 4 Des 2026). Di layout sheet
+          seluruh baris ini — termasuk penjelasan kenapa Catat mati — dibungkus
+          satu wadah `position: sticky; bottom: 0`: ia selalu berada di dasar
+          area gulir, jadi TIDAK PERNAH ikut tergulir keluar layar dan tidak
+          pernah "kepotong setengah" seperti di screenshot pemilik produk.
+          Latarnya `bg-cream` supaya field yang lewat di belakangnya tidak
+          tembus pandang; `-mx-5 px-5` melebarkan pita ke tepi sheet (badan
+          sheet memakai `px-5` — kontrak yang sama dengan kedua shell-nya).
+          Di dialog web tidak ada sticky: panelnya sudah punya tinggi sendiri. */}
       {/* ── 3a. FIELD TAMBAHAN KONTEKS (opsional) ──────────────────────
           Halaman Joint Wallet memakai slot ini untuk pemilih split, pemilih
           "Siapa yang nalangin?", & toggle privasi. Stage 2: posisinya DI ATAS
@@ -1752,9 +1926,16 @@ export function TransactionInputEngine({
       )}
 
       <div
+        data-catetind-sheet-footer={pinActions ? 'true' : undefined}
+        className={cn(
+          pinActions &&
+            'sticky bottom-0 z-10 -mx-5 mt-3 border-t border-soil/12 bg-cream px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]',
+        )}
+      >
+      <div
         className={cn(
           'flex items-center gap-3',
-          extraFields ? 'mt-3' : isDialog ? 'mt-6' : 'mt-5',
+          extraFields ? 'mt-3' : pinActions ? '' : 'mt-6',
         )}
       >
         <button
@@ -1964,6 +2145,8 @@ export function TransactionInputEngine({
           {AI_QUOTA_EXHAUSTED_COPY.body}
         </p>
       )}
+      </div>
+      {/* tutup wadah baris aksi menempel (lihat catatan "BARIS AKSI MENEMPAT") */}
 
     </div>
   )
@@ -1971,11 +2154,57 @@ export function TransactionInputEngine({
 
 /* ── komponen kecil engine ─────────────────────────────────────────────────── */
 
+/**
+ * NILAI TETAP versi RAPAT (mode rapat): kategori aturan (Tabungan) dan dompet
+ * yang sudah ditetapkan shell ditampilkan sebagai chip kecil — bukan kartu
+ * penjelasan setinggi ±70px yang di layar sempit justru mendorong tombol keluar.
+ * Kartu panjangnya tetap dipakai di form penuh; yang diringkas di sini hanya
+ * bentuknya, nilainya sama. Labelnya tetap dibaca screen reader (sr-only) supaya
+ * "Tabungan" tidak muncul tanpa konteks "Kategori:".
+ */
+function CompactFact({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: LucideIcon
+  label: string
+  value: string
+}) {
+  return (
+    <span className="flex h-9 w-full items-center gap-1.5 rounded-xl bg-soil/[0.09] px-2.5 text-[12.5px] font-medium text-forest">
+      <Icon className="size-3.5 shrink-0" strokeWidth={2.2} aria-hidden />
+      <span className="sr-only">{label}: </span>
+      <span className="truncate">{value}</span>
+    </span>
+  )
+}
+
 /** label + kontrol untuk field detail yang cuma muncul di mode edit */
-function EditField({ label, children }: { label: string; children: ReactNode }) {
+function EditField({
+  label,
+  children,
+  compact = false,
+}: {
+  label: string
+  children: ReactNode
+  /**
+   * true = label hanya untuk screen reader (`sr-only`). Dipakai mode rapat:
+   * pemilih kategori & dompet berbagi satu baris, dan nama pilihannya sendiri
+   * sudah cukup menjelaskan kolom apa itu.
+   */
+  compact?: boolean
+}) {
   return (
     <label className="block text-left">
-      <span className="mb-1 block text-[12px] font-medium text-forest-muted">{label}</span>
+      <span
+        className={cn(
+          'mb-1 block text-[12px] font-medium text-forest-muted',
+          compact && 'sr-only',
+        )}
+      >
+        {label}
+      </span>
       {children}
     </label>
   )

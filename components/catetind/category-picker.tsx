@@ -45,6 +45,17 @@ import { IncomeGrid, SearchResults } from './category-search-results'
 const TRIGGER_CLASS =
   'flex w-full items-center justify-between gap-2 rounded-xl bg-soil/[0.09] px-3 py-2.5 text-left text-[13.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all hover:bg-soil/[0.12] focus-visible:bg-cream focus-visible:ring-forest/15'
 
+/**
+ * TRIGGER RAPAT (mode rapat form transaksi — `lib/data/transaction-form-density.ts`).
+ *
+ * Dipakai saat keyboard virtual terbuka dan kategori harus duduk BERDAMPINGAN
+ * dengan pemilih dompet dalam satu baris (lebar ±separuh layar). Yang berubah
+ * hanya bentuk pemicunya — daftar, pencarian, dan aturan pemilihan kategori di
+ * dalamnya tetap sama persis, jadi tidak ada bahasa kedua yang lahir di sini.
+ */
+const TRIGGER_COMPACT_CLASS =
+  'flex w-full items-center justify-between gap-1.5 rounded-xl bg-soil/[0.09] px-2.5 py-2 text-left text-[12.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all hover:bg-soil/[0.12] focus-visible:bg-cream focus-visible:ring-forest/15'
+
 export function CategoryPicker({
   value,
   onChange,
@@ -52,6 +63,7 @@ export function CategoryPicker({
   invalid = false,
   describedBy,
   ariaLabel,
+  compact = false,
 }: {
   /** nama kategori terpilih; "" = belum memilih */
   value: string
@@ -61,6 +73,12 @@ export function CategoryPicker({
   invalid?: boolean
   describedBy?: string
   ariaLabel?: string
+  /**
+   * true = pemicu versi RAPAT (tanpa emoji besar, teks lebih kecil) supaya
+   * kategori & dompet muat sebaris saat keyboard virtual terbuka.
+   * Lihat `TRIGGER_COMPACT_CLASS` di atas.
+   */
+  compact?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const [view, setView] = useState<'quick' | 'all'>('quick')
@@ -123,12 +141,15 @@ export function CategoryPicker({
         aria-label={ariaLabel ?? CATEGORY_PICKER_COPY.openLabel}
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
-        className={cn(TRIGGER_CLASS, invalid && 'bg-cream ring-hud-amber/45')}
+        className={cn(compact ? TRIGGER_COMPACT_CLASS : TRIGGER_CLASS, invalid && 'bg-cream ring-hud-amber/45')}
       >
         <span className="flex min-w-0 items-center gap-2">
           {selected ? (
             <>
-              <span aria-hidden className="text-base leading-none">
+              <span
+                aria-hidden
+                className={cn('leading-none', compact ? 'text-sm' : 'text-base')}
+              >
                 {selected.emoji}
               </span>
               <span className="truncate">{selected.name}</span>
@@ -137,14 +158,21 @@ export function CategoryPicker({
             /* nilai di luar katalog ditampilkan APA ADANYA (paket 81) — lihat
                catatan `custom` di atas badan komponen */
             <>
-              <Tag className="size-4 shrink-0 text-forest-muted" strokeWidth={2.2} aria-hidden />
+              <Tag
+                className={cn('shrink-0 text-forest-muted', compact ? 'size-3.5' : 'size-4')}
+                strokeWidth={2.2}
+                aria-hidden
+              />
               <span className="truncate">{custom}</span>
             </>
           ) : (
             <span className="truncate text-forest-muted">{CATEGORY_PICKER_COPY.placeholder}</span>
           )}
         </span>
-        <ChevronDown className="size-4 shrink-0 text-forest-muted" aria-hidden />
+        <ChevronDown
+          className={cn('shrink-0 text-forest-muted', compact ? 'size-3.5' : 'size-4')}
+          aria-hidden
+        />
       </button>
 
       <PickerSheet

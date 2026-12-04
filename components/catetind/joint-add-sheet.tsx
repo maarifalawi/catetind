@@ -6,6 +6,11 @@ import {
   TransactionInputEngine,
   type TransactionTypeId,
 } from '@/components/dashboard/transaction-input-engine'
+import { useIsBottomSheet } from '@/hooks/use-sheet-drag'
+import {
+  useSheetBackgroundIsolation,
+  useSheetViewportCage,
+} from '@/hooks/use-sheet-viewport-cage'
 import {
   JOINT_DEFAULT_DESCRIPTION,
   JOINT_DEFAULT_INCOME_DESCRIPTION,
@@ -121,6 +126,14 @@ export function JointAddSheet({
    */
   memberAccess?: boolean
 }) {
+  /* Keyboard virtual × bottom sheet: shell ini memakai pola yang SAMA dengan
+     `transaction-bottom-sheet.tsx` (kandang visual viewport + latar dibekukan +
+     hitungan keyboard Vaul dimatikan). Tanpa ini, di iOS Safari bagian bawah
+     sheet — termasuk tombol Catat — tertinggal di belakang keyboard. */
+  const isBottomSheet = useIsBottomSheet()
+  const cageRef = useSheetViewportCage(open && isBottomSheet)
+  useSheetBackgroundIsolation(open)
+
   const extraFields = (
     <div className="space-y-2.5">
       {/* 1. pemilih split */}
@@ -169,13 +182,18 @@ export function JointAddSheet({
         if (!next) onClose()
       }}
       autoFocus={false}
+      repositionInputs={false}
     >
       <Drawer.Portal>
         <Drawer.Overlay data-catetind-overlay="true" className="fixed inset-0 z-[70] bg-ink/60" />
+        <div ref={cageRef} data-catetind-sheet-cage="true">
         <Drawer.Content
           data-catetind-sheet="true"
           aria-label="Catat transaksi bareng"
-          className="fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-[94dvh] w-full max-w-md flex-col rounded-t-[2rem] bg-cream shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.55)] outline-none"
+          /* batas tinggi = KANDANG (ruang yang benar-benar terlihat), bukan
+             `94dvh` yang statis di iOS; `overflow-hidden` menahan isi agar tidak
+             meluber & terpotong tepi layar */
+          className="pointer-events-auto fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-full w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-cream shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.55)] outline-none"
         >
           <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-ink/10" />
           <Drawer.Title className="sr-only">Catat transaksi bareng</Drawer.Title>
@@ -185,8 +203,11 @@ export function JointAddSheet({
           </Drawer.Description>
 
           <div
+            data-catetind-sheet-body="true"
             data-lenis-prevent
-            className="overflow-y-auto px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+            /* badan gulir satu-satunya bagian yang menyusut; `min-h-0 flex-1`
+               wajib supaya tombol Catat tidak terdorong keluar layar (Safari) */
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-3 pb-2"
           >
             <TransactionInputEngine
               active={open}
@@ -230,6 +251,7 @@ export function JointAddSheet({
             />
           </div>
         </Drawer.Content>
+        </div>
       </Drawer.Portal>
     </Drawer.Root>
   )

@@ -4,6 +4,11 @@ import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { Drawer } from 'vaul'
 import { Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useIsBottomSheet } from '@/hooks/use-sheet-drag'
+import {
+  useSheetBackgroundIsolation,
+  useSheetViewportCage,
+} from '@/hooks/use-sheet-viewport-cage'
 import { useSubscriptionGate } from './subscription-gate-provider'
 import { SubscriptionLockNote } from './subscription-lock-note'
 import { formatIDR, type WalletAccount } from '@/lib/wallets'
@@ -39,6 +44,14 @@ export function SyncBalanceModal({
      itu input data keuangan, jadi ikut terkunci saat paket belum aktif.
      Saldo & selisihnya tetap terbaca; yang berhenti hanya koreksinya. */
   const { inputLocked } = useSubscriptionGate()
+
+  /* Keyboard virtual × bottom sheet — pola yang sama dengan sheet transaksi &
+     BudgetSheet. Modal ini punya satu input nominal yang auto-focus, jadi tanpa
+     kandang visual viewport tombol "Koreksi Otomatis" tertinggal di belakang
+     keyboard di iOS Safari. */
+  const isBottomSheet = useIsBottomSheet()
+  const cageRef = useSheetViewportCage(open && isBottomSheet)
+  useSheetBackgroundIsolation(open)
 
   /* Snapshot dompet terakhir: Vaul masih menjalankan animasi tutup setelah
      parent mengosongkan `wallet` — tanpa snapshot, judul & saldo modal berkedip
@@ -89,6 +102,7 @@ export function SyncBalanceModal({
         if (!next) onClose()
       }}
       autoFocus={false}
+      repositionInputs={false}
     >
       <Drawer.Portal>
         <Drawer.Overlay
@@ -96,10 +110,11 @@ export function SyncBalanceModal({
           className="fixed inset-0 z-[70] bg-ink/60"
         />
 
+        <div ref={cageRef} data-catetind-sheet-cage="true">
         <Drawer.Content
           data-catetind-sheet="true"
           aria-label="Sesuaikan saldo dompet"
-          className="fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-cream pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.55)] outline-none"
+          className="pointer-events-auto fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-full w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-cream shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.55)] outline-none"
         >
           {/* drag handle khas Vaul */}
           <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-ink/10" />
@@ -109,7 +124,10 @@ export function SyncBalanceModal({
             className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-mint/[0.16] to-transparent"
           />
 
-          <div className="relative px-5 pt-4">
+          <div
+            data-catetind-sheet-body="true"
+            className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+          >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <Drawer.Title className="font-display text-xl font-medium leading-tight tracking-tight text-forest">
@@ -210,6 +228,7 @@ export function SyncBalanceModal({
             {inputLocked && <SubscriptionLockNote />}
           </div>
         </Drawer.Content>
+        </div>
       </Drawer.Portal>
     </Drawer.Root>
   )

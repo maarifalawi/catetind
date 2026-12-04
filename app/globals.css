@@ -864,7 +864,14 @@ textarea::placeholder {
 
 /* Safe-area bawah tidak relevan saat keyboard terbuka (home indicator tertutup
    keyboard). Padding footer dikecilkan supaya ia benar-benar menempel di atas
-   keyboard, bukan menyisakan celah ~34px. */
+   keyboard, bukan menyisakan celah ~34px.
+
+   DUA JENIS FOOTER yang sama-sama memakai atribut ini:
+     • `budget-sheet.tsx` — footer milik SHELL (di luar area gulir, `shrink-0`);
+     • `transaction-input-engine.tsx` — baris 📸/Catat/🎤 milik ENGINE, memakai
+       `position: sticky; bottom: 0` DI DALAM area gulir supaya tombol tidak
+       pernah ikut tergulir keluar layar. Keduanya harus menempel tepat di atas
+       keyboard, jadi aturan ini sengaja tidak membedakan keduanya. */
 [data-catetind-sheet-cage][data-keyboard-open='true'] [data-catetind-sheet-footer] {
   padding-bottom: 0.75rem;
 }

@@ -199,8 +199,12 @@ export function TransactionWebModal({
             </button>
           </div>
 
-          {/* isi engine — satu-satunya sumber kebenaran form input transaksi */}
-          <div className="overflow-y-auto px-5 pt-5 pb-6 sm:px-6">
+          {/* isi engine — satu-satunya sumber kebenaran form input transaksi.
+              `min-h-0 flex-1`: panel di atas `overflow-hidden` + `max-h`, jadi
+              tanpa dua kelas ini badan gulir menolak mengecil dan isi bawahnya
+              (tombol Catat) terpotong & tidak bisa dijangkau — sama seperti bug
+              bottom sheet. Berlaku juga saat modal ini dibuka dari drawer di HP. */}
+          <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-6 sm:px-6">
             <TransactionInputEngine
               active={open}
               layout="dialog"

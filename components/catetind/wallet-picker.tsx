@@ -64,6 +64,19 @@ export interface WalletPickerOption {
 const TRIGGER_CLASS =
   'flex w-full items-center justify-between gap-2 rounded-xl bg-soil/[0.09] px-3 py-2.5 text-left text-[13.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all hover:bg-soil/[0.12] focus-visible:bg-cream focus-visible:ring-forest/15'
 
+/**
+ * TRIGGER RAPAT — pasangan `TRIGGER_COMPACT_CLASS` di `category-picker.tsx`.
+ *
+ * Dipakai saat keyboard virtual terbuka: pemilih dompet berbagi satu baris
+ * dengan pemilih kategori, jadi tingginya ditekan dan SALDO tidak ikut tampil
+ * (setengah layar tidak cukup untuk "BCA · ••4567 (1) Rp 1.865.905" — yang
+ * terpotong justru nama dompetnya). Saldo tetap terbaca lengkap di dalam sheet
+ * pemilihnya, dan syarat "dompet yang terlihat = dompet yang saldonya bergerak"
+ * tidak berubah karena daftar opsinya tetap sama.
+ */
+const TRIGGER_COMPACT_CLASS =
+  'flex w-full items-center justify-between gap-1.5 rounded-xl bg-soil/[0.09] px-2.5 py-2 text-left text-[12.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all hover:bg-soil/[0.12] focus-visible:bg-cream focus-visible:ring-forest/15'
+
 export function WalletPicker({
   value,
   selectedId,
@@ -72,6 +85,7 @@ export function WalletPicker({
   masked = false,
   invalid = false,
   describedBy,
+  compact = false,
 }: {
   /** nama dompet terpilih (nilai yang ditulis ke baris kas) */
   value: string
@@ -88,6 +102,12 @@ export function WalletPicker({
   masked?: boolean
   invalid?: boolean
   describedBy?: string
+  /**
+   * true = pemicu versi RAPAT: lebih pendek & tanpa baris saldo, supaya muat
+   * sebaris dengan pemilih kategori saat keyboard virtual terbuka.
+   * Lihat `TRIGGER_COMPACT_CLASS` di atas.
+   */
+  compact?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const selected =
@@ -124,15 +144,17 @@ export function WalletPicker({
         aria-label={TRANSACTION_INPUT_COPY.walletOpenLabel}
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
-        className={cn(TRIGGER_CLASS, invalid && 'bg-cream ring-hud-amber/45')}
+        className={cn(compact ? TRIGGER_COMPACT_CLASS : TRIGGER_CLASS, invalid && 'bg-cream ring-hud-amber/45')}
       >
         <span className="flex min-w-0 items-center gap-2">
           {selected ? (
             <>
               <span className="truncate">{selected.displayLabel ?? selected.label}</span>
-              <span className="shrink-0 text-[12.5px] font-medium text-forest-muted">
-                {selected.hint ?? maskMoney(selected.balance, masked)}
-              </span>
+              {!compact && (
+                <span className="shrink-0 text-[12.5px] font-medium text-forest-muted">
+                  {selected.hint ?? maskMoney(selected.balance, masked)}
+                </span>
+              )}
             </>
           ) : unresolved ? (
             /* nilai terpakai yang tidak ada di opsi: nama apa adanya, tanpa angka
@@ -144,7 +166,10 @@ export function WalletPicker({
             </span>
           )}
         </span>
-        <ChevronDown className="size-4 shrink-0 text-forest-muted" aria-hidden />
+        <ChevronDown
+          className={cn('shrink-0 text-forest-muted', compact ? 'size-3.5' : 'size-4')}
+          aria-hidden
+        />
       </button>
 
       <PickerSheet
