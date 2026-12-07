@@ -333,7 +333,7 @@ export function MobileBottomNav() {
                     {group.label}
                   </p>
                   <div className="mt-3 grid grid-cols-3 gap-2.5">
-                    {group.items.map(({ href, icon: Icon, label, hint }) => {
+                    {group.items.map(({ href, icon: Icon, label }) => {
                       const isActive = matchesRoute(pathname, href)
                       /* Menu terkunci tetap DITAMPILKAN (bukan disembunyikan):
                          batasannya harus terlihat, bukan baru terasa setelah
@@ -348,7 +348,11 @@ export function MobileBottomNav() {
                           key={href}
                           href={href}
                           onClick={() => setMenuOpen(false)}
-                          title={lockText ?? hint}
+                          /* `title` hanya membawa ALASAN TERKUNCI. Deskripsi
+                             tujuan ("Saldo semua dompet", "Jatah harian &
+                             celengan", …) tidak lagi dipakai di mana pun —
+                             lihat catatan di bawah. */
+                          title={lockText ?? undefined}
                           aria-label={lockText ? `${label} (${lockText})` : undefined}
                           aria-current={isActive ? 'page' : undefined}
                           className={cn(
@@ -365,21 +369,25 @@ export function MobileBottomNav() {
                           <span className="text-xs font-medium leading-tight">
                             {label}
                           </span>
-                          {/* keterangan singkat (audit "Navigation Clunkiness"):
-                              satu baris konteks supaya tiap tujuan jelas tanpa
-                              perlu membukanya dulu. Yang terkunci diganti
-                              keterangan paket pembukanya — tetap satu baris,
-                              tetapi langsung menjawab "kenapa digembok". */}
-                          <span
-                            className={cn(
-                              'text-[10px] leading-snug',
-                              locked
-                                ? 'font-semibold text-daisy-deep'
-                                : 'font-normal text-forest-muted',
-                            )}
-                          >
-                            {locked ? `Buka di ${unlockName}` : hint}
-                          </span>
+                          {/* ── CAPTION TIAP TILE DIHAPUS (permintaan pemilik produk)
+                              Dulu setiap tile punya baris keterangan satu-baris
+                              ("Saldo semua dompet", "Jatah harian & celengan",
+                              "Pengingat jatuh tempo", …). Aturannya sekarang:
+                              tile = IKON + NAMA. Nama halaman sudah menjelaskan
+                              dirinya, dan delapan baris caption kecil membuat laci
+                              ini terbaca seperti daftar dokumentasi, bukan menu.
+                              `hint` di `lib/navigation.ts` tetap disimpan (dipakai
+                              `title` di tempat lain/kelak), hanya berhenti
+                              dirender di sini.
+
+                              SATU baris tetap ada: keterangan paket pembuka saat
+                              menunya TERKUNCI ("Buka di Sultan"). Itu status, bukan
+                              caption — tanpa baris itu gemboknya jadi misteri. */}
+                          {locked && (
+                            <span className="text-[10px] font-semibold leading-snug text-daisy-deep">
+                              {`Buka di ${unlockName}`}
+                            </span>
+                          )}
                         </Link>
                       )
                     })}
