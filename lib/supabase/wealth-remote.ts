@@ -36,12 +36,36 @@ export interface RemoteWealth {
   assetTransactions: AssetTransaction[]
 }
 
-/** harga pasar terakhir per aset (baris `kind='price'` terbaru menang) */
-function latestPrices(rows: AssetTransactionDbRow[]): Map<string, { price: number; date: string }> {
-  const map = new Map<string, { price: number; date: string }>()
+/**
+ * Harga pasar terakhir per aset (baris `kind='price'` terbaru menang) + stempel
+ * waktunya.
+ *
+ * ── STAMPEL WAKTU: `created_at`, BUKAN `date` ────────────────────────────────
+ * `date` di `asset_transactions` bertipe `date` (hanya TANGGAL). Selama
+ * "Terakhir diperbarui" dibaca dari kolom itu, jamnya selalu jatuh ke tengah
+ * malam UTC — dan di zona `Asia/Jakarta` (`formatPriceStamp`) jadi **07:00**,
+ * berapa pun jam user menekan "Update Harga". Keluhan pemilik produk: "baru aja
+ * gua update, tapi terakhir di perbaruinya itu ngga real time".
+ *
+ * `created_at` (timestamptz, default `now()`) membawa jam sebenarnya, jadi
+ * stempel di layar cocok dengan tindakan user. `date` tetap dipakai sebagai
+ * cadangan untuk baris lama yang kolomnya kosong.
+ *
+ * Fungsi ini MURNI (tanpa jaringan) supaya aturannya bisa diuji langsung —
+ * lihat `lib/supabase/wealth-remote.test.ts`.
+ */
+export function priceStampOf(row: AssetTransactionDbRow): string {
+  const createdAt = typeof row.created_at === 'string' ? row.created_at.trim() : ''
+  return createdAt || row.date
+}
+
+export function latestPriceByAsset(
+  rows: AssetTransactionDbRow[],
+): Map<string, { price: number; at: string }> {
+  const map = new Map<string, { price: number; at: string }>()
   for (const row of rows) {
     if (!row?.investment_id || map.has(row.investment_id)) continue
-    map.set(row.investment_id, { price: Number(row.price) || 0, date: row.date })
+    map.set(row.investment_id, { price: Number(row.price) || 0, at: priceStampOf(row) })
   }
   return map
 }
@@ -78,12 +102,12 @@ export async function readRemoteWealth(): Promise<RemoteWealth | null> {
     /* satu tabel inti gagal dibaca = bacaan ini tidak sah → jalur lokal */
     if (invRes.error || debtRes.error) return null
 
-    const priceByAsset = latestPrices((priceRes.data ?? []) as AssetTransactionDbRow[])
+    const priceByAsset = latestPriceByAsset((priceRes.data ?? []) as AssetTransactionDbRow[])
     const investments = ((invRes.data ?? []) as InvestmentDbRow[])
       .filter((row) => Boolean(row?.id))
       .map((row) => {
         const last = priceByAsset.get(row.id)
-        return last ? toInvestment(row, { currentPrice: last.price, lastUpdate: last.date }) : toInvestment(row)
+        return last ? toInvestment(row, { currentPrice: last.price, lastUpdate: last.at }) : toInvestment(row)
       })
 
     const remainingById = new Map(

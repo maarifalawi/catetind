@@ -107,6 +107,14 @@ export interface AssetTransactionDbRow {
   date: string
   note?: string
   client_tx_id: string
+  /**
+   * Stempel waktu baris (`timestamptz`, default `now()` di tabel).
+   *
+   * KENAPA DIBACA: `date` di atas hanya TANGGAL. "Terakhir diperbarui" di halaman
+   * Kekayaan butuh jam, jadi ia memakai kolom ini — bukan `date`. Lihat
+   * `latestPriceByAsset()` di `wealth-remote.ts`.
+   */
+  created_at?: string | null
 }
 
 /** `asset_class` tak dikenal jatuh ke 'mutual_fund' (paling umum), bukan ditebak liar */
