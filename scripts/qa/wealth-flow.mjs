@@ -332,6 +332,39 @@ try {
   record('investasi', 'server: nilai 10 × Rp 112.500 = Rp 1.125.000', Number(invValue?.value) === 1_125_000, JSON.stringify(invValue ?? null))
   record('investasi', 'imbal hasil +12,5% tampil di layar', /1\.125\.000/.test(await screen()) && /12[.,]50?\s*%/.test(await screen()))
 
+  /* ── STEMPEL "TERAKHIR DIPERBARUI" HARUS BERJAM ───────────────────────────
+     Bug nyata (keluhan pemilik produk: "baru aja gua update, tapi terakhir di
+     perbaruinya itu ngga real time"): stempel dulu dibaca dari
+     `asset_transactions.date` yang bertipe `date` (hanya TANGGAL). Tengah malam
+     UTC = 07:00 WIB, jadi jamnya SELALU 07:00 berapa pun jam user mengoreksi
+     harga. Sekarang dibaca dari `created_at` (timestamptz), jadi harus sama
+     dengan jam update ini (toleransi 10 menit untuk pembulatan/penundaan). */
+  const stampText = await page.evaluate(() => {
+    const nodes = Array.from(document.querySelectorAll('span, p'))
+    const hit = nodes.find((el) =>
+      /^Terakhir diperbarui \d{1,2} \w{3} \d{4}, \d{2}:\d{2}$/.test((el.textContent || '').trim()),
+    )
+    return hit ? (hit.textContent || '').trim() : ''
+  })
+  const stampTime = /(\d{2}):(\d{2})$/.exec(stampText)
+  const nowJakarta = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(new Date())
+  const [nowHour, nowMinute] = nowJakarta.split(':').map(Number)
+  const stampMinutes = stampTime ? Number(stampTime[1]) * 60 + Number(stampTime[2]) : -1
+  const rawDrift = stampMinutes < 0 ? 999 : Math.abs(stampMinutes - (nowHour * 60 + nowMinute))
+  /* dekat tengah malam, selisihnya bisa "memutar" (23:58 vs 00:02) */
+  const driftMinutes = Math.min(rawDrift, 1440 - rawDrift)
+  record(
+    'harga',
+    'stempel "Terakhir diperbarui" memakai JAM update (bukan 07:00 tetap)',
+    stampMinutes >= 0 && driftMinutes <= 10,
+    `${stampText || '(stempel tidak ditemukan)'} · sekarang ${nowJakarta} WIB`,
+  )
+
   /* ══ 3. ASET FISIK (PROPERTI) ═════════════════════════════════════════════ */
   await page.getByRole('tab', { name: 'Properti', exact: true }).click()
   await wait(700)
