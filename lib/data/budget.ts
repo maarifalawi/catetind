@@ -856,6 +856,34 @@ export function sinkingObligationOf(funds: SinkingFundItem[]): number {
     .reduce((sum, fund) => sum + monthlyNeeded(fund.target, fund.current, fund.deadline), 0)
 }
 
+/**
+ * RINCIAN kewajiban celengan per fund — daftar yang sama dengan
+ * `sinkingObligationOf()`, tapi tidak dijumlah: satu baris per celengan yang
+ * masih menagih, urut dari yang paling besar.
+ *
+ * KENAPA ADA: satu angka gabungan ("Celengan periode ini Rp 10.666.667") tanpa
+ * asal-usulnya membuat user tidak bisa berbuat apa-apa saat jatah hariannya
+ * ditahan — ia tidak tahu celengan mana yang menagih, apalagi mana yang bisa
+ * disesuaikan. Kartu "jatah ditahan" memakai daftar ini (maks 3 baris) supaya
+ * penyebabnya terbaca, bukan cuma akibatnya.
+ *
+ * Rumusnya SATU dengan `sinkingObligationOf()` (`monthlyNeeded`), jadi jumlah
+ * baris di sini selalu sama dengan angka gabungan di kartu.
+ */
+export function sinkingFundBreakdown(
+  funds: SinkingFundItem[] = [],
+): { id: SinkingFundItem['id']; name: string; monthly: number }[] {
+  return funds
+    .filter((fund) => !fund.contributedThisMonth)
+    .map((fund) => ({
+      id: fund.id,
+      name: fund.name,
+      monthly: monthlyNeeded(fund.target, fund.current, fund.deadline),
+    }))
+    .filter((row) => row.monthly > 0)
+    .sort((a, b) => b.monthly - a.monthly)
+}
+
 /* Catatan: `DAILY_HUD` (angka kanon bulan kalender) didefinisikan SETELAH
    `INITIAL_SINKING_FUNDS` di bawah, karena kewajiban celengannya perlu data itu. */
 
@@ -1506,15 +1534,40 @@ export const HUD_COPY = {
   notConfiguredA11y: 'Pemasukan bulanan belum diatur',
   /** CTA kecil di kartu Jatah Hari Ini /budget (paket 57.4) */
   moneySettingsCta: 'Atur pemasukan & cicilan',
-  /** state "jatah ditahan" (saldo tidak cukup memenuhi celengan bulan ini) */
+  /** state "jatah ditahan" (pemasukan periode ini belum cukup menutup kewajiban) */
   shortfallBadge: 'Jatah ditahan',
   shortfallCaption: 'jatah harian ditahan',
+  /**
+   * ── KENAPA KALIMAT INI DIUBAH (keluhan pemilik produk: "maksud jatah ditahan
+   *    tuh kaya gimana? apakah ada kesalahan disini?") ────────────────────────
+   * Versi lama berbunyi "Saldo tidak cukup untuk penuhi target celengan bulan
+   * ini" — padahal `computeDailyHud()` TIDAK PERNAH membaca saldo dompet. Yang
+   * dihitung: pemasukan periode ini − cicilan − kewajiban celengan −
+   * pengeluaran. Akibatnya user yang dompetnya berisi puluhan juta tetap membaca
+   * "saldo tidak cukup" — kalimat yang salah menyebut SEBAB. Sekarang kalimatnya
+   * menyebut bahan yang benar-benar dipakai rumus; nominalnya dirinci di kartu
+   * (`shortfallLedger`) supaya bisa dicocokkan sendiri oleh user.
+   */
   shortfallBody:
-    '⚠️ Saldo tidak cukup untuk penuhi target celengan bulan ini. Jatah harianmu ditahan.',
-  shortfallShortBy: 'Kurang',
-  /* netral periode: kewajiban celengan di window non-bulanan memang prorata
-     (paket 27), jadi jangan lagi disebut "bulan ini" */
-  shortfallObligationLead: 'Celengan periode ini',
+    'Jatah harianmu ditahan karena pemasukan periode ini belum cukup menutup cicilan, celengan, dan pengeluaranmu. Catat pemasukan atau sesuaikan celengan dulu, biar jatahnya bisa dibuka lagi.',
+  /** label baris rincian hitungan di kartu "jatah ditahan" */
+  shortfallLedger: {
+    income: 'Pemasukan periode ini',
+    installments: 'Cicilan',
+    obligations: 'Celengan periode ini',
+    spent: 'Pengeluaran',
+    result: 'Kurang',
+  },
+  /** judul daftar celengan penyebab (urut dari yang paling menagih) */
+  shortfallFundsLead: 'Celengan yang paling menagih',
+  /** satuan setelah nominal kewajiban bulanan tiap celengan */
+  shortfallFundsUnit: '/bulan',
+  /** CTA: buka zona Celengan Impian di halaman yang sama */
+  shortfallManageCta: 'Kelola celengan',
+  /** CTA cadangan: pemasukan & cicilan diatur di Pengaturan */
+  shortfallSettingsCta: 'Atur pemasukan & cicilan',
+  /** pintu dari kartu ringkas Home ke rincian lengkap di /budget */
+  shortfallDetailCta: 'Lihat rinciannya',
 } as const
 
 /* ── COPY KARTU JATAH HARI INI DI HOME ────────────────────────────────────

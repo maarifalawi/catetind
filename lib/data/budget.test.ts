@@ -22,10 +22,12 @@ import {
   SINKING_NUDGE_COPY,
   scopeCaptionFor,
   sinkingObligationOf,
+  sinkingFundBreakdown,
   spentInWindow,
   spentOn,
   type BudgetItem,
   type PeriodWindow,
+  type SinkingFundItem,
 } from './budget'
 import type { HistoryTransaction } from './history'
 
@@ -566,4 +568,63 @@ describe('SINKING_NUDGE_COPY · copy pendek tanpa emoji', () => {
     expect(SINKING_NUDGE_COPY.ctaHref).toBe('/budget')
   })
 })
+
+/* ── RINCIAN KEWAJIBAN CELENGAN = ANGKA YANG SAMA DENGAN KARTU ───────────────
+   Kartu "jatah ditahan" sekarang menyebut celengan MANA yang menagih. Risikonya
+   jelas: rincian bisa bercerita lain daripada angka gabungan. Karena itu tesnya
+   bukan angka hafalan, melainkan INVARIAN: jumlah baris rincian HARUS sama
+   dengan `sinkingObligationOf()` — rumus yang dipakai `computeDailyHud()`. */
+describe('sinkingFundBreakdown · rincian kewajiban celengan', () => {
+  const fund = (over: Partial<SinkingFundItem>): SinkingFundItem => ({
+    id: 1,
+    name: 'Celengan',
+    target: 3_000_000,
+    current: 0,
+    deadline: '2027-06-01',
+    priority: 'sedang',
+    stage: 'plant',
+    scope: 'pribadi',
+    contributedThisMonth: false,
+    ...over,
+  })
+
+  it('jumlah rincian = kewajiban kanon (satu rumus, tidak boleh beda)', () => {
+    const funds = [
+      fund({ id: 1, name: 'Konser', target: 3_000_000, current: 1_800_000, deadline: '2026-12-15' }),
+      fund({ id: 2, name: 'Dana Darurat', target: 15_000_000, current: 4_200_000 }),
+      fund({ id: 3, name: 'iPhone', target: 18_000_000, current: 10_000_000, deadline: '2027-01-15' }),
+    ]
+    const total = sinkingFundBreakdown(funds).reduce((sum, row) => sum + row.monthly, 0)
+    expect(total).toBe(sinkingObligationOf(funds))
+  })
+
+  it('urut dari yang paling menagih (yang pertama dibaca user)', () => {
+    const funds = [
+      fund({ id: 1, name: 'Kecil', target: 1_200_000, current: 0, deadline: '2027-06-01' }),
+      fund({ id: 2, name: 'Besar', target: 18_000_000, current: 0, deadline: '2027-01-15' }),
+    ]
+    const rows = sinkingFundBreakdown(funds)
+    expect(rows[0].name).toBe('Besar')
+    expect(rows[0].monthly).toBeGreaterThanOrEqual(rows[1].monthly)
+  })
+
+  it('celengan yang SUDAH disetor bulan ini tidak ikut menagih', () => {
+    const funds = [fund({ id: 1, name: 'Sudah', contributedThisMonth: true }), fund({ id: 2, name: 'Belum' })]
+    expect(sinkingFundBreakdown(funds).map((row) => row.name)).toEqual(['Belum'])
+    expect(sinkingFundBreakdown(funds).reduce((sum, row) => sum + row.monthly, 0)).toBe(
+      sinkingObligationOf(funds),
+    )
+  })
+
+  it('target yang sudah tercapai tidak menghasilkan baris Rp 0', () => {
+    const funds = [fund({ id: 1, target: 1_000_000, current: 1_000_000 })]
+    expect(sinkingFundBreakdown(funds)).toEqual([])
+  })
+
+  it('tanpa celengan → daftar kosong (kartu tidak merender blok apa pun)', () => {
+    expect(sinkingFundBreakdown([])).toEqual([])
+    expect(sinkingFundBreakdown()).toEqual([])
+  })
+})
+
 

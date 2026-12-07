@@ -11,6 +11,7 @@ import {
   TODAY_ISO,
   SPENDING_REVIEW_COPY,
   computeDailyHud,
+  earnedInWindow,
   hudStatusFor,
   periodIncome,
   periodWindowForTab,
@@ -89,17 +90,44 @@ export const DailyHudCard = memo(function DailyHudCard() {
   const spentToday = useMemo(() => spentOn(ledger, today || window.startISO), [ledger, today, window])
 
   const configured = hasConfiguredIncome(settings)
+  /**
+   * ── SATU ANGKA DENGAN /budget (perbaikan 6 Des 2026) ────────────────────────
+   * Dua masukan di bawah dulu BEDA dari halaman Budget, sehingga user yang sama
+   * bisa melihat dua angka "Jatah Hari Ini":
+   *
+   *   · `earned` — pemasukan yang BENAR-BENAR tercatat di periode ini. Dulu Home
+   *     mengabaikannya (selalu memakai pemasukan bulanan dari Pengaturan),
+   *     sementara `/budget` memakai yang tercatat lebih dulu. Sekarang keduanya
+   *     mengirim `earnedInWindow()` dari ledger yang sama.
+   *   · `contextFunds` — kewajiban celengan KONTEKS AKTIF. Dulu semua celengan
+   *     dipotong walau user sedang melihat "Pribadi", jadi jatah bisa ditahan
+   *     oleh celengan konteks lain yang bahkan tidak tampil di layar mana pun.
+   */
+  const earned = useMemo(() => earnedInWindow(ledger, window), [ledger, window])
+  const contextFunds = useMemo(
+    () => funds.filter((fund) => fund.scope === context),
+    [funds, context],
+  )
   const hud = useMemo(
     () =>
       computeDailyHud({
         monthlyIncome: settings.monthlyIncome,
         totalInstallments: settings.totalInstallments,
-        sinkingFunds: funds,
+        sinkingFunds: contextFunds,
         spent,
         spentToday,
+        earned,
         window,
       }),
-    [settings.monthlyIncome, settings.totalInstallments, funds, spent, spentToday, window],
+    [
+      settings.monthlyIncome,
+      settings.totalInstallments,
+      contextFunds,
+      spent,
+      spentToday,
+      earned,
+      window,
+    ],
   )
   /* pemasukan periode = konfigurasi user ATAU catatan nyata di jendela ini */
   const income = useMemo(
@@ -174,10 +202,19 @@ export const DailyHudCard = memo(function DailyHudCard() {
           />
         </div>
       ) : hud.shortfall ? (
-        /* ── Jatah ditahan (audit UX #2) — jangan pernah "Rp 0" tanpa sebab */
+        /* ── Jatah ditahan (audit UX #2) — jangan pernah "Rp 0" tanpa sebab ────
+           Home hanya menampilkan RINGKASAN: sebabnya + satu pintu ke rincian
+           lengkap (hitungan per komponen & celengan penyebab) di /budget. Tanpa
+           pintu itu, user melihat "ditahan" tapi tidak tahu harus mengubah apa. */
         <div className="mt-5 rounded-2xl bg-hud-terracotta/[0.08] px-4 py-6 text-center ring-1 ring-hud-terracotta/20">
           <p className="text-base font-medium text-hud-terracotta">{HUD_COPY.shortfallBadge}</p>
           <p className="mt-1.5 text-[13px] leading-relaxed text-forest-muted">{HUD_COPY.shortfallBody}</p>
+          <Link
+            href="/budget"
+            className="mt-3 inline-flex items-center rounded-full bg-hud-terracotta/12 px-3.5 py-2 text-[12.5px] font-medium text-hud-terracotta transition-colors hover:bg-hud-terracotta/20"
+          >
+            {HUD_COPY.shortfallDetailCta}
+          </Link>
         </div>
       ) : (
         /* ── HUD PADAT (58.5 · 66): angka utama + bar progres ────────────────

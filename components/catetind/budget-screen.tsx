@@ -69,11 +69,11 @@ import {
 } from '@/lib/money/funds-store'
 import {
   getMoneySnapshot,
-  recordedTransactions,
   useMoneyStore,
   walletFundsCheckById,
   walletNameOfId,
 } from '@/lib/money/store'
+import { recordedTransactionsForContext } from '@/lib/money/context-filter'
 import { readBudgets, writeBudgets } from '@/lib/budget-storage'
 import { useUserMoneySettings } from '@/lib/user-money-settings'
 import { dayOfMonth } from '@/lib/time'
@@ -275,7 +275,23 @@ export function BudgetScreen({
   const hydrating = !snapshot.hydrated
   /** muat chunk sheet setelah halaman idle, bukan di jalur kritis hidrasi */
   useEffect(() => warmLazySheets(), [])
-  const ledger = useMemo(() => recordedTransactions(snapshot), [snapshot])
+  /**
+   * ── LEDGER HANYA KONTEKS AKTIF (perbaikan 6 Des 2026) ──────────────────────
+   * Dulu halaman ini memakai `recordedTransactions(snapshot)` — SELURUH konteks —
+   * sementara daftar budget & celengan di layar yang sama disaring konteks. Dua
+   * akibat nyata:
+   *   · pilihan "Pribadi/Keluarga" tidak mengubah angka Jatah Hari Ini, padahal
+   *     angka di bawahnya berubah → user merasa angkanya tidak nyambung;
+   *   · `DailyHudCard` di Home memakai ledger TERFILTER konteks
+   *     (`recordedTransactionsForContext`), jadi dua layar bisa menampilkan dua
+   *     angka "Jatah Hari Ini" untuk user yang sama.
+   * Sekarang keduanya membaca daftar baris yang sama (`recordedTransactionsForContext`),
+   * jadi satu user = satu angka, di layar mana pun.
+   */
+  const ledger = useMemo(
+    () => recordedTransactionsForContext(snapshot, context),
+    [snapshot, context],
+  )
   /** hari ke berapa hari ini (status "telat" celengan & sapu bersih) */
   const currentDay = today ? dayOfMonth(today, CURRENT_DAY) : CURRENT_DAY
 
@@ -334,23 +350,25 @@ export function BudgetScreen({
   )
 
   /* ── JATAH HARIAN — dihitung SETELAH cicilan & celengan (audit UX #2) ──
-     Kalau kewajiban celengan bulan ini melebihi sisa uang, `hud.shortfall`
+     Kalau kewajiban celengan periode ini melebihi uang yang masuk, `hud.shortfall`
      bernilai true → kartu Jatah Hari Ini pindah ke nada terracotta dan jatah
      harian DITAHAN, bukan ditampilkan seolah aman dibelanjakan.
 
-     Tiga catatan periode (prompt 26 & 27):
-     • kewajiban celengan dihitung dari SEMUA fund — kartu ini metrik GLOBAL
-       (audit UX #3) dan disamakan dengan `DAILY_HUD` yang dipakai Home.
-       Sejak paket 27 daftar `funds` itu DIKIRIM APA ADANYA (`sinkingFunds`),
-       bukan diubah jadi satu angka bulanan dulu: jatah harian memotong
-       kewajiban periode ini (prorata per window, satu rumus dengan cicilan),
-       dan begitu user menambah celengan baru, angkanya ikut berubah;
-     • `window` bukan cuma panjang pembagi: kolam uangnya (pemasukan, uang
-       keluar, cicilan) ikut window lewat `periodPool()` — jadi tab Mingguan
-       memakai pemasukan & pengeluaran MINGGU itu, dan tab Siklus Gajian
-       memakai rentang 25-an, bukan bulan kalender;
-     • tab Bulanan tetap memakai konstanta kanon (lewat `periodPool()`), jadi
-       angkanya tidak berubah dari sebelumnya dan sama dengan kartu Home.
+     DUA PERBAIKAN 6 Des 2026 (keluhan "maksud jatah ditahan tuh kaya gimana?"):
+
+     • CELENGAN YANG DIPOTONG = CELENGAN KONTEKS AKTIF (`visibleFunds`). Dulu
+       daftar `funds` dikirim APA ADANYA dengan alasan "kartu ini metrik global",
+       padahal daftar celengan di halaman yang sama disaring konteks: memilih
+       "Pribadi" tetap menagih celengan "Keluarga", dan user tidak bisa melihat
+       sumber angkanya di daftar mana pun. Sekarang yang dipotong = yang tampil.
+
+     • PEMASUKAN & PENGELUARAN dari ledger konteks aktif (`ledger` di atas),
+       sama dengan `DailyHudCard` di Home. Sebelumnya Home bisa menampilkan angka
+       berbeda untuk user yang sama (Home mengabaikan `earned`, halaman ini tidak).
+
+     `window` tetap menentukan panjang pembagi & kolam periode (tab Mingguan
+     memakai pemasukan & pengeluaran MINGGU itu, tab Siklus Gajian memakai
+     rentang 25-an).
 
      Angka panel Review & kartu kategori membaca `hud` dan `window` yang sama
      (lihat `spendingReview()`), jadi satu layar tidak mungkin punya dua cerita. */
@@ -366,13 +384,21 @@ export function BudgetScreen({
       computeDailyHud({
         monthlyIncome: settings.monthlyIncome,
         totalInstallments: settings.totalInstallments,
-        sinkingFunds: funds,
+        sinkingFunds: visibleFunds,
         spent,
         spentToday,
         earned,
         window: period,
       }),
-    [settings.monthlyIncome, settings.totalInstallments, funds, spent, spentToday, earned, period],
+    [
+      settings.monthlyIncome,
+      settings.totalInstallments,
+      visibleFunds,
+      spent,
+      spentToday,
+      earned,
+      period,
+    ],
   )
 
   /* ── PEMASUKAN DI PERIODE AKTIF (PRD 2B.3) ─────────────────────────────
@@ -738,6 +764,10 @@ export function BudgetScreen({
           masked={masked}
           window={period}
           income={income}
+          /* rincian celengan penyebab + CTA "Kelola celengan" yang pindah ke
+             zona Celengan Impian pada halaman ini (bukan tautan ke halaman lain) */
+          funds={visibleFunds}
+          onManageFunds={() => setActiveTab('goals')}
         />
       </div>
 
