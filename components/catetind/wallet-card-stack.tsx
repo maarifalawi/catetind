@@ -114,11 +114,30 @@ type Visual = {
 
 const spring = (p: number): Spring => ({ p, v: 0 })
 
+/**
+ * Keadaan awal satu kartu.
+ *
+ * ── KENAPA MULAI "SETTLED" (opacity 1, rise 0) ─────────────────────────────
+ * Dulu SEMUA kartu lahir di `opacity: 0` dan `rise: ENTER_RISE`, lalu engine
+ * memudarkannya masuk. Itu terlihat benar untuk satu kartu yang baru di-deal,
+ * tetapi saat halaman dibuka DECK PENUH lahir sekaligus (kartu agregat + tiap
+ * dompet): keempat kartu memudar bersamaan sambil bertumpuk pada offset 30px,
+ * sehingga beberapa ratus milidetik kartu depan TEMBUS PANDANG dan teks kartu
+ * belakang terbaca menumpuk di atasnya ("BCA Rp 1.394.967" menimpa
+ * "Rp 345.052.838"). Di HP lambat keadaan itu bertahan lama dan terbaca sebagai
+ * dashboard rusak/ngelag — buktinya ada di `qa-shots/batik-deck-dashboard.png`.
+ *
+ * Sekarang kartu baru lahir LANGSUNG di tempatnya. Animasi "deal-in" tidak
+ * hilang: ia dipasang eksplisit oleh jalur yang memang ingin menganimasikan
+ * (`startPrev` / commit `startNext` / kartu baru setelah Tambah Dompet), jadi
+ * yang beranimasi hanya kartu yang benar-benar BERpindah slot — bukan seluruh
+ * deck saat halaman dimuat.
+ */
 const makeVisual = (slot: number): Visual => ({
   x: spring(0),
   slot: spring(slot),
-  rise: spring(ENTER_RISE), // kartu yang baru muncul selalu "di-deal" naik dari bawah
-  opacity: spring(0),
+  rise: spring(0),
+  opacity: spring(1),
 })
 
 /** integrasi semi-implicit Euler + settle detection: snap saat benar-benar diam,
@@ -767,6 +786,7 @@ export const WalletCardStack = memo(function WalletCardStack({
     name,
     sub,
     amount,
+    peek = false,
   }: {
     entry: DeckEntry
     badge: ReactNode
@@ -774,6 +794,14 @@ export const WalletCardStack = memo(function WalletCardStack({
     sub: string
     /** nominal saldo (Rp) â€” satu-satunya angka di kartu */
     amount: number
+    /**
+     * true = kartu ini BUKAN kartu depan → hanya ±30px tepi atasnya yang
+     * terlihat, jadi lapisan hiasan mahal (dua `blur-3xl`, kilau diagonal, sabuk
+     * parang, garis highlight) dilewati. Hemat raster GPU di HP: sebelumnya
+     * 4 kartu merender hiasan yang sama = 8 lingkaran blur besar hidup terus di
+     * dashboard (keluhan "dashboard ngelag").
+     */
+    peek?: boolean
   }) => {
     const face = faceOf(entry, entry.type === 'wallet' ? themePrefs[entry.wallet.id] ?? null : null)
     const art = artOf(face.art)
@@ -798,33 +826,41 @@ export const WalletCardStack = memo(function WalletCardStack({
           <rect width="100%" height="100%" fill={`url(#card-art-${art})`} />
         </svg>
         {/* SABUK PARANG di kaki kartu — motif yang sama untuk semua jenis
-            dompet (bank, e-wallet, tunai), jadi tidak ada kartu yang polos. */}
-        <svg
-          aria-hidden
-          data-catetind-batik
-          className="pointer-events-none absolute inset-0 h-full w-full [mask-image:linear-gradient(to_top,black_0%,black_18%,transparent_50%)]"
-        >
-          <rect width="100%" height="100%" fill="url(#card-art-parang)" />
-        </svg>
-        {/* aurora di-tint warna dompet: terang di kanan atas, gelap di kiri bawah â†’ kedalaman */}
-        <div
-          aria-hidden
-          className={cn('absolute -right-16 -top-24 h-64 w-64 rounded-full blur-3xl', face.glow)}
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-28 -left-12 h-64 w-64 rounded-full bg-soil/30 blur-3xl"
-        />
-        {/* kilau diagonal halus seperti kartu fisik */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-br from-cream/[0.13] via-cream/[0.03] to-transparent [mask-image:linear-gradient(135deg,black_0%,transparent_55%)]"
-        />
-        {/* garis highlight tipis di bibir atas kartu */}
-        <div
-          aria-hidden
-          className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cream/40 to-transparent"
-        />
+            dompet (bank, e-wallet, tunai), jadi tidak ada kartu yang polos.
+            Kartu belakang (`peek`) tidak perlu: kakinya tertutup kartu depan. */}
+        {!peek && (
+          <svg
+            aria-hidden
+            data-catetind-batik
+            className="pointer-events-none absolute inset-0 h-full w-full [mask-image:linear-gradient(to_top,black_0%,black_18%,transparent_50%)]"
+          >
+            <rect width="100%" height="100%" fill="url(#card-art-parang)" />
+          </svg>
+        )}
+        {/* aurora + bayangan dalam: hanya kartu depan yang benar-benar terlihat
+            utuh, jadi dua lingkaran `blur-3xl` ini pun hanya dirender di sana. */}
+        {!peek && (
+          <>
+            <div
+              aria-hidden
+              className={cn('absolute -right-16 -top-24 h-64 w-64 rounded-full blur-3xl', face.glow)}
+            />
+            <div
+              aria-hidden
+              className="absolute -bottom-28 -left-12 h-64 w-64 rounded-full bg-soil/30 blur-3xl"
+            />
+            {/* kilau diagonal halus seperti kartu fisik */}
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-br from-cream/[0.13] via-cream/[0.03] to-transparent [mask-image:linear-gradient(135deg,black_0%,transparent_55%)]"
+            />
+            {/* garis highlight tipis di bibir atas kartu */}
+            <div
+              aria-hidden
+              className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cream/40 to-transparent"
+            />
+          </>
+        )}
 
         {/* TIGA blok isi â€” identitas (kiri atas) â†’ NOMINAL (tengah) â†’ baris bawah
             (chip EMV di kiri + brand mark di kanan) â€” DISEBAR rata vertikal
@@ -1051,8 +1087,8 @@ export const WalletCardStack = memo(function WalletCardStack({
 
         {/* glow ambient di belakang kartu â€” kesan lembut & hidup di atas kanvas cream */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 top-10">
-          <div className="absolute inset-x-2 bottom-0 h-36 rounded-[50%] bg-mint/25 blur-[70px]" />
-          <div className="absolute left-4 top-4 h-28 w-40 rounded-[50%] bg-sage/80 blur-[60px]" />
+          <div className="absolute inset-x-2 bottom-0 h-36 rounded-[50%] bg-mint/25 blur-2xl sm:blur-[70px]" />
+          <div className="absolute left-4 top-4 h-28 w-40 rounded-[50%] bg-sage/80 blur-xl sm:blur-[60px]" />
         </div>
 
         {/* sleeve dompet: panel kulit forest di belakang tumpukan â€” kartu-kartu terlihat
@@ -1084,7 +1120,7 @@ export const WalletCardStack = memo(function WalletCardStack({
             "menyentak" kartu yang sedang beranimasi â†’ tidak ada kedipan/blank. */}
         {order.map((entry, i) => {
           const key = entryKey(entry)
-          ensureVisual(key, i)
+          const visual = ensureVisual(key, i)
           const isFront = i === 0
           const restDepth = Math.min(i, MAX_VISIBLE)
           const style: CSSProperties = {
@@ -1093,6 +1129,11 @@ export const WalletCardStack = memo(function WalletCardStack({
             transform: `translate3d(0, ${-restDepth * SLOT_STEP}px, 0) scale(${1 - restDepth * SLOT_SCALE})`,
             zIndex: 50 - Math.round(restDepth * 10),
             filter: `brightness(${1 - restDepth * 0.045})`,
+            /* opacity IKUT nilai visual saat render: kartu yang memang belum
+               "masuk" (mis. kartu yang baru diputar dari belakang) tidak sempat
+               tercat penuh satu frame sebelum engine menuliskannya. Untuk kartu
+               yang sudah settled nilainya 1, jadi tidak ada perubahan apa pun. */
+            opacity: visual.opacity.p,
           }
           return (
             <div
@@ -1113,9 +1154,13 @@ export const WalletCardStack = memo(function WalletCardStack({
               inert={!isFront}
               aria-hidden={!isFront || undefined}
               className={cn(
-                'absolute inset-x-0 will-change-transform',
+                'absolute inset-x-0',
+                /* `will-change` HANYA di kartu depan: hanya dia yang benar-benar
+                   bergerak (drag/keluar). Empat lapisan ber-will-change berarti
+                   empat layer GPU permanen + dua blur besar masing-masing —
+                   beban yang dibayar terus walau deck diam. */
                 isFront
-                  ? 'cursor-pointer rounded-[1.75rem] outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
+                  ? 'will-change-transform cursor-pointer rounded-[1.75rem] outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-cream'
                   : 'pointer-events-none',
               )}
               style={style}
@@ -1144,6 +1189,7 @@ export const WalletCardStack = memo(function WalletCardStack({
                          bukan konstanta demo (perbaikan audit K4) */
                       sub: `${wallets.length} dompet aktif`,
                       amount: totalBalance,
+                      peek: !isFront,
                     })
                   : cardFace({
                       entry,
@@ -1155,6 +1201,7 @@ export const WalletCardStack = memo(function WalletCardStack({
                       name: entry.wallet.name,
                       sub: entry.wallet.holder,
                       amount: entry.wallet.balance,
+                      peek: !isFront,
                     })}
             </div>
           )
