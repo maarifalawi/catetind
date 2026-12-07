@@ -1,5 +1,6 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { ACTIVE_ACCOUNT_HEADER } from '@/lib/account-scope'
 import { isPreviewRoute, previewEnabled } from '@/lib/preview-routes'
 import { isPublicRoute } from '@/lib/public-routes'
 import {
@@ -67,10 +68,10 @@ function hasSupabaseSessionCookie(request: NextRequest): boolean {
  */
 async function hasVerifiedSession(
   request: NextRequest,
-): Promise<{ ok: boolean; response: NextResponse; accessToken: string }> {
+): Promise<{ ok: boolean; response: NextResponse; accessToken: string; userId: string }> {
   const response = NextResponse.next({ request })
   if (!hasSupabaseConfig() || !hasSupabaseSessionCookie(request)) {
-    return { ok: false, response, accessToken: '' }
+    return { ok: false, response, accessToken: '', userId: '' }
   }
 
   const supabase = createServerClient(supabaseUrl(), supabaseAnonKey(), {
@@ -90,7 +91,7 @@ async function hasVerifiedSession(
 
   try {
     const { data, error } = await supabase.auth.getUser()
-    if (error || !data.user) return { ok: false, response, accessToken: '' }
+    if (error || !data.user) return { ok: false, response, accessToken: '', userId: '' }
     /* getUser() di atas sudah memverifikasi token ke Auth DAN bisa me-refresh
        sesi yang hampir habis. `getSession()` di sini hanya membaca sesi hasil
        verifikasi itu (bukan sumber izin), supaya pemeriksaan paket memakai
@@ -100,10 +101,26 @@ async function hasVerifiedSession(
       sessionData.session?.access_token ||
       readSupabaseSession(request.headers.get('cookie'))?.accessToken ||
       ''
-    return { ok: true, response, accessToken }
+    return { ok: true, response, accessToken, userId: data.user.id }
   } catch {
-    return { ok: false, response, accessToken: '' }
+    return { ok: false, response, accessToken: '', userId: '' }
   }
+}
+
+/**
+ * Titipkan id user hasil verifikasi ke REQUEST (bukan respons), supaya Server
+ * Component di bawahnya bisa membacanya lewat `headers()`.
+ *
+ * Cookie hasil refresh dari `@supabase/ssr` tetap dibawa: respons baru ini
+ * menyalin seluruh cookie yang sudah dipasang `hasVerifiedSession()`. Tanpa
+ * penyalinan itu, token yang baru di-refresh tidak sampai ke browser.
+ */
+function forwardVerifiedUser(source: NextResponse, request: NextRequest, userId: string): NextResponse {
+  const headers = new Headers(request.headers)
+  headers.set(ACTIVE_ACCOUNT_HEADER, userId)
+  const response = NextResponse.next({ request: { headers } })
+  for (const cookie of source.cookies.getAll()) response.cookies.set(cookie)
+  return response
 }
 
 export async function middleware(request: NextRequest) {
@@ -157,7 +174,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  return session.response
+  return session.userId ? forwardVerifiedUser(session.response, request, session.userId) : session.response
 }
 
 export const config = {

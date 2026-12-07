@@ -36,6 +36,23 @@
 export const ACTIVE_ACCOUNT_KEY = 'catet-active-account'
 
 /**
+ * ── HEADER REQUEST: ID USER HASIL VERIFIKASI MIDDLEWARE ─────────────────────
+ * Middleware sudah memverifikasi token ke Supabase Auth di SETIAP permintaan
+ * halaman app (`supabase.auth.getUser()`), lalu menitipkan id user itu ke
+ * request lewat header ini. `app/(app)/layout.tsx` (Server Component) membacanya
+ * dengan `headers()` dan meneruskannya ke `<AccountScope>`.
+ *
+ * KENAPA: sebelumnya `AccountScope` menahan SELURUH app sampai `/api/session`
+ * (satu request jaringan dari browser) selesai — di HP itu terasa sebagai
+ * "loading selesai tapi layar masih kosong". Dengan header ini, cakupan akun
+ * sudah pasti sejak render pertama, jadi tidak ada round-trip tambahan sebelum
+ * dashboard boleh tampil. Tidak ada otorisasi baru di sini: middleware tetap
+ * satu-satunya yang memutuskan boleh/tidak, dan route app tetap menolak
+ * permintaan tanpa sesi.
+ */
+export const ACTIVE_ACCOUNT_HEADER = 'x-catet-user-id'
+
+/**
  * Awalan SEMUA kunci milik app ini. Sama dengan `APP_STORAGE_PREFIX` di
  * `lib/account.ts` (dijaga `lib/account-scope.test.ts`) — didefinisikan ulang di
  * sini supaya modul ini tetap ringan (tanpa menarik store uang & Supabase).

@@ -1,4 +1,6 @@
 import { AccountScope } from '@/components/catetind/account-scope'
+import { headers } from 'next/headers'
+import { ACTIVE_ACCOUNT_HEADER } from '@/lib/account-scope'
 import { AIChatWidget } from '@/components/catetind/ai-chat-widget'
 import { AppLockProvider } from '@/components/catetind/app-lock-provider'
 import { DemoSeedGate } from '@/components/catetind/demo-seed-gate'
@@ -43,7 +45,18 @@ import { Toaster } from '@/components/ui/toaster'
 
    Halaman publik TIDAK memakai layout ini — mereka punya
    `app/(public)/layout.tsx` (hanya `<Toaster/>`). */
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+
+/* ── ID USER DARI MIDDLEWARE (perbaikan performa 6 Des 2026) ─────────────────
+   Middleware sudah memverifikasi sesi ke Supabase Auth di setiap permintaan
+   halaman app, lalu menitipkan id user lewat `ACTIVE_ACCOUNT_HEADER`. Layout ini
+   membacanya dan meneruskannya ke `<AccountScope>`, sehingga gerbang cakupan
+   akun selesai di render pertama — tidak perlu menunggu `/api/session` turun ke
+   browser dulu (itu round-trip yang membuat dashboard terlihat kosong lebih lama
+   di HP). Tanpa header (mis. dibuka di luar middleware) nilainya `null` dan
+   `AccountScope` memakai jalur lama. */
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const requestHeaders = await headers()
+  const serverUserId = requestHeaders.get(ACTIVE_ACCOUNT_HEADER)
   return (
     <>
       <ServiceWorkerRegistration />
@@ -55,7 +68,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           per akun. Gerbang ini menetapkan akun aktif LEBIH DULU (parkir/pulih
           kunci `catet*`), dan menahan render app sampai cakupannya pasti —
           lihat `lib/account-scope.ts`. */}
-      <AccountScope>
+      <AccountScope serverUserId={serverUserId}>
         {/* Konteks Uang Global (Pribadi/Keluarga/Bersama) — satu provider:
             Sidebar desktop & header mobile membaca nilai yang sama. */}
         <MoneyContextProvider>

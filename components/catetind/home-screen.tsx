@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import dynamic from 'next/dynamic'
 import { ArrowRight, Search } from 'lucide-react'
 import { ScreenShell } from './screen-shell'
 import { WalletCardStack } from './wallet-card-stack'
-import { CashFlowCard } from './cash-flow-card'
 import { DailyHudCard } from './daily-hud-card'
 import { DailyNudge } from './daily-nudge'
 import { GlobalPrivacyToggle } from './global-privacy-toggle'
@@ -24,10 +24,10 @@ import { MilestoneCelebration } from './milestone-celebration'
 import { useMonthlyReview } from '@/hooks/use-monthly-review'
 import { useMilestoneCelebration } from '@/hooks/use-milestone-celebration'
 import { useOnboardingGateStatus } from './onboarding-gate'
-import { ExpenseDistributionCard } from './expense-distribution-card'
 import { MyGoalsCard } from './my-goals-card'
 import { RecentTransactionsCard } from './recent-transactions-card'
 import { OverviewPanel } from './overview-panel'
+import { SkeletonCard } from './screen-skeleton'
 import { cashTotal, recordedTransactions, useMoneyStore } from '@/lib/money/store'
 import type { DeckSelection } from '@/lib/wallets'
 import { HISTORY_SEARCH_PARAM, historySearchHref } from '@/lib/data/history'
@@ -36,6 +36,34 @@ import { useTodayISO } from '@/lib/use-today-iso'
 import { HOME_HEADER_COPY, greetingNameOf } from '@/lib/data/home'
 import { CONTEXT_MENU_COPY, contextOptionsFor } from '@/lib/data/money-context'
 import { useSessionUser } from '@/hooks/use-session-user'
+
+/* ── KARTU GRAFIK DIKELUARKAN DARI CHUNK HALAMAN (performa mobile) ────────────
+   `recharts` adalah dependensi terberat di Dashboard dan dipakai dua kartu:
+   Arus Uang (AreaChart) dan Distribusi Pengeluaran (PieChart). Sebelum ini
+   keduanya diimpor langsung, sehingga browser WAJIB mengunduh + mem-parse
+   recharts sebelum dashboard bisa dipakai — bagian yang paling terasa di HP
+   ("buka web, loading selesai, tapi elemen belum muncul semua").
+
+   Keduanya sekarang punya chunk sendiri. Yang tampil lebih dulu adalah kerangka
+   setinggi kartunya (`SkeletonCard`), lalu grafiknya masuk. `ssr:false` dipakai
+   dengan sengaja: recharts tetap butuh mengukur DOM (`ResponsiveContainer`)
+   sebelum bisa menggambar apa pun, jadi versi server-nya memang tidak menambah
+   apa-apa selain HTML kosong.
+
+   CATATAN: kartu lain (dompet, jatah, transaksi, celengan, puzzle) TIDAK
+   dipindahkan ke `dynamic` — isinya data user dan harus ikut HTML pertama
+   supaya tidak ada tambahan "konten telat muncul". */
+const ChartSkeleton = ({ lines = 3 }: { lines?: number }) => (
+  <SkeletonCard className="h-full min-h-[18rem]" lines={lines} />
+)
+const CashFlowCard = dynamic(() => import('./cash-flow-card').then((m) => m.CashFlowCard), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+})
+const ExpenseDistributionCard = dynamic(
+  () => import('./expense-distribution-card').then((m) => m.ExpenseDistributionCard),
+  { ssr: false, loading: () => <ChartSkeleton lines={4} /> },
+)
 
 export function HomeScreen() {
   const [overviewOpen, setOverviewOpen] = useState(false)
