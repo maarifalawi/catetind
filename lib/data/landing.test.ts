@@ -194,14 +194,16 @@ describe('LP_PRICING - harga yang diiklankan = harga yang ditagih', () => {
     expect(PLANS.map((plan) => plan.lifetime)).toEqual([79_000, 99_000, 199_000])
   })
 
-  it('klaim harian di judul diturunkan dari paket termurah (setahun pemakaian)', () => {
-    /* Rp 79.000 / 365 ≈ Rp 216/hari - bukan angka tulis tangan yang bisa
-       melenceng dari harga katalog. */
-    expect(LP_PRICING.titleEmphasis).toBe(
-      `${formatIDR(Math.round(PLANS[0].lifetime / 365))}/hari`,
-    )
-    expect(LP_PRICING.titleEmphasis).toBe('Rp 216/hari')
-    expect(LP_PRICING.titleEmphasis).not.toContain('150')
+  it('judul harga menjual nilai sekali-jajan, bukan klaim nominal harian', () => {
+    /* Permintaan pemilik produk: "cuma Rp X/hari" dihapus dari judul section
+       harga. Harga harian hasil pembagian 365 hari terasa seperti menjual
+       bocor halus, dan angkanya ikut bergerak tiap harga katalog berubah.
+       Yang dikunci sekarang janji nilainya - utuh, termasuk titik penutup. */
+    const title = `${LP_PRICING.titleBefore}${LP_PRICING.titleEmphasis}${LP_PRICING.titleAfter}`
+    expect(title).toBe('Seharga sekali jajan, kepake seumur hidup.')
+    /* tidak ada sisa klaim per-hari di seluruh copy section harga */
+    expect(JSON.stringify(LP_PRICING)).not.toMatch(/\/hari/)
+    expect(title).not.toContain('216')
   })
 
   it('tidak ada daftar harga kedua di LP_PRICING', () => {

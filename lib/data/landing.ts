@@ -1701,23 +1701,18 @@ export const LP_MISSION = {
    Slot "Khusus Pasangan" tetap diganti fakta nyata: Joint Wallet termasuk di
    Paket Waras. Tidak ada dua akun, tidak ada harga baru. */
 
-/**
- * Klaim "cuma Rp X/hari" di judul section harga.
- *
- * DITURUNKAN dari paket TERMURAH dibagi SATU TAHUN pemakaian (365 hari), bukan
- * angka tulis tangan: klaim harian yang lebih kecil dari harga sebenarnya akan
- * menjadi janji palsu, dan klaim yang ditulis manual pasti melenceng begitu
- * harga katalog berubah. Dengan harga rilis Rp 79.000 → Rp 216/hari.
- */
-const LP_DAILY_PRICE_LABEL = `${formatIDR(Math.round(PLANS[0].lifetime / 365))}/hari`
-
 export const LP_PRICING = {
   eyebrow: 'Harga',
-  /* Satu baris saja (tanpa subjudul): angka harian di-highlight TIPIS di
-     tengah kalimat, tanpa pill/latar. Hanya nominal yang ditebalkan, jadi
-     teks terbaca: "Beresin bocor halus, cuma Rp 216/hari". */
-  titleBefore: 'Beresin bocor halus, cuma ',
-  titleEmphasis: LP_DAILY_PRICE_LABEL,
+  /* Satu baris saja (tanpa subjudul), dengan satu bagian ditebalkan TIPIS di
+     tengah kalimat, tanpa pill/latar.
+
+     Permintaan pemilik produk: klaim "cuma Rp X/hari" DIHAPUS dari judul.
+     Harga harian hasil pembagian 365 hari justru menjual "bocor halus",
+     padahal section ini yang membereskan bocor halus - angkanya juga bergerak
+     tiap kali harga katalog berubah. Yang ditebalkan sekarang janji nilainya,
+     bukan nominal: "Seharga sekali jajan, kepake seumur hidup." */
+  titleBefore: 'Seharga sekali jajan, ',
+  titleEmphasis: 'kepake seumur hidup.',
   titleAfter: '',
   /** pill pembeda di kartu (tanpa angka persen yang tidak dihitung) */
   savingsLabel: 'Paling hemat',
