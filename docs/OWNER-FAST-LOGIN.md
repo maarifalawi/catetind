@@ -1,7 +1,7 @@
 # Masuk Cepat Pemilik - kode tetap tanpa email
 
-> **Untuk siapa:** SATU akun pemilik/uji yang dipilih lewat env
-> `OWNER_TEST_EMAIL` (bukan akun pelanggan).
+> **Untuk siapa:** akun pemilik/uji yang dipilih lewat env
+> `OWNER_TEST_EMAIL` (bukan akun pelanggan). Boleh lebih dari satu akun.
 > **Apa yang berubah:** akun itu bisa masuk dengan kode tetap dari
 > `OWNER_TEST_OTP` dan **tidak ada email yang dikirim**. Semua email lain tetap
 > memakai OTP biasa.
@@ -22,6 +22,33 @@ OWNER_TEST_OTP=123456
 OWNER_TEST_LOGIN_ENABLED=1
 ```
 
+### Lebih dari satu akun (akun uji + akun pemilik)
+
+Kedua env boleh memuat **daftar dipisah koma**, dan pasangannya ditentukan
+**urutan**: email ke-1 memakai kode ke-1, email ke-2 memakai kode ke-2, dst.
+
+```env
+OWNER_TEST_EMAIL=shiimaify@gmail.com,al@gmail.com
+OWNER_TEST_OTP=123456,111111
+```
+
+Pasangan yang bentuknya salah (email tanpa `@`, kode bukan 6 angka) **dibuang
+seluruhnya** - jadi env yang salah tulis tidak pernah membuka jalur ini.
+Hanya email **pertama** yang ikut dihitung sebagai admin dashboard
+(`lib/admin/access.ts`); akun uji tambahan tidak otomatis boleh membaca data
+seluruh user.
+
+### Membuat akunnya (beserta paket & PIN)
+
+```bash
+node scripts/supabase/tambah-akun.mjs al@gmail.com sultan --pin=111111 --nama=al
+```
+
+Skrip itu membuat/memperbarui akun di Supabase Auth (email langsung
+terkonfirmasi, PIN 6 angka disimpan sebagai password), lalu menulis paketnya ke
+`user_subscriptions`. Email mesti terdaftar juga di `OWNER_TEST_EMAIL` +
+`OWNER_TEST_OTP` supaya PIN-nya bisa dipakai di layar masuk tanpa menunggu email.
+
 Syarat lain: `SUPABASE_SERVICE_ROLE_KEY` terpasang di environment server (bukan
 `NEXT_PUBLIC_*`). Kunci itu memang sudah dibutuhkan webhook Midtrans.
 
@@ -30,7 +57,7 @@ Syarat lain: `SUPABASE_SERVICE_ROLE_KEY` terpasang di environment server (bukan
 | Langkah | Email lain | Email di `OWNER_TEST_EMAIL` |
 |---|---|---|
 | Tekan **Kirim kode masuk** | Supabase mengirim OTP 6 angka ke inbox | **tidak ada email** - layar langsung ke langkah kode |
-| Ketik kode dari env | ditolak (bukan kode asli) | diterima |
+| Ketik kode dari env | ditolak (bukan kode asli) | diterima (kode milik email itu sendiri) |
 | Sesi | `verifyOtp` di browser | `POST /api/auth/owner` membuat sesi di **server** |
 
 Jalur pemilik tetap menghasilkan **sesi Supabase sungguhan**: cookie
@@ -84,6 +111,13 @@ sudah ada:
 
 ```bash
 node scripts/supabase/grant-akses.mjs <email-pemilik> sultan
+```
+
+Kalau akunnya belum ada sekalian, `tambah-akun.mjs` melakukan dua-duanya
+(akun + paket):
+
+```bash
+node scripts/supabase/tambah-akun.mjs <email> sultan --pin=111111 --nama=Nama
 ```
 
 Skrip itu menulis `user_subscriptions` (`tier_name = 'sultan'`,

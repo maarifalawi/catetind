@@ -69,7 +69,9 @@ if (!url || !service) {
 }
 
 const keep = new Set(
-  [...ALWAYS_KEEP, env.OWNER_TEST_EMAIL, ...extraKeep]
+  /* `OWNER_TEST_EMAIL` boleh berisi beberapa email (dipisah koma) - semuanya
+     akun pemilik/uji, jadi semuanya dilindungi dari penghapusan. */
+  [...ALWAYS_KEEP, ...(env.OWNER_TEST_EMAIL ?? '').split(','), ...extraKeep]
     .map((email) => (email ?? '').trim().toLowerCase())
     .filter(Boolean),
 )

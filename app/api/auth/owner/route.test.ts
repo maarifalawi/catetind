@@ -125,6 +125,43 @@ describe('POST /api/auth/owner', () => {
     expect(generateLink).toHaveBeenCalledTimes(1)
   })
 
+  /* ── LEBIH DARI SATU AKUN ─────────────────────────────────────────────────
+     Dua email di env yang sama harus memakai kodenya MASING-MASING. Tanpa
+     pemisahan ini, PIN akun uji bisa membuka akun pemilik (dan sebaliknya) -
+     jadi test ini adalah pagar keamanan, bukan sekadar dokumentasi. */
+
+  it('akun kedua memakai kodenya sendiri, bukan kode akun pertama', async () => {
+    process.env.OWNER_TEST_EMAIL = `${EMAIL},uji@contoh.com`
+    process.env.OWNER_TEST_OTP = `${CODE},111111`
+
+    const res = await POST(request({ email: 'uji@contoh.com', code: '111111' }))
+    expect(res.status).toBe(200)
+    expect(generateLink).toHaveBeenCalledWith({ type: 'magiclink', email: 'uji@contoh.com' })
+    expect(createUser).toHaveBeenCalledWith({
+      email: 'uji@contoh.com',
+      email_confirm: true,
+      user_metadata: { nickname: 'Pemilik' },
+    })
+  })
+
+  it('kode akun kedua DITOLAK untuk akun pertama (dan sebaliknya)', async () => {
+    process.env.OWNER_TEST_EMAIL = `${EMAIL},uji@contoh.com`
+    process.env.OWNER_TEST_OTP = `${CODE},111111`
+
+    expect((await POST(request({ email: EMAIL, code: '111111' }))).status).toBe(401)
+    expect((await POST(request({ email: 'uji@contoh.com', code: CODE }))).status).toBe(401)
+    expect(createUser).not.toHaveBeenCalled()
+  })
+
+  it('probe: email akun kedua juga menjawab fastLogin true', async () => {
+    process.env.OWNER_TEST_EMAIL = `${EMAIL},uji@contoh.com`
+    process.env.OWNER_TEST_OTP = `${CODE},111111`
+
+    const res = await POST(request({ email: 'Uji@Contoh.com' }))
+
+    expect(await bodyOf(res)).toEqual({ ok: true, fastLogin: true })
+  })
+
   /* ── TAHAP PROBE (tanpa kode) ─────────────────────────────────────────────
      `sendLoginLink` memanggil ini SEBELUM `signInWithOtp` untuk tahu apakah
      email ini harus melewati pengiriman email. Probe tidak boleh membuat sesi. */

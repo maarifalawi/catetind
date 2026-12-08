@@ -5,9 +5,12 @@ import {
   normalizeOwnerEmail,
   ownerFastLoginConfigured,
   ownerLoginEnabled,
+  ownerTestAccounts,
   ownerTestEmail,
+  ownerTestEmails,
   ownerTestNickname,
   ownerTestOtp,
+  resolveOwnerAccount,
 } from './owner-access'
 
 /* ── Akses pemilik (kode tetap, tanpa email) ─────────────────────────────────
@@ -146,6 +149,72 @@ describe('isOwnerTestCode', () => {
   it('SELALU false kalau env kode belum diisi', () => {
     delete process.env.OWNER_TEST_OTP
     expect(isOwnerTestCode(EMAIL, OTP)).toBe(false)
+  })
+})
+
+describe('ownerTestAccounts (beberapa akun dalam satu env)', () => {
+  it('memasangkan email & kode menurut URUTAN env', () => {
+    process.env.OWNER_TEST_EMAIL = 'pemilik@contoh.com, uji@contoh.com'
+    process.env.OWNER_TEST_OTP = '482913, 111111'
+
+    expect(ownerTestAccounts()).toEqual([
+      { email: EMAIL, code: OTP },
+      { email: 'uji@contoh.com', code: '111111' },
+    ])
+  })
+
+  it('akun kedua memakai kodenya sendiri, bukan kode akun pertama', () => {
+    process.env.OWNER_TEST_EMAIL = 'pemilik@contoh.com,uji@contoh.com'
+    process.env.OWNER_TEST_OTP = '482913,111111'
+
+    expect(isOwnerTestCode('uji@contoh.com', '111111')).toBe(true)
+    expect(isOwnerTestCode('uji@contoh.com', OTP)).toBe(false)
+    expect(isOwnerTestCode(EMAIL, '111111')).toBe(false)
+    expect(isOwnerTestCode(EMAIL, OTP)).toBe(true)
+  })
+
+  it('email kedua tetap dianggap email pemilik/uji (probe fastLogin)', () => {
+    process.env.OWNER_TEST_EMAIL = 'pemilik@contoh.com,uji@contoh.com'
+    process.env.OWNER_TEST_OTP = '482913,111111'
+
+    expect(isOwnerTestEmail(' Uji@Contoh.com ')).toBe(true)
+    expect(ownerTestEmails()).toEqual([EMAIL, 'uji@contoh.com'])
+  })
+
+  it('membuang pasangan yang bentuknya salah - bukan menambal dengan nilai lain', () => {
+    process.env.OWNER_TEST_EMAIL = 'pemilik@contoh.com,bukan-email,uji@contoh.com'
+    process.env.OWNER_TEST_OTP = '482913,111111,12345'
+
+    expect(ownerTestAccounts()).toEqual([{ email: EMAIL, code: OTP }])
+    expect(isOwnerTestCode('uji@contoh.com', '12345')).toBe(false)
+  })
+
+  it('email ganda: pasangan pertama yang menang', () => {
+    process.env.OWNER_TEST_EMAIL = 'pemilik@contoh.com,pemilik@contoh.com'
+    process.env.OWNER_TEST_OTP = '482913,111111'
+
+    expect(ownerTestAccounts()).toEqual([{ email: EMAIL, code: OTP }])
+    expect(isOwnerTestCode(EMAIL, '111111')).toBe(false)
+  })
+
+  it('resolveOwnerAccount mengembalikan email kanonik pasangan itu', () => {
+    process.env.OWNER_TEST_EMAIL = 'pemilik@contoh.com,uji@contoh.com'
+    process.env.OWNER_TEST_OTP = '482913,111111'
+
+    expect(resolveOwnerAccount(' UJI@contoh.com ')).toEqual({
+      email: 'uji@contoh.com',
+      code: '111111',
+    })
+    expect(resolveOwnerAccount('admin@catetind.com')).toBeNull()
+    expect(resolveOwnerAccount('')).toBeNull()
+  })
+
+  it('ownerTestEmail / ownerTestOtp tetap menunjuk entri PERTAMA', () => {
+    process.env.OWNER_TEST_EMAIL = 'pemilik@contoh.com,uji@contoh.com'
+    process.env.OWNER_TEST_OTP = '482913,111111'
+
+    expect(ownerTestEmail()).toBe(EMAIL)
+    expect(ownerTestOtp()).toBe(OTP)
   })
 })
 

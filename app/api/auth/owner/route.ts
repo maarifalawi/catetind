@@ -11,8 +11,8 @@ import {
   isOwnerTestEmail,
   ownerFastLoginConfigured,
   ownerLoginEnabled,
-  ownerTestEmail,
   ownerTestNickname,
+  resolveOwnerAccount,
 } from '@/lib/data/owner-access'
 import { hasSupabaseConfig, hasSupabaseServiceRole, supabaseServiceKey, supabaseUrl } from '@/lib/supabase/config'
 import { serverSupabase } from '@/lib/supabase/server'
@@ -22,6 +22,8 @@ import { serverSupabase } from '@/lib/supabase/server'
    butuh masuk ke akunnya tanpa menunggu email (uji build produksi, perangkat
    tanpa akses inbox). Route ini membuat sesi Supabase SUNGGUHAN untuk akun di
    env `OWNER_TEST_EMAIL` saat kode `OWNER_TEST_OTP` dikirim - tanpa SMTP.
+   Keduanya boleh memuat BEBERAPA nilai dipisah koma dan dipasangkan menurut
+   urutan (mis. akun pemilik + akun uji) - lihat `lib/data/owner-access.ts`.
 
    DUA TAHAP (satu endpoint):
      · `{ email }` tanpa kode  → PROBE: `{ ok, fastLogin }`. Layar masuk
@@ -112,7 +114,13 @@ export async function POST(request: NextRequest) {
     return fail(OWNER_UNAVAILABLE_MESSAGE, 503)
   }
 
-  const ownerEmail = ownerTestEmail()
+  /* Email kanonik diambil dari PASANGAN yang lolos validasi di atas - bukan dari
+     `ownerTestEmail()` (yang selalu entri pertama). Dengan begitu akun uji kedua
+     memakai kodenya sendiri, bukan kode pemilik utama. */
+  const account = resolveOwnerAccount(email)
+  if (!account) return fail(OWNER_CREDENTIALS_MESSAGE, 401)
+
+  const ownerEmail = account.email
 
   const admin = createClient(supabaseUrl(), supabaseServiceKey(), {
     auth: { autoRefreshToken: false, persistSession: false },

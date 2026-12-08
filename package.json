@@ -30,6 +30,7 @@
     "brand:check": "node scripts/brand/check-bimi-dns.mjs",
     "supabase:verify": "node scripts/supabase/verify-rls.mjs",
     "supabase:grant": "node scripts/supabase/grant-akses.mjs",
+    "supabase:akun": "node scripts/supabase/tambah-akun.mjs",
     "supabase:purge-akun": "node scripts/supabase/purge-akun.mjs",
     "qa:audit": "node scripts/qa/audit.mjs",
     "qa:navigation": "node scripts/qa/navigation.mjs",

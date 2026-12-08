@@ -10,10 +10,13 @@
      1. DARI ENV. Email & kode TIDAK ditulis di kode: `OWNER_TEST_EMAIL` dan
         `OWNER_TEST_OTP`. Repo ini publik, jadi kredensial tidak boleh ikut
         ter-commit. Env kosong = jalur ini MATI (tidak ada nilai cadangan).
-     2. EMAIL TETAP. Hanya email di `OWNER_TEST_EMAIL` (persis, case-insensitive)
-        yang boleh memakai jalur ini - bukan domain/subdomain/alias turunannya.
-     3. KODE TETAP. Hanya `OWNER_TEST_OTP` (6 angka). Kode ini BUKAN password
-        kedua: ia hanya membuka akun pemilik yang datanya tetap tunduk pada RLS.
+     2. EMAIL TETAP. Hanya email yang tertulis di `OWNER_TEST_EMAIL` (persis,
+        case-insensitive) yang boleh memakai jalur ini - bukan domain/subdomain/
+        alias turunannya. Satu env boleh memuat BEBERAPA email (dipisah koma)
+        untuk akun pemilik/uji.
+     3. KODE TETAP. Hanya `OWNER_TEST_OTP` (6 angka) yang DIPASANGKAN menurut
+        urutan dengan emailnya. Kode ini BUKAN password kedua: ia hanya membuka
+        akun pemilik yang datanya tetap tunduk pada RLS.
      4. TANPA EMAIL. Kode ini tidak pernah dikirim ke mana pun dan tidak
         memanggil SMTP; sesi dibuat server lewat Supabase Admin API (lihat
         `app/api/auth/owner/route.ts`) memakai `SUPABASE_SERVICE_ROLE_KEY`.
@@ -29,28 +32,86 @@
    diimpor dari server - nilainya dibaca dari `process.env` yang tidak
    ber-awalan `NEXT_PUBLIC_`. */
 
+/** satu pasangan email + kode yang SAH dari env */
+export interface OwnerAccount {
+  email: string
+  code: string
+}
+
 /**
- * Email pemilik dari env `OWNER_TEST_EMAIL`. **Kosong = jalur ini mati.**
+ * env daftar → potongan yang sudah dirapikan.
+ * Dipisah KOMA supaya satu env bisa memuat beberapa nilai; urutan dipertahankan
+ * karena pasangan email-kode ditentukan oleh URUTAN, bukan oleh tebakan.
+ */
+function splitList(raw: string | null | undefined): string[] {
+  return (raw ?? '')
+    .split(',')
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0)
+}
+
+/**
+ * SELURUH email di `OWNER_TEST_EMAIL` (bentuk kanonik, urutan env).
+ * Entri yang tidak berbentuk email dibuang - bukan diganti nilai cadangan.
+ */
+export function ownerTestEmails(): string[] {
+  const seen = new Set<string>()
+  for (const part of splitList(process.env.OWNER_TEST_EMAIL)) {
+    const email = normalizeOwnerEmail(part)
+    if (email.includes('@')) seen.add(email)
+  }
+  return [...seen]
+}
+
+/**
+ * Email pemilik UTAMA (entri pertama `OWNER_TEST_EMAIL`). **Kosong = mati.**
  *
  * Tidak ada nilai bawaan di kode dengan sengaja: repo ini publik, jadi
  * kredensial tidak boleh ikut ter-commit. Nilainya hanya ada di `.env.local`
  * dan di environment hosting (server-only, bukan `NEXT_PUBLIC_*`).
  */
 export function ownerTestEmail(): string {
-  return normalizeOwnerEmail(process.env.OWNER_TEST_EMAIL)
+  return splitList(process.env.OWNER_TEST_EMAIL).map(normalizeOwnerEmail)[0] ?? ''
 }
 
 /**
- * Kode akses tetap dari env `OWNER_TEST_OTP`. **Kosong = jalur ini mati.**
+ * Kode akses tetap UTAMA (entri pertama `OWNER_TEST_OTP`). **Kosong = mati.**
  * Harus tepat 6 angka supaya cocok dengan form OTP di layar masuk.
  */
 export function ownerTestOtp(): string {
-  return (process.env.OWNER_TEST_OTP ?? '').trim()
+  return splitList(process.env.OWNER_TEST_OTP)[0] ?? ''
 }
 
-/** true = kedua env terpasang dan bentuknya masuk akal → jalur bisa dipakai */
+/**
+ * Pasangan email + kode yang SAH, dipasangkan menurut URUTAN env:
+ *
+ *   OWNER_TEST_EMAIL=pemilik@contoh.com,uji@contoh.com
+ *   OWNER_TEST_OTP=482913,111111
+ *   → [{ pemilik@contoh.com → 482913 }, { uji@contoh.com → 111111 }]
+ *
+ * Pasangan yang tidak lengkap atau bentuknya salah (email tanpa `@`, kode bukan
+ * 6 angka) DIBUANG seluruhnya - tidak ada nilai cadangan, jadi env yang salah
+ * tulis tidak pernah membuka jalur ini. Email ganda: yang pertama menang.
+ */
+export function ownerTestAccounts(): OwnerAccount[] {
+  const emails = splitList(process.env.OWNER_TEST_EMAIL).map(normalizeOwnerEmail)
+  const codes = splitList(process.env.OWNER_TEST_OTP)
+  const accounts: OwnerAccount[] = []
+  const pairs = Math.min(emails.length, codes.length)
+  for (let index = 0; index < pairs; index += 1) {
+    const email = emails[index]
+    const code = codes[index]
+    if (!email.includes('@')) continue
+    if (!/^\d{6}$/.test(code)) continue
+    if (accounts.some((account) => account.email === email)) continue
+    accounts.push({ email, code })
+  }
+  return accounts
+}
+
+/** true = ada MINIMAL satu pasangan email + kode yang sah → jalur bisa dipakai */
 export function ownerFastLoginConfigured(): boolean {
-  return ownerTestEmail().includes('@') && /^\d{6}$/.test(ownerTestOtp())
+  return ownerTestAccounts().length > 0
 }
 
 /**
@@ -86,8 +147,20 @@ export function normalizeOwnerEmail(value: string | null | undefined): string {
 
 /** true HANYA untuk email di `OWNER_TEST_EMAIL` - bukan domain/subdomain lain */
 export function isOwnerTestEmail(value: string | null | undefined): boolean {
-  const configured = ownerTestEmail()
-  return configured.length > 0 && normalizeOwnerEmail(value) === configured
+  const email = normalizeOwnerEmail(value)
+  return email.length > 0 && ownerTestEmails().includes(email)
+}
+
+/**
+ * Pasangan SAH untuk satu email - `null` kalau email itu tidak punya kode.
+ *
+ * Route memakai ini sebagai sumber email KANONIK sekaligus kodenya, sehingga
+ * akun uji kedua tidak pernah memakai kode akun pemilik utama (dan sebaliknya).
+ */
+export function resolveOwnerAccount(email: string | null | undefined): OwnerAccount | null {
+  const value = normalizeOwnerEmail(email)
+  if (!value) return null
+  return ownerTestAccounts().find((account) => account.email === value) ?? null
 }
 
 /**
@@ -99,9 +172,8 @@ export function isOwnerTestCode(
   email: string | null | undefined,
   code: string | null | undefined,
 ): boolean {
-  if (!isOwnerTestEmail(email)) return false
-  const otp = ownerTestOtp()
-  return otp.length > 0 && (code ?? '').trim() === otp
+  const account = resolveOwnerAccount(email)
+  return account !== null && (code ?? '').trim() === account.code
 }
 
 /**

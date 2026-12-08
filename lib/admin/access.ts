@@ -10,8 +10,10 @@
         deploy. Ini satu-satunya email yang ditulis di kode.
      2. TAMBAHAN DARI ENV, TANPA NILAI CADANGAN. `ADMIN_EMAILS` (dan alias
         `OWNER_EMAILS`) berisi daftar dipisah koma. Kosong = tidak ada admin
-        tambahan. `OWNER_TEST_EMAIL` (jalur masuk cepat pemilik) ikut dihitung
-        supaya akun uji pemilik tidak terkunci dari dashboardnya sendiri.
+        tambahan. Email UTAMA `OWNER_TEST_EMAIL` (entri pertama; jalur masuk
+        cepat pemilik) ikut dihitung supaya akun uji pemilik tidak terkunci dari
+        dashboardnya sendiri - akun uji TAMBAHAN di env yang sama sengaja TIDAK
+        dihitung, karena mereka akun percobaan, bukan pemilik.
      3. PERBANDINGAN PERSIS. Tidak ada domain/alias/wildcard: `nama@domain.com`
         hanya cocok dengan dirinya sendiri (trim + huruf kecil).
      4. KEPUTUSAN MURNI. Fungsi di sini tidak menyentuh jaringan dan tidak
@@ -70,6 +72,8 @@ export function adminEmails(): string[] {
   add(OWNER_EMAIL)
   for (const email of parseEmailList(process.env.ADMIN_EMAILS)) add(email)
   for (const email of parseEmailList(process.env.OWNER_EMAILS)) add(email)
+  /* HANYA email utama (entri pertama `OWNER_TEST_EMAIL`): akun uji tambahan di
+     env itu bukan pemilik, jadi tidak otomatis boleh membaca data seluruh user. */
   add(ownerTestEmail())
 
   return [...seen]
