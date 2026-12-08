@@ -23,16 +23,16 @@ import { localISODate, mulberry32 } from './history'
    Satu sumber data + logika murni (TANPA React) untuk halaman Kalender, persis
    pola `lib/data/bills.ts` & `lib/data/history.ts`:
 
-     1. Kontrak data transaksi kalender (hanya tipe — tidak ada status ramalan).
-     2. Matematika GRID GAJIAN — inti halaman ini (lihat `periodBounds`).
+     1. Kontrak data transaksi kalender (hanya tipe - tidak ada status ramalan).
+     2. Matematika GRID GAJIAN - inti halaman ini (lihat `periodBounds`).
      3. Klasifikasi heatmap harian yang memisahkan belanja impulsif (boleh
-        merah) dari tagihan terjadwal (WAJIB netral) — lihat `calendarTone`.
+        merah) dari tagihan terjadwal (WAJIB netral) - lihat `calendarTone`.
      4. Data mock DETERMINISTIK (seeded PRNG + seri tagihan tetap) supaya HTML
         server & render pertama client identik → tidak ada hydration mismatch.
      5. Jembatan dari LEDGER (paket 49): baris catatan sungguhan
         (`recordedTransactions()`) diterjemahkan jadi entri grid lewat
-        `calendarEntriesFromLedger()` — halaman Kalender membaca, tidak menulis.
-     6. TANPA RAMALAN (paket 56): grid hanya menggambar uang yang sudah terjadi —
+        `calendarEntriesFromLedger()` - halaman Kalender membaca, tidak menulis.
+     6. TANPA RAMALAN (paket 56): grid hanya menggambar uang yang sudah terjadi -
         entri demo dipotong di hari ini (`buildCalendarEntries()`), tidak ada
         status `upcoming_forecast`, dan tidak ada angka tagihan masa depan yang
         belum dibayar. Kewajiban yang belum dibayar rumahnya di `/bills`.
@@ -40,7 +40,7 @@ import { localISODate, mulberry32 } from './history'
    Kenapa pustaka tanggal: matematika siklus gajian gampang salah kalau diketik
    manual (bulan 28/29/30/31 hari, geser lintas tahun). `date-fns` dipakai untuk
    SEMUA aritmetika tanggal & penamaan hari/bulan berbahasa Indonesia
-   (`locale` id) — bukan `Intl`, bukan `toLocaleDateString()`.
+   (`locale` id) - bukan `Intl`, bukan `toLocaleDateString()`.
 
    Catatan "hari ini": dipatok KONSTAN `CALENDAR_TODAY_ISO` (25 Sep 2026) sama
    seperti halaman Tagihan. Tiga manfaat: (1) server & client selalu sepakat soal
@@ -52,15 +52,15 @@ import { localISODate, mulberry32 } from './history'
 /* ── KONTRAK DATA ─────────────────────────────────────────────────────────── */
 
 /**
- * `variable_expense` — belanja harian yang bisa dikendalikan (makan, kopi,
+ * `variable_expense` - belanja harian yang bisa dikendalikan (makan, kopi,
  *                      transport, jajan, shopping). INI satu-satunya jenis yang
  *                      boleh memicu warna defisit/merah.
- * `fixed_bill`       — tagihan terjadwal yang sudah direncanakan (kos, cicilan,
+ * `fixed_bill`       - tagihan terjadwal yang sudah direncanakan (kos, cicilan,
  *                      langganan). TIDAK PERNAH bikin sel merah.
- * `income`           — uang masuk.
- * `money_movement`   — pindah dana (transfer antar dompet / setor tabungan).
+ * `income`           - uang masuk.
+ * `money_movement`   - pindah dana (transfer antar dompet / setor tabungan).
  *                      Net worth tidak berubah, jadi dikecualikan dari hitungan
- *                      heatmap — sama seperti chip biru "⇄ pindah dana" di
+ *                      heatmap - sama seperti chip biru "⇄ pindah dana" di
  *                      halaman Riwayat.
  */
 export type CalendarEntryType =
@@ -69,11 +69,11 @@ export type CalendarEntryType =
   | 'income'
   | 'money_movement'
 
-/* PAKET 56 — status entri DIHAPUS TOTAL.
+/* PAKET 56 - status entri DIHAPUS TOTAL.
    Dulu setiap entri membawa `status: 'cleared' | 'upcoming_forecast'`, dan
    seluruh entri demo bertanggal setelah hari ini lahir sebagai ramalan
    (`statusFor()`). Sekarang satu entri hanya berarti satu hal: uang yang SUDAH
-   terjadi — catatan user, transaksi store, atau riwayat demo ≤ hari ini. Field
+   terjadi - catatan user, transaksi store, atau riwayat demo ≤ hari ini. Field
    yang nilainya cuma bisa satu adalah janji palsu, jadi ia tidak dibiarkan. */
 
 export interface CalendarEntry {
@@ -81,7 +81,7 @@ export interface CalendarEntry {
   /** tanggal lokal `YYYY-MM-DD` */
   date: string
   name: string
-  /** selalu angka positif — arah uang ditentukan `type` */
+  /** selalu angka positif - arah uang ditentukan `type` */
   amount: number
   type: CalendarEntryType
   category: string
@@ -91,7 +91,7 @@ export interface CalendarEntry {
   /** jam lokal `HH:MM` (hanya untuk entri yang sudah tercatat) */
   time?: string
   /**
-   * Konteks uang entri ini (paket 47) — Pribadi / Keluarga / Bersama.
+   * Konteks uang entri ini (paket 47) - Pribadi / Keluarga / Bersama.
    *
    * Entri kalender adalah baris PAJANGAN (bukan baris ledger), jadi konteksnya
    * datang dari definisi serinya: tiap seri mock sudah ditulis sebagai milik
@@ -102,7 +102,7 @@ export interface CalendarEntry {
    */
   scope: BudgetScope
   /**
-   * Konteks SEBENARNYA untuk entri TURUNAN dari ledger (paket 49) — dibaca dari
+   * Konteks SEBENARNYA untuk entri TURUNAN dari ledger (paket 49) - dibaca dari
    * dompet barisnya, dan bisa `'unknown'` (dompet belum ada di daftar dompet →
    * tetap tampil di semua konteks, kanon #2 paket 47).
    *
@@ -121,7 +121,7 @@ export type PeriodMode = 'standard' | 'payday'
  * tagihan tetap → biasa). Penanda lain (🧩 hari bersih) MENEMPEL di atas nada
  * ini, bukan menggantikannya.
  *
- * PAKET 56: 'planned' bukan lagi "hari masa depan berisi ramalan" — ia berarti
+ * PAKET 56: 'planned' bukan lagi "hari masa depan berisi ramalan" - ia berarti
  * hari yang isinya MURNI tagihan tetap yang sudah tercatat (lihat calendarTone).
  */
 export type CalendarTone = 'none' | 'surplus' | 'deficit' | 'planned'
@@ -133,7 +133,7 @@ export interface CalendarCell {
   day: number
   /** 0 = Senin … 6 = Minggu */
   weekday: number
-  /** singkatan bulan (`Agt`) — dipakai di tepi periode saat lintas bulan */
+  /** singkatan bulan (`Agt`) - dipakai di tepi periode saat lintas bulan */
   monthShort: string
   /** true = tanggal ini memang bagian dari periode yang sedang dibaca */
   inPeriod: boolean
@@ -152,26 +152,26 @@ export interface CalendarCell {
   fixedSpend: number
   totalSpend: number
   net: number
-  /** pindah dana — tidak dihitung di angka mana pun */
+  /** pindah dana - tidak dihitung di angka mana pun */
   moved: number
-  /** semua uang tercatat di tanggal ini — tidak ada daftar kedua untuk ramalan */
+  /** semua uang tercatat di tanggal ini - tidak ada daftar kedua untuk ramalan */
   entries: CalendarEntry[]
   tone: CalendarTone
   /** true = hari itu NOL belanja variabel → kepingan aman 🧩 (gamifikasi) */
   cleanDay: boolean
   /** panjang rentetan hari bersih yang berakhir di tanggal ini */
   streak: number
-  /** emoji entri tercatat di tanggal ini (maks 3) — tersedia, tidak dirender di sel */
+  /** emoji entri tercatat di tanggal ini (maks 3) - tersedia, tidak dirender di sel */
   markers: string[]
 }
 
 /* ── KONSTANTA ────────────────────────────────────────────────────────────── */
 
-/** "Hari ini" versi DATA SEED — jangkar DEFAULT untuk render server & test.
+/** "Hari ini" versi DATA SEED - jangkar DEFAULT untuk render server & test.
  *
  *  PAKET 57: layar TIDAK lagi memakai konstanta ini. `cashflow-calendar-screen`
  *  mengirim `todayIso` hasil `useTodayISO()` ke `buildCalendarGrid()` &
- *  `buildCalendarEntries()`, dan menyusun `CALENDAR_TODAY` dari tanggal itu —
+ *  `buildCalendarEntries()`, dan menyusun `CALENDAR_TODAY` dari tanggal itu -
  *  supaya sel "hari ini", tombol "Hari Ini", dan `defaultAnchorFor()` memakai
  *  tanggal perangkat, bukan 25 Sep yang dipatok. Data seed-nya tetap
  *  bertanggal tetap (demo stabil, bebas hydration mismatch). */
@@ -181,12 +181,12 @@ export const CALENDAR_TODAY = parseISO(CALENDAR_TODAY_ISO)
 /** tanggal gajian default (dari Pengaturan; onboarding menyimpan ini) */
 export const DEFAULT_PAYDAY_DATE = 25
 
-/** kepala kolom grid — Senin lebih dulu (konsisten dengan heatmap Riwayat) */
+/** kepala kolom grid - Senin lebih dulu (konsisten dengan heatmap Riwayat) */
 export const CALENDAR_WEEKDAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as const
 
 /** ambang "lonjakan": sekian kali rata-rata hari aktif (dipakai `calendarTone`) */
 export const DEFICIT_SPIKE_RATIO = 1.6
-/** lantai absolut — hari dengan belanja kecil tidak pernah disebut "boros" */
+/** lantai absolut - hari dengan belanja kecil tidak pernah disebut "boros" */
 export const DEFICIT_MIN_AMOUNT = 150_000
 
 /* ── MATEMATIKA SIKLUS GAJIAN (INTI HALAMAN) ─────────────────────────────── */
@@ -204,7 +204,7 @@ export interface PeriodBounds {
 }
 
 /**
- * BATAS PERIODE — inilah "payday grid shift" yang diminta PRD.
+ * BATAS PERIODE - inilah "payday grid shift" yang diminta PRD.
  *
  * • `standard` → 1 s/d akhir bulan berjalan.
  * • `payday`   → MULAI dari tanggal gajian BULAN SEBELUMNYA, SELESAI di
@@ -213,7 +213,7 @@ export interface PeriodBounds {
  *                grid 25 Agu 2026 s/d 24 Sep 2026.
  *
  * Agar "gajian tgl 25, hari ini tgl 25" tidak membuka siklus yang BARU SAJA
- * SELESAI, jangkar awalnya dihitung `cycleAnchorFor()` — aturan gridnya tetap
+ * SELESAI, jangkar awalnya dihitung `cycleAnchorFor()` - aturan gridnya tetap
  * sama persis, hanya siklus mana yang ditampilkan yang bergeser.
  */
 export function periodBounds(
@@ -234,7 +234,7 @@ export function periodBounds(
 /**
  * Siklus gajian yang MEMUAT sebuah tanggal. Siklus berlabel bulan M membentang
  * dari gajian bulan M−1 sampai (gajian−1) bulan M, jadi tanggal ≥ gajian masuk
- * siklus bulan depan — 25 Sep (gajian tgl 25) ada di siklus label Oktober
+ * siklus bulan depan - 25 Sep (gajian tgl 25) ada di siklus label Oktober
  * (25 Sep → 24 Okt).
  */
 export function cycleAnchorFor(date: Date, paydayDate: number = DEFAULT_PAYDAY_DATE): Date {
@@ -255,7 +255,7 @@ export function defaultAnchorFor(
   return mode === 'payday' ? cycleAnchorFor(date, paydayDate) : date
 }
 
-/** geser jangkar satu bulan (±1) — dipakai tombol ‹ › navigator */
+/** geser jangkar satu bulan (±1) - dipakai tombol ‹ › navigator */
 export function shiftAnchor(anchor: Date, months: number): Date {
   return addMonths(anchor, months)
 }
@@ -296,18 +296,18 @@ export interface DayMetrics {
 /**
  * Warna dasar satu sel.
  *
- * ATURAN EMAS — "THE RENT PENALTY FIX":
+ * ATURAN EMAS - "THE RENT PENALTY FIX":
  * `fixedSpend` TIDAK PERNAH masuk perhitungan cabang `deficit`. Hari yang
  * pengeluarannya besar cuma karena Kos/cicilan (uang yang memang sudah
  * direncanakan) MUSTAHIL berwarna merah; ia jatuh ke `planned` (latar netral
  * abu tipis) atau `surplus` kalau ada gajian di hari yang sama. Yang boleh merah
- * hanya `variableSpend` yang melonjak di atas ambang — jajan/kopi/shopping.
+ * hanya `variableSpend` yang melonjak di atas ambang - jajan/kopi/shopping.
  *
  * Prioritas: defisit → surplus → tagihan tetap → biasa.
  *
  * PAKET 56: cabang "masa depan tidak dihakimi" DIHAPUS bersama ramalan. Grid
  * sekarang hanya berisi uang yang sudah terjadi, jadi hari mendatang yang kosong
- * jatuh ke 'none' (netral) dengan sendirinya — bukan karena aturan khusus untuk
+ * jatuh ke 'none' (netral) dengan sendirinya - bukan karena aturan khusus untuk
  * masa depan. 'planned' hanya lahir dari tagihan tetap yang SUDAH tercatat.
  */
 export function calendarTone(metrics: DayMetrics, deficitThreshold: number): CalendarTone {
@@ -352,7 +352,7 @@ interface CellTotals {
  *
  * PAKET 56: tidak ada lagi keranjang `forecast`. Setiap entri yang tiba di sini
  * adalah uang yang SUDAH tercatat (catatan user, transaksi store, riwayat demo),
- * jadi tidak ada yang perlu dipisah antara "fakta" dan "ramalan" — pemisahan itu
+ * jadi tidak ada yang perlu dipisah antara "fakta" dan "ramalan" - pemisahan itu
  * yang dulu membuat sel bertanggal masa depan menampilkan angka yang belum
  * terjadi. Aturan lamanya (`status === 'upcoming_forecast'`) ikut dihapus.
  */
@@ -393,7 +393,7 @@ export interface CalendarGrid {
   bounds: PeriodBounds
   /** jumlah hari dalam periode (28–31) */
   periodLength: number
-  /** rata-rata belanja variabel per hari aktif — dipakai di legend/kartu */
+  /** rata-rata belanja variabel per hari aktif - dipakai di legend/kartu */
   dailyAverage: number
   /** ambang yang membuat sebuah hari disebut defisit */
   deficitThreshold: number
@@ -452,7 +452,7 @@ export function buildCalendarGrid({
       net: bucket.income - bucket.variableSpend - bucket.fixedSpend,
       moved: bucket.moved,
       entries: bucket.entries,
-      /* diisi di langkah kedua — butuh rata-rata seluruh periode dulu */
+      /* diisi di langkah kedua - butuh rata-rata seluruh periode dulu */
       tone: 'none',
       cleanDay: false,
       streak: 0,
@@ -511,7 +511,7 @@ export function buildCalendarGrid({
 const DATA_WINDOW_START = '2026-07-01'
 const DATA_WINDOW_END = '2026-11-30'
 
-/** tagihan berulang — sumbernya sama dengan halaman Tagihan Rutin.
+/** tagihan berulang - sumbernya sama dengan halaman Tagihan Rutin.
  *  `scope` (paket 47) menentukan konteks uangnya, jadi Kalender bisa disaring
  *  per Pribadi/Keluarga/Bersama sementara ringkasan periode tetap utuh. */
 const FIXED_BILL_SERIES: {
@@ -536,7 +536,7 @@ const FIXED_BILL_SERIES: {
 /** uang masuk tetap: gaji tiap tgl 25 + freelance tiap tgl 12.
  *
  *  PAKET 57: nominal GAJI membaca kanon demo yang sama dengan Daily HUD
- *  (`MONTHLY_INCOME` di `lib/data/budget.ts`) — dulu di sini tertulis 8.500.000
+ *  (`MONTHLY_INCOME` di `lib/data/budget.ts`) - dulu di sini tertulis 8.500.000
  *  sementara HUD memakai 7.500.000, sehingga halaman Kalender & kartu Jatah
  *  Harian menyebut dua gaji berbeda untuk user yang sama (temuan AKAR C audit
  *  2026-09). Turunkan/naikkan `MONTHLY_INCOME`, dan keduanya bergerak bersama. */
@@ -572,9 +572,9 @@ const CLEAN_WINDOWS: [string, string][] = [
   ['2026-10-02', '2026-10-04'],
 ]
 
-/** hari "kalap belanja" — belanja VARIABEL besar, pemicu warna terracotta.
+/** hari "kalap belanja" - belanja VARIABEL besar, pemicu warna terracotta.
  *  `scope` per item (paket 47) supaya belanja impulsif pun bisa dimiliki
- *  konteksnya masing-masing — bukan semua dianggap pribadi. */
+ *  konteksnya masing-masing - bukan semua dianggap pribadi. */
 const SPIKE_DAYS: {
   date: string
   items: { name: string; emoji: string; amount: number; category: string; scope: BudgetScope }[]
@@ -598,7 +598,7 @@ const SPIKE_DAYS: {
   },
 ]
 
-/** belanja variabel rutin — dipilih bergilir oleh PRNG */
+/** belanja variabel rutin - dipilih bergilir oleh PRNG */
 const ROUTINE_ITEMS: {
   name: string
   emoji: string
@@ -617,7 +617,7 @@ const ROUTINE_ITEMS: {
 
 const ROUTINE_WALLETS = ['GoPay', 'Tunai', 'OVO']
 
-/** pembulatan ke ratusan rupiah terdekat — biar nominalnya terlihat manusiawi */
+/** pembulatan ke ratusan rupiah terdekat - biar nominalnya terlihat manusiawi */
 function round500(value: number) {
   return Math.round(value / 500) * 500
 }
@@ -627,12 +627,12 @@ function inCleanWindow(iso: string) {
 }
 
 /**
- * Tanggal berulang tiap bulan dalam jendela data — DIPOTONG di hari ini.
+ * Tanggal berulang tiap bulan dalam jendela data - DIPOTONG di hari ini.
  *
  * PAKET 56: dulu fungsi ini mengembalikan seluruh jendela (sampai Nov 2026) dan
  * setiap tanggal setelah hari ini lahir sebagai ramalan lewat `statusFor()`.
  * Setelah ramalan dihapus, entri bertanggal masa depan tidak punya arti lain
- * selain "uang yang belum terjadi" — dan kalender tidak pernah menggambar itu.
+ * selain "uang yang belum terjadi" - dan kalender tidak pernah menggambar itu.
  * Jadi seri demo (tagihan/gaji/setoran tabungan) hanya sampai hari ini, sama
  * seperti aturan yang sudah dipakai belanja rutin di bagian B.
  */
@@ -656,10 +656,10 @@ function routineTime(rand: () => number) {
 
 /**
  * Bangun seluruh entri kalender: seri tetap (gaji/tagihan/tabungan/kalap) +
- * belanja rutin ber-seed. Semua deterministik — aman dipanggil saat SSR.
+ * belanja rutin ber-seed. Semua deterministik - aman dipanggil saat SSR.
  *
  * PAKET 56: seluruh entri berhenti di hari ini. Tidak ada lagi entri yang
- * "belum terjadi" — dan karena itu tidak ada satupun yang perlu ditandai ramalan.
+ * "belum terjadi" - dan karena itu tidak ada satupun yang perlu ditandai ramalan.
  */
 export function buildCalendarEntries(todayIso: string = CALENDAR_TODAY_ISO): CalendarEntry[] {
   const rand = mulberry32(20260925)
@@ -701,7 +701,7 @@ export function buildCalendarEntries(todayIso: string = CALENDAR_TODAY_ISO): Cal
     }
   }
 
-  /* A3. pindah dana (setoran tabungan) — tidak pernah dihitung "belanja" */
+  /* A3. pindah dana (setoran tabungan) - tidak pernah dihitung "belanja" */
   for (const date of monthlyDates(SAVING_SERIES.day, todayIso)) {
     entries.push({
       id: `saving-${date}`,
@@ -717,7 +717,7 @@ export function buildCalendarEntries(todayIso: string = CALENDAR_TODAY_ISO): Cal
     })
   }
 
-  /* B. hari kalap & belanja rutin — hanya untuk masa lalu (≤ hari ini) */
+  /* B. hari kalap & belanja rutin - hanya untuk masa lalu (≤ hari ini) */
   const today = parseISO(todayIso)
   for (const date of eachDayOfInterval({ start: parseISO(DATA_WINDOW_START), end: today })) {
     const iso = localISODate(date)
@@ -744,7 +744,7 @@ export function buildCalendarEntries(todayIso: string = CALENDAR_TODAY_ISO): Cal
     if (inCleanWindow(iso)) continue
 
     /* hari tagihan besar (kos/cicilan): belanja rutinnya diringankan supaya
-       mata langsung fokus ke tagihan terjadwalnya — bukan ke jajan kecil */
+       mata langsung fokus ke tagihan terjadwalnya - bukan ke jajan kecil */
     const isBillDay = FIXED_BILL_SERIES.some(
       (bill) => bill.day === getDate(date) && bill.amount >= 300_000,
     )
@@ -775,7 +775,7 @@ export const CALENDAR_ENTRIES: CalendarEntry[] = buildCalendarEntries()
 /* ── CATATAN SUNGGUHAN: JEMBATAN LEDGER → GRID (paket 49) ─────────────────────
    Masalah yang ditutup di sini: halaman Kalender dulu menyimpan daftar
    catatannya SENDIRI (`useState<CalendarEntry[]>` di screen) sambil menembak
-   toast "Catatan … tersimpan". Satu tindakan jadi dua cerita — user mencatat
+   toast "Catatan … tersimpan". Satu tindakan jadi dua cerita - user mencatat
    pengeluaran dari kalender, lalu tidak menemukannya di Riwayat, kartu Home,
    maupun saldo dompet (PRD 244: "jujur di setiap klaim").
 
@@ -795,15 +795,15 @@ export const CALENDAR_ENTRIES: CalendarEntry[] = buildCalendarEntries()
  * Sengaja tanpa `transfer` & `saving`: catatan dari kalender cuma bisa menulis
  * SATU sisi uang, sedangkan pindah dana WAJIB dua sisi (dompet asal → dompet
  * tujuan). Kalau tipe itu ditawarkan di sini, saldo dompet akan berbeda dari
- * cerita yang dibaca user — persis keluhan “fitur transfer masih ngambang”.
+ * cerita yang dibaca user - persis keluhan “fitur transfer masih ngambang”.
  *
- * PAKET 55: alur pindah dana yang benar sekarang ada (`TransferFlow` — dari
+ * PAKET 55: alur pindah dana yang benar sekarang ada (`TransferFlow` - dari
  * dompet → ke dompet → berapa), dan store MENOLAK `type: 'transfer'` dari jalur
  * catatan umum (`postTransaction` → `null`). Jadi jalur kalender ini aman di dua
  * lapis: tidak ditawarkan, dan ditolak kalau toh dicoba.
  *
  * Yang perlu diingat: entri demo `money_movement` di `CALENDAR_ENTRIES` (mis.
- * seri setoran tabungan) adalah PAJANGAN — konstanta contoh, tanpa baris ledger,
+ * seri setoran tabungan) adalah PAJANGAN - konstanta contoh, tanpa baris ledger,
  * sama seperti seluruh baris mock lain (lihat kepala `lib/money/ledger.ts`).
  * Satu-satunya entri “pindah dana” yang benar-benar menggerakkan saldo adalah
  * baris `transfer` hasil `postTransfer()`, yang sampai ke grid lewat
@@ -812,7 +812,7 @@ export const CALENDAR_ENTRIES: CalendarEntry[] = buildCalendarEntries()
 export const CALENDAR_NOTE_TYPES: readonly TransactionType[] = ['expense', 'income']
 
 /**
- * Emoji entri TURUNAN (baris ledger tidak menyimpan emoji sendiri) — dipakai
+ * Emoji entri TURUNAN (baris ledger tidak menyimpan emoji sendiri) - dipakai
  * sebagai penanda kecil di sel & daftar hari, sama seperti entri mock.
  */
 export const CALENDAR_LEDGER_EMOJI: Record<CalendarEntryType, string> = {
@@ -827,7 +827,7 @@ export function calendarLedgerType(type: TransactionType): CalendarEntryType {
   if (type === 'income') return 'income'
   /* catatan pengeluaran yang DIKETIK USER masuk "belanja variabel": ia bukan
      tagihan terjadwal (tagihan datang dari halaman Tagihan), jadi boleh terlihat
-     sebagai lonjakan. Ini sebabnya "The Rent Penalty Fix" tetap utuh — yang
+     sebagai lonjakan. Ini sebabnya "The Rent Penalty Fix" tetap utuh - yang
      tidak pernah dihukum merah adalah uang yang MEMANG sudah direncanakan. */
   if (type === 'expense') return 'variable_expense'
   /* 'transfer' & 'saving' = pindah dana: net worth tidak berubah dan tidak
@@ -840,7 +840,7 @@ export function calendarLedgerType(type: TransactionType): CalendarEntryType {
  *
  * `fallbackScope` hanya dipakai kalau dompet barisnya belum ada di daftar
  * dompet: `CalendarEntry.scope` wajib terisi sementara penyaringan sebenarnya
- * memakai `context` (kanon #2 paket 47 — baris seperti itu tampil di SEMUA
+ * memakai `context` (kanon #2 paket 47 - baris seperti itu tampil di SEMUA
  * konteks), jadi nilai ini tidak pernah menyembunyikan apa pun.
  */
 export function calendarEntryFromTransaction(
@@ -871,7 +871,7 @@ export function calendarEntryFromTransaction(
  * kena override edit (`recordedTransactions()`), disaring ke jendela periode
  * yang sedang dibaca (`isWithinPeriod` + `periodBounds`).
  *
- * `scope: 'all'` = seluruh konteks — dipakai ringkasan periode (kanon paket 47
+ * `scope: 'all'` = seluruh konteks - dipakai ringkasan periode (kanon paket 47
  * #1: konteks menyaring daftar & arus, bukan total). Mengisi `MoneyContext`
  * berarti daftar hari/tombol mengikuti konteks aktif.
  */
@@ -911,7 +911,7 @@ export function selectCell(grid: CalendarGrid, iso: string): CalendarCell | null
 /**
  * Rekap seluruh periode yang sedang tampil (hanya hari di dalam periode).
  *
- * PAKET 56: `forecastTotal`/`forecastCount`/`plannedDays` DIHAPUS — semuanya
+ * PAKET 56: `forecastTotal`/`forecastCount`/`plannedDays` DIHAPUS - semuanya
  * menghitung uang yang belum terjadi (atau menandai hari "berencana"). Angka
  * yang tersisa semuanya fakta: apa yang masuk, apa yang keluar, dan seberapa
  * sering user berhasil nol belanja variabel.
@@ -962,10 +962,10 @@ export function summarizePeriod(cells: CalendarCell[]): PeriodSummary {
 /* ── COPY TETAP ──────────────────────────────────────────────────────────── */
 
 /**
- * Copy panel detail tanggal (paket 56) — semua kalimat yang dibaca user di panel
+ * Copy panel detail tanggal (paket 56) - semua kalimat yang dibaca user di panel
  * hari tinggal di sini, bukan di JSX. Dua kalimat yang paling penting berubah:
  *
- *   • judul daftar tidak pernah lagi menyebut "Ramalan Tagihan" — hari mendatang
+ *   • judul daftar tidak pernah lagi menyebut "Ramalan Tagihan" - hari mendatang
  *     yang punya isi hanya berisi CATATAN yang benar-benar tercatat;
  *   • hari kosong di masa depan tidak lagi MENJANJIKAN apa pun ("Belum ada
  *     tagihan terjadwal" itu klaim tentang masa depan yang tidak kita punya).
@@ -974,7 +974,7 @@ export const CALENDAR_DAY_COPY = {
   /** panel belum punya tanggal terpilih */
   pickTitle: 'Pilih tanggal dulu',
   pickBody: 'Tap salah satu tanggal di kalender untuk melihat detail harinya.',
-  /** CTA zero-friction backdating — tanggalnya terkunci ke tanggal terpilih */
+  /** CTA zero-friction backdating - tanggalnya terkunci ke tanggal terpilih */
   addNote: (day: number) => `Tambah Catatan di Tgl ${day}`,
   /** judul daftar: hari yang belum lewat belum punya "transaksi", hanya catatan */
   listTitle: (isFuture: boolean) => (isFuture ? 'Catatan' : 'Transaksi'),
@@ -997,7 +997,7 @@ export const CALENDAR_DAY_COPY = {
    nominal ringkas. Sekarang satu sel = angka tanggal di atas satu latar
    polos; detail uang hanya muncul di panel hari setelah tanggalnya ditap.
 
-   Tujuh "muka" sel (`CalendarLook`) memakai palet brand yang sudah ada —
+   Tujuh "muka" sel (`CalendarLook`) memakai palet brand yang sudah ada -
    tidak ada warna baru di sistem:
      terracotta → belanja variabel melonjak (satu-satunya yang boleh "marah")
      forest     → surplus / ada belanja biasa
@@ -1006,7 +1006,7 @@ export const CALENDAR_DAY_COPY = {
    ────────────────────────────────────────────────────────────────────────── */
 
 /* H7-4 (audit UI/UX): muka `upcoming` BARU. Revisinya: tanggal masa depan
-   tidak boleh hijau (seolah "nol jajan" padahal belum terjadi) — ia harus abu
+   tidak boleh hijau (seolah "nol jajan" padahal belum terjadi) - ia harus abu
    netral. Dulu hari mendatang yang kosong jatuh ke `empty` (krem) yang di
    beberapa layar terbaca seperti status; sekarang ia punya muka sendiri yang
    jelas netral, terpisah dari hari lampau. */
@@ -1019,14 +1019,14 @@ export const CALENDAR_LOOK_CELL: Record<CalendarLook, string> = {
   clean: 'bg-mint/40 text-forest',
   spend: 'bg-forest/15 text-forest-soft',
   planned: 'bg-ink/[0.06] text-forest-muted',
-  /* H7-4 — abu-abu netral untuk tanggal yang BELUM berjalan: tidak hijau,
+  /* H7-4 - abu-abu netral untuk tanggal yang BELUM berjalan: tidak hijau,
      tidak krem "berisi"; memang belum terjadi. */
   upcoming: 'bg-soil/[0.07] text-forest-muted',
   empty: 'bg-cream text-forest-muted',
 }
 
 /**
- * Muka sel untuk sebuah tanggal — URUTAN PRIORITASNYA yang menentukan arti:
+ * Muka sel untuk sebuah tanggal - URUTAN PRIORITASNYA yang menentukan arti:
  *   1. `deficit`  spike belanja variabel (paling butuh perhatian)
  *   2. `surplus`  uang masuk menutup seluruh pengeluaran hari itu
  *   3. `clean`    nol belanja variabel → "prestasi", bukan kotak kosong
@@ -1040,7 +1040,7 @@ export function calendarCellLook(cell: CalendarCell): CalendarLook {
   if (cell.cleanDay) return 'clean'
   if (cell.tone === 'planned') return 'planned'
   if (cell.totalSpend > 0) return 'spend'
-  /* H7-4 — hari yang BELUM terjadi dan belum punya catatan: abu netral, bukan
+  /* H7-4 - hari yang BELUM terjadi dan belum punya catatan: abu netral, bukan
      hijau "nol jajan" (yang menyesatkan) dan bukan krem "ada isi". Catatan
      bertanggal masa depan (kalau user menambahkannya) tetap tampil warnanya,
      karena cabang di atas sudah menanganinya lebih dulu. */
@@ -1050,8 +1050,8 @@ export function calendarCellLook(cell: CalendarCell): CalendarLook {
 
 /* ── CATATAN SIKLUS GAJIAN (paket 60 · 60.5) ─────────────────────────────────
    `paydayDate` dibaca dari konfigurasi uang user (`lib/user-money-settings.ts`,
-   paket 57). Kalau user BELUM pernah mengaturnya, siklusnya tetap bisa dibuka —
-   memakai `DEFAULT_PAYDAY_DATE` (tgl 25) — dan itu HARUS dikatakan di layar,
+   paket 57). Kalau user BELUM pernah mengaturnya, siklusnya tetap bisa dibuka -
+   memakai `DEFAULT_PAYDAY_DATE` (tgl 25) - dan itu HARUS dikatakan di layar,
    bukan disimpan diam-diam di kode: kalau tidak, user membaca siklus "26 Sep →
    25 Okt" lalu menyimpulkan app-nya tahu tanggal gajiannya. `calendar.ts` cuma
    menyediakan kalimatnya; halaman yang tahu apakah nilainya datang dari user

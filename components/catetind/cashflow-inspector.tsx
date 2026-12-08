@@ -82,7 +82,7 @@ export function CashflowInspector({
       data-catetind-tanggal-detail="kalender"
       className="flex flex-col rounded-2xl bg-cream p-4 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] ring-1 ring-soil/12 sm:p-5 lg:sticky lg:top-8"
     >
-      {/* ── 3A. TANGGAL TERPILIH — hierarki jelas, tidak bertumpuk ────────
+      {/* ── 3A. TANGGAL TERPILIH - hierarki jelas, tidak bertumpuk ────────
           Baris 1: label relatif (Hari ini / Kemarin / 3 hari lagi).
           Baris 2: tanggal lengkap, ukuran lebih besar.
           Baris 3: grid dua kolom "Masuk" & "Keluar" + jumlah catatan.
@@ -100,13 +100,13 @@ export function CashflowInspector({
         <div className="rounded-xl bg-sage/30 px-3 py-2">
           <p className="text-[11px] font-medium text-forest-muted">Masuk</p>
           <p className="mt-0.5 truncate text-[14px] font-semibold tabular-nums text-forest">
-            {cell.income > 0 ? `+${maskMoney(cell.income, masked)}` : '—'}
+            {cell.income > 0 ? `+${maskMoney(cell.income, masked)}` : '-'}
           </p>
         </div>
         <div className="rounded-xl bg-sage/30 px-3 py-2">
           <p className="text-[11px] font-medium text-forest-muted">Keluar</p>
           <p className="mt-0.5 truncate text-[14px] font-semibold tabular-nums text-forest-soft">
-            {cell.totalSpend > 0 ? `−${maskMoney(cell.totalSpend, masked)}` : '—'}
+            {cell.totalSpend > 0 ? `−${maskMoney(cell.totalSpend, masked)}` : '-'}
           </p>
         </div>
       </div>
@@ -153,7 +153,7 @@ export function CashflowInspector({
   )
 }
 
-/* ── Satu baris catatan — visual yang sama dengan Riwayat & Dashboard ──────
+/* ── Satu baris catatan - visual yang sama dengan Riwayat & Dashboard ──────
    Tile ikon + latar baris + chip kategori + nada nominal semuanya berasal dari
    `transaction-category-visual`, jadi transaksi yang sama tidak mungkin tampil
    dengan warna berbeda di dua halaman. Satu chip kategori per baris; dompet &
@@ -162,7 +162,7 @@ function CashflowEntryRow({ entry, masked }: { entry: CalendarEntry; masked: boo
   const visual = categoryVisualFor(entry.category)
   const type = calendarTransactionType(entry.type)
   const tone = moneyRowVisualFor(type)
-  /* nama baris boleh sama dengan kategorinya (catatan tanpa judul) — chip
+  /* nama baris boleh sama dengan kategorinya (catatan tanpa judul) - chip
      kategori tidak perlu mengulang kata yang sudah jadi judul */
   const categoryShownAsTitle =
     entry.name.trim().toLowerCase() === entry.category.trim().toLowerCase()

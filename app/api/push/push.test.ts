@@ -15,7 +15,7 @@ import {
 
 /* ── Test push per-user (diperbarui paket 45) ────────────────────────────────
    Temuan audit: `/api/push/send` dulu menyiarkan `title`/`body`/`url` dari body
-   request ke SEMUA subscription — siapa pun bisa mengirim notifikasi apa pun ke
+   request ke SEMUA subscription - siapa pun bisa mengirim notifikasi apa pun ke
    seluruh pengguna (vektor phishing massal). Test ini mengunci perbaikannya:
 
      1. tanpa sesi → 401 (sebelum menyentuh VAPID, jadi tetap 401 walau env-nya

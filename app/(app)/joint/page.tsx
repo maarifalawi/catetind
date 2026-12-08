@@ -13,7 +13,7 @@ export const metadata: Metadata = {
  * `/joint?kode=1` = pintu masuk langsung ke form "Gabung pakai kode".
  *
  * Tanpa ini, orang yang DIUNDANG hanya menemukan tombol "Buat Dompet & Ajak
- * Pasangan" — persis keluhan "input kodenya di mana?". Nilainya dibaca di server
+ * Pasangan" - persis keluhan "input kodenya di mana?". Nilainya dibaca di server
  * (Next 16: `searchParams` adalah Promise) lalu diteruskan sebagai prop awal, jadi
  * render pertama sudah membuka form yang benar tanpa kedipan.
  *

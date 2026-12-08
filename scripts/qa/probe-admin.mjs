@@ -1,5 +1,5 @@
 /**
- * scripts/qa/probe-admin.mjs — kontrol akses /admin & /api/admin untuk akun biasa.
+ * scripts/qa/probe-admin.mjs - kontrol akses /admin & /api/admin untuk akun biasa.
  * Pakai: node scripts/qa/probe-admin.mjs
  */
 import { chromium } from 'playwright-core'

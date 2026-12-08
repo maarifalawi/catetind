@@ -23,13 +23,13 @@ import { NavLockBadge } from './nav-lock-badge'
 import { LogoutButton } from './logout-action'
 import { useMobileNav } from './mobile-nav-drawer'
 
-/* ── CATATAN: ENTRI /family DIHAPUS — KEPUTUSAN SADAR (task 06) ───────────────
+/* ── CATATAN: ENTRI /family DIHAPUS - KEPUTUSAN SADAR (task 06) ───────────────
    Dulu grup `Aset & Bersama` punya satu entri menu menuju halaman bernama
    "Family Wallet". Entri itu masuk lewat skrip sekali-pakai
    (`temp-write-sidebar.js`, sudah dihapus) dan halamannya cuma markup mentah
    yang tidak ada di `inventaris_ui_definitif.md`. PRD 2C.2 menegaskan
    "Keluarga" adalah KONTEKS uang (Pribadi / Keluarga / Bersama), bukan halaman
-   terpisah — hidup di `ContextMenu` + `MoneyContextProvider`, dan itu tetap
+   terpisah - hidup di `ContextMenu` + `MoneyContextProvider`, dan itu tetap
    apa adanya. Jangan menghidupkan lagi tautan ini tanpa keputusan produk:
    PRD 2A.6 melarang dua jalur navigasi paralel (pelajaran dari Fundy), dan
    modul keluarga yang nyata butuh inventaris baru dulu (PRD 758–807, 3303–3352).
@@ -39,7 +39,7 @@ const sections = NAV_GROUPS
 
 const COLLAPSED_KEY = 'catet-sidebar-collapsed'
 
-/** lebar sidebar (px) — dipakai `aside` DAN variabel CSS untuk kolom konten.
+/** lebar sidebar (px) - dipakai `aside` DAN variabel CSS untuk kolom konten.
  *  Audit UX #10: expanded dinaikkan 264 → 280 supaya teks status AI di kartu
  *  "Bahan Bakar AI" (mis. "Voice 5 j 59 m sisa") punya ruang cukup dan tidak
  *  pernah terpotong.
@@ -71,7 +71,7 @@ export function DesktopSidebar({
   const pathname = usePathname()
   /* ── IDENTITAS DARI SESI (perbaikan audit K4) ───────────────────────────
      Sebelum ini blok profil di kaki sidebar memajang nama & email yang
-     di-hardcode, dan sidebar ini ada di SEMUA halaman app — jadi setiap user
+     di-hardcode, dan sidebar ini ada di SEMUA halaman app - jadi setiap user
      melihat identitas orang lain di layarnya sendiri. */
   const { user } = useSessionUser()
   /* Sudah masuk tapi belum punya nama → "Akun kamu", bukan "Belum masuk"
@@ -80,10 +80,10 @@ export function DesktopSidebar({
   const userEmail = user?.email || SESSION_COPY.unknownEmail
   const [addOpen, setAddOpen] = useState(false)
   /**
-   * Alur “Pindah Dana” (paket 55) — entri sidebar ini membuka SHEET, bukan
+   * Alur “Pindah Dana” (paket 55) - entri sidebar ini membuka SHEET, bukan
    * halaman: `TransferFlow` yang sama dengan pintu lain (popover kartu dompet,
    * dompet detail, menu “Lainnya”). Dompet asalnya belum dipilih di sini, jadi
-   * sheet membuka langkah 1 (pemilih dompet) — bukan menebak dompet konteks.
+   * sheet membuka langkah 1 (pemilih dompet) - bukan menebak dompet konteks.
    */
   const [transferOpen, setTransferOpen] = useState(false)
   /**
@@ -95,9 +95,9 @@ export function DesktopSidebar({
    */
   const mobileNav = useMobileNav()
   const [collapsedState, setCollapsed] = useState(false)
-  /** di drawer mobile selalu expanded — tombol collapse memang khusus desktop */
+  /** di drawer mobile selalu expanded - tombol collapse memang khusus desktop */
   const collapsed = variant === 'drawer' ? false : collapsedState
-  /* pintu masuk input utama di desktop (pasangan FAB mobile) — dikunci saat masa
+  /* pintu masuk input utama di desktop (pasangan FAB mobile) - dikunci saat masa
      aktif habis. Navigasi & pembacaan data tidak tersentuh. */
   const { inputLocked, lockedPageCapability } = useSubscriptionGate()
 
@@ -145,8 +145,8 @@ export function DesktopSidebar({
         /* `fixed`, BUKAN `sticky`: saat drawer/modal terbuka, scroll-lock
            (react-remove-scroll lewat Vaul/Radix) menjadikan <body> sebagai
            scroll container (`overflow: hidden`). Elemen `sticky` lalu mengikat
-           diri ke scroll container terdekat — yaitu <body> yang scrollTop-nya 0
-           — sehingga sidebar tampak "geser ke atas" sejauh offset scroll
+           diri ke scroll container terdekat - yaitu <body> yang scrollTop-nya 0
+           - sehingga sidebar tampak "geser ke atas" sejauh offset scroll
            halaman. Elemen `fixed` selalu mengikat ke viewport, jadi kebal.
            Konsekuensinya kolom konten digeser lewat var --catet-sidebar-w
            (dipublikasikan di effect atas, dibaca screen-shell.tsx). */
@@ -180,7 +180,7 @@ export function DesktopSidebar({
           title={collapsed ? 'Buka sidebar  [  ]' : 'Tutup sidebar  [  ]'}
           className={cn(
             'flex size-8 shrink-0 items-center justify-center rounded-full text-forest-muted ring-1 ring-ink/[0.08] transition-all duration-200 hover:bg-cream hover:text-forest active:scale-95',
-            /* tombol collapse/rangkai adalah afordans desktop — di drawer mobile
+            /* tombol collapse/rangkai adalah afordans desktop - di drawer mobile
                tidak relevan (drawer selalu expanded) */
             variant === 'drawer' && 'hidden',
           )}
@@ -193,7 +193,7 @@ export function DesktopSidebar({
         </button>
       </div>
 
-      {/* ── quick action — buka laci input transaksi (Inventaris 97a) ──
+      {/* ── quick action - buka laci input transaksi (Inventaris 97a) ──
           Saat masa aktif habis tombolnya jadi non-aktif + menjelaskan alasannya
           lewat toast (bukan tombol bisu), lihat task 23. */}
       <button
@@ -233,7 +233,7 @@ export function DesktopSidebar({
 
       {/* ── navigasi ───────────────────────────────────────────────── */}
       {/* min-h-0 WAJIB: di flex column, `min-height:auto` membuat daftar menu
-          menolak menyusut — akibatnya kartu Bahan Bakar AI & baris profil di
+          menolak menyusut - akibatnya kartu Bahan Bakar AI & baris profil di
           bawah tertindih/terpotong saat viewport pendek. Dengan min-h-0 daftar
           menu yang menyusut + menggulir sendiri, dan elemen bawah tetap utuh. */}
       <nav
@@ -273,7 +273,7 @@ export function DesktopSidebar({
                       /* KETERBACAAN (permintaan pemilik produk): label menu 13 → 14 px,
                          ikon 18 → 20 px, dan baris sedikit lebih tinggi (`py-2.5`).
                          Warna item non-aktif TIDAK lagi opasitas `forest/55` (kontras
-                         ~2,5:1 — gagal WCAG AA, terlihat pudar di monitor besar),
+                         ~2,5:1 - gagal WCAG AA, terlihat pudar di monitor besar),
                          melainkan token `forest-muted` (5,7:1 di kanvas). Item aktif
                          dibedakan oleh pil latar + `font-semibold`, bukan oleh
                          perbedaan warna yang tipis. */
@@ -298,7 +298,7 @@ export function DesktopSidebar({
                     <span
                       className={cn(
                         /* `text-ellipsis`: kalau satu baris (label + lencana paket
-                           terkunci) benar-benar tidak muat, teksnya berakhir "…" —
+                           terkunci) benar-benar tidak muat, teksnya berakhir "…" -
                            bukan terpotong di tengah huruf seperti `overflow-hidden`
                            tanpa ellipsis. */
                         'overflow-hidden text-ellipsis whitespace-nowrap transition-all duration-300',
@@ -322,7 +322,7 @@ export function DesktopSidebar({
                   membuka alur (sheet) yang sama dengan popover kartu dompet,
                   tombol di dompet detail, dan menu “Lainnya” di mobile. Dulu
                   aksi ini tidak punya pintu apa pun di desktop selain popover
-                  kecil di dalam kartu — aksi yang tersembunyi di situasi yang
+                  kecil di dalam kartu - aksi yang tersembunyi di situasi yang
                   sama dengan “tidak ada fiturnya”. */}
               {section.label === 'Kelola Uang' && (
                 <button
@@ -354,10 +354,10 @@ export function DesktopSidebar({
           </div>
         ))}
 
-        {/* ── DASHBOARD ADMIN — HANYA UNTUK PEMILIK/ADMIN ──────────────────────
+        {/* ── DASHBOARD ADMIN - HANYA UNTUK PEMILIK/ADMIN ──────────────────────
             Tautan ini muncul setelah `/api/session` menjawab `isAdmin: true`.
             Nilainya hanya boolean dari server; daftar email admin tidak pernah
-            ikut ke browser. Menyembunyikan tautan BUKAN penjagaan akses — halaman
+            ikut ke browser. Menyembunyikan tautan BUKAN penjagaan akses - halaman
             `/admin` dan seluruh route datanya memverifikasi sesi + email lagi di
             server, jadi user biasa yang mengetik URL tetap ditolak. */}
         {user?.isAdmin && (
@@ -400,12 +400,12 @@ export function DesktopSidebar({
           </div>
         )}
 
-        {/* logout — bagian grup Sistem per inventaris */}
+        {/* logout - bagian grup Sistem per inventaris */}
         <div>
           {collapsed && (
             <div className="mx-3 mb-2 h-px bg-ink/[0.07]" aria-hidden />
           )}
-          {/* Keluar — dulu tautan ke `/settings/logout` (halaman perantara).
+          {/* Keluar - dulu tautan ke `/settings/logout` (halaman perantara).
               Revisi pemilik produk: klik di sini LANGSUNG membuka dialog
               "yakin mau keluar?", tanpa halaman yang harus dibaca dulu. */}
           <LogoutButton
@@ -450,7 +450,7 @@ export function DesktopSidebar({
           )}
         >
           {/* Foto profil dari `profiles.avatar_url` (lintas perangkat); kalau
-              belum ada, placeholder netral — bukan foto orang lain. Datanya
+              belum ada, placeholder netral - bukan foto orang lain. Datanya
               data URL kecil (≤ 20 KB) dari `/api/session`, bukan dari cookie. */}
           <Image
             src={user?.avatarUrl || '/placeholder-user.jpg'}
@@ -475,14 +475,14 @@ export function DesktopSidebar({
         </div>
       </div>
 
-      {/* modal input transaksi versi WEB (inventaris 97a) — shell dialog yang
+      {/* modal input transaksi versi WEB (inventaris 97a) - shell dialog yang
           membungkus engine yang sama dengan bottom sheet mobile. Di DRAWER,
           modal ini di-host MobileNavDrawer supaya tidak ikut ter-unmount. */}
       {variant === 'fixed' && (
         <TransactionWebModal open={addOpen} onOpenChange={setAddOpen} />
       )}
 
-      {/* alur pindah dana (paket 55) — sumber dompet asalnya dipilih di sheet.
+      {/* alur pindah dana (paket 55) - sumber dompet asalnya dipilih di sheet.
           Di DRAWER, sheet-nya di-host MobileNavDrawer (lihat catatan state). */}
       {variant === 'fixed' && (
         <TransferFlow open={transferOpen} onOpenChange={setTransferOpen} />

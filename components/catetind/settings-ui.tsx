@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
    Semua section di layout master-detail memakai bahan yang SAMA dengan kartu
    Dashboard: permukaan putih (`bg-cream`) + hairline `ring-soil/12`, radius
    `rounded-[1.75rem]`, dan resep judul yang sudah dipakai halaman lain.
-   Tidak ada warna baru di sini — nada status (aman / mendekati batas / lewat
+   Tidak ada warna baru di sini - nada status (aman / mendekati batas / lewat
    batas) memakai token kanon `mint`, `hud-amber`, `plum`, `sage`.
 
    File ini sengaja HANYA berisi bahan presentasional (tanpa state domain),
@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 /** Kepala satu detail panel: judul + penjelasan satu baris.
  *
  *  EYEBROW DIHAPUS (revisi pemilik repo). Dulu setiap panel memasang label kecil
- *  di atas judul — dan karena labelnya disalin dari judulnya sendiri, halaman
+ *  di atas judul - dan karena labelnya disalin dari judulnya sendiri, halaman
  *  menampilkan hal yang sama dua kali:
  *
  *      PROFIL & AKUN          ← eyebrow kecil, huruf kapital
@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils'
  *
  *  Hal yang sama terjadi di Langganan (`Langganan` → `Langganan & Billing`),
  *  Notifikasi, Keamanan, AI Preferences, dan Export Data. Sekarang yang tampil
- *  HANYA judul (baris tebal) — satu kalimat per kepala, tanpa pengulangan.
+ *  HANYA judul (baris tebal) - satu kalimat per kepala, tanpa pengulangan.
  *  Prop `eyebrow` sengaja TIDAK dipertahankan sebagai prop opsional: kalau
  *  dibiarkan, ia akan dipakai lagi oleh panel berikutnya dan duplikatnya
  *  kembali. */
@@ -53,7 +53,7 @@ export function SettingsPanel({
   )
 }
 
-/** Kartu section — permukaan + hairline yang sama dengan kartu Dashboard. */
+/** Kartu section - permukaan + hairline yang sama dengan kartu Dashboard. */
 export function SettingsCard({
   title,
   desc,
@@ -157,7 +157,7 @@ export function TonePill({
   )
 }
 
-/** Switch — ukuran, warna, dan durasi identik dengan NotificationSettings. */
+/** Switch - ukuran, warna, dan durasi identik dengan NotificationSettings. */
 export function Toggle({
   checked,
   onToggle,
@@ -217,7 +217,7 @@ export function ToggleRow({
   )
 }
 
-/** Segmented control (radiogroup) — pill sage/cream, satu resep untuk semua panel. */
+/** Segmented control (radiogroup) - pill sage/cream, satu resep untuk semua panel. */
 export function Segmented<T extends string>({
   label,
   value,
@@ -258,7 +258,7 @@ export function Segmented<T extends string>({
   )
 }
 
-/** Input teks/angka pengaturan — radius & hairline sama dengan input onboarding. */
+/** Input teks/angka pengaturan - radius & hairline sama dengan input onboarding. */
 export function SettingsInput({ className, ...props }: ComponentProps<'input'>) {
   return (
     <input

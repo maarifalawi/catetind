@@ -17,14 +17,14 @@ import { WALLET_BRAND_OPTIONS, type WalletArt } from '../wallets'
 
 /* ── Test TEMA KARTU KUSTOM (paket 77) ──────────────────────────────────────
    Permintaan pemilik produk: SEMBILAN tema kustom yang "strictly separate" dari
-   tujuh tema bank bawaan. Yang dikunci di sini adalah janji itu — jumlahnya
+   tujuh tema bank bawaan. Yang dikunci di sini adalah janji itu - jumlahnya
    persis 9, id-nya unik, dan tidak satu pun id-nya bertabrakan dengan tujuh
    tema bawaan. Ditambah aturan mainnya: penerapan tema & penyimpanan preferensi
    harus tetap benar walau data di localStorage rusak. */
 
 const ARTS: WalletArt[] = ['parang', 'mendung', 'kawung', 'rings']
 
-describe('WALLET_CUSTOM_THEMES — janji "9 tema"', () => {
+describe('WALLET_CUSTOM_THEMES - janji "9 tema"', () => {
   it('jumlahnya PERSIS 9 (dan sama dengan konstanta yang dipakai UI)', () => {
     expect(WALLET_CUSTOM_THEMES).toHaveLength(WALLET_THEME_COUNT)
     expect(WALLET_THEME_COUNT).toBe(9)

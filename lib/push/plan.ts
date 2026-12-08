@@ -1,20 +1,20 @@
 import { normalizeNotifPrefs } from '@/lib/notification-prefs-core'
 import type { CronMode, CronSkipped, ReminderKind } from './types'
 
-/* ── PERENCANA PENGINGAT OTOMATIS (MURNI — TANPA I/O) ────────────────────────
+/* ── PERENCANA PENGINGAT OTOMATIS (MURNI - TANPA I/O) ────────────────────────
    Semua keputusan "siapa dapat pesan apa hari ini" hidup di sini, tanpa
    menyentuh database, jaringan, atau `web-push`. Akibatnya aturan yang paling
-   mahal kalau salah — prioritas pesan & anti-spam — bisa diuji langsung
+   mahal kalau salah - prioritas pesan & anti-spam - bisa diuji langsung
    (`lib/push/plan.test.ts`) tanpa server.
 
    TIGA PESAN, URUT PRIORITAS (paket ini):
 
-     1. `bills`  — tagihan jatuh tempo H-3 … hari H. Prioritas TERTINGGI: kalau
+     1. `bills`  - tagihan jatuh tempo H-3 … hari H. Prioritas TERTINGGI: kalau
                    ada tagihan mendesak, sapaan harian TIDAK dikirim (satu push
                    per hari, dan uang yang harus disisihkan lebih penting).
-     2. `daily`  — sapaan jatah jajan pagi (08:00 WIB), hanya bila tidak ada
+     2. `daily`  - sapaan jatah jajan pagi (08:00 WIB), hanya bila tidak ada
                    tagihan mendesak hari itu.
-     3. `weekly` — rekap santai Minggu malam (20:00 WIB).
+     3. `weekly` - rekap santai Minggu malam (20:00 WIB).
 
    ANTI-SPAM: satu push per user per HARI KALENDER WIB. Stempelnya
    `user_settings.push_state.lastSentAt` (ditulis `lib/push/cron.ts`), jadi cron
@@ -25,22 +25,22 @@ import type { CronMode, CronSkipped, ReminderKind } from './types'
    malam, sedangkan sapaan pagi juga berjalan Minggu pagi. Kalau keduanya
    dibiarkan, aturan 1-push/hari akan MEMBUANG rekap mingguan setiap pekan.
    Karena itu jadwal pagi Minggu MELEWATKAN user yang menyalakan rekap mingguan
-   (slot harinya disisakan untuk pesan 20:00) — kecuali ada tagihan mendesak,
+   (slot harinya disisakan untuk pesan 20:00) - kecuali ada tagihan mendesak,
    yang tetap dikirim pagi karena prioritasnya lebih tinggi.
 
    ZONA WAKTU: seluruh perhitungan memakai WIB (UTC+7) yang dihitung eksplisit
    dari `Date` UTC. Server Vercel berjalan di UTC, dan `new Date().getDay()`
-   akan berbohong selama 7 jam setiap hari — itu yang membuat pengingat "pagi"
+   akan berbohong selama 7 jam setiap hari - itu yang membuat pengingat "pagi"
    bisa terkirim tengah malam.
 
    BATAS YANG DISEBUT APA ADANYA: tabel `bills` di server tidak menyimpan status
    "sudah dibayar bulan ini" (status itu diturunkan dari baris ledger di
-   perangkat). Jadi filter "belum dibayar" di sini memakai kolom `active` —
+   perangkat). Jadi filter "belum dibayar" di sini memakai kolom `active` -
    artinya tagihan yang SUDAH dibayar lewat app tetap bisa ikut diingatkan
    selama baris `bills`-nya masih aktif. Ini dicatat di laporan paket.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** WIB = UTC+7, tanpa DST — konversi cukup satu penjumlahan */
+/** WIB = UTC+7, tanpa DST - konversi cukup satu penjumlahan */
 export const WIB_OFFSET_MINUTES = 7 * 60
 
 /** jendela pengingat bawaan: H-3 sampai hari H */
@@ -49,7 +49,7 @@ export const DUE_WINDOW_DAYS = 3
 /** batas atas pengingat yang boleh diminta satu tagihan (H-7) */
 export const MAX_REMIND_DAYS = 7
 
-/** tujuan tap notifikasi — selalu path internal (`sw.js` menolak selain ini) */
+/** tujuan tap notifikasi - selalu path internal (`sw.js` menolak selain ini) */
 export const REMINDER_URL: Record<ReminderKind, string> = {
   bills: '/bills',
   daily: '/app',
@@ -67,7 +67,7 @@ export const REMINDER_TAG: Record<ReminderKind, string> = {
 }
 
 export interface JakartaNow {
-  /** tanggal WIB `YYYY-MM-DD` — kunci anti-spam 1-push/hari */
+  /** tanggal WIB `YYYY-MM-DD` - kunci anti-spam 1-push/hari */
   dayKey: string
   year: number
   /** 1–12 */
@@ -94,7 +94,7 @@ export function jakartaNow(now: Date): JakartaNow {
   }
 }
 
-/** jumlah hari pada bulan (28/29/30/31) — `Date.UTC(y, m, 0)` = hari terakhir */
+/** jumlah hari pada bulan (28/29/30/31) - `Date.UTC(y, m, 0)` = hari terakhir */
 export function daysInMonth(year: number, month: number): number {
   if (!Number.isFinite(year) || !Number.isFinite(month) || month < 1 || month > 12) return 31
   return new Date(Date.UTC(year, month, 0)).getUTCDate()
@@ -125,7 +125,7 @@ export function reminderWindowDays(reminderDays: number): number {
   return Math.min(MAX_REMIND_DAYS, days)
 }
 
-/** nominal notifikasi — `Rp 54.000` (id-ID), tanpa desimal */
+/** nominal notifikasi - `Rp 54.000` (id-ID), tanpa desimal */
 export function formatRupiah(amount: number): string {
   const safe = Math.max(0, Math.round(Number.isFinite(amount) ? amount : 0))
   return `Rp${safe.toLocaleString('id-ID')}`
@@ -162,7 +162,7 @@ export interface BillInput {
   amount: number
   /** tanggal jatuh tempo 1–31 */
   dueDay: number
-  /** `remind_days` — 0 = jangan diingatkan */
+  /** `remind_days` - 0 = jangan diingatkan */
   reminderDays: number
   active: boolean
 }
@@ -174,7 +174,7 @@ export interface ReminderUser {
   devices: number
   /** jsonb `user_settings.notif_prefs` (boleh kosong/asing) */
   notifPrefs: unknown
-  /** stempel kirim terakhir (ISO) — `null` = belum pernah */
+  /** stempel kirim terakhir (ISO) - `null` = belum pernah */
   lastSentAt: string | null
 }
 
@@ -216,7 +216,7 @@ function dueSoonBills(
   return due.sort((a, b) => a.days - b.days || a.bill.name.localeCompare(b.bill.name))
 }
 
-/** "hari ini" / "besok" / "3 hari lagi" — dipakai di badan pesan tagihan */
+/** "hari ini" / "besok" / "3 hari lagi" - dipakai di badan pesan tagihan */
 function duePhrase(days: number): string {
   if (days <= 0) return 'jatuh tempo hari ini'
   if (days === 1) return 'jatuh tempo besok'
@@ -271,7 +271,7 @@ export function planReminders({
       continue
     }
 
-    /* satu push per user per hari kalender WIB — apa pun hasil perencanaan di
+    /* satu push per user per hari kalender WIB - apa pun hasil perencanaan di
        bawah, stempel ini yang menahan kiriman ganda saat cron terulang */
     if (alreadySentToday(user.lastSentAt, at)) {
       skips.antiSpam++
@@ -335,7 +335,7 @@ export function planReminders({
 /**
  * True kalau user SUDAH menerima push pada hari kalender WIB yang sama.
  *
- * Stempel yang tidak bisa dibaca (null/NaN) dianggap "belum pernah" — lebih baik
+ * Stempel yang tidak bisa dibaca (null/NaN) dianggap "belum pernah" - lebih baik
  * satu pesan terkirim daripada pengingat hilang karena stempel rusak.
  */
 export function alreadySentToday(lastSentAt: string | null | undefined, at: JakartaNow): boolean {

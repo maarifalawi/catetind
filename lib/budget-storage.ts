@@ -10,13 +10,13 @@ import { DEMO_MODE } from './demo'
    Modul ini menyimpannya di PERANGKAT (localStorage), pola yang sama dengan
    `lib/user-money-settings.ts` & `lib/privacy-settings.ts`:
 
-     · `readBudgets()`  — daftar tersimpan; KOSONG kalau belum ada apa pun
+     · `readBudgets()`  - daftar tersimpan; KOSONG kalau belum ada apa pun
        (mode `NEXT_PUBLIC_DEMO` saja yang mulai dari contoh `INITIAL_BUDGETS`);
-     · `writeBudgets()` — satu-satunya jalur tulis.
+     · `writeBudgets()` - satu-satunya jalur tulis.
 
    Kuncinya berawalan `catet` supaya ikut tersapu aksi "Hapus Akun" (yang
    menyapu berdasarkan awalan `catet*`). `spent` di kartu kategori TIDAK dibaca
-   dari sini — ia dihitung dari baris ledger nyata di halaman `/budget`; yang
+   dari sini - ia dihitung dari baris ledger nyata di halaman `/budget`; yang
    tersimpan di sini hanya `limit` + setelan yang user isi sendiri.
 
    ⚠️ Batas jujur: nilai ini hidup di PERANGKAT, belum disinkronkan ke server
@@ -24,13 +24,13 @@ import { DEMO_MODE } from './demo'
 
 const BUDGETS_VERSION = 1
 
-/** kunci localStorage — berawalan `catet` supaya ikut tersapu "Hapus Akun" */
+/** kunci localStorage - berawalan `catet` supaya ikut tersapu "Hapus Akun" */
 export const BUDGETS_STORAGE_KEY = 'catet-ind-budgets'
 
 interface PersistedBudgets {
   version: number
   budgets: BudgetItem[]
-  /** cap waktu tulisan terakhir — dasar last-write-wins saat sinkron ke server */
+  /** cap waktu tulisan terakhir - dasar last-write-wins saat sinkron ke server */
   updatedAt?: number
 }
 
@@ -67,7 +67,7 @@ export function readBudgets(): BudgetItem[] {
   return DEMO_MODE ? INITIAL_BUDGETS.map((budget) => ({ ...budget })) : []
 }
 
-/** Simpan seluruh daftar budget — satu-satunya jalur tulis */
+/** Simpan seluruh daftar budget - satu-satunya jalur tulis */
 export function writeBudgets(budgets: readonly BudgetItem[]): void {
   const store = storage()
   if (!store) return
@@ -75,7 +75,7 @@ export function writeBudgets(budgets: readonly BudgetItem[]): void {
   try {
     store.setItem(BUDGETS_STORAGE_KEY, JSON.stringify(payload))
   } catch {
-    /* kuota penuh / mode privat — nilai tetap hidup di memori sampai tab ditutup */
+    /* kuota penuh / mode privat - nilai tetap hidup di memori sampai tab ditutup */
   }
   /* PUSH ke server supaya limit kategori ikut ke perangkat lain. Tidak ditunggu:
      penulisan lokal sudah sah. */
@@ -88,7 +88,7 @@ export function writeBudgets(budgets: readonly BudgetItem[]): void {
    sendiri. Bentuk yang dikirim sama persis dengan yang disimpan (`version`,
    `budgets`, `updatedAt`), dan `updatedAt` dipakai untuk last-write-wins. */
 
-/** state terakhir yang ditulis — dipakai hidrasi tanpa membaca storage dua kali */
+/** state terakhir yang ditulis - dipakai hidrasi tanpa membaca storage dua kali */
 let lastWrittenAt = 0
 
 export function readBudgetsUpdatedAt(): number {

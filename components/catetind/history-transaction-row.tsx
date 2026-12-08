@@ -15,7 +15,7 @@ import { categoryVisualFor, moneyRowVisualFor } from './transaction-category-vis
 
 /* ── Baris transaksi dengan aksi geser (tabel gesture PRD Domain 3D) ─────────
    - Geser KANAN → buka tombol Edit (hijau brand)
-   - Geser KIRI  → buka tombol Hapus (rose — satu-satunya pemakaian merah,
+   - Geser KIRI  → buka tombol Hapus (rose - satu-satunya pemakaian merah,
                    karena memang aksi merusak)
    - Tap (tanpa geser) → buka Detail Transaksi
 
@@ -25,19 +25,19 @@ import { categoryVisualFor, moneyRowVisualFor } from './transaction-category-vis
    JARAK, BUKAN GARIS RAMBUT: pemisah antar transaksi dipasang `<ul>` pemanggil
    sebagai `gap` (lihat history-screen.tsx), sedangkan barisnya sendiri adalah
    KARTU tipis ber-tint keluarga kategori (`visual.row`, paket 78) dengan sudut
-   membulat — jadi daftarnya terbaca sebagai deretan kartu yang seragam dengan
+   membulat - jadi daftarnya terbaca sebagai deretan kartu yang seragam dengan
    daftar Dashboard, bukan daftar rata yang kartunya saling menempel.
    Nominal memakai `MONEY_TONE` yang sama dengan Dashboard:
    hijau = masuk, terracotta = keluar, tinta redup + ⇄ = cuma pindah dana.
 
-   PAKET 78 — KENAPA BARIS INI SEKARANG BERWARNA. Sebelumnya lingkaran kategorinya
+   PAKET 78 - KENAPA BARIS INI SEKARANG BERWARNA. Sebelumnya lingkaran kategorinya
    emoji di atas tona sage seragam, dan baris metanya teks abu polos: daftar
    Riwayat jadi satu-satunya daftar transaksi yang TIDAK memakai bahasa warna
    kategori yang sudah dilihat user di Dashboard (paket 68). Sekarang baris ini
    membaca TABEL YANG SAMA (`components/catetind/transaction-category-visual.tsx`):
    tile ikon bertint keluarga kategori, latar baris soft, chip kategori di baris
    meta/notes, dan nada nominal dari `MONEY_TONE` lewat tabel yang sama. Nol
-   warna baru — dan karena tabelnya berisi kelas Tailwind, halaman mana pun yang
+   warna baru - dan karena tabelnya berisi kelas Tailwind, halaman mana pun yang
    memakai baris ini (Riwayat, Dompet Detail, Kalender) otomatis ikut seragam.
 
    PRIVASI tidak berubah sedikit pun: nominal tetap lewat `maskMoney(…)` dan
@@ -46,7 +46,7 @@ import { categoryVisualFor, moneyRowVisualFor } from './transaction-category-vis
 
 const REVEAL = 88
 
-/* Emoji kategori (paket 69) — MASIH DIPAKAI, tapi TIDAK LAGI di baris transaksi:
+/* Emoji kategori (paket 69) - MASIH DIPAKAI, tapi TIDAK LAGI di baris transaksi:
    halaman Bersama (`joint-stats-row`, `joint-recap-banners`, `joint-timeline`)
    dan sheet Detail Transaksi menyebut kategori di dalam kalimat/legendanya, jadi
    emoji tetap dibutuhkan di sana. Baris daftar transaksi sendiri sejak paket 78
@@ -61,19 +61,19 @@ const CATEGORY_EMOJI: Record<string, string> = {
   'dana darurat': '🛟',
   transfer: '🔁',
   tabungan: '🧩',
-  /* dua kategori yang dipakai halaman Dompet Detail (proyek & cashback) —
+  /* dua kategori yang dipakai halaman Dompet Detail (proyek & cashback) -
      tanpa ini ikonnya jatuh ke fallback 🏷️ padahal maknanya sudah jelas */
   proyek: '🧑‍💻',
   cashback: '🎁',
 }
 
-/** emoji lingkaran kategori — jatuh ke 🏷️ untuk kategori yang belum dipetakan */
+/** emoji lingkaran kategori - jatuh ke 🏷️ untuk kategori yang belum dipetakan */
 export function categoryEmoji(category: string): string {
   return CATEGORY_EMOJI[category.toLowerCase()] ?? '🏷️'
 }
 
 /** `+ Rp 7.500.000` (masuk) · `- Rp 25.000` (keluar) · `⇄ Rp 750.000` (pindah
- *  dana) — ikut mode privasi (Rp •••••••). Glyph-nya diambil dari `amountSign`
+ *  dana) - ikut mode privasi (Rp •••••••). Glyph-nya diambil dari `amountSign`
  *  supaya tanda & warnanya selalu sejalan. */
 export function transactionAmountLabel(tx: HistoryTransaction, masked: boolean): string {
   return `${amountSign(tx.type)} ${maskMoney(tx.amount, masked)}`
@@ -103,14 +103,14 @@ export function HistoryTransactionRow({
   /**
    * true = dompet baris ini belum ada di daftar dompet, jadi konteks uangnya
    * tidak bisa dipastikan (paket 47). Baris seperti ini sengaja TETAP tampil di
-   * semua konteks (kanon #2) — penandanya yang membuatnya jujur, bukan
+   * semua konteks (kanon #2) - penandanya yang membuatnya jujur, bukan
    * disembunyikan.
    */
   unknownContext?: boolean
   onOpen: (tx: HistoryTransaction) => void
   onEdit: (tx: HistoryTransaction) => void
   onDelete: (tx: HistoryTransaction) => void
-  /** buka sheet aksi (affordance titik tiga) — alternatif non-gesture */
+  /** buka sheet aksi (affordance titik tiga) - alternatif non-gesture */
   onMenu: (tx: HistoryTransaction) => void
 }) {
   const [dx, setDx] = useState(0)
@@ -144,7 +144,7 @@ export function HistoryTransactionRow({
     setDx((v) => (Math.abs(v) > 44 ? Math.sign(v) * REVEAL : 0))
   }
 
-  /* tap biasa membuka detail — geser tidak pernah ikut memicu tap */
+  /* tap biasa membuka detail - geser tidak pernah ikut memicu tap */
   const onClick = (e: React.MouseEvent) => {
     if (moved.current || dx !== 0) {
       e.preventDefault()
@@ -160,10 +160,10 @@ export function HistoryTransactionRow({
   /* kategori aman (tidak pernah berisi nama TYPE) + penanda pindah dana */
   const category = resolveCategoryLabel(tx)
   const moves = isMoneyMovement(tx)
-  /* PAKET 86 — kalau user tidak mengetik catatan, NAMA barisnya = kategorinya.
+  /* PAKET 86 - kalau user tidak mengetik catatan, NAMA barisnya = kategorinya.
      Chip kategori di baris meta tidak perlu mengulang kata yang sama. */
   const categoryShownAsTitle = tx.name.trim().toLowerCase() === category.trim().toLowerCase()
-  /* visual kategori & nada nominal — SATU tabel bersama dengan Dashboard
+  /* visual kategori & nada nominal - SATU tabel bersama dengan Dashboard
      (`transaction-category-visual`, paket 78), jadi dua daftar itu mustahil
      memakai warna berbeda untuk transaksi yang sama */
   const visual = categoryVisualFor(category)
@@ -171,7 +171,7 @@ export function HistoryTransactionRow({
 
   return (
     <li className="relative select-none overflow-hidden rounded-xl">
-      {/* aksi KIRI — tersingkap saat swipe kanan (Edit, hijau brand) */}
+      {/* aksi KIRI - tersingkap saat swipe kanan (Edit, hijau brand) */}
       <button
         type="button"
         aria-label={`Edit ${tx.name}`}
@@ -186,7 +186,7 @@ export function HistoryTransactionRow({
         <span className="text-[11px] font-medium">Edit</span>
       </button>
 
-      {/* aksi KANAN — tersingkap saat swipe kiri (Hapus, rose = aksi merusak) */}
+      {/* aksi KANAN - tersingkap saat swipe kiri (Hapus, rose = aksi merusak) */}
       <button
         type="button"
         aria-label={`Hapus ${tx.name}`}
@@ -201,13 +201,13 @@ export function HistoryTransactionRow({
         <span className="text-[11px] font-medium">Hapus</span>
       </button>
 
-      {/* konten baris — dibungkus bersama tombol menu supaya keduanya ikut
+      {/* konten baris - dibungkus bersama tombol menu supaya keduanya ikut
           tergeser saat swipe. Barisnya satu kartu tipis ber-tint kategori:
           pemisah antar transaksi adalah JARAK yang dipasang `<ul>` pemanggil
           (lihat history-screen.tsx), jadi tidak ada kotak bersarang di dalam
           kotak. Affordance aksinya adalah ikon titik tiga yang bisa ditekan.
 
-          Latar baris = tint SOFT keluarga kategori (`visual.row`, paket 78) —
+          Latar baris = tint SOFT keluarga kategori (`visual.row`, paket 78) -
           keluarga warna yang sama dengan Dashboard. `bg-cream` yang lama
           DILEPAS dari sini karena ia menutupi tint-nya (pelajaran saat tabel ini
           dipasang di Dashboard, paket 68); arah hover sekarang cuma menaikkan
@@ -235,7 +235,7 @@ export function HistoryTransactionRow({
           }. Geser kanan untuk edit, kiri untuk hapus, atau buka menu aksi.`}
           className="flex min-w-0 flex-1 items-center gap-3 py-3.5 pl-1 pr-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest/20"
         >
-          {/* tile ikon kategori (paket 78) — ikon lucide + gradient keluarga
+          {/* tile ikon kategori (paket 78) - ikon lucide + gradient keluarga
               warna yang SAMA dengan Dashboard & Dompet Detail, jadi mata user
               mengenali kategorinya sebelum membaca teksnya */}
           <span
@@ -250,14 +250,14 @@ export function HistoryTransactionRow({
 
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-1.5">
-              {/* PAKET 86 — nama catatan TIDAK lagi dipotong jadi satu baris.
+              {/* PAKET 86 - nama catatan TIDAK lagi dipotong jadi satu baris.
                   Di mobile, "Pengeluaran Cepat" dulu tampil "Pengeluaran Ce…";
                   sekarang namanya boleh membungkus sampai DUA baris, jadi yang
                   dibaca user selalu utuh (nama = kategori pilihannya, atau
                   catatan yang ia ketik sendiri). */}
               <span className="line-clamp-2 text-[14.5px] font-medium text-forest">{tx.name}</span>
               {/* SAPU BERSIH IKON HIASAN (sesi 3): lencana kilau AI dicabut. */}
-              {/* penanda konteks tak dikenal (paket 47) — barisnya tetap tampil,
+              {/* penanda konteks tak dikenal (paket 47) - barisnya tetap tampil,
                   labelnya yang membuat user tahu kenapa ia ada di konteks ini */}
               {unknownContext && (
                 <span
@@ -272,7 +272,7 @@ export function HistoryTransactionRow({
                 keluarga yang sama (paket 78). Sebelumnya kategori ini teks abu
                 polos yang tenggelam; sekarang ia penanda visual yang bisa
                 dipindai tanpa menambah satu kalimat pun.
-                Penanda "pindah dana" tetap teks redup — makna uang tidak perlu
+                Penanda "pindah dana" tetap teks redup - makna uang tidak perlu
                 warna kedua (audit warna). */}
             <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[12.5px] text-forest-muted">
               {showWallet && <span className="min-w-0 truncate">{tx.wallet} ·</span>}

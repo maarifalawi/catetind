@@ -10,7 +10,7 @@ import { toPhysicalAsset, toPhysicalAssetDbRow, type PhysicalAssetDbRow } from '
    tidak pernah sampai ke server dan tidak ikut ke perangkat lain. Sekarang
    store membaca tabel ini saat ada sesi, menulis tiap perubahan, dan (lewat
    `subscribePhysicalChanges`) membaca ulang saat baris berubah dari tab/
-   perangkat lain — aset fisik pun sync realtime.
+   perangkat lain - aset fisik pun sync realtime.
 
    Semua fungsi TIDAK PERNAH `throw`: tanpa sesi/backend → `null`/`false`, dan
    store tetap jalan di jalur lokal. `scope` tidak ada di skema → overlay lokal. */

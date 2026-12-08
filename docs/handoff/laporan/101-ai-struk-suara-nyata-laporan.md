@@ -1,4 +1,4 @@
-# Laporan paket 101 — Scan struk & input suara di form Catat akhirnya benar-benar AI
+# Laporan paket 101 - Scan struk & input suara di form Catat akhirnya benar-benar AI
 
 **Halaman:** form Catat (`TransactionInputEngine`, dipakai bottom sheet mobile, modal web, Kalender, Joint, sheet Edit) + kartu AI Coach · **Route:** `POST /api/ai/ocr`, `POST /api/parse-voice`
 
@@ -27,12 +27,12 @@ Laporan pemilik produk (screenshot form Catat): struk **TOKO ABANG** dengan `Sub
 | `hooks/use-voice-transcript.ts` *(baru)* | Mesin Web Speech API **satu-satunya** (`lang='id-ID'`, interim, guard `onend` ganda, terjemahan kode error → copy) dipakai kartu AI Coach **dan** form Catat |
 | `hooks/use-transaction-capture.ts` | Memakai dua modul di atas (STT & route tidak lagi disalin); fase `parsing` saat transkrip dirapikan; `parsingSource` ('voice'/'chat') supaya kalimatnya tidak salah sebut; pembatalan struk & parsing lewat `AbortController`; `readTimer`/`transcriptRef` yang sudah mati dihapus |
 | `components/catetind/ai-capture-bubble.tsx` · `ai-chat-widget.tsx` | Judul fase `parsing` memakai `parsingVoiceTitle` saat yang dirapikan adalah **ucapan** (dulu selalu "tulisanmu") |
-| `lib/ai/extract.ts` | `parseAmountValue()` — `"Rp 200.000.000"`, `"200.000.000"`, `"200,000,000"`, `"87.500,00"` dibaca sebagai rupiah utuh; nominal tak masuk akal/negatif tetap 0; `matchCanonical()` untuk kategori & dompet tanpa membedakan huruf besar-kecil |
+| `lib/ai/extract.ts` | `parseAmountValue()` - `"Rp 200.000.000"`, `"200.000.000"`, `"200,000,000"`, `"87.500,00"` dibaca sebagai rupiah utuh; nominal tak masuk akal/negatif tetap 0; `matchCanonical()` untuk kategori & dompet tanpa membedakan huruf besar-kecil |
 | `lib/ai/prompts.ts` | Aturan nominal (titik = ribuan, `amount` = **total yang dibayar**, bukan harga item / "Kembali"), aturan nama (nama toko di kepala struk, bukan nama berkas), kategori/dompet persis daftar; `RECEIPT_EXTRACTION_PROMPT` baru untuk foto struk; dua contoh struk ditambahkan |
 | `app/api/ai/ocr/route.ts` | Prompt struk memakai `RECEIPT_EXTRACTION_PROMPT` (satu sumber copy prompt di `lib/`) |
-| `lib/transaction-ai.ts` | Mesin mock struk dihapus (`MOCK_RECEIPT_AMOUNT`, `MOCK_RECEIPT_READ_MS`, `mockReceiptScan`, `receiptNoteFromFileName`, sampel + hash seed) — tidak ada lagi jalur "baca struk" yang mengarang nilai dari nama berkas |
+| `lib/transaction-ai.ts` | Mesin mock struk dihapus (`MOCK_RECEIPT_AMOUNT`, `MOCK_RECEIPT_READ_MS`, `mockReceiptScan`, `receiptNoteFromFileName`, sampel + hash seed) - tidak ada lagi jalur "baca struk" yang mengarang nilai dari nama berkas |
 | `lib/data/history.ts` | Copy hasil AI di form Catat: `aiScanFilled`, `aiVoiceFilled`, `aiScanAmountMissing`, `aiVoiceAmountMissing` |
-| `lib/ai-chat.ts` | `voiceExample`, `listeningFinishHint`, `parsingVoiceTitle` — kalimat yang dulu menempel di JSX engine |
+| `lib/ai-chat.ts` | `voiceExample`, `listeningFinishHint`, `parsingVoiceTitle` - kalimat yang dulu menempel di JSX engine |
 | `lib/ai/extract.test.ts` · `lib/ai-capture-client.test.ts` *(baru)* | 3 kasus nominal/format + 5 kasus kontrak jembatan klien |
 
 ## 3. Alur baru
@@ -48,7 +48,7 @@ Laporan pemilik produk (screenshot form Catat): struk **TOKO ABANG** dengan `Sub
 ```powershell
 npx tsc --noEmit                 # 0 error
 npx vitest run                   # 116 file · 1653 test lulus (sebelum: 115/1645)
-pnpm theme:audit                 # "palet bersih — 583 file diperiksa"
+pnpm theme:audit                 # "palet bersih - 583 file diperiksa"
 npx next build                   # sukses, semua route ter-compile
 ```
 
@@ -114,7 +114,7 @@ Sebelum paket ini, struk yang sama di form Catat menghasilkan **Rp 87.500 / "Str
 ## 5. Catatan & batasan yang jujur
 
 - **STT tetap bergantung browser.** Chrome/Edge (Android & desktop) punya Web Speech API; Firefox belum. Perangkat tanpa STT mendapat kalimat yang menyebut jalan keluarnya (ketik manual), bukan tombol yang diam.
-- **Foto struk tidak menentukan dompet.** Struk tidak pernah menyebut uangnya keluar dari mana; memindahkan dompet otomatis akan membuat saldo dompet lain bergerak tanpa user memilih. Untuk ucapan, dompet disebut user sendiri — itu yang dipakai (kalau memang miliknya).
+- **Foto struk tidak menentukan dompet.** Struk tidak pernah menyebut uangnya keluar dari mana; memindahkan dompet otomatis akan membuat saldo dompet lain bergerak tanpa user memilih. Untuk ucapan, dompet disebut user sendiri - itu yang dipakai (kalau memang miliknya).
 - **Tanggal struk belum masuk form tambah** karena form itu memang tidak punya field tanggal (tanggal = hari pencatatan). Nilainya sudah dibaca model dan dipakai kartu konfirmasi di AI Coach.
-- **Metering** (`recordAiUsage`) mencatat satu panggilan OCR saat berkas dipilih dan satu panggilan voice saat transkrip diterima — sama seperti jalur AI Coach.
+- **Metering** (`recordAiUsage`) mencatat satu panggilan OCR saat berkas dipilih dan satu panggilan voice saat transkrip diterima - sama seperti jalur AI Coach.
 - **Kuota & paket** tetap berlaku: tombol terkunci untuk paket tanpa `ocr`/`voice`, dan mati saat kuota AI habis (tanpa mematikan pencatatan manual).

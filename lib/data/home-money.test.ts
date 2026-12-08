@@ -33,17 +33,17 @@ import { MASKED_AMOUNT, type HistoryTransaction } from './history'
    Paket 58 memindahkan SUMBER angka kartu Home dari konstanta `HOME_MONEY_ROWS`
    ke baris ledger NYATA (`useMoneyStore()`). Semua perhitungannya hidup sebagai
    fungsi MURNI di `lib/data/home-money.ts` supaya bisa diuji tanpa React &
-   tanpa browser — pola yang sama dengan test `lib/data/*` lainnya.
+   tanpa browser - pola yang sama dengan test `lib/data/*` lainnya.
 
    AC yang dikunci di sini:
-     · 58.1  — kartu tidak lagi membaca konstanta demo (terbukti dari input
+     · 58.1  - kartu tidak lagi membaca konstanta demo (terbukti dari input
                fungsi: yang diuji cuma baris NYATA milik user);
-     · 58.2  — catat 1 pengeluaran Makanan Rp 30.000 → distribusi = Makanan
+     · 58.2  - catat 1 pengeluaran Makanan Rp 30.000 → distribusi = Makanan
                30.000 (100%), bukan 3.150.000 contoh;
-     · 58.3  — `activeDays` = jumlah TANGGAL unik di ledger bulan berjalan;
-     · 58.6  — daftar Transaksi Terakhir dibatasi 7 hari kalender terakhir. */
+     · 58.3  - `activeDays` = jumlah TANGGAL unik di ledger bulan berjalan;
+     · 58.6  - daftar Transaksi Terakhir dibatasi 7 hari kalender terakhir. */
 
-/** "hari ini" uji — sama dengan tanggal audit (28 Sep 2026) supaya bukti laporan
+/** "hari ini" uji - sama dengan tanggal audit (28 Sep 2026) supaya bukti laporan
  *  bisa direproduksi apa adanya; fungsi-fungsinya sendiri bebas tanggal. */
 const TODAY = '2026-09-28'
 
@@ -71,7 +71,7 @@ function tx(partial: Partial<HistoryTransaction> & Pick<HistoryTransaction, 'id'
   }
 }
 
-describe('homeRowsInLastDays — daftar Home dibatasi 7 hari kalender (58.6)', () => {
+describe('homeRowsInLastDays - daftar Home dibatasi 7 hari kalender (58.6)', () => {
   const rows = [
     row({ id: 'a', date: '2026-09-28', amount: 1_000, type: 'expense' }),
     row({ id: 'b', date: '2026-09-22', amount: 2_000, type: 'expense' }),
@@ -84,7 +84,7 @@ describe('homeRowsInLastDays — daftar Home dibatasi 7 hari kalender (58.6)', (
     expect(kept.map((r) => r.id)).toEqual(['a', 'b'])
   })
 
-  it('sebelum "hari ini" diketahui (render server) baris tidak disaring — hidrasi aman', () => {
+  it('sebelum "hari ini" diketahui (render server) baris tidak disaring - hidrasi aman', () => {
     expect(homeRowsInLastDays(rows, '').map((r) => r.id)).toEqual(['a', 'b', 'c', 'd'])
   })
 
@@ -93,7 +93,7 @@ describe('homeRowsInLastDays — daftar Home dibatasi 7 hari kalender (58.6)', (
   })
 })
 
-describe('groupHomeMoneyRows — label grup dari tanggal NYATA (bukan teks seed)', () => {
+describe('groupHomeMoneyRows - label grup dari tanggal NYATA (bukan teks seed)', () => {
   const rows = [
     row({ id: 'today-1', date: TODAY, amount: 25_000, type: 'expense' }),
     row({ id: 'today-2', date: TODAY, amount: 90_000, type: 'income' }),
@@ -122,7 +122,7 @@ describe('groupHomeMoneyRows — label grup dari tanggal NYATA (bukan teks seed)
   })
 })
 
-describe('distributionSegments — turunan dari pengeluaran NYATA (58.2)', () => {
+describe('distributionSegments - turunan dari pengeluaran NYATA (58.2)', () => {
   it('catat 1 pengeluaran Makanan Rp 30.000 → Makanan 30.000 (100%)', () => {
     const segs = distributionSegments([
       row({ id: 's-1', date: TODAY, amount: 30_000, type: 'expense', category: 'Makanan' }),
@@ -130,7 +130,7 @@ describe('distributionSegments — turunan dari pengeluaran NYATA (58.2)', () =>
     expect(segs).toEqual([{ label: 'Makanan', amount: 30_000, pct: 100 }])
   })
 
-  it('pemasukan, tabungan, & pindah dana NETRAL — tidak menjadi segmen', () => {
+  it('pemasukan, tabungan, & pindah dana NETRAL - tidak menjadi segmen', () => {
     const segs = distributionSegments([
       row({ id: 's-1', date: TODAY, amount: 5_000_000, type: 'income', category: 'Gaji Utama' }),
       row({ id: 's-2', date: TODAY, amount: 100_000, type: 'saving', category: 'Tabungan' }),
@@ -163,7 +163,7 @@ describe('distributionSegments — turunan dari pengeluaran NYATA (58.2)', () =>
   })
 })
 
-describe('activeLedgerDays — hari aktif puzzle dari LEDGER, bukan angka 21 (58.3)', () => {
+describe('activeLedgerDays - hari aktif puzzle dari LEDGER, bukan angka 21 (58.3)', () => {
   it('menghitung TANGGAL unik bulan berjalan (dua catatan sehari = 1 hari)', () => {
     const days = activeLedgerDays(
       [
@@ -181,7 +181,7 @@ describe('activeLedgerDays — hari aktif puzzle dari LEDGER, bukan angka 21 (58
     expect(activeLedgerDays([], TODAY)).toBe(0)
   })
 
-  it('sebelum "hari ini" diketahui, semua tanggal dihitung — hidrasi aman', () => {
+  it('sebelum "hari ini" diketahui, semua tanggal dihitung - hidrasi aman', () => {
     const days = activeLedgerDays(
       [tx({ id: 1, date: '2026-09-28' }), tx({ id: 2, date: '2026-08-31' })],
       '',
@@ -190,7 +190,7 @@ describe('activeLedgerDays — hari aktif puzzle dari LEDGER, bukan angka 21 (58
   })
 })
 
-describe('homeCashFlowSeries — seri pekan mengikuti bulan NYATA (58.1)', () => {
+describe('homeCashFlowSeries - seri pekan mengikuti bulan NYATA (58.1)', () => {
   const rows = [
     row({ id: 'w1', date: '2026-09-02', amount: 100_000, type: 'income' }),
     row({ id: 'w2', date: '2026-09-21', amount: 40_000, type: 'expense' }),
@@ -230,7 +230,7 @@ describe('homeCashFlowSeries — seri pekan mengikuti bulan NYATA (58.1)', () =>
   })
 })
 
-describe('shouldShowDailyNudge — pemicu nudge dari data NYATA (58.4)', () => {
+describe('shouldShowDailyNudge - pemicu nudge dari data NYATA (58.4)', () => {
   it('tanpa catatan hari ini & sudah sore → muncul', () => {
     expect(shouldShowDailyNudge({ hour: 15, hasRecordToday: false, accountEmpty: false })).toBe(true)
   })
@@ -245,7 +245,7 @@ describe('shouldShowDailyNudge — pemicu nudge dari data NYATA (58.4)', () => {
     expect(shouldShowDailyNudge({ hour: 20, hasRecordToday: false, accountEmpty: true })).toBe(false)
   })
 
-  it('mode demo memaksa tampil — kecuali akunnya kosong', () => {
+  it('mode demo memaksa tampil - kecuali akunnya kosong', () => {
     expect(
       shouldShowDailyNudge({ hour: 9, hasRecordToday: true, accountEmpty: false, forceShow: true }),
     ).toBe(true)
@@ -257,8 +257,8 @@ describe('shouldShowDailyNudge — pemicu nudge dari data NYATA (58.4)', () => {
 
 /* ── PETA ALIRAN ARUS UANG (paket 67) ────────────────────────────────────────
    Visual kartu Arus Uang kini ALUVIUM: satu simpul masuk memecah jadi pita
-   "keluar" dan pita "disimpan". Test ini mengunci INVARIAN geometrinya —
-   bukan sekadar bentuknya — karena repo ini tidak punya test komponen dan
+   "keluar" dan pita "disimpan". Test ini mengunci INVARIAN geometrinya -
+   bukan sekadar bentuknya - karena repo ini tidak punya test komponen dan
    tata letak persennya tak bisa dilihat di lingkungan ini:
 
      1. SATU skala: tinggi simpul ∝ nominal, jadi `income.size / expense.size`
@@ -267,7 +267,7 @@ describe('shouldShowDailyNudge — pemicu nudge dari data NYATA (58.4)', () => {
         keduanya adil dibandingkan;
      3. total PORT di tiap simpul = tinggi simpulnya (pita tidak meluber). */
 
-describe('buildFlowMap — geometri peta aliran Arus Uang (paket 67)', () => {
+describe('buildFlowMap - geometri peta aliran Arus Uang (paket 67)', () => {
   const INCOME = 8_500_000
   const EXPENSE = 750_000
 
@@ -332,7 +332,7 @@ describe('buildFlowMap — geometri peta aliran Arus Uang (paket 67)', () => {
    dipertahankan (tren memang dua arah), (3) basis nol → `null` (badge
    disembunyikan, bukan persen karangan). */
 
-describe('persen perubahan — dijepit & tahan basis nol (paket 74)', () => {
+describe('persen perubahan - dijepit & tahan basis nol (paket 74)', () => {
   it('arus bersih: ledakan basis kecil dipotong ke −100% (bukan −3.512%)', () => {
     const rows = [
       row({ id: 'lalu', date: '2026-08-10', amount: 17_000, type: 'income' }),
@@ -413,7 +413,7 @@ describe('cashFlowAxisRows · simetri tiga angka kunci (paket 76)', () => {
   })
 
   it('kontrak simetri: template grid bersama + kelas nominal tabular-tight', () => {
-    /* template kolom SATU definisi — kalau ini berubah, sumbu kanan wajib
+    /* template kolom SATU definisi - kalau ini berubah, sumbu kanan wajib
        ditinjau ulang (itulah kenapa ia dikunci di test) */
     expect(HOME_CASHFLOW_AXIS.gridClass).toBe('grid-cols-[minmax(0,1fr)_auto]')
     expect(HOME_CASHFLOW_AXIS.valueClass).toContain('tabular-nums')
@@ -423,13 +423,13 @@ describe('cashFlowAxisRows · simetri tiga angka kunci (paket 76)', () => {
 
 /* ── BATANG PEKAN ARUS UANG (paket 90 · bentuk CADANGAN) ─────────────────────
    Bentuk batang (satu batang satu pekan) sempat dipakai kartu Arus Uang, lalu
-   pemilik produk menilai bentuk GARIS lebih baik — jadi geometrinya tinggal di
+   pemilik produk menilai bentuk GARIS lebih baik - jadi geometrinya tinggal di
    `lib/data/home-money.ts` sebagai cadangan dan test-nya tetap dijalankan (pola
    yang sama dengan geometri alluvial paket 67). Yang diuji: pembagian pekan,
    invarian "batang tidak menciptakan uang", proporsi tinggi terhadap pekan
    terberat, dan porsi tiap pekan. */
 describe('cashFlowWeekBars · batang pekan Arus Uang (paket 90)', () => {
-  /** seri harian NYATA dari baris ledger — pipeline yang sama dengan kartunya */
+  /** seri harian NYATA dari baris ledger - pipeline yang sama dengan kartunya */
   const seriesOf = (rows: HomeMoneyRow[], monthISO: string) => homeCashFlowSeries(rows, monthISO)
 
   it('31 hari → 5 pekan; label & jangkauan tanggalnya benar', () => {
@@ -441,7 +441,7 @@ describe('cashFlowWeekBars · batang pekan Arus Uang (paket 90)', () => {
     expect(HOME_CASHFLOW_DAYS_PER_WEEK).toBe(7)
   })
 
-  it('tanpa bulan (render server) label jatuh ke bulan kanon demo — hidrasi aman', () => {
+  it('tanpa bulan (render server) label jatuh ke bulan kanon demo - hidrasi aman', () => {
     /* perilaku yang SAMA dengan `monthShortFromISO()` tanpa argumen: server &
      render pertama client menyebut bulan kanon, lalu kartu menempelkan bulan
      NYATA begitu jam perangkat terbaca */
@@ -486,7 +486,7 @@ describe('cashFlowWeekBars · batang pekan Arus Uang (paket 90)', () => {
     expect(bars[0]?.top).toBe(true)
     expect(bars[1]?.top).toBe(false)
     /* tertinggi SENGAJA di bawah 100% supaya garis acuan kepala kolom tetap
-       terlihat — proporsi itu yang sama dengan contoh visual yang dikirim */
+       terlihat - proporsi itu yang sama dengan contoh visual yang dikirim */
     expect(HOME_CASHFLOW_BAR.maxPct).toBeLessThan(100)
     expect(HOME_CASHFLOW_BAR.maxPct).toBeGreaterThan(HOME_CASHFLOW_BAR.insideMinPct)
   })
@@ -539,7 +539,7 @@ describe('cashFlowWeekBars · batang pekan Arus Uang (paket 90)', () => {
 
   it('kontrak visual: kanvas pucat, batang mint, terberat gelap, animasi bisa dimatikan', () => {
     /* kelasnya dikunci supaya bentuk yang sudah dilihat user tidak berubah
-       tanpa sengaja — sekaligus menjaga tidak ada warna bawaan Tailwind yang
+       tanpa sengaja - sekaligus menjaga tidak ada warna bawaan Tailwind yang
        menyusup ke bentuk baru ini */
     expect(HOME_CASHFLOW_BAR.trackClass).toContain('bg-soil/[0.06]')
     expect(HOME_CASHFLOW_BAR.fillClass).toContain('from-mint/70')
@@ -552,7 +552,7 @@ describe('cashFlowWeekBars · batang pekan Arus Uang (paket 90)', () => {
 /* ── PENANDA "HARI INI" DI GRAFIK (paket 90) ─────────────────────────────────
    Seri grafik selalu sepanjang BULAN penuh, jadi tanggal setelah hari ini ikut
    digambar sebagai nol. Penandanya cuma boleh muncul kalau tanggal itu benar-
-   benar bagian dari seri yang digambar — kalau menebak, garis "Hari ini" bisa
+   benar bagian dari seri yang digambar - kalau menebak, garis "Hari ini" bisa
    jatuh di titik bulan yang salah (mis. render pertama yang masih memakai seri
    kanon demo sebelum jam perangkat terbaca). */
 describe('todayMarkerLabel · penanda "Hari ini" di grafik (paket 90)', () => {
@@ -644,7 +644,7 @@ describe('sumbu & titik grafik Arus Uang (paket 91)', () => {
    Aturan "satu hue per seri": tiap seri WAJIB punya ton BASE (garis + semua
    mark: titik hari, dot legenda, dot tooltip, ikon) dan ton SOFT (isian area &
    latar chip). Komponen memakai KEDUANYA, jadi menghapus salah satu = satu seri
-   kembali muncul sebagai dua warna — persis keluhan yang ditutup paket ini.
+   kembali muncul sebagai dua warna - persis keluhan yang ditutup paket ini.
    Nilai hex-nya sendiri dijaga `scripts/theme/audit-palette.mjs`. */
 describe('HOME_CASHFLOW_COLORS · dua ton per seri (paket 93)', () => {
   it('tiap seri punya BASE & SOFT, dan keduanya berbeda', () => {

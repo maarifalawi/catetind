@@ -1,15 +1,15 @@
-/* ── PREFERENSI AI DI PERANGKAT — SATU SUMBER (paket 54) ──────────────────────
+/* ── PREFERENSI AI DI PERANGKAT - SATU SUMBER (paket 54) ──────────────────────
    Kunci `catet-ai-prefs` dulu hidup sebagai konstanta PRIVAT di dalam
    `components/catetind/settings-panel-preferences.tsx`, dan grep berhenti di
-   berkas itu — artinya dua saklar yang menjanjikan kontrol ("Kategorisasi
+   berkas itu - artinya dua saklar yang menjanjikan kontrol ("Kategorisasi
    Otomatis oleh AI" & "Penamaan Otomatis Transaksi") tidak dibaca siapa pun.
    Saklar mati yang menjanjikan kontrol adalah pelanggaran aturan repo ini
-   ("jangan ada tombol mati"), jadi paket 54 memilih jalan (b) — FUNGSIKAN:
+   ("jangan ada tombol mati"), jadi paket 54 memilih jalan (b) - FUNGSIKAN:
 
      · kuncinya pindah ke sini (arah impor repo: komponen → lib), jadi Pengaturan
        dan jalur AI capture membaca kunci yang sama dan tidak bisa berbeda;
      · pembacanya cuma SATU jalur: AI capture (scan struk & input suara) di
-       `hooks/use-transaction-capture.ts`. Di sana tebakannya memang transparan —
+       `hooks/use-transaction-capture.ts`. Di sana tebakannya memang transparan -
        hasilnya selalu mendarat di kartu konfirmasi yang bisa dikoreksi user;
      · jalur MANUAL tidak membacanya sama sekali (paket 54): kategori di form
        tambah selalu pilihan user, bukan tebakan. Jadi saklar ini tidak pernah
@@ -23,10 +23,10 @@
 import type { TransactionDraftForm } from './transaction-ai'
 import { applyRemotePrefs, notifyPrefsChanged, withUpdatedAt, writePrefsRaw } from './prefs-sync'
 
-/** kunci localStorage — nama lama dipertahankan supaya preferensi user tidak hilang */
+/** kunci localStorage - nama lama dipertahankan supaya preferensi user tidak hilang */
 export const AI_PREFS_KEY = 'catet-ai-prefs'
 
-/** mode bicara Minca (AI Coach) — nilai lama, tetap di preferensi yang sama */
+/** mode bicara Minca (AI Coach) - nilai lama, tetap di preferensi yang sama */
 export type MincaMode = 'bestie' | 'savage'
 
 export interface AiPrefs {
@@ -48,7 +48,7 @@ const MINCA_MODES: MincaMode[] = ['bestie', 'savage']
 
 /**
  * Preferensi AI yang tersimpan. Aman dipanggil di server/test (`window` tidak
- * ada) dan saat localStorage diblokir (mode privat) — selalu jatuh ke default,
+ * ada) dan saat localStorage diblokir (mode privat) - selalu jatuh ke default,
  * bukan melempar.
  */
 export function readAiPrefs(): AiPrefs {
@@ -72,7 +72,7 @@ export function readAiPrefs(): AiPrefs {
 }
 
 /**
- * Simpan preferensi AI — satu pintu untuk baca & tulis kunci yang sama dengan
+ * Simpan preferensi AI - satu pintu untuk baca & tulis kunci yang sama dengan
  * jalur AI capture, DAN ke akun (`user_settings.ai_prefs`).
  *
  * Sebelumnya nilai ini hanya hidup di perangkat: mematikan "Kategorisasi
@@ -105,7 +105,7 @@ export function applyRemoteAiPrefs(remote: unknown): boolean {
  *
  * Ini satu-satunya tempat dua saklar di Pengaturan benar-benar bekerja. Dipakai
  * `useTransactionCapture` saat draft dibentuk, jadi hasilnya selalu terlihat di
- * kartu konfirmasi — user tetap bisa mengoreksi atau mengisi sendiri.
+ * kartu konfirmasi - user tetap bisa mengoreksi atau mengisi sendiri.
  *
  * Draft aslinya tidak diubah (fungsi murni): yang dikembalikan adalah salinan
  * dengan `category`/`name` dikosongkan sesuai saklar.
@@ -121,10 +121,10 @@ export function withCapturePrefs(
   }
 }
 
-/* ── COPY SAKLAR (tinggal di sini, bukan di JSX — aturan repo) ───────────────
+/* ── COPY SAKLAR (tinggal di sini, bukan di JSX - aturan repo) ───────────────
    KALIMAT PENJELAS DIHAPUS (revisi pemilik repo). Dulu tiap saklar membawa satu
    paragraf cakupan (hanya berlaku untuk scan struk & input suara) ditambah satu
-   catatan penutup tentang jalur manual — tiga kalimat untuk dua switch, dan semuanya mengulang
+   catatan penutup tentang jalur manual - tiga kalimat untuk dua switch, dan semuanya mengulang
    hal yang sama. Yang tersisa hanya label; perilakunya tidak berubah sama sekali
    (lihat `withCapturePrefs` di atas), dan penjelasan lengkapnya tetap ada di
    `/terms` & `/privacy`. */

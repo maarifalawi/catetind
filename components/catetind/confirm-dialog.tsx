@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { AlertTriangle, RotateCcw, Trash2 } from 'lucide-react'
 
-/* ── Dialog Konfirmasi (aksi merusak) — SATU wujud untuk seluruh app ──────────
+/* ── Dialog Konfirmasi (aksi merusak) - SATU wujud untuk seluruh app ──────────
    Hapus TAGIHAN (paket 03) dan hapus TRANSAKSI memakai jaring pengaman yang
    sama: konfirmasi dulu, lalu masih ada Undo 5 detik. Supaya dua alur itu tidak
    menumbuhkan dua dialek dialog (beda radius, beda ritme, beda kalimat), bentuk
@@ -33,12 +33,12 @@ export function ConfirmDialog({
   /** aria-label tombol gelap di belakang dialog (klik = batal) */
   overlayLabel: string
   title: string
-  /** isi kalimat; boleh memuat elemen tebal (mis. nominalnya). Opsional — dialog
+  /** isi kalimat; boleh memuat elemen tebal (mis. nominalnya). Opsional - dialog
    *  hapus budget hanya memakai judul supaya tidak mengulang hal yang jelas. */
   body?: ReactNode
   /**
    * Baris pengaman di atas tombol: menjelaskan bahwa aksinya MASIH bisa
-   * dibatalkan (Undo). Ditaruh sebelum user menekan Hapus, bukan sesudah —
+   * dibatalkan (Undo). Ditaruh sebelum user menekan Hapus, bukan sesudah -
    * rasa aman harus datang lebih dulu.
    */
   safety?: string
@@ -46,7 +46,7 @@ export function ConfirmDialog({
    * Kalimat FAKTA yang harus terbaca SEBELUM user menekan Hapus. Dipisah dari
    * `body` karena artinya beda: `body` menjawab "apa yang hilang", `note`
    * menjawab "apa yang TIDAK ikut hilang" (mis. baris kas yang sudah benar-benar
-   * keluar di halaman Kekayaan, paket 61). Opsional — pemanggil lama tidak
+   * keluar di halaman Kekayaan, paket 61). Opsional - pemanggil lama tidak
    * berubah sama sekali.
    */
   note?: string

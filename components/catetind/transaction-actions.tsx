@@ -12,7 +12,7 @@ import {
   type HistoryTransaction,
 } from '@/lib/data/history'
 
-/* ── Aksi sebuah baris transaksi — SATU wujud untuk dua halaman ───────────────
+/* ── Aksi sebuah baris transaksi - SATU wujud untuk dua halaman ───────────────
    Baris transaksi muncul di Riwayat & Insight dan di Dompet Detail, jadi sheet
    titik tiga ("Lihat detail / Edit / Hapus") dan dialog konfirmasi hapusnya
    harus sama persis di kedua tempat. Dulu keduanya tinggal di dalam
@@ -20,7 +20,7 @@ import {
    dialog hapus dengan kalimat berbeda antar halaman.
 
    Keduanya murni presentasional: halaman yang memutuskan apa yang terjadi
-   (`onOpenDetail`, `onEdit`, `onDelete`, `onConfirm`) — termasuk toast & state. */
+   (`onOpenDetail`, `onEdit`, `onDelete`, `onConfirm`) - termasuk toast & state. */
 
 export function TransactionActionsSheet({
   tx,
@@ -95,12 +95,12 @@ export function TransactionActionsSheet({
 
 
 /**
- * Dialog konfirmasi hapus transaksi — "Hapus catatan ini?".
+ * Dialog konfirmasi hapus transaksi - "Hapus catatan ini?".
  *
  * Sejak paket 03 hapus SELALU punya jaring pengaman: setelah konfirmasi,
  * toast-nya membawa tombol Undo 5 detik (PRD 2251). Kalimat pengamannya
  * ditaruh di sini, SEBELUM user menekan Hapus, supaya rasa aman datang lebih
- * dulu — dan supaya janji "nggak bisa dibatalin" (yang sudah tidak benar)
+ * dulu - dan supaya janji "nggak bisa dibatalin" (yang sudah tidak benar)
  * tidak tertinggal di copy lama.
  *
  * Bentuk visualnya sekarang milik <ConfirmDialog /> bersama supaya dialog hapus

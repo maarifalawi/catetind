@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Keluar | CatetInd',
 }
 
-/* ── `/settings/logout` — JALAN LAMA, DIALIHKAN ──────────────────────────────
+/* ── `/settings/logout` - JALAN LAMA, DIALIHKAN ──────────────────────────────
    Revisi pemilik produk: tombol Keluar di sidebar & Pengaturan sekarang
    langsung membuka dialog konfirmasi, jadi tidak ada lagi halaman "Keluar"
    berisi penjelasan + tombol.

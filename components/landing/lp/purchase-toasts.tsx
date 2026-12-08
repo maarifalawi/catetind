@@ -220,7 +220,7 @@ export function LandingPurchaseToasts() {
 
     const tick = () => {
       if (cancelled) return
-      /* JAM TAYANG: di luar jam rame tidak ada toast sama sekali — tidak ada
+      /* JAM TAYANG: di luar jam rame tidak ada toast sama sekali - tidak ada
          checkout jam 2 pagi yang dipaksakan muncul. Timer tetap hidup dan
          memeriksa ulang setiap beberapa menit, jadi notifikasi otomatis mulai
          lagi begitu jendela jam rame berikutnya dibuka. */

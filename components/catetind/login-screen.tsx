@@ -27,17 +27,17 @@ import {
 } from '@/lib/data/auth'
 import { sendLoginLink, verifyEmailOtp, navigateAfterSignIn } from '@/lib/session-client'
 
-/* ── Masuk (/login) — inventaris #8 · PRD 5931–5933 ──────────────────────────
+/* ── Masuk (/login) - inventaris #8 · PRD 5931–5933 ──────────────────────────
    Magic link adalah "janji kepercayaan" produk ini: *kami tidak menyimpan
    passwordmu*. Halaman masuk karena itu harus terasa seperti UNDANGAN, bukan
    gerbang. Tiga aturan psikologis yang mengikat seluruh halaman (CONTEXT-WAJIB
-   §5): (1) ZERO password — satu email, satu kode, selesai; (2) jangan mengungkap
+   §5): (1) ZERO password - satu email, satu kode, selesai; (2) jangan mengungkap
    keberadaan akun; (3) jangan membuat user terjebak di layar buntu.
 
    ── REVISI DESAIN: BINGKAI LANDING ──────────────────────────────────────────
    Tata letak mengikuti landing page: kepala halaman (pill eyebrow + H1 display +
    subjudul muted) lalu satu kartu putih ber-hairline. Navbar landing dipasang
-   oleh route (`app/login/page.tsx`) TANPA footer — halaman masuk sengaja
+   oleh route (`app/login/page.tsx`) TANPA footer - halaman masuk sengaja
    berakhir di kartu formulir. Halaman ini TIDAK lagi memakai panel batik dua
    kolom / PublicNavbar lama.
 
@@ -48,7 +48,7 @@ import { sendLoginLink, verifyEmailOtp, navigateAfterSignIn } from '@/lib/sessio
    Halaman ini PUBLIK/pre-app: tanpa ScreenShell; `MobileBottomNav` + AI chat
    widget menyembunyikan diri di prefix `/login`.
 
-   Semua copy ada di `lib/data/auth.ts` — komponen ini nol string user-facing.
+   Semua copy ada di `lib/data/auth.ts` - komponen ini nol string user-facing.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** langkah masuk: tulis email → ketik kode 6 angka dari email */
@@ -57,13 +57,13 @@ type LoginStep = 'email' | 'code'
 export function LoginScreen({ next }: { next?: string | null }) {
   const [step, setStep] = useState<LoginStep>('email')
   const [email, setEmail] = useState('')
-  /** error format email cuma muncul setelah user mencoba kirim — menemani, bukan menuduh */
+  /** error format email cuma muncul setelah user mencoba kirim - menemani, bukan menuduh */
   const [showError, setShowError] = useState(false)
   /** permintaan kode sedang berjalan (server Supabase mengirim email) */
   const [sending, setSending] = useState(false)
   /** kode 6 angka yang diketik user */
   const [otp, setOtp] = useState('')
-  /** kode ditolak (format salah / server menolak) — dibersihkan begitu user mengetik lagi */
+  /** kode ditolak (format salah / server menolak) - dibersihkan begitu user mengetik lagi */
   const [codeError, setCodeError] = useState(false)
   /** verifikasi kode sedang berjalan */
   const [verifying, setVerifying] = useState(false)
@@ -78,7 +78,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
   const trimmedEmail = email.trim()
 
   /**
-   * Cooldown kirim ulang: satu timeout berantai (bukan interval) — lebih murah
+   * Cooldown kirim ulang: satu timeout berantai (bukan interval) - lebih murah
    * dan bebas timer nyangkut saat halaman ditinggalkan.
    */
   useEffect(() => {
@@ -100,7 +100,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
 
     setSending(true)
     /* NYATA: Supabase mengirim kode 6 angka (dan tautan) ke email ini. Kita
-       TIDAK berpura-pura "mengirim" dengan timer — step hanya berubah setelah
+       TIDAK berpura-pura "mengirim" dengan timer - step hanya berubah setelah
        server benar-benar menjawab. (Jalur kode tetap pemilik menjawab tanpa
        mengirim email; lihat `lib/data/owner-access.ts`.) */
     const result = await sendLoginLink(trimmedEmail)
@@ -109,7 +109,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
       toast.error(result.error)
       return
     }
-    /* lanjut ke langkah kode DI HALAMAN INI — user tidak pindah app/route */
+    /* lanjut ke langkah kode DI HALAMAN INI - user tidak pindah app/route */
     const isOwner = result.emailSent === false
     setOwnerPath(isOwner)
     setOtp('')
@@ -124,7 +124,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
 
   /**
    * Tombol sengaja non-aktif sampai email valid, jadi Enter pada email yang
-   * belum benar tidak akan men-submit form — di situ kita menampilkan alasannya,
+   * belum benar tidak akan men-submit form - di situ kita menampilkan alasannya,
    * bukan diam-diam tidak bereaksi.
    */
   function handleEnter(event: KeyboardEvent<HTMLInputElement>) {
@@ -145,7 +145,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
     setCodeError(false)
     setVerifying(true)
     /* SATU jalur masuk untuk semua email: kode 6 angka dari Supabase.
-       Satu-satunya pengecualian adalah kode tetap milik PEMILIK aplikasi —
+       Satu-satunya pengecualian adalah kode tetap milik PEMILIK aplikasi -
        sesinya tetap sesi Supabase sungguhan, hanya dibuat server tanpa email
        (`/api/auth/owner`, kredensialnya dari env server). `fastLogin` hanya
        memilih jalur; izinnya tetap diperiksa server. */
@@ -158,7 +158,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
     }
     toast.success(SESSION_COPY.signInToast)
     /* kembali ke TUJUAN user (mis. `/checkout/bayar?plan=…`), bukan selalu
-       Dashboard — `next` dibawa oleh `buildLoginHref()` dari halaman yang
+       Dashboard - `next` dibawa oleh `buildLoginHref()` dari halaman yang
        mengirim user ke sini. Tanpa `next` yang aman, jatuh ke Dashboard.
 
        RELOAD PENUH (`navigateAfterSignIn`), bukan `router.push`: store uang
@@ -168,7 +168,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
     navigateAfterSignIn(resolveAuthLanding(next))
   }
 
-  /** hanya angka, maksimal `OTP_LENGTH` — paste "1 2 3-4 5 6" tetap diterima */
+  /** hanya angka, maksimal `OTP_LENGTH` - paste "1 2 3-4 5 6" tetap diterima */
   function handleOtpChange(value: string) {
     setOtp(value.replace(/\D/g, '').slice(0, OTP_LENGTH))
     setCodeError(false)
@@ -182,7 +182,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
         toast.error(VERIFY_COPY.resendFailed, { description: result.error })
         return
       }
-      /* jalur pemilik tidak mengirim email — jangan mengaku "kode baru dikirim" */
+      /* jalur pemilik tidak mengirim email - jangan mengaku "kode baru dikirim" */
       if (result.emailSent === false) {
         toast.success(LOGIN_COPY.ownerCodeToast, { description: LOGIN_COPY.ownerCodeToastDescription })
         return
@@ -202,7 +202,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
   return (
     <section className="w-full bg-canvas px-5 pt-[120px] pb-20 landing-tab:px-10 landing-tab:pt-[160px] landing:pt-[180px] landing:pb-[120px]">
       <div className="mx-auto flex w-full max-w-[560px] flex-col items-center gap-8">
-        {/* kepala halaman — resep yang sama dengan hero landing */}
+        {/* kepala halaman - resep yang sama dengan hero landing */}
         <div className="flex w-full flex-col items-center gap-4 text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-canvas py-0.5 pr-4 pl-0.5 ring-1 ring-soil/10">
             <span className="flex size-6 items-center justify-center rounded-full bg-sage">
@@ -216,7 +216,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
           </h1>
         </div>
 
-        {/* kartu form — permukaan putih + hairline, satu keluarga dengan kartu landing */}
+        {/* kartu form - permukaan putih + hairline, satu keluarga dengan kartu landing */}
         <div className="w-full rounded-[28px] bg-cream p-6 ring-1 ring-soil/10 shadow-landing-soft landing:p-8">
           <div className="flex w-full flex-col">
             <div className="flex flex-col">
@@ -299,7 +299,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
                     {LOGIN_COPY.codeTitle}
                   </h2>
 
-                  {/* email tujuan + jalan ganti email — user selalu tahu kodenya ke mana */}
+                  {/* email tujuan + jalan ganti email - user selalu tahu kodenya ke mana */}
                   <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl bg-sage px-3.5 py-3 ring-1 ring-soil/8">
                     <span className="flex min-w-0 items-center gap-2">
                       <MailCheck className="size-4 shrink-0 text-forest" strokeWidth={2.4} aria-hidden />
@@ -342,7 +342,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
                         codeError ? 'ring-plum/50' : 'ring-transparent',
                       )}
                     />
-                    {/* Hanya pesan ERROR yang menempati baris ini — tidak ada
+                    {/* Hanya pesan ERROR yang menempati baris ini - tidak ada
                         baris kosong permanen di bawah input. */}
                     {codeError && (
                       <span
@@ -387,7 +387,7 @@ export function LoginScreen({ next }: { next?: string | null }) {
                   </button>
 
                   {/* satu jalan keluar kecil: kirim ulang kode (dengan cooldown).
-                      Tautan "Buka email" & pemisah "·" dihapus — tombol ini
+                      Tautan "Buka email" & pemisah "·" dihapus - tombol ini
                       sudah cukup, dan membuka inbox bukan langkah wajib. */}
                   <div className="mt-4 flex items-center justify-center gap-3 text-[13.5px]">
                     <button

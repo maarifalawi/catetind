@@ -1,18 +1,18 @@
 /* ── Data & copy alur AKUN (registrasi di /checkout · login magic link) ───────
-   PRD 5904–5905 & 5933 (BIMA & CANDRA): user mendaftar dengan DUA field saja —
+   PRD 5904–5905 & 5933 (BIMA & CANDRA): user mendaftar dengan DUA field saja -
    email + nama panggilan. ZERO password, telepon, alamat, gender, tanggal lahir.
    Verifikasi email TIDAK memblokir: user langsung masuk onboarding, tautan masuk
    (magic link) dikirim ke emailnya dan bisa diklik kapan saja.
 
    File ini murni data + validasi (tanpa React) supaya tidak ada string form yang
    tersebar di JSX. Prompt 09 (login) menambah konstanta sisi login ke file yang
-   SAMA — jangan bikin file kedua untuk hal yang sama.
+   SAMA - jangan bikin file kedua untuk hal yang sama.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** batas panjang field — angka teknis, bukan gaya bahasa */
+/** batas panjang field - angka teknis, bukan gaya bahasa */
 export const EMAIL_MAX_LENGTH = 254
 export const NICKNAME_MAX_LENGTH = 24
-/** panjang kode OTP email — Supabase mengirim tepat 6 angka */
+/** panjang kode OTP email - Supabase mengirim tepat 6 angka */
 export const OTP_LENGTH = 6
 
 export const REGISTRATION_COPY = {
@@ -24,19 +24,19 @@ export const REGISTRATION_COPY = {
   nameLabel: 'Nama panggilan',
   namePlaceholder: 'Rina',
   submitLabel: 'Buat akun',
-  /** label tombol saat permintaan registrasi sedang berjalan (paket 64) —
+  /** label tombol saat permintaan registrasi sedang berjalan (paket 64) -
    *  mencegah dua ketukan membuat dua pendaftaran */
   submittingLabel: 'Mendaftarkan…',
   invalidEmail: 'Hmm, format emailnya belum benar. Contoh: rina@email.com',
   invalidNickname: 'Nama panggilan minimal 2 huruf ya.',
-  /** tautan dua arah ke /login — dilunasi di prompt 09 setelah route-nya ada */
+  /** tautan dua arah ke /login - dilunasi di prompt 09 setelah route-nya ada */
   hasAccountLead: 'Sudah punya akun?',
   hasAccountLink: 'Masuk',
 } as const
 
 /**
  * Validasi email ringan (bukan RFC lengkap): satu `@`, ada titik di domain,
- * tanpa spasi. Cukup untuk menahan salah ketik — verifikasi sungguhan tetap
+ * tanpa spasi. Cukup untuk menahan salah ketik - verifikasi sungguhan tetap
  * dilakukan Supabase lewat magic link yang benar-benar diklik user.
  */
 export function isValidEmail(value: string): boolean {
@@ -52,7 +52,7 @@ export function isValidNickname(value: string): boolean {
 
 /**
  * Kode OTP email: tepat `OTP_LENGTH` angka. Dipakai HANYA untuk mengaktifkan
- * tombol "Masuk sekarang" — supaya user tidak menekan tombol dengan kode
+ * tombol "Masuk sekarang" - supaya user tidak menekan tombol dengan kode
  * setengah jadi. Verifikasi sungguhan tetap milik Supabase (`verifyOtp`).
  */
 export function isValidOtpCode(value: string): boolean {
@@ -66,11 +66,11 @@ export function isValidOtpCode(value: string): boolean {
    lalu tautan masuk dikirim ke inbox-nya.
 
    Tiga aturan psikologis yang mengikat seluruh copy di bawah (CONTEXT-WAJIB §5):
-     1. ZERO password — user yang diminta bikin password saat baru mau masuk
+     1. ZERO password - user yang diminta bikin password saat baru mau masuk
         adalah user yang berhenti. Satu field, satu tombol.
-     2. Jangan mengungkap keberadaan akun — untuk email yang tidak terdaftar
+     2. Jangan mengungkap keberadaan akun - untuk email yang tidak terdaftar
         pesannya TETAP netral ("kalau emailnya terdaftar…"), sekaligus aman & sopan.
-     3. Jangan membuat menunggu terasa hampa — halaman cek email harus memberi
+     3. Jangan membuat menunggu terasa hampa - halaman cek email harus memberi
         langkah berikutnya + jalan keluar (kirim ulang, ganti email, buka demo).
 
    Arah produksi (sekali baca, biar tidak ada yang menebak-nebak):
@@ -82,13 +82,13 @@ export function isValidOtpCode(value: string): boolean {
    emailnya. Di repo demo ini pengirimannya MOCK: cuma timer di klien.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** detik cooldown "Kirim ulang" — rate-limit dikomunikasikan sebagai hitung
+/** detik cooldown "Kirim ulang" - rate-limit dikomunikasikan sebagai hitung
  *  mundur, bukan tombol mati tanpa penjelasan */
 export const RESEND_SECONDS = 60
 
 /**
  * Lama simulasi pengiriman (ms). Cukup untuk memperlihatkan state loading pada
- * tombol — MOCK, bukan jaringan sungguhan: tidak ada apa pun di sini yang
+ * tombol - MOCK, bukan jaringan sungguhan: tidak ada apa pun di sini yang
  * menyamar sebagai request nyata. Di produksi nilai ini digantikan oleh
  * `await supabase.auth.signInWithOtp(...)`.
  */
@@ -99,9 +99,9 @@ export const RESENT_NOTE_MS = 6000
 
 /** basis tautan di dalam email (absolute, karena dibuka dari app email) */
 
-/** token demo statis — di produksi tokennya sekali pakai & digenerate Supabase */
+/** token demo statis - di produksi tokennya sekali pakai & digenerate Supabase */
 
-/** halaman masuk & halaman tujuan tautan — satu sumber supaya tidak bercabang */
+/** halaman masuk & halaman tujuan tautan - satu sumber supaya tidak bercabang */
 export const LOGIN_PATH = '/login'
 export const VERIFY_PATH = '/login/verify'
 
@@ -112,7 +112,7 @@ export const LOGIN_COPY = {
      `emailHint`, `trustNote`, `codeSubtitle`, serta `codeHint` tetap tidak
      dipakai. Placeholder input juga dihapus: label sudah menyebut isinya, jadi
      "contoh email"/"123456" hanya menambah teks abu-abu yang tidak dipakai.
-     Pesan ERROR tetap tampil saat input salah — itu informasi, bukan hiasan. */
+     Pesan ERROR tetap tampil saat input salah - itu informasi, bukan hiasan. */
 
   /* ── langkah 1: email ──────────────────────────────────────────────────── */
   eyebrow: 'Masuk',
@@ -124,7 +124,7 @@ export const LOGIN_COPY = {
   /* ── langkah 2: kode 6 angka (JALUR UTAMA sejak revisi OTP) ──────────────
      Kenapa OTP jadi jalur utama, bukan magic link: magic link gampang diminta
      tapi paling repot diselesaikan (keluar app → cari email → klik → balik).
-     OTP diketik DI halaman ini — nol perpindahan app, pas dengan tagline. */
+     OTP diketik DI halaman ini - nol perpindahan app, pas dengan tagline. */
   codeTitle: 'Masukkan kodenya',
   codeSentLead: 'Kode masuk dikirim ke',
   codeLabel: 'Kode 6 angka',
@@ -159,20 +159,20 @@ export const LOGIN_COPY = {
    menenggelamkan user di dinding teks. Versi sebelumnya memuat eyebrow, satu
    paragraf panjang soal netralitas pesan, daftar "urutan berikutnya" 3 baris,
    dan catatan umur tautan. Itu semua DIPANGKAS (revisi desain): yang tersisa
-   cuma yang benar-benar dipakai user — alamat tujuan, tombol buka email, kirim
+   cuma yang benar-benar dipakai user - alamat tujuan, tombol buka email, kirim
    ulang ber-cooldown, dan jalan masuk lewat kode 6 angka. */
 
 export const VERIFY_COPY = {
   eyebrow: 'Langkah terakhir',
   title: 'Cek emailmu',
-  /** diikuti alamat email di baris berikutnya — lihat `VerifyEmailScreen` */
+  /** diikuti alamat email di baris berikutnya - lihat `VerifyEmailScreen` */
   sentLead: 'Tautan masuk sudah dikirim ke',
   /** kalau user sampai ke sini tanpa `?email=` (mis. bookmark lama) */
   emailFallback: 'email yang kamu masukkan tadi',
   /** `mailto:` tanpa alamat = buka app email default, bukan mengirim ke siapa pun */
   openMailLabel: 'Buka email',
   resendLabel: 'Kirim ulang',
-  /** umpan balik kecil setelah kirim ulang — menenangkan, bukan heboh */
+  /** umpan balik kecil setelah kirim ulang - menenangkan, bukan heboh */
   resendSentNote: 'Tautan baru sudah dikirim 📩',
   /** state #9b: tautan kedaluwarsa / sudah dipakai (jangan pernah layar buntu) */
   expiredTitle: 'Tautan ini sudah dipakai atau kedaluwarsa.',
@@ -205,7 +205,7 @@ export const RELOGIN_COPY = {
 
    Nada yang dijaga: tidak pernah berpura-pura ada sesi produksi. Tombol yang
    membuat sesi diberi label "demo", dan konfirmasi keluar menyebut apa yang
-   benar-benar terjadi ("sesi di perangkat ini diakhiri") — dulu panel Keluar
+   benar-benar terjadi ("sesi di perangkat ini diakhiri") - dulu panel Keluar
    justru mengaku "sesi belum benar-benar diakhiri" padahal tidak ada sesi
    sama sekali. */
 export const SESSION_COPY = {
@@ -231,7 +231,7 @@ export const SESSION_COPY = {
    * Identitas yang belum terbaca (tamu, atau `/api/session` belum menjawab).
    *
    * PERBAIKAN AUDIT K4: dulu sidebar & panel Pengaturan memajang identitas
-   * contoh yang di-hardcode ('Jon Snow' / 'jon@snow.com') untuk SEMUA user —
+   * contoh yang di-hardcode ('Jon Snow' / 'jon@snow.com') untuk SEMUA user -
    * termasuk user yang sudah masuk dengan akunnya sendiri. Yang tampil saat
    * identitas tidak diketahui sekarang adalah label netral ini.
    */
@@ -252,7 +252,7 @@ export const SESSION_COPY = {
 /** halaman darat default setelah sesi jadi (bila `?next=` tidak ada / tidak aman) */
 export const DEFAULT_AUTH_LANDING = '/app'
 
-/** nama parameter tujuan akhir di halaman masuk — SATU sumber dengan `/login/verify` */
+/** nama parameter tujuan akhir di halaman masuk - SATU sumber dengan `/login/verify` */
 export const AUTH_NEXT_PARAM = 'next'
 
 /**
@@ -260,7 +260,7 @@ export const AUTH_NEXT_PARAM = 'next'
  *
  * Sebelum ini semua tautan ke `/login` polos (`registration-sheet`, halaman bayar
  * saat 401, tombol "Masuk" di landing & welcome). Akibatnya user yang sedang di
- * TENGAH alur — mau bayar, mau daftar — mendarat di Dashboard setelah masuk dan
+ * TENGAH alur - mau bayar, mau daftar - mendarat di Dashboard setelah masuk dan
  * harus mengulang dari nol. `next` disaring `safeNextPath` supaya tetap bebas
  * open-redirect; `app/login/page.tsx` meneruskannya ke `LoginScreen`, dan
  * `resolveAuthLanding()` yang memutuskan hasil akhirnya.
@@ -296,7 +296,7 @@ export function resolveAuthLanding(next: string | null | undefined): string {
 /**
  * Halaman masuk in-app (bukan tautan absolute yang ada di email). `next`
  * opsional: dipakai alur checkout supaya setelah verifikasi email user mendarat
- * di halaman bayar — bukan Dashboard — dan tautan di email pun mengarah ke sana.
+ * di halaman bayar - bukan Dashboard - dan tautan di email pun mengarah ke sana.
  */
 export function buildVerifyHref(email: string, next?: string | null): string {
   const base = `${VERIFY_PATH}?email=${encodeURIComponent(email.trim())}`
@@ -306,14 +306,14 @@ export function buildVerifyHref(email: string, next?: string | null): string {
 
 /**
  * Pratinjau state kedaluwarsa (`?status=expired`). Query, bukan route baru:
- * kejadian ini tidak punya alamat sendiri di produk nyata — user datang ke
+ * kejadian ini tidak punya alamat sendiri di produk nyata - user datang ke
  * `/login/verify` yang sama, hanya saja tautannya sudah tidak berlaku.
  */
 export function buildExpiredPreviewHref(email: string): string {
   return `${buildVerifyHref(email)}&status=expired`
 }
 
-/** label hitung mundur kirim ulang — teks yang menjelaskan, bukan tombol mati */
+/** label hitung mundur kirim ulang - teks yang menjelaskan, bukan tombol mati */
 export function resendCountdownLabel(secondsLeft: number): string {
   return `${VERIFY_COPY.resendLabel} dalam ${secondsLeft} detik`
 }

@@ -3,7 +3,7 @@ import { HOME_GOALS_COPY, greetingNameOf } from './home'
 
 /* ── NAMA SAPAAN DASHBOARD ───────────────────────────────────────────────────
    Keluhan nyata: sapaan Dashboard selalu "Selamat sore, Jon 🧩" padahal nama user
-   bukan Jon. Literal itu identitas contoh yang menempel untuk SEMUA akun — pola
+   bukan Jon. Literal itu identitas contoh yang menempel untuk SEMUA akun - pola
    yang sama dengan "Jon Snow" di sidebar sebelum audit K4.
 
    Kontraknya: nama diambil dari sesi (`/api/session`) dan dipotong ke kata
@@ -67,7 +67,7 @@ describe('HOME_GOALS_COPY · empty state tanpa emoji', () => {
   it('copy keadaan kosong bebas emoji & em dash', () => {
     const surfaces = [HOME_GOALS_COPY.emptyTitle, HOME_GOALS_COPY.emptyCta]
     for (const text of surfaces) {
-      expect(text).not.toContain('—')
+      expect(text).not.toContain('\u2014')
       expect(text).not.toMatch(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u)
     }
   })

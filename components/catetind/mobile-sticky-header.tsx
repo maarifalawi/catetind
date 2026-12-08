@@ -3,9 +3,9 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-/* ── MobileAppHeader bar — ikut dokumen, TIDAK menempel (revisi) ─────────────
+/* ── MobileAppHeader bar - ikut dokumen, TIDAK menempel (revisi) ─────────────
    Permintaan pemilik produk: header JANGAN mengikuti scroll. Kalau user menggulir
-   ke bawah, posisinya tinggal di atas (ikut hilang bersama konten) — jadi untuk
+   ke bawah, posisinya tinggal di atas (ikut hilang bersama konten) - jadi untuk
    melihat header lagi, user menggulir balik ke atas. Sebelumnya bar ini `sticky`
    sehingga selalu menempel; perilaku itu DICABUT di sini.
 

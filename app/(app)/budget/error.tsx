@@ -7,7 +7,7 @@ import { SegmentErrorScreen } from '@/components/catetind/segment-error-screen'
  * Error boundary area UANG: `/budget` (jatah harian, kategori, celengan).
  *
  * PERBAIKAN AUDIT: `/budget` adalah area uang seperti `/wallet`, `/wealth`,
- * `/history`, dan `/joint` — tapi ia tidak punya boundary sendiri, sehingga
+ * `/history`, dan `/joint` - tapi ia tidak punya boundary sendiri, sehingga
  * error di halaman ini jatuh ke `app/error.tsx` (`withShell={false}`) dan
  * menghilangkan sidebar. Sekarang empat sekawan area uang itu lengkap: user
  * yang Budget-nya gagal render tetap bisa pindah halaman atau mengunduh datanya

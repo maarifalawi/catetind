@@ -8,7 +8,7 @@ import { todayISO } from './time'
      · "tampil sekali per HARI"     → kuota AI tidak boleh menagih dua kali sehari.
 
    Versi lama membaca localStorage di `useEffect` lalu `return null` sampai
-   `mounted` — artinya banner SELALU muncul sesudah cat pertama (pop-in) dan
+   `mounted` - artinya banner SELALU muncul sesudah cat pertama (pop-in) dan
    sempat berkedip. Pola di file ini memakai `useSyncExternalStore` (sama dengan
    `lib/ai-usage-store.ts`):
 
@@ -32,7 +32,7 @@ import { todayISO } from './time'
 export const NUDGE_DISMISSED_KEY = 'catet-home-banners-dismissed'
 export const NUDGE_SHOWN_KEY = 'catet-home-banners-shown'
 
-/** id banner yang diatur file ini — satu daftar supaya tidak ada salah ketik */
+/** id banner yang diatur file ini - satu daftar supaya tidak ada salah ketik */
 export type NudgeId = 'renewal' | 'ai-gauge' | 'fund-nudge' | 'daily-nudge'
 
 export interface NudgeState {
@@ -48,7 +48,7 @@ export interface NudgeState {
 const SEED: NudgeState = Object.freeze({ dismissed: {}, shownAtLoad: {}, today: '' })
 
 let live: NudgeState = SEED
-/** peta "sudah pernah tampil" milik localStorage — dibaca sekali, ditulis saat tampil */
+/** peta "sudah pernah tampil" milik localStorage - dibaca sekali, ditulis saat tampil */
 let shownMap: Record<string, string> = {}
 let hydrated = false
 const listeners = new Set<() => void>()
@@ -73,7 +73,7 @@ function readKey(key: string): string | null {
   try {
     return window.localStorage.getItem(key)
   } catch {
-    /* storage diblokir (mode privat) — state hidup di memory saja */
+    /* storage diblokir (mode privat) - state hidup di memory saja */
     return null
   }
 }
@@ -96,7 +96,7 @@ function hydrate(): void {
   live = { ...live, dismissed, shownAtLoad: { ...shownMap } }
 }
 
-/** snapshot hidup — referensinya stabil sampai ada perubahan nyata */
+/** snapshot hidup - referensinya stabil sampai ada perubahan nyata */
 export function readNudgeState(): NudgeState {
   if (typeof window === 'undefined') return live
   hydrate()
@@ -105,7 +105,7 @@ export function readNudgeState(): NudgeState {
   return live
 }
 
-/** snapshot awal — dipakai React saat render server & hidrasi */
+/** snapshot awal - dipakai React saat render server & hidrasi */
 export function seedNudgeState(): NudgeState {
   return SEED
 }
@@ -144,7 +144,7 @@ export function dismissNudge(id: NudgeId, day: string): void {
 /**
  * Tandai banner SUDAH tampil hari ini. SENGAJA tidak men-`emit()` dan tidak
  * menyentuh `shownAtLoad`, supaya banner yang sedang terlihat tidak langsung
- * menghilang — efeknya baru terasa di page load berikutnya.
+ * menghilang - efeknya baru terasa di page load berikutnya.
  */
 export function markNudgeShown(id: NudgeId, day: string): void {
   if (!day || shownMap[id] === day) return
@@ -162,7 +162,7 @@ export function wasNudgeShownTodayAtLoad(state: NudgeState, id: NudgeId): boolea
   return Boolean(state.today) && state.shownAtLoad[id] === state.today
 }
 
-/** kembalikan ke titik berangkat — dipakai test; UI tidak pernah memanggilnya */
+/** kembalikan ke titik berangkat - dipakai test; UI tidak pernah memanggilnya */
 export function resetNudgeStore(): void {
   live = SEED
   shownMap = {}

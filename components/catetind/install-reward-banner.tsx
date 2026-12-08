@@ -1,11 +1,11 @@
 import { cn } from '@/lib/utils'
 
 /**
- * InstallRewardBanner — spanduk ajakan pasang CatetInd di layar utama HP.
+ * InstallRewardBanner - spanduk ajakan pasang CatetInd di layar utama HP.
  *
  * Nama komponen dibiarkan apa adanya karena sudah dipakai halaman /install,
  * tapi isinya SUDAH BUKAN bonus. Dulu blok ini menjanjikan "+100 Nyawa AI" &
- * "Skin Papan Emas" yang otomatis masuk setelah app dibuka dari Homescreen —
+ * "Skin Papan Emas" yang otomatis masuk setelah app dibuka dari Homescreen -
  * janji yang tidak pernah bisa ditepati karena repo ini tidak punya backend
  * reward. Sekarang copy-nya jujur: satu-satunya "hadiah" memasang app di layar
  * utama adalah jalan pintas satu tap ke layar catat pengeluaran. Tidak ada
@@ -30,7 +30,7 @@ export function InstallRewardBanner({ className }: { className?: string }) {
           </h2>
 
           <p className="mt-2 text-sm leading-relaxed text-cream/85">
-            Biar buka aplikasi dan catat pengeluaran secepat kilat — tinggal tap ikonnya, gak
+            Biar buka aplikasi dan catat pengeluaran secepat kilat - tinggal tap ikonnya, gak
             perlu buka browser atau ngetik alamat lagi.
           </p>
 
@@ -52,7 +52,7 @@ export function InstallRewardBanner({ className }: { className?: string }) {
           </ul>
 
           <p className="mt-4 text-xs leading-relaxed text-cream-muted">
-            Jujur ya: yang kamu dapat cuma satu hal — jalan pintas ke layar catat. Itu aja, dan
+            Jujur ya: yang kamu dapat cuma satu hal - jalan pintas ke layar catat. Itu aja, dan
             itu cukup bikin nyatet pengeluaran jadi lebih gampang.
           </p>
         </div>

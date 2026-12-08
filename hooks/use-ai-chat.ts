@@ -20,11 +20,11 @@ let nextId = 0
 const makeId = () => `msg-${++nextId}`
 
 /**
- * Routing berbasis ATURAN LOKAL — meniru intent detection keyword sederhana dari
+ * Routing berbasis ATURAN LOKAL - meniru intent detection keyword sederhana dari
  * Domain 4B (zero API cost), TANPA memanggil model.
  *
  * PAKET 63: balasan utama sekarang datang dari MODEL (`POST /api/ai/text`,
- * server-side — nama penyedianya tidak ditulis di berkas klien ini, lihat
+ * server-side - nama penyedianya tidak ditulis di berkas klien ini, lihat
  * `lib/ai/engine.ts`). Fungsi ini jadi JARING AMAN: dipakai saat provider tak
  * bisa dihubungi (tanpa kunci / kuota penyedia penuh / jaringan mati). Karena itu
  * ia hanya menjawab pertanyaan yang jawabannya ada di data lokal, dan setiap
@@ -35,7 +35,7 @@ const makeId = () => `msg-${++nextId}`
  */
 function aiReply(userText: string): Omit<ChatMessage, 'id'> {
   const t = userText.toLowerCase()
-  /* prompt 19 — seed dari panel "Review Pengeluaran Hari Ini" ("boros nggak nih
+  /* prompt 19 - seed dari panel "Review Pengeluaran Hari Ini" ("boros nggak nih
      hari ini?") dicek DULU: kalau jatuh ke pola 'budget', balasannya jadi demo
      Quick Action yang tidak nyambung dengan panel yang baru ditutup. */
   if (/(boros|pengeluaran hari ini|review pengeluaran)/.test(t)) return MOCK_SPENDING_REVIEW_REPLY
@@ -45,7 +45,7 @@ function aiReply(userText: string): Omit<ChatMessage, 'id'> {
 }
 
 /**
- * useAIChat — state & logic percakapan AI Coach.
+ * useAIChat - state & logic percakapan AI Coach.
  *
  * PAKET 63: balasan datang dari MODEL nyata lewat `POST /api/ai/text` (kunci
  * provider HANYA di server). Kalau provider tak bisa dihubungi, otomatis jatuh ke
@@ -89,12 +89,12 @@ export function useAIChat() {
     )
   }, [])
 
-  /** Dipanggil saat panel dibuka — seed sapaan proaktif hanya kalau history masih kosong */
+  /** Dipanggil saat panel dibuka - seed sapaan proaktif hanya kalau history masih kosong */
   const startConversation = useCallback(() => {
     setMessages((prev) => {
       if (prev.length > 0) return prev
       /* sapaan memakai angka NYATA dari data store (sisa jatah harian, saldo,
-         kategori terbesar) — bukan template "Rp 150.000" (paket 65). Kalau
+         kategori terbesar) - bukan template "Rp 150.000" (paket 65). Kalau
          ringkasan tidak bisa dibaca, jatuh ke sapaan netral tanpa angka. */
       let welcome: Omit<ChatMessage, 'id'> = PROACTIVE_WELCOME
       try {
@@ -114,7 +114,7 @@ export function useAIChat() {
   /**
    * Minta balasan MODEL (`POST /api/ai/text`). Kalau provider tak bisa
    * dihubungi / kuota penyedia penuh / kunci belum ada, JATUH ke balasan berbasis
-   * aturan lokal — yang tetap membawa label `ruleBased` supaya user tahu ini bukan
+   * aturan lokal - yang tetap membawa label `ruleBased` supaya user tahu ini bukan
    * model. Tidak pernah mengarang balasan yang seolah datang dari model.
    */
   const requestModelReply = useCallback(
@@ -122,7 +122,7 @@ export function useAIChat() {
       try {
         /* Grounding data nyata (paket 65): kirim ringkasan angka user supaya model
            tidak mengarang jatah/saldo. Kalau ringkasan gagal dibaca, kirim string
-           kosong — server tetap melarang model menyebut angka apa pun. */
+           kosong - server tetap melarang model menyebut angka apa pun. */
         let context = ''
         try {
           context = buildCoachContext(collectCoachSummary())
@@ -146,7 +146,7 @@ export function useAIChat() {
              `blocked` datang dari `/api/ai/text`: `'scope'` = pertanyaan di luar
              konteks keuangan, `'claim'` = balasan model mengklaim sudah menulis
              data (padahal tidak ada baris yang tertulis). Dua-duanya diganti copy
-             kanon app ini — kalimat modelnya TIDAK pernah ditampilkan. */
+             kanon app ini - kalimat modelnya TIDAK pernah ditampilkan. */
           if (data.blocked === 'scope') {
             setModelConnected(true)
             append(AI_OUT_OF_SCOPE_REPLY)
@@ -187,7 +187,7 @@ export function useAIChat() {
       if (!text || isTyping) return
 
       /* ── GERBANG KONTEKS (paket 80) ──────────────────────────────────────────
-         Pesan yang jelas di luar keuangan pribadi user DITOLAK di sini — TANPA
+         Pesan yang jelas di luar keuangan pribadi user DITOLAK di sini - TANPA
          memanggil model, jadi penolakannya sama setiap kali dan kuota AI user
          tidak terbakar untuk pertanyaan yang memang tidak akan dijawab
          (`recordAiUsage` hanya dipanggil untuk pesan yang benar-benar dikirim ke
@@ -212,7 +212,7 @@ export function useAIChat() {
       setInput('')
       setIsTyping(true)
       /* METERING AI (paket 42): satu pesan = satu panggilan chat. Dihitung di
-         sini — titik user benar-benar mengirim — jadi lokasinya sama walau
+         sini - titik user benar-benar mengirim - jadi lokasinya sama walau
          balasannya sekarang datang dari model, bukan mock. */
       recordAiUsage('chat')
 

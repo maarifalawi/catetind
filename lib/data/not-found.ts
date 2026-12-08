@@ -9,10 +9,10 @@
    penenang yang menyatu di baris itu, lalu aksi. Tidak ada kata "error" dan
    tidak ada "404" yang menonjol.
 
-   Datanya murni — tanpa React — supaya copy bisa diaudit & diganti sekali saja,
+   Datanya murni - tanpa React - supaya copy bisa diaudit & diganti sekali saja,
    persis pola `lib/data/*` lainnya. Ikon dipetakan di komponen, bukan di sini. */
 
-/** kode kecil non-menonjol — memberi tahu SEBAB-nya tanpa menakut-nakuti */
+/** kode kecil non-menonjol - memberi tahu SEBAB-nya tanpa menakut-nakuti */
 export const NOT_FOUND_EYEBROW = 'Kode 404'
 
 /** H1 hangat: metafora kebun milik produk, bukan "Page Not Found" */
@@ -24,7 +24,7 @@ export const NOT_FOUND_BODY = 'Tautannya mungkin salah ketik atau sudah pindah, 
 /** label ilustrasi papan puzzle kecil di kepala halaman (dekoratif, tetap punya makna) */
 export const NOT_FOUND_ART_LABEL = 'Papan puzzle dengan beberapa kepingan terpasang'
 
-/** CTA utama — satu tombol, satu arah: pulang ke Dashboard */
+/** CTA utama - satu tombol, satu arah: pulang ke Dashboard */
 export const NOT_FOUND_HOME_CTA = 'Balik ke Beranda'
 
 /** pintasan sekunder: halaman yang paling mungkin user cari, bukan daftar menu */
@@ -43,7 +43,7 @@ export const NOT_FOUND_SHORTCUTS: NotFoundShortcut[] = [
   /* `/bantuan` = Pusat Bantuan PUBLIK. `/help` butuh login, jadi tidak boleh
      jadi pintasan di halaman 404 yang dibuka tanpa sesi. */
   { href: '/bantuan', label: 'Pusat Bantuan', blurb: 'Jawaban cepat' },
-  /* pintu SITUS — supaya pengunjung yang belum punya akun (mis. membuka
+  /* pintu SITUS - supaya pengunjung yang belum punya akun (mis. membuka
      tautan lama `/r/<kode>`) tidak buntu di halaman yang isinya semua app.
      Hanya `/`: halaman depan editorial lama `/welcome` sudah dihapus dan
      sekarang 301 ke sini (`next.config.mjs`), jadi menautkannya berarti
@@ -51,6 +51,6 @@ export const NOT_FOUND_SHORTCUTS: NotFoundShortcut[] = [
   { href: '/', label: 'Situs CatetInd', blurb: 'Info produk & harga' },
 ]
 
-/** kotak bantuan kecil — pintu kedua, bukan jalan buntu kedua */
+/** kotak bantuan kecil - pintu kedua, bukan jalan buntu kedua */
 export const NOT_FOUND_HELP_BODY = 'Masih nyasar? Sapa kami di Pusat Bantuan.'
 export const NOT_FOUND_HELP_CTA = 'Buka Bantuan'

@@ -1,4 +1,4 @@
-# 58 — Home: satu sumber kebenaran, empty state jujur, Jatah Harian dipadatkan
+# 58 - Home: satu sumber kebenaran, empty state jujur, Jatah Harian dipadatkan
 
 **Baca dulu:** `docs/handoff/AUDIT-UANG-2026-09.md` (khusus AKAR A, §4, §5) +
 `docs/handoff/CONTEXT-WAJIB.md` §2–§10.
@@ -22,13 +22,13 @@ DILARANG menambah konstanta/mock baru.
 Kerjakan **semua baris** tabel AKAR A di dokumen audit. Aturan pengerjaan:
 
 - Pindahkan SUMBER angka ke `useMoneyStore()` / funds-store / konfigurasi uang user (paket 57).
-- **DILARANG** hanya menambah cabang `if (length === 0)` di atas mock lama — mock itu harus
+- **DILARANG** hanya menambah cabang `if (length === 0)` di atas mock lama - mock itu harus
   berhenti menjadi sumber angka.
 - Setiap kartu WAJIB punya empty state: kalimat nurturing + CTA nyata ke route yang BENAR-BENAR ADA.
 - AC: dengan dompet 0 & ledger 0, **tidak ada satu pun angka uang dari data contoh** di layar.
   Bukti: daftar kartu × angka yang muncul sebelum vs sesudah.
 
-### 58.2 `expense-distribution-card.tsx` — turunkan dari transaksi nyata
+### 58.2 `expense-distribution-card.tsx` - turunkan dari transaksi nyata
 
 - `SEGMENTS` (baris 19-24) & `TOTAL = 3_150_000` (baris 26) adalah hardcode.
 - Hitung dari transaksi user pada periode yang kartu itu nyatakan (label "Bulan ini" harus sejalan
@@ -36,7 +36,7 @@ Kerjakan **semua baris** tabel AKAR A di dokumen audit. Aturan pengerjaan:
 - Tanpa transaksi → empty state (bukan 4 segmen contoh).
 - AC: catat 1 pengeluaran kategori Makanan Rp 30.000 → kartu mencerminkan itu. Bukti angka.
 
-### 58.3 `plant-widget.tsx` — buang `MOCK { hp: 82, activeDays: 21 }`
+### 58.3 `plant-widget.tsx` - buang `MOCK { hp: 82, activeDays: 21 }`
 
 - Baris 26-30 & 61 dipakai sebagai `plant={{ ...MOCK, stage }}`.
 - `activeDays` = jumlah tanggal unik pada ledger (tombstone disaring). `hp` diturunkan dari
@@ -45,7 +45,7 @@ Kerjakan **semua baris** tabel AKAR A di dokumen audit. Aturan pengerjaan:
 - Tanpa data → tampil "belum ada aktivitas" yang jujur, BUKAN 82% / "21 hari".
 - AC: sebelum → sesudah dengan memperlihatkan kedua angka.
 
-### 58.4 `daily-nudge.tsx` — turunkan dari store atau jangan tampil
+### 58.4 `daily-nudge.tsx` - turunkan dari store atau jangan tampil
 
 - Baris 31 masih komentar "mock". Nudge harus dipicu data nyata (mis. belum ada setoran celengan
   bulan ini) atau tidak muncul sama sekali.
@@ -74,7 +74,7 @@ Yang diminta:
 4. Hormati `prefers-reduced-motion` untuk animasi ring/bar (yang sekarang:
    `animate-[donut-grow_1.1s_ease-out_both]`).
 
-- AC: tinggi kartu Jatah Hari Ini **sesudah < sebelum** — sebutkan angkanya (mis. dari
+- AC: tinggi kartu Jatah Hari Ini **sesudah < sebelum** - sebutkan angkanya (mis. dari
   `getBoundingClientRect()` atau hasil analisis CSS build, pola bukti laporan 56).
 - AC: daftar elemen informasi sebelum vs sesudah → tidak ada yang hilang.
 - Kalau lingkungan kerjamu tidak punya browser: **tulis bahwa uji visual 375/1440 px belum
@@ -98,7 +98,7 @@ Yang diminta:
 ## 3. Definition of Done paket 58
 
 1. Empat perintah validasi hijau (tempel output + jumlah test).
-2. Tabel: kartu Home × sumber angka sesudah (semuanya store/konfigurasi — nol konstanta).
+2. Tabel: kartu Home × sumber angka sesudah (semuanya store/konfigurasi - nol konstanta).
 3. Tabel: keadaan "data kosong" → apa yang tampil di tiap kartu.
 4. Tabel sebelum → sesudah: tinggi kartu Jatah Hari Ini + susunan baris Home.
 5. Laporan `docs/handoff/laporan/58-home-satu-sumber-layout-padat-laporan.md` (format §6 audit) +

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ── TERAPKAN MIGRASI SUPABASE (paket 45) ────────────────────────────────────
-   Jalur resmi Supabase adalah `supabase link` + `supabase db push` — keduanya
+   Jalur resmi Supabase adalah `supabase link` + `supabase db push` - keduanya
    butuh PASSWORD DATABASE. Skrip ini ada untuk jalur kedua yang hanya butuh
    Personal Access Token (Management API, peran `postgres`):
 
@@ -8,7 +8,7 @@
 
    Kenapa perlu: CI/jalur otomatis (dan mesin yang cuma punya kunci publishable)
    tidak boleh menyimpan password database. Token akses dibaca dari ENV, tidak
-   pernah dari berkas — dan skrip ini TIDAK PERNAH menyentuh kunci rahasia peran
+   pernah dari berkas - dan skrip ini TIDAK PERNAH menyentuh kunci rahasia peran
    server (kunci yang mem-BYPASS RLS).
 
    Setelah semua berkas di `supabase/migrations/*.sql` selesai dijalankan, versi
@@ -136,7 +136,7 @@ async function main() {
   )
 
   /* WAJIB: PostgREST menyimpan cache skema per instance. Tanpa reload, perubahan
-     BENTUK fungsi (nama argumen / kolom keluaran) masih dilayani versi lama —
+     BENTUK fungsi (nama argumen / kolom keluaran) masih dilayani versi lama -
      gejalanya menyesatkan (`42702 column reference is ambiguous` padahal SQL-nya
      sudah benar). Satu perintah NOTIFY ini yang membuat REST langsung sinkron. */
   await runSql(ref, token, `notify pgrst, 'reload schema'`)

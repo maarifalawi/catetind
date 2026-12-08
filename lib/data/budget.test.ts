@@ -35,7 +35,7 @@ import type { HistoryTransaction } from './history'
    Sebelum paket 57 kartu "Jatah Hari Ini" memakai default konstanta
    (`MONTHLY_INCOME` 7.500.000, `TOTAL_INSTALLMENTS` 800.000, `SPENT_THIS_MONTH`
    2.300.000) sebagai PEMASUKAN USER, dan cabang bulan kalender MENGABAIKAN
-   argumen `spent` yang dikirim halaman — jadi pengeluaran yang baru dicatat tidak
+   argumen `spent` yang dikirim halaman - jadi pengeluaran yang baru dicatat tidak
    pernah menurunkan jatah.
 
    Test ini mengunci dua hal yang menentukan kejujuran angka itu:
@@ -124,7 +124,7 @@ describe('computeDailyHud · turunan dari pemasukan, cicilan, dan uang keluar', 
 
   it('Home (kartu bulan) & /budget tab Bulanan memakai jendela & argumen yang SAMA', () => {
     /* Home memakai periodWindowForTab('monthly', todayIso); /budget memakai
-       periodWindowForTab(periodTab, todayIso) — untuk tab Bulanan keduanya
+       periodWindowForTab(periodTab, todayIso) - untuk tab Bulanan keduanya
        identik, termasuk dayIndex/daysInPeriod. */
     expect(periodWindowForTab('monthly', '2026-09-28')).toEqual(
       periodWindow('monthly', '2026-09-28'),
@@ -146,7 +146,7 @@ describe('computeDailyHud · turunan dari pemasukan, cicilan, dan uang keluar', 
 /* ── "SISA JATAH HARI INI" (paket 66) ────────────────────────────────────────
    Kartu Home dulu menampilkan `dailyBudget` = rata-rata sisa periode ÷ hari
    tersisa. Akibatnya mencatat Rp 600.000 dengan sisa 3 hari cuma menurunkan
-   angkanya Rp 200.000 (didilusi jumlah hari) — pemilik produk melaporkannya
+   angkanya Rp 200.000 (didilusi jumlah hari) - pemilik produk melaporkannya
    sebagai "jatah hari ini nggak sync / masih seed data".
 
    Turunan baru menjawab pertanyaan yang benar-benar dibaca di kartu ("hari ini
@@ -173,7 +173,7 @@ describe('computeDailyHud · turunan "sisa jatah hari ini" (paket 66)', () => {
       spent: 600_000,
       spentToday: 600_000,
     })
-    /* rumus LAMA (rata-rata periode) cuma turun 200rb — itu keluhan aslinya */
+    /* rumus LAMA (rata-rata periode) cuma turun 200rb - itu keluhan aslinya */
     expect(after.dailyBudget).toBe(833_333)
     /* turunan baru turun penuh 600rb */
     expect(after.remainingToday).toBe(433_333)
@@ -187,7 +187,7 @@ describe('computeDailyHud · turunan "sisa jatah hari ini" (paket 66)', () => {
       spent: 516_666,
       spentToday: 516_666,
     })
-    /* 516.666 / 1.033.333 ≈ 0,5 — di rumus kolam periode angkanya cuma ~17%
+    /* 516.666 / 1.033.333 ≈ 0,5 - di rumus kolam periode angkanya cuma ~17%
        (516rb dari kolam 3,1jt), jadi pengeluarannya terasa "tidak bergerak" */
     expect(half.todayUsedPct).toBeGreaterThan(0.49)
     expect(half.todayUsedPct).toBeLessThan(0.51)
@@ -248,12 +248,12 @@ describe('uang NYATA dari ledger di dalam jendela', () => {
   })
 
   const ledger: HistoryTransaction[] = [
-    row('2026-09-28', 50_000, 'expense'), // hari ini — di dalam jendela
-    row('2026-09-27', 25_000, 'expense'), // kemarin — di dalam jendela
+    row('2026-09-28', 50_000, 'expense'), // hari ini - di dalam jendela
+    row('2026-09-27', 25_000, 'expense'), // kemarin - di dalam jendela
     row('2026-09-26', 500_000, 'saving'), // setoran tabungan = uang keluar
     row('2026-09-26', 200_000, 'transfer'), // pindah dana = netral
     row('2026-09-25', 7_500_000, 'income'), // pemasukan nyata di jendela
-    row('2026-08-31', 999_000, 'expense'), // di luar jendela — tidak dihitung
+    row('2026-08-31', 999_000, 'expense'), // di luar jendela - tidak dihitung
   ]
 
   it('spentInWindow memakai definisi app-wide (tabungan ikut keluar, transfer netral)', () => {
@@ -300,7 +300,7 @@ describe('uang NYATA dari ledger di dalam jendela', () => {
 
 describe('kanon demo `DAILY_HUD` tidak bergeser (CONTEXT-WAJIB §10.1)', () => {
   it('konstanta kanon masih 800.000 sisa / 200.000 per hari / 4 hari', () => {
-    /* dihitung dengan jangkar seed (27 Sep, 30 hari) — angka patokan demo, dan
+    /* dihitung dengan jangkar seed (27 Sep, 30 hari) - angka patokan demo, dan
        sejak paket 57 TIDAK dipakai layar; yang dipakai konfigurasi user. */
     expect(DAILY_HUD.remaining).toBe(800_000)
     expect(DAILY_HUD.daysLeft).toBe(4)
@@ -313,11 +313,11 @@ describe('kanon demo `DAILY_HUD` tidak bergeser (CONTEXT-WAJIB §10.1)', () => {
      · baris yang dicabut benar-benar hilang, dan baris lain TIDAK tersentuh;
      · Undo memulihkan baris ke POSISI & nilai aslinya (bukan menempel di bawah);
      · id yang sudah dipensiunkan tidak dipakai ulang oleh budget berikutnya;
-     · Jatah Harian TIDAK berubah — limit budget bukan input `computeDailyHud()`.
+     · Jatah Harian TIDAK berubah - limit budget bukan input `computeDailyHud()`.
    Semuanya fungsi murni yang dipanggil halaman, jadi tidak ada rumus salinan di
    komponen yang bisa berbeda dari yang diuji di sini. */
 
-describe('removeBudget / restoreBudget — hapus budget yang bisa dibatalkan (60.1)', () => {
+describe('removeBudget / restoreBudget - hapus budget yang bisa dibatalkan (60.1)', () => {
   const daftar: BudgetItem[] = [
     { id: 11, category: 'Makanan', icon: '🍜', limit: 1_500_000, spent: 1_180_000, period: 'monthly', scope: 'keluarga' },
     { id: 12, category: 'Transportasi', icon: '🚗', limit: 500_000, spent: 320_000, period: 'monthly', scope: 'pribadi' },
@@ -341,7 +341,7 @@ describe('removeBudget / restoreBudget — hapus budget yang bisa dibatalkan (60
     const result = removeBudget(daftar, 999)
 
     expect(result.removed).toBeNull()
-    /* identitas daftarnya pun sama — pemanggil boleh memakai hasilnya mentah-mentah */
+    /* identitas daftarnya pun sama - pemanggil boleh memakai hasilnya mentah-mentah */
     expect(result.budgets).toBe(daftar)
     expect(result.budgets).toHaveLength(daftar.length)
   })
@@ -360,7 +360,7 @@ describe('removeBudget / restoreBudget — hapus budget yang bisa dibatalkan (60
     const removal = result.removed!
     const restored = restoreBudget(result.budgets, removal)
 
-    /* sama persis dengan daftar sebelum dihapus — termasuk spent & periodenya */
+    /* sama persis dengan daftar sebelum dihapus - termasuk spent & periodenya */
     expect(restored).toEqual(daftar)
     expect(restored[1].spent).toBe(320_000)
     /* tombol Undo yang tertekan dua kali tidak menggandakan baris */
@@ -391,11 +391,11 @@ describe('removeBudget / restoreBudget — hapus budget yang bisa dibatalkan (60
 
   it('Jatah Harian TIDAK berubah setelah budget dihapus (limit bukan input HUD)', () => {
     /* `computeDailyHud()` hanya membaca pemasukan, cicilan, celengan, dan uang
-       keluar ledger. Limit budget TIDAK ada di daftar itu — inilah bukti angka
+       keluar ledger. Limit budget TIDAK ada di daftar itu - inilah bukti angka
        untuk kalimat "Saldo & Jatah Harian TIDAK berubah" di dialog hapus. */
     const sebelum = hudWith({ monthlyIncome: 7_500_000, totalInstallments: 800_000, spent: 50_000 })
     const dihapus = removeBudget(daftar, 11)
-    /* limit + spent kategori yang dicabut: 1.500.000 / 1.180.000 — dua-duanya TIDAK
+    /* limit + spent kategori yang dicabut: 1.500.000 / 1.180.000 - dua-duanya TIDAK
        masuk rumus, jadi tidak ada satu argumen pun yang berubah */
     expect(dihapus.budgets.some((budget) => budget.id === 11)).toBe(false)
     const sesudah = hudWith({ monthlyIncome: 7_500_000, totalInstallments: 800_000, spent: 50_000 })
@@ -408,7 +408,7 @@ describe('removeBudget / restoreBudget — hapus budget yang bisa dibatalkan (60
 /* ── "TERPAKAI" = PEMAKAIAN KOLAM PERIODE (audit Daily Budget · Symptom A) ──
    Bar kartu Jatah Hari Ini dulu `spentToday / hud.dailyBudget`, padahal
    `dailyBudget = remaining / daysLeft` dan `remaining` SUDAH dikurangi
-   pengeluaran (termasuk hari ini) — pembilang ikut mengurangi penyebutnya
+   pengeluaran (termasuk hari ini) - pembilang ikut mengurangi penyebutnya
    sendiri, sehingga persentasenya melompat (mis. 88% di awal siklus padahal
    ruang periode masih penuh).
 
@@ -439,7 +439,7 @@ describe('periodUsagePct · pemakaian kolam periode (audit Daily Budget)', () =>
    Bar SEGMEN h-2 kartu "Jatah Hari Ini" (Dashboard `daily-hud-card` & /budget
    `daily-hud-summary`) digambar dari SATU fungsi murni. Test ini mengunci dua
    hal: (1) tiga status warna kanon PRD 2B.2 pada ambang yang benar, (2) jumlah
-   segmen selalu jujur — 0 hanya saat benar-benar belum ada pemakaian, dan
+   segmen selalu jujur - 0 hanya saat benar-benar belum ada pemakaian, dan
    minimal 1 begitu ada (visual yang bohong = angka yang bohong). */
 describe('hudStatusFor · ambang tiga status kanon (paket 76)', () => {
   it('di bawah 75% = onTrack, 75–99% = approaching, ≥100% = over', () => {
@@ -487,7 +487,7 @@ describe('hudMeter · jumlah segmen jujur (paket 76)', () => {
 
      1. caption konteks `pribadi` HARUS null. Kalau kelak ada yang mengembalikan
         stringnya (atau menggantinya dengan string kosong), barisnya muncul lagi
-        di layar — dan itu persis yang diminta dihapus pemilik produk;
+        di layar - dan itu persis yang diminta dihapus pemilik produk;
      2. status pacing kartu kategori harus SATU kata-frasa dari peta kanon.
         `pacingOf().copy` tetap ada untuk panel review, tapi kartu tidak boleh
         memakai kalimat yang mengulang angka (paket 78: "rely on progress bars,
@@ -502,7 +502,7 @@ describe('scopeCaptionFor · caption konteks halaman Budget (paket 78)', () => {
     expect(scopeCaptionFor('bersama')).toBe(BUDGET_PAGE_COPY.scopeCaption.bersama)
   })
 
-  it('caption bukan string kosong — "tidak ada" harus berarti null', () => {
+  it('caption bukan string kosong - "tidak ada" harus berarti null', () => {
     expect(scopeCaptionFor('pribadi')).not.toBe('')
   })
 })
@@ -514,7 +514,7 @@ describe('pacingStatusLabel · status tiga kata pengganti kalimat (paket 78)', (
     expect(pacingStatusLabel('terracotta')).toBe(PACING_STATUS_LABEL.terracotta)
   })
 
-  it('labelnya pendek (≤ 3 kata) — bukan kalimat yang mengulang nominal', () => {
+  it('labelnya pendek (≤ 3 kata) - bukan kalimat yang mengulang nominal', () => {
     for (const tone of ['sage', 'amber', 'terracotta'] as const) {
       const label = pacingStatusLabel(tone)
       expect(label.split(' ').length).toBeLessThanOrEqual(3)
@@ -542,7 +542,7 @@ describe('pacingStatusLabel · status tiga kata pengganti kalimat (paket 78)', (
    375px, dan baris keduanya membawa ajakan metafora tanaman plus emoji. Copy
    sekarang deskriptif & pendek: judul menyebut keadaan, baris kedua satu aksi.
    Trigger kapan kartu muncul TIDAK diuji di sini karena ia hidup di komponen
-   (tanggal > 5) — yang dikunci adalah isi copy-nya. */
+   (tanggal > 5) - yang dikunci adalah isi copy-nya. */
 
 describe('SINKING_NUDGE_COPY · copy pendek tanpa emoji', () => {
   it('judul & baris kedua memakai kalimat baru yang pendek', () => {
@@ -558,7 +558,7 @@ describe('SINKING_NUDGE_COPY · copy pendek tanpa emoji', () => {
 
   it('bebas emoji, em dash, dan kata "lu"', () => {
     for (const text of [SINKING_NUDGE_COPY.title, SINKING_NUDGE_COPY.body]) {
-      expect(text).not.toContain('—')
+      expect(text).not.toContain('\u2014')
       expect(text).not.toMatch(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u)
       expect(text).not.toMatch(/\blu\b/)
     }
@@ -573,7 +573,7 @@ describe('SINKING_NUDGE_COPY · copy pendek tanpa emoji', () => {
    Kartu "jatah ditahan" sekarang menyebut celengan MANA yang menagih. Risikonya
    jelas: rincian bisa bercerita lain daripada angka gabungan. Karena itu tesnya
    bukan angka hafalan, melainkan INVARIAN: jumlah baris rincian HARUS sama
-   dengan `sinkingObligationOf()` — rumus yang dipakai `computeDailyHud()`. */
+   dengan `sinkingObligationOf()` - rumus yang dipakai `computeDailyHud()`. */
 describe('sinkingFundBreakdown · rincian kewajiban celengan', () => {
   const fund = (over: Partial<SinkingFundItem>): SinkingFundItem => ({
     id: 1,

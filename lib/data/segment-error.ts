@@ -15,7 +15,7 @@ export type SegmentErrorArea = 'app' | 'wallet' | 'wealth' | 'history' | 'joint'
 export interface SegmentErrorCopy {
   eyebrow: string
   title: string
-  /** satu baris: apa yang gagal — bukan paragraf */
+  /** satu baris: apa yang gagal - bukan paragraf */
   body: string
   /** penenang singkat yang selalu tampak di baris disclosure */
   safeSummary: string
@@ -87,18 +87,18 @@ export const SEGMENT_ERROR_ACTIONS = {
   safeLabel: 'Baca alasannya',
 } as const
 
-/* ── KEGAGALAN MEMUAT ASET (CHUNK) — PENYEBAB LAYAR INI DI CHECKOUT ──────────
+/* ── KEGAGALAN MEMUAT ASET (CHUNK) - PENYEBAB LAYAR INI DI CHECKOUT ──────────
    Kasus nyata yang dilaporkan pemilik produk: `/checkout?period=lifetime&plan=waras`
    menampilkan layar ini padahal SERVER-nya sehat (HTML 200, tanpa error).
 
-   Yang terjadi bukan bug halaman: SATU berkas JS milik rute itu gagal dimuat —
+   Yang terjadi bukan bug halaman: SATU berkas JS milik rute itu gagal dimuat -
    `ChunkLoadError: Failed to load chunk /_next/static/chunks/….js`. Pemicunya
    bisa (a) tab lama yang dibuka sebelum deploy baru (nama chunk ber-hash sudah
    tidak ada di server), (b) dokumen lama yang disajikan service worker saat
    jaringan gagal sesaat, atau (c) request chunk yang diputus jaringan/adblock.
 
    Untuk kegagalan seperti ini `reset()` TIDAK MENOLONG: ia menggambar ulang
-   pohon yang sama dan meminta chunk dengan URL lama yang memang sudah 404 —
+   pohon yang sama dan meminta chunk dengan URL lama yang memang sudah 404 -
    tombol "Muat ulang" terasa tidak bekerja dan user tersangkut. Yang benar
    adalah reload dokumen (`window.location.reload()`), karena itu mengambil HTML
    baru beserta nama chunk yang baru. Itulah yang dipicu `isStaleAssetError()`.

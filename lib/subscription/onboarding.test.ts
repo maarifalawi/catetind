@@ -186,7 +186,7 @@ describe('readCallerOnboarding()', () => {
   /* ── DOMPET DARI SERVER (Fase C: pemulihan lintas perangkat) ────────────────
      Hasil onboarding juga tersimpan di `user_settings.onboarding`. Saat cache
      perangkat hilang (HP/browser lain, data situs dibersihkan), inilah
-     satu-satunya salinan dompet + saldo awal yang tersisa — jadi GET harus
+     satu-satunya salinan dompet + saldo awal yang tersisa - jadi GET harus
      membawanya, bukan cuma status "sudah onboarding". */
   it('mengembalikan dompet + saldo awal dari payload onboarding di server', async () => {
     configured.mockReturnValue(true)

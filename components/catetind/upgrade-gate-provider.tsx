@@ -48,7 +48,7 @@ interface UpgradeGateValue {
    *
    * Dipakai lapisan chrome global (bottom nav & FAB) untuk MENYEMBUNYIKAN diri.
    * Sebelum ini nav bawah tetap `fixed` di balik backdrop: terlihat "nyangkut"
-   * di bawah panel dan — karena backdrop adalah tombol tutup — menyentuhnya
+   * di bawah panel dan - karena backdrop adalah tombol tutup - menyentuhnya
    * justru menutup paywall. Selama paywall terbuka, nav memang tidak boleh
    * aktif (keluhan pemilik produk).
    */
@@ -94,7 +94,7 @@ export function UpgradeGateProvider({ children }: { children: ReactNode }) {
   /* ── SATU PINTU UNTUK SEMUA TAUTAN INTERNAL ─────────────────────────────────
      Capture phase dipakai supaya listener ini berjalan SEBELUM handler Next
      `<Link>` (yang ada di fase bubble). `preventDefault()` membuat Next berhenti
-     di `if (e.defaultPrevented) return` — jadi halaman terkunci tidak pernah
+     di `if (e.defaultPrevented) return` - jadi halaman terkunci tidak pernah
      dipindahkan, dan popup tetap muncul.
 
      Klik modifikasi (Ctrl/Cmd/Shift/Alt) & target `_blank` sengaja dilewatkan:

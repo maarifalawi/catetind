@@ -6,8 +6,8 @@ import {
 } from './milestones'
 
 /* ── PERAYAAN HANYA UNTUK PENCAPAIAN NYATA ───────────────────────────────────
-   Dulu Home memakai state contoh (streak 7 hari), jadi akun yang baru dibuat —
-   nol catatan — langsung disambut perayaan "Minggu pertama!". Test ini mengunci
+   Dulu Home memakai state contoh (streak 7 hari), jadi akun yang baru dibuat -
+   nol catatan - langsung disambut perayaan "Minggu pertama!". Test ini mengunci
    aturan penggantinya: angka perayaan dihitung dari tanggal catatan user, dan
    tanpa catatan tidak ada yang dirayakan. */
 
@@ -38,7 +38,7 @@ describe('milestoneStateFromRecords()', () => {
     expect(state.streakDays).toBe(7)
     expect(state.activeDays).toBe(7)
     expect(state.plantStage).toBe(2)
-    /* streak 7 layak dirayakan — dan HANYA karena catatannya memang 7 hari */
+    /* streak 7 layak dirayakan - dan HANYA karena catatannya memang 7 hari */
     expect(pendingMilestone(state, [])?.id).toBe('streak-7')
   })
 

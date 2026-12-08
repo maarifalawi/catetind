@@ -1,6 +1,6 @@
 /* ── SESI SUPABASE DARI COOKIE (paket 45 · menggantikan cookie mock paket 39) ──
    Paket 39 menulis cookie bernama `catet-ind-session` berisi id user apa adanya
-   (`v1.<base64url(id)>`) — bisa dipalsukan dari DevTools, dan `lib/session.ts`
+   (`v1.<base64url(id)>`) - bisa dipalsukan dari DevTools, dan `lib/session.ts`
    menuliskan batas itu apa adanya.
 
    Sekarang cookie-nya milik Supabase: `@supabase/ssr` menyimpannya sebagai
@@ -10,11 +10,11 @@
      { access_token, refresh_token, expires_at, expires_in, token_type, user }
 
    dan nilainya dibungkus `base64-` + base64url (`cookieEncoding: 'base64url'`
-   adalah default `createBrowserClient`/`createServerClient` — lihat
+   adalah default `createBrowserClient`/`createServerClient` - lihat
    `node_modules/@supabase/ssr/dist/main/cookies.js`).
 
    ⚠️ BATAS JUJUR, dan ini yang harus dibaca sebelum mengubah file ini:
-   pembacaan di sini TIDAK memverifikasi tanda tangan JWT — mustahil tanpa kunci
+   pembacaan di sini TIDAK memverifikasi tanda tangan JWT - mustahil tanpa kunci
    rahasia project, dan kunci itu memang tidak boleh ada di klien. Verifikasi
    terjadi di tempat datanya: SETIAP query memakai `Authorization: Bearer
    <access_token>` yang sama ke PostgREST/Auth, dan di sana tanda tangannya
@@ -157,7 +157,7 @@ export function readSupabaseSession(
     name:
       /* NAMA TIDAK PERNAH DIKARANG. Dulu di sini ada `?? 'Kamu'`, dan itu membuat
          sapaan Dashboard berbunyi "Selamat pagi, Kamu 🧩" untuk akun yang
-         metadata-nya belum punya nama — seolah "Kamu" adalah nama orangnya
+         metadata-nya belum punya nama - seolah "Kamu" adalah nama orangnya
          (keluhan nyata pemilik produk). Sekarang namanya boleh kosong:
          `greetingNameOf()` lalu menyapa tanpa nama, dan titik yang memang butuh
          label memakai `SESSION_COPY`. */
@@ -171,7 +171,7 @@ export function readSupabaseSession(
 /**
  * Membentuk nilai cookie sesi PERSIS seperti tulisan `@supabase/ssr`
  * (`base64-` + base64url(JSON)). Dipakai TEST untuk membuktikan bahwa pembacaan
- * di atas menerima bentuk yang benar-benar ditulis perpustakaan itu — bukan
+ * di atas menerima bentuk yang benar-benar ditulis perpustakaan itu - bukan
  * bentuk karangan sendiri yang kebetulan cocok dengan pembacanya.
  */
 export function encodeSessionCookieValue(session: SupabaseSession): string {

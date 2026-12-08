@@ -16,7 +16,7 @@ import { HOME_DISTRIBUTION_PALETTE, type HomeMoneyRow } from './data/home-money'
    Dulu labelnya literal `'22–28 Sep 2024'`, jadi rekap yang dibuka 2 Oktober
    tetap menyebut pekan September (dan tahun 2024). `weekPeriodLabel()` sekarang
    menghitung pekan Senin–Minggu dari tanggal perangkat lewat
-   `periodWindow('weekly')` — sumber tanggal yang sama dengan tab Mingguan
+   `periodWindow('weekly')` - sumber tanggal yang sama dengan tab Mingguan
    /budget. Test ini mengunci bahwa batas pekannya BERGERAK. */
 describe('weekPeriodLabel · batas pekan dinamis (audit Temporal Desync)', () => {
   it('Kamis 2 Okt 2026 → pekan 28 Sep – 4 Okt (bukan 22–28 Sep)', () => {
@@ -39,7 +39,7 @@ describe('weekPeriodLabel · batas pekan dinamis (audit Temporal Desync)', () =>
    8,5 jt masuk · 1,24 jt keluar · 5 kategori contoh) yang tampil apa pun isi
    ledger user. Test ini mengunci bahwa `weeklyRecapFrom()` benar-benar membaca
    baris yang dikirim: nominal, jumlah, kategori, hari aktif, dan tahap papan
-   puzzle semuanya bergerak bersama catatan user — dan baris di luar pekan /
+   puzzle semuanya bergerak bersama catatan user - dan baris di luar pekan /
    pindah dana tidak dihitung sebagai pengeluaran. */
 
 /** pekan 2 Okt 2026 = 28 Sep – 4 Okt */
@@ -222,7 +222,7 @@ describe('WEEKLY_RECAP_COPY.bannerSummary · kalimat dari rekap pekan NYATA', ()
 
   it('judul banner pendek, tanpa emoji & tanpa em dash', () => {
     expect(WEEKLY_RECAP_COPY.bannerTitle).toBe('Recap minggu ini siap')
-    expect(WEEKLY_RECAP_COPY.bannerTitle).not.toContain('—')
+    expect(WEEKLY_RECAP_COPY.bannerTitle).not.toContain('\u2014')
     expect(WEEKLY_RECAP_COPY.bannerTitle).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u)
     expect(WEEKLY_RECAP_COPY.bannerSummary(1, formatIDR(0))).toBe('1 transaksi · Rp 0')
   })

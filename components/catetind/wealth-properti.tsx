@@ -19,7 +19,7 @@ import { BudgetSheet } from './budget-sheet'
 
    Delete selalu lewat konfirmasi (pola halaman ini): hapus aset mengubah Total
    Kekayaan, dan itu tidak boleh terjadi karena salah pencet. Semua copy dari
-   `lib/data/wealth.ts` (PHYSICAL_TAB_COPY) — nol string di JSX. */
+   `lib/data/wealth.ts` (PHYSICAL_TAB_COPY) - nol string di JSX. */
 
 /** selisih nilai → teks + warna (naik = forest, turun = terracotta, stabil = netral) */
 function diffOf(asset: PhysicalAsset): { text: string; tone: string } {
@@ -46,7 +46,7 @@ export function WealthProperti({
   onEdit: (asset: PhysicalAsset) => void
   onDelete: (asset: PhysicalAsset) => void
 }) {
-  /* konfirmasi hapus lokal — dipegang tab ini supaya aksinya dekat dengan datanya */
+  /* konfirmasi hapus lokal - dipegang tab ini supaya aksinya dekat dengan datanya */
   const [pendingDelete, setPendingDeleteState] = useState<PhysicalAsset | null>(null)
 
   if (assets.length === 0) {
@@ -68,7 +68,7 @@ export function WealthProperti({
 
   return (
     <section className="space-y-3.5">
-      {/* daftar aset — total sudah ada di kepala kartu panel (wealth-screen) */}
+      {/* daftar aset - total sudah ada di kepala kartu panel (wealth-screen) */}
       <PhysicalList assets={assets} masked={masked} onEdit={onEdit} onDelete={setPendingDeleteState} />
 
       <BudgetSheet
@@ -104,7 +104,7 @@ export function WealthProperti({
   )
 }
 
-/** daftar kartu aset — dipisah supaya `WealthProperti` tetap terbaca */
+/** daftar kartu aset - dipisah supaya `WealthProperti` tetap terbaca */
 function PhysicalList({
   assets,
   masked,

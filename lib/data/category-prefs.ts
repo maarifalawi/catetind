@@ -2,24 +2,24 @@
    Panel "Kustomisasi Kategori" di Pengaturan menyimpan DUA hal di localStorage
    `catet-category-prefs`:
 
-     1. `hidden` — id kategori BAWAAN yang disembunyikan dari daftar pilihan;
-     2. `custom` — kategori buatan user (emoji + nama).
+     1. `hidden` - id kategori BAWAAN yang disembunyikan dari daftar pilihan;
+     2. `custom` - kategori buatan user (emoji + nama).
 
    Sebelum paket 62 seluruh kalimat panel ini hidup di dalam JSX komponen, dan
-   hapus kategori kustom terjadi SEKETIKA — tanpa konfirmasi, tanpa Undo — padahal
+   hapus kategori kustom terjadi SEKETIKA - tanpa konfirmasi, tanpa Undo - padahal
    itu aksi merusak yang menghapus sesuatu milik user. Dua hal itu diperbaiki di
    sini sekaligus:
      · SEMUA copy pindah ke lapis data (kontrak `CONTEXT-WAJIB` §4: copy
        user-facing wajib konstanta bernama di `lib/data/*`, bukan literal di JSX);
      · hapus/pulihkan jadi fungsi MURNI (`removeCategory`/`restoreCategory`)
-       sehingga perilakunya bisa diuji tanpa React — termasuk "kembali ke urutan
+       sehingga perilakunya bisa diuji tanpa React - termasuk "kembali ke urutan
        semula" yang gampang sekali salah kalau ditulis sebagai `filter` di
        komponen.
 
-   ⚠️ BATAS YANG DULU DITULIS DI UI (`storageNote`) — kini hanya di komentar ini:
+   ⚠️ BATAS YANG DULU DITULIS DI UI (`storageNote`) - kini hanya di komentar ini:
    daftar ini tersimpan di perangkat ini dan BELUM tersambung ke pemilih kategori
    di form catat transaksi (form itu memakai `TRANSACTION_CATEGORY_OPTIONS`).
-   Menyambungkannya butuh kategori sebagai data user di backend — di luar lingkup
+   Menyambungkannya butuh kategori sebagai data user di backend - di luar lingkup
    paket ini.
 
    CATATAN REVISI: paragraf batas itu DIHAPUS dari layar atas permintaan pemilik
@@ -27,13 +27,13 @@
    Klaim yang sama tetap tertulis di dokumen hukum `/terms` & `/privacy`, dan
    `category-prefs.test.ts` menjaga supaya tidak ada teks panel yang MENGKLAIM
    kategori buatan user sudah muncul di form catat transaksi. Jadi batasnya tidak
-   hilang — hanya berhenti dicetak di halaman pengaturan.
+   hilang - hanya berhenti dicetak di halaman pengaturan.
 
    🚧 Di produksi: `GET/PATCH /api/categories` (tabel `categories` + RLS), dan
-   `hidden` jadi kolom `is_hidden` — fungsi murni di file ini tetap dipakai apa
+   `hidden` jadi kolom `is_hidden` - fungsi murni di file ini tetap dipakai apa
    adanya sebagai logika layarnya. */
 
-/** satu kategori (bawaan maupun kustom) — bentuknya sama supaya bisa satu daftar */
+/** satu kategori (bawaan maupun kustom) - bentuknya sama supaya bisa satu daftar */
 export interface CategoryItem {
   id: string
   emoji: string
@@ -52,11 +52,11 @@ export interface CategoryPrefs {
 export const CATEGORY_PREFS_STORAGE_KEY = 'catet-category-prefs'
 
 /**
- * Kategori BAWAAN — TIDAK BISA DIHAPUS, hanya bisa disembunyikan.
+ * Kategori BAWAAN - TIDAK BISA DIHAPUS, hanya bisa disembunyikan.
  *
  * Alasannya bukan teknis: laporan, insight, dan heatmap membandingkan periode
  * per kategori, jadi kategori bawaannya harus tetap ada di data walau user tidak
- * suka namanya. Yang ditawarkan ke user adalah MENYEMBUNYIKAN — dan itu sekarang
+ * suka namanya. Yang ditawarkan ke user adalah MENYEMBUNYIKAN - dan itu sekarang
  * dijelaskan di layar (`CATEGORY_PREFS_COPY.defaultExplain`), bukan dibiarkan
  * sebagai tombol hapus yang tidak ada.
  */
@@ -77,7 +77,7 @@ export const INITIAL_CUSTOM: CategoryItem[] = [
   { id: 'custom-2', emoji: '☕', name: 'Kopi Harian' },
 ]
 
-/** preset emoji picker inline — sengaja pendek supaya formnya tetap ringkas */
+/** preset emoji picker inline - sengaja pendek supaya formnya tetap ringkas */
 export const EMOJI_PRESETS = [
   '🍜',
   '🛵',
@@ -96,7 +96,7 @@ export const EMOJI_PRESETS = [
 ]
 
 
-/** true = kategori ini boleh dihapus user (bawaan tidak boleh — lihat alasannya) */
+/** true = kategori ini boleh dihapus user (bawaan tidak boleh - lihat alasannya) */
 export function isRemovableCategory(id: string): boolean {
   return !DEFAULT_CATEGORIES.some((item) => item.id === id)
 }
@@ -109,7 +109,7 @@ export interface RemovedCategory {
 }
 
 /**
- * Hapus satu kategori kustom — MURNI, tanpa localStorage, tanpa React.
+ * Hapus satu kategori kustom - MURNI, tanpa localStorage, tanpa React.
  *
  * `removed: null` = tidak ada yang dihapus (id-nya tidak ada / kategori bawaan),
  * dan prefs-nya dikembalikan APA ADANYA sehingga pemanggil tidak perlu tahu
@@ -133,7 +133,7 @@ export function removeCategory(
  * Undo hapus kategori: masukkan kembali DI POSISI SEMULA.
  *
  * Kalau id-nya sudah ada lagi (mis. Undo ditekan dua kali), daftarnya
- * dikembalikan apa adanya — idempoten, jadi tombol Undo yang ditekan berulang
+ * dikembalikan apa adanya - idempoten, jadi tombol Undo yang ditekan berulang
  * tidak pernah menggandakan kategori.
  */
 export function restoreCategory(prefs: CategoryPrefs, removed: RemovedCategory): CategoryPrefs {
@@ -154,7 +154,7 @@ export const CATEGORY_PREFS_COPY = {
   defaultTitle: 'Kategori Bawaan',
   /* Catatan revisi: `defaultExplain()` (paragraf panjang "Kenapa 8 kategori ini
      nggak bisa dihapus…") DIHAPUS dari layar & dari objek ini atas permintaan
-     pemilik produk — penjelasannya terlalu panjang untuk halaman pengaturan. */
+     pemilik produk - penjelasannya terlalu panjang untuk halaman pengaturan. */
   visibleLabel: 'Tampil',
   hiddenLabel: 'Disembunyikan',
   toggleA11y: (name: string) => `Tampilkan kategori ${name}`,
@@ -184,7 +184,7 @@ export const CATEGORY_PREFS_COPY = {
   deleteTitle: (name: string) => `Hapus kategori “${name}”?`,
   /**
    * Dampaknya dikatakan apa adanya: kategori ini hidup di perangkat INI, dan
-   * catatan lama yang memakai namanya TIDAK ikut berubah — uang yang sudah
+   * catatan lama yang memakai namanya TIDAK ikut berubah - uang yang sudah
    * tercatat bukan urusan kategorinya.
    */
   deleteBody: (name: string) =>

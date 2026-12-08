@@ -19,10 +19,10 @@ import { onboardingRestartHref } from '@/lib/onboarding'
 
    Tautan setup ulang wajib `onboardingRestartHref()` (`?ulang=1`). Tanpa penanda
    itu `OnboardingGate` melihat status "sudah onboarding" lalu
-   `router.replace('/app')` — di mata user tombolnya cuma me-refresh.
+   `router.replace('/app')` - di mata user tombolnya cuma me-refresh.
 
    PAGAR HIDRASI: selama cache perangkat & server belum selesai dibaca
-   (`snapshot.hydrated === false`), kartu ini TIDAK dirender — kalau tidak,
+   (`snapshot.hydrated === false`), kartu ini TIDAK dirender - kalau tidak,
    setiap refresh menampilkan "kosong" sekejap padahal datanya masih dibaca.
    ────────────────────────────────────────────────────────────────────────── */
 

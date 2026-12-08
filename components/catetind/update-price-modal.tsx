@@ -16,7 +16,7 @@ import {
 } from '@/lib/data/wealth'
 
 /* ── UPDATE MANUAL HARGA (Section 5D, PRD 2E.1 poin 3–4) ─────────────────────
-   Jalur cepat mengoreksi HARGA SEKARANG satu aset saja — bukan form lengkap,
+   Jalur cepat mengoreksi HARGA SEKARANG satu aset saja - bukan form lengkap,
    bukan pula transaksi. Alasannya ada di PRD 2E.1: sumber harga otomatis bisa
    gagal (satu sumber down TIDAK boleh mematikan aset lain), dan saat itu user
    harus punya jalan keluar sendiri: isi harga yang ia lihat di aplikasi
@@ -36,7 +36,7 @@ export function UpdatePriceModal({
   onClose,
   onConfirm,
 }: {
-  /** aset yang harganya sedang dikoreksi — null sebelum modal pernah dibuka */
+  /** aset yang harganya sedang dikoreksi - null sebelum modal pernah dibuka */
   asset: Investment | null
   masked: boolean
   onClose: () => void
@@ -46,7 +46,7 @@ export function UpdatePriceModal({
   const [digits, setDigits] = useState('')
 
   /* Snapshot aset terakhir: Vaul masih menganimasikan penutupan setelah parent
-     mengosongkan `asset` — tanpa snapshot, judul & ringkasannya berkedip kosong
+     mengosongkan `asset` - tanpa snapshot, judul & ringkasannya berkedip kosong
      di tengah animasi keluar (pola yang sama dengan edit-transaction-sheet). */
   const [shown, setShown] = useState<Investment | null>(asset)
   useEffect(() => {
@@ -67,7 +67,7 @@ export function UpdatePriceModal({
   const data = asset ?? shown
   const meta = data ? ASSET_TYPE_META[data.type] : null
   const price = Number(digits || '0')
-  /** dampak yang akan terjadi kalau disimpan — dihitung live, bukan setelah simpan */
+  /** dampak yang akan terjadi kalau disimpan - dihitung live, bukan setelah simpan */
   const newValue = (data?.quantity ?? 0) * price
   const invested = data?.totalInvested ?? 0
   const returnValue = newValue - invested
@@ -92,7 +92,7 @@ export function UpdatePriceModal({
         </SheetSubmit>
       }
     >
-      {/* `data` bisa null sebelum modal pernah dibuka — isinya hanya dirender saat
+      {/* `data` bisa null sebelum modal pernah dibuka - isinya hanya dirender saat
           asetnya benar-benar ada (Drawer-nya sendiri sedang tertutup) */}
       {data && meta && (
         <>
@@ -115,7 +115,7 @@ export function UpdatePriceModal({
           </div>
 
           {/* kalau kartunya memang sedang ditandai basi, sebutkan sebabnya di sini
-              juga — user tahu kenapa ia berada di modal ini */}
+              juga - user tahu kenapa ia berada di modal ini */}
           {stale && (
             <p className="mt-3 flex items-start gap-2 rounded-2xl bg-hud-amber/12 px-3.5 py-3 text-[12.5px] leading-relaxed text-hud-terracotta ring-1 ring-inset ring-hud-amber/25">
               <AlertTriangle className="mt-px size-3.5 shrink-0" strokeWidth={2.4} />

@@ -17,7 +17,7 @@ import { useTodayISO } from '@/lib/use-today-iso'
 import { useMoneyContext } from './money-context-provider'
 import { usePrivacy } from './privacy-provider'
 
-/* ── Distribusi Pengeluaran — TURUNAN dari catatan NYATA user (paket 58) ─────
+/* ── Distribusi Pengeluaran - TURUNAN dari catatan NYATA user (paket 58) ─────
    Dulu kartu ini menulis sendiri `SEGMENTS` (Makanan 1.260.000 · Transport
    819.000 · Tagihan 630.000 · Belanja 441.000) + `TOTAL = 3_150_000`. Angka itu
    tidak berasal dari mana pun: setelah user mengosongkan seluruh datanya,
@@ -31,7 +31,7 @@ import { usePrivacy } from './privacy-provider'
    ── BENTUK VISUAL (paket 68 · rev. "pie modern") ────────────────────────────
    Bentuk lamanya dua kali: satu batang bertumpuk + legend pil panjang, lalu
    daftar bar horizontal bulat. Permintaan pemilik produk sekarang: **pie/donut
-   modern** yang bersih — pola kartu "Profit & Loss" di referensi desain. Jadi:
+   modern** yang bersih - pola kartu "Profit & Loss" di referensi desain. Jadi:
 
      · DONAT tipis (`innerRadius` 64%) dengan ujung potongan membulat
        (`cornerRadius`) + jeda antar segmen (`paddingAngle`) → bukan pie padat
@@ -47,24 +47,24 @@ import { usePrivacy } from './privacy-provider'
      · `flex-1` + `justify-center` membuat blok donat+legend MENGISI tinggi
        kartu (bento 50/50 dengan "Jatah Hari Ini") tanpa ruang mati.
 
-   Paletnya tetap 4 warna kanon (olive · thistle · cantelope · plum — audit #3):
+   Paletnya tetap 4 warna kanon (olive · thistle · cantelope · plum - audit #3):
    warnanya dirotasi menurut URUTAN segmen, bukan menurut nama kategori, karena
    kategorinya datang dari catatan user sendiri. */
 
-/* palet kanon SAMA dengan donut Rekap Mingguan (`lib/data/home-money.ts`) —
+/* palet kanon SAMA dengan donut Rekap Mingguan (`lib/data/home-money.ts`) -
    satu konstanta, dua permukaan, jadi warna kategori tidak bisa berbeda */
 const PALETTE = HOME_DISTRIBUTION_PALETTE
 
-/** Dibungkus `memo` — kartu ini tidak menerima props, jadi tidak perlu ikut
+/** Dibungkus `memo` - kartu ini tidak menerima props, jadi tidak perlu ikut
  *  re-render saat HomeScreen mengubah state popup. Membaca context privasi
  *  global untuk menyensor nominal. */
 export const ExpenseDistributionCard = memo(function ExpenseDistributionCard() {
   const { money } = usePrivacy()
-  /* "hari ini" dari jam perangkat — `''` pada render pertama (hidrasi aman) */
+  /* "hari ini" dari jam perangkat - `''` pada render pertama (hidrasi aman) */
   const today = useTodayISO()
   const snapshot = useMoneyStore()
   const { context } = useMoneyContext()
-  /* segmen yang sedang disorot (hover/fokus/ketuk) — `-1` = tidak ada; dipakai
+  /* segmen yang sedang disorot (hover/fokus/ketuk) - `-1` = tidak ada; dipakai
      donat & legend untuk menyorot berpasangan (pola `wealth-asset-donut`) */
   const [activeIndex, setActiveIndex] = useState(-1)
   /* pref-reduced-motion: donat langsung muncul utuh, tanpa animasi mengembang */
@@ -75,7 +75,7 @@ export const ExpenseDistributionCard = memo(function ExpenseDistributionCard() {
 
   /* baris bulan berjalan: ledger NYATA, bukan `HOME_MONEY_ROWS` (seed demo sudah
      berhenti jadi sumber angka Home sejak paket 58). Sebelum mount (`today`
-     masih '') seluruh baris dipakai apa adanya — server & render pertama client
+     masih '') seluruh baris dipakai apa adanya - server & render pertama client
      identik karena snapshot server memang kosong. */
   const segments = useMemo(() => {
     const rows = homeMoneyRowsForContext(snapshot, context)
@@ -90,7 +90,7 @@ export const ExpenseDistributionCard = memo(function ExpenseDistributionCard() {
 
   return (
     <div className="flex h-full flex-col rounded-[2rem] bg-cream p-4 ring-1 ring-soil/12 sm:p-5">
-      {/* header — konsisten dengan kartu lain */}
+      {/* header - konsisten dengan kartu lain */}
       <div className="flex items-center gap-2.5">
         <span className="flex size-8 items-center justify-center rounded-full bg-sage text-forest">
           <ChartPie className="size-4" strokeWidth={2.4} />
@@ -102,7 +102,7 @@ export const ExpenseDistributionCard = memo(function ExpenseDistributionCard() {
       </div>
 
       {segments.length === 0 ? (
-        /* ── EMPTY STATE (temuan #11) — dulu kartu ini tidak punya cabang ini,
+        /* ── EMPTY STATE (temuan #11) - dulu kartu ini tidak punya cabang ini,
               jadi saat data kosong ia tetap menggambar 4 segmen contoh. CTA-nya
               nyata: membuka panel input (pola kartu Transaksi Terakhir) dan
               tautan ke Riwayat yang memang menyimpan catatannya. */
@@ -178,7 +178,7 @@ export const ExpenseDistributionCard = memo(function ExpenseDistributionCard() {
                 </ResponsiveContainer>
               </div>
 
-              {/* readout tengah — DEKORATIF (legend di samping sudah menyebut
+              {/* readout tengah - DEKORATIF (legend di samping sudah menyebut
                   semuanya lewat aria-label tombolnya), jadi `aria-hidden`. */}
               <div
                 aria-hidden
@@ -235,7 +235,7 @@ export const ExpenseDistributionCard = memo(function ExpenseDistributionCard() {
             </ul>
           </div>
 
-          {/* total juga dibaca pembaca layar — readout tengah donat `aria-hidden` */}
+          {/* total juga dibaca pembaca layar - readout tengah donat `aria-hidden` */}
           <p className="sr-only">
             {HOME_MONEY_COPY.distributionCenterLabel}: {money(total)}
           </p>
@@ -246,8 +246,8 @@ export const ExpenseDistributionCard = memo(function ExpenseDistributionCard() {
   )
 })
 
-/* tooltip donat — nama kategori + nominal + porsi (ikut tombol mata global).
-   Bentuk minimalis: tiga baris, tanpa bingkai berat — sama dengan tooltip
+/* tooltip donat - nama kategori + nominal + porsi (ikut tombol mata global).
+   Bentuk minimalis: tiga baris, tanpa bingkai berat - sama dengan tooltip
    grafik "Arus Uang" supaya dua kartu Home terasa satu bahasa visual. */
 type TooltipPoint = { label: string; amount: number; pct: number }
 

@@ -3,10 +3,10 @@ import { computeSettlement, toLedgerTx, type JointPerson, type JointTransaction 
 import { isValidSplit, ledgerTotals, sharesOf } from './joint-ledger'
 import { toJointTransaction, toSplitColumns } from '@/lib/supabase/mappers'
 
-/* ── PEMBAGIAN FLEKSIBEL 3–4 ORANG — BUKTI LEWAT PEMETAAN SERVER ─────────────
+/* ── PEMBAGIAN FLEKSIBEL 3–4 ORANG - BUKTI LEWAT PEMETAAN SERVER ─────────────
    Test ini mengunci satu janji yang gampang rusak: porsi yang dipilih di
    perangkat SATU harus menghasilkan angka yang SAMA di perangkat anggota lain.
-   Karena itu setiap kasus dijalankan dua kali — sekali dari objek domain yang
+   Karena itu setiap kasus dijalankan dua kali - sekali dari objek domain yang
    dibuat penginput, sekali dari baris database yang sudah melewati
    `toSplitColumns()` (tulis) lalu `toJointTransaction()` (baca). */
 

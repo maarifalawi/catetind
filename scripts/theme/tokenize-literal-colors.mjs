@@ -6,18 +6,18 @@
  *
  * Latar belakang: penjaga palet (`audit-palette.mjs`) hanya menolak warna yang
  * TIDAK ada di palet, jadi warna yang nilainya SUDAH ADA di palet tapi ditulis
- * sebagai hex literal (`text-[#b89191]`) tetap lolos — padahal tokennya
+ * sebagai hex literal (`text-[#b89191]`) tetap lolos - padahal tokennya
  * (`text-hud-terracotta`) sudah dipakai di tempat lain untuk warna yang sama.
  * Itulah ketidak-konsistenan yang dirapikan di sini.
  *
- * Dua transformasi (IDEMPOTENT — aman dijalankan berulang kali):
+ * Dua transformasi (IDEMPOTENT - aman dijalankan berulang kali):
  *   1. Kelas warna arbitrer `-\[#rrggbb\]` → `-{token}`.
  *      Hanya untuk hex yang sudah punya token (palet kanon / alias semantik /
  *      nilai turunan). Hex di luar tabel dibiarkan apa adanya.
  *   2. Bayangan berbasis evergreen `rgba(69,89,78,…)` → `rgba(0,0,0,…)`.
  *      Migrasi "Soil → hitam" dulu mengubah rgba(80,58,58,…) / rgba(36,26,26,…)
  *      jadi rgba(0,0,0,…) tapi MELEWATKAN bayangan evergreen. Baris yang
- *      disentuh HANYA yang memuat kata `shadow` (termasuk `drop-shadow(`) —
+ *      disentuh HANYA yang memuat kata `shadow` (termasuk `drop-shadow(`) -
  *      warna sumbu & kursor chart TIDAK ikut berubah.
  *
  * Pakai:
@@ -123,7 +123,7 @@ for (const file of files) {
 }
 
 const mode = dryRun ? 'RENCANA (dry-run)' : 'DITERAPKAN'
-console.log(`— ${mode} —`)
+console.log(`- ${mode} -`)
 console.log(`kelas hex → token : ${classHits}`)
 for (const [token, n] of Object.entries(perToken).sort((a, b) => b[1] - a[1])) {
   console.log(`   ${String(n).padStart(3)}  ${token}`)

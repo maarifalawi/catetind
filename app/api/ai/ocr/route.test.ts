@@ -2,11 +2,11 @@ import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { NextRequest } from 'next/server'
 
 /* Sejak paket 70 route AI memakai `aiCallerId()` (sesi Supabase bila ada, kalau
-   tidak identitas anonim per-jaringan) — bukan lagi `requireUser()`, karena
+   tidak identitas anonim per-jaringan) - bukan lagi `requireUser()`, karena
    Dashboard CatetInd memang bisa dipakai tanpa login.
 
    PAKET 86: yang di-mock hanya panggilan providernya (`importOriginal` +
-   override), supaya `aiUserMessage()`/`logAiFailure()` yang ASLI ikut diuji —
+   override), supaya `aiUserMessage()`/`logAiFailure()` yang ASLI ikut diuji -
    dan `visionModel` sengaja TIDAK ada lagi di mock: field `model` berhenti
    memakai nama model penyedia (kini `AI_ENGINE_ID`). */
 
@@ -35,7 +35,7 @@ function request(body: unknown): NextRequest {
 }
 
 /* Fixture harus gambar ASLI: sejak paket 87 route membaca format dari isi
-   berkas (`sniffImageMime`), bukan dari label `mimeType` — jadi `aGVsbG8=`
+   berkas (`sniffImageMime`), bukan dari label `mimeType` - jadi `aGVsbG8=`
    ("hello") bukan lagi payload yang sah. */
 const PNG_BASE64 =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='
@@ -46,7 +46,7 @@ const JPEG_BASE64 = Buffer.from([
   0x00, 0x01, 0x00, 0x00,
 ]).toString('base64')
 
-/** HEIC minimal: kotak `ftyp` + brand `heic` — format yang TIDAK didukung penyedia */
+/** HEIC minimal: kotak `ftyp` + brand `heic` - format yang TIDAK didukung penyedia */
 const HEIC_BASE64 = Buffer.from([
   0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70, 0x68, 0x65, 0x69, 0x63, 0x00, 0x00, 0x00, 0x00,
   0x6d, 0x69, 0x66, 0x31,
@@ -109,7 +109,7 @@ describe('POST /api/ai/ocr', () => {
     expect(JSON.stringify(body).toLowerCase()).not.toContain('deepseek')
   })
 
-  it('menerima data URL — prefix `data:` dibuang sebelum dikirim ke provider', async () => {
+  it('menerima data URL - prefix `data:` dibuang sebelum dikirim ke provider', async () => {
     ready()
     genImage.mockResolvedValueOnce({ ok: true, value: EXTRACTION_VALUE })
     const res = await POST(request({ image: `data:image/png;base64,${PNG_BASE64}` }))
@@ -130,7 +130,7 @@ describe('POST /api/ai/ocr', () => {
     )
   })
 
-  it('422 untuk HEIC — pesannya menyebut format + jalan keluar, provider tidak dipanggil', async () => {
+  it('422 untuk HEIC - pesannya menyebut format + jalan keluar, provider tidak dipanggil', async () => {
     ready()
     /* label klien sengaja dibuat "sah": isi berkaslah yang menentukan */
     const res = await POST(request({ image: HEIC_BASE64, mimeType: 'image/jpeg' }))

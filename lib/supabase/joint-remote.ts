@@ -18,7 +18,7 @@ import { isUuid } from './uuid'
       menerima baris sampai /joint membaca `joint_wallets`"
 
    Sebelum paket 52, halaman `/joint` berlangganan Postgres Changes dengan id
-   KANON itu — id yang tidak pernah ada di tabel `joint_wallets` (primary key-nya
+   KANON itu - id yang tidak pernah ada di tabel `joint_wallets` (primary key-nya
    uuid). Artinya langganannya tidak akan pernah menerima satu baris pun walau
    backend sudah dipasangkan. Sekarang id-nya DIBACA dari tabelnya: RLS
    `joint_wallets_member_select` (migrasi 03) yang memutuskan dompet mana yang
@@ -26,21 +26,21 @@ import { isUuid } from './uuid'
    memang ia anggotai.
 
    Satu panggilan mengembalikan tiga hal yang menentukan seluruh layar:
-     · `wallet`   — id + nama + tanggal dibuat (bukan id kanon lagi);
-     · `members`  — siapa saja anggotanya (`joint_members` + pemilik), dipakai
+     · `wallet`   - id + nama + tanggal dibuat (bukan id kanon lagi);
+     · `members`  - siapa saja anggotanya (`joint_members` + pemilik), dipakai
                     memutuskan halaman ini berwujud undangan atau kantong aktif;
-     · `rows`     — catatan yang SUDAH ada di server, dibaca dari view masker
+     · `rows`     - catatan yang SUDAH ada di server, dibaca dari view masker
                     `joint_transactions_public` supaya catatan privat orang lain
                     tidak pernah masuk ke perangkat ini dalam bentuk aslinya.
 
    `null` = tidak ada sesi/backend, tabelnya kosong, ATAU salah satu bacaan
-   gagal. Pemanggil (`lib/money/joint-store.ts`) lalu memakai jalur lokal —
+   gagal. Pemanggil (`lib/money/joint-store.ts`) lalu memakai jalur lokal -
    bukan mengosongkan layar: lebih baik menampilkan state perangkat yang jujur
    daripada layar kosong yang terlihat seperti data hilang. */
 
 export interface RemoteJointWallet {
   wallet: JointWallet
-  /** id user pemanggil — dipakai memutuskan isi catatan privat siapa yang boleh tampil */
+  /** id user pemanggil - dipakai memutuskan isi catatan privat siapa yang boleh tampil */
   viewerId: string
   /**
    * PEMILIK dompet menurut server (`owner_id`). `null`/kosong = tidak terbaca
@@ -76,7 +76,7 @@ export interface RemoteJointWallet {
 /* ── BACA SEMUA BARIS, BUKAN 200 TERBARU ──────────────────────────────────────
    Batas `limit(200)` membuat riwayat kantong bersama terpotong tanpa penjelasan:
    pengeluaran lama hilang dari layar (dan dari timbangan settle) sementara di
-   perangkat lain masih ada. Sekarang dibaca bertahap dengan batas keras — pola
+   perangkat lain masih ada. Sekarang dibaca bertahap dengan batas keras - pola
    yang sama dengan `lib/supabase/money-remote.ts`. */
 const REMOTE_PAGE_SIZE = 500
 /** batas keras: 5000 baris ≈ beberapa tahun catatan bersama */
@@ -97,7 +97,7 @@ export async function readRemoteJointWallet(): Promise<RemoteJointWallet | null>
        kelak satu akun punya lebih dari satu dompet bersama.
        PRIORITAS ANGGOTA UNDANGAN: kalau akun ini punya dompet sendiri (mis.
        sisa percobaan lama) DAN juga diundang ke dompet orang lain, yang dibuka
-       adalah dompet UNDANGAN — kalau tidak, anggota gratis yang diundang tidak
+       adalah dompet UNDANGAN - kalau tidak, anggota gratis yang diundang tidak
        pernah melihat dompet yang baru ia masuki. */
     const { data: walletRows, error: walletError } = await client
       .from('joint_wallets')
@@ -110,7 +110,7 @@ export async function readRemoteJointWallet(): Promise<RemoteJointWallet | null>
     /**
      * Pilih dompet yang paling "hidup": jumlah anggota TERBANYAK. Ini menutup
      * kasus nyata anggota undangan yang masih punya dompet lamanya sendiri
-     * (kosong, 1 anggota) — tanpa aturan ini, dompet yang baru ia masuki tidak
+     * (kosong, 1 anggota) - tanpa aturan ini, dompet yang baru ia masuki tidak
      * pernah terbuka karena dompet lamanya lebih dulu dibuat.
      * Seri → dompet yang BUKAN miliknya didahulukan (undangan), lalu yang
      * paling awal dibuat supaya hasilnya deterministik.
@@ -157,7 +157,7 @@ export async function readRemoteJointWallet(): Promise<RemoteJointWallet | null>
         .order('id', { ascending: false })
         .range(from, to)
       /* Bacaannya hanya sah kalau barisnya benar-benar bisa dibaca: kalau gagal,
-         pemanggil memakai jalur lokal — bukan menampilkan kantong "kosong" yang
+         pemanggil memakai jalur lokal - bukan menampilkan kantong "kosong" yang
          bisa disalahartikan sebagai data yang hilang. */
       if (error) return null
       const page = (data ?? []) as JointTransactionDbRow[]
@@ -224,14 +224,14 @@ async function readMemberNames(
       const id = raw.roster_user_id
       if (!id) continue
       const name = (raw.roster_nickname ?? '').trim()
-      /* pemilik sesi selalu "Kamu" — itu yang dibaca user tentang dirinya di
+      /* pemilik sesi selalu "Kamu" - itu yang dibaca user tentang dirinya di
          buku besar bersama, bukan nama panggilan yang ia isi saat daftar */
       if (id === viewerId) {
         out[id] = 'Kamu'
         continue
       }
       /* anggota lain TANPA nama panggilan: yang kedua tetap "Pasangan" (bahasa
-         lama), yang ketiga & seterusnya "Anggota N" — jangan sampai tiga orang
+         lama), yang ketiga & seterusnya "Anggota N" - jangan sampai tiga orang
          di satu layar sama-sama bernama "Pasangan". */
       others += 1
       out[id] = name || (others === 1 ? 'Pasangan' : `Anggota ${others + 1}`)
@@ -301,7 +301,7 @@ function toJointSettlement(row: JointSettlementRow): [string, JointSettlementRec
 /**
  * Baca penanda settle kantong ini.
  *
- * `null` = tabelnya TIDAK BISA DIBACA (backend lama / jaringan) — pemanggil
+ * `null` = tabelnya TIDAK BISA DIBACA (backend lama / jaringan) - pemanggil
  * mempertahankan penanda yang sudah ada di perangkat. `{}` = benar-benar belum
  * ada settle. Perbedaan ini penting: kalau kegagalan dibaca sebagai "kosong",
  * satu gangguan jaringan akan menghapus status "sudah settle" di layar.
@@ -390,7 +390,7 @@ export async function deleteRemoteJointSettlement(
 
 /* ── KANTONG BERSAMA DI SERVER (paket 100) ──────────────────────────────────
    `createJointPocket()` di store hanya menamai kantong di PERANGKAT. Akibatnya
-   `wallet.id` masih id kanon (`joint_1`) — bukan uuid — sehingga
+   `wallet.id` masih id kanon (`joint_1`) - bukan uuid - sehingga
    `catetind_create_invite` selalu menjawab "Kamu bukan anggota dompet bersama
    itu", dan kode undangan tidak pernah sampai ke tabel `invite_codes` (partner
    di perangkat lain tidak akan pernah bisa gabung).
@@ -427,7 +427,7 @@ export async function ensureJointPocketRemote(name: string): Promise<JointWallet
 /* ── JALUR TULIS KANTONG BERSAMA KE SERVER (paket 64 · Paket D) ──────────────
    Sebelumnya `/joint` hanya MEMBACA dari server; catatan baru tetap di perangkat.
    Fungsi di bawah mengirim satu baris ke `joint_transactions` dengan
-   `client_tx_id` (uuid baris itu) sebagai kunci idempotensi — constraint
+   `client_tx_id` (uuid baris itu) sebagai kunci idempotensi - constraint
    `unique (joint_wallet_id, client_tx_id)` sudah ada, jadi double-tap / retry
    tidak menggandakan catatan.
 
@@ -441,7 +441,7 @@ export async function ensureJointPocketRemote(name: string): Promise<JointWallet
  *
  * RLS `joint_members_owner_delete` mengizinkan `user_id = auth.uid()`, jadi ini
  * satu-satunya jalur "putus koneksi" yang benar-benar mengubah data. Dompet &
- * catatan pasangan TIDAK ikut terhapus — keluar dari satu kantong bukan alasan
+ * catatan pasangan TIDAK ikut terhapus - keluar dari satu kantong bukan alasan
  * menghapus data orang lain.
  *
  * `false` = tidak ada sesi/backend; pemanggil tetap membersihkan state lokal dan
@@ -525,7 +525,7 @@ export async function removeRemoteJointMember(
  * `joint_wallets` punya `on delete cascade` ke `joint_members` &
  * `joint_transactions`, jadi satu delete di sini membersihkan seluruh isi
  * dompet. RLS `joint_wallets_owner_delete` membatasi operasi ini untuk PEMILIK;
- * anggota biasa yang mencoba akan mendapat 0 baris terhapus (tanpa error) —
+ * anggota biasa yang mencoba akan mendapat 0 baris terhapus (tanpa error) -
  * karena itu pemanggil TIDAK boleh mengklaim "sudah terhapus di server" hanya
  * dari `true`. `false` = tidak ada sesi/backend, atau server menolak.
  */
@@ -594,7 +594,7 @@ export async function pushJointTransactionToServer(
       split_type: cols.split_type,
       split_percents: cols.split_percents,
       split_amounts: cols.split_amounts,
-      /* Peserta mode Bagi Rata — tanpa kolom ini, perangkat anggota lain
+      /* Peserta mode Bagi Rata - tanpa kolom ini, perangkat anggota lain
          membagi ke SEMUA orang sementara penginput membagi ke sebagian */
       split_members: cols.split_members,
       bearer_id:
@@ -626,7 +626,7 @@ export async function pushJointTransactionToServer(
  *
  * Sebelum ini `syncJointRow()` selalu INSERT; baris dengan `remoteId` lalu
  * ditolak unique constraint (`23505`) dan dianggap "berhasil", sehingga
- * perubahan pembagian hanya hidup di perangkat pengubah — persis yang membuat
+ * perubahan pembagian hanya hidup di perangkat pengubah - persis yang membuat
  * angka antar-perangkat berbeda. Kolom `user_id`/`client_tx_id` TIDAK ikut
  * diubah: penulis asli & kunci idempotensi harus tetap.
  */
@@ -681,9 +681,9 @@ export async function updateJointTransactionOnServer(
  * HAPUS satu catatan di server.
  *
  * Versi lama hanya memeriksa `error`. Di Postgres + RLS, DELETE yang ditolak
- * TIDAK menghasilkan error — hasilnya 0 baris. Akibatnya penghapusan yang
+ * TIDAK menghasilkan error - hasilnya 0 baris. Akibatnya penghapusan yang
  * ditolak dilaporkan "berhasil", barisnya hilang di perangkat ini saja, dan
- * anggota lain (atau refresh berikutnya) tetap melihat catatan yang sama —
+ * anggota lain (atau refresh berikutnya) tetap melihat catatan yang sama -
  * persis keluhan "di akun kedua transaksinya masih ada".
  *
  * Pola `.select('id')` + cek jumlah baris dipakai juga oleh

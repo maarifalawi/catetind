@@ -1,5 +1,5 @@
 /**
- * scripts/qa/snap-flow.mjs — P5.4 · Midtrans Snap INLINE (qa:snap).
+ * scripts/qa/snap-flow.mjs - P5.4 · Midtrans Snap INLINE (qa:snap).
  *
  *   · QRIS checkout memanggil `/api/payment/charge` → respons memuat token Snap.
  *   · Halaman pembayaran Midtrans tampil DI DALAM kartu yang sama
@@ -123,6 +123,6 @@ log(`\nRingkasan snap-flow: ${results.length - failed.length}/${results.length} 
 fs.writeFileSync('qa-snap-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }

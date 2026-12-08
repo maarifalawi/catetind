@@ -11,7 +11,7 @@ import {
 } from './provider'
 
 /* Provider diuji dengan `fetch` di-mock: yang diperiksa adalah PEMETAAN error,
-   retry, dan pengambilan teks — bukan jaringan sungguhan. */
+   retry, dan pengambilan teks - bukan jaringan sungguhan. */
 
 const ORIGINAL_ENV = { ...process.env }
 
@@ -244,7 +244,7 @@ describe('reasoning & jatah token (paket 101)', () => {
       expect(res.error.message).toContain('reasoning_tokens=690')
       expect(res.error.message).toContain('finish_reason=length')
     }
-    /* satu percobaan ulang (paket 101) — bukan dua kegagalan yang tak terjelaskan */
+    /* satu percobaan ulang (paket 101) - bukan dua kegagalan yang tak terjelaskan */
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 })
@@ -267,7 +267,7 @@ describe('aiUserMessage & logAiFailure (paket 86)', () => {
   /* Pesan penyedia tidak lagi diteruskan ke klien (lihat catatan di provider.ts).
      Dua sisi dari keputusan itu dikunci di sini: yang keluar ke klien harus
      kalimat kanon tanpa nama vendor, dan kenyataan aslinya tetap tercatat di log
-     server — kalau tidak, penutupan kebocoran ini berubah jadi kehilangan
+     server - kalau tidak, penutupan kebocoran ini berubah jadi kehilangan
      informasi bagi operator. */
 
   const KINDS: AiErrorKind[] = ['no-key', 'timeout', 'rate-limit', 'provider', 'empty', 'parse']

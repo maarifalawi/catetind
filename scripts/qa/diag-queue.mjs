@@ -1,5 +1,5 @@
 /**
- * scripts/qa/diag-queue.mjs — mengapa baris tertinggal di antrean?
+ * scripts/qa/diag-queue.mjs - mengapa baris tertinggal di antrean?
  * Meniru timing crud.mjs (2,5 s), mencatat setiap request `ledger_rows` dan
  * snapshot IndexedDB yang benar-benar tersimpan setelah Dashboard dibuka.
  */
@@ -104,7 +104,7 @@ try {
   const rows = await rest(session.access_token, 'ledger_rows?select=id,amount,wallet_id,client_tx_id')
   log(`  server rows (token harness): ${JSON.stringify(rows.data)}`)
 
-  /* Identitas yang dipakai browser vs harness — kalau berbeda, barisnya memang
+  /* Identitas yang dipakai browser vs harness - kalau berbeda, barisnya memang
      tertulis, hanya bukan di akun yang sedang diperiksa. */
   const browserSession = await page.evaluate(async () => {
     const mod = await import('/_next/static/chunks/_.js').catch(() => null)

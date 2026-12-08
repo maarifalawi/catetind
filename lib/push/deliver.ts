@@ -2,7 +2,7 @@
    Kenapa tidak `for … await` satu per satu: fungsi serverless Vercel dipotong
    setelah 10–15 detik (60 detik untuk paket berbayar). Mengirim 200 notifikasi
    berurutan (~200–400 ms per kiriman ke layanan push browser) menghabiskan
-   40–80 detik, jadi sebagian besar user TIDAK PERNAH menerima pengingatnya —
+   40–80 detik, jadi sebagian besar user TIDAK PERNAH menerima pengingatnya -
    dan cron terlihat "sukses" karena tidak ada yang melempar galat.
 
    Kenapa tidak `Promise.all` untuk semua sekaligus: ratusan handshake TLS
@@ -12,7 +12,7 @@
    aman.
 
    Modul ini juga pemilik dua aturan yang tidak boleh tersebar:
-     1. `safeInternalUrl()` — `url` notifikasi hanya boleh path internal;
+     1. `safeInternalUrl()` - `url` notifikasi hanya boleh path internal;
      2. pembersihan langganan mati: status 404/410 (izin dicabut / browser
         dihapus) → perangkat dicabut dari database, bukan dicoba lagi selamanya.
 
@@ -24,9 +24,9 @@
 /** satu kiriman: satu pesan ke satu perangkat */
 export interface OutboundPush {
   userId: string
-  /** endpoint push browser — kunci `push_subscriptions` */
+  /** endpoint push browser - kunci `push_subscriptions` */
   endpoint: string
-  /** `bills` | `daily` | `weekly` — ikut ke payload untuk analitik/UX */
+  /** `bills` | `daily` | `weekly` - ikut ke payload untuk analitik/UX */
   kind: string
   title: string
   body: string
@@ -56,7 +56,7 @@ export interface DeliveryReport {
   removedEndpoints: string[]
   /** user yang minimal satu perangkatnya menerima pesan (untuk stempel harian) */
   sentUserIds: string[]
-  /** kegagalan selain 404/410 — dilaporkan, bukan ditelan */
+  /** kegagalan selain 404/410 - dilaporkan, bukan ditelan */
   failures: { endpoint: string; statusCode: number | null }[]
 }
 
@@ -77,7 +77,7 @@ function truncate(value: string, max: number): string {
  * Hanya path internal yang boleh menjadi tujuan notifikasi.
  *
  * `//evil.example` juga bukan path internal (browser membacanya sebagai
- * protokol-relative URL), jadi diperiksa eksplisit — aturan yang sama dipakai
+ * protokol-relative URL), jadi diperiksa eksplisit - aturan yang sama dipakai
  * `/api/push/send` dan `public/sw.js`.
  */
 export function safeInternalUrl(raw: unknown): string {
@@ -85,7 +85,7 @@ export function safeInternalUrl(raw: unknown): string {
   return raw.startsWith('/') && !raw.startsWith('//') ? raw : '/'
 }
 
-/** payload yang dibaca `public/sw.js` — satu bentuk untuk semua jenis pesan */
+/** payload yang dibaca `public/sw.js` - satu bentuk untuk semua jenis pesan */
 export function pushPayload(push: OutboundPush): string {
   return JSON.stringify({
     title: truncate(push.title, MAX_TITLE_LENGTH),

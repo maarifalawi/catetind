@@ -19,7 +19,7 @@ import {
      paragraf         18/27, max 620
      grup             "Baru / Peningkatan / Perbaikan" bertumpuk, bukan 3 kolom
 
-   Warna memakai token CatetInd (`sage` untuk latar, `forest` untuk teks) —
+   Warna memakai token CatetInd (`sage` untuk latar, `forest` untuk teks) -
    bukan hex baru. Tanpa `'use client'`: seluruh isi statis & tanpa JS. */
 
 export function LandingChangelogLp() {
@@ -71,7 +71,7 @@ function ChangelogEntryBlock({ entry, latest }: { entry: ChangelogEntry; latest:
       id={entry.id}
       className="scroll-mt-28 landing:scroll-mt-32 landing:grid landing:grid-cols-[333px_minmax(0,1fr)] landing:gap-20"
     >
-      {/* kolom kiri — STATIS (tidak sticky): versi ikut tergulir bersama kartu */}
+      {/* kolom kiri - STATIS (tidak sticky): versi ikut tergulir bersama kartu */}
       <div className="flex items-center justify-between gap-3 border-b border-soil/10 pb-3.5 landing:mt-[58px] landing:self-start">
         <time dateTime={entry.dateIso} className="text-[14px] leading-[21px] text-forest-muted">
           {entry.dateHuman}

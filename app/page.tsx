@@ -33,7 +33,7 @@ export const revalidate = 3600
 
    `next/dynamic` di Server Component tetap **di-SSR** (HTML lengkap untuk
    mesin pencari & tanpa layout shift), tetapi chunk JS-nya tidak lagi ikut ke
-   bundel awal — jadi framer-motion (±50 KB gzip) keluar dari jalur kritis dan
+   bundel awal - jadi framer-motion (±50 KB gzip) keluar dari jalur kritis dan
    TBT turun. Ini yang membuat skrip awal landing hanya berisi navbar + hero. */
 const LandingPainCalculator = dynamic(() =>
   import('@/components/landing/pain-calculator').then((m) => m.LandingPainCalculator),
@@ -79,18 +79,18 @@ export const metadata: Metadata = {
 /* ── JSON-LD (structured data) ───────────────────────────────────────────────
    DUA blok, hanya untuk halaman `/`:
 
-     1. `LANDING_SITE_ENTITY` — Organization + WebSite. Inilah yang memberi tahu
+     1. `LANDING_SITE_ENTITY` - Organization + WebSite. Inilah yang memberi tahu
         Google bahwa situs ini milik merek "CatetInd", termasuk ejaan alternatif
         (Catetind, Catet Ind, Catet Indonesia) dan akun Instagram resminya.
-        Tanpa blok ini, pencarian "catetind" hanya menemukan akun sosial —
+        Tanpa blok ini, pencarian "catetind" hanya menemukan akun sosial -
         bukan situsnya.
-     2. `LANDING_SOFTWARE_APP` — SoftwareApplication: produk, fitur, dan harga
+     2. `LANDING_SOFTWARE_APP` - SoftwareApplication: produk, fitur, dan harga
         (harga dibaca dari `PLANS`, bukan ditulis tangan).
 
    Kenapa `<script>` dan bukan komponen React biasa: mesin pencari membaca
    JSON mentah dari `<script type="application/ld+json">`, dan React hanya
    mengizinkannya lewat `dangerouslySetInnerHTML`. Aman karena isinya objek
-   konstanta dari repo — bukan input pengguna. `<` tetap di-escape menjadi
+   konstanta dari repo - bukan input pengguna. `<` tetap di-escape menjadi
    `\u003c` supaya mustahil ada teks yang menutup tag lebih awal.
 
    TIDAK ADA `aggregateRating`: rating bintang hanya boleh dipasang kalau
@@ -126,7 +126,7 @@ export default function LandingPage() {
       <LandingPricingLp />
       <LandingSectionDivider marker={LANDING_SECTION_MARKERS.faq} />
       <LandingFaqLp />
-      {/* notifikasi pembelian bergiliran (kanan/kiri bawah) — hanya di landing.
+      {/* notifikasi pembelian bergiliran (kanan/kiri bawah) - hanya di landing.
           Dimuat SETELAH interaksi pertama / 6 detik idle: dekoratif, jadi tidak
           boleh ikut jalur kritis (lihat purchase-toasts-lazy.tsx). */}
       <LandingPurchaseToastsLazy />

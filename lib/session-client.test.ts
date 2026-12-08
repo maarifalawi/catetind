@@ -13,7 +13,7 @@ import {
 
      · nama dirapikan dulu (spasi ganda & spasi tepi dibuang);
      · nama kosong / kepanjangan DITOLAK sebelum request apa pun;
-     · tanpa backend (build demo/test) ia berkata jujur "belum bisa disimpan" —
+     · tanpa backend (build demo/test) ia berkata jujur "belum bisa disimpan" -
        bukan mengaku berhasil seperti perilaku lama.
 
    Penulisan ke Supabase Auth + `profiles` sendiri tidak diuji di sini karena

@@ -14,10 +14,10 @@ import { INSIGHT_CARD_COPY, type HistoryInsight } from '@/lib/data/history'
 
 /* ── AI Insight Cards (Riwayat & Insight) ────────────────────────────────────
    Deret horizontal yang bisa di-snap. HANYA insight yang angkanya BENAR-BENAR
-   bisa dihitung dari catatan user yang dirender (kanon PRD 2A.5 — "jangan
+   bisa dihitung dari catatan user yang dirender (kanon PRD 2A.5 - "jangan
    pernah kasih false insight").
 
-   PAKET 59 · 59.1 — pergeseran tanggung jawabnya penting:
+   PAKET 59 · 59.1 - pergeseran tanggung jawabnya penting:
 
      · komponen ini TIDAK LAGI menyimpan kalimat insight, angka keras
        ("naik 40%", "22%", "45%"), maupun ambangnya. Semua itu pindah ke
@@ -25,7 +25,7 @@ import { INSIGHT_CARD_COPY, type HistoryInsight } from '@/lib/data/history'
      · yang tersisa di sini murni tampilan: ikon per jenis insight, warna tone,
        dan tata letaknya;
      · karena angka di `copy` datang dari data user, tidak ada lagi kartu yang
-       bisa berbohong walau datanya berubah — kalau tidak bisa dihitung, kartunya
+       bisa berbohong walau datanya berubah - kalau tidak bisa dihitung, kartunya
        tidak ada (dan panelnya menampilkan kalimat nurturing dari data). */
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -38,7 +38,7 @@ const TONES: Record<Tone, { tile: string; eyebrow: string }> = {
   neutral: { tile: 'bg-sage/70 text-forest', eyebrow: 'text-forest-soft' },
 }
 
-/** ikon per jenis insight — bagian dari penyajian, jadi tinggal di sini */
+/** ikon per jenis insight - bagian dari penyajian, jadi tinggal di sini */
 const INSIGHT_ICONS: Record<HistoryInsight['id'], LucideIcon> = {
   'spending-spike': Coffee,
   'savings-rate': PiggyBank,
@@ -63,7 +63,7 @@ export function InsightCards({ insights }: { insights: HistoryInsight[] }) {
 
   /* belum ada satu pun insight yang lolos ambang → kartu nurturing, bukan klaim.
      Tanpa `justify-center` (dulu isinya mengambang di tengah kartu tinggi dan
-     menyisakan celah kosong di atas-bawah) — sekarang menempel di atas. */
+     menyisakan celah kosong di atas-bawah) - sekarang menempel di atas. */
   if (insights.length === 0) {
     return (
       <section className="flex h-full flex-col rounded-[2rem] bg-cream p-5 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] ring-1 ring-soil/12 sm:p-6">
@@ -76,7 +76,7 @@ export function InsightCards({ insights }: { insights: HistoryInsight[] }) {
     <section className="flex h-full flex-col rounded-[2rem] bg-cream p-5 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] ring-1 ring-soil/12 sm:p-6">
       {header}
 
-      {/* daftar VERTIKAL padat — satu insight satu blok. Dulu deret gulir
+      {/* daftar VERTIKAL padat - satu insight satu blok. Dulu deret gulir
           horizontal: dengan 1–3 insight, sisanya jadi ruang kosong di kanan. */}
       <div className="mt-4 flex flex-1 flex-col gap-2.5">
         {insights.map((card, i) => (
@@ -119,7 +119,7 @@ function InsightCardItem({
         >
           {card.eyebrow}
         </span>
-        {/* tiap aksi WAJIB punya tujuan (Link) — cabang tombol callback yang
+        {/* tiap aksi WAJIB punya tujuan (Link) - cabang tombol callback yang
             bisa jatuh ke toast "segera tersedia" sudah dicabut (prompt 24) */}
         {card.actions.map((action, i) => (
           <Link

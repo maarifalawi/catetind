@@ -16,7 +16,7 @@ export const ADMIN_COLUMNS = {
   /** nama panggilan terbaru; identitas utama tetap dari `auth.users` */
   profiles: 'user_id,nickname',
   wallets: 'user_id',
-  /** HANYA penanda AI — tanpa nominal, kategori, atau catatan transaksi */
+  /** HANYA penanda AI - tanpa nominal, kategori, atau catatan transaksi */
   ledgerRows: 'user_id,ai_generated',
   bills: 'user_id',
   goals: 'user_id',

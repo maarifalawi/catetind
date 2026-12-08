@@ -1,4 +1,4 @@
-/* ── KONEKSI (ONLINE/OFFLINE) — satu sumber untuk banner & antrean (paket 42) ─
+/* ── KONEKSI (ONLINE/OFFLINE) - satu sumber untuk banner & antrean (paket 42) ─
    Sebelum paket ini repo NOL memakai `navigator.onLine`: app tidak pernah tahu
    dirinya sedang offline, jadi tidak ada banner, tidak ada antrean, dan tidak
    ada tanda "catatan ini belum beres". Modul ini yang menjawab pertanyaan itu,
@@ -8,7 +8,7 @@
        tanpa mengimpor React;
      · banner offline cuma membaca satu nilai, bukan membaca browser sendiri;
      · jalur ini bisa diuji: `setOnlineOverride(false)` membuat test bisa
-       mensimulasikan "sedang offline" secara deterministik — `navigator` tidak
+       mensimulasikan "sedang offline" secara deterministik - `navigator` tidak
        ada di lingkungan test.
 
    Batas jujurnya (ditulis di banner juga): tanpa backend, "online" hanya berarti
@@ -41,7 +41,7 @@ export function readOnline(): boolean {
 
 /**
  * Paksa status koneksi (test & review desain). `null` mengembalikan kendali ke
- * browser. Di produksi fungsi ini tidak dipanggil siapa pun — ia ada supaya
+ * browser. Di produksi fungsi ini tidak dipanggil siapa pun - ia ada supaya
  * jalur offline bisa dibuktikan dengan test, bukan cuma diklaim.
  */
 export function setOnlineOverride(value: boolean | null): void {

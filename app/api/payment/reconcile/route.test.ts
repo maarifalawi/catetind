@@ -15,7 +15,7 @@ import { reconcileCallerPurchases } from '@/lib/subscription/reconcile'
 
 /* ── /api/payment/reconcile (paket 99) ───────────────────────────────────────
    Yang dikunci:
-     · identitas dari sesi (401) — body tidak pernah menentukan pemilik order;
+     · identitas dari sesi (401) - body tidak pernah menentukan pemilik order;
      · `order_id` hanya mempersempit pencarian, bukan bukti kepemilikan;
      · balasannya bentuk `/api/subscription` + ringkasan rekonsiliasi, dibaca
        SETELAH pemenuhan;

@@ -5,7 +5,7 @@ import { SegmentErrorScreen } from '@/components/catetind/segment-error-screen'
 
 /**
  * Error boundary area UANG: `/wealth` (Kekayaan, hutang/piutang, Net Worth).
- * Satu bagian gagal dihitung tidak boleh mematikan seluruh app — dan user tetap
+ * Satu bagian gagal dihitung tidak boleh mematikan seluruh app - dan user tetap
  * bisa mengunduh angkanya sebagai berkas (paket 43 · audit Stage 6 #3).
  */
 export default function WealthError({

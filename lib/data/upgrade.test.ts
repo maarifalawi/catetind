@@ -42,32 +42,32 @@ describe('nextTier() / upgradeTargets()', () => {
 
 describe('upgradeAmount()', () => {
   it('selisih lifetime, bukan harga penuh', () => {
-    /* Harga uji: Waras Rp2 - Catet Aja Rp1 = Rp1 */
-    expect(upgradeAmount(WARAS, 'catet-aja', true)).toBe(1)
-    expect(upgradeAmount(SULTAN, 'waras', true)).toBe(1)
-    expect(upgradeAmount(SULTAN, 'catet-aja', true)).toBe(2)
+    /* Waras 99.000 − Catet Aja 79.000 = 20.000 */
+    expect(upgradeAmount(WARAS, 'catet-aja', true)).toBe(20_000)
+    expect(upgradeAmount(SULTAN, 'waras', true)).toBe(100_000)
+    expect(upgradeAmount(SULTAN, 'catet-aja', true)).toBe(120_000)
   })
 
   it('dari paket monthly → harga lifetime penuh', () => {
-    expect(upgradeAmount(WARAS, 'catet-aja', false)).toBe(2)
+    expect(upgradeAmount(WARAS, 'catet-aja', false)).toBe(99_000)
   })
 })
 
-describe('capabilityUpgradeOffer() — teks CTA & tautan dari satu sumber', () => {
+describe('capabilityUpgradeOffer() - teks CTA & tautan dari satu sumber', () => {
   it('paket pembuka + selisih + tautan lifetime', () => {
     const offer = capabilityUpgradeOffer('ai-chat', 'catet-aja', true)
     expect(offer.target.id).toBe('waras')
-    expect(offer.amount).toBe(1)
+    expect(offer.amount).toBe(20_000)
     expect(offer.href).toBe('/checkout/bayar?plan=waras&period=lifetime&upgrade=1&dari=catet-aja')
   })
 
   it('kemampuan yang hanya ada di Sultan menunjuk selisih yang benar', () => {
-    expect(capabilityUpgradeOffer('ai-unlimited', 'waras', true).amount).toBe(1)
-    expect(capabilityUpgradeOffer('priority-support', 'catet-aja', true).amount).toBe(2)
+    expect(capabilityUpgradeOffer('ai-unlimited', 'waras', true).amount).toBe(100_000)
+    expect(capabilityUpgradeOffer('priority-support', 'catet-aja', true).amount).toBe(120_000)
   })
 
   it('belum punya paket → harga penuh paket pembukanya', () => {
-    expect(capabilityUpgradeOffer('ai-chat', null).amount).toBe(2)
+    expect(capabilityUpgradeOffer('ai-chat', null).amount).toBe(99_000)
   })
 })
 
@@ -82,9 +82,9 @@ describe('upgradeBannerCopy()', () => {
     const copy = upgradeBannerCopy('catet-aja', formatIDR, true)
     expect(copy?.title).toBe('Buka Semua Fitur Paket Waras')
     /* judul & keterangan adalah DUA blok terpisah, bukan satu kalimat inline */
-    expect(copy?.title).not.toContain(formatIDR(1))
+    expect(copy?.title).not.toContain(formatIDR(20_000))
     expect(copy?.body).toContain('Minca')
-    expect(copy?.body).toContain(formatIDR(1))
+    expect(copy?.body).toContain(formatIDR(20_000))
     /* sudah lifetime → nominalnya SELISIH, jadi "cukup tambah" itu benar */
     expect(copy?.body).toContain('Cukup tambah')
     expect(copy?.body).not.toContain('{')
@@ -99,7 +99,7 @@ describe('upgradeBannerCopy()', () => {
 
   it('dari paket 30 hari lama → yang ditulis HARGA PENUH, bukan "cukup tambah"', () => {
     const copy = upgradeBannerCopy('catet-aja', formatIDR, false)
-    expect(copy?.body).toContain(formatIDR(2))
+    expect(copy?.body).toContain(formatIDR(99_000))
     expect(copy?.body).toContain('Harga akses selamanya')
     expect(copy?.body).not.toContain('Cukup tambah')
   })

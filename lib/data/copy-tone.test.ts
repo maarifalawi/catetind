@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 
 /* ── PENJAGA NADA COPY (P1.2) ────────────────────────────────────────────────
    Tujuh area copy yang diminta pemilik produk harus:
-     · menyapa pembaca dengan "kamu" — bukan "lo"/"lu"/"Anda";
-     · menyebut Minca dengan "aku" — bukan "gue";
+     · menyapa pembaca dengan "kamu" - bukan "lo"/"lu"/"Anda";
+     · menyebut Minca dengan "aku" - bukan "gue";
      · bebas kata menghakimi ("nge-judge"/"di-judge");
      · nol "harus/wajib" di teks yang dibaca user.
 

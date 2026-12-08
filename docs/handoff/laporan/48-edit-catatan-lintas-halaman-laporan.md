@@ -1,15 +1,15 @@
-# Laporan 48 — Edit Catatan Berlaku di SEMUA Halaman (bukan hanya di `/history`)
+# Laporan 48 - Edit Catatan Berlaku di SEMUA Halaman (bukan hanya di `/history`)
 
 **Status:** selesai diimplementasikan & divalidasi · **Paket:** temuan B laporan 46 · **Fase 13**
 
 > Ringkas: "Edit" berhenti jadi urusan SATU halaman. Sebelumnya hasil edit hidup di
 > `useState(editedTxs)` milik `/history` (dan salinan serupa di `/wallet/[id]`), jadi nilai baru
-> hanya terlihat di halaman yang mengeditnya — Home, detail dompet, dan grafik "Arus Uang"
+> hanya terlihat di halaman yang mengeditnya - Home, detail dompet, dan grafik "Arus Uang"
 > tetap menampilkan angka lama, lalu setelah refresh edit itu hilang sama sekali.
 > Sekarang edit menempuh **jalur yang sama dengan hapus & catat**: satu pintu tulis
 > (`editRow()` di `lib/money/store.ts`), satu state, dan satu penerap untuk semua daftar
 > (`applyRowOverride()`). Baris store benar-benar diperbarui di barisnya (saldo ikut bergerak,
-> server menerima `PATCH`), sedangkan baris mock disimpan sebagai `rowOverrides` — konstanta
+> server menerima `PATCH`), sedangkan baris mock disimpan sebagai `rowOverrides` - konstanta
 > `lib/data/*` tidak pernah disunting.
 
 ---
@@ -18,12 +18,12 @@
 
 | # | Gejala | Status | Bukti |
 |---|---|---|---|
-| 1 | `history-screen.tsx` menyimpan hasil edit di state halaman (`editedTxs`) | ✅ FIXED | §4 — `editedTxs` **dihapus**; `handleSaveEdit()` memanggil `editRow()` |
-| 2 | Home (`recent-transactions-card`) menampilkan angka lama setelah edit | ✅ FIXED | §3 — baris seed & catatan sesi melewati `applyRowOverride()`; strip "Bulan ini" ikut |
-| 3 | `/wallet/[id]` menampilkan angka lama + punya salinan `editedTxs` sendiri | ✅ FIXED | §4 — salinan dihapus, daftar & ringkasan 30 hari membaca store |
-| 4 | Grafik "Arus Uang" (`cash-flow-card`) tidak pernah melihat edit | ✅ FIXED | §3 — himpunan baris yang sama, dengan override |
-| 5 | Edit hilang setelah refresh (tidak ada tulisan ke store/penyimpanan) | ✅ FIXED | §2 — `rowOverrides` ikut ditulis ke IndexedDB & digabung saat hidrasi |
-| 6 | Baris store yang diedit tidak pernah sampai ke server | ✅ FIXED | §2 — `updateRemoteRow()` (`PATCH` pada `id`), bukan `insert` yang dijawab 23505 |
+| 1 | `history-screen.tsx` menyimpan hasil edit di state halaman (`editedTxs`) | ✅ FIXED | §4 - `editedTxs` **dihapus**; `handleSaveEdit()` memanggil `editRow()` |
+| 2 | Home (`recent-transactions-card`) menampilkan angka lama setelah edit | ✅ FIXED | §3 - baris seed & catatan sesi melewati `applyRowOverride()`; strip "Bulan ini" ikut |
+| 3 | `/wallet/[id]` menampilkan angka lama + punya salinan `editedTxs` sendiri | ✅ FIXED | §4 - salinan dihapus, daftar & ringkasan 30 hari membaca store |
+| 4 | Grafik "Arus Uang" (`cash-flow-card`) tidak pernah melihat edit | ✅ FIXED | §3 - himpunan baris yang sama, dengan override |
+| 5 | Edit hilang setelah refresh (tidak ada tulisan ke store/penyimpanan) | ✅ FIXED | §2 - `rowOverrides` ikut ditulis ke IndexedDB & digabung saat hidrasi |
+| 6 | Baris store yang diedit tidak pernah sampai ke server | ✅ FIXED | §2 - `updateRemoteRow()` (`PATCH` pada `id`), bukan `insert` yang dijawab 23505 |
 
 Dampak yang tadinya bisa dibuktikan (dan sekarang tidak lagi): mengubah nominal "Kopi Kenangan"
 di Riwayat → Home, `/wallet/<id>`, dan grafik tetap menampilkan angka lama; setelah refresh edit
@@ -35,7 +35,7 @@ itu malah hilang. Satu tindakan, dua cerita (PRD 244).
 
 ### Bentuk state & yang ditulis ke IndexedDB
 
-`MoneySnapshot.rowOverrides: Readonly<Record<string, RowPatch>>` (baru) — kunci = `tombstoneKey(id)`,
+`MoneySnapshot.rowOverrides: Readonly<Record<string, RowPatch>>` (baru) - kunci = `tombstoneKey(id)`,
 persis pola `removedIds`, sehingga id `9001` (Riwayat) dan `session-9001` (Home) menunjuk baris yang sama.
 `PersistedMoney.rowOverrides` ditulis oleh `commit()` dan dibaca `mergeMoneySnapshot()` /
 `mergeWithRemote()` (union; tulisan sesi ini menang kalau kuncinya sama).
@@ -56,7 +56,7 @@ Contoh isi record `money` di IndexedDB (`saveMoneyState`) setelah satu edit:
 }
 ```
 
-`purgeMoneyStore()` (hapus akun) kini menulis `rowOverrides: {}` — bukan hanya di memory, tapi juga di
+`purgeMoneyStore()` (hapus akun) kini menulis `rowOverrides: {}` - bukan hanya di memory, tapi juga di
 state tersimpan, supaya tidak ada satu pun jejak "data contoh" yang hidup kembali.
 
 ### API baru
@@ -76,12 +76,12 @@ state tersimpan, supaya tidak ada satu pun jejak "data contoh" yang hidup kembal
 3. **Baris STORE (`session-*`)** → barisnya diperbarui (`note`, `amount`, `type`, `category`,
    `dateISO`, `walletId`+`walletName`), lalu `commit()` (yang menjalankan `assertSnapshot()`) dan
    `updateRemoteRow()` (Supabase `PATCH` by `id`; RLS `ledger_rows_owner_update` yang menjaga).
-   Saldo tidak dihitung ulang di mana pun — store selalu menurunkannya dari `opening + Σ baris`.
+   Saldo tidak dihitung ulang di mana pun - store selalu menurunkannya dari `opening + Σ baris`.
 4. **Baris MOCK (konstanta `lib/data/*`)** → patch disimpan di `rowOverrides`; konstanta demo TIDAK
    disunting. Katalognya dibaca dari tiga konstanta yang memang tampil di daftar: `HISTORY_TRANSACTIONS`
    (Riwayat), `HOME_MONEY_ROWS` (Home + grafik arus uang), `WALLET_DETAIL_TRANSACTIONS` (`/wallet/[id]`).
 5. **Urutan yang berlaku rata:** hapus (tombstone) **>** edit (`rowOverrides`) **>** baris aslinya.
-   Urutan itu ditulis di SATU tempat — `recordedTransactions()` — supaya tidak ada daftar kedua yang
+   Urutan itu ditulis di SATU tempat - `recordedTransactions()` - supaya tidak ada daftar kedua yang
    lupa menerapkannya.
 
 
@@ -92,7 +92,7 @@ state tersimpan, supaya tidak ada satu pun jejak "data contoh" yang hidup kembal
 ### 3.1 Dompet yang belum ada di ledger → "belum terhubung", bukan penolakan membisu
 
 Prompt paket ini menyebut `dompet tidak dikenal` sebagai input tidak sah. Aturan itu **ditegakkan di
-lapis id** (`walletId` yang tidak ada di ledger ⇒ patch ditolak, tidak ada tulisan) — tapi untuk
+lapis id** (`walletId` yang tidak ada di ledger ⇒ patch ditolak, tidak ada tulisan) - tapi untuk
 NAMA dompet yang datang dari sheet Edit, aturannya dibuat sama dengan `postTransaction`:
 nama dompet yang belum jadi dompet di ledger membuat barisnya `walletId: ''` ("belum terhubung"),
 bukan menebak dompet terdekat **dan bukan pula menolak seluruh edit secara diam-diam**.
@@ -101,7 +101,7 @@ Alasannya konkret dan bisa dijangkau di demo ini: `TRANSACTION_WALLET_OPTIONS` b
 sementara ledger hanya punya `bca`/`gopay`/`tunai`. Tiga baris mock Riwayat memakai OVO
 (`HISTORY_TRANSACTIONS` id 5, 11, 12) dan user bisa mencatat catatan baru dengan OVO. Kalau nama
 dompet asing menolak seluruh patch, maka "ubah nominal Kopi Kenangan" akan **gagal tanpa suara**
-(sheet tertutup, tanpa toast) — dan itu kelas bug "tombol yang diam-diam tidak bekerja" yang sudah
+(sheet tertutup, tanpa toast) - dan itu kelas bug "tombol yang diam-diam tidak bekerja" yang sudah
 dihapus paket 33. Dengan aturan ini hasilnya konsisten dengan catatan baru ber-OVO: barisnya tampil
 jujur sebagai OVO dan tidak menggerakkan saldo dompet mana pun (uangnya keluar dari dompet asalnya,
 karena barisnya memang tidak lagi milik dompet itu).
@@ -110,7 +110,7 @@ karena barisnya memang tidak lagi milik dompet itu).
 
 Baris `balance_adjustment` (koreksi saldo) dan `change` (kembalian) nominalnya BERTANDA, sementara
 sheet menampilkannya sebagai pengeluaran/pemasukan biasa. Kalau user hanya mengubah nominal, jenis
-aslinya dipertahankan (tanda ikut) — jadi "Pengeluaran Tak Tercatat 50.000" yang diubah jadi 20.000
+aslinya dipertahankan (tanda ikut) - jadi "Pengeluaran Tak Tercatat 50.000" yang diubah jadi 20.000
 tetap tercatat sebagai selisih −20.000, bukan berubah jadi pengeluaran biasa. Jenis barunya hanya
 dipakai kalau user benar-benar mengganti tipe di sheet.
 
@@ -120,12 +120,12 @@ Ledger menolak `expense` yang masih membawa `counterWalletId` (invarian "jenis i
 dompet lawan"), dan membiarkannya berarti dompet tujuan tetap menerima uang dari baris yang sudah
 bukan transfer lagi. Jadi: jenis berubah dari `transfer` → `expense` **melepas** dompet lawannya.
 Sebaliknya, kalau dompet SUMBER dipilih sama dengan dompet lawan (uangnya jadi tidak pindah ke
-mana-mana), patch ditolak seluruhnya (`null`) — bukan ditulis setengah jalan.
+mana-mana), patch ditolak seluruhnya (`null`) - bukan ditulis setengah jalan.
 
 ### 3.4 Edit baris store dikirim ke server lewat `updateRemoteRow()`, bukan `pushRowToServer()`
 
 `pushRowToServer()` adalah INSERT, sedangkan `ledger_rows` punya `unique (user_id, client_tx_id)`:
-baris yang diedit sudah ada di sana, jadi jawabannya `23505` — kode yang justru diterjemahkan sebagai
+baris yang diedit sudah ada di sana, jadi jawabannya `23505` - kode yang justru diterjemahkan sebagai
 "sudah tersimpan", padahal isinya masih versi lama. Karena itu ditambahkan satu fungsi di adapter
 Supabase yang sudah ada (`lib/supabase/money-remote.ts`) memakai `update` pada `id` baris
 (`primary key (user_id, id)`; RLS `ledger_rows_owner_update` yang menjaga). Tidak ada jalur tulis
@@ -135,19 +135,19 @@ kedua: halamannya tetap cuma memanggil `editRow()`.
 
 Katalog `lib/analytics.ts` adalah daftar TERTUTUP enam event yang dikunci audit
 (`analytics.test.ts`: *"mendaftarkan tepat enam event kritikal yang diminta audit"*). Menambah
-`transaction_updated` berarti mengubah keputusan audit itu — di luar lingkup paket ini, dan
+`transaction_updated` berarti mengubah keputusan audit itu - di luar lingkup paket ini, dan
 dilaporkan di sini sebagai pilihan sadar (bukan kelalaian).
 
 ### 3.6 Baris mock hanya punya NAMA dompet
 
 Baris mock tidak punya baris ledger, jadi `walletId` di patch diterjemahkan ke nama dompetnya
-(`walletNameOf()`), dan `applyRowOverride()` hanya menimpa field yang memang DIMILIKI barisnya —
+(`walletNameOf()`), dan `applyRowOverride()` hanya menimpa field yang memang DIMILIKI barisnya -
 baris Home tidak punya `wallet`, baris Riwayat tidak punya `title`. Satu fungsi penerap cukup untuk
 dua bentuk baris, tanpa field karangan.
 
 ### 3.7 Toast hanya saat penulisan berhasil
 
-`handleSaveEdit()` selalu menutup sheet, tapi toast `UPDATE_TRANSACTION_TOAST` (copy lama — tidak ada
+`handleSaveEdit()` selalu menutup sheet, tapi toast `UPDATE_TRANSACTION_TOAST` (copy lama - tidak ada
 string baru di JSX) hanya berbunyi kalau `editRow()` mengembalikan baris. Input tidak sah atau baris
 yang sudah dihapus → halaman tidak mengklaim "tersimpan".
 
@@ -171,7 +171,7 @@ membaca nilai baru, jadi barisnya berpindah halaman tanpa kode tambahan.
 
 ---
 
-## 5. Test murni (tanpa browser) — `pnpm test`
+## 5. Test murni (tanpa browser) - `pnpm test`
 
 Seluruhnya di `lib/money/store.test.ts` (10 kasus baru dalam satu `describe` "edit catatan = satu
 pintu tulis lintas halaman (paket 48)") + 1 kasus di `lib/money/store-remote-merge.test.ts`:
@@ -201,7 +201,7 @@ diperbarui secara eksplisit: `lib/account.test.ts` (isi penyimpanan setelah hapu
 ```bash
 pnpm theme:audit
 > node scripts/theme/audit-palette.mjs
-✓ palet bersih — 321 file diperiksa, tidak ada warna di luar palet.
+✓ palet bersih - 321 file diperiksa, tidak ada warna di luar palet.
 
 pnpm exec tsc --noEmit
 exit=0                                   # tidak ada satu pun error TypeScript
@@ -221,17 +221,17 @@ Smoke test produksi (`next start`, server dimatikan lagi setelahnya):
 
 | Route | Status | Catatan |
 |---|---|---|
-| `/` | 200 | 201.346 byte HTML — kartu Home dirender dari seed (tanpa override di kunjungan pertama, sesuai harapan) |
+| `/` | 200 | 201.346 byte HTML - kartu Home dirender dari seed (tanpa override di kunjungan pertama, sesuai harapan) |
 | `/history` | 200 | 189.358 byte; "Ayam Geprek Bu Rini", "Kopi Kenangan Oat Latte", "Rp 25.000", "Rp 32.000" ada di HTML |
 | `/wallet/bca` | 200 | 111.164 byte |
 | `/wallet/gopay` | 200 | 93.896 byte |
 
-Log server bersih (hanya banner Next 16.3.3 + "Ready in 179ms") — tidak ada error runtime di keempat
+Log server bersih (hanya banner Next 16.3.3 + "Ready in 179ms") - tidak ada error runtime di keempat
 halaman yang paling banyak menyentuh store.
 
 ---
 
-## 7. Batas jujur — yang belum bisa diverifikasi di sini
+## 7. Batas jujur - yang belum bisa diverifikasi di sini
 
 1. **Tap/geser di perangkat sungguhan.** Lingkungan ini tidak punya browser/driver, jadi alur
    "geser kanan → Edit → Simpan" dibuktikan lewat fungsi yang benar-benar dipanggil halaman
@@ -239,18 +239,18 @@ halaman yang paling banyak menyentuh store.
    Yang belum diuji: animasi sheet Vaul saat menyimpan, dan perilaku papan tombol saat mengedit nominal.
 2. **Sinkronisasi dua perangkat.** `updateRemoteRow()` memakai `PATCH` pada `id` baris dengan RLS
    `ledger_rows_owner_update` (sudah ada di migrasi paket 45), tapi belum diuji terhadap project
-   Supabase sungguhan di sini — tidak ada sesi/kredensial di lingkungan ini.
+   Supabase sungguhan di sini - tidak ada sesi/kredensial di lingkungan ini.
 3. **Edit saat offline (dengan sesi Supabase).** Jalur lokal selalu berhasil (baris + IndexedDB),
    tapi kalau `PATCH` gagal, pada pembacaan berikutnya versi SERVER yang menang
-   (`mergeWithRemote`) — jadi edit itu bisa kembali ke nilai lama setelah refresh. Tidak dibuat
+   (`mergeWithRemote`) - jadi edit itu bisa kembali ke nilai lama setelah refresh. Tidak dibuat
    antrean edit karena paket ini melarang jalur tulis kedua; batas ini ditulis di komentar
    `updateRemoteRow()`.
 4. **Ekspor data (`lib/money/export.ts`).** Baris store yang diedit ikut ekspor (ekspor membaca
-   `snapshot.rows`), tapi override baris MOCK tidak ikut — sama seperti batas lama yang sudah
+   `snapshot.rows`), tapi override baris MOCK tidak ikut - sama seperti batas lama yang sudah
    tertulis di file itu ("transaksi contoh dari masa lalu hidup di konstanta `lib/data/*` dan ikut
    apa adanya"). Belum diubah di paket ini.
 5. **Tombol Edit di kartu Home masih belum membuka sheet.** `recent-transactions-card.tsx` (`:249-258`)
-   menyediakan gesture "geser kanan = Edit" tapi tombolnya masih hanya menutup tray (no-op) — di luar
+   menyediakan gesture "geser kanan = Edit" tapi tombolnya masih hanya menutup tray (no-op) - di luar
    lingkup paket 48 (paket ini menutup kebocoran lintas halaman, bukan menambah pintu edit baru).
    Mesinnya sekarang SUDAH siap: `editRow('seed-2', …)` + `applyRowOverride()` terbukti bekerja untuk
    baris Home (lihat test #3), jadi paket berikutnya tinggal menyambungkan sheet-nya.

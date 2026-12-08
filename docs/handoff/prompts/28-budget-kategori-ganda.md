@@ -1,4 +1,4 @@
-# 28 — Insight → Budget: Jangan Sampai Kategori Ganda
+# 28 - Insight → Budget: Jangan Sampai Kategori Ganda
 
 **Paket:** melengkapi alur `/history` → `/budget` (dibuat task 24) · **Fase 9** · **Depends on:** #24
 
@@ -18,21 +18,21 @@ user berhenti percaya pada angka app (kanon "jujur di setiap klaim", PRD 244).
 
 ## Peta baca
 
-- **641–711** — 2B. Variable Income Budgeting & pacing per kategori (satu limit → satu progres)
-- **196–200** — pola yang patut ditiru: bantuan kontekstual **di dalam** form
-- **542–568** — micro-copy per state (termasuk konfirmasi & sukses) — pakai nada yang sama
-- **303–334 / 2A.1** — "Zero Cognitive Load": jangan membuat user memilih antara
-  "tambah" vs "ubah" — sistem yang tahu bedanya
+- **641–711** - 2B. Variable Income Budgeting & pacing per kategori (satu limit → satu progres)
+- **196–200** - pola yang patut ditiru: bantuan kontekstual **di dalam** form
+- **542–568** - micro-copy per state (termasuk konfirmasi & sukses) - pakai nada yang sama
+- **303–334 / 2A.1** - "Zero Cognitive Load": jangan membuat user memilih antara
+  "tambah" vs "ubah" - sistem yang tahu bedanya
 
 **Kode acuan:**
 
-- `components/catetind/add-budget-sheet.tsx` — sheet budget (progressive disclosure:
+- `components/catetind/add-budget-sheet.tsx` - sheet budget (progressive disclosure:
   kategori → limit), sudah punya `initialCategory` dari task 24
-- `components/catetind/budget-screen.tsx` — pemilik state `budgets` + jalur `?add=` (task 24)
-- `components/catetind/budget-zone-a.tsx` + `budget-category-card.tsx` — tampilan limit & progres
-- `lib/data/budget.ts` — `INITIAL_BUDGETS`, `BUDGET_CATEGORY_OPTIONS`, `categoryOptionOf()`,
+- `components/catetind/budget-screen.tsx` - pemilik state `budgets` + jalur `?add=` (task 24)
+- `components/catetind/budget-zone-a.tsx` + `budget-category-card.tsx` - tampilan limit & progres
+- `lib/data/budget.ts` - `INITIAL_BUDGETS`, `BUDGET_CATEGORY_OPTIONS`, `categoryOptionOf()`,
   `BUDGET_ADD_PARAM`, `budgetAddHref()`
-- `lib/data/history.ts` — kategori transaksi nyata (sumber kategori untuk insight)
+- `lib/data/history.ts` - kategori transaksi nyata (sumber kategori untuk insight)
 
 ## Yang harus dibangun
 
@@ -50,11 +50,11 @@ user berhenti percaya pada angka app (kanon "jujur di setiap klaim", PRD 244).
    (Tulis di komentar: keputusan ini yang mencegah baris ganda.)
 4. **Copy jujur + spesifik** di `lib/data/budget.ts`: toast berbeda untuk create vs edit
    (mis. *"Limit Kopi diperbarui 🌿"* vs *"Budget Kopi dibuat 🎉"*), label sheet, dan
-   (opsional) satu baris konteks di sheet: *"Kategori ini sudah punya limit — ubah angkanya ya."*
+   (opsional) satu baris konteks di sheet: *"Kategori ini sudah punya limit - ubah angkanya ya."*
 5. **Jangan menyentuh** alur insight di `/history` (route/`href`-nya sudah benar) kecuali
    perlu menyesuaikan label CTA agar cocok untuk kedua kondisi (create/edit).
 6. **Kalau kamu menemukan kebutuhan nyata** untuk dua budget pada kategori yang sama,
-   **jangan diimplementasikan** — laporkan sebagai usulan (aturan "satu kategori satu budget"
+   **jangan diimplementasikan** - laporkan sebagai usulan (aturan "satu kategori satu budget"
    mengikuti tampilan `budget-category-card` yang membaca satu limit per kategori).
 
 ## Acceptance criteria

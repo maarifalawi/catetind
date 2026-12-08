@@ -1,14 +1,14 @@
 /* ── KELAS WARNA KARTU DOMPET: BARIS LAMA (HEX) → TOKEN PALET ────────────────
    Muka kartu dompet disimpan di DATABASE (`wallets.face` / `.color` /
    `.face_class` / `.band_class`), bukan ditulis di komponen. Tailwind hanya
-   meng-generate kelas yang teksnya muncul UTUH di source code — kelas yang
+   meng-generate kelas yang teksnya muncul UTUH di source code - kelas yang
    datang dari data saat runtime tidak pernah ikut dipindai.
 
    Akibatnya nyata (temuan 13 Okt 2026): baris dompet yang dibuat SEBELUM paket
    tokenisasi palet (`scripts/theme/tokenize-literal-colors.mjs`) masih memuat
    kelas warna arbitrer seperti `from-[#52685c]`. Kelas itu dulu hidup karena
    literalnya masih ada di source; begitu source berganti jadi `from-forest-soft`,
-   kelas lamanya HILANG dari CSS — dan kartu dompet kehilangan gradiennya
+   kelas lamanya HILANG dari CSS - dan kartu dompet kehilangan gradiennya
    sepenuhnya. Yang dilihat user: kartu jadi terang/transparan (tinggal lapisan
    kacanya) dengan nominal putih yang nyaris tak terbaca.
 
@@ -16,10 +16,10 @@
    memakai tabel yang SAMA dengan codemod tokenisasi, lalu pemanggil
    (`toWalletAccount` / `toHomeWallet` di `lib/wallets.ts`) memakai resep kanon
    kalau hasilnya tetap tidak bisa dirender. Jadi satu baris lama pun tidak bisa
-   lagi melahirkan kartu tanpa warna — tanpa perlu menunggu migrasi data.
+   lagi melahirkan kartu tanpa warna - tanpa perlu menunggu migrasi data.
 
    Pemetaannya sengaja TIDAK diambil dari `lib/data/palette.ts`: file itu
-   permukaan review desain (dibaca manusia), bukan lookup runtime — lihat
+   permukaan review desain (dibaca manusia), bukan lookup runtime - lihat
    catatan di kepala file itu.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -28,7 +28,7 @@
  *
  * CERMIN dari tabel `HEX_TO_TOKEN` di `scripts/theme/tokenize-literal-colors.mjs`
  * (sumber kebenaran untuk tokenisasi source) supaya nilai yang ditulis ulang di
- * sini identik dengan yang dihasilkan codemod — bukan pilihan token kedua.
+ * sini identik dengan yang dihasilkan codemod - bukan pilihan token kedua.
  * Kuncinya tetap memakai `#` supaya bisa dibandingkan baris-per-baris dengan
  * tabel itu; semua hex di bawah ada di daftar izin
  * `scripts/theme/audit-palette.mjs`.
@@ -65,14 +65,14 @@ const LEGACY_HEX_TO_TOKEN: Record<string, string> = {
 /** sufiks kelas warna arbitrer: `-[#rrggbb]` (sama dengan pola codemod) */
 const LEGACY_COLOR_CLASS_RE = /-\[#([0-9a-fA-F]{6})\]/g
 
-/** kelas warna arbitrer apa pun — termasuk yang patokannya bukan 6 digit */
+/** kelas warna arbitrer apa pun - termasuk yang patokannya bukan 6 digit */
 const ANY_ARBITRARY_COLOR_RE = /-\[#[0-9a-fA-F]{3,8}\]/
 
 /**
  * Kelas warna arbitrer `[#rrggbb]` → token palet, bila hex-nya dikenal.
  *
  * Hex di luar tabel dibiarkan apa adanya: bukan tugas file ini mengarang token
- * baru, dan pemanggil menolaknya lewat `usableCardColor()` — lebih baik jatuh
+ * baru, dan pemanggil menolaknya lewat `usableCardColor()` - lebih baik jatuh
  * ke resep kanon daripada mencetak kelas yang tak pernah digenerate Tailwind.
  */
 export function tokenizeCardClasses(value: string): string {
@@ -92,7 +92,7 @@ export function hasUnrenderableCardColor(value: string): boolean {
  * true = kelas ini aman dipakai sebagai warna muka/halo kartu.
  *
  * Kosong (kolom belum pernah terisi) dan warna arbitrer yang tak digenerate
- * sama-sama "tidak bisa dipakai" — warna arbitrer menghasilkan
+ * sama-sama "tidak bisa dipakai" - warna arbitrer menghasilkan
  * `linear-gradient()` tanpa stop, yaitu kartu transparan yang persis jadi
  * keluhan user.
  */

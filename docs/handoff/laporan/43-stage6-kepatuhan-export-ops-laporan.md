@@ -1,9 +1,9 @@
-# Laporan 43 — Stage 6 · Kepatuhan & Operasional (Export, Hapus Akun, Error Boundary, Observability)
+# Laporan 43 - Stage 6 · Kepatuhan & Operasional (Export, Hapus Akun, Error Boundary, Observability)
 
 **Status:** selesai diimplementasikan & divalidasi · **Paket:** audit fintech lanjutan Stage 6
 **Tempat artefak bukti:** `docs/handoff/laporan/bukti/43-export-contoh.json`
 
-> Ringkas: lima temuan audit Stage 6 ditutup dengan kode yang benar-benar bekerja —
+> Ringkas: lima temuan audit Stage 6 ditutup dengan kode yang benar-benar bekerja -
 > file ekspor JSON yang terunduh, penghapusan akun berlapis yang mengosongkan
 > perangkat, error boundary di empat segmen uang, enam event analitik tanpa
 > nominal, dan empat skenario smoke test alur uang pada lapis yang memutuskan
@@ -11,7 +11,7 @@
 
 ---
 
-## 0. Acceptance criteria — status apa adanya
+## 0. Acceptance criteria - status apa adanya
 
 | # | Kriteria | Status | Bukti |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Penanda ⚠️ di tabel adalah hal yang **tidak bisa** saya jalankan di lingkung
 | File | Perubahan |
 |---|---|
 | `lib/money/store.ts` | Jejak analitik di 7 aksi tulis (catat/koreksi/hapus/settle) + `purgeMoneyStore()`, `isAccountEmpty()`, state `EMPTY_SNAPSHOT`, penanda `purged` ikut tersimpan, hydration tidak lagi menghidupkan dompet contoh |
-| `lib/money/idb.ts` | `clearMoneyState()` — hapus **database** IndexedDB (menutup koneksi dulu, hormati `onblocked`) |
+| `lib/money/idb.ts` | `clearMoneyState()` - hapus **database** IndexedDB (menutup koneksi dulu, hormati `onblocked`) |
 | `lib/ai-usage-store.ts` | `ai_quota_low` ditembak dari tempat pemakaian benar-benar bertambah (ambang 20%, sekali per aktivitas per sesi) |
 | `components/catetind/joint-screen.tsx` | `settlement_recorded` (scope joint) + `joint_split_changed` |
 | `components/catetind/settings-panel-privacy.tsx` | Export benar-benar mengunduh (+ jalur email berlabel **Demo**), hapus akun dua lapis dengan kata kunci, blok kebijakan retensi, dialog konfirmasi dihapus dari TODO |
@@ -83,7 +83,7 @@ counts          { wallets, ledgerRows, removedRows, debts, receivables, debtPaym
 limits          batas jujur (termasuk "tidak ada salinan di server")
 ```
 
-### 2.2 Potongan isi file (10 baris pertama — apa adanya)
+### 2.2 Potongan isi file (10 baris pertama - apa adanya)
 
 Artefak lengkap: `docs/handoff/laporan/bukti/43-export-contoh.json` (7.168 byte,
 dihasilkan dari store demo + 3 catatan sesi: 1 pemasukan, 2 pengeluaran, 1 di
@@ -111,7 +111,7 @@ antaranya dihapus).
 
 ### 2.3 Yang membuktikan "seluruh baris ledger" benar-benar ikut
 
-Bukan hanya baris yang masih hidup — baris yang **sudah dihapus** tetap
+Bukan hanya baris yang masih hidup - baris yang **sudah dihapus** tetap
 diekspor dan ditandai. Potongan `ledgerRows` dari artefak:
 
 ```json
@@ -137,7 +137,7 @@ Konsistensi angka diuji, bukan diklaim: `totals.cash` di file HARUS sama dengan
 
 Kartu kedua di `/settings/data` menjelaskan apa adanya: jalur ini disiapkan
 untuk produksi (server mengompilasi JSON lalu mengirim lewat email
-transaksional), dan **di repo ini tombolnya tidak mengirim apa pun** — ada badge
+transaksional), dan **di repo ini tombolnya tidak mengirim apa pun** - ada badge
 `DEMO` + toast yang menyebutkan sebabnya, bukan toast "Data berhasil dikirim ke
 emailmu" seperti sebelumnya.
 
@@ -149,10 +149,10 @@ emailmu" seperti sebelumnya.
 
 `Keamanan & Privasi → Zona Berbahaya`:
 
-1. **Lapis 1** — penjelasan apa yang hilang (3 langkah), tombol *Unduh Data Saya
+1. **Lapis 1** - penjelasan apa yang hilang (3 langkah), tombol *Unduh Data Saya
    (JSON)* sebagai jalan keluar jujur, dan input **wajib ketik `HAPUS AKUN`**;
    tombol "Lanjut Hapus" mati sampai cocok (`matchesDeleteKeyword`).
-2. **Lapis 2** — konfirmasi terakhir tanpa input apa pun; UI-nya menyebut bahwa
+2. **Lapis 2** - konfirmasi terakhir tanpa input apa pun; UI-nya menyebut bahwa
    tidak ada salinan di server yang bisa diminta kembali.
 3. Setelah itu `deleteAccount()` berjalan: toast hasil ditampilkan, lalu setelah
    1,2 detik halaman berpindah **penuh** ke `/login` (`window.location.assign`,
@@ -162,7 +162,7 @@ emailmu" seperti sebelumnya.
 
 | Langkah | Fungsi | Bukti |
 |---|---|---|
-| Buang penanda lokal | `purgeStorageKeys(localStorage)` & `purgeStorageKeys(sessionStorage)` — semua kunci ber-awalan `catet` | test penyimpanan palsu: 3 kunci app terhapus, `other-app-token` tetap |
+| Buang penanda lokal | `purgeStorageKeys(localStorage)` & `purgeStorageKeys(sessionStorage)` - semua kunci ber-awalan `catet` | test penyimpanan palsu: 3 kunci app terhapus, `other-app-token` tetap |
 | Hapus IndexedDB | `clearMoneyState()` → `indexedDB.deleteDatabase('catetind-money')` (koneksi ditutup dulu) | `report.indexedDbCleared`; `false` = diblokir tab lain → toast memberi tahu user |
 | Kosongkan store | `purgeMoneyStore()` → `EMPTY_SNAPSHOT` + penanda `purged: true` ditulis ke penyimpanan | test "BUKTI ISI PENYIMPANAN" di bawah |
 | Kosongkan store lain | `resetInviteStore()`, `resetAiUsageStore()` | kode undangan & pemakaian AI sesi ini hilang |
@@ -170,19 +170,19 @@ emailmu" seperti sebelumnya.
 
 ### 3.2 Bukti data benar-benar terhapus
 
-(a) **Isi penyimpanan setelah penghapusan** — ini satu-satunya yang tertinggal,
+(a) **Isi penyimpanan setelah penghapusan** - ini satu-satunya yang tertinggal,
 dan isinya kosong (`lib/account.test.ts: BUKTI ISI PENYIMPANAN…`):
 
 ```
 { wallets: [], rows: [], removedIds: [], syncedIds: [], purged: true }
 ```
 
-(b) **Dompet contoh tidak pernah "lahir lagi"** — ini regresi yang paling
+(b) **Dompet contoh tidak pernah "lahir lagi"** - ini regresi yang paling
 berbahaya. Tanpa penanda `purged`, hydration akan mengisi ulang `WALLET_SEED`
 (3 dompet contoh) dan user melihat datanya kembali. Dua test mengunci itu:
 
 - `mergeMoneySnapshot({ wallets: [], …, purged: true })` → 0 dompet, 0 baris;
-- tanpa penanda → tetap seperti kunjungan pertama (`WALLET_SEED`) — jadi perilaku
+- tanpa penanda → tetap seperti kunjungan pertama (`WALLET_SEED`) - jadi perilaku
   lama tidak berubah.
 
 Saat penyaring itu ditulis, test menemukan satu celah nyata di versi pertama
@@ -191,12 +191,12 @@ dan state itu ikut ditambahkan kembali sebagai "dompet yang lahir sebelum
 hidrasi". Perbaikannya ada di `mergeMoneySnapshot` (kalau `purged`, dompet kanon
 disaring dari `extras`) dan itulah yang diuji test tersebut.
 
-(c) **Home kosong/onboarding** — `isAccountEmpty()` sekarang dipakai
-`EmptyAccountNotice` di Home: satu kartu yang menyebut "Akun ini kosong —
+(c) **Home kosong/onboarding** - `isAccountEmpty()` sekarang dipakai
+`EmptyAccountNotice` di Home: satu kartu yang menyebut "Akun ini kosong -
 datanya sudah dihapus", menjelaskan bahwa angka contoh repo masih tampil sampai
 user mencatat lagi, dan menautkan ke `/app/onboarding`. Tanpa kartu itu, user
 yang baru selesai menghapus akun akan melihat angka di layar dan wajar menyimpulkan
-datanya kembali — kesan yang tidak boleh muncul di aplikasi keuangan.
+datanya kembali - kesan yang tidak boleh muncul di aplikasi keuangan.
 
 (d) **Yang masih terbuka:** verifikasi visual di browser (refresh → Home, cek
 DevTools → IndexedDB kosong) **belum dijalankan** karena lingkungan ini tidak
@@ -206,7 +206,7 @@ tertulis di §6.1 supaya bisa dijalankan sekali duduk.
 (e) **Temuan saat implementasi: navigasi harus PENUH, bukan client-side.**
 Kunci app (PIN) menyimpan `enabled`/`locked` di state provider yang hidup sampai
 reload. Kalau setelah penghapusan kita hanya berpindah secara client-side, PIN
-yang baru saja dihapus **masih "aktif" di memory** — dan begitu user masuk lagi
+yang baru saja dihapus **masih "aktif" di memory** - dan begitu user masuk lagi
 dan membuka halaman app, ia akan terjebak di layar kunci yang PIN-nya sudah tidak
 ada. Karena itu alur ini memakai `window.location.assign('/login')` (dengan jeda
 1,2 detik supaya toastnya terbaca). Ini juga membersihkan store lain di memory
@@ -217,7 +217,7 @@ ada. Karena itu alur ini memakai `window.location.assign('/login')` (dengan jeda
 Ditulis di UI (bukan cuma komentar kode), 4 poin: apa yang dihapus, IndexedDB
 dikosongkan seluruhnya, **tidak ada retensi di server** karena demo ini belum
 punya backend, dan satu penanda kecil "akun sudah dihapus" yang tersisa beserta
-alasannya. Tidak ada klaim GDPR/UU PDP di mana pun — yang tertulis adalah apa
+alasannya. Tidak ada klaim GDPR/UU PDP di mana pun - yang tertulis adalah apa
 yang benar-benar diimplementasikan.
 
 ---
@@ -225,7 +225,7 @@ yang benar-benar diimplementasikan.
 ## 4. Error boundary per segmen (temuan #3)
 
 Lima berkas: `app/error.tsx` (akar, `withShell={false}`) + `app/wallet/error.tsx`,
-`app/wealth/error.tsx`, `app/history/error.tsx`, `app/joint/error.tsx` — semuanya
+`app/wealth/error.tsx`, `app/history/error.tsx`, `app/joint/error.tsx` - semuanya
 merender satu komponen bersama `components/catetind/segment-error-screen.tsx`.
 
 Yang membuatnya berguna (bukan sekadar sopan):
@@ -248,15 +248,15 @@ adalah struktur & jalur rendernya (`tsc` bersih + `pnpm build` sukses + halaman
 
 ---
 
-## 5. Event analytics kritikal (temuan #4) — tanpa nominal
+## 5. Event analytics kritikal (temuan #4) - tanpa nominal
 
 Enam event, semuanya dari `lib/analytics.ts` (`MONEY_EVENT_CATALOG`), ditembak
-dari **titik yang benar-benar mengubah state** — store uang, store kuota AI, dan
-satu aksi joint — bukan dari komponen halaman.
+dari **titik yang benar-benar mengubah state** - store uang, store kuota AI, dan
+satu aksi joint - bukan dari komponen halaman.
 
 | Event | Ditembak saat | Payload (persis) | Tidak pernah ikut |
 |---|---|---|---|
-| `transaction_created` | baris ledger baru tertulis (panel input & AI capture) — bukan pengulangan idempotensi | `kind`, `offline`, `ai_generated`, `linked` | nominal, nama catatan, nama dompet, kategori, `clientTxId` |
+| `transaction_created` | baris ledger baru tertulis (panel input & AI capture) - bukan pengulangan idempotensi | `kind`, `offline`, `ai_generated`, `linked` | nominal, nama catatan, nama dompet, kategori, `clientTxId` |
 | `transaction_deleted` | hapus di Riwayat / Home / detail dompet (tombstone) | `kind` | nominal, nama catatan, id baris |
 | `balance_adjusted` | koreksi saldo benar-benar menulis baris `balance_adjustment` | `direction` (`up`/`down`) | selisih, saldo lama, saldo baru, nama dompet |
 | `settlement_recorded` | settle dompet bersama (`scope: joint`) atau pelunasan hutang/piutang menyentuh kas (`scope: debt`) | `scope`, `direction`, `has_change`, `method` (joint) | nominal transfer/pelunasan, nama lawan transaksi |
@@ -279,7 +279,7 @@ Janji ini dijaga dua lapis, bukan oleh niat penulis event:
    dan membuang nilai string > 24 karakter (jalur "menyelundupkan catatan lewat
    nilai"). Di non-produksi ia menulis satu peringatan konsol.
 2. Test mengunci katalognya: setiap kunci di `MONEY_EVENT_CATALOG.payload` diuji
-   terhadap pola terlarang yang sama (`lib/analytics.test.ts`) — event baru yang
+   terhadap pola terlarang yang sama (`lib/analytics.test.ts`) - event baru yang
    menambahkan `amount` akan **gagal** di test, bukan lolos ke produksi.
 
 Catatan temuan saat menulis test: kunci `ai_named` (rencana awal saya) GAGAL
@@ -295,7 +295,7 @@ di produksi fungsi itu tidak dipanggil siapa pun.
 ## 6. Smoke test alur uang (temuan #5)
 
 **Cara yang dipilih: memperkuat test unit di lapis keputusan uang.** Playwright
-TIDAK dipasang — menambah devDependency butuh izin eksplisit dan tidak diberikan
+TIDAK dipasang - menambah devDependency butuh izin eksplisit dan tidak diberikan
 di paket ini. Karena itu keempat skenario wajib dijalankan di tempat angka
 benar-benar diputuskan: `lib/money/store.ts` (ledger kas) dan
 `lib/data/joint-ledger.ts` (pembagian bersama). Hasilnya **semua LULUS**
@@ -309,12 +309,12 @@ benar-benar diputuskan: `lib/money/store.ts` (ledger kas) dan
 | (d) hapus → bertahan lintas halaman | setelah `removeRow`, baris hilang dari daftar bersama; `isRowRemoved` true; setelah state dibaca ulang (simulasi refresh/hidrasi IndexedDB) baris **tetap** hilang | ✅ LULUS |
 
 Catatan jujur untuk (a): kartu "Jatah Hari Ini" di Home masih memakai konstanta
-`DAILY_HUD` (`lib/data/budget.ts`) — pacing mock repo ini. Yang diuji adalah
+`DAILY_HUD` (`lib/data/budget.ts`) - pacing mock repo ini. Yang diuji adalah
 **input** HUD-nya (`computeDailyHud`), yang benar-benar turun ketika pengeluaran
 hari ini dibaca dari store. Menyambungkan `DAILY_HUD` langsung ke store berarti
-mengubah rumus uang — di luar mandat paket ini dan tidak saya lakukan.
+mengubah rumus uang - di luar mandat paket ini dan tidak saya lakukan.
 
-### 6.1 Checklist verifikasi manual (untuk dijalankan di browser — belum dijalankan di sini)
+### 6.1 Checklist verifikasi manual (untuk dijalankan di browser - belum dijalankan di sini)
 
 Lingkungan kerja paket ini tidak punya browser, jadi langkah berikut **belum
 diverifikasi secara visual**. Semuanya satu duduk (~5 menit):
@@ -377,11 +377,11 @@ $ pnpm build
 
 ```bash
 $ pnpm theme:audit    # penjaga palet wajib (CONTEXT-WAJIB §8)
-✓ palet bersih — 296 file diperiksa, tidak ada warna di luar palet.
+✓ palet bersih - 296 file diperiksa, tidak ada warna di luar palet.
 ```
 
 Semua hijau. Yang **tidak** bisa dijalankan di lingkungan ini: verifikasi visual
-di browser (375/1440 px, unduhan nyata di folder Downloads, penyuntikan error) —
+di browser (375/1440 px, unduhan nyata di folder Downloads, penyuntikan error) -
 itu isi checklist §6.1.
 
 ---
@@ -391,7 +391,7 @@ itu isi checklist §6.1.
 Ditulis lengkap supaya penerima paket ini tahu apa yang belum, tanpa harus
 membaca kode:
 
-1. **Tidak ada backend — jadi tidak ada penghapusan di server.** Alur hapus akun
+1. **Tidak ada backend - jadi tidak ada penghapusan di server.** Alur hapus akun
    hanya membersihkan perangkat ini karena tidak ada data di tempat lain.
    Pindah ke produksi: `DELETE /api/account` → hapus baris `wallets`,
    `ledger_rows`, `debt*`, `goals`, `ai_usage` milik `auth.uid()`, hapus objek
@@ -414,7 +414,7 @@ membaca kode:
 6. **Analitik hanya terkirim di lingkungan produksi Vercel.** `<Analytics />`
    dipasang sejak sebelum paket ini dan hanya aktif saat
    `NODE_ENV === 'production'`; `trackMoneyEvent()` juga tidak menembak saat
-   `window` tidak ada. Jadi di dev/demo event-nya tidak ke mana-mana — itu
+   `window` tidak ada. Jadi di dev/demo event-nya tidak ke mana-mana - itu
    disengaja (privasi + tidak mengotori data analitik).
 7. **Error boundary belum diuji di browser.** Struktur & build-nya hijau, tapi
    "menyuntikkan error tidak mematikan app" belum saya lihat dengan mata.
@@ -432,7 +432,7 @@ membaca kode:
 | Keputusan | Alasan |
 |---|---|
 | Event ditembak dari **store**, bukan dari komponen | Satu-satunya tempat yang menjamin setiap aksi uang meninggalkan jejak; komponen bisa lupa, pintu tulis tidak |
-| `sanitizeEventPayload()` membuang kunci terlarang **dan** nilai string panjang | Kunci saja tidak cukup — catatan user bisa lolos lewat nilai; penjaga diuji, bukan dijanjikan |
+| `sanitizeEventPayload()` membuang kunci terlarang **dan** nilai string panjang | Kunci saja tidak cukup - catatan user bisa lolos lewat nilai; penjaga diuji, bukan dijanjikan |
 | Keadaan kosong disimpan sebagai **penanda `purged` di state uang**, bukan kunci localStorage terpisah | Satu sumber: kalau state uang hilang, penandanya ikut; tidak ada dua tempat yang bisa berbeda |
 | Hapus akun = **dua dialog + tulis kata kunci** | Keputusan yang tidak bisa dibatalkan tidak boleh selesai dalam satu klik; kata kunci lebih jelas daripada "ketik email" (yang di demo ini tidak membuktikan kepemilikan) |
 | Tombol **Unduh dulu** ada di dalam dialog hapus | Portabilitas dan penghapusan adalah dua hak yang sama-sama milik user; memaksa user kehilangan salinan sebelum menghapus bukan desain yang jujur |
@@ -440,4 +440,4 @@ membaca kode:
 | Ekspor ditulis **2 spasi indentasi** | File ini dibuka manusia (auditor/akuntan/diri sendiri setahun lagi), bukan mesin yang butuh byte paling kecil |
 | Baris yang sudah dihapus **tetap diekspor** (`removed: true`) | Ekspor yang menyembunyikan riwayat tidak bisa dipakai audit |
 | Playwright **tidak dipasang** | Butuh devDependency baru = butuh izin eksplisit; test unit di lapis keputusan uang lebih kuat daripada test klik yang rapuh |
-| Copy semua di `lib/data/*` | Aturan repo: nol string user-facing di JSX — supaya janji privasi bisa dibaca sebagai satu dokumen |
+| Copy semua di `lib/data/*` | Aturan repo: nol string user-facing di JSX - supaya janji privasi bisa dibaca sebagai satu dokumen |

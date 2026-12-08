@@ -9,7 +9,7 @@
 --   · baris timeline settle hanya muncul di satu akun, bertanggal karangan
 --     ("1 <bulan> · 20:30") karena tanggalnya diambil dari konstanta mock.
 --
--- settle adalah KESEPAKATAN DUA ORANG, jadi tempatnya di database — bukan di
+-- settle adalah KESEPAKATAN DUA ORANG, jadi tempatnya di database - bukan di
 -- perangkat salah satu pihak. Satu baris per (dompet, bulan) supaya menekan
 -- tombol dua kali tidak pernah membuat dua penanda.
 --
@@ -29,7 +29,7 @@
 create table if not exists public.joint_settlements (
   id                 uuid primary key default gen_random_uuid(),
   joint_wallet_id    uuid not null references public.joint_wallets (id) on delete cascade,
-  -- bulan yang diselesaikan (`YYYY-MM`) — satu penanda per bulan
+  -- bulan yang diselesaikan (`YYYY-MM`) - satu penanda per bulan
   month_key          text not null check (month_key ~ '^\d{4}-\d{2}$'),
   -- pihak yang mentransfer (yang tadi menalangi kurang) & yang menerima
   from_user_id       uuid not null references auth.users (id) on delete cascade,
@@ -40,7 +40,7 @@ create table if not exists public.joint_settlements (
   method             text not null default 'BCA',
   -- sisa yang belum tertutup transfer ini (0 pada settle penuh)
   carry_over         bigint not null default 0 check (carry_over >= 0),
-  -- KAPAN settle-nya terjadi — dipakai baris timeline di SEMUA perangkat
+  -- KAPAN settle-nya terjadi - dipakai baris timeline di SEMUA perangkat
   settled_at         timestamptz not null default now(),
   created_by_user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   created_at         timestamptz not null default now(),
@@ -76,7 +76,7 @@ create policy joint_settlements_member_insert on public.joint_settlements
 
 /* Upsert (`onConflict: joint_wallet_id,month_key`) butuh policy UPDATE. Pemilik
    baris asli tidak dikunci: siapa pun anggota boleh membetulkan arah/nominal
-   kesepakatan — `created_by_user_id` tetap mencatat siapa yang pertama. */
+   kesepakatan - `created_by_user_id` tetap mencatat siapa yang pertama. */
 drop policy if exists joint_settlements_member_update on public.joint_settlements;
 create policy joint_settlements_member_update on public.joint_settlements
   for update to authenticated

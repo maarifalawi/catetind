@@ -3,7 +3,7 @@
    di-`import type` dari komponen klien (kartu kontrol /admin) maupun dari cron
    (yang menarik `web-push` + kunci peran server). Kalau bentuk laporan cron
    ditulis dua kali, angka di layar admin bisa berbeda dari yang benar-benar
-   dikirim — satu sumber, di sini.
+   dikirim - satu sumber, di sini.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** tiga pesan yang boleh dikirim cron, urut prioritas */
@@ -16,7 +16,7 @@ export type ReminderKind = 'bills' | 'daily' | 'weekly'
  */
 export type CronMode = 'morning' | 'weekly'
 
-/** alasan user TIDAK dikirimi pesan — dilaporkan apa adanya, tidak disembunyikan */
+/** alasan user TIDAK dikirimi pesan - dilaporkan apa adanya, tidak disembunyikan */
 export interface CronSkipped {
   /** tidak punya satu pun perangkat terdaftar (belum subscribe push) */
   noDevice: number
@@ -55,7 +55,7 @@ export interface CronReport {
   dropped: number
   skipped: CronSkipped
   byKind: Record<ReminderKind, number>
-  /** rencana pesan (dibatasi) — dipakai mode simulasi & ringkasan hasil */
+  /** rencana pesan (dibatasi) - dipakai mode simulasi & ringkasan hasil */
   planned: PlannedPushSummary[]
   /** keterangan jujur saat ada bagian yang tidak bisa dijalankan */
   note?: string

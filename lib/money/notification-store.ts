@@ -15,21 +15,21 @@ import { accountStateKey, loadDeviceState, resolveDeviceOwner, saveDeviceState }
 
 /* ── PUSAT NOTIFIKASI (lonceng) ───────────────────────────────────────────────
    Lonceng di header dulu cuma pintu ke halaman pengaturan: tidak ada satu pun
-   item yang lahir dari aktivitas user. Modul ini mengisi lubang itu — satu
+   item yang lahir dari aktivitas user. Modul ini mengisi lubang itu - satu
    tempat untuk SEMUA kejadian yang layak diberitahukan:
 
-     · kas       — pengeluaran, pemasukan, pindah dana
-     · tagihan   — tagihan dibuat, dibayar, dan jatuh tempo (H-3 / H-1 / H)
-     · celengan  — setoran, penarikan, target tercapai
-     · bersama   — catatan baru & pelunasan di Dompet Bersama
-     · budget    — pemakaian 80% (peringatan) dan 100% (batas lewat)
+     · kas       - pengeluaran, pemasukan, pindah dana
+     · tagihan   - tagihan dibuat, dibayar, dan jatuh tempo (H-3 / H-1 / H)
+     · celengan  - setoran, penarikan, target tercapai
+     · bersama   - catatan baru & pelunasan di Dompet Bersama
+     · budget    - pemakaian 80% (peringatan) dan 100% (batas lewat)
 
    Sifat penyimpanan mengikuti store uang lain (satu pola, satu cara baca):
      · per AKUN (`notifications:<userId>`), jadi akun lain di browser yang sama
        tidak mewarisi notifikasi akun sebelumnya;
      · dicerminkan ke server (tabel `notifications`) supaya ponsel & desktop
        membaca daftar yang sama;
-     · id stabil — item yang sama tidak pernah lahir dua kali walau hidrasi
+     · id stabil - item yang sama tidak pernah lahir dua kali walau hidrasi
        dijalankan berulang (realtime / tab kembali aktif).
 
    Fungsi tulis TIDAK PERNAH melempar: notifikasi adalah lapisan informasi,
@@ -85,7 +85,7 @@ let hydratedOnce = false
 let accountPurged = false
 let deviceOwnerUserId: string | null = null
 let realtimeStarted = false
-/** waktu "Bersihkan" terakhir — item server yang lebih tua diabaikan */
+/** waktu "Bersihkan" terakhir - item server yang lebih tua diabaikan */
 let clearedBeforeMs = 0
 
 export function getNotificationsSnapshot(): NotificationsState {
@@ -146,7 +146,7 @@ async function hydrateNotifications(): Promise<void> {
   const known = persisted?.version === NOTIFICATIONS_STATE_VERSION
   const stored = accountPurged ? [] : known ? (persisted?.items ?? []).filter((item) => item?.id) : []
   /* notifikasi yang sempat lahir SEBELUM hidrasi selesai (mis. transaksi kilat
-     saat app baru dibuka) tetap dipertahankan — digabung per id. */
+     saat app baru dibuka) tetap dipertahankan - digabung per id. */
   const early = live.items.filter((item) => !stored.some((row) => row.id === item.id))
   live = {
     items: [...early, ...stored].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
@@ -171,7 +171,7 @@ async function hydrateNotifications(): Promise<void> {
 /** gabung item server ke daftar lokal (per id; yang sudah dibaca tetap dibaca) */
 function mergeRemote(remote: AppNotification[]): void {
   /* Setelah "Bersihkan", realtime bisa mengirim ulang daftar server SEBELUM
-     DELETE-nya selesai — dulu itu membuat item yang baru dibersihkan hidup lagi.
+     DELETE-nya selesai - dulu itu membuat item yang baru dibersihkan hidup lagi.
      Item yang lahir sebelum waktu bersih-bersih diabaikan. */
   const incoming = remote.filter((item) => {
     const createdAt = Date.parse(item.createdAt)
@@ -197,7 +197,7 @@ export async function refreshNotifications(): Promise<boolean> {
 
 /**
  * Tambah satu notifikasi. `id` (opsional) boleh dioper pemanggil yang butuh
- * id stabil — dasar notifikasi jatuh tempo yang dihitung ulang setiap halaman
+ * id stabil - dasar notifikasi jatuh tempo yang dihitung ulang setiap halaman
  * dibuka, sehingga item yang sama mustahil lahir dua kali.
  */
 export function notify(input: {
@@ -267,7 +267,7 @@ export function useNotifications(): NotificationsState {
   )
 }
 
-/** dipakai alur "Hapus Akun" — tidak menyisakan satu item pun di perangkat */
+/** dipakai alur "Hapus Akun" - tidak menyisakan satu item pun di perangkat */
 export function purgeNotifications(): void {
   accountPurged = true
   live = { items: [], hydrated: true }

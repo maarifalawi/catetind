@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireUser } from '@/lib/session'
 import { restConfigured, restRpc } from '@/lib/supabase/rest'
 
-/* ── GET /api/referral/me — ANGKA REFERRAL MILIK PEMANGGIL ────────────────────
+/* ── GET /api/referral/me - ANGKA REFERRAL MILIK PEMANGGIL ────────────────────
    Sebelum endpoint ini ada, halaman `/referral` menampilkan konstanta contoh
    (`lib/data/referral.ts`: kode `RINA-X7K`, 12 klik, Budi/Siska/Reza). Endpoint
    ini menggantinya dengan SATU panggilan yang seluruhnya dibatasi `auth.uid()`:
@@ -15,7 +15,7 @@ import { restConfigured, restRpc } from '@/lib/supabase/rest'
         `catetind_referral_overview()` yang memakai `auth.uid()` (bukan parameter
         dari klien), dan RLS `referrals`/`referral_clicks` tetap berlaku sebagai
         lapis kedua.
-     2. Kode dibuat kalau belum ada (`catetind_ensure_my_referral_code`) — akun
+     2. Kode dibuat kalau belum ada (`catetind_ensure_my_referral_code`) - akun
         yang lahir sebelum trigger dipasang tetap punya kode, jadi tombol
         Bagikan tidak pernah mengirim link kosong.
      3. Gagal baca = `502` dengan `ok:false`. Klien menampilkan keadaan "belum
@@ -23,7 +23,7 @@ import { restConfigured, restRpc } from '@/lib/supabase/rest'
         `configured:false` dengan angka nol, dan UI mengatakan apa adanya.
 
    `friends` memuat `id` (uuid relasi), `name` turunan dari email yang diundang,
-   `converted`, dan `joinedAt` (tanggal, bukan waktu) — cukup untuk daftar di
+   `converted`, dan `joinedAt` (tanggal, bukan waktu) - cukup untuk daftar di
    layar tanpa membocorkan email penuh.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -87,7 +87,7 @@ export async function GET(req: NextRequest) {
   const auth = requireUser(req)
   if (!auth.ok) return auth.response
 
-  /* Tanpa backend tidak ada angka yang bisa diklaim — katakan apa adanya. */
+  /* Tanpa backend tidak ada angka yang bisa diklaim - katakan apa adanya. */
   if (!restConfigured()) {
     return NextResponse.json<ReferralOverviewResponse>({
       ok: true,
@@ -96,7 +96,7 @@ export async function GET(req: NextRequest) {
     })
   }
 
-  /* Kode dulu (idempoten), baru ringkasan — supaya kode yang baru lahir ikut
+  /* Kode dulu (idempoten), baru ringkasan - supaya kode yang baru lahir ikut
      terbaca di panggilan yang sama. */
   const ensured = await restRpc<string | null>('catetind_ensure_my_referral_code', {}, auth.token)
   if (!ensured.ok) {

@@ -98,7 +98,7 @@ describe('liveFeedFromPurchases()', () => {
   })
 })
 
-describe('LIVE_FEED_SEED — angka DIBACA dari PLANS', () => {
+describe('LIVE_FEED_SEED - angka DIBACA dari PLANS', () => {
   it('setiap harga seed ada di daftar harga kanon', () => {
     const prices = PLANS.map((plan) => plan.lifetime)
     for (const entry of LIVE_FEED_SEED) {
@@ -111,17 +111,17 @@ describe('LIVE_FEED_SEED — angka DIBACA dari PLANS', () => {
 /* ── ADEGAN HERO ─────────────────────────────────────────────────────────────
    Hero landing menggambar SATU layar app: kartu "Semua Dompet" di atas lima
    catatan hari ini, plus strip ringkasan periode. Angka-angka itu cermin persona
-   demo, dan yang dikunci di sini bukan angkanya satu per satu — tapi bahwa
+   demo, dan yang dikunci di sini bukan angkanya satu per satu - tapi bahwa
    hero ini mustahil bercerita dua versi:
 
      · saldo deck = JUMLAH daftar dompet (diturunkan, bukan diketik);
      · `net` = pemasukan − pengeluaran;
      · sisa bulan ini = total saldo (di persona demo, sisa gaji memang berakhir
-       di dompet — kalau salah satu angka diubah sendiri, hero akan menampilkan
+       di dompet - kalau salah satu angka diubah sendiri, hero akan menampilkan
        dua kebenaran yang berbeda dan test ini yang menahannya);
      · kartu melayang memakai angka & label yang SAMA dengan layar. */
 
-describe('HERO_DEVICE — satu cerita angka di seluruh hero', () => {
+describe('HERO_DEVICE - satu cerita angka di seluruh hero', () => {
   it('saldo kartu agregat = jumlah dompet persona demo', () => {
     expect(HERO_DEVICE.walletDeck.total).toBe(2_120_000)
     expect(HERO_DEVICE.walletDeck.sub).toBe('4 dompet aktif')
@@ -177,21 +177,31 @@ describe('HERO_DEVICE — satu cerita angka di seluruh hero', () => {
    `public/`, tidak ada item FAQ kosong/id ganda, dan tidak ada sisa
    copy template Inggris (termasuk nama "Makro") yang lolos ke layar. */
 
-describe('LP_PRICING — harga yang diiklankan = harga yang ditagih', () => {
-  it('default mode = lifetime dan DUA periode dijual (30 hari + selamanya)', () => {
-    expect(LP_PRICING.defaultMode).toBe('lifetime')
-    expect(LP_PRICING.modes.map((entry) => entry.id)).toEqual(['monthly', 'lifetime'])
-    expect(LP_PRICING.modes.map((entry) => entry.label)).toEqual(['30 Hari', 'Akses Selamanya'])
+describe('LP_PRICING - harga yang diiklankan = harga yang ditagih', () => {
+  it('SAKLAR periode sudah dihapus: tidak ada mode "30 Hari" lagi', () => {
+    expect('modes' in LP_PRICING).toBe(false)
+    expect('toggleAria' in LP_PRICING).toBe(false)
+    expect('defaultMode' in LP_PRICING).toBe(false)
+    expect(JSON.stringify(LP_PRICING)).not.toMatch(/30 Hari/i)
     expect(LP_PRICING.savingsLabel).toBe('Paling hemat')
   })
 
-  it('harga monthly & lifetime landing = PLANS yang sama dengan checkout', () => {
+  it('harga landing = PLANS lifetime yang sama dengan checkout', () => {
     for (const plan of PLANS) {
-      expect(lpPlanPrice(plan.id, 'lifetime')).toBe(plan.lifetime)
-      expect(lpPlanPrice(plan.id, 'monthly')).toBe(plan.monthly)
+      expect(lpPlanPrice(plan.id)).toBe(plan.lifetime)
     }
-    /* Harga uji 30 Nov 2026: Rp1 / Rp2 / Rp3 */
-    expect(PLANS.map((plan) => plan.lifetime)).toEqual([1, 2, 3])
+    /* Harga rilis 7 Des 2026: 79k / 99k / 199k */
+    expect(PLANS.map((plan) => plan.lifetime)).toEqual([79_000, 99_000, 199_000])
+  })
+
+  it('klaim harian di judul diturunkan dari paket termurah (setahun pemakaian)', () => {
+    /* Rp 79.000 / 365 ≈ Rp 216/hari - bukan angka tulis tangan yang bisa
+       melenceng dari harga katalog. */
+    expect(LP_PRICING.titleEmphasis).toBe(
+      `${formatIDR(Math.round(PLANS[0].lifetime / 365))}/hari`,
+    )
+    expect(LP_PRICING.titleEmphasis).toBe('Rp 216/hari')
+    expect(LP_PRICING.titleEmphasis).not.toContain('150')
   })
 
   it('tidak ada daftar harga kedua di LP_PRICING', () => {
@@ -203,30 +213,21 @@ describe('LP_PRICING — harga yang diiklankan = harga yang ditagih', () => {
 
   it('CTA kartu membawa plan + period=lifetime yang dibaca halaman checkout', () => {
     for (const tier of LP_PRICING.tiers) {
-      expect(LP_PRICING.checkoutHref(tier.id, 'lifetime')).toBe(
+      expect(LP_PRICING.checkoutHref(tier.id)).toBe(
         `/checkout?period=lifetime&plan=${tier.id}`,
       )
     }
   })
 
   it('badge & catatan menjelaskan sekali bayar tanpa tagihan bulanan', () => {
-    expect(LP_PRICING.badges.lifetime).toContain('selamanya')
+    expect(LP_PRICING.priceBadge).toBe('Sekali Bayar')
+    expect(LP_PRICING.priceUnit).toContain('selamanya')
     expect(LP_PRICING.note.toLowerCase()).toContain('tanpa tagihan bulanan')
     expect(JSON.stringify(LP_PRICING)).not.toContain('belum tersedia di checkout')
   })
 })
 
-describe('LP_PRICING — satuan & badge periode', () => {
-  it('mode lifetime punya satuan yang tampil di samping nominal', () => {
-    expect(LP_PRICING.priceUnits.lifetime).toContain('selamanya')
-  })
-
-  it('badge status singkat menegaskan sekali bayar', () => {
-    expect(LP_PRICING.modeBadge.lifetime).toBe('Sekali Bayar')
-  })
-})
-
-describe('LP_PRICING — copy & struktur kartu versi baru', () => {
+describe('LP_PRICING - copy & struktur kartu versi baru', () => {
   it('tidak ada janji "Garansi 30 hari" di section harga', () => {
     expect(JSON.stringify(LP_PRICING)).not.toMatch(/garansi 30 hari/i)
     expect('cardNote' in LP_PRICING).toBe(false)
@@ -256,15 +257,18 @@ describe('LP_PRICING — copy & struktur kartu versi baru', () => {
     expect(waras).toBeDefined()
     if (!waras) return
 
-    for (const mode of ['monthly', 'lifetime'] as const) {
-      const diff = lpPlanPrice('waras', mode) - lpPlanPrice('catet-aja', mode)
-      /* selisih < Rp1.000 ditulis utuh (harga uji), di atasnya diringkas ke "rb" */
-      const diffLabel = diff < 1_000 ? formatIDR(diff) : `${Math.round(diff / 1000)}rb`
-      expect(diff).toBeGreaterThan(0)
-      expect(lpTierTagline(waras, mode)).toBe(
-        `Nambah ${diffLabel} aja, gak perlu capek ngetik karena semua diberesin AI.`,
-      )
-    }
+    const diff = lpPlanPrice('waras') - lpPlanPrice('catet-aja')
+    /* selisih < Rp1.000 ditulis utuh, di atasnya diringkas ke "rb" */
+    const diffLabel = diff < 1_000 ? formatIDR(diff) : `${Math.round(diff / 1000)}rb`
+    expect(diff).toBe(20_000)
+    expect(diffLabel).toBe('20rb')
+    expect(lpTierTagline(waras)).toBe(
+      `Nambah ${diffLabel} aja, gak perlu capek ngetik, semua diberesin AI.`,
+    )
+    expect(waras.tagline).toBe(
+      'Nambah 20rb aja, gak perlu capek ngetik, semua diberesin AI.',
+    )
+    expect('taglines' in waras).toBe(false)
   })
 
   it('kartu Catet Aja memakai kata "catet", dengan empat fitur AI yang dicoret', () => {
@@ -319,7 +323,7 @@ describe('LP_PRICING — copy & struktur kartu versi baru', () => {
 })
 
 
-describe('LP_MISSION — anchor & aset', () => {
+describe('LP_MISSION - anchor & aset', () => {
   it('empat kartu memakai id anchor yang diminta navbar/footer', () => {
     expect(LP_MISSION.cards.map((card) => card.id)).toEqual([
       'card-1',
@@ -372,7 +376,7 @@ describe('LP_MISSION — anchor & aset', () => {
   })
 })
 
-describe('LP_FAQ — kategori nyata, bukan tab kosong', () => {
+describe('LP_FAQ - kategori nyata, bukan tab kosong', () => {
   const categoryIds = LP_FAQ.categories.map((entry) => entry.id)
 
   it('empat kategori lokal, label Bahasa Indonesia (bukan template live)', () => {
@@ -450,8 +454,8 @@ describe('LP_FAQ — kategori nyata, bukan tab kosong', () => {
   })
 })
 
-describe('LP_CONTACT — tiga field, WhatsApp utama + email fallback', () => {
-  it('hanya tiga field: nama, kontak, pertanyaan — semuanya wajib', () => {
+describe('LP_CONTACT - tiga field, WhatsApp utama + email fallback', () => {
+  it('hanya tiga field: nama, kontak, pertanyaan - semuanya wajib', () => {
     expect(Object.keys(LP_CONTACT.form.fields)).toEqual(['name', 'contact', 'question'])
     for (const field of Object.values(LP_CONTACT.form.fields)) {
       expect(field.required).toBe(true)
@@ -517,11 +521,11 @@ describe('LP_CONTACT — tiga field, WhatsApp utama + email fallback', () => {
   })
 })
 
-describe('LP_HERO — satu janji, CTA jujur, tanpa bukti sosial karangan', () => {
+describe('LP_HERO - satu janji, CTA jujur, tanpa bukti sosial karangan', () => {
   it('headline memuat "catet keuangan", tanpa titik & tanpa latar highlight', () => {
     const headline = `${LP_HERO.headlineBefore}${LP_HERO.headlineEmphasis}${LP_HERO.headlineAfter}`
     expect(headline).toBe('Aplikasi catet keuangan buat lo yang males nyatet')
-    /* frasa kunci halaman utama — H1 satu-satunya di `/` */
+    /* frasa kunci halaman utama - H1 satu-satunya di `/` */
     expect(headline).toContain('catet keuangan')
     expect(headline.endsWith('.')).toBe(false)
     expect(LP_HERO.headlineEmphasis).toBe('males')
@@ -533,7 +537,7 @@ describe('LP_HERO — satu janji, CTA jujur, tanpa bukti sosial karangan', () =>
     )
     expect(LP_HERO.subheadline).toContain('voice note atau foto struk')
     expect(LP_HERO.subheadline).toContain('4 detik beres')
-    expect(LP_HERO.subheadline).not.toContain('—')
+    expect(LP_HERO.subheadline).not.toContain('\u2014')
   })
 
   it('hero tanpa CTA: tombol "Cobain" dihapus, badge privasi + paket default harga', () => {
@@ -544,10 +548,9 @@ describe('LP_HERO — satu janji, CTA jujur, tanpa bukti sosial karangan', () =>
     expect('ctaLabel' in LP_HERO).toBe(false)
     expect('ctaHref' in LP_HERO).toBe(false)
     expect(LP_HERO.eyebrow).toBe('100% Privat · Tanpa Akses M-Banking')
-    expect(LP_PRICING.defaultMode).toBe(LANDING_DEFAULT_PERIOD)
-    expect(LP_PRICING.defaultMode).toBe('lifetime')
-    expect(LP_PRICING.modes.find((entry) => entry.id === LP_PRICING.defaultMode)?.label).toBe(
-      'Akses Selamanya',
+    expect(LANDING_DEFAULT_PERIOD).toBe('lifetime')
+    expect(LP_PRICING.tiers.every((tier) => tier.periodLabel.toLowerCase().includes('selamanya'))).toBe(
+      true,
     )
     expect(LP_NAV.ctaLabel).toBe('Pilih Paket')
   })
@@ -558,7 +561,7 @@ describe('LP_HERO — satu janji, CTA jujur, tanpa bukti sosial karangan', () =>
   })
 })
 
-describe('lpHref — anchor dari halaman lain', () => {
+describe('lpHref - anchor dari halaman lain', () => {
   it('hanya menambahkan basePath untuk tautan hash', () => {
     expect(lpHref('#mission', '/')).toBe('/#mission')
     expect(lpHref('#card-3', '/')).toBe('/#card-3')
@@ -593,7 +596,7 @@ describe('lpHref — anchor dari halaman lain', () => {
   })
 })
 
-describe('LP_* — tidak ada sisa copy template Inggris / nama Makro', () => {
+describe('LP_* - tidak ada sisa copy template Inggris / nama Makro', () => {
   const serialized = JSON.stringify({
     mission: LP_MISSION,
     pricing: LP_PRICING,
@@ -630,7 +633,7 @@ describe('LP_* — tidak ada sisa copy template Inggris / nama Makro', () => {
     expect(serialized).not.toContain(phrase)
   })
 
-  it('copy landing bebas em-dash dan "lu" — sapaan "lo" cuma di headline hero', () => {
+  it('copy landing bebas em-dash dan "lu" - sapaan "lo" cuma di headline hero', () => {
     const copy = JSON.stringify({
       hero: LP_HERO,
       nav: LP_NAV,
@@ -640,7 +643,7 @@ describe('LP_* — tidak ada sisa copy template Inggris / nama Makro', () => {
       faq: LP_FAQ,
       contact: LP_CONTACT,
     })
-    expect(copy).not.toContain('—')
+    expect(copy).not.toContain('\u2014')
     expect(copy).not.toMatch(/\blu\b/i)
     /* "kamu" tetap sapaan default seluruh halaman. H1 hero sengaja memakai
        "lo" sesuai permintaan pemilik produk, jadi satu-satunya pengecualian
@@ -698,7 +701,7 @@ describe('LP_LIVE_SUBSCRIBERS', () => {
          mentah 255–483 KB seperti sebelumnya. */
       const kb = fs.statSync(file).size / 1024
       expect(kb, `${avatar.src} terlalu besar (${Math.round(kb)} KB)`).toBeLessThan(10)
-      /* bingkai avatar kini outline gelap tipis di komponen — data tidak
+      /* bingkai avatar kini outline gelap tipis di komponen - data tidak
          membawa warna halo lagi */
       expect('tone' in avatar).toBe(false)
     }
@@ -786,7 +789,7 @@ describe('notifikasi pembelian', () => {
 
   it('pembelian Catet Aja tidak pernah masuk notifikasi', () => {
     const items = purchaseNotificationsFromPurchases(
-      [{ name: 'Sinta', price: 1, at: '2026-10-19T11:58:00Z' }],
+      [{ name: 'Sinta', price: PLANS[0].lifetime, at: '2026-10-19T11:58:00Z' }],
       Date.parse('2026-10-19T12:00:00Z'),
     )
     expect(items).toEqual([])
@@ -796,7 +799,7 @@ describe('notifikasi pembelian', () => {
     const now = Date.parse('2026-10-19T12:00:00Z')
     const items = purchaseNotificationsFromPurchases(
       [
-        { name: 'Rina', price: 2, at: '2026-10-19T11:58:00Z' },
+        { name: 'Rina', price: PLANS[1].lifetime, at: '2026-10-19T11:58:00Z' },
         { name: 'Budi', price: 555000, at: '2026-10-19T11:50:00Z' },
       ],
       now,
@@ -855,13 +858,13 @@ describe('jam tayang notifikasi (WIB)', () => {
      · empat fitur utama benar-benar jadi H2 (lewat data judul kartu).
    ────────────────────────────────────────────────────────────────────────── */
 
-describe('LANDING_META — metadata halaman utama', () => {
+describe('LANDING_META - metadata halaman utama', () => {
   it('judul & deskripsi persis seperti yang dipakai layout dan landing', () => {
-    expect(LANDING_META.title).toBe('CatetInd — Aplikasi Catet Keuangan 4 Detik, Tanpa Ribet')
+    expect(LANDING_META.title).toBe('CatetInd - Aplikasi Catet Keuangan 4 Detik, Tanpa Ribet')
     expect(LANDING_META.description).toBe(
       'Aplikasi keuangan buat kamu yang males nyatet. Voice note atau foto struk, 4 detik beres. Biar tau duit ke mana dan gaji ga cuma numpang lewat.',
     )
-    /* judul ideal ≤ 60 karakter, deskripsi ≤ 160 — batas tampil di hasil Google */
+    /* judul ideal ≤ 60 karakter, deskripsi ≤ 160 - batas tampil di hasil Google */
     expect(LANDING_META.title.length).toBeLessThanOrEqual(60)
     expect(LANDING_META.description.length).toBeLessThanOrEqual(160)
   })
@@ -882,7 +885,7 @@ describe('LANDING_META — metadata halaman utama', () => {
     const file = path.join(process.cwd(), 'public', LANDING_META.ogImage.replace(/^\//, ''))
     expect(fs.existsSync(file), `${LANDING_META.ogImage} tidak ada`).toBe(true)
 
-    /* baca IHDR PNG (byte 16-23) — memastikan rasio berkasnya benar, bukan
+    /* baca IHDR PNG (byte 16-23) - memastikan rasio berkasnya benar, bukan
        hanya nama berkasnya. Regenerasi: `npm run landing:og-image`. */
     const png = fs.readFileSync(file)
     expect(png.subarray(1, 4).toString('ascii')).toBe('PNG')
@@ -895,7 +898,7 @@ describe('LANDING_META — metadata halaman utama', () => {
   })
 })
 
-describe('LANDING_SOFTWARE_APP — JSON-LD SoftwareApplication', () => {
+describe('LANDING_SOFTWARE_APP - JSON-LD SoftwareApplication', () => {
   it('identitas produk sesuai halaman', () => {
     expect(LANDING_SOFTWARE_APP['@context']).toBe('https://schema.org')
     expect(LANDING_SOFTWARE_APP['@type']).toBe('SoftwareApplication')
@@ -917,7 +920,7 @@ describe('LANDING_SOFTWARE_APP — JSON-LD SoftwareApplication', () => {
     expect(features.some((feature) => /tanpa langganan/i.test(feature))).toBe(true)
   })
 
-  it('harga offer DIBACA dari PLANS — bukan angka kedua', () => {
+  it('harga offer DIBACA dari PLANS - bukan angka kedua', () => {
     const offers = LANDING_SOFTWARE_APP.offers
     const prices = PLANS.map((plan) => plan.lifetime)
 
@@ -926,8 +929,8 @@ describe('LANDING_SOFTWARE_APP — JSON-LD SoftwareApplication', () => {
     expect(offers.offerCount).toBe(PLANS.length)
     expect(Number(offers.lowPrice)).toBe(Math.min(...prices))
     expect(Number(offers.highPrice)).toBe(Math.max(...prices))
-    expect(offers.lowPrice).toBe('1')
-    expect(offers.highPrice).toBe('3')
+    expect(offers.lowPrice).toBe('79000')
+    expect(offers.highPrice).toBe('199000')
   })
 
   it('tidak mengarang aggregateRating', () => {
@@ -945,7 +948,7 @@ describe('LANDING_SOFTWARE_APP — JSON-LD SoftwareApplication', () => {
   })
 })
 
-describe('LANDING_SITE_ENTITY — JSON-LD entitas merek', () => {
+describe('LANDING_SITE_ENTITY - JSON-LD entitas merek', () => {
   const [organization, website] = LANDING_SITE_ENTITY['@graph']
 
   it('Organization menyebut merek + ejaan yang benar-benar dipakai orang', () => {
@@ -986,7 +989,7 @@ describe('LANDING_SITE_ENTITY — JSON-LD entitas merek', () => {
   })
 })
 
-describe('LP_MISSION — judul tiap fitur memuat kata kuncinya', () => {
+describe('LP_MISSION - judul tiap fitur memuat kata kuncinya', () => {
   const titles = LP_MISSION.cards.map((card) => card.title.toLowerCase())
 
   it.each([

@@ -15,7 +15,7 @@
 --      pengundang yang membuka pratinjaunya sendiri mematikan tautan yang akan
 --      ia bagikan.
 --   3. Setelah berhasil gabung, membuka ulang tautannya (refresh) selalu
---      menampilkan "Tautan ini sudah dipakai" — termasuk untuk anggota yang baru
+--      menampilkan "Tautan ini sudah dipakai" - termasuk untuk anggota yang baru
 --      saja bergabung. Tidak ada cara membaca "saya sudah anggota" tanpa
 --      membakar kode.
 --
@@ -27,7 +27,7 @@
  * Dipanggil sebelum kode undangan dibuat. Dompet yang paling awal dibuat dipakai
  * ulang supaya hasilnya deterministik (model app ini: satu kantong per akun →
  * lapisan `wallets`), nama disesuaikan dengan yang diketik user, dan baris
- * keanggotaan PEMILIK (`role = 'owner'`) dipastikan ada — tanpa baris itu
+ * keanggotaan PEMILIK (`role = 'owner'`) dipastikan ada - tanpa baris itu
  * `catetind_is_joint_member` berkata "bukan anggota" untuk pemiliknya sendiri.
  *
  * Kolom keluaran ber-prefiks `pocket_*` supaya tidak bertabrakan dengan nama
@@ -80,7 +80,7 @@ grant execute on function public.catetind_ensure_joint_pocket(text) to authentic
 /*
  * Hanya dua boolean: apakah ia PEMBUAT kode, apakah ia SUDAH anggota. Dipakai
  * halaman /join untuk memutuskan antara "tawarkan tombol gabung", "ini pratinjau
- * milikmu", dan "kamu sudah anggota" — tanpa efek samping apa pun.
+ * milikmu", dan "kamu sudah anggota" - tanpa efek samping apa pun.
  *
  * `false,false` untuk tamu/kode asing, bukan error: halaman ini publik dan tidak
  * boleh gagal hanya karena pengunjungnya belum masuk.
@@ -125,12 +125,12 @@ grant execute on function public.catetind_join_state(text) to authenticated;
 /*
  * Urutannya SENGAJA: pembuat → sudah anggota → sekali-pakai → kedaluwarsa.
  *
- *   · `creator` — pemilik kode membuka pratinjaunya: TIDAK menulis apa pun,
+ *   · `creator` - pemilik kode membuka pratinjaunya: TIDAK menulis apa pun,
  *     kode tetap hidup untuk pasangannya.
- *   · `member`  — sudah anggota: idempoten, kode juga TIDAK dibakar (kalau
+ *   · `member`  - sudah anggota: idempoten, kode juga TIDAK dibakar (kalau
  *     dibakar di sini, refresh halaman oleh anggota akan mematikan undangan
  *     yang belum tentu dipakai siapa pun).
- *   · `joined`  — satu-satunya cabang yang menulis `joint_members` dan menandai
+ *   · `joined`  - satu-satunya cabang yang menulis `joint_members` dan menandai
  *     `used_by`/`used_at`; semuanya dalam satu transaksi.
  */
 drop function if exists public.catetind_accept_invite(text);

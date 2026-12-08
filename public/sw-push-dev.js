@@ -1,10 +1,10 @@
-/* CatetInd Service Worker KHUSUS PUSH — dipakai HANYA saat `pnpm dev`.
+/* CatetInd Service Worker KHUSUS PUSH - dipakai HANYA saat `pnpm dev`.
    Notifikasi tetap muncul di tray meski tab app sudah ditutup, tanpa menahan
    aset apa pun di Cache Storage.
 
    KENAPA FILE TERPISAH DARI `sw.js`: `sw.js` menyajikan `/_next/static/**`
    dengan STALE-WHILE-REVALIDATE. Aturan itu benar untuk aset produksi (namanya
-   ber-hash), tetapi di `pnpm dev` nama chunk Turbopack tidak stabil antar-edit —
+   ber-hash), tetapi di `pnpm dev` nama chunk Turbopack tidak stabil antar-edit -
    browser bisa menjalankan chunk LAMA sementara modul pemanggilnya sudah baru
    (gejala: `... is not a function`). Karena itu `service-worker-registration.tsx`
    sengaja TIDAK mendaftarkan `sw.js` di non-produksi.
@@ -12,7 +12,7 @@
    Konsekuensinya dulu: `navigator.serviceWorker.ready` TIDAK PERNAH resolve di
    dev, sehingga tombol "Aktifkan Notifikasi" berputar selamanya. File ini
    menutup celah itu dengan cara paling aman: **tidak ada handler `fetch` sama
-   sekali** (nol risiko chunk basi), hanya `push` + `notificationclick` — bagian
+   sekali** (nol risiko chunk basi), hanya `push` + `notificationclick` - bagian
    yang memang dibutuhkan Web Push. */
 
 /* ── NOTIFIKASI: TAMPILAN & TAP ───────────────────────────────────────────────
@@ -22,7 +22,7 @@
      { title, body, url, tag, kind }        kind = 'bills' | 'daily' | 'weekly'
 
    `url` WAJIB path internal. Kalau pengirim (atau pihak lain) mengirim URL
-   absolut/`//domain-lain`, SW mengabaikannya dan memakai `/` — notifikasi tidak
+   absolut/`//domain-lain`, SW mengabaikannya dan memakai `/` - notifikasi tidak
    boleh dipakai mengalihkan user ke situs lain, sekalipun push-nya sah.
    Aturan ini SAMA PERSIS dengan `sw.js` produksi. */
 

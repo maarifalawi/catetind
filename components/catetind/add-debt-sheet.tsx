@@ -22,18 +22,18 @@ import {
 } from '@/lib/data/wealth'
 import { useTodayISO } from '@/lib/use-today-iso'
 
-/* ── TAMBAH UTANG / PIUTANG — DUAL FORM (Section 7F, inventaris #v) ─────────
+/* ── TAMBAH UTANG / PIUTANG - DUAL FORM (Section 7F, inventaris #v) ─────────
    Satu sheet, DUA bentuk:
 
    1. Default = Personal (simpel). PRD 2E.2 tegas: hutang teman/keluarga TANPA
-      bunga, tenor, atau cicilan. Cukup arah, nama, jumlah, tanggal, catatan —
+      bunga, tenor, atau cicilan. Cukup arah, nama, jumlah, tanggal, catatan -
       supaya tidak terasa seperti menagih teman sendiri 😊
    2. Toggle "Ini pinjaman platform/berbunga" → form MENGEMBANG (RevealStep /
       Framer Motion) dan memunculkan field fintech: provider quick-pick 6 +
       freeform 'Lainnya…', tenor, cicilan per bulan, bunga, tanggal jatuh tempo.
 
    Shell form memakai kit bersama `budget-sheet.tsx` (Vaul mobile, dialog
-   desktop, RupiahField ber-format otomatis) — ritmenya sama dengan sheet lain
+   desktop, RupiahField ber-format otomatis) - ritmenya sama dengan sheet lain
    di app.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -45,7 +45,7 @@ export interface NewDebtInput {
   principal: number
   remaining: number
   notes?: string
-  /* — khusus platform — */
+  /* - khusus platform - */
   tenor?: number
   currentMonth?: number
   monthlyInstallment?: number
@@ -84,12 +84,12 @@ export function AddDebtSheet({
   defaultView?: 'hutangku' | 'piutangku'
 }) {
   const editing = initial !== null
-  /** judul/deskripsi/tombol berganti antar mode — teksnya di `lib/data/wealth.ts` */
+  /** judul/deskripsi/tombol berganti antar mode - teksnya di `lib/data/wealth.ts` */
   const copy = DEBT_SHEET_COPY[editing ? 'edit' : 'add']
   const [direction, setDirection] = useState<DebtDirection>('owed_by_me')
   const [name, setName] = useState('')
   const [digits, setDigits] = useState('')
-  /* sisa hanya dipakai di mode EDIT — di mode TAMBAH, catatan baru belum
+  /* sisa hanya dipakai di mode EDIT - di mode TAMBAH, catatan baru belum
      pernah dibayar sehingga sisanya selalu sama dengan pokoknya */
   const [remainingDigits, setRemainingDigits] = useState('')
   const [date, setDate] = useState('')
@@ -168,11 +168,11 @@ export function AddDebtSheet({
     !dueDateInvalid
   /**
    * Sisa: di mode TAMBAH selalu = pokok (catatan baru belum pernah dibayar).
-   * Di mode EDIT nilainya boleh dibetulkan — catatan ini diisi MANUAL, jadi
+   * Di mode EDIT nilainya boleh dibetulkan - catatan ini diisi MANUAL, jadi
    * user yang salah mengetik sisanya memang harus bisa memperbaikinya. Dibatasi
    * <= pokok supaya form ini tidak bisa menulis hutang yang sisanya lebih besar
    * dari pokoknya (kalau lebih besar dari itu, uangnya sudah berpindah dan
-   * jalurnya "Catat Bayar" — supaya ada baris kasnya).
+   * jalurnya "Catat Bayar" - supaya ada baris kasnya).
    */
   const remaining = editing ? Number(remainingDigits || '0') : principal
   const remainingInvalid = editing && remaining > principal
@@ -207,7 +207,7 @@ export function AddDebtSheet({
 
     /* Satu jalur tulis per mode: EDIT lewat `onEdit` (→ `editDebt()` di store),
        TAMBAH lewat `onSave` (→ `addDebt()`). Kalau sheet dibuka sebagai edit
-       tapi `onEdit` tidak dioper, TIDAK ada yang ditulis — lebih baik tidak
+       tapi `onEdit` tidak dioper, TIDAK ada yang ditulis - lebih baik tidak
        terjadi apa-apa daripada diam-diam membuat catatan baru. */
     if (initial) {
       if (onEdit) onEdit(initial.id, payload)
@@ -226,7 +226,7 @@ export function AddDebtSheet({
       {/* ── arah ─────────────────────────────────────────────────────────── */}
       {/* Arah hanya punya arti untuk catatan PERSONAL: pinjaman platform arahnya
           selalu "aku hutang" (payload-nya pun selalu `owed_by_me`). Sebelumnya
-          pilihan ini tetap dipajang untuk platform lalu diabaikan diam-diam —
+          pilihan ini tetap dipajang untuk platform lalu diabaikan diam-diam -
           input yang tidak berpengaruh lebih baik tidak ditawarkan. */}
       {!isPlatform && (
         <>
@@ -257,7 +257,7 @@ export function AddDebtSheet({
 
       {/* jumlah dipakai bersama: 'Jumlah' (personal) / 'Jumlah pokok' (platform).
           Di mode EDIT labelnya jadi "Jumlah pokok" untuk kedua bentuk, karena
-          di bawahnya ada kolom SISA — dua angka berbeda tidak boleh punya nama
+          di bawahnya ada kolom SISA - dua angka berbeda tidak boleh punya nama
           yang bisa tertukar. */}
       <RupiahField
         className="mt-4"
@@ -267,7 +267,7 @@ export function AddDebtSheet({
         placeholder="Rp 200.000"
       />
 
-      {/* Sisa yang belum dibayar — HANYA mode edit (paket 61). Di mode tambah,
+      {/* Sisa yang belum dibayar - HANYA mode edit (paket 61). Di mode tambah,
           catatan baru belum pernah dibayar sehingga sisanya = pokok. */}
       {editing && (
         <RupiahField
@@ -290,7 +290,7 @@ export function AddDebtSheet({
         <div className="mt-4 space-y-4">
           {/* Tanggal hanya dipajang di mode TAMBAH. Di mode EDIT field ini tidak
               menyimpan apa pun (catatan hutang tidak punya kolom tanggal sama
-              sekali — `Debt` cuma punya `dueDate` untuk jatuh tempo platform),
+              sekali - `Debt` cuma punya `dueDate` untuk jatuh tempo platform),
               dan field yang tidak menyimpan apa-apa lebih baik tidak dipajang
               daripada membuat user mengira tanggalnya ikut berubah. */}
           {!editing && (
@@ -321,12 +321,12 @@ export function AddDebtSheet({
       </div>
 
 
-      {/* ── bentuk PLATFORM — mengembang halus saat toggle dinyalakan ────── */}
+      {/* ── bentuk PLATFORM - mengembang halus saat toggle dinyalakan ────── */}
       <RevealStep show={isPlatform}>
         <div className="mt-4 space-y-4">
           <div>
             <span className="text-[14px] font-medium leading-snug text-forest">Provider</span>
-            {/* quick-pick 6 provider — deret pill bisa digulir horizontal */}
+            {/* quick-pick 6 provider - deret pill bisa digulir horizontal */}
             <div className="hide-scrollbar -mx-1 mt-2 flex gap-2 overflow-x-auto px-1 py-0.5">
               {[...PLATFORM_PROVIDERS, 'Lainnya'].map((option) => {
                 const active = provider === option
@@ -349,7 +349,7 @@ export function AddDebtSheet({
               })}
             </div>
 
-            {/* freeform — muncul begitu 'Lainnya' dipilih */}
+            {/* freeform - muncul begitu 'Lainnya' dipilih */}
             <RevealStep show={provider === 'Lainnya'}>
               <input
                 value={customProvider}
@@ -451,7 +451,7 @@ function DateField({
 }) {
   /* batas atas tanggal = HARI INI milik user (paket 57). Dulu `WEALTH_TODAY_ISO`
      yang dipatok 25 Sep: pada 28 Sep user masih bisa memilih tanggal yang sudah
-     lewat 3 hari tanpa tersadar — dan sebaliknya, hari ini sendiri bisa TIDAK
+     lewat 3 hari tanpa tersadar - dan sebaliknya, hari ini sendiri bisa TIDAK
      bisa dipilih kalau tanggalnya digeser. Nilainya diisi setelah mount, jadi
      HTML server & client tetap identik. */
   const todayValue = useTodayISO()
@@ -467,7 +467,7 @@ function DateField({
   )
 }
 
-/** Switch kecil on/off — pola sama dengan sheet Budget & Tagihan */
+/** Switch kecil on/off - pola sama dengan sheet Budget & Tagihan */
 function Switch({
   checked,
   onChange,

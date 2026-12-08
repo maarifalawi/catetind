@@ -15,7 +15,7 @@ import type {
   TransactionDetails,
 } from './types'
 
-/* ── MIDTRANS CORE API (paket 83) — TAGIHAN DI DALAM APP ─────────────────────
+/* ── MIDTRANS CORE API (paket 83) - TAGIHAN DI DALAM APP ─────────────────────
    Sampai paket 82 pembayaran mengirim user ke halaman Snap Midtrans. Sejak paket
    83 instruksinya digambar di halaman kita sendiri, jadi yang dipakai di sini
    adalah Core API:
@@ -25,14 +25,14 @@ import type {
 
    Kunci HANYA di server (`MIDTRANS_SERVER_KEY`), tidak pernah `NEXT_PUBLIC_`.
    Sandbox vs produksi dipilih lewat `MIDTRANS_IS_PRODUCTION` (default sandbox).
-   Selama kuncinya kosong, tidak ada satu pun fungsi di file ini yang menagih —
+   Selama kuncinya kosong, tidak ada satu pun fungsi di file ini yang menagih -
    route di baliknya menjawab 503 apa adanya.
 
    Semua bentuk balasan yang dibaca di bawah (nama field, isi `actions`,
    `va_numbers`, `biller_code`) sudah diuji langsung ke sandbox Midtrans, bukan
    dikira-kira. */
 
-/** umur tagihan (menit) — juga dipakai UI sebagai pengingat batas waktu */
+/** umur tagihan (menit) - juga dipakai UI sebagai pengingat batas waktu */
 export const CHARGE_EXPIRY_MINUTES = 60
 
 export function midtransServerKey(): string {
@@ -45,21 +45,21 @@ export function midtransConfigured(): boolean {
 }
 
 /* Nilai yang dianggap "produksi". Dulu hanya `'1'`, sehingga hosting yang
-   menulis `true` / `yes` / `on` diam-diam tetap memakai SANDBOX — dan tagihan
+   menulis `true` / `yes` / `on` diam-diam tetap memakai SANDBOX - dan tagihan
    produksi yang dikirim ke sandbox selalu ditolak provider (401). Penerimaan
    bentuk-bentuk itu menutup salah-set yang paling mudah terjadi. */
 const PRODUCTION_FLAGS = new Set(['1', 'true', 'yes', 'on'])
 
 /**
  * `true` = kredensial produksi (uang sungguhan). Default `false` (sandbox),
- * sama seperti `midtransCoreBase()` — kosong/tak dikenal SELALU sandbox supaya
+ * sama seperti `midtransCoreBase()` - kosong/tak dikenal SELALU sandbox supaya
  * salah konfigurasi tidak pernah menagih uang nyata tanpa sengaja.
  */
 export function midtransIsProduction(): boolean {
   return PRODUCTION_FLAGS.has((process.env.MIDTRANS_IS_PRODUCTION ?? '').trim().toLowerCase())
 }
 
-/** basis API sesuai mode (sandbox default — aman untuk uji) */
+/** basis API sesuai mode (sandbox default - aman untuk uji) */
 export function midtransCoreBase(): string {
   return midtransIsProduction()
     ? 'https://api.midtrans.com'
@@ -71,7 +71,7 @@ export function midtransChargeEndpoint(): string {
   return `${midtransCoreBase()}/v2/charge`
 }
 
-/** endpoint status satu transaksi (dipanggil SERVER — kunci tidak pernah ke browser) */
+/** endpoint status satu transaksi (dipanggil SERVER - kunci tidak pernah ke browser) */
 export function midtransStatusEndpoint(orderId: string): string {
   return `${midtransCoreBase()}/v2/${encodeURIComponent(orderId)}/status`
 }
@@ -80,18 +80,18 @@ export function midtransStatusEndpoint(orderId: string): string {
  * Gambar QR satu transaksi QRIS. Dipakai saat instruksi harus dirender ULANG
  * dari status (order dipakai ulang ketika user menekan bayar lagi): `actions[]`
  * tidak ikut di balasan status, sementara URL ini bisa diturunkan dari
- * `transaction_id` — sudah diuji: HTTP 200 `image/png` dan URL-nya SAMA PERSIS
+ * `transaction_id` - sudah diuji: HTTP 200 `image/png` dan URL-nya SAMA PERSIS
  * dengan `actions[generate-qr-code].url` dari `/v2/charge`.
  */
 export function midtransQrImageUrl(transactionId: string): string {
   return `${midtransCoreBase()}/v2/qris/${encodeURIComponent(transactionId)}/qr-code`
 }
 
-/* ── SNAP API — JALUR PRODUKSI SEJAK 30 OKTOBER 2026 ─────────────────────────
+/* ── SNAP API - JALUR PRODUKSI SEJAK 30 OKTOBER 2026 ─────────────────────────
    Merchant self-onboarded `M130180776` punya Snap aktif, tetapi Core API
    `/v2/charge` membalas `402 Payment channel is not activated` untuk semua
    kanal. Probe produksi membuktikan `POST /snap/v1/transactions` membalas
-   `201 { token, redirect_url }` — jadi tagihan dibuat lewat Snap, dan user
+   `201 { token, redirect_url }` - jadi tagihan dibuat lewat Snap, dan user
    menyelesaikan pembayaran di halaman Midtrans (redirect_url) lalu kembali ke
    `/checkout/selesai` lewat `callbacks.finish`.
 
@@ -99,7 +99,7 @@ export function midtransQrImageUrl(transactionId: string): string {
    `app.sandbox.midtrans.com` sandbox. Kunci & auth-nya sama persis dengan Core
    API (Basic serverKey:). */
 
-/** host Snap sesuai mode (sandbox default — aman untuk uji) */
+/** host Snap sesuai mode (sandbox default - aman untuk uji) */
 export function midtransSnapBase(): string {
   return midtransIsProduction() ? 'https://app.midtrans.com' : 'https://app.sandbox.midtrans.com'
 }
@@ -110,7 +110,7 @@ export function midtransSnapEndpoint(): string {
 }
 
 /**
- * CLIENT KEY Midtrans — aman dikirim ke browser (memang itu fungsinya: dipakai
+ * CLIENT KEY Midtrans - aman dikirim ke browser (memang itu fungsinya: dipakai
  * `snap.js` untuk mengenali merchant). BUKAN kunci rahasia; kunci rahasia
  * (`MIDTRANS_SERVER_KEY`) tetap hanya di server.
  *
@@ -146,12 +146,12 @@ export function midtransAuthHeader(serverKey = midtransServerKey()): string {
  * Verifikasi tanda tangan notifikasi webhook Midtrans:
  *     sha512(order_id + status_code + gross_amount + serverKey)
  *
- * `serverKey` dibaca dari `MIDTRANS_SERVER_KEY` — jadi begitu env berisi kunci
+ * `serverKey` dibaca dari `MIDTRANS_SERVER_KEY` - jadi begitu env berisi kunci
  * PRODUCTION (`Mid-server-…` dari dashboard produksi), rumus yang sama langsung
  * memverifikasi notifikasi produksi. Tidak ada rumus khusus sandbox/produksi:
  * Midtrans memakai formula yang identik di kedua mode.
  *
- * `false` kalau kunci kosong — fail-closed: tanpa kunci, TIDAK ada notifikasi
+ * `false` kalau kunci kosong - fail-closed: tanpa kunci, TIDAK ada notifikasi
  * yang dianggap sah.
  *
  * Perbandingan memakai `timingSafeEqual` (bukan `===`) supaya waktu eksekusi
@@ -213,7 +213,7 @@ export function midtransExpiryToIso(value: unknown): string | null {
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString()
 }
 
-/** balasan mentah Midtrans — hanya field yang benar-benar dipakai */
+/** balasan mentah Midtrans - hanya field yang benar-benar dipakai */
 export interface RawTransaction {
   status_code?: string
   status_message?: string
@@ -245,7 +245,7 @@ function actionUrl(raw: RawTransaction, name: string): string | null {
  * Instruksi bayar dari balasan `/v2/charge`. Bentuk balasan `/v2/{order_id}/status`
  * untuk keempat kanal ini identik, jadi satu fungsi cukup untuk dua-duanya.
  *
- * `null` = provider tidak memberi apa pun yang bisa digambar — pemanggil wajib
+ * `null` = provider tidak memberi apa pun yang bisa digambar - pemanggil wajib
  * mengatakannya apa adanya (jangan menggambar QR/VA karangan).
  */
 export function paymentInstructionsFromTransaction(
@@ -356,7 +356,7 @@ export async function createCoreCharge(
   try {
     const res = await callMidtrans(midtransChargeEndpoint(), {
       method: 'POST',
-      /* Webhook MILIK KITA dititipkan per transaksi — app tidak bergantung pada
+      /* Webhook MILIK KITA dititipkan per transaksi - app tidak bergantung pada
          setelan dashboard Midtrans, dan otomatis benar di localhost maupun
          produksi (lihat §4.3 dokumen paket 83). */
       headers: intent.notificationUrl ? { 'X-Override-Notification': intent.notificationUrl } : {},
@@ -376,7 +376,7 @@ export async function createCoreCharge(
     const raw = (await res.json().catch(() => null)) as RawTransaction | null
     const providerStatus = Number(raw?.status_code ?? res.status)
     /* Midtrans bisa membalas HTTP 200 dengan `status_code` >= 400 (mis. 406 saat
-       order ditagih ulang) — dua-duanya diperlakukan sebagai kegagalan. */
+       order ditagih ulang) - dua-duanya diperlakukan sebagai kegagalan. */
     if (!res.ok || !raw || providerStatus >= 400) {
       return failure('provider', res.ok ? 502 : res.status, providerMessage(raw, res.status))
     }
@@ -407,7 +407,7 @@ export async function createCoreCharge(
 /**
  * Tanya status satu transaksi ke `GET /v2/{order_id}/status` (dipanggil SERVER;
  * kunci tidak pernah ke browser). `404` dibedakan: transaksi belum tercatat di
- * provider, bukan error — jadi UI bisa berkata jujur.
+ * provider, bukan error - jadi UI bisa berkata jujur.
  *
  * `method` opsional; kalau dikirim, instruksinya ikut dirender ulang dari status
  * (dipakai saat order yang sama dipakai ulang).
@@ -467,7 +467,7 @@ export async function fetchTransactionStatus(
  * (baris `purchases`-nya lalu ditandai `cancel` oleh RPC pemenuhan).
  *
  * Pada Snap, transaksi baru lahir saat user membuka halaman pembayaran. Untuk
- * order yang tokennya belum pernah dibuka, endpoint ini membalas 404 — itu
+ * order yang tokennya belum pernah dibuka, endpoint ini membalas 404 - itu
  * BUKAN kegagalan yang perlu dilaporkan: tidak ada tagihan hidup yang tersisa.
  */
 export async function cancelTransaction(orderId: string): Promise<boolean> {
@@ -485,7 +485,7 @@ export async function cancelTransaction(orderId: string): Promise<boolean> {
 
 /* ── SNAP: BUAT TOKEN TAGIHAN (satu-satunya jalur produksi) ───────────────── */
 
-/** balasan `POST /snap/v1/transactions` — hanya field yang benar-benar dipakai */
+/** balasan `POST /snap/v1/transactions` - hanya field yang benar-benar dipakai */
 interface RawSnapToken {
   token?: string
   redirect_url?: string
@@ -500,12 +500,12 @@ export interface SnapCharge {
   method: PaymentMethodId
   /** token Snap (dicadangkan untuk `snap.js` kalau popup dipakai nanti) */
   token: string
-  /** halaman pembayaran Midtrans — tujuan tombol utama di `/checkout/bayar` */
+  /** halaman pembayaran Midtrans - tujuan tombol utama di `/checkout/bayar` */
   redirectUrl: string
   /**
    * Batas waktu tagihan. Snap TIDAK mengembalikan `expiry_time` saat token
    * dibuat, jadi ini waktu yang kita MINTA (`expiry.duration`), bukan tebakan
-   * dari provider — UI memakainya sebagai pengingat, bukan sebagai bukti.
+   * dari provider - UI memakainya sebagai pengingat, bukan sebagai bukti.
    */
   expiresAt: string
 }
@@ -523,7 +523,7 @@ export interface SnapCharge {
  * Versi pertama fungsi ini hanya mengenali kalimat Inggris, jadi pesan mentah
  * itu lolos ke layar user ("Pembayaran tidak dimulai. transaction_details.
  * order_id sudah digunakan") setiap kali ia menekan "Bayar sekarang" untuk
- * kedua kalinya — padahal jalan keluarnya sudah ada: buat order baru.
+ * kedua kalinya - padahal jalan keluarnya sudah ada: buat order baru.
  * Karena itu kedua bahasa dikenali di sini, satu tempat.
  */
 export function isDuplicateOrderIdError(message: string | null | undefined): boolean {
@@ -545,7 +545,7 @@ export function isDuplicateOrderIdError(message: string | null | undefined): boo
  * `enabled_payments` dipetakan dari metode pilihan user
  * (`snapEnabledPayments()`), jadi halaman Snap langsung terbuka pada metode itu.
  * `callbacks.finish` membawa user kembali ke `/checkout/selesai?order_id=…`
- * setelah membayar — halaman itu MEMBACA DATABASE, tidak mempercayai query.
+ * setelah membayar - halaman itu MEMBACA DATABASE, tidak mempercayai query.
  */
 export async function createSnapCharge(
   intent: PaymentIntent,

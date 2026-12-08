@@ -73,10 +73,10 @@ import {
   type CashDirection,
 } from '@/lib/data/wealth-cash'
 
-/* ── TAB 3 — HUTANG / DEBT MANAGER (Section 7) ──────────────────────────────
+/* ── TAB 3 - HUTANG / DEBT MANAGER (Section 7) ──────────────────────────────
    Halaman ini TIDAK menampilkan daftar hutang biasa. Dua ide besarnya:
 
-   1. DEBT SNOWBALL TRACKER (7C) — hutang platform digambar sebagai gunung es
+   1. DEBT SNOWBALL TRACKER (7C) - hutang platform digambar sebagai gunung es
       yang dilumerkan: bar diurut dari sisa TERKECIL (metode bola salju), porsi
       terracotta = sisa, porsi sage = yang sudah lunas. Begitu satu hutang
       lunas, barnya meluncur ke sage penuh + confetti + menyusut dengan pegas.
@@ -89,30 +89,30 @@ import {
       begitu pula badge "Mulai dari sini", label "% lunas" per baris, dan
       subtitle onboarding "Lunasi dari yang terkecil dulu."
 
-   2. DTI yang jujur tapi tidak menghakimi (7B) — cicilan platform dibanding
+   2. DTI yang jujur tapi tidak menghakimi (7B) - cicilan platform dibanding
       pemasukan bulanan, dengan tiga nada kanon (sage / amber / terracotta).
       Terracotta BUKAN merah: PRD 2E.2 sengaja memilih warna hangat + copy
       empatik supaya tidak memicu financial anxiety. Badge DTI adalah sinyal
       utama; "Cicilan …/bln" menempel sebagai sub-label redup.
 
    Cicilan platform juga dinyatakan terang-terangan: uangnya sudah dipotong dari
-   Jatah Harian (Domain 2B) — user tahu ke mana income pool pergi sebelum
+   Jatah Harian (Domain 2B) - user tahu ke mana income pool pergi sebelum
    dana bagi-bagi harian.
 
    Sejak paket 17, tiap baris hutang platform memuat RIWAYAT PEMBAYARAN
    (`debt_payments`) saat dibuka: tanggal + dompet sumber tiap pembayaran. Dulu
-   tempatnya hanya paragraf janji "akan tampil di sini" — sekarang setiap baris
+   tempatnya hanya paragraf janji "akan tampil di sini" - sekarang setiap baris
    adalah pembayaran nyata, termasuk yang baru dicatat lewat "Catat Bayar".
 
    Sejak paket 41, "Catat Bayar" dan "Diterima" BENAR-BENAR menggerakkan kas:
    dompet yang dipilih didebit/dikredit lewat `lib/money/store.ts`
    (`postDebtSettlement`), jadi pelunasan tidak lagi menaikkan Net Worth tanpa
    uang keluar (temuan audit #1). Pilihan dompetnya datang dari ledger yang asli
-   (`walletOptions`), bukan daftar mock — dulu daftar itu memuat "OVO" yang tidak
+   (`walletOptions`), bukan daftar mock - dulu daftar itu memuat "OVO" yang tidak
    ada di ledger, sehingga memilihnya berarti hutang "lunas" tanpa uang pindah.
 
    Sejak paket 61 setiap kartu PERSONAL punya BARIS AKSI yang selalu terlihat
-   (`DebtActionRow`): aksi uang, Edit, dan Hapus — bukan lagi aksi yang harus
+   (`DebtActionRow`): aksi uang, Edit, dan Hapus - bukan lagi aksi yang harus
    ditebak lewat gestur atau dibuka dengan expand. Yang menulis ke store tetap
    halaman (`wealth-screen.tsx`), termasuk dialog konfirmasi & jendela Undo.
    ────────────────────────────────────────────────────────────────────────── */
@@ -133,14 +133,14 @@ export function WealthHutang({
   emptyContextLine,
 }: {
   debts: Debt[]
-  /** ledger pembayaran hutang (`debt_payments`) — riwayat per hutang diturunkan dari sini */
+  /** ledger pembayaran hutang (`debt_payments`) - riwayat per hutang diturunkan dari sini */
   payments: DebtPayment[]
   view: DebtView
   onChangeView: (view: DebtView) => void
   masked: boolean
-  /** pemasukan bulanan — pembagi rasio DTI (sinkron Daily HUD / Domain 2B) */
+  /** pemasukan bulanan - pembagi rasio DTI (sinkron Daily HUD / Domain 2B) */
   monthlyIncome: number
-  /** id hutang yang barnya baru saja lunas — memicu confetti + kolaps */
+  /** id hutang yang barnya baru saja lunas - memicu confetti + kolaps */
   celebrateId: string | null
   /** dompet dari ledger (BCA, GoPay, Tunai, dompet buatan user) + saldonya */
   walletOptions: { id: string; label: string; displayLabel?: string; balance: number }[]
@@ -148,7 +148,7 @@ export function WealthHutang({
   /**
    * Aksi uang: `amount` = nominal yang diserahkan/diterima, `walletId` = dompet
    * yang benar-benar tersentuh. Mengembalikan `true` kalau baris ledger berhasil
-   * ditulis — kalau `false` (saldo kurang / nominal tidak sah) sheet TETAP terbuka
+   * ditulis - kalau `false` (saldo kurang / nominal tidak sah) sheet TETAP terbuka
    * supaya user bisa membetulkan, bukan ditutup seolah berhasil.
    */
   onPayDebt: (debt: Debt, amount: number, date: string, walletId: string) => boolean
@@ -159,11 +159,11 @@ export function WealthHutang({
   onEditDebt: (debt: Debt) => void
   /**
    * Minta konfirmasi hapus catatan ini (paket 61). Halaman yang memegang dialog
-   * & jendela Undo — komponen ini tidak menghapus apa pun sendiri.
+   * & jendela Undo - komponen ini tidak menghapus apa pun sendiri.
    */
   onDeleteDebt: (debt: Debt) => void
   /**
-   * Judul empty state khusus konteks uang (paket 47) — diteruskan halaman
+   * Judul empty state khusus konteks uang (paket 47) - diteruskan halaman
    * Kekayaan HANYA kalau daftar kosong karena penyaring konteks, bukan karena
    * user memang belum punya catatan hutang/piutang.
    */
@@ -181,7 +181,7 @@ export function WealthHutang({
   /**
    * true = pemasukan bulanan user sudah diatur (paket 57).
    *
-   * Kalau belum, `dtiRatio()` bernilai 0 — dan menampilkan "DTI 0% — Sehat"
+   * Kalau belum, `dtiRatio()` bernilai 0 - dan menampilkan "DTI 0% - Sehat"
    * adalah klaim aman tanpa dasar. Kartunya berpindah ke label "Belum bisa
    * dihitung" + satu kalimat jalan keluar (`DTI_UNKNOWN_COPY`).
    */
@@ -197,7 +197,7 @@ export function WealthHutang({
    * true = ada bar snowball yang sedang mencair untuk hutang yang sudah lunas.
    * Keadaan itu SENGAJA dihitung sebagai "belum kosong": kartu perayaan
    * "Semua hutangmu LUNAS!" baru muncul setelah animasinya selesai (halaman
-   * melepas `celebrateId` setelah SETTLE_DELAY) — persis ritme lama, waktu
+   * melepas `celebrateId` setelah SETTLE_DELAY) - persis ritme lama, waktu
    * statusnya masih ditahan di halaman.
    */
   const melting =
@@ -223,7 +223,7 @@ export function WealthHutang({
         >
           {/* Baris metrik: DTI adalah badge UTAMA (satu-satunya sinyal status),
               cicilan bulanan jadi sub-label redup di sampingnya. Dulu keduanya
-              berbagi satu baris tanpa hierarki — mata tidak tahu mana yang
+              berbagi satu baris tanpa hierarki - mata tidak tahu mana yang
               harus dibaca dulu. Tanpa total: totalnya sudah jadi fokus di
               kepala kartu panel (wealth-screen). */}
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
@@ -295,7 +295,7 @@ export function WealthHutang({
           /* uang benar-benar bergerak di sini: store menulis baris ledger
              (`debt_payment`/`receivable_payment` + `change` bila lebih bayar).
              Kalau ditolak (saldo kurang / nominal tidak sah) sheet tetap terbuka
-             — user harus melihat kenapa, bukan dibiarkan mengira sudah tercatat. */
+             - user harus melihat kenapa, bukan dibiarkan mengira sudah tercatat. */
           if (!payTarget) return false
           const ok = onPayDebt(payTarget, amount, date, wallet)
           if (ok) setPayTarget(null)
@@ -306,9 +306,9 @@ export function WealthHutang({
   )
 }
 
-/* SegmentedControl DIHAPUS — toggle Hutang/Piutang kini hidup di kepala kartu
+/* SegmentedControl DIHAPUS - toggle Hutang/Piutang kini hidup di kepala kartu
    panel (`PanelToggle` di wealth-screen) supaya kartu Kekayaan | Hutang simetris. */
-/* SummaryCard DIHAPUS — total & DTI dulu diulang di sini; sekarang totalnya di
+/* SummaryCard DIHAPUS - total & DTI dulu diulang di sini; sekarang totalnya di
    kepala kartu panel dan DTI jadi baris mikro di `WealthHutang`. */
 
 /** judul kelompok daftar (PERSONAL / PIUTANG) */
@@ -332,13 +332,13 @@ function EmptyDebtState({
   allSettled: boolean
   onAdd: () => void
   /**
-   * Judul khusus konteks (paket 47) — diisi HANYA kalau user punya hutang/piutang
+   * Judul khusus konteks (paket 47) - diisi HANYA kalau user punya hutang/piutang
    * tapi tidak satu pun di konteks aktif, supaya tab kosong tetap punya
    * penjelasan ("Belum ada hutang di konteks Bersama").
    */
   contextLine?: string
 }) {
-  /* semua hutang lunas — perayaan khusus, bukan empty state biasa */
+  /* semua hutang lunas - perayaan khusus, bukan empty state biasa */
   if (allSettled) {
     return (
       <div className="mt-5 flex flex-col items-center overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-sage via-cream to-mint-soft/60 px-6 py-10 text-center ring-1 ring-hud-sage/40">
@@ -363,7 +363,7 @@ function EmptyDebtState({
   const piutang = view === 'piutangku'
 
   /* H8-4 (audit UI/UX): kalau memang belum ada catatan sama sekali, section
-     ini cukup SATU baris positif + "Tambah" sebagai text link — jangan
+     ini cukup SATU baris positif + "Tambah" sebagai text link - jangan
      sisakan kotak besar kosong. Kasus "konteks aktif kosong" tetap pakai
      kartu penjelasan di bawah karena ia butuh menjelaskan sebabnya. */
   if (!contextLine) {
@@ -392,7 +392,7 @@ function EmptyDebtState({
         {contextLine ?? (piutang ? EMPTY_PIUTANG_TITLE : EMPTY_HUTANG_TITLE)}
       </h2>
       {/* empty state per konteks: judul + satu tombol saja. Paragraf penjelas
-          "apa itu konteks" dihapus — konteksnya sudah aktif di kepala halaman. */}
+          "apa itu konteks" dihapus - konteksnya sudah aktif di kepala halaman. */}
       {!contextLine && (
         <p className="mt-1.5 max-w-sm text-[14px] leading-relaxed text-forest-muted">
           {piutang ? EMPTY_PIUTANG_COPY : EMPTY_HUTANG_COPY}
@@ -414,10 +414,10 @@ function EmptyDebtState({
   )
 }
 
-/* ── 7C: DEBT SNOWBALL TRACKER — sekaligus DAFTAR hutang platform ───────────
+/* ── 7C: DEBT SNOWBALL TRACKER - sekaligus DAFTAR hutang platform ───────────
    Satu kartu berisi:
    - header progres keseluruhan: bar tipis dengan nominal DIBAYAR di ujung kiri
-     dan TOTAL POKOK di ujung kanan (tanpa label teks "lunas" — panjang bar
+     dan TOTAL POKOK di ujung kanan (tanpa label teks "lunas" - panjang bar
      sudah menyatakan progresnya)
    - satu baris per hutang platform, DIURUT dari sisa terkecil → terbesar
      (metode bola salju: habisi yang kecil dulu, menang cepat, baru yang besar)
@@ -437,7 +437,7 @@ function SnowballTracker({
 }: {
   rows: SnowballRow[]
   progress: { paid: number; principal: number; pct: number }
-  /** ledger pembayaran — riwayat tiap hutang diturunkan dari daftar yang sama */
+  /** ledger pembayaran - riwayat tiap hutang diturunkan dari daftar yang sama */
   payments: DebtPayment[]
   masked: boolean
   celebrateId: string | null
@@ -463,7 +463,7 @@ function SnowballTracker({
           {SNOWBALL_TITLE}
         </h3>
 
-        {/* progres keseluruhan — bar tipis, nominal di kedua ujungnya.
+        {/* progres keseluruhan - bar tipis, nominal di kedua ujungnya.
             Tidak ada teks "Snowball Progress: … lunas": bar + dua nominal ini
             mengucapkan hal yang sama tanpa satu kalimat pun. */}
         <div className="mt-4">
@@ -514,7 +514,7 @@ function SnowballTracker({
 /* ── satu baris hutang platform (bar gunung es + aksi + riwayat) ─────────────
    Lebar track = ukuran pokok asli (relatif terhadap pokok terbesar), lebar isi
    = sisa hutang. Jadi sekali lihat: "yang ini besar banget, yang ini tinggal
-   dikit" — sekaligus kelihatan mana yang paling cepat habis.
+   dikit" - sekaligus kelihatan mana yang paling cepat habis.
 
    Baris ini JUGA entri daftar hutangnya (section PLATFORM terpisah sudah
    dihapus): provider, konteks, sisa, jatuh tempo, dan "Catat Bayar" hidup di
@@ -522,7 +522,7 @@ function SnowballTracker({
    tampil di mana pun lagi).
 
    Saat baru lunas: bar jadi sage penuh, confetti meletus, lalu bar MENYUSUT
-   ke tinggi 0 dengan pegas — gunung esnya benar-benar "mencair" dan hilang
+   ke tinggi 0 dengan pegas - gunung esnya benar-benar "mencair" dan hilang
    dari daftar. */
 function SnowballBar({
   row,
@@ -595,7 +595,7 @@ function SnowballBar({
             {/* konteks uang ikut di baris kedua (bukan chip di baris nama) supaya
                 nama platform tetap utuh walau pil "Bayar" ada di kanan */}
             <span className="text-forest-muted"> · {CONTEXT_LABEL[debt.scope]}</span>
-            {/* label jatuh tempo HANYA dirender kalau tanggalnya ada — label
+            {/* label jatuh tempo HANYA dirender kalau tanggalnya ada - label
                 kosong ("Jatuh tempo tanggal" tanpa angka) lebih buruk daripada
                 tidak ada label sama sekali */}
             {debt.dueDate ? ` · Jatuh tempo tanggal ${debt.dueDate}` : ''}
@@ -606,7 +606,7 @@ function SnowballBar({
             halaman Tagihan) + menu "…" berisi Edit/Hapus. Labelnya pendek
             (`payShort`) supaya nama platform tidak terpotong; `aria-label`
             tetap menyebut aksi panjang + nama platform.
-            Badge "Mulai dari sini" dihapus — urutan barisnya sendiri sudah
+            Badge "Mulai dari sini" dihapus - urutan barisnya sendiri sudah
             menyatakan dari mana mulai. */}
         <div className="flex shrink-0 items-center gap-1 self-center">
           {!done && (
@@ -648,7 +648,7 @@ function SnowballBar({
         </div>
       </div>
 
-      {/* riwayat pembayaran — satu-satunya data hutang ini yang tidak tampil
+      {/* riwayat pembayaran - satu-satunya data hutang ini yang tidak tampil
           di baris (tanggal + dompet sumber tiap pembayaran) */}
       <AnimatePresence initial={false}>
         {expanded && (
@@ -756,7 +756,7 @@ function ConfettiBurst() {
 }
 
 
-/* ── MENU "…" KARTU HUTANG — satu bentuk untuk platform & personal ──────────
+/* ── MENU "…" KARTU HUTANG - satu bentuk untuk platform & personal ──────────
    Edit/Hapus tidak boleh mendominasi kartu (H8-3), jadi keduanya hidup di balik
    satu menu. Dipakai dua tempat:
      · baris snowball platform → varian `compact` (size-8, tanpa ring) supaya
@@ -769,7 +769,7 @@ function DebtRowMenu({
   onDelete,
   compact = false,
 }: {
-  /** nama catatan — dipakai di `aria-label` supaya tombol ikonnya tidak ambigu */
+  /** nama catatan - dipakai di `aria-label` supaya tombol ikonnya tidak ambigu */
   name: string
   onEdit: () => void
   onDelete: () => void
@@ -796,7 +796,7 @@ function DebtRowMenu({
       </button>
       {actionsOpen && (
         <div className="absolute right-0 top-full z-20 mt-1">
-          {/* PAKET 95 — menu "…" memakai panel daftar bersama (ikon + judul +
+          {/* PAKET 95 - menu "…" memakai panel daftar bersama (ikon + judul +
               sub-barisan), sama seperti pemilih konteks & menu kartu dompet. */}
           <MenuPanel role="menu" label={WEALTH_ROW_ACTION.menuAria(name)} className="w-52">
             <MenuOption
@@ -825,15 +825,15 @@ function DebtRowMenu({
   )
 }
 
-/* ── BARIS AKSI KARTU HUTANG PERSONAL — SELALU TERLIHAT (paket 61.1) ─────────
+/* ── BARIS AKSI KARTU HUTANG PERSONAL - SELALU TERLIHAT (paket 61.1) ─────────
    Kartu personal tetap memakai baris aksi selebar kartu karena isinya bukan
    tabel: aksi uang ("Diterima"/"Catat Bayar") adalah alasan kartu itu ada, dan
    baris hutang platform kini membawa pil aksinya sendiri di dalam baris snowball.
 
    Catatan yang sudah lunas tidak menawarkan aksi uang (tidak ada yang perlu
-   dibayar) — gantinya stempel LUNAS — tapi Edit & Hapus tetap ada lewat menu
+   dibayar) - gantinya stempel LUNAS - tapi Edit & Hapus tetap ada lewat menu
    "…". Komponen ini MURNI tampilan: halaman (`wealth-screen.tsx`) yang
-   memutuskan apa yang terjadi — begitu juga dialog konfirmasi & jendela Undo. */
+   memutuskan apa yang terjadi - begitu juga dialog konfirmasi & jendela Undo. */
 function DebtActionRow({
   name,
   payLabel,
@@ -842,7 +842,7 @@ function DebtActionRow({
   onEdit,
   onDelete,
 }: {
-  /** nama catatan — dipakai di `aria-label` supaya tombol ikonnya tidak ambigu */
+  /** nama catatan - dipakai di `aria-label` supaya tombol ikonnya tidak ambigu */
   name: string
   /** label aksi uang; kosong = kartu ini tidak punya aksi uang */
   payLabel?: string
@@ -884,7 +884,7 @@ function DebtActionRow({
 /* ── 7D: sheet kecil "Catat Bayar" ──────────────────────────────────────────
    Nominal sudah terisi otomatis sebesar cicilan bulanan (user tinggal
    menyesuaikan kalau bayar lebih), plus tanggal & sumber dompet. Submit
-   memicu bar snowball menyusut — jadi pembayaran bukan cuma catatan mati. */
+   memicu bar snowball menyusut - jadi pembayaran bukan cuma catatan mati. */
 /* ── 7D: sheet "Catat Bayar" / "Terima" (satu sheet, dua arah) ───────────────
    Nominal sudah terisi otomatis (cicilan bulanan untuk platform, seluruh sisa
    untuk personal/piutang), plus tanggal & dompet. Yang membedakan dari versi
@@ -901,7 +901,7 @@ function DebtCashSheet({
 }: {
   debt: Debt | null
   masked: boolean
-  /** dompet dari ledger + saldonya — supaya user tahu uangnya cukup atau tidak */
+  /** dompet dari ledger + saldonya - supaya user tahu uangnya cukup atau tidak */
   walletOptions: { id: string; label: string; displayLabel?: string; balance: number }[]
   onClose: () => void
   /** `true` = baris kas berhasil ditulis dan sheet boleh ditutup */
@@ -992,7 +992,7 @@ function DebtCashSheet({
               plan.settled,
             )}
           </p>
-          {/* kas-nya benar-benar bergerak — sebutkan nominal & dompetnya */}
+          {/* kas-nya benar-benar bergerak - sebutkan nominal & dompetnya */}
           <p className="text-[12.5px] leading-relaxed text-forest-muted">
             {direction === 'out'
               ? DEBT_CASH_COPY.cashOutLine(maskMoney(plan.cashMoved, masked), selected?.label ?? '')
@@ -1038,7 +1038,7 @@ function DebtCashSheet({
           </>
         )}
         {/* saldo tidak cukup / nominal tidak sah: tampil DI SINI, bukan sebagai
-            toast yang hilang — user harus bisa membetulkan tanpa menebak.
+            toast yang hilang - user harus bisa membetulkan tanpa menebak.
             Dua sumber: pesan dari percobaan simpan yang ditolak store (`error`)
             dan pemeriksaan lokal atas saldo dompet terpilih (`notEnough`), yang
             sudah menghalangi tombol simpan sejak awal. */}
@@ -1056,7 +1056,7 @@ function DebtCashSheet({
 /* ── 7E: kelompok hutang personal (dipisah dari platform) ───────────────────
    Nada nurturing tetap ada di mana yang perlu (empty state satu baris), tapi
    paragraf pembuka yang selalu tampil sudah dihapus: hutang personal bukan
-   produk kredit — tidak ada bunga, tenor, atau badge menakutkan di sini, cuma
+   produk kredit - tidak ada bunga, tenor, atau badge menakutkan di sini, cuma
    arah, nama, nominal. */
 function PersonalSection({
   title,
@@ -1076,9 +1076,9 @@ function PersonalSection({
   /** id catatan yang baru saja lunas lewat aksi uang (memicu confetti section) */
   celebrateId: string | null
   onCash: (debt: Debt) => void
-  /** tombol "+" di empty state — satu-satunya jalan keluar dari daftar kosong */
+  /** tombol "+" di empty state - satu-satunya jalan keluar dari daftar kosong */
   onAdd: () => void
-  /** pintu edit & hapus (paket 61) — diteruskan apa adanya ke tiap kartu */
+  /** pintu edit & hapus (paket 61) - diteruskan apa adanya ke tiap kartu */
   onEdit: (debt: Debt) => void
   onDelete: (debt: Debt) => void
 }) {
@@ -1094,12 +1094,12 @@ function PersonalSection({
   )
 
   /**
-   * Confetti kecil 1.5 detik — dirayakan di level SECTION supaya tetap terlihat
+   * Confetti kecil 1.5 detik - dirayakan di level SECTION supaya tetap terlihat
    * walau kartunya langsung pindah ke grup "Sudah Lunas".
    *
    * Sejak paket 41 perayaan dipicu dari `celebrateId` (bukan langsung dari klik):
    * "Tandai Lunas" yang dulu hanya mengubah status tanpa menyentuh kas sudah
-   * tidak ada — sekarang statusnya berubah SETELAH baris kas benar-benar ditulis.
+   * tidak ada - sekarang statusnya berubah SETELAH baris kas benar-benar ditulis.
    */
   useEffect(() => {
     if (!celebrateId || shown.current === celebrateId) return
@@ -1116,7 +1116,7 @@ function PersonalSection({
       {burst && <ConfettiBurst />}
 
       {/* empty state BAKU app: ikon kecil + satu baris + satu tombol aksi.
-          Paragraf nurturing yang dulu menetap di atas daftar sudah dihapus —
+          Paragraf nurturing yang dulu menetap di atas daftar sudah dihapus -
           user yang paham tidak perlu membacanya lagi, user baru cukup membaca
           satu baris ini. Disusun vertikal (bukan sebaris) supaya kalimatnya
           tidak terpotong/terlipat di layar 320–390 px. */}
@@ -1186,7 +1186,7 @@ function PersonalSection({
 /* ── kartu hutang personal (dua arah) ───────────────────────────────────────
    Ikon panah menunjukkan arah uang: panah masuk (sage) = dia yang hutang ke
    aku, panah keluar (terracotta) = aku yang hutang. Kartu lunas dapat pita sage,
-   nominal dicoret, dan stempel diagonal — pola yang sama dengan halaman
+   nominal dicoret, dan stempel diagonal - pola yang sama dengan halaman
    Tagihan supaya "lunas" terasa sama di seluruh app. */
 function PersonalDebtCard({
   debt,
@@ -1201,7 +1201,7 @@ function PersonalDebtCard({
   masked: boolean
   settled: boolean
   delay: number
-  /** buka sheet uang (bayar hutang / terima piutang) — debit/kredit kas asli */
+  /** buka sheet uang (bayar hutang / terima piutang) - debit/kredit kas asli */
   onCash: () => void
   /** buka sheet edit (paket 61) */
   onEdit: () => void
@@ -1271,11 +1271,11 @@ function PersonalDebtCard({
         </span>
       </span>
 
-      {/* AKSI LANGSUNG TERLIHAT (paket 61.1) — baris yang SAMA dengan kartu
+      {/* AKSI LANGSUNG TERLIHAT (paket 61.1) - baris yang SAMA dengan kartu
           hutang platform: aksi uang + edit + hapus. Label uangnya ikut arah
           (piutang = uang MASUK ke dompet, hutang personal = uang KELUAR).
-          Catatan yang sudah lunas tidak menawarkan aksi uang sama sekali —
-          cuma stempel LUNAS — tapi Edit/Hapus tetap terjangkau di sini. */}
+          Catatan yang sudah lunas tidak menawarkan aksi uang sama sekali -
+          cuma stempel LUNAS - tapi Edit/Hapus tetap terjangkau di sini. */}
       <DebtActionRow
         name={debtName(debt)}
         payLabel={
@@ -1331,6 +1331,6 @@ function DateField({
   )
 }
 
-/* `formatSheetDate` DIHAPUS — format tanggal kini milik `DateField` bersama
+/* `formatSheetDate` DIHAPUS - format tanggal kini milik `DateField` bersama
    (`formatDateLabel` di budget-sheet.tsx), satu bentuk untuk semua sheet. */
 

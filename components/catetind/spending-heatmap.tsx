@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils'
    GitHub, jadi pola mingguan langsung terlihat.
 
    Angka hari ditulis di dalam sel sebagai jangkar waktu, dan nominalnya muncul
-   sebagai BUBBLE melayang ber-caret tepat di atas sel yang sedang disentuh —
+   sebagai BUBBLE melayang ber-caret tepat di atas sel yang sedang disentuh -
    bukan teks statis yang tidak jelas menunjuk ke kotak mana.
 
    Empat tingkat memakai SATU warna brand (forest) dengan opasitas bertingkat.
@@ -51,7 +51,7 @@ const LEVEL_TEXT_CLASS: Record<HeatmapDay['level'], string> = {
 /* H3-2 (audit UI/UX): legenda dulu terlalu kecil & cuma kata ("Sedikit",
    "Sedang"). Sekarang labelnya memuat ANGKA nyata. Ambang level di
    `buildSpendingHeatmapFromTransactions` bersifat RELATIF terhadap hari
-   terboros (30% & 62% dari puncak), jadi angkanya dihitung dari puncak itu —
+   terboros (30% & 62% dari puncak), jadi angkanya dihitung dari puncak itu -
    bukan angka karangan. */
 
 /** bubble di tepi kiri/kanan digeser masuk supaya tidak terpotong tepi kartu */
@@ -161,7 +161,7 @@ export function SpendingHeatmap({
                       {dayOfMonth}
                     </button>
 
-                    {/* bubble nominal — menempel tepat di atas sel yang aktif */}
+                    {/* bubble nominal - menempel tepat di atas sel yang aktif */}
                     <span
                       role="tooltip"
                       className={cn(

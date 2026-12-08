@@ -30,14 +30,14 @@ import { LandingButton } from './button'
 import { LandingReveal } from './reveal'
 
 /* ── PUSAT BANTUAN PUBLIK `/bantuan` ─────────────────────────────────────────
-   Halaman ini ditujukan untuk pengunjung yang BELUM masuk — termasuk orang
+   Halaman ini ditujukan untuk pengunjung yang BELUM masuk - termasuk orang
    yang menekan "Emailmu nggak ketemu? Kabarin kami di Pusat Bantuan" di
    `/login`.
 
    Kenapa tidak memakai `HelpCenterScreen` (`/help`)? Karena komponen itu
    dibungkus `ScreenShell`: sidebar app (Dompet, Budget, Insight, Pengaturan, …)
    ikut tampil. Itu berarti pengunjung anonim bisa melihat seluruh navigasi app
-   sebelum login — persis yang dilarang. Halaman ini sengaja memakai bingkai
+   sebelum login - persis yang dilarang. Halaman ini sengaja memakai bingkai
    landing (navbar + footer publik) dan hanya memuat artikel bantuan + jalan
    kontak; tidak ada sidebar, tidak ada data keuangan, dan tidak ada tautan
    langsung ke dashboard.
@@ -47,7 +47,7 @@ import { LandingReveal } from './reveal'
    pernah bercabang dua versi.
 
    Interaksi: pencarian real-time (judul + isi), chip topik, dan accordion
-   `<details>` native — tanpa state tersembunyi, tetap bisa dibaca saat JS
+   `<details>` native - tanpa state tersembunyi, tetap bisa dibaca saat JS
    belum/tidak jalan. */
 
 export function LandingPublicHelp() {
@@ -141,7 +141,7 @@ export function LandingPublicHelp() {
           />
         ) : (
           <div className="flex flex-col gap-14">
-            {/* Quick answers — pertanyaan yang paling sering bikin panik */}
+            {/* Quick answers - pertanyaan yang paling sering bikin panik */}
             <div className="flex flex-col gap-5">
               <h2 className="font-display text-[24px] leading-[1.25] font-medium tracking-[-0.02em] text-forest landing-tab:text-[32px]">
                 {PUBLIC_HELP_COPY.quickTitle}
@@ -153,7 +153,7 @@ export function LandingPublicHelp() {
               </div>
             </div>
 
-            {/* Topik + artikel — chip filter, lalu artikel topik aktif */}
+            {/* Topik + artikel - chip filter, lalu artikel topik aktif */}
             {activeTopic ? (
               <div className="flex flex-col gap-6">
                 <h2 className="font-display text-[24px] leading-[1.25] font-medium tracking-[-0.02em] text-forest landing-tab:text-[32px]">

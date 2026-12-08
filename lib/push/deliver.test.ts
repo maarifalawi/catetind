@@ -12,7 +12,7 @@ import {
    Dua hal yang dikunci:
 
      1. kiriman TIDAK boleh berurutan (batas waktu fungsi serverless) dan TIDAK
-        boleh menembak semuanya sekaligus (socket/memori habis) — kelompok kecil
+        boleh menembak semuanya sekaligus (socket/memori habis) - kelompok kecil
         paralel, lalu tunggu seluruh kelompok selesai;
      2. endpoint yang dijawab 404/410 oleh layanan push dihapus dari database,
         sedangkan galat lain hanya dilaporkan (tidak menghapus langganan sah). */

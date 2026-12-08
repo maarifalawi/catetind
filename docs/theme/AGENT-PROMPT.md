@@ -1,4 +1,4 @@
-# 🎨 Prompt Penjaga Konsistensi Warna — CatetInd
+# 🎨 Prompt Penjaga Konsistensi Warna - CatetInd
 
 Cara pakai: **tempel isi blok di bawah** di awal task/sesi baru (Cline, ChatGPT,
 Claude, dsb). Blok ini sengaja lengkap supaya agen tetap benar walau belum sempat
@@ -6,7 +6,7 @@ membaca repo. Detail penuh ada di `docs/theme/PALETTE.md`.
 
 ---
 
-## ▶️ PROMPT — salin dari sini
+## ▶️ PROMPT - salin dari sini
 
 ```text
 KONTEKS
@@ -17,7 +17,7 @@ Sebelum menulis UI, WAJIB baca:
 Warna di repo ini sudah 100% terpusat. Tugasmu: JANGAN merusak konsistensinya.
 
 ATURAN KERAS (pelanggaran = pekerjaan ditolak)
-1. TIDAK BOLEH menulis warna literal baru — termasuk **kelas arbitrer
+1. TIDAK BOLEH menulis warna literal baru - termasuk **kelas arbitrer
    `-[#rrggbb]`** (`text-[#b89191]`, `from-[#161c19]`, dst.). Dilarang juga
    `rgb()`/`rgba()`, `oklch()`, `hsl()`. SEMUA warna sudah punya token,
    termasuk nilai turunan: pakai `text-hud-terracotta` (bukan `text-[#b89191]`),
@@ -33,7 +33,7 @@ ATURAN KERAS (pelanggaran = pekerjaan ditolak)
 4. Ikuti konvensi file yang ada: komentar bahasa Indonesia, komentar non-trivial,
    dan gaya kelas yang sudah dipakai tetangganya.
 
-DASAR & PERMUKAAN (penting — ini arah desain yang sudah disepakati)
+DASAR & PERMUKAAN (penting - ini arah desain yang sudah disepakati)
 - Dasar halaman DAN kartu/panel = PUTIH: `bg-canvas` dan `bg-cream` (dua-duanya
   #ffffff). Jadi kartu putih di atas putih.
 - Karena itu batas antar-permukaan dibawa HAIRLINE + SHADOW, bukan perbedaan hue:
@@ -44,7 +44,7 @@ DASAR & PERMUKAAN (penting — ini arah desain yang sudah disepakati)
 - JANGAN memakai `bg-soil/[0.02]`–`[0.04]` untuk border/isian: di atas putih itu
   praktis tak terlihat. Minimum isian tipis = `bg-soil/[0.06]`.
 - Ivory `#fbf6d9` DILARANG dipakai sebagai permukaan (sudah dipensiunkan); kalau
-  butuh aksen hangat, pakai Oat `bg-sage` — dan Oat hanya untuk elemen KECIL
+  butuh aksen hangat, pakai Oat `bg-sage` - dan Oat hanya untuk elemen KECIL
   (chip/pill, lingkaran ikon, hover, kotak info), bukan permukaan besar.
 
 MAKNA WARNA (jangan ditukar)

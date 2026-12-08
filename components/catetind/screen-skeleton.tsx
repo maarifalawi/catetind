@@ -1,25 +1,25 @@
 import { cn } from '@/lib/utils'
 
 /*
- * ── KERANGKA LAYAR (SKELETON) — paket 84 ────────────────────────────────────
+ * ── KERANGKA LAYAR (SKELETON) - paket 84 ────────────────────────────────────
  *
  * KENAPA BERKAS INI ADA, DAN KENAPA **TIDAK ADA** `app/loading.tsx` GLOBAL.
  *
  * Di repo ini `PhoneStage` + `ScreenShell` (sidebar desktop + bottom nav) hidup
  * DI DALAM tiap `components/catetind/*-screen.tsx`, BUKAN di layout. Artinya
  * kalau kita menaruh `app/loading.tsx`, Next.js akan mengganti SELURUH isi root
- * layout saat transisi — termasuk sidebar dan bottom nav — sehingga user melihat
+ * layout saat transisi - termasuk sidebar dan bottom nav - sehingga user melihat
  * navigasinya berkedip/hilang setiap pindah halaman. Itu regresi UX, bukan
  * perbaikan.
  *
  * Jadi aturannya:
  *   · `app/settings/loading.tsx` AMAN memakai kerangka ini, karena sidebar
- *     halaman pengaturan berasal dari `app/settings/layout.tsx` — layout itu
+ *     halaman pengaturan berasal dari `app/settings/layout.tsx` - layout itu
  *     tidak ikut unmount, hanya kolom kanannya yang memuat.
  *   · untuk halaman app lain, bungkus HANYA bagian yang menunggu data dengan
  *     `<Suspense>` **di dalam** screen-nya, supaya shell tidak ikut hilang.
  *
- * Token palet repo dipakai (sage/soil/cream), bukan abu-abu asing — supaya
+ * Token palet repo dipakai (sage/soil/cream), bukan abu-abu asing - supaya
  * kerangkanya terasa seperti bagian produk, dan animasinya menghormati
  * `prefers-reduced-motion`.
  */

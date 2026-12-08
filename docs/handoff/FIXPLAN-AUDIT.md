@@ -1,4 +1,4 @@
-# FIXPLAN AUDIT FINTECH — CatetInd
+# FIXPLAN AUDIT FINTECH - CatetInd
 
 Dokumen kerja untuk membereskan temuan audit. Urutannya sengaja begini: **integritas uang dulu**, keamanan kedua, baru fitur/UX. Jangan ada fitur baru sebelum Stage 2 kelar.
 
@@ -13,7 +13,7 @@ Catatan lokal: pnpm di mesin ini 9.12.0 sedangkan `package.json` menulis `packag
 
 ---
 
-## ✅ Stage 1 — Mesin uang (SELESAI)
+## ✅ Stage 1 - Mesin uang (SELESAI)
 
 | # | Yang dikerjakan | Bukti |
 |---|---|---|
@@ -21,15 +21,15 @@ Catatan lokal: pnpm di mesin ini 9.12.0 sedangkan `package.json` menulis `packag
 | 2 | `computeSettlement` tidak lagi menebak dari "siapa bayar lebih banyak": arah & nominal transfer dibaca dari **net**. `settlementAmount` = satu transfer penuh (dulu setengah selisih) | 12 test di `lib/data/joint.test.ts` |
 | 3 | Traktiran dideteksi dari **porsi 0** → traktiran lewat mode "Nominal Custom" tidak lagi ikut ditimbang | test *"traktiran lewat mode Nominal Custom"* |
 | 4 | `paidByUserId` (kantong yang keluar uang) terpisah dari `userId` (pembuat catatan) + `pocketOf()` dipakai `paidBy`/`weighedPaidBy` | test *"catatan Dany yang ditulis Jon tetap milik Dany"* |
-| 5 | Settlement disaring per bulan (`month` / `JOINT_MONTH_KEY`) — tidak lagi kumulatif selamanya | test *"transaksi bulan lain tidak menekan timbangan"* |
+| 5 | Settlement disaring per bulan (`month` / `JOINT_MONTH_KEY`) - tidak lagi kumulatif selamanya | test *"transaksi bulan lain tidak menekan timbangan"* |
 | 6 | Infrastruktur test pertama di repo (Vitest 5 + `vitest.config.mts` + script `test`) | **23 test hijau**, `tsc` bersih, `pnpm build` hijau |
 | 7 | Bug id API diperbaiki: `` id: `${body.kind}-${Date.now()}` `` (di-escape → id konstan untuk semua dompet) + validasi saldo | `app/api/wallets/route.ts` |
 
-**Angka yang berubah (wajib diumumkan ke tim desain):** pada data seed, timbangan kini bilang **Jon transfer Rp 25.000 ke Dany** — bukan "Dany transfer Rp 10.000 ke Jon". Setelah transaksi partner (Rp 450.000) masuk, nominal transfer = **Rp 250.000** (dulu 215.000).
+**Angka yang berubah (wajib diumumkan ke tim desain):** pada data seed, timbangan kini bilang **Jon transfer Rp 25.000 ke Dany** - bukan "Dany transfer Rp 10.000 ke Jon". Setelah transaksi partner (Rp 450.000) masuk, nominal transfer = **Rp 250.000** (dulu 215.000).
 
 ---
 
-## 🔜 Stage 2 — UI mengikuti uang yang benar (1–2 hari)
+## 🔜 Stage 2 - UI mengikuti uang yang benar (1–2 hari)
 
 1. **Panci timbangan & modal rekap menampilkan NET**, bukan "patungan" (nominal bisa negatif → tampilkan sebagai `±Rp X · berhak menerima / harus transfer`). File: `joint-balance-scale.tsx`, `joint-settlement-modal.tsx`, `joint-recap-banners.tsx`.
 2. **`JointSplitDraft` disimpan sebagai `SplitSpec`** (bukan `splits: Record<string, number>`), sehingga ambiguitas persen/rupiah hilang di UI juga. File: `joint-split-sheet.tsx`, `joint-screen.tsx`, `joint-add-sheet.tsx`.
@@ -42,7 +42,7 @@ Catatan lokal: pnpm di mesin ini 9.12.0 sedangkan `package.json` menulis `packag
 
 ---
 
-## 🔜 Stage 3 — Keamanan & sesi (butuh keputusan backend)
+## 🔜 Stage 3 - Keamanan & sesi (butuh keputusan backend)
 
 1. **Pilih backend** (Supabase sesuai PRD, atau lokal-only IndexedDB). Tanpa ini, poin 2–5 cuma tambal sulam.
 2. **Sesi + otorisasi di SEMUA `app/api/**`** (sekarang nol pemeriksaan): `401` tanpa sesi, semua mutasi ter-scope `userId`.
@@ -53,18 +53,18 @@ Catatan lokal: pnpm di mesin ini 9.12.0 sedangkan `package.json` menulis `packag
 
 ---
 
-## 🔜 Stage 4 — Satu ledger kas (menyambung semua fitur uang)
+## 🔜 Stage 4 - Satu ledger kas (menyambung semua fitur uang)
 
 1. Hapus `INITIAL_WALLETS`; satu store (`INITIAL_WALLET_ACCOUNTS`) → Home, `/wallet`, `/wallet/[id]`, Net Worth membaca angka yang sama.
 2. Semua pergerakan uang jadi baris ledger (`expense|income|transfer|settlement|balance_adjustment|debt_payment|receivable_payment|refund`); `balance(wallet) = opening + Σ rows`.
 3. **Bayar utang mendebit dompet sumber** (sekarang Net Worth naik Rp 500.000 setiap kali user melunasi utang) dan **piutang masuk sisi Aset**.
-4. "Koreksi Otomatis" benar-benar menulis pengeluaran tak tercatat — atau copy-nya diubah (sekarang toast menjanjikan pencatatan yang tidak terjadi).
+4. "Koreksi Otomatis" benar-benar menulis pengeluaran tak tercatat - atau copy-nya diubah (sekarang toast menjanjikan pencatatan yang tidak terjadi).
 5. Operasi hapus jadi benar: store punya `remove`, `transaction-bus.ts` tidak lagi append-only (sekarang catatan yang dihapus hidup lagi di Riwayat).
 6. Tentukan **kebijakan privasi** (lihat "Keputusan" di bawah) + tutup kebocoran nominal privat di breakdown kategori.
 
 ---
 
-## ✅ Stage 5 — Anti-friksi & offline (SELESAI — paket 42)
+## ✅ Stage 5 - Anti-friksi & offline (SELESAI - paket 42)
 
 | # | Yang dikerjakan | Bukti |
 |---|---|---|
@@ -78,13 +78,13 @@ Catatan lokal: pnpm di mesin ini 9.12.0 sedangkan `package.json` menulis `packag
 
 ---
 
-## 🔜 Stage 6 — Kepatuhan & operasional
+## 🔜 Stage 6 - Kepatuhan & operasional
 
 Export JSON nyata (sekarang TODO + toast), penghapusan akun + kebijakan retensi, error boundary per segmen, event analytics untuk aksi kritikal uang, dan test E2E tipis (Playwright) untuk tiga jalur uang utama.
 
 ---
 
-## ✅ Stage 7 — Backend nyata: Supabase (SELESAI — paket 45)
+## ✅ Stage 7 - Backend nyata: Supabase (SELESAI - paket 45)
 
 Ringkas: tabel + RLS + view turunan ada di project `wmswtoyikvgzcvbgdceo`, sesi
 memakai Supabase Auth (magic link/OTP), store uang membaca/menulis server, dan
@@ -100,7 +100,7 @@ lengkap + bukti `curl` ada di `docs/handoff/laporan/45-stage7-supabase-backend-l
 | 5 | `app/api/wallets/**` dipilih jadi **proxy** (bukan sumber kedua) + `app/api/push/**` pindah ke tabel `push_subscriptions` | test route 401/isolasi tetap hijau, store async |
 | 6 | Hapus akun nyata (RPC `security definer` → `auth.users` ikut terhapus) | RPC mengembalikan jumlah baris per tabel sebagai bukti |
 
-**Masih mock / batas jujur:** provider AI (DeepSeek) belum ada — yang nyata cuma
+**Masih mock / batas jujur:** provider AI (DeepSeek) belum ada - yang nyata cuma
 METER pemakaiannya; layar Kekayaan/Utang, Celengan, dan Tagihan masih membaca
 konstanta `lib/data/*` (tabelnya ada + RLS, tapi UI-nya belum pindah); rate limit
 push masih per-instance; layar /joint masih memakai id dompet kanon (`joint-1`)
@@ -109,7 +109,7 @@ sehingga realtime belum menerima baris sampai /joint membaca `joint_wallets`.
 ---
 
 
-1. **Privasi transaksi di dompet bersama** — (a) privat = dikeluarkan dari kewajiban bersama, atau (b) privat = biaya bersama dan nominalnya **wajib terlihat** oleh pasangan. Sekarang sistem memilih diam-diam: nominal ikut ditimbang, tapi pasangan diminta tidak tahu. Taruh keputusan ini sebagai satu konstanta kebijakan di `joint-ledger.ts` supaya dua-duanya bisa diuji.
-2. **Backend**: Supabase (sesuai PRD) atau lokal-only dulu (IndexedDB) — menentukan Stage 3 & 4.
+1. **Privasi transaksi di dompet bersama** - (a) privat = dikeluarkan dari kewajiban bersama, atau (b) privat = biaya bersama dan nominalnya **wajib terlihat** oleh pasangan. Sekarang sistem memilih diam-diam: nominal ikut ditimbang, tapi pasangan diminta tidak tahu. Taruh keputusan ini sebagai satu konstanta kebijakan di `joint-ledger.ts` supaya dua-duanya bisa diuji.
+2. **Backend**: Supabase (sesuai PRD) atau lokal-only dulu (IndexedDB) - menentukan Stage 3 & 4.
 3. **Ambang settle** tetap Rp 100.000? Sejak Stage 1 ambangnya dibandingkan dengan **nominal transfer** (dulu setengah selisih), jadi artinya bergeser.
 

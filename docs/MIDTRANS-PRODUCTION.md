@@ -1,4 +1,4 @@
-# Midtrans Production — Konfigurasi, URL, dan Webhook
+# Midtrans Production - Konfigurasi, URL, dan Webhook
 
 Dokumen ini adalah rujukan tunggal setelah merchant CatetInd **resmi di-ACC**
 Midtrans. Semua nilai di bawah berasal dari kode yang ada di repo ini, bukan
@@ -6,7 +6,7 @@ dari ingatan.
 
 - Key Name: `M130180776-DEFAULT-PAYMENT-CLIENT`
 - Merchant ID: `M130180776`
-- Mode: **Production** (`api.midtrans.com` — bukan `api.sandbox.midtrans.com`)
+- Mode: **Production** (`api.midtrans.com` - bukan `api.sandbox.midtrans.com`)
 
 ## 1. Environment variable untuk hosting / Vercel
 
@@ -15,7 +15,7 @@ Isi di **Project → Settings → Environment Variables**, scope **Production**
 
 | Nama env | Nilai | Rahasia? |
 |---|---|---|
-| `MIDTRANS_SERVER_KEY` | `Mid-server-…` (lihat `.env.local`/Vercel — **tidak** ditulis di repo) | 🔒 **ya** — jangan pernah `NEXT_PUBLIC_` |
+| `MIDTRANS_SERVER_KEY` | `Mid-server-…` (lihat `.env.local`/Vercel - **tidak** ditulis di repo) | 🔒 **ya** - jangan pernah `NEXT_PUBLIC_` |
 | `MIDTRANS_CLIENT_KEY` | `Mid-client-…` (sama: baca dari dashboard, jangan ditulis di sini) | tidak (tidak dipakai alur Core API, tapi didokumentasikan) |
 | `MIDTRANS_MERCHANT_ID` | `M130180776` | tidak |
 | `MIDTRANS_IS_PRODUCTION` | `1` | tidak |
@@ -29,7 +29,7 @@ Wajib juga (sudah dipakai jalur pembayaran):
 
 | Nama env | Nilai |
 |---|---|
-| `SUPABASE_SERVICE_ROLE_KEY` | kunci **service role** project Supabase — dipakai webhook & `/api/payment/status` untuk memenuhi pembelian |
+| `SUPABASE_SERVICE_ROLE_KEY` | kunci **service role** project Supabase - dipakai webhook & `/api/payment/status` untuk memenuhi pembelian |
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://wmswtoyikvgzcvbgdceo.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | kunci publishable Supabase |
 
@@ -75,7 +75,7 @@ Route yang benar-benar ada di repo:
 Catatan: `/api/payment/charge` menitipkan URL notifikasi **per transaksi**
 lewat header `X-Override-Notification`, dan ShopeePay menerima `callback_url`
 ke `/checkout/selesai?order_id=…`. Jadi alur tetap benar walau dashboard belum
-diisi — tetapi isian dashboard di atas tetap WAJIB untuk transaksi yang dibuat
+diisi - tetapi isian dashboard di atas tetap WAJIB untuk transaksi yang dibuat
 dari kanal lain dan untuk audit Midtrans.
 
 ## 3. Verifikasi tanda tangan webhook
@@ -121,7 +121,7 @@ Merchant self-onboarded `M130180776` punya **Snap API aktif**, tetapi **Core API
 
 Token Snap **tidak** membuat invoice sampai halaman pembayaran dibuka user, jadi
 probe di atas tidak meninggalkan tagihan menggantung (tidak ada yang perlu
-dibatalkan). Catatan: token juga `201` untuk `bca_va` yang **tidak** aktif —
+dibatalkan). Catatan: token juga `201` untuk `bca_va` yang **tidak** aktif -
 karena itu daftar kanal tetap mengikuti dashboard, bukan hasil token.
 
 ### Kanal yang dijual (`lib/payments/methods.ts`)
@@ -156,13 +156,13 @@ CIMB Niaga VA aktif di dashboard tetapi belum punya metode di aplikasi ini.
 
 Token Snap dibuat per percobaan. Kalau user menekan bayar lagi untuk niat yang
 sama (nominal + kode teman sama) dan transaksi `order_id` itu **masih hidup**,
-route membuat **token baru untuk `order_id` yang sama** — baris `purchases`
+route membuat **token baru untuk `order_id` yang sama** - baris `purchases`
 tetap satu, dan webhook tetap mengenali ordernya. Kalau order itu ternyata sudah
 dibayar (webhook belum sempat mencatat), route melaporkan `settled` dan
 **tidak** membuat tagihan kedua.
 
 Batasnya: `order_id` yang transaksinya sudah **mati** (kedaluwarsa/dibatalkan/
-dibayar) tidak bisa ditokenkan lagi — Snap membalas `406`
+dibayar) tidak bisa ditokenkan lagi - Snap membalas `406`
 `transaction_details.order_id has already been taken`. Route menanganinya
 sendiri, bukan meneruskan pesan itu ke user:
 
@@ -207,10 +207,10 @@ Midtrans (token belum dibuka). Itu **bukan** error:
 5. Kalau webhook membalas `403`: kunci `MIDTRANS_SERVER_KEY` masih kunci
    sandbox / ada spasi tambahan di env.
 6. Kalau kartu checkout menampilkan “instruksi bayar tidak bisa ditampilkan”
-   (tautan “Buka di tab baru”), berarti `snap.js`/iframe-nya diblokir —
+   (tautan “Buka di tab baru”), berarti `snap.js`/iframe-nya diblokir -
    periksa konsol browser, pemblokir iklan/ekstensi, dan `MIDTRANS_CLIENT_KEY`.
    Kalau halaman Snap-nya kosong/kanal tidak tersedia: kanal itu belum aktif di
-   *Payment Methods* dashboard, atau `enabled_payments`-nya salah — periksa
+   *Payment Methods* dashboard, atau `enabled_payments`-nya salah - periksa
    `snapEnabledPayments()`.
 
 ## 6. Login reviewer

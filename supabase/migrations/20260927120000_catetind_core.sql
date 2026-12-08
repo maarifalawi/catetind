@@ -6,7 +6,7 @@
 --     saldo = opening + Σ baris ledger
 --
 -- Karena itu TIDAK ADA kolom `balance` di `wallets`. Satu-satunya angka saldo yang
--- ada di database adalah VIEW turunan `wallet_balances` — kalau ada yang mau
+-- ada di database adalah VIEW turunan `wallet_balances` - kalau ada yang mau
 -- "memperbaiki" skema ini dengan menambah kolom saldo yang bisa ditulis langsung,
 -- ia sedang menghidupkan lagi dua-angka-untuk-satu-dompet (temuan audit #8).
 --
@@ -35,7 +35,7 @@ exception when duplicate_object then null; end $$;
 
 -- ── 2. Profil ───────────────────────────────────────────────────────────────
 -- `nickname` = nama panggilan (PRD 5933: dua field saja saat daftar). Tidak ada
--- telepon/alamat/tanggal lahir — bukan karena belum dikerjakan, tapi karena
+-- telepon/alamat/tanggal lahir - bukan karena belum dikerjakan, tapi karena
 -- memang tidak pernah diminta (zero data policy).
 create table if not exists public.profiles (
   user_id    uuid primary key references auth.users (id) on delete cascade,

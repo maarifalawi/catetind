@@ -177,7 +177,7 @@ function PlanMix({ snapshot }: { snapshot: AdminSnapshot }) {
 }
 
 /**
- * Akun TERDAFTAR yang belum punya paket aktif — daftar follow-up.
+ * Akun TERDAFTAR yang belum punya paket aktif - daftar follow-up.
  *
  * Sumbernya `snapshot.users` (dibaca server dari `auth.users` +
  * `user_subscriptions`), jadi ini email SUNGGUHAN, bukan contoh. Urutannya
@@ -230,7 +230,7 @@ function NonSubscribers({ users }: { users: AdminUserRow[] }) {
           {pending.map((user) => (
             <AdminListRow
               key={user.id}
-              left={<span className="font-normal text-forest">{user.email || '—'}</span>}
+              left={<span className="font-normal text-forest">{user.email || '-'}</span>}
               meta={
                 <>
                   Daftar {formatDate(user.createdAt)} · {formatNumber(user.transactionCount)}{' '}
@@ -288,7 +288,7 @@ export function AdminOverview({ snapshot }: { snapshot: AdminSnapshot }) {
           </div>
           {snapshot.limits.usersTruncated && (
             <AdminMeta className="mt-3">
-              Data menyentuh batas baca — angka bisa terpotong.
+              Data menyentuh batas baca - angka bisa terpotong.
             </AdminMeta>
           )}
         </AdminSection>

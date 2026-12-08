@@ -1,12 +1,12 @@
 /* ── PEMBATAS LAJU PANGGILAN AI (per-instance) ───────────────────────────────
    Provider AI (paket gratis) membatasi beberapa permintaan per menit, dan satu
    instance app melayani banyak user. Pembatas ini mencegah satu user memborong
-   jatah itu — murni pelindung, bukan penagih kuota (kuota user sudah dicatat di
+   jatah itu - murni pelindung, bukan penagih kuota (kuota user sudah dicatat di
    `ai_usage` lewat `recordAiUsage`).
 
    BATAS JUJUR: hitungannya hidup di memory PROSES ini saja, jadi di banyak
    instance (mis. serverless) batas sebenarnya lebih longgar. Sama seperti rate
-   limit push (`app/api/push/store.ts`) — batas ini ditulis apa adanya, bukan
+   limit push (`app/api/push/store.ts`) - batas ini ditulis apa adanya, bukan
    diklaim sempurna. */
 
 const WINDOW_MS = 60_000

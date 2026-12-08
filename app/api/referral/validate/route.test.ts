@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { NextRequest } from 'next/server'
 
 /* Integritas kode teman diuji dengan MEM-BLOKIR modul REST-nya: yang diperiksa
-   bukan jaringan, melainkan ATURAN endpoint-nya — kapan ia menolak, kapan ia
+   bukan jaringan, melainkan ATURAN endpoint-nya - kapan ia menolak, kapan ia
    mempersist relasi, dan kapan ia jujur mengaku belum terverifikasi. */
 
 vi.mock('@/lib/supabase/rest', () => ({

@@ -4,10 +4,10 @@ import { LoginScreen } from '@/components/catetind/login-screen'
 import { safeNextPath } from '@/lib/data/auth'
 
 /**
- * Masuk (/login) — inventaris #8, halaman PUBLIK/pre-app.
+ * Masuk (/login) - inventaris #8, halaman PUBLIK/pre-app.
  *
  * Sejak revisi desain, bingkai halaman ini memakai `LandingNavbarLp` di atas
- * dalam satu `<main id="top">` — TANPA footer landing: halaman masuk sengaja
+ * dalam satu `<main id="top">` - TANPA footer landing: halaman masuk sengaja
  * berakhir di kartu formulir, bukan di menu pemasaran. Desain lama (PhoneStage +
  * PublicNavbar + panel batik dua kolom) sudah tidak dipakai lagi di sini.
  *
@@ -18,18 +18,18 @@ import { safeNextPath } from '@/lib/data/auth'
  *
  * Semua copy user-facing tinggal di `lib/data/auth.ts` (nol string di JSX).
  * Tautan "Daftar" di halaman ini menuju `/checkout` yang sudah ada, dan sebaliknya
- * sheet registrasi di /checkout menautkan balik ke sini — dua arah, nol tautan mati.
+ * sheet registrasi di /checkout menautkan balik ke sini - dua arah, nol tautan mati.
  */
 export const metadata: Metadata = {
   title: 'Masuk | CatetInd',
   description:
     'Masuk ke CatetInd dengan satu email: kami kirim kode 6 angka ke inboxmu, lalu kamu ketik kodenya di halaman ini. Tanpa password.',
-  /* ── `noindex, follow` — SENGAJA, DAN JANGAN DILARANG DI robots.txt ────────
+  /* ── `noindex, follow` - SENGAJA, DAN JANGAN DILARANG DI robots.txt ────────
      Halaman masuk tidak punya nilai pencarian (judulnya sama untuk semua orang,
      isinya formulir), jadi tidak boleh masuk indeks. TAPI ia HARUS tetap bisa
      dirayapi: `robots.txt` (`app/robots.ts`) sekarang hanya menutup `/api/`,
      karena halaman yang diblokir di robots.txt tidak akan pernah dibaca
-     tag noindex-nya — akibatnya URL-nya bisa tetap muncul di hasil pencarian
+     tag noindex-nya - akibatnya URL-nya bisa tetap muncul di hasil pencarian
      tanpa deskripsi. `follow: true` membiarkan Google mengikuti tautan keluar
      (Pusat Bantuan, legal) dari halaman ini. */
   robots: { index: false, follow: true },
@@ -41,7 +41,7 @@ export default async function LoginPage({
   searchParams: Promise<{ next?: string | string[] }>
 }) {
   /* `?next=` dibaca di SERVER (pola sama dengan `/login/verify`): halaman masuk
-     yang dibuka dari TENGAH alur — mau bayar, mau daftar — harus mengembalikan
+     yang dibuka dari TENGAH alur - mau bayar, mau daftar - harus mengembalikan
      user ke tujuan aslinya, bukan menaruhnya di Dashboard. `safeNextPath`
      menyaring open-redirect sebelum nilainya dipakai. */
   const params = await searchParams

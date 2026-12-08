@@ -7,13 +7,13 @@
 -- TIDAK ADA satu pun jalur baca, jadi tidak ada angka nyata yang bisa dipakai.
 --
 -- Yang ditambahkan di sini:
---   · `referral_clicks` — jejak klik link `/r/<kode>`. Yang disimpan HANYA kode,
+--   · `referral_clicks` - jejak klik link `/r/<kode>`. Yang disimpan HANYA kode,
 --     waktu, dan HASH user agent (bukan IP, bukan UA mentah).
---   · `record_referral_click()` — dipanggil halaman pengalih `/r/<kode>` TANPA
+--   · `record_referral_click()` - dipanggil halaman pengalih `/r/<kode>` TANPA
 --     sesi (pengunjung belum punya akun). `security definer`, hanya menulis.
---   · `catetind_ensure_my_referral_code()` — memastikan akun yang sudah ada
+--   · `catetind_ensure_my_referral_code()` - memastikan akun yang sudah ada
 --     (dibuat sebelum trigger dipasang) tetap punya kode. Idempoten.
---   · `catetind_referral_overview()` — SATU panggilan untuk seluruh halaman.
+--   · `catetind_referral_overview()` - SATU panggilan untuk seluruh halaman.
 --
 -- Idempotent: aman dijalankan berkali-kali.
 -- ══════════════════════════════════════════════════════════════════════════════
@@ -80,7 +80,7 @@ begin
    * SATU KLIK PER (kode, sidik jari perangkat) PER JAM.
    *
    * Tanpa ini, satu orang yang me-refresh halaman `/r/<kode>` sepuluh kali
-   * menghasilkan sepuluh "klik" — angka yang bukan bukti apa pun. Yang dihitung
+   * menghasilkan sepuluh "klik" - angka yang bukan bukti apa pun. Yang dihitung
    * adalah kunjungan unik per jam; `false` = klik ini diabaikan (bukan error).
    *
    * `ua_hash IS NULL` (user agent tidak terkirim) TIDAK didedupe: tanpa sidik

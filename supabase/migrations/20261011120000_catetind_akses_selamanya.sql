@@ -132,7 +132,7 @@ as $$
   end;
 $$;
 
-/* `catetind_plan_rank` — 3 = sultan, 2 = waras, 1 = catet-aja, 0 = tak dikenal.
+/* `catetind_plan_rank` - 3 = sultan, 2 = waras, 1 = catet-aja, 0 = tak dikenal.
    ⚠️ ANGKA INI HARUS SINKRON dengan `rank` di `PLANS` (`lib/data/pricing.ts`).
    Dipakai untuk memastikan upgrade TIDAK PERNAH MENURUNKAN tier. */
 create or replace function public.catetind_plan_rank(p_tier text)
@@ -197,7 +197,7 @@ begin
     return;
   end if;
 
-  /* nominal yang BENAR-BENAR dibayar (dari webhook) — dicatat apa adanya */
+  /* nominal yang BENAR-BENAR dibayar (dari webhook) - dicatat apa adanya */
   update public.purchases
      set status                  = 'settlement',
          price_paid              = greatest(p_amount, 0),
@@ -208,7 +208,7 @@ begin
    where id = v_purchase.id;
 
   /* niat pembayaran: baris lama (sebelum kolom `purpose` ada) diperlakukan
-     sebagai pembelian paket — top-up belum pernah dijual waktu itu. */
+     sebagai pembelian paket - top-up belum pernah dijual waktu itu. */
   v_purpose := coalesce(v_purchase.purpose, 'subscribe');
 
   /* ── 7a. TOP-UP TOKEN AI: TIDAK menyentuh user_subscriptions ── */
@@ -229,7 +229,7 @@ begin
 
   /* ── 7b. PEMBELIAN / UPGRADE PAKET: AKSES SELAMANYA ── */
   /* tier kiriman baris pembelian diterjemahkan lewat peta LAMA → BARU.
-     Kalau tak dikenal (mis. NULL), jatuh ke paket TERENDAH — jangan pernah
+     Kalau tak dikenal (mis. NULL), jatuh ke paket TERENDAH - jangan pernah
      memberi akses yang belum dibayar. */
   v_tier := coalesce(public.catetind_normalize_tier(v_purchase.tier_name), 'catet-aja');
 

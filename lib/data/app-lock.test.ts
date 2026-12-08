@@ -18,7 +18,7 @@ import {
 /* ── Test kebijakan kunci aplikasi (paket 39) ────────────────────────────────
    PIN 6 angka dengan 5 percobaan tanpa pengaman adalah PIN 6 angka yang bisa
    dibuka siapa pun yang sempat memegang HP-nya selama satu menit. Test ini
-   mengunci kebijakan yang menutupnya — dan sekaligus mengunci janji copy-nya:
+   mengunci kebijakan yang menutupnya - dan sekaligus mengunci janji copy-nya:
    "5 salah → tunggu 5 menit", bukan angka yang bisa berubah diam-diam. */
 
 const NOW = 1_800_000_000_000
@@ -76,7 +76,7 @@ describe('anti brute-force · 5 salah → tunggu 5 menit', () => {
     expect(isLockedOut(locked, after)).toBe(false)
     expect(lockoutRemainingMs(locked, after)).toBe(0)
     /* catatan penting: counter sudah di-reset saat masuk mode tunggu, jadi salah
-       ketik berikutnya mulai dari 1 — bukan langsung mengunci lagi */
+       ketik berikutnya mulai dari 1 - bukan langsung mengunci lagi */
     expect(locked.failures).toBe(0)
   })
 
@@ -91,7 +91,7 @@ describe('anti brute-force · 5 salah → tunggu 5 menit', () => {
 })
 
 describe('angka idle auto-lock', () => {
-  it('60 detik — cukup untuk menaruh HP, tidak mengganggu saat membaca', () => {
+  it('60 detik - cukup untuk menaruh HP, tidak mengganggu saat membaca', () => {
     expect(AUTO_LOCK_IDLE_MS).toBe(60 * 1000)
   })
 })

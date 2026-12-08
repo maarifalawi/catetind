@@ -1,6 +1,6 @@
 import { formatIDR } from '../wallets'
 import { MONTHLY_INCOME, type BudgetScope } from './budget'
-/* jendela Undo dibaca dari SATU definisi (`lib/data/history.ts`) — dipakai
+/* jendela Undo dibaca dari SATU definisi (`lib/data/history.ts`) - dipakai
    dialog hapus hutang & aset di sini supaya angka "5 detik" yang ditulis di
    layar benar-benar sama dengan yang berlaku di Riwayat & Tagihan */
 import { maskMoney, UNDO_WINDOW_MS } from './history'
@@ -13,7 +13,7 @@ export { maskMoney } from './history'
    Largest Remainder Method (Hamilton). Kenapa wajib:
 
    Membulatkan tiap potongan sendiri-sendiri (`Math.round(pct)`) bisa menghasilkan
-   41 + 31 + 15 + 14 = 101% pada donut alokasi — angka mustahil yang langsung
+   41 + 31 + 15 + 14 = 101% pada donut alokasi - angka mustahil yang langsung
    menghancurkan kredibilitas aplikasi finansial (audit fintech #3), dan bisa pula
    menghasilkan 99% yang bikin user mengira ada data hilang.
 
@@ -47,7 +47,7 @@ export function splitPercents(values: number[]): number[] {
    Satu sumber data + logika murni (tanpa React) untuk halaman signature
    CatetInd (PRD Domain 2E):
 
-   1. Portofolio investasi — reksadana, saham, emas, crypto — beserta turunan
+   1. Portofolio investasi - reksadana, saham, emas, crypto - beserta turunan
       alokasi (donut) & return yang belum direalisasi.
    2. Dua kantong hutang: platform/berbunga (Kredivo, SPayLater, …) dan
       personal (teman/keluarga, dua arah: hutangku & piutangku).
@@ -55,47 +55,47 @@ export function splitPercents(values: number[]): number[] {
       - Tug-of-War: satu bar Aset (sage) vs Hutang (terracotta) + Net Worth.
       - Debt Snowball: bar per hutang platform, diurut dari saldo TERKECIL
         (metode Dave Ramsey) supaya melunasi hutang terasa seperti melumerkan
-        gunung es — bukan daftar tabel yang bikin pusing.
+        gunung es - bukan daftar tabel yang bikin pusing.
 
-   DEFINISI ASET (audit fintech #1 — jangan diubah tanpa alasan):
+   DEFINISI ASET (audit fintech #1 - jangan diubah tanpa alasan):
    `Aset` di angka Net Worth = KAS LIKUID (saldo seluruh dompet: BCA, GoPay,
    Tunai) + TOTAL ASET INVESTASI. Kas dibaca dari `walletAccountsTotal()`
-   (lib/wallets.ts) — sumber yang sama dengan halaman Dompet & Akun — jadi tidak
+   (lib/wallets.ts) - sumber yang sama dengan halaman Dompet & Akun - jadi tidak
    mungkin lagi ada user yang uangnya Rp 1 M di rekening tapi ditampilkan
    ber-Net-Worth nol karena belum punya saham.
 
    SEMUA PERSENTASE BULAT memakai `splitPercents()` (Largest Remainder Method)
-   supaya satu kelompok label selalu berjumlah TEPAT 100% — donut alokasi tidak
+   supaya satu kelompok label selalu berjumlah TEPAT 100% - donut alokasi tidak
    boleh lagi menampilkan 41+31+15+14 = 101% (audit fintech #3).
 
    Cicilan platform di sini bukan angka hiasan: `totalMonthInstallments()` yang
    dipotong dari income pool SEBELUM jatah harian dibagi (Domain 2B), dan
-   `dtiBadge()` memakai warna kanon PRD 2E.2 — BUKAN merah.
+   `dtiBadge()` memakai warna kanon PRD 2E.2 - BUKAN merah.
 
    Catatan waktu: "sekarang" dipatok KONSTAN (`WEALTH_NOW_ISO`) dan semua
    timestamp ditampilkan dengan timeZone 'Asia/Jakarta'. Sebabnya dua:
-   (1) HTML hasil render server & render pertama client jadi identik — tidak ada
+   (1) HTML hasil render server & render pertama client jadi identik - tidak ada
    hydration mismatch pada label "Harga per …" atau peringatan harga basi;
    (2) demo bisa dipindah jam-nya dengan mengubah satu baris. Nanti saat data
    datang dari Supabase (`asset_price_cache`), konstanta ini yang diganti jam
-   server — lihat fallback protocol PRD 2E.1.
+   server - lihat fallback protocol PRD 2E.1.
    ────────────────────────────────────────────────────────────────────────── */
 
 /* ── TIPE ──────────────────────────────────────────────────────────────────── */
 
 export type AssetType = 'mutual_fund' | 'stock' | 'crypto' | 'gold'
 export type WealthTab = 'investasi' | 'properti' | 'hutang'
-/** segmented control Tab 3 — hutang yang gue punya vs piutang yang orang punya */
+/** segmented control Tab 3 - hutang yang gue punya vs piutang yang orang punya */
 export type DebtView = 'hutangku' | 'piutangku'
 export type DebtType = 'platform' | 'personal'
 export type DebtDirection = 'owed_by_me' | 'owed_to_me'
 export type DebtStatus = 'active' | 'settled'
-/** warna kanon status (PRD 2B.2 / 2E.2) — resolusi: BUKAN merah */
+/** warna kanon status (PRD 2B.2 / 2E.2) - resolusi: BUKAN merah */
 export type Tone = 'sage' | 'amber' | 'terracotta'
 
 export interface Investment {
   id: string
-  /** id baris `investments` di Supabase (uuid) — `undefined` = belum dikirim (paket 64) */
+  /** id baris `investments` di Supabase (uuid) - `undefined` = belum dikirim (paket 64) */
   remoteId?: string
   type: AssetType
   name: string
@@ -107,24 +107,24 @@ export interface Investment {
   currentPrice: number
   totalInvested: number
   currentValue: number
-  /** ISO UTC dari harga terakhir — ditampilkan apa adanya, tidak dipalsukan */
+  /** ISO UTC dari harga terakhir - ditampilkan apa adanya, tidak dipalsukan */
   lastUpdate: string
   /** dari backend `asset_price_cache.is_stale` (fallback protocol 2E.1) */
   isStale?: boolean
   /**
-   * Konteks uang aset ini (paket 47) — Pribadi / Keluarga / Bersama.
+   * Konteks uang aset ini (paket 47) - Pribadi / Keluarga / Bersama.
    *
    * Model ini sebelumnya tidak punya konteks sama sekali, sehingga memilih
    * "Keluarga" di header halaman Kekayaan tidak mengubah daftarnya. Halaman
    * Kekayaan menyaring daftar tab dengan kolom ini, sementara Net Worth
-   * (Tug-of-War bar) tetap menghitung SEMUA aset & hutang — konteks menyaring
+   * (Tug-of-War bar) tetap menghitung SEMUA aset & hutang - konteks menyaring
    * daftar, bukan total (kanon paket 47).
    */
   scope: BudgetScope
 }
 
 /* ── PROPERTI / ASET FISIK (paket 63) ────────────────────────────────────────
-   Rumah, tanah, kendaraan, logam mulia, perhiasan — aset yang nilainya diisi
+   Rumah, tanah, kendaraan, logam mulia, perhiasan - aset yang nilainya diisi
    MANUAL user (tidak ada harga pasar seperti saham). Karena itu hanya ada dua
    angka: `purchasePrice` (harga beli) dan `currentValue` (nilai sekarang);
    selisihnya DITURUNKAN di UI, tidak disimpan. Nama kategori mengikuti enum
@@ -146,9 +146,9 @@ export interface PhysicalAsset {
   /** tanggal perolehan `YYYY-MM-DD` (opsional) */
   acquiredAt?: string
   note?: string
-  /** konteks uang (paket 47) — sama seperti Investment/Debt */
+  /** konteks uang (paket 47) - sama seperti Investment/Debt */
   scope: BudgetScope
-  /** id baris `physical_assets` di Supabase (uuid) — `undefined` = belum terkirim */
+  /** id baris `physical_assets` di Supabase (uuid) - `undefined` = belum terkirim */
   remoteId?: string
 }
 
@@ -162,7 +162,7 @@ export const PHYSICAL_ASSET_CATEGORY_OPTIONS: { id: PhysicalAssetCategory; label
   { id: 'lainnya', label: 'Lainnya' },
 ]
 
-/** label tampil satu kategori (fallback "Lainnya" — jangan menebak) */
+/** label tampil satu kategori (fallback "Lainnya" - jangan menebak) */
 export function physicalCategoryLabel(id: PhysicalAssetCategory): string {
   return PHYSICAL_ASSET_CATEGORY_OPTIONS.find((option) => option.id === id)?.label ?? 'Lainnya'
 }
@@ -177,11 +177,11 @@ export function totalPhysicalValue(list: PhysicalAsset[]): number {
 /**
  * Hutang/piutang. Field platform (`tenor`, `currentMonth`, `monthlyInstallment`,
  * `interestRate`, `dueDate`) opsional karena hutang personal memang TIDAK punya
- * bunga/tenor/cicilan (PRD 2E.2) — sama seperti pola `Bill` di halaman Tagihan.
+ * bunga/tenor/cicilan (PRD 2E.2) - sama seperti pola `Bill` di halaman Tagihan.
  */
 export interface Debt {
   id: string
-  /** id baris `debts` di Supabase (uuid) — `undefined` = belum dikirim (paket 64) */
+  /** id baris `debts` di Supabase (uuid) - `undefined` = belum dikirim (paket 64) */
   remoteId?: string
   type: DebtType
   /** nama paylater / KTA untuk hutang platform */
@@ -196,7 +196,7 @@ export interface Debt {
   remaining: number
   notes?: string
   status: DebtStatus
-  /* — khusus platform — */
+  /* - khusus platform - */
   tenor?: number
   currentMonth?: number
   monthlyInstallment?: number
@@ -204,7 +204,7 @@ export interface Debt {
   /** jatuh tempo tiap bulan, tanggal 1–31 */
   dueDate?: number
   /**
-   * Konteks uang hutang/piutang ini (paket 47) — Pribadi / Keluarga / Bersama.
+   * Konteks uang hutang/piutang ini (paket 47) - Pribadi / Keluarga / Bersama.
    * Dipakai halaman Kekayaan untuk menyaring tab Hutang; Net Worth tetap
    * menghitung seluruh hutang & piutang (kanon paket 47).
    */
@@ -215,7 +215,7 @@ export interface Debt {
 export interface AssetTransaction {
   id: string
   /**
-   * FK ke `Investment.id` — bentuk yang sama dengan kolom
+   * FK ke `Investment.id` - bentuk yang sama dengan kolom
    * `investment_transactions.asset_id` di produksi. Karena itu ledger-nya satu
    * daftar datar, dan riwayat per aset adalah TURUNAN dari daftar itu
    * (`assetHistory`), bukan peta statis `{ assetId: [...] }` yang harus diurus
@@ -226,7 +226,7 @@ export interface AssetTransaction {
   side: 'buy' | 'sell'
   quantity: number
   price: number
-  /** id baris `asset_transactions` di Supabase (uuid) — `undefined` = belum terkirim */
+  /** id baris `asset_transactions` di Supabase (uuid) - `undefined` = belum terkirim */
   remoteId?: string
 }
 
@@ -235,27 +235,27 @@ export interface AssetTransaction {
  * dengan kolom debt_id, amount, payment_date, wallet_id).
  *
  * `walletName` menyimpan NAMA dompet (pajangan riwayat), dan sejak paket 41
- * barisnya juga menyimpan `walletId` — id dompet KANON yang benar-benar
+ * barisnya juga menyimpan `walletId` - id dompet KANON yang benar-benar
  * didebit/dikredit di ledger. Sebelumnya hanya nama yang ada, sehingga tidak
  * ada cara memastikan uangnya keluar dari dompet mana (temuan audit #1).
  */
 export interface DebtPayment {
   id: string
-  /** id baris `debt_payments` di Supabase (uuid) — `undefined` = belum dikirim (paket 64) */
+  /** id baris `debt_payments` di Supabase (uuid) - `undefined` = belum dikirim (paket 64) */
   remoteId?: string
   debtId: string
   /** nominal yang benar-benar MENGHAPUS kewajiban/hak (pokok yang terlunasi) */
   amount: number
   /**
    * ISO. Pembayaran dari mock punya jam (jejak sistem), sedangkan pembayaran
-   * yang dicatat user menyimpan TANGGALNYA saja (`YYYY-MM-DD`) apa adanya —
+   * yang dicatat user menyimpan TANGGALNYA saja (`YYYY-MM-DD`) apa adanya -
    * form "Catat Bayar" cuma bertanya tanggal, dan mengarang jam akan membuat
    * riwayat terlihat lebih presisi daripada datanya (sama seperti kolom
    * `payment_date DATE` di produksi).
    */
   paidAtISO: string
   walletName: string
-  /** id dompet kanon (`bca`, `gopay`, …) — kunci baris ledger yang ditulis */
+  /** id dompet kanon (`bca`, `gopay`, …) - kunci baris ledger yang ditulis */
   walletId: string
   /** arah uang: `debt` = aku bayar hutangku, `receivable` = aku terima pelunasan piutang */
   kind: 'debt' | 'receivable'
@@ -276,12 +276,12 @@ export interface AllocationSlice {
   color: string
 }
 
-/** satu baris Debt Snowball — semua angka sudah siap render */
+/** satu baris Debt Snowball - semua angka sudah siap render */
 export interface SnowballRow {
   debt: Debt
   emoji: string
   provider: string
-  /** lebar track terhadap pokok TERBESAR — lebar = ukuran hutang asli */
+  /** lebar track terhadap pokok TERBESAR - lebar = ukuran hutang asli */
   widthPct: number
   /** porsi yang masih tersisa (terracotta, dari kiri) */
   remainingPct: number
@@ -300,10 +300,10 @@ export interface DtiBadge {
 
 /* ── KONSTANTA WAKTU & UANG (MOCK) ─────────────────────────────────────────── */
 
-/** "sekarang" dipatok konstan — sumber tunggal untuk badge harga basi */
+/** "sekarang" dipatok konstan - sumber tunggal untuk badge harga basi */
 export const WEALTH_NOW_ISO = '2026-09-25T23:40:00Z'
 /**
- * Angka gaji DEMO — SATU sumber (`MONTHLY_INCOME` di `lib/data/budget.ts`),
+ * Angka gaji DEMO - SATU sumber (`MONTHLY_INCOME` di `lib/data/budget.ts`),
  * diteruskan di sini supaya pemanggil lama tidak putus.
  *
  * Sebelum paket 57 angka 7.500.000 hidup sebagai tiga salinan (`budget`, `bills`,
@@ -313,12 +313,12 @@ export const WEALTH_NOW_ISO = '2026-09-25T23:40:00Z'
  * kanon demo.
  */
 export { MONTHLY_INCOME }
-/** tanggal "hari ini" yang dipatok — default field tanggal di sheet */
+/** tanggal "hari ini" yang dipatok - default field tanggal di sheet */
 export const WEALTH_TODAY_ISO = '2026-09-25'
 /** crypto boleh basi setelah 10 menit; saham/reksadana/emas 1x sehari (EOD) */
 export const CRYPTO_FRESH_MINUTES = 10
 export const DAILY_FRESH_HOURS = 24
-/** zona waktu tampilan timestamp — dipatok supaya SSR & client identik */
+/** zona waktu tampilan timestamp - dipatok supaya SSR & client identik */
 export const WEALTH_TIME_ZONE = 'Asia/Jakarta'
 /** plafon DTI: di atas ini badge pindah ke terracotta + copy empatik */
 export const DTI_WATCH = 30
@@ -327,7 +327,7 @@ export const DTI_CAREFUL = 40
 /* ── META JENIS ASET ────────────────────────────────────────────────────────
    Empat jenis aset memakai SATU keluarga warna: tangga sage (reksadana paling
    tua → crypto paling muda) plus amber kanon untuk emas. Tidak ada warna baru
-   masuk ke palet CatetInd — `color` dipakai oleh donut Recharts, `dotClass`
+   masuk ke palet CatetInd - `color` dipakai oleh donut Recharts, `dotClass`
    oleh legenda Tailwind. */
 export const ASSET_TYPE_META: Record<
   AssetType,
@@ -367,7 +367,7 @@ export const ASSET_TYPE_META: Record<
   },
 }
 
-/** urutan tetap alokasi — dipakai donut supaya warnanya konsisten */
+/** urutan tetap alokasi - dipakai donut supaya warnanya konsisten */
 export const ASSET_TYPE_ORDER: AssetType[] = ['mutual_fund', 'stock', 'gold', 'crypto']
 
 /* ── PORTOFOLIO (MOCK) ─────────────────────────────────────────────────────── */
@@ -510,7 +510,7 @@ export const INITIAL_DEBTS: Debt[] = [
      SPayLater : 1.500.000 −   750.000 =   750.000 → 2 baris (520.000 + 230.000)
 
    Setiap baris menyebut `walletId` dompet kanon yang benar-benar dipakai
-   (`bca`, `gopay`, `tunai` — ketiganya ada di WALLET_SEED). Sebelum paket 41,
+   (`bca`, `gopay`, `tunai` - ketiganya ada di WALLET_SEED). Sebelum paket 41,
    baris ketiga menyebut "OVO": dompet yang TIDAK ada di ledger, sehingga pilihan
    itu mustahil mendebit saldo mana pun. Sekarang mock-nya jujur: yang dipakai
    memang dompet yang ada.
@@ -548,8 +548,8 @@ export const INITIAL_DEBT_PAYMENTS: DebtPayment[] = [
 ]
 
 /* ── FORMAT ─────────────────────────────────────────────────────────────────
-   Angka desimal (kuantitas unit/gram/koin) ditulis manual — BUKAN
-   `toLocaleString` — supaya pemisah ribuan (titik) & desimal (koma) sama persis
+   Angka desimal (kuantitas unit/gram/koin) ditulis manual - BUKAN
+   `toLocaleString` - supaya pemisah ribuan (titik) & desimal (koma) sama persis
    di server dan browser tanpa bergantung pada data ICU mesin. */
 export function formatNumber(value: number, maxDecimals = 4): string {
   if (!Number.isFinite(value)) return '0'
@@ -563,13 +563,13 @@ export function formatNumber(value: number, maxDecimals = 4): string {
 }
 
 /**
- * Nominal RINGKAS untuk angka hero — `Rp 1,26 M`, `Rp 1,26 jt`, `Rp 950.000`.
+ * Nominal RINGKAS untuk angka hero - `Rp 1,26 M`, `Rp 1,26 jt`, `Rp 950.000`.
  *
  * Kenapa ada: nominal Net Worth adalah angka paling penting di halaman ini, dan
  * `truncate` di baris judul memotongnya jadi "Rp 1.261.847.0..." di layar
  * sempit. Versi ringkas selalu muat tanpa mengubah datanya; pemanggil tetap
  * menampilkan nominal PENUH sebagai sub-label (`maskMoney`), jadi tidak ada
- * informasi yang hilang — hanya urutan prioritasnya yang dibalik.
+ * informasi yang hilang - hanya urutan prioritasnya yang dibalik.
  *
  * Aturan unit: ≥ 1 M miliar → "M", ≥ 1 juta → "jt", di bawah itu nominal penuh
  * (sudah pendek). Desimal dipangkas ke yang benar-benar perlu: 1,26 M · 12,6 jt
@@ -607,7 +607,7 @@ const MONTHS_SHORT = [
 
 /**
  * Timestamp harga dengan timezone DIPATOK: `25 Sep 2026, 22:00`.
- * Inilah label transparansi wajib PRD 2E.1 — halaman ini tidak pernah
+ * Inilah label transparansi wajib PRD 2E.1 - halaman ini tidak pernah
  * berpura-pura harga real-time.
  */
 export function formatPriceStamp(iso: string, withTime = true): string {
@@ -638,7 +638,7 @@ export function totalPortfolioValue(list: Investment[]): number {
   return list.reduce((sum, asset) => sum + asset.currentValue, 0)
 }
 
-/** return belum direalisasi (Rp + persen) — persen 0 saat belum ada modal */
+/** return belum direalisasi (Rp + persen) - persen 0 saat belum ada modal */
 export function unrealizedReturn(list: Investment[]): { value: number; pct: number } {
   const invested = totalInvestedValue(list)
   const value = totalPortfolioValue(list) - invested
@@ -675,7 +675,7 @@ export function allocationSlices(list: Investment[]): AllocationSlice[] {
  * Umur harga dalam menit terhadap WAKTU PERANGKAT (`nowIso` bisa diisi eksplisit
  * oleh test).
  *
- * Dulu defaultnya `WEALTH_NOW_ISO` — konstanta yang dipatok 25 Sep 2026 — jadi
+ * Dulu defaultnya `WEALTH_NOW_ISO` - konstanta yang dipatok 25 Sep 2026 - jadi
  * "harga basi" diukur terhadap jam demo, bukan jam user. Diganti ke waktu asli
  * supaya badge basi/tombol "Update Manual" benar-benar mencerminkan umur harga.
  */
@@ -686,7 +686,7 @@ export function priceAgeMinutes(asset: Investment, nowIso: string = new Date().t
 
 /**
  * Batas kesegaran per jenis: crypto 10 menit, sisanya 24 jam (EOD).
- * `is_stale` dari backend selalu menang kalau ada — aset itu yang bermasalah,
+ * `is_stale` dari backend selalu menang kalau ada - aset itu yang bermasalah,
  * bukan seluruh halaman (PRD 2E.1 poin 5).
  */
 export function isAssetStale(asset: Investment, nowIso: string = new Date().toISOString()): boolean {
@@ -701,7 +701,7 @@ export function isAssetStale(asset: Investment, nowIso: string = new Date().toIS
  * Daftar aset yang harganya basi.
  *
  * Catatan audit fintech #7: halaman Kekayaan TIDAK lagi merender banner
- * agregat dari daftar ini — satu aset basi cukup diberi banner amber + tombol
+ * agregat dari daftar ini - satu aset basi cukup diberi banner amber + tombol
  * "Update Manual" DI KARTUNYA SENDIRI, dan menambah pesan agregat di kaki
  * daftar hanya membuat halaman terasa rusak. Helper ini disimpan untuk pemakaian
  * lain (mis. badge ringkasan/notifikasi) yang butuh daftarnya, bukan pesannya.
@@ -710,7 +710,7 @@ export function staleAssets(list: Investment[], nowIso: string = new Date().toIS
   return list.filter((asset) => isAssetStale(asset, nowIso))
 }
 
-/** `Harga per 25 Sep 2026, 15:30` — label transparansi di daftar aset */
+/** `Harga per 25 Sep 2026, 15:30` - label transparansi di daftar aset */
 export function priceStampLabel(asset: Investment, withTime = true): string {
   return `Harga per ${formatPriceStamp(asset.lastUpdate, withTime)}`
 }
@@ -740,14 +740,14 @@ export function personalDebts(
   }
 }
 
-/** hutang yang AKU tanggung (platform + personal owed_by_me) — pembilang Net Worth */
+/** hutang yang AKU tanggung (platform + personal owed_by_me) - pembilang Net Worth */
 export function activeDebtRemaining(debts: Debt[]): number {
   return debts
     .filter((debt) => debt.status === 'active' && debt.direction !== 'owed_to_me')
     .reduce((sum, debt) => sum + debt.remaining, 0)
 }
 
-/** total piutang aktif — dipakai ringkasan Tab 3 view Piutangku */
+/** total piutang aktif - dipakai ringkasan Tab 3 view Piutangku */
 export function activeReceivableTotal(debts: Debt[]): number {
   return debts
     .filter((debt) => debt.status === 'active' && debt.direction === 'owed_to_me')
@@ -755,7 +755,7 @@ export function activeReceivableTotal(debts: Debt[]): number {
 }
 
 /**
- * Cicilan platform bulan ini — angka yang DIPOTONG dari income pool sebelum
+ * Cicilan platform bulan ini - angka yang DIPOTONG dari income pool sebelum
  * jatah harian dibagi (Domain 2B / PRD 2E.2).
  */
 export function totalMonthInstallments(debts: Debt[]): number {
@@ -770,8 +770,8 @@ export function dtiRatio(installments: number, income: number = MONTHLY_INCOME):
 /**
  * Copy DTI saat pemasukan bulanan BELUM diatur (paket 57).
  *
- * `dtiRatio()` mengembalikan 0 kalau pembaginya <= 0 — kalau itu ditampilkan
- * apa adanya, kartunya berbunyi "DTI 0% — Sehat" untuk user yang pemasukannya
+ * `dtiRatio()` mengembalikan 0 kalau pembaginya <= 0 - kalau itu ditampilkan
+ * apa adanya, kartunya berbunyi "DTI 0% - Sehat" untuk user yang pemasukannya
  * bahkan belum pernah diisi. Itu klaim aman yang tidak punya dasar, jadi
  * keadaannya dibedakan: label + satu kalimat yang menyebut jalan keluarnya.
  */
@@ -780,7 +780,7 @@ export const DTI_UNKNOWN_COPY = {
   copy: 'Atur pemasukan bulananmu dulu, DTI membandingkan cicilan dengan pemasukanmu, bukan dengan angka contoh.',
 } as const
 
-/** Badge DTI — tiga nada kanon PRD 2E.2, copy empatik (bukan menakut-nakuti) */
+/** Badge DTI - tiga nada kanon PRD 2E.2, copy empatik (bukan menakut-nakuti) */
 export function dtiBadge(ratio: number): DtiBadge {
   if (ratio <= DTI_WATCH) {
     return {
@@ -821,7 +821,7 @@ export function debtPaidPct(debt: Debt): number {
 /**
  * Riwayat pembayaran satu hutang, TERBARU di atas.
  *
- * Urutannya memakai TANGGAL saja (`YYYY-MM-DD`) — form "Catat Bayar" hanya
+ * Urutannya memakai TANGGAL saja (`YYYY-MM-DD`) - form "Catat Bayar" hanya
  * bertanya tanggal, jadi baris yang baru dicatat tidak boleh tenggelam di bawah
  * baris mock yang kebetulan punya jam, padahal tanggalnya sama.
  */
@@ -831,7 +831,7 @@ export function paymentsOfDebt(list: DebtPayment[], debtId: string): DebtPayment
     .sort((a, b) => b.paidAtISO.slice(0, 10).localeCompare(a.paidAtISO.slice(0, 10)))
 }
 
-/** `1 pembayaran tercatat` / `3 pembayaran tercatat` — label ringkas di header */
+/** `1 pembayaran tercatat` / `3 pembayaran tercatat` - label ringkas di header */
 export function paymentCountLabel(count: number): string {
   return `${count} pembayaran tercatat`
 }
@@ -846,13 +846,13 @@ export function estimatedInterest(debt: Debt): number {
 
 /**
  * Baris Debt Snowball: HANYA hutang platform aktif, diurut dari sisa TERKECIL.
- * Urutan inilah "permainannya" — user diajak menghabisi hutang terkecil dulu
+ * Urutan inilah "permainannya" - user diajak menghabisi hutang terkecil dulu
  * supaya cepat dapat kemenangan pertama, lalu momentumnya dipakai ke hutang
  * berikutnya (metode bola salju Dave Ramsey).
  *
  * `keepId` (paket 50) menahan SATU hutang yang BARU SAJA lunas tetap digambar
  * sebentar. Sejak pelunasan ditulis ke store, status `settled` berlaku seketika
- * — tanpa penahan ini, bar yang mencair + confetti (signature halaman ini)
+ * - tanpa penahan ini, bar yang mencair + confetti (signature halaman ini)
  * hilang sebelum sempat terlihat. Halaman Kekayaan mengirim `celebrateId`
  * selama animasinya berjalan; daftar hutangnya sendiri tetap dibaca dari store,
  * jadi tidak ada salinan data di komponen.
@@ -902,14 +902,14 @@ export function allDebtsSettled(debts: Debt[]): boolean {
  * sini: satu-satunya sumber saldo dompet adalah store (`lib/money/store.ts`),
  * dan halaman Kekayaan membacanya lewat `cashTotal(snapshot)`. Sebelumnya
  * fungsi `liquidCashTotal()` di file ini membaca konstanta, sehingga Net Worth
- * tidak pernah ikut berubah saat user mengoreksi saldo di halaman Dompet —
+ * tidak pernah ikut berubah saat user mengoreksi saldo di halaman Dompet -
  * dan angkanya bisa berbeda dari "Total Saldo" di Home (audit #1 & #3).
  *
  * Sebelum audit fintech #1, sisi aset hanya memakai `totalPortfolioValue()`
  * sehingga uang di rekening/e-wallet (yang notabene aset paling likuid) tidak
  * pernah dihitung.
  *
- * Paket 41 menambah potongan KETIGA: PIUTANG (`receivables`) — uang kita yang
+ * Paket 41 menambah potongan KETIGA: PIUTANG (`receivables`) - uang kita yang
  * masih dipegang orang lain. Nilainya datang dari catatan hutang/piutang
  * (`activeReceivableTotal`), bukan dari ledger kas, karena uangnya memang belum
  * ada di dompet mana pun.
@@ -934,14 +934,14 @@ export interface TugOfWar {
   debts: number
   netWorth: number
   /**
-   * Porsi Aset presisi penuh (%) — SATU-SATUNYA angka yang boleh menentukan
+   * Porsi Aset presisi penuh (%) - SATU-SATUNYA angka yang boleh menentukan
    * lebar bar. Komponen mengikatnya ke `flexGrow`, bukan mengukur manual,
    * supaya lebar piksel mustahil berbeda dari data (audit fintech #2).
    */
   assetPct: number
-  /** label bulat porsi Aset (%) — dibulatkan BERSAMA Hutang agar berjumlah 100 */
+  /** label bulat porsi Aset (%) - dibulatkan BERSAMA Hutang agar berjumlah 100 */
   assetPctLabel: number
-  /** label bulat porsi Hutang (%) — assetPctLabel + debtPctLabel = 100 */
+  /** label bulat porsi Hutang (%) - assetPctLabel + debtPctLabel = 100 */
   debtPctLabel: number
   /** berapa kali aset lebih besar dari hutang (0 kalau hutang 0) */
   ratio: number
@@ -968,16 +968,16 @@ export function tugOfWar(assets: number, debts: number): TugOfWar {
 
 /* ── COPY: KARTU HERO "KEKAYAAN BERSIH" (Section 3) ──────────────────────────
    Label & legenda kartu Net Worth. Ditaruh di sini karena kanon repo: kalimat
-   yang dibaca user tidak ditulis sebagai literal di JSX — jadi mengubah satu
+   yang dibaca user tidak ditulis sebagai literal di JSX - jadi mengubah satu
    kata cukup di satu tempat, dan sensor privasi tetap satu jalur.
 
    Revisi desain (permintaan desain): kartu ini DULU kotak hijau rata dengan dua
    bulatan blur. Sekarang ia memakai resep muka kartu yang sama dengan hero
-   /wallet & panel brand — gradien Evergreen berlapis + CORAK BATIK (kawung &
+   /wallet & panel brand - gradien Evergreen berlapis + CORAK BATIK (kawung &
    mega mendung) sebagai lapisan bertopeng di sudut kartu, jadi angkanya bersih
    tapi kartunya tetap terasa seperti kain, bukan kotak warna. */
 export const NET_WORTH_COPY = {
-  /** aria-label section — dibaca pembaca layar, bukan dilihat */
+  /** aria-label section - dibaca pembaca layar, bukan dilihat */
   aria: 'Kekayaan bersih: total aset dibanding total hutang',
   label: 'Kekayaan Bersih',
   asset: 'Aset',
@@ -1016,7 +1016,7 @@ export function providerEmoji(provider?: string): string {
   return PROVIDER_EMOJI[provider] ?? '📄'
 }
 
-/** nama pihak lawan pada kartu personal — arah teks mengikuti view aktif */
+/** nama pihak lawan pada kartu personal - arah teks mengikuti view aktif */
 export function counterpartyLabel(debt: Debt): string {
   const name = debt.counterparty ?? 'Tanpa nama'
   const toMe = debt.direction === 'owed_to_me'
@@ -1028,7 +1028,7 @@ export function counterpartyLabel(debt: Debt): string {
  * nama lawan untuk personal.
  *
  * Dipakai `aria-label` tombol aksi, dialog konfirmasi hapus, dan judul sheet
- * edit — semuanya butuh NAMA saja, bukan kalimat `counterpartyLabel()` yang
+ * edit - semuanya butuh NAMA saja, bukan kalimat `counterpartyLabel()` yang
  * sudah menyebut arah ("Hapus Aku hutang ke Andi" terbaca aneh di dialog).
  */
 export function debtName(debt: Debt): string {
@@ -1043,7 +1043,7 @@ export function debtPointsToMe(debt: Debt): boolean {
 
 /* ── RIWAYAT TRANSAKSI ASET (MOCK, Section 5C) ─────────────────────────────
    Arah produksi: tabel `investment_transactions` (asset_id, type buy/sell,
-   quantity, price_per_unit, transaction_date, fees, rdn_account) — dan
+   quantity, price_per_unit, transaction_date, fees, rdn_account) - dan
    `avg_buy_price` tiap aset DIHITUNG dari baris-baris ini (weighted average,
    PRD 2E.1 AC2). Karena itu bentuk mock-nya sudah meniru tabelnya: satu daftar
    datar dengan `assetId` di tiap baris, bukan peta statis yang isinya harus
@@ -1051,7 +1051,7 @@ export function debtPointsToMe(debt: Debt): boolean {
 
    Konsekuensi yang memang diinginkan: aset yang belum punya baris ledger
    (mis. baru ditambahkan lewat sheet) menghasilkan daftar KOSONG, dan UI-nya
-   menampilkan empty state jujur — bukan daftar tanpa penjelasan. */
+   menampilkan empty state jujur - bukan daftar tanpa penjelasan. */
 export const INITIAL_ASSET_TRANSACTIONS: AssetTransaction[] = [
   { id: 't1', assetId: '1', date: '2026-07-05', side: 'buy', quantity: 60, price: 41_000 },
   { id: 't2', assetId: '1', date: '2026-08-10', side: 'buy', quantity: 50, price: 42_500 },
@@ -1063,7 +1063,7 @@ export const INITIAL_ASSET_TRANSACTIONS: AssetTransaction[] = [
   { id: 't8', assetId: '4', date: '2026-09-02', side: 'buy', quantity: 1, price: 1_120_000 },
 ]
 
-/** riwayat satu aset, TERBARU di atas — turunan dari ledger di atas */
+/** riwayat satu aset, TERBARU di atas - turunan dari ledger di atas */
 export function assetHistory(list: AssetTransaction[], assetId: string): AssetTransaction[] {
   return list
     .filter((tx) => tx.assetId === assetId)
@@ -1123,7 +1123,7 @@ export const RDN_ACCOUNTS = [
 export interface NetWorthParts {
   cash: number
   investments: number
-  /** nilai ASET FISIK / properti (paket 63) — ikut sisi aset Net Worth */
+  /** nilai ASET FISIK / properti (paket 63) - ikut sisi aset Net Worth */
   physical: number
   receivables: number
   debts: number
@@ -1157,13 +1157,13 @@ export function netWorthParts(input: {
 export const SNOWBALL_TITLE = 'Debt Snowball Tracker'
 /**
  * aria-label bar progres snowball. Penjelasan "lunasi dari yang terkecil dulu"
- * DIHAPUS dari layar: itu onboarding copy, bukan UI operasional — bar + nominal
+ * DIHAPUS dari layar: itu onboarding copy, bukan UI operasional - bar + nominal
  * di kedua ujungnya sudah bicara sendiri. Urutan barisnya tetap kecil → besar.
  */
 export const SNOWBALL_PROGRESS_ARIA = 'Progres pelunasan hutang platform'
 
 /**
- * Baris pendek empty state PERSONAL — pola baku aplikasi: ikon kecil + SATU
+ * Baris pendek empty state PERSONAL - pola baku aplikasi: ikon kecil + SATU
  * baris + satu tombol aksi (`EMPTY_HUTANG_CTA`). Paragraf nurturing yang dulu
  * menetap di atas daftar dihapus: user yang sudah paham tidak perlu membacanya
  * lagi setiap kali membuka tab.
@@ -1187,18 +1187,18 @@ export const EMPTY_PIUTANG_CTA = 'Tambah Catatan'
 export const ALL_SETTLED_TITLE = 'Semua hutangmu LUNAS!'
 export const ALL_SETTLED_COPY = 'Net worth kamu 100% bersih. Ini kerja keras yang nyata 🎉'
 
-/** copy penghubung ke Daily HUD (Domain 2B) — angka diisi di komponen */
+/** copy penghubung ke Daily HUD (Domain 2B) - angka diisi di komponen */
 export function hudDeductionCopy(installments: string): string {
   return `💡 Cicilan ${installments} sudah dipotong dari Jatah Harian kamu`
 }
 
-/* ── COPY: SHEET INVESTASI — DUA MODE (Section 5E) ──────────────────────────
-   Satu sheet, dua mode. Yang berganti cuma judul, deskripsi, dan label tombol —
+/* ── COPY: SHEET INVESTASI - DUA MODE (Section 5E) ──────────────────────────
+   Satu sheet, dua mode. Yang berganti cuma judul, deskripsi, dan label tombol -
    formnya sama, jadi tidak ada dua komponen yang harus dijaga supaya perilakunya
    tetap identik (pola yang sama dengan sheet Tagihan).
 
    Nada mode edit sengaja tidak menyalahkan: yang user lakukan adalah
-   MEMBETULKAN data (PRD 2E.1 — harga & nilai diisi manual), bukan bikin error. */
+   MEMBETULKAN data (PRD 2E.1 - harga & nilai diisi manual), bukan bikin error. */
 export const INVESTMENT_SHEET_COPY: Record<
   'add' | 'edit',
   { title: string; description: string; submit: string }
@@ -1236,14 +1236,14 @@ export const INVESTMENT_TOTAL_LABEL: Record<'add' | 'edit', string> = {
 /* ── COPY: HARGA MANUAL / BASI (Section 5D, PRD 2E.1 poin 3–4) ─────────────── */
 
 /**
- * Warning amber kanon PRD 2E.1 poin 3 — menyebut JENIS asetnya, karena satu
+ * Warning amber kanon PRD 2E.1 poin 3 - menyebut JENIS asetnya, karena satu
  * sumber harga gagal tidak boleh terdengar seperti seluruh fitur mati.
  */
 export function stalePriceWarning(assetTypeLabel: string, stamp: string): string {
   return `Harga ${assetTypeLabel} belum diperbarui. Update terakhir: ${stamp}`
 }
 
-/** timestamp "Terakhir diperbarui …" — satu-satunya stempel harga yang sah */
+/** timestamp "Terakhir diperbarui …" - satu-satunya stempel harga yang sah */
 export function priceUpdatedLabel(stamp: string): string {
   return `Terakhir diperbarui ${stamp}`
 }
@@ -1279,13 +1279,13 @@ export const ASSET_EDIT_TOAST = {
 /* ── COPY: EDIT & HAPUS HUTANG/ASET (paket 61) ───────────────────────────────
    Sebelum paket 61 halaman Kekayaan cuma punya jalur TAMBAH untuk hutang:
    `editDebt()` & `deleteDebt()` sudah ada & teruji di store sejak paket 50,
-   tapi tidak punya tombol sama sekali — jadi user yang salah mengetik sisa
+   tapi tidak punya tombol sama sekali - jadi user yang salah mengetik sisa
    hutangnya tidak punya cara membetulkan, dan catatan yang tidak dipakai lagi
    tidak punya pintu keluar (diakui sendiri di laporan 50 §8 poin 4).
 
    Semua kalimatnya tinggal di sini (kanon repo: copy user-facing bukan literal
    di JSX), dan sengaja dipakai BERSAMA oleh hutang & aset supaya keduanya jadi
-   SATU pengalaman — bukan dua dialek dialog (paket 61.2). */
+   SATU pengalaman - bukan dua dialek dialog (paket 61.2). */
 
 /** sheet Tambah/Edit utang-piutang: satu sheet, dua mode (pola `INVESTMENT_SHEET_COPY`) */
 export const DEBT_SHEET_COPY: Record<
@@ -1309,22 +1309,22 @@ export const WEALTH_ROW_ACTION = {
   edit: 'Edit',
   remove: 'Hapus',
   /**
-   * `aria-label` tombol ikon — menyebut nama catatannya, karena "Edit" telanjang
+   * `aria-label` tombol ikon - menyebut nama catatannya, karena "Edit" telanjang
    * tidak memberi tahu tombol mana yang sedang dibaca pembaca layar.
    */
   editAria: (name: string) => `Edit ${name}`,
   removeAria: (name: string) => `Hapus ${name}`,
-  /* H8-3 (audit UI/UX) — Edit/Hapus disembunyikan di balik menu "...". */
+  /* H8-3 (audit UI/UX) - Edit/Hapus disembunyikan di balik menu "...". */
   menuAria: (name: string) => `Opsi lain untuk ${name}`,
 } as const
 
-/* ── H8-4 (audit UI/UX) — baris ringkas saat hutang/piutang KOSONG ───────────
+/* ── H8-4 (audit UI/UX) - baris ringkas saat hutang/piutang KOSONG ───────────
    Dulu section kosong menyisakan satu kartu besar yang menghabiskan ruang.
    Sekarang cukup SATU baris positif + "Tambah" sebagai text link. */
 export const HUTANG_ZERO_LINE = '🎉 Hutang: Rp 0, Bersih!'
 export const PIUTANG_ZERO_LINE = '🎉 Piutang: Rp 0, Bersih!'
 
-/* ── H8-1 (audit UI/UX) — kartu onboarding untuk user baru ───────────────────
+/* ── H8-1 (audit UI/UX) - kartu onboarding untuk user baru ───────────────────
    Halaman Kekayaan terasa intimidating buat user baru. Kartu ini menjelaskan
    dengan bahasa kecil-dulu, sesuai contoh audit. */
 export const WEALTH_ONBOARD_COPY = {
@@ -1340,19 +1340,19 @@ export const DEBT_STATUS_COPY = {
 /**
  * Kolom & pesan validasi yang HANYA muncul di mode EDIT utang/piutang (paket 61).
  *
- * Kenapa kolom "sisa" perlu ada: `Debt` menyimpan DUA angka — `principal`
+ * Kenapa kolom "sisa" perlu ada: `Debt` menyimpan DUA angka - `principal`
  * (pokok saat pertama dicatat) dan `remaining` (sisa yang belum dibayar, yaitu
  * angka yang dihitung di Net Worth & DTI). Store sengaja mengizinkan keduanya
  * dibetulkan karena catatan ini diisi MANUAL; tanpa kolom ini, salah ketik sisa
  * = Net Worth salah sampai catatannya dihapus.
  */
 export const DEBT_SHEET_FIELD_COPY = {
-  /** label pokok di mode edit — pasangan dari kolom sisa di bawahnya */
+  /** label pokok di mode edit - pasangan dari kolom sisa di bawahnya */
   principalLabel: 'Jumlah pokok (Rp)',
   remainingLabel: 'Sisa belum dibayar (Rp)',
   remainingHint: 'Yang dihitung di Net Worth & DTI adalah sisa ini, bukan pokoknya.',
   /**
-   * Sisa > pokok bukan "hutang yang membesar", itu salah ketik — dan kalau
+   * Sisa > pokok bukan "hutang yang membesar", itu salah ketik - dan kalau
    * dibiarkan, uang yang sudah keluar tidak akan punya jejak kas sama sekali.
    */
   overPrincipal:
@@ -1366,12 +1366,12 @@ export const DEBT_EDIT_TOAST = {
     `${name} sudah dibetulkan, kartu, DTI, dan Net Worth ikut menyesuaikan.`,
 }
 
-/* ── COPY: DIALOG HAPUS (WAJIB JUJUR — keputusan paket 50) ──────────────────
+/* ── COPY: DIALOG HAPUS (WAJIB JUJUR - keputusan paket 50) ──────────────────
    Yang tidak boleh disembunyikan dialog ini:
 
      · menghapus catatan hutang TIDAK menghapus baris kas. Uang yang sudah
        dibayar itu fakta, dan barisnya tetap ada di Riwayat;
-     · yang benar-benar berubah adalah DAFTAR + Net Worth — jadi akibatnya
+     · yang benar-benar berubah adalah DAFTAR + Net Worth - jadi akibatnya
        disebut dengan arah yang benar (hutang hilang → Net Worth NAIK,
        piutang/aset hilang → Net Worth TURUN), bukan "berkurang" yang samar;
      · saldo dompet tidak tersentuh sama sekali oleh dua-duanya.
@@ -1410,7 +1410,7 @@ export const DELETE_ASSET_COPY = {
   bodyLead: (name: string) => `Aset ${name} senilai `,
   bodyTail:
     'keluar dari portofolio, dan nilai pasar yang dihitung di Net Worth ikut hilang sebesar itu.',
-  /** aset memang tidak pernah menyentuh kas — supaya user tidak menebak */
+  /** aset memang tidak pernah menyentuh kas - supaya user tidak menebak */
   cashNote:
     'Halaman Kekayaan tidak menyentuh saldo dompet: menghapus aset tidak menambah maupun mengurangi uang di BCA/GoPay/Tunai.',
   safety: DELETE_SAFETY_COPY,
@@ -1440,7 +1440,7 @@ export const DELETE_ASSET_TOAST = {
 /* ── TAB PROPERTI / ASET FISIK (paket 63) ────────────────────────────────────
    Tab ini DULU cuma teaser ("belum bisa dikelola", PRD A12). Atas permintaan
    pemilik produk, ia sekarang NYATA: user bisa mencatat rumah, tanah, kendaraan,
-   logam mulia, perhiasan — dan nilainya IKUT dihitung ke Total Kekayaan
+   logam mulia, perhiasan - dan nilainya IKUT dihitung ke Total Kekayaan
    (`netWorthParts()` di atas). Semua teksnya di sini supaya nol string di JSX. */
 
 export const PHYSICAL_TAB_COPY = {
@@ -1488,10 +1488,10 @@ export const PHYSICAL_TAB_COPY = {
   },
 } as const
 
-/* ── ASET CONTOH — hanya untuk MODE DEMO/review desain, BUKAN data user ──────
+/* ── ASET CONTOH - hanya untuk MODE DEMO/review desain, BUKAN data user ──────
    Store (`lib/money/physical-store.ts`) hanya memakainya saat
    `showsSampleData()` true (mode demo/desain); di build produksi daftar ini
-   TIDAK tampil sebagai milik user — empty state yang benar. */
+   TIDAK tampil sebagai milik user - empty state yang benar. */
 export const INITIAL_PHYSICAL_ASSETS: PhysicalAsset[] = [
   {
     id: 'pa-1',

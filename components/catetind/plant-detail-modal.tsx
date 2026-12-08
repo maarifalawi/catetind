@@ -22,7 +22,7 @@ const STAGES: PlantStage[] = [1, 2, 3, 4]
  *
  * Sejak paket Milestone Celebration (inventaris #k) modal ini juga jadi SATU
  * PINTU meninjau ulang perayaan: perayaan otomatis memang sengaja hanya muncul
- * sekali, tapi fiturnya tidak boleh tersembunyi — jadi `onReplay` (opsional)
+ * sekali, tapi fiturnya tidak boleh tersembunyi - jadi `onReplay` (opsional)
  * merender tombol di bawah, tepat di zona ibu jari.
  */
 export function PlantDetailModal({
@@ -76,7 +76,7 @@ export function PlantDetailModal({
           </button>
         </div>
 
-        {/* papan puzzle besar — `progress` diteruskan supaya jumlah kepingan
+        {/* papan puzzle besar - `progress` diteruskan supaya jumlah kepingan
             di modal SAMA dengan kartu di Dashboard (satu sumber, bukan dua) */}
         <div className="relative mt-2 flex justify-center rounded-2xl bg-gradient-to-b from-sage/60 to-cream py-4 ring-1 ring-soil/8">
           <span
@@ -118,7 +118,7 @@ export function PlantDetailModal({
         </div>
 
         {/* stats - framing positif semua. Angkanya TURUNAN (paket 58): `hp` dari
-            progres celengan, `activeDays` dari tanggal unik di ledger — tanpa
+            progres celengan, `activeDays` dari tanggal unik di ledger - tanpa
             aktivitas, barisnya jujur bilang "Belum ada aktivitas", bukan "0 hari". */}
         <div className="mt-5 space-y-2.5">
           <StatRow label={HOME_PLANT_COPY.hpLabel}>
@@ -144,7 +144,7 @@ export function PlantDetailModal({
           </StatRow>
         </div>
 
-        {/* pintu meninjau ulang perayaan (inventaris #k) — bukan aksi utama,
+        {/* pintu meninjau ulang perayaan (inventaris #k) - bukan aksi utama,
             jadi gayanya sekunder; hanya muncul kalau pemanggil menyediakannya
             DAN memang ada perayaan yang layak diputar. Kalau belum ada, jangan
             gambar tombol yang diam: jelaskan keadaannya. */}

@@ -1,5 +1,5 @@
 /**
- * scripts/qa/visual-audit.mjs — BAGIAN 1 (visual, zero-fluff, redesign, publik).
+ * scripts/qa/visual-audit.mjs - BAGIAN 1 (visual, zero-fluff, redesign, publik).
  *
  * Bukti yang dicetak:
  *   1. Sapuan halaman (HP 390×844 & Desktop 1280×800): halaman terbuka, 0 teks
@@ -11,8 +11,9 @@
  *   2. Enam komponen redesign: Jatah Hari Ini, Tagihan compact, Kalender (kartu
  *      tanggal), Pusat Bantuan (cari/topik/akordeon), Install (tab + 3 langkah),
  *      Undangan Dompet Bersama.
- *   3. Halaman publik: Kalkulator Uang Gaib, saklar 30 Hari/Selamanya di 3 kartu,
- *      tautan checkout (plan+period), Kebijakan Privasi & Syarat (aturan kuota AI).
+ *   3. Halaman publik: Kalkulator Uang Gaib, tiga kartu harga sekali bayar
+ *      (79k/99k/199k, TANPA saklar 30 Hari), tautan checkout (plan+period),
+ *      Kebijakan Privasi & Syarat (aturan kuota AI).
  *
  * Pakai: node scripts/qa/visual-audit.mjs [--base=http://localhost:3000]
  */
@@ -131,12 +132,12 @@ async function analyze(page) {
         'h1 svg, h2 svg, h3 svg, h4 svg, [data-catetind-empty] svg, [data-catetind-kartu-judul] svg, [data-catetind-dekor]',
       ),
     )
-      /* PENGECUALIAN RESMI — CORAK BATIK. Komponen kartu dompet/hero menandai
+      /* PENGECUALIAN RESMI - CORAK BATIK. Komponen kartu dompet/hero menandai
          SVG motifnya dengan `data-catetind-batik` (batik-cloth.tsx,
          wallet-card-face.tsx, wallet-card-stack.tsx, wealth-net-worth-bar.tsx).
          Motif itu dekorasi yang SENGAJA (keputusan produk: "ada corak batiknya,
          bener-bener batik yang keliatan"), bukan hiasan liar di judul/empty
-         state — jadi tidak dihitung sebagai pelanggaran. */
+         state - jadi tidak dihitung sebagai pelanggaran. */
       .filter((svg) => !svg.closest('[data-catetind-batik]') && !svg.hasAttribute('data-catetind-batik'))
       .map((svg) => ({
         tag: svg.tagName.toLowerCase(),
@@ -251,7 +252,7 @@ for (const viewport of VIEWPORTS) {
 const mobile = await contextFor({ width: 390, height: 844 })
 const page = await mobile.newPage()
 
-/* 2d. DETAIL DOMPET (HP) — kartu hero memakai resep yang sama: bercorak batik
+/* 2d. DETAIL DOMPET (HP) - kartu hero memakai resep yang sama: bercorak batik
    dan bersih dari nomor rekening masking. */
 await open(page, '/wallet')
 const firstWalletHref = await page
@@ -564,38 +565,44 @@ const cards = publicPage.locator('[data-catetind-paket]')
 const cardCount = await cards.count()
 record('publik', 'Landing: 3 kartu paket (Catet Aja/Waras/Sultan)', cardCount === 3, `${cardCount} kartu`)
 
+/* Saklar "30 Hari / Akses Selamanya" SUDAH DIHAPUS: katalog hanya menjual
+   akses selamanya. Yang diperiksa = ketiadaannya, bukan dua tombolnya. */
 const periods = publicPage.locator('[data-catetind-periode]')
 const periodCount = await periods.count()
-record('publik', 'Landing: saklar 30 Hari & Akses Selamanya', periodCount === 2, `${periodCount} tombol`)
+record('publik', 'Landing: saklar 30 Hari sudah dihapus', periodCount === 0, `${periodCount} saklar`)
 
-async function hrefsForPeriod(period) {
-  await publicPage.locator(`[data-catetind-periode="${period}"]`).click()
-  await publicPage.waitForTimeout(400)
-  return publicPage.$$eval('[data-catetind-paket] a[href*="/checkout"]', (nodes) =>
+if (cardCount === 3) {
+  const hrefs = await publicPage.$$eval('[data-catetind-paket] a[href*="/checkout"]', (nodes) =>
     nodes.map((node) => node.getAttribute('href') ?? ''),
   )
-}
+  record(
+    'publik',
+    'Landing: tautan checkout membawa period=lifetime',
+    hrefs.length === 3 && hrefs.every((href) => href.includes('period=lifetime')),
+    hrefs.join(' | '),
+  )
+  record(
+    'publik',
+    'Landing: ketiga paket ikut (plan tepat)',
+    ['catet-aja', 'waras', 'sultan'].every((plan) => hrefs.some((href) => href.includes(`plan=${plan}`))),
+    hrefs.join(' | '),
+  )
 
-if (cardCount === 3 && periodCount === 2) {
-  const monthly = await hrefsForPeriod('monthly')
-  const lifetime = await hrefsForPeriod('lifetime')
-  record(
-    'publik',
-    'Landing: tautan checkout 30 Hari membawa period=monthly',
-    monthly.length === 3 && monthly.every((href) => href.includes('period=monthly')),
-    monthly.join(' | '),
+  /* Harga yang diiklankan harus 79k / 99k / 199k (dibaca dari PLANS). */
+  const cardDigits = await cards.evaluateAll((nodes) =>
+    nodes.map((node) => (node.textContent ?? '').replace(/[^\d]/g, '')),
   )
   record(
     'publik',
-    'Landing: tautan checkout Selamanya membawa period=lifetime',
-    lifetime.length === 3 && lifetime.every((href) => href.includes('period=lifetime')),
-    lifetime.join(' | '),
+    'Landing: harga 79.000 / 99.000 / 199.000 tampil di tiga kartu',
+    ['79000', '99000', '199000'].every((price) => cardDigits.some((digits) => digits.includes(price))),
+    cardDigits.join(' | '),
   )
   record(
     'publik',
-    'Landing: ketiga paket ikut saklar (plan tepat)',
-    ['catet-aja', 'waras', 'sultan'].every((plan) => monthly.some((href) => href.includes(`plan=${plan}`))),
-    monthly.join(' | '),
+    'Landing: satuan harga selalu "/ selamanya" (bukan "/ 30 hari")',
+    !(await publicPage.locator('body').innerText()).includes('/ 30 hari'),
+    '',
   )
 }
 
@@ -829,7 +836,7 @@ record(
 )
 await page.screenshot({ path: path.join(SHOTS, 'batik-deck-dashboard.png') })
 
-/* Halaman daftar Dompet & Akun memakai <WalletFace/> yang sama — kartu ke-1,
+/* Halaman daftar Dompet & Akun memakai <WalletFace/> yang sama - kartu ke-1,
    ke-2, … di grid harus ikut bercorak dan tetap tanpa nomor. */
 await open(page, '/wallet')
 await page.locator('[data-catetind-kartu-dompet]').first().waitFor({ timeout: 10_000 }).catch(() => {})
@@ -870,7 +877,7 @@ log(`\nRingkasan visual-audit: ${results.length - failed.length}/${results.lengt
 fs.writeFileSync('qa-visual-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }
 

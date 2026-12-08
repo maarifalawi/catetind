@@ -6,12 +6,12 @@ import { FUND_EDIT_COPY, type SinkingFundItem } from '@/lib/data/budget'
 
 /* ── UBAH CELENGAN (sesi 5) ──────────────────────────────────────────────────
    Sheet kecil untuk mengoreksi NAMA & TARGET celengan yang sudah ada. Tanpa
-   ini, satu-satunya cara "mengubah" celengan adalah menghapusnya — dan itu ikut
+   ini, satu-satunya cara "mengubah" celengan adalah menghapusnya - dan itu ikut
    melepas progres yang sudah susah payah dikumpulkan.
 
    Isinya sengaja dua field saja:
      1. nama (identitas yang dibaca di /budget, Home, dan lembar ekspor);
-     2. target (jarak yang masih dikejar — `current` TIDAK berubah).
+     2. target (jarak yang masih dikejar - `current` TIDAK berubah).
    Submit memakai kit form bersama (`BudgetSheet`/`RupiahField`/`SheetSubmit`)
    supaya tempo, radius, dan perilaku keyboard-nya sama dengan sheet lain. */
 export function EditGoalSheet({

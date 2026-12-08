@@ -31,7 +31,7 @@ import {
 
      1. empat angka kunci (lunas, menggantung, gagal, semua transaksi) + metode;
      2. dua daftar yang bisa ditindak SEKARANG (salah sinkron, checkout
-        menggantung) — hanya dirender kalau ada isinya;
+        menggantung) - hanya dirender kalau ada isinya;
      3. riwayat transaksi 5 kolom.
 
    Nominal di sini adalah nominal PEMBELIAN ke CatetInd, bukan saldo user.
@@ -323,7 +323,7 @@ export function AdminPaymentsTable({
                       <p className="truncate text-[14px] font-medium text-forest">
                         {payment.name || 'Tanpa nama'}
                       </p>
-                      <p className="truncate text-[12px] text-forest-muted">{payment.email || '—'}</p>
+                      <p className="truncate text-[12px] text-forest-muted">{payment.email || '-'}</p>
                     </td>
                     <td className="px-2.5 py-2.5 text-[13px] tabular-nums text-forest-muted">
                       {formatDateTime(payment.paidAt ?? payment.createdAt)}

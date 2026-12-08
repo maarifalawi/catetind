@@ -20,7 +20,7 @@ import { cashDirectionOf } from '@/lib/data/wealth-cash'
    Yang dibuktikan di sini bukan "ada fungsi export", tapi:
 
      · jumlah baris & saldo di file SAMA dengan yang dibaca halaman (satu sumber);
-     · baris yang sudah dihapus TETAP ikut (ditandai) — ekspor yang menyembunyikan
+     · baris yang sudah dihapus TETAP ikut (ditandai) - ekspor yang menyembunyikan
        riwayat bukan ekspor;
      · file-nya bisa diaudit: ada `exportedAt`, versi skema, dan batas jujurnya. */
 
@@ -28,7 +28,7 @@ const EXPORTED_AT = '2026-09-27T10:15:00.000Z'
 
 beforeEach(() => {
   resetMoneyStore()
-  /* kekayaan hidup di store sendiri (paket 50) — dikosongkan juga supaya file
+  /* kekayaan hidup di store sendiri (paket 50) - dikosongkan juga supaya file
      ekspor tidak mewarisi catatan dari test sebelumnya */
   resetWealthStore()
   /* tagihan juga (paket 51): ekspor kini memuat daftar tagihan dari store */

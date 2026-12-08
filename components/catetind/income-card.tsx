@@ -8,7 +8,7 @@ import { usePrivacy } from './privacy-provider'
 
 /* ── KARTU "PEMASUKAN" DI PANEL RINGKASAN SALDO ──────────────────────────────
    REDESAIN (paket 82). Keluhan pemilik produk berturut-turut: blok ini kaku,
-   berat, dan "UI-nya sangat amat buruk" — permintaannya: modern & minimalist.
+   berat, dan "UI-nya sangat amat buruk" - permintaannya: modern & minimalist.
 
    Sebelumnya kartunya gelap penuh (gradien `forest` → hitam) di dalam panel
    putih, dengan angka menempel kiri, badge persen menggantung di kanan atas,
@@ -31,7 +31,7 @@ import { usePrivacy } from './privacy-provider'
 
 export function IncomeCard({ stats }: { stats: HomeIncomeStats }) {
   const { money } = usePrivacy()
-  /* skala bar dari nilai terbesar yang ADA — bukan konstanta */
+  /* skala bar dari nilai terbesar yang ADA - bukan konstanta */
   const max = Math.max(1, ...stats.series.map((point) => point.value))
   const hasIncome = stats.series.some((point) => point.value > 0)
   /* pembanding hanya saat bisa dihitung (bulan lalu ada pemasukan) */
@@ -41,7 +41,7 @@ export function IncomeCard({ stats }: { stats: HomeIncomeStats }) {
 
   return (
     <section className="relative overflow-hidden rounded-[1.75rem] bg-cream p-5 ring-1 ring-soil/12 shadow-[0_20px_44px_-36px_rgba(0,0,0,0.5)]">
-      {/* aksen lembut di sudut — satu-satunya elemen "bersinar", bukan gradien
+      {/* aksen lembut di sudut - satu-satunya elemen "bersinar", bukan gradien
           gelap penuh yang menabrak gaya panel */}
       <span
         aria-hidden
@@ -61,7 +61,7 @@ export function IncomeCard({ stats }: { stats: HomeIncomeStats }) {
         </span>
       </div>
 
-      {/* angka utama + pembanding — satu baris, rata dasar supaya tidak ada
+      {/* angka utama + pembanding - satu baris, rata dasar supaya tidak ada
           ruang kosong lebar di antaranya */}
       <div className="relative mt-5 flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
         <p className="text-[30px] font-semibold leading-none tracking-tight text-forest tabular-nums sm:text-[34px]">
@@ -88,7 +88,7 @@ export function IncomeCard({ stats }: { stats: HomeIncomeStats }) {
         )}
       </div>
 
-      {/* pemisah + grafik bulanan — dari seri bulan NYATA */}
+      {/* pemisah + grafik bulanan - dari seri bulan NYATA */}
       <div className="relative mt-5 border-t border-soil/10 pt-4">
         {hasIncome ? (
           <>
@@ -110,7 +110,7 @@ export function IncomeCard({ stats }: { stats: HomeIncomeStats }) {
                 </div>
               ))}
             </div>
-            {/* label bulan — bulan aktif ditegaskan, sisanya redup */}
+            {/* label bulan - bulan aktif ditegaskan, sisanya redup */}
             <div className="mt-2 flex gap-2">
               {stats.series.map((point) => (
                 <span

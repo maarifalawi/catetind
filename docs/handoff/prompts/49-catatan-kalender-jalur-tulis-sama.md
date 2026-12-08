@@ -1,4 +1,4 @@
-# 49 — Catatan dari `/calendar` Masuk Jalur Catatan yang Sama (lanjutan #37)
+# 49 - Catatan dari `/calendar` Masuk Jalur Catatan yang Sama (lanjutan #37)
 
 **Paket:** temuan C dari laporan 46 · **Fase 13** · **Depends on:** #33 (bus + `useTransactionSubmit`
 sudah ada) · **Sama dengan:** `docs/handoff/prompts/37-catatan-kalender-jalur-tulis-sama.md`
@@ -7,14 +7,14 @@ sudah ada) · **Sama dengan:** `docs/handoff/prompts/37-catatan-kalender-jalur-t
 > yang belum tercakup di 37 + menambah bukti baru dari audit 28 Sep 2026. Kalau 37 sudah tuntas,
 > pakai ini sebagai daftar verifikasi + dua perbaikan tambahan (poin 3 & 4 di bawah).
 
-## Bukti gap (audit 28 Sep 2026 — masih terbuka)
+## Bukti gap (audit 28 Sep 2026 - masih terbuka)
 
 | Bukti | Isi |
 |---|---|
-| `components/catetind/cashflow-calendar-screen.tsx:95` | `const [noteEntries, setNoteEntries] = useState<CalendarEntry[]>([])` — daftar catatan hidup di HALAMAN |
+| `components/catetind/cashflow-calendar-screen.tsx:95` | `const [noteEntries, setNoteEntries] = useState<CalendarEntry[]>([])` - daftar catatan hidup di HALAMAN |
 | `cashflow-calendar-screen.tsx:175-210` | `handleSaveNote()` menulis ke `setNoteEntries` + `toast.success(\`Catatan … tersimpan 🌱\`)` |
-| `cashflow-calendar-screen.tsx:192-196` | komentarnya sendiri menyebut *"uang yang benar-benar tercatat"* dengan `status: 'cleared'` — padahal ia tidak pernah muncul di `/history`, kartu Home, atau `/wallet/[id]` |
-| `cashflow-calendar-screen.tsx:196` | `wallet: 'Tunai'` **hardcoded** — padahal user boleh mencatat pengeluaran dari BCA/GoPay |
+| `cashflow-calendar-screen.tsx:192-196` | komentarnya sendiri menyebut *"uang yang benar-benar tercatat"* dengan `status: 'cleared'` - padahal ia tidak pernah muncul di `/history`, kartu Home, atau `/wallet/[id]` |
+| `cashflow-calendar-screen.tsx:196` | `wallet: 'Tunai'` **hardcoded** - padahal user boleh mencatat pengeluaran dari BCA/GoPay |
 | `components/catetind/add-calendar-note-sheet.tsx:106` | sheet ini memakai `TransactionInputEngine` yang SAMA dengan panel utama |
 | `cashflow-calendar-screen.tsx:177-182` | tipe `money_movement` diberi kategori `'Tabungan'` + nama default "Pindah dana" tanpa ada perpindahan dana yang benar-benar terjadi |
 
@@ -37,14 +37,14 @@ idempotensi `clientTxId`, toast hanya setelah tulisan berhasil).
    Hapus `setNoteEntries` sebagai jalur tulis.
 2. **Baca lewat satu pintu.** Daftar entri hari = `recordedTransactions(snapshot)` yang tanggalnya
    di dalam window kalender (memakai helper tanggal yang SUDAH ada: `localISODate`,
-   `withinPeriod`/`periodBounds`) — bukan daftar kedua. Hapus state `noteEntries`.
+   `withinPeriod`/`periodBounds`) - bukan daftar kedua. Hapus state `noteEntries`.
 3. **Dompet jujur.** Jangan hardcode `'Tunai'`: pakai pemilih dompet dari engine (sheet-nya sudah
    memuatnya) atau dompet pertama di konteks aktif; simpan `walletId`/nama yang benar-benar dipilih.
 4. **`money_movement` ditertibkan.** Selama belum ada alur pindah dana di kalender (paket 55),
    jangan menawarkan "Pindah dana" sebagai tipe catatan: catatan kalender hanya pemasukan &
    pengeluaran. Kalau produk memang ingin memindahkan dana dari kalender, jalurnya WAJIB
-   `postTransfer()` (dua sisi ledger) — bukan catatan sepihak yang mengaku "pindah dana".
-5. **Toast & copy** dari `lib/data/*` (`TRANSACTION_INPUT_COPY`/`OFFLINE_COPY` dipakai apa adanya) —
+   `postTransfer()` (dua sisi ledger) - bukan catatan sepihak yang mengaku "pindah dana".
+5. **Toast & copy** dari `lib/data/*` (`TRANSACTION_INPUT_COPY`/`OFFLINE_COPY` dipakai apa adanya) -
    tidak ada kalimat baru di JSX.
 6. **Test murni**: catat dari kalender → baris muncul di `recordedTransactions()` (Riwayat) dan
    saldo dompet yang dipilih ikut bergerak; hapus baris itu di Riwayat → hilang juga dari kalender

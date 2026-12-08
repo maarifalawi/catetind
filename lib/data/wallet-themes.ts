@@ -3,26 +3,26 @@ import { WALLET_BRAND_OPTIONS, type WalletArt } from '../wallets'
 /* ── TEMA KARTU DOMPET: 7 BAWAAN BRAND vs 9 TEMA KUSTOM (paket 77) ────────────
    Sampai paket 76 warna muka kartu dompet SELALU ditentukan kode: resep palet
    yang berputar menurut posisi dompet (`walletCardRecipe` di lib/wallets.ts),
-   dan itu keputusan yang benar — deck kartu tidak boleh jadi kumpulan warna acak
+   dan itu keputusan yang benar - deck kartu tidak boleh jadi kumpulan warna acak
    (lihat catatan paket 04 di lib/wallets.ts).
 
    Yang ditambahkan paket ini BUKAN pelanggaran aturan itu, melainkan lapis
    berikutnya: user boleh MEMILIH satu dari SEMBILAN tema kustom yang sudah
    dikurasi di sini. Semua stop gradiennya tetap berasal dari palet kanon "Earth
-   Pastel" (docs/theme/PALETTE.md) — user memilih kombinasi yang sudah ada, bukan
+   Pastel" (docs/theme/PALETTE.md) - user memilih kombinasi yang sudah ada, bukan
    mengetik warna sendiri. Karena itu guard palet
    (`node scripts/theme/audit-palette.mjs`) tetap hijau: tidak ada hex baru di
    file ini.
 
    DUA KELOMPOK YANG TIDAK BOLEH BERCAMPUR (permintaan paket 77):
-     · BAWAAN — 7 tema brand (`DEFAULT_BRAND_THEME_IDS`, diturunkan dari
+     · BAWAAN - 7 tema brand (`DEFAULT_BRAND_THEME_IDS`, diturunkan dari
        `WALLET_BRAND_OPTIONS`: BCA, GoPay, Mandiri, BNI, OVO, Dana, Jago). Ini
        bukan gradien kartu; ia penanda kelompok brand bawaan.
-     · KUSTOM — `WALLET_CUSTOM_THEMES`, PERSIS 9 entri, id-nya berawalan
+     · KUSTOM - `WALLET_CUSTOM_THEMES`, PERSIS 9 entri, id-nya berawalan
        `custom-` sehingga mustahil bertabrakan dengan `brand-…`.
 
    `lib/data/wallet-themes.test.ts` mengunci jumlah 9, keunikan id, dan
-   keterpisahan kedua kelompok itu — jadi menambah/menghapus tema tanpa sengaja
+   keterpisahan kedua kelompok itu - jadi menambah/menghapus tema tanpa sengaja
    akan langsung ketahuan.
 
    Penyimpanannya (peta `walletId → themeId`) ada di `hooks/use-wallet-theme.ts`
@@ -34,13 +34,13 @@ import { WALLET_BRAND_OPTIONS, type WalletArt } from '../wallets'
    ────────────────────────────────────────────────────────────────────────── */
 
 /**
- * Satu tema kartu kustom — data murni, tanpa React.
+ * Satu tema kartu kustom - data murni, tanpa React.
  *
  * Semua kelasnya LITERAL (bukan dirakit dari potongan string) supaya terbaca
  * scanner Tailwind, persis seperti catatan di `lib/typography.ts`.
  */
 export interface WalletCardTheme {
-  /** id stabil & unik — inilah yang disimpan di preferensi perangkat */
+  /** id stabil & unik - inilah yang disimpan di preferensi perangkat */
   id: string
   /** nama tema yang dibaca user */
   name: string
@@ -48,7 +48,7 @@ export interface WalletCardTheme {
   note: string
   /**
    * Kelas gradien MUKA kartu. Aturan kanon (sama dengan `WALLET_SEED`): stop
-   * pertama warna aksen, stop terakhir shade gelap dari aksen yang sama —
+   * pertama warna aksen, stop terakhir shade gelap dari aksen yang sama -
    * supaya teks cream di atasnya tetap kontras.
    */
   face: string
@@ -63,7 +63,7 @@ export interface WalletCardTheme {
 /**
  * id tema untuk brand bawaan: `'BCA'` → `'brand-bca'`.
  * Dipakai HANYA untuk menandai kelompok bawaan (dan membuktikan keterpisahannya
- * dari tema kustom) — bukan untuk menyimpan pilihan user.
+ * dari tema kustom) - bukan untuk menyimpan pilihan user.
  */
 export function brandThemeId(name: string): string {
   const slug = name
@@ -74,7 +74,7 @@ export function brandThemeId(name: string): string {
   return `brand-${slug}`
 }
 
-/** 7 tema bawaan — satu per brand di `WALLET_BRAND_OPTIONS` (bukan gradien kartu) */
+/** 7 tema bawaan - satu per brand di `WALLET_BRAND_OPTIONS` (bukan gradien kartu) */
 export const DEFAULT_BRAND_THEME_IDS: readonly string[] = WALLET_BRAND_OPTIONS.map((brand) =>
   brandThemeId(brand.name),
 )
@@ -83,7 +83,7 @@ export const DEFAULT_BRAND_THEME_IDS: readonly string[] = WALLET_BRAND_OPTIONS.m
 export const WALLET_THEME_COUNT = 9
 
 /**
- * SEMBILAN tema kustom — persis 9, id unik, terpisah dari 7 tema bawaan.
+ * SEMBILAN tema kustom - persis 9, id unik, terpisah dari 7 tema bawaan.
  *
  * Urutannya adalah urutan tampil di pemilih tema, jadi ia sengaja dibuat
  * bergantian hue (hijau → kuning → biru → ungu → olive → mint →
@@ -204,7 +204,7 @@ export function applyWalletTheme<T extends { face: string; color: string; art: W
 }
 
 /**
- * Stop gradien muka kartu deck Dashboard (`from-… via-… to-…`) — TANPA arahnya.
+ * Stop gradien muka kartu deck Dashboard (`from-… via-… to-…`) - TANPA arahnya.
  *
  * Arah gradien tidak ikut dipindah karena muka kartu deck menempelkan arahnya
  * sendiri (`bg-gradient-to-br`, lihat `wallet-card-stack.tsx`): yang dibutuhkan
@@ -221,7 +221,7 @@ export function themeGradientStops(face: string): string {
  *
  * Kenapa dipisah dari `applyWalletTheme()`: dua muka kartu app ini memang memakai
  * kunci warna yang berbeda (deck Dashboard memakai `faceClass`+`bandClass`,
- * halaman Dompet memakai `face`+`color`). Yang DISAMAKAN adalah TEMANYA — dompet
+ * halaman Dompet memakai `face`+`color`). Yang DISAMAKAN adalah TEMANYA - dompet
  * bertema tidak boleh berbeda warna antara Dashboard, /wallet, dan /wallet/[id].
  */
 export function applyWalletDeckTheme<
@@ -241,10 +241,10 @@ export function applyWalletDeckTheme<
 /* ── PREFERENSI TEMA DI PERANGKAT ────────────────────────────────────────────
    Peta `walletId → themeId`. Disimpan di localStorage (perangkat ini), dan
    SANITIZED saat dibaca: id tema yang sudah tidak ada di `WALLET_CUSTOM_THEMES`
-   dibuang, bukan dipakai — supaya tema yang dihapus di versi berikutnya tidak
+   dibuang, bukan dipakai - supaya tema yang dihapus di versi berikutnya tidak
    meninggalkan kartu tanpa gradien. */
 
-/** kunci localStorage — satu-satunya nama key tema kartu di app */
+/** kunci localStorage - satu-satunya nama key tema kartu di app */
 export const WALLET_THEME_STORAGE_KEY = 'catet-wallet-themes'
 
 /** peta dompet → tema kustom yang dipilih user */
@@ -280,7 +280,7 @@ export function serializeWalletThemePrefs(prefs: WalletThemePrefs): string {
 
 /**
  * Set satu tema dompet. `themeId` `null` = kembali ke kartu bawaan (kuncinya
- * DIHAPUS, bukan diisi penanda "bawaan" — supaya peta hanya memuat pilihan yang
+ * DIHAPUS, bukan diisi penanda "bawaan" - supaya peta hanya memuat pilihan yang
  * benar-benar dibuat user). Kalau tidak ada yang berubah, peta lama dikembalikan
  * APA ADANYA: pemanggil (store preferensi) memakainya sebagai penanda "tidak
  * perlu menyimpan apa-apa".
@@ -312,6 +312,6 @@ export const WALLET_THEME_COPY = {
   chooseA11y: (name: string, note: string) => `Pakai tema ${name}. ${note}`,
   /** penanda tema yang sedang aktif di pemilih */
   activeBadge: 'Dipilih',
-  /** jumlah tema kustom di kepala bagian — dibaca dari data, bukan ditulis manual */
+  /** jumlah tema kustom di kepala bagian - dibaca dari data, bukan ditulis manual */
   count: (count: number) => `${count} tema kustom`,
 } as const

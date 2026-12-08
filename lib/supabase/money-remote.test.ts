@@ -3,7 +3,7 @@ import { classifyInsertOutcome } from './money-remote'
 
 /* ── `23505` TIDAK SELALU "SUDAH TERSIMPAN" ────────────────────────────────────
    Temuan nyata: setelah cache perangkat dibersihkan, id lokal mulai lagi dari
-   `session-9001` — padahal baris LAMA dengan id itu masih ada di server (PK
+   `session-9001` - padahal baris LAMA dengan id itu masih ada di server (PK
    `(user_id, id)`). INSERT dijawab `23505`, dan versi lama menerjemahkannya
    sebagai sukses: catatan baru tidak pernah masuk, lalu setelah refresh baris
    LAMA dengan id tersebut yang tampil. Transaksi terlihat "berubah".

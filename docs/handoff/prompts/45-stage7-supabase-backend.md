@@ -1,10 +1,10 @@
-# 45 — Stage 7 · Backend Nyata: Supabase (Auth + RLS + Ledger di Server)
+# 45 - Stage 7 · Backend Nyata: Supabase (Auth + RLS + Ledger di Server)
 
 **Paket:** audit fintech lanjutan · **Depends on:** #44 (UI/input sudah jujur) · **Butuh dependency baru:** `@supabase/supabase-js` + `@supabase/ssr` (izin diberikan di paket ini)
 
 > Baca `docs/handoff/CONTEXT-WAJIB.md` (termasuk §10), `FIXPLAN-AUDIT.md` Stage 4–5, lalu struktur store: `lib/money/{store,ledger,idb}.ts`, `lib/session.ts`, `app/api/**`.
 
-## Fakta project Supabase (SUDAH saya verifikasi 27 Sep 2026 — pakai ini, jangan tanya lagi)
+## Fakta project Supabase (SUDAH saya verifikasi 27 Sep 2026 - pakai ini, jangan tanya lagi)
 
 | Item | Nilai |
 |---|---|
@@ -14,9 +14,9 @@
 | Status schema | `GET /rest/v1/catetind_probe` → **`PGRST205` / 404 "Could not find the table"** = key VALID, project hidup, **`public` masih KOSONG** (belum ada tabel/RLS) |
 | Auth provider | `email: true`, `disable_signup: false`, **`mailer_autoconfirm: false`** (konfirmasi email WAJIB), `anonymous_users: false`, `passkeys_enabled: false` |
 
-Artinya: **(a)** semua tabel + RLS harus dibikin dari nol; **(b)** magic link/OTP email jalan, tapi user harus mengonfirmasi lewat inbox — UI "Cek email" yang sudah ada (`verify-email-screen.tsx`) dipakai apa adanya; **(c)** `mailer_autoconfirm: false` berarti signup pertama harus menyelesaikan konfirmasi sebelum sesi penuh.
+Artinya: **(a)** semua tabel + RLS harus dibikin dari nol; **(b)** magic link/OTP email jalan, tapi user harus mengonfirmasi lewat inbox - UI "Cek email" yang sudah ada (`verify-email-screen.tsx`) dipakai apa adanya; **(c)** `mailer_autoconfirm: false` berarti signup pertama harus menyelesaikan konfirmasi sebelum sesi penuh.
 
-**Env yang harus dipakai** (`.env.local` sudah gitignored — jangan pernah hardcode di kode):
+**Env yang harus dipakai** (`.env.local` sudah gitignored - jangan pernah hardcode di kode):
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://wmswtoyikvgzcvbgdceo.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_R0epf8wzYiSHr7r0psSryQ_r5ReS5Iw
@@ -25,7 +25,7 @@ Kunci publishable memang boleh ada di klien (aman *hanya karena* RLS ditegakkan)
 
 ## Skema minimum (tulis sebagai migrasi SQL di `supabase/migrations/`, idempotent)
 
-Aturan uang dari Stage 4 **tetap berlaku di server**: `saldo = opening + Σ baris` — jangan pernah menaruh kolom `balance` yang bisa ditulis langsung.
+Aturan uang dari Stage 4 **tetap berlaku di server**: `saldo = opening + Σ baris` - jangan pernah menaruh kolom `balance` yang bisa ditulis langsung.
 
 | Tabel | Kolom inti |
 |---|---|
@@ -45,27 +45,27 @@ Aturan uang dari Stage 4 **tetap berlaku di server**: `saldo = opening + Σ bari
 
 Wajib juga:
 1. **RLS aktif di SEMUA tabel** + policy `user_id = auth.uid()` untuk `select/insert/update/delete` (`with check` untuk tulis).
-2. **Tabel joint**: policy keanggotaan lewat `joint_members` (bukan lewat `user_id`), plus: hanya owner yang boleh melihat isi privat → sediakan **view** `joint_transactions_public` yang mengembalikan `description`/`category` sebagai "Transaksi privat" untuk baris `private_for_user = auth.uid()` ≠ pemilik. Nominal tetap terlihat karena memang dipakai settlement (`PRIVATE_EXPENSE_POLICY='shared'` di `lib/data/joint-ledger.ts`) — tulis batas ini apa adanya di laporan, jangan klaim zero-access.
-3. **View turunan**: `wallet_balances` (`opening + Σ ledger_rows`) dan `user_net_worth` (kas + investasi + piutang − hutang) — satu definisi di server, dipakai klien.
+2. **Tabel joint**: policy keanggotaan lewat `joint_members` (bukan lewat `user_id`), plus: hanya owner yang boleh melihat isi privat → sediakan **view** `joint_transactions_public` yang mengembalikan `description`/`category` sebagai "Transaksi privat" untuk baris `private_for_user = auth.uid()` ≠ pemilik. Nominal tetap terlihat karena memang dipakai settlement (`PRIVATE_EXPENSE_POLICY='shared'` di `lib/data/joint-ledger.ts`) - tulis batas ini apa adanya di laporan, jangan klaim zero-access.
+3. **View turunan**: `wallet_balances` (`opening + Σ ledger_rows`) dan `user_net_worth` (kas + investasi + piutang − hutang) - satu definisi di server, dipakai klien.
 4. **Index**: `user_id` di semua tabel, `(user_id, date)` di `ledger_rows`, `(joint_wallet_id, date)` di `joint_transactions`.
-5. **Realtime**: aktifkan publication untuk `joint_transactions` (ganti mock `REALTIME_ARRIVAL` di `lib/data/joint.ts` dengan langganan nyata + `removeChannel` saat tab hidden — pola sudah ada di komentar PRD).
+5. **Realtime**: aktifkan publication untuk `joint_transactions` (ganti mock `REALTIME_ARRIVAL` di `lib/data/joint.ts` dengan langganan nyata + `removeChannel` saat tab hidden - pola sudah ada di komentar PRD).
 
 ## Yang harus diubah di aplikasi (jangan bikin jalur data kedua)
 
-1. **Auth nyata.** `lib/session.ts` (mock) → sesi Supabase: klien `@supabase/ssr` (cookie httpOnly) + `signInWithOtp` dari `/login` (magic link & kode OTP), callback di `/login/verify`, `signOut` di panel Keluar. `requireUser()` **tetap dipertahankan sebagai API** (semua route `app/api/**` sudah memakainya) — isinya diganti pembacaan sesi Supabase, supaya tidak ada route yang perlu ditulis ulang.
+1. **Auth nyata.** `lib/session.ts` (mock) → sesi Supabase: klien `@supabase/ssr` (cookie httpOnly) + `signInWithOtp` dari `/login` (magic link & kode OTP), callback di `/login/verify`, `signOut` di panel Keluar. `requireUser()` **tetap dipertahankan sebagai API** (semua route `app/api/**` sudah memakainya) - isinya diganti pembacaan sesi Supabase, supaya tidak ada route yang perlu ditulis ulang.
 2. **Store uang pindah ke server.** `lib/money/store.ts` membaca `wallets`, `ledger_rows`, `wallet_balances` dari Supabase saat login; tulis lewat `insert` dengan `client_tx_id` (idempotensi jadi **unique constraint di DB**, bukan cuma di memori). IndexedDB (`lib/money/idb.ts`) turun peran menjadi **cache offline + antrean** (`syncedIds` sudah ada, `flushPendingSync()` jadi pengirim nyata).
 3. **Migrasi data lokal sekali jalan.** Saat login pertama: impor baris IndexedDB + penanda `catet-ind-onboarding`, target bulanan, dan pengaturan privasi ke tabel server (idempotent lewat `client_tx_id`); setelah sukses tandai selesai agar tidak dobel.
 4. **Utang/piutang, aset, celengan, tagihan, kuota AI, push, kode undangan** → tabel masing-masing (pergerakan KAS tetap lewat `ledger_rows` sesuai Stage 4B: bayar utang = baris `debt_payment` yang mendebit dompet).
 5. **Hapus akun** (Stage 6) jadi nyata: hapus baris milik user di server (RPC `security definer`), lalu bersihkan IndexedDB/localStorage seperti sekarang.
-6. **`app/api/wallets/**`**: pilih SATU arah — hapus (UI langsung ke Supabase + RLS) atau jadikan proxy server. Jangan tinggalkan dua sumber yang bisa berbeda.
+6. **`app/api/wallets/**`**: pilih SATU arah - hapus (UI langsung ke Supabase + RLS) atau jadikan proxy server. Jangan tinggalkan dua sumber yang bisa berbeda.
 
 ## Acceptance criteria (harus dibuktikan, bukan diklaim)
 
 - [ ] **Migrasi jalan**: tabel + RLS ada; `curl` REST dengan anon key **tanpa login → 0 baris/401** (buktikan 3 tabel).
-- [ ] **Isolasi antar user**: dengan dua akun (A & B) — A tidak bisa `select`/`insert`/`update`/`delete` satu pun baris B; tempel query + hasilnya.
+- [ ] **Isolasi antar user**: dengan dua akun (A & B) - A tidak bisa `select`/`insert`/`update`/`delete` satu pun baris B; tempel query + hasilnya.
 - [ ] **Login nyata**: magic link/OTP dari email Supabase → sesi aktif, refresh tetap login, logout memutus sesi. (Catat: `mailer_autoconfirm:false` → user harus konfirmasi email; jelaskan langkahnya.)
 - [ ] **Catat transaksi = baris di server**: bukti dari Table Editor/REST + **buka di browser lain (profil/device kedua) → data yang sama tampil**.
-- [ ] **Offline→online**: catat 2 transaksi saat offline → online → 2 baris terkirim sekali (tidak dobel) — bukti `client_tx_id` unik di DB.
+- [ ] **Offline→online**: catat 2 transaksi saat offline → online → 2 baris terkirim sekali (tidak dobel) - bukti `client_tx_id` unik di DB.
 - [ ] **Saldo tetap turunan**: `wallet_balances` = `opening + Σ ledger_rows`; tidak ada kolom `balance` yang bisa ditulis bebas (buktikan dengan grep skema).
 - [ ] **Joint**: 2 akun dalam satu `joint_wallets` → transaksi partner masuk **realtime**; akun ketiga **ditolak** RLS. Split 60/40 tetap menghasilkan angka yang sama dengan `lib/data/joint.test.ts` (Jon transfer Rp 25.000 / Rp 250.000).
 - [ ] **Rahasia tidak bocor**: grep repo untuk `service_role`/`sb_secret` = 0 hasil.

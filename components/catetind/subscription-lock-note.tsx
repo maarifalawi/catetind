@@ -6,9 +6,9 @@ import { FEATURE_LOCK_COPY } from '@/lib/data/upgrade'
 
 /**
  * Catatan kecil yang menemani tombol simpan/tambah ketika paketnya belum aktif
- * (dulu: masa aktif habis — keadaan itu tidak ada lagi sejak akses selamanya).
- * Ia menjawab pertanyaan yang pasti muncul — "kenapa tombolnya nggak
- * bisa ditekan?" — dengan sebab + jalan keluar, tanpa nada menyalahkan dan tanpa
+ * (dulu: masa aktif habis - keadaan itu tidak ada lagi sejak akses selamanya).
+ * Ia menjawab pertanyaan yang pasti muncul - "kenapa tombolnya nggak
+ * bisa ditekan?" - dengan sebab + jalan keluar, tanpa nada menyalahkan dan tanpa
  * sekali pun menyebut data akan hilang.
  *
  * Dipakai bareng di dalam `SheetSubmit`, engine input transaksi, dan titik masuk

@@ -25,7 +25,7 @@ import { paymentMethod } from './methods'
 
 /* ── Midtrans Core API (paket 83) ─────────────────────────────────────────────
    Semua bentuk balasan di test ini DISALIN dari balasan sandbox sungguhan
-   (QRIS, VA BCA/BRI/BNI/Permata, GoPay, ShopeePay, Mandiri Bill) — termasuk
+   (QRIS, VA BCA/BRI/BNI/Permata, GoPay, ShopeePay, Mandiri Bill) - termasuk
    balasan `status_code 406` saat order ditagih ulang. Yang dikunci: pemetaan
    status, penerjemahan instruksi, dan bahwa panggilan provider TIDAK PERNAH
    terjadi saat kredensial kosong (fail-closed, bukan pura-pura bisa). */
@@ -92,7 +92,7 @@ describe('endpoint & kredensial', () => {
     )
   })
 
-  it('Authorization Basic = base64(key + ":") — key ditulis apa adanya', () => {
+  it('Authorization Basic = base64(key + ":") - key ditulis apa adanya', () => {
     expect(midtransAuthHeader()).toBe(`Basic ${Buffer.from(`${KEY}:`).toString('base64')}`)
   })
 
@@ -328,7 +328,7 @@ describe('createCoreCharge', () => {
     purpose: 'subscribe' as const,
     orderId: 'subscribe-abc-1',
     amount: 109_000,
-    itemName: 'CatetInd Waras — Tahunan',
+    itemName: 'CatetInd Waras - Tahunan',
     planId: 'waras',
     period: 'annual',
   }
@@ -487,7 +487,7 @@ describe('cancelTransaction', () => {
     expect(lastCall().url).toBe('https://api.sandbox.midtrans.com/v2/subscribe-abc-1/cancel')
   })
 
-  it('false saat gagal — pemanggil tidak boleh menganggap tagihan sudah mati', async () => {
+  it('false saat gagal - pemanggil tidak boleh menganggap tagihan sudah mati', async () => {
     fetchMock.mockResolvedValue(jsonResponse({ status_code: '412', status_message: 'Transaction cannot be canceled' }, 412))
     expect(await cancelTransaction('subscribe-abc-1')).toBe(false)
   })

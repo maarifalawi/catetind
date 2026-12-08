@@ -21,7 +21,7 @@ import { cn } from '@/lib/utils'
       di app ini; kalau grafiknya bocor lewat tooltip, seluruh gunanya sensor
       layar hilang.
    3. Domain Y dinaikkan sedikit di atas/bawah data (`dataMin - 25000`), bukan
-      mulai dari 0 — mulai dari nol membuat garis saldo Rp 1–3 juta terlihat
+      mulai dari 0 - mulai dari nol membuat garis saldo Rp 1–3 juta terlihat
       rata seperti kabel mati, sehingga "arah" yang seharusnya dibaca justru
       tidak kelihatan. */
 
@@ -40,7 +40,7 @@ export function WalletDetailTrend({
     setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   }, [])
 
-  /* satu titik bukan garis — lebih jujur tidak menampilkan apa pun */
+  /* satu titik bukan garis - lebih jujur tidak menampilkan apa pun */
   if (points.length < 2) return null
 
   const first = points[0]
@@ -104,7 +104,7 @@ export function WalletDetailTrend({
         <span className="tabular-nums">{last.label}</span>
       </div>
 
-      {/* grafik tidak bisa dibaca pembaca layar — isinya dikatakan dalam teks */}
+      {/* grafik tidak bisa dibaca pembaca layar - isinya dikatakan dalam teks */}
       <p className="sr-only">
         {WALLET_PERIOD_COPY.trendA11y(
           first.label,
@@ -117,7 +117,7 @@ export function WalletDetailTrend({
   )
 }
 
-/** tooltip bubble — ikut mode privasi (nominal jadi titik sensor saat disensor) */
+/** tooltip bubble - ikut mode privasi (nominal jadi titik sensor saat disensor) */
 type TooltipEntry = { payload?: WalletTrendPoint }
 
 function TrendTooltip({

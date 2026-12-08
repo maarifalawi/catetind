@@ -1,9 +1,9 @@
-# KICKOFF paket 85 — pesan siap tempel untuk TASK BARU (copy-paste)
+# KICKOFF paket 85 - pesan siap tempel untuk TASK BARU (copy-paste)
 
 > Cara pakai:
 > 1. Buka task/chat BARU (context window bersih).
 > 2. Set token Supabase **di sesi terminal** (jangan di berkas):
->    `$env:SUPABASE_ACCESS_TOKEN='sbp_xxx'` — lihat §CARA PAKAI di bawah.
+>    `$env:SUPABASE_ACCESS_TOKEN='sbp_xxx'` - lihat §CARA PAKAI di bawah.
 > 3. Tempel blok **PESAN** di bawah ini sebagai pesan pertama.
 >
 > JANGAN pernah menulis token ke berkas apa pun di repo (termasuk dokumen ini),
@@ -23,7 +23,7 @@ pnpm supabase:verify
 ```
 
 > **PENTING (jangan salah paham):** environment variable yang kamu set di jendela
-> PowerShell-mu **tidak ikut** ke shell yang dipakai agent di task baru — shell-nya
+> PowerShell-mu **tidak ikut** ke shell yang dipakai agent di task baru - shell-nya
 > proses terpisah. Karena itu token juga **disertakan di dalam PESAN** di bawah,
 > supaya agent men-set-nya sendiri di sesinya sebelum menjalankan migrasi.
 >
@@ -42,9 +42,9 @@ Catatan teknis (sudah diverifikasi di kode):
 
 ---
 
-## PESAN (blok di bawah — pilih SATU dari dua versi)
+## PESAN (blok di bawah - pilih SATU dari dua versi)
 
-### Versi A — pakai jawaban rekomendasi (kalau mau cepat, tempel apa adanya)
+### Versi A - pakai jawaban rekomendasi (kalau mau cepat, tempel apa adanya)
 
 ```
 Lanjutkan kerja CatetInd paket 85. Root repo: c:\Users\maari\Downloads\catet-ind-dashboard-design
@@ -104,7 +104,7 @@ SELESAI KERJA, WAJIB:
   SUDAH diverifikasi (bukti perintah) dan mana yang BELUM (mis. kalau kredensial tidak ada).
 ```
 
-### Versi B — kalau mau menjawab sendiri dulu (ubah 7 baris ini saja)
+### Versi B - kalau mau menjawab sendiri dulu (ubah 7 baris ini saja)
 
 Ganti baris 1–7 pada blok Versi A dengan jawabanmu:
 
@@ -118,5 +118,5 @@ Ganti baris 1–7 pada blok Versi A dengan jawabanmu:
 7. Backfill bug +30 hari: [ya / tidak]
 ```
 
-Kalau kamu belum yakin dengan salah satu, tulis "TANYAKAN DULU" pada baris itu —
+Kalau kamu belum yakin dengan salah satu, tulis "TANYAKAN DULU" pada baris itu -
 agent wajib bertanya, bukan mengarang.

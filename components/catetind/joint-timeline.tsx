@@ -14,9 +14,9 @@ import { useTodayISO } from '@/lib/use-today-iso'
 import { cn } from '@/lib/utils'
 import { categoryVisualFor } from './transaction-category-visual'
 
-/* ── CERITA KITA — DAFTAR TRANSAKSI (redesign Dompet Bersama) ─────────────────
+/* ── CERITA KITA - DAFTAR TRANSAKSI (redesign Dompet Bersama) ─────────────────
    Sebelumnya timeline ini adalah "buku harian" dua kolom dengan garis tengah,
-   kartu berselang-seling, dan panel aksi yang mengembang di dalam tiap kartu —
+   kartu berselang-seling, dan panel aksi yang mengembang di dalam tiap kartu -
    padat, dan berbeda bahasa visual dari halaman Riwayat.
 
    Sekarang bentuknya SAMA dengan daftar Riwayat (sumber yang sama:
@@ -50,7 +50,7 @@ export function JointTimeline({
   partner: JointPerson
   /**
    * Semua anggota kantong (2 orang atau lebih). Dipakai untuk mencari SIAPA
-   * yang menalangi setiap baris — kalau hanya `me`/`partner`, catatan milik
+   * yang menalangi setiap baris - kalau hanya `me`/`partner`, catatan milik
    * orang ketiga akan salah menampilkan pencatatnya.
    */
   people?: JointPerson[]
@@ -150,7 +150,7 @@ export function JointTimeline({
   )
 }
 
-/** Satu baris transaksi — seluruh baris adalah tombol (tap → bottom sheet) */
+/** Satu baris transaksi - seluruh baris adalah tombol (tap → bottom sheet) */
 function TimelineRow({
   tx,
   masked,
@@ -161,7 +161,7 @@ function TimelineRow({
 }: {
   tx: JointTransaction
   masked: boolean
-  /** seluruh anggota kantong — untuk mencari nama pembayar sebenarnya */
+  /** seluruh anggota kantong - untuk mencari nama pembayar sebenarnya */
   people: JointPerson[]
   onOpen: (tx: JointTransaction) => void
   onRequestDelete?: (tx: JointTransaction) => void
@@ -170,7 +170,7 @@ function TimelineRow({
   const payerId = pocketOf(tx)
   /**
    * Pembayar bisa saja sudah TIDAK menjadi anggota (keluar/dikeluarkan).
-   * Riwayatnya tetap tampil dengan sebutan netral "Anggota" — bukan diganti
+   * Riwayatnya tetap tampil dengan sebutan netral "Anggota" - bukan diganti
    * orang lain (dulu fallback-nya `people[0]`, sehingga catatan lama tampak
    * dibayar oleh pemilik sesi) dan bukan nama contoh.
    */
@@ -216,7 +216,7 @@ function TimelineRow({
           visual.row,
         )}
       >
-        {/* avatar pembayar — pembeda dua orang tanpa garis waktu */}
+        {/* avatar pembayar - pembeda dua orang tanpa garis waktu */}
         <span
           aria-hidden
           className={cn(
@@ -242,7 +242,7 @@ function TimelineRow({
             )}
             {/* Hanya di perangkat ini: kiriman ke server gagal, jadi pasangan
                 belum melihat catatan ini. Ditulis apa adanya, tanpa nada
-                menyalahkan — store mencoba mengirim ulang otomatis. */}
+                menyalahkan - store mencoba mengirim ulang otomatis. */}
             {tx.pendingSync && (
               <span className="shrink-0 rounded-full bg-soil/[0.1] px-1.5 py-0.5 text-[10px] font-medium text-forest-muted">
                 Belum tersinkron
@@ -276,7 +276,7 @@ function TimelineRow({
           )}
         </span>
       </button>
-      {/* Hapus langsung dari daftar Cerita Kita — konfirmasi tetap di halaman
+      {/* Hapus langsung dari daftar Cerita Kita - konfirmasi tetap di halaman
           (`ConfirmDialog`). Kunci bulan yang sudah settle tidak menampilkan
           tombol ini (`canDelete` dari store). */}
       {canDelete && onRequestDelete && (

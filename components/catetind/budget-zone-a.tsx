@@ -22,7 +22,7 @@ import {
   type PeriodWindow,
 } from '@/lib/data/budget'
 
-/* ── ZONA A — Budget Kategori (spending limits) ──────────────────────────────
+/* ── ZONA A - Budget Kategori (spending limits) ──────────────────────────────
    Urutan & semua elemennya CONDITIONAL supaya layar tetap lengang:
 
    1. Kartu Sapu Bersih      → hanya 3 hari terakhir bulan (ritual bulanan) + ada sisa
@@ -31,7 +31,7 @@ import {
    4. Banner over budget     → hanya kalau ada kategori lewat limit
    5. Saran kategori         → hanya kalau riwayat punya kategori yang belum dibatasi
 
-   REDESAIN (paket 99 · permintaan pemilik produk) — "pakai warna yang memang
+   REDESAIN (paket 99 · permintaan pemilik produk) - "pakai warna yang memang
    dipakai, modern, clean, minimalist". Yang berubah:
      · SEMUA kategori kini satu daftar di dalam SATU kartu (hairline pemisah),
        bukan lima kartu terpisah yang membuat halaman terasa penuh;
@@ -61,16 +61,16 @@ export function BudgetZoneA({
   /** daftar yang SUDAH disaring untuk periode aktif (lihat `budgetsForPeriod`) */
   budgets: BudgetItem[]
   masked: boolean
-  /** periode aktif — menentukan panjang pembagi pacing & rentang tanggal */
+  /** periode aktif - menentukan panjang pembagi pacing & rentang tanggal */
   window: PeriodWindow
   periodTab: PeriodTab
   onPeriodChange: (tab: PeriodTab) => void
   onAddBudget: () => void
   onSweep: () => void
   onReviewCoach: () => void
-  /** hapus satu kategori (paket 60.1) — halaman yang memasang konfirmasi & Undo */
+  /** hapus satu kategori (paket 60.1) - halaman yang memasang konfirmasi & Undo */
   onDeleteBudget: (budget: BudgetItem) => void
-  /** H5-2 — saran kategori dari riwayat (null/tanpa saran = kartu tidak tampil) */
+  /** H5-2 - saran kategori dari riwayat (null/tanpa saran = kartu tidak tampil) */
   suggestion?: { category: string; count: number } | null
   onAddSuggested?: (category: string) => void
 }) {
@@ -81,7 +81,7 @@ export function BudgetZoneA({
   const showSweep =
     window.period === 'monthly' && window.dayIndex >= SWEEP_TRIGGER_DAY && surplus.length > 0
   const overBudget = budgets.filter((b) => spentPercent(b) >= 100)
-  /* ringkasan agregat periode — daftar & fungsi yang SAMA dengan kartu di
+  /* ringkasan agregat periode - daftar & fungsi yang SAMA dengan kartu di
      bawah, jadi strip atas tidak mungkin beda angka dari kartunya */
   const totals = budgetTotals(budgets)
   /* warna ringkasan hanya berubah saat statusnya memang berubah */
@@ -252,7 +252,7 @@ export function BudgetZoneA({
 
 
       {/* ── 3E. OVER-BUDGET (hanya kalau ada yang lewat limit) ──────────────
-          Satu baris fakta + satu tombol. Warna plum dipakai tipis saja — ia
+          Satu baris fakta + satu tombol. Warna plum dipakai tipis saja - ia
           satu-satunya sinyal "perlu perhatian" di Zona A. */}
       {overBudget.length > 0 && (
         <div className="flex flex-col gap-3 rounded-[1.5rem] bg-plum/[0.06] p-4 ring-1 ring-plum/15 sm:flex-row sm:items-center sm:justify-between">

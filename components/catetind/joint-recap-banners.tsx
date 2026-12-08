@@ -10,7 +10,7 @@ import { moneyLabel, type JointPerson, type JointTransaction } from '@/lib/data/
    melewati ambang `PUSH_ALERT_THRESHOLD`, dengan satu pintu ke Split Bill.
 
    Banner rekap bulanan & mingguan (yang dulu menampilkan timbangan mini dan
-   tombol settle duplikat) DIHAPUS dari modul ini — halaman sekarang punya satu
+   tombol settle duplikat) DIHAPUS dari modul ini - halaman sekarang punya satu
    kartu settlement saja.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -30,7 +30,7 @@ export function JointPushBanner({
   masked: boolean
   onDismiss: () => void
   onOpenSplit: (tx: JointTransaction) => void
-  /** peserta SUNGGUHAN dari store — banner tidak mengarang nama siapa pun */
+  /** peserta SUNGGUHAN dari store - banner tidak mengarang nama siapa pun */
   me: JointPerson
   partner: JointPerson
 }) {

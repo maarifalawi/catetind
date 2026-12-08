@@ -23,9 +23,9 @@ import {
   type AdminUserRow,
 } from './types'
 
-/* ── PERHITUNGAN DASHBOARD ADMIN (MURNI — TANPA JARINGAN) ────────────────────
+/* ── PERHITUNGAN DASHBOARD ADMIN (MURNI - TANPA JARINGAN) ────────────────────
    Kenapa dipisah dari pengambilan data (`lib/admin/server.ts`): inilah bagian
-   yang paling mahal kalau salah — pendapatan, corong aktivasi, deteksi
+   yang paling mahal kalau salah - pendapatan, corong aktivasi, deteksi
    ketidakcocokan hak akses. Dengan bentuk MURNI, semuanya bisa dikunci unit
    test tanpa Supabase, dan layar admin hanya menampilkan hasil yang sudah
    dihitung server.
@@ -34,7 +34,7 @@ import {
      · `AdminUserRow` hanya memuat HITUNGAN (berapa dompet, berapa transaksi).
        Tidak ada deskripsi, catatan, nama dompet, atau saldo pribadi.
      · Nominal yang muncul hanya nominal PEMBELIAN ke CatetInd (`purchases`),
-       karena itu uang masuk ke bisnis — bukan saldo user.
+       karena itu uang masuk ke bisnis - bukan saldo user.
    ────────────────────────────────────────────────────────────────────────── */
 
 const DAY_MS = 86_400_000
@@ -51,7 +51,7 @@ export interface AdminAuthUser {
   email: string
   name: string
   createdAt: string | null
-  /** `last_sign_in_at` — penanda "terakhir aktif" yang tersedia tanpa tabel tambahan */
+  /** `last_sign_in_at` - penanda "terakhir aktif" yang tersedia tanpa tabel tambahan */
   lastActiveAt: string | null
 }
 
@@ -106,7 +106,7 @@ function periodOf(record: AdminPlanRecord): AdminPlanState['period'] {
 
 /**
  * Keadaan paket satu akun. "Aktif" memakai aturan TUNGGAL aplikasi
- * (`isSubscriptionActive`): `is_active` saja tidak cukup — prabayar yang sudah
+ * (`isSubscriptionActive`): `is_active` saja tidak cukup - prabayar yang sudah
  * lewat tanggal tidak boleh dihitung aktif.
  */
 export function planStateOf(
@@ -284,7 +284,7 @@ export function activeUserCounts(users: readonly AdminUserRow[], now = new Date(
 
 /**
  * Pendapatan BERSIH dari transaksi lunas saja. Baris `pending`, kedaluwarsa,
- * batal, ditolak, dan refund TIDAK dihitung — uangnya tidak diterima CatetInd.
+ * batal, ditolak, dan refund TIDAK dihitung - uangnya tidak diterima CatetInd.
  *
  * Pemisahan paket vs kuota tambahan memakai `purpose`: 'topup' = pembelian kuota
  * AI; selain itu (termasuk baris lama tanpa `purpose`) = pembelian paket.
@@ -309,7 +309,7 @@ export function revenueBlock(
     addToPeriod(total, amount, paidAt, now)
     settledCount += 1
 
-    /* rincian per bulan — sumber filter "pendapatan bulan mana" di Ringkasan.
+    /* rincian per bulan - sumber filter "pendapatan bulan mana" di Ringkasan.
        `paidAt` yang tidak terbaca dilewati (tanggalnya memang tidak diketahui,
        bukan dipaksa masuk bulan berjalan). */
     const paidTime = timeOf(paidAt)
@@ -356,7 +356,7 @@ export function revenueBlock(
 
 /* ── 4. CORONG AKTIVASI 5 TAHAP ───────────────────────────────────────────── */
 
-/** label tahap — dipakai layar & test supaya urutannya tidak bergeser */
+/** label tahap - dipakai layar & test supaya urutannya tidak bergeser */
 export const FUNNEL_LABELS = {
   registered: 'Daftar Akun',
   onboarded: 'Selesai Onboarding',
@@ -461,7 +461,7 @@ export function featureAdoption(users: readonly AdminUserRow[]): AdminFeatureAdo
 /* ── 6. RINCIAN PAKET & RADAR MASA AKTIF ──────────────────────────────────── */
 
 /**
- * Jumlah user per paket AKTIF — HANYA paket yang benar-benar dijual sistem
+ * Jumlah user per paket AKTIF - HANYA paket yang benar-benar dijual sistem
  * (`PLANS`: Catet Aja, Waras, Sultan). TIDAK ADA tier "Gratis" yang dikarang:
  * akun tanpa baris langganan dihitung terpisah sebagai `withoutPlan`, dan baris
  * langganan yang tidak lagi memberi akses dihitung sebagai `expired`.
@@ -487,7 +487,7 @@ export function planBreakdown(users: readonly AdminUserRow[]): AdminPlanBreakdow
     }
     if (!user.plan.active || !user.plan.planId) {
       /* Baris ada (is_active/expires_at) tetapi tidak memberi paket yang
-         dikenali/berlaku — disebut "langganan tidak aktif", bukan "Gratis". */
+         dikenali/berlaku - disebut "langganan tidak aktif", bukan "Gratis". */
       expired += 1
       continue
     }
@@ -523,7 +523,7 @@ function expiryEntryOf(user: AdminUserRow, now: number): AdminExpiryEntry | null
 
 /**
  * Radar retensi: paket 30 hari yang akan habis ≤ 7 hari lagi dan yang baru habis
- * ≤ 14 hari lalu. Akses selamanya tidak pernah masuk radar — ia tidak punya
+ * ≤ 14 hari lalu. Akses selamanya tidak pernah masuk radar - ia tidak punya
  * tanggal berakhir.
  */
 export function expiryRadar(users: readonly AdminUserRow[], now = Date.now()): AdminExpiryRadar {
@@ -575,7 +575,7 @@ export function paymentViews(
 
 /**
  * Ringkasan pembayaran: jumlah per kelompok status + metode mana yang paling
- * banyak dipakai. Metode hanya dihitung dari transaksi LUNAS — transaksi yang
+ * banyak dipakai. Metode hanya dihitung dari transaksi LUNAS - transaksi yang
  * tidak pernah dibayar tidak membuktikan preferensi metode siapa pun.
  */
 export function paymentSummary(
@@ -676,7 +676,7 @@ export interface ExpectedEntitlement {
  *
  *   · pembayaran `lifetime` → akses selamanya, tier tertinggi yang pernah dibeli;
  *   · pembayaran `monthly`  → hanya dihitung bila jendela 30 harinya MASIH
- *     berlaku. Prabayar yang memang sudah habis 30 hari bukan "salah sinkron" —
+ *     berlaku. Prabayar yang memang sudah habis 30 hari bukan "salah sinkron" -
  *     itu paket yang memang berakhir, dan mendeteksinya sebagai bug akan
  *     membuat admin memperpanjang akses gratis tanpa alasan.
  *

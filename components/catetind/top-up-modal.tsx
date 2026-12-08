@@ -14,6 +14,7 @@ import {
 } from '@/lib/ai-quota'
 import { PaymentInstructionCard, type ActiveInvoice } from './payment-instruction-card'
 import { useSubscriptionGate } from './subscription-gate-provider'
+import { refreshAiUsage } from '@/lib/ai-usage-store'
 
 /* ── Add-on AI Token (Domain 5C) ───────────────────────────────────────────────
    Paket, harga, token, dan seluruh copy-nya tinggal di `lib/ai-quota.ts`:
@@ -21,12 +22,12 @@ import { useSubscriptionGate } from './subscription-gate-provider'
    menggantikan "Receh / Sedang / Gede"). Modal ini tidak menyimpan nominal apa
    pun, jadi harga di layar selalu sama dengan yang ditagih server.
 
-   PAKET 85 — PEMBAYARAN NYATA (bukan lagi simulasi). Tombol "Isi Sekarang"
+   PAKET 85 - PEMBAYARAN NYATA (bukan lagi simulasi). Tombol "Isi Sekarang"
    memanggil
    `POST /api/payment/charge` dengan `purpose: 'topup'`; server membaca harga dari
    `lib/ai-quota.ts`, menulis baris `purchases`, lalu mengembalikan INSTRUKSI BAYAR
    yang digambar `payment-instruction-card.tsx` (komponen yang sama dengan checkout
-   paket) — tidak ada komponen pembayaran kedua dan tidak ada Snap. Tokennya dicatat
+   paket) - tidak ada komponen pembayaran kedua dan tidak ada Snap. Tokennya dicatat
    SERVER lewat webhook (`ai_addons`), jadi tidak lagi hilang saat ganti perangkat.
 
    Modal ini juga TIDAK boleh dibuka oleh paket tanpa AI: tidak ada kuota yang perlu
@@ -34,16 +35,16 @@ import { useSubscriptionGate } from './subscription-gate-provider'
    mengunci karena ketidaktahuan). */
 
 /**
- * Modal Top Up AI Token — bottom sheet di mobile, dialog tengah di desktop.
+ * Modal Top Up AI Token - bottom sheet di mobile, dialog tengah di desktop.
  * Saat dibuka, paket DEFAULT = Full Tank ("Paling Worth It") sesuai keputusan
  * produk 17 Nov 2026, jadi CTA langsung membawa nominal yang paling untung.
  */
 export function TopUpModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  /** paket yang dipilih user — default Full Tank saat modal dibuka */
+  /** paket yang dipilih user - default Full Tank saat modal dibuka */
   const [selectedPackage, setSelectedPackage] =
     useState<AiAddonPackageId>(AI_ADDON_DEFAULT_PACKAGE_ID)
   const [paying, setPaying] = useState(false)
-  /* tagihan aktif dari `/api/payment/charge` — begitu ada, modal menampilkan
+  /* tagihan aktif dari `/api/payment/charge` - begitu ada, modal menampilkan
      INSTRUKSI BAYAR (bukan lagi simulasi timer) */
   const [invoice, setInvoice] = useState<ActiveInvoice | null>(null)
   /** pesan jujur saat tagihan tidak bisa dibuat (mis. pembayaran belum aktif) */
@@ -90,7 +91,7 @@ export function TopUpModal({ open, onClose }: { open: boolean; onClose: () => vo
    * Bikin tagihan NYATA lewat `/api/payment/charge` (`purpose: 'topup'`). Server
    * yang memutuskan nominalnya dari `lib/ai-quota.ts`; klien cuma mengirim pilihan
    * paket. Balasannya berisi INSTRUKSI BAYAR yang digambar `PaymentInstructionCard`
-   * — jalur yang sama dengan checkout pembelian paket.
+   * - jalur yang sama dengan checkout pembelian paket.
    *
    * Yang TIDAK dilakukan di sini: menambah token di klien begitu tombol ditekan.
    * Token dicatat SERVER lewat webhook (`ai_addons`), jadi tidak ada "token masuk"
@@ -128,7 +129,7 @@ export function TopUpModal({ open, onClose }: { open: boolean; onClose: () => vo
         error?: string
       } | null
       if (!res.ok || !data?.ok || !data.orderId) {
-        /* jujur: pembayaran belum tersedia / ditolak — jangan mengaku token masuk */
+        /* jujur: pembayaran belum tersedia / ditolak - jangan mengaku token masuk */
         setError(data?.error ?? AI_TOPUP_COPY.notConfigured)
         return
       }
@@ -151,7 +152,7 @@ export function TopUpModal({ open, onClose }: { open: boolean; onClose: () => vo
 
   /* Modal ini TIDAK BOLEH dibuka oleh paket tanpa AI (paket 85): tidak ada kuota
      yang perlu ditambah. Kalau paket belum diketahui (`planKnown` false, mis. build
-     demo), modal tetap tampil — jangan mengunci karena ketidaktahuan. */
+     demo), modal tetap tampil - jangan mengunci karena ketidaktahuan. */
   const { planId, planKnown } = useSubscriptionGate()
   if (planKnown && !planQuota(planId).aiEnabled) return null
 
@@ -194,7 +195,7 @@ export function TopUpModal({ open, onClose }: { open: boolean; onClose: () => vo
           {/* handle drag (visual) */}
           <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-ink/15" aria-hidden />
 
-          {/* header — tetap diam, tidak ikut scroll */}
+          {/* header - tetap diam, tidak ikut scroll */}
           <div className="flex shrink-0 items-start gap-3 px-5 pt-4 sm:px-6">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-mint text-forest">
               </span>
@@ -219,11 +220,18 @@ export function TopUpModal({ open, onClose }: { open: boolean; onClose: () => vo
                 invoice={invoice}
                 onSwitchMethod={() => setInvoice(null)}
                 onNewInvoice={() => void handlePay()}
+                /* TOP UP: yang bertambah cuma saldo token, bukan paket. Jadi
+                   JANGAN pindah ke `/checkout/selesai` ("Aksesmu aktif") -
+                   tetap di sini, lalu baca ulang meter supaya angka di
+                   Pengaturan / AI Coach ikut naik setelah token dicatat webhook. */
+                settledBody={AI_TOPUP_COPY.settledBody}
+                settledRedirectHref={null}
+                onSettled={() => void refreshAiUsage()}
               />
             </div>
           ) : (
             <>
-          {/* daftar paket — scroll kalau layar pendek */}
+          {/* daftar paket - scroll kalau layar pendek */}
           <div
             data-lenis-prevent
             className="flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-1 sm:px-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -278,7 +286,7 @@ export function TopUpModal({ open, onClose }: { open: boolean; onClose: () => vo
             </div>
           </div>
 
-          {/* footer — CTA dengan nominal kartu terpilih */}
+          {/* footer - CTA dengan nominal kartu terpilih */}
           <div className="shrink-0 border-t border-soil/12 px-5 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-6 lg:pb-5">
             {error && (
               <p className="mb-3 rounded-2xl bg-plum/10 px-3.5 py-2.5 text-[12.5px] leading-relaxed text-forest ring-1 ring-plum/20">

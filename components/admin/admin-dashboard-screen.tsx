@@ -25,12 +25,12 @@ import {
   formatRelative,
 } from './admin-ui'
 
-/* ── DASHBOARD ADMIN — BINGKAI LAYAR ─────────────────────────────────────────
+/* ── DASHBOARD ADMIN - BINGKAI LAYAR ─────────────────────────────────────────
    Satu halaman, empat tab: Ringkasan · User · Langganan · Pembayaran.
 
    Bentuk layar ini sengaja TIPIS: top bar 1 baris (judul + kesegaran data +
    empat alat), satu baris 4 angka kunci, lalu tab. Tidak ada paragraf
-   pengantar — penjelasan yang dulu memakan 4 baris sekarang hidup sebagai
+   pengantar - penjelasan yang dulu memakan 4 baris sekarang hidup sebagai
    tooltip ⓘ di kotak yang membutuhkannya.
 
    Halaman ini TIDAK memakai `ScreenShell` app: ia bukan halaman pemakaian
@@ -183,7 +183,7 @@ export function AdminDashboardScreen({
               </div>
               {snapshot.limits.usersTruncated && (
                 <AdminMeta className="mt-3">
-                  Data menyentuh batas baca — angka bisa terpotong.
+                  Data menyentuh batas baca - angka bisa terpotong.
                 </AdminMeta>
               )}
             </AdminSection>
@@ -238,7 +238,7 @@ export function AdminDashboardScreen({
                   {/* kontrol pengingat push: jalankan manual + simulasi + hasil
                       terakhir. Hidup di tab Ringkasan karena inilah satu-satunya
                       panel yang dibuka pemilik saat memeriksa "apakah sistem
-                      bekerja" — bukan di tab User/Pembayaran. */}
+                      bekerja" - bukan di tab User/Pembayaran. */}
                   <AdminPushCard />
                 </div>
               )}

@@ -1,6 +1,5 @@
 ﻿'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Check, Minus, ShieldCheck } from 'lucide-react'
 import {
@@ -9,7 +8,6 @@ import {
   lpPlanPrice,
   lpTierTagline,
   type LandingTier,
-  type LpPricingMode,
 } from '@/lib/data/landing'
 import { cn } from '@/lib/utils'
 import { BatikBackdrop } from './batik-backdrop'
@@ -19,15 +17,16 @@ import { LandingReveal } from './reveal'
    Tiga kartu, satu periode: akses selamanya (sekali bayar). Struktur harga
    mengikuti psikologi "anchor + hero + premium":
 
-     Catet Aja (Rp1)   → pintu masuk, fitur AI dikunci
-     Waras (Rp2)       → kartu hero: +Rp1 untuk semua fitur AI
-     Sultan (Rp3)      → plafon harga, membuat Waras terasa murah
+     Catet Aja (Rp 79.000)   → pintu masuk, fitur AI dikunci
+     Waras (Rp 99.000)       → kartu hero: +Rp 20.000 untuk semua fitur AI
+     Sultan (Rp 199.000)     → plafon harga, membuat Waras terasa murah
 
-   CATATAN: harga uji sementara 30 Nov 2026 = Rp1 / Rp2 / Rp3 (lihat `PLANS` di
-   `lib/data/pricing.ts`). Angka yang diiklankan = angka yang ditagih Midtrans.
+   CATATAN: SAKLAR "30 Hari / Akses Selamanya" SUDAH DIHAPUS. Harga yang
+   diiklankan = harga yang ditagih Midtrans (dibaca dari `PLANS` di
+   `lib/data/pricing.ts`).
 
    ATURAN YANG MENGIKAT:
-     · nominal TIDAK ditulis di JSX — `lpPlanPrice()` membaca `PLANS` dari
+     · nominal TIDAK ditulis di JSX - `lpPlanPrice()` membaca `PLANS` dari
        `lib/data/pricing.ts`, jadi angka yang diiklankan = angka yang ditagih;
      · CTA selalu membawa `period=lifetime` lewat `LP_PRICING.checkoutHref`;
      · tidak ada "Garansi 30 hari" dan tidak ada catatan penutup di kartu;
@@ -36,20 +35,16 @@ import { LandingReveal } from './reveal'
 
    Aksesibilitas: tiap kartu satu <article aria-labelledby>, daftar fitur <ul>,
    ikon dekoratif `aria-hidden`, dan CTA fokus terlihat. Ikon Lucide: Check,
-   Minus, ArrowRight, Star, ShieldCheck. */
+   Minus, ArrowRight, ShieldCheck. */
 
 export function LandingPricingLp() {
-  /* DUA periode dijual: 30 hari (bulanan) & akses selamanya. Pilihan user
-     mengubah nominal DAN tautan checkout sekaligus, jadi angka yang diiklankan
-     mustahil berbeda dari yang ditagih. */
-  const [mode, setMode] = useState<LpPricingMode>(LP_PRICING.defaultMode)
   return (
     <section
       id="pricing"
       aria-labelledby="landing-pricing-title"
       className="w-full scroll-mt-24 bg-canvas px-5 py-20 landing-tab:px-10 landing:py-[120px]"
     >
-      {/* alias anchor untuk footer "Harga" (#harga) — section tetap #pricing
+      {/* alias anchor untuk footer "Harga" (#harga) - section tetap #pricing
           supaya tautan navbar lama tidak berubah. */}
       <div id="harga" className="mx-auto flex w-full max-w-[1200px] scroll-mt-24 flex-col gap-12">
         <div className="flex flex-col items-center gap-4 text-center">
@@ -65,37 +60,12 @@ export function LandingPricingLp() {
               {LP_PRICING.titleAfter}
             </h2>
           </LandingReveal>
-
-          {/* saklar periode — tiga kartu di bawahnya mengikuti pilihan ini */}
-          <div
-            role="group"
-            aria-label={LP_PRICING.toggleAria}
-            className="flex items-center justify-center gap-1 rounded-full bg-sage/60 p-1 ring-1 ring-soil/10"
-          >
-            {LP_PRICING.modes.map((entry) => (
-              <button
-                key={entry.id}
-                type="button"
-                data-catetind-periode={entry.id}
-                aria-pressed={mode === entry.id}
-                onClick={() => setMode(entry.id)}
-                className={cn(
-                  'rounded-full px-4 py-2 text-[13px] leading-none font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/30',
-                  mode === entry.id
-                    ? 'bg-forest text-cream'
-                    : 'text-forest hover:bg-sage focus-visible:bg-sage',
-                )}
-              >
-                {entry.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         <div className="grid grid-cols-1 items-stretch gap-6 pt-4 landing:grid-cols-3 landing:gap-5">
           {LP_PRICING.tiers.map((tier, index) => (
             <LandingReveal key={tier.id} y={32} delay={index * 0.1} className="h-full">
-              <PricingCard tier={tier} mode={mode} />
+              <PricingCard tier={tier} />
             </LandingReveal>
           ))}
         </div>
@@ -111,9 +81,9 @@ export function LandingPricingLp() {
   )
 }
 
-function PricingCard({ tier, mode }: { tier: LandingTier; mode: LpPricingMode }) {
+function PricingCard({ tier }: { tier: LandingTier }) {
   const recommended = Boolean(tier.recommended)
-  const price = lpPlanPrice(tier.id, mode)
+  const price = lpPlanPrice(tier.id)
 
   const ctaClass = cn(
     'group mt-6 flex h-12 w-full items-center justify-between gap-3 rounded-full pr-1.5 pl-5 text-[14px] font-medium leading-[1.5] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 motion-reduce:transition-none',
@@ -126,7 +96,7 @@ function PricingCard({ tier, mode }: { tier: LandingTier; mode: LpPricingMode })
     <article
       aria-labelledby={`plan-${tier.id}-name`}
       data-catetind-paket={tier.id}
-      data-catetind-periode-aktif={mode}
+      data-catetind-periode-aktif="lifetime"
       className={cn(
         'relative flex h-full flex-col rounded-[28px] p-6 pt-8 landing:p-8',
         recommended
@@ -170,7 +140,7 @@ function PricingCard({ tier, mode }: { tier: LandingTier; mode: LpPricingMode })
               : 'bg-sage text-forest',
           )}
         >
-          {LP_PRICING.modeBadge[mode]}
+          {LP_PRICING.priceBadge}
         </span>
 
         <h3
@@ -190,7 +160,7 @@ function PricingCard({ tier, mode }: { tier: LandingTier; mode: LpPricingMode })
               recommended ? 'text-cream-muted' : 'text-forest-muted',
             )}
           >
-            {LP_PRICING.priceUnits[mode]}
+            {LP_PRICING.priceUnit}
           </span>
         </p>
 
@@ -200,15 +170,13 @@ function PricingCard({ tier, mode }: { tier: LandingTier; mode: LpPricingMode })
             recommended ? 'text-cream-muted' : 'text-forest-muted',
           )}
         >
-          {lpTierTagline(tier, mode)}
+          {lpTierTagline(tier)}
         </p>
 
         <Link
-          href={LP_PRICING.checkoutHref(tier.id, mode)}
+          href={LP_PRICING.checkoutHref(tier.id)}
           className={ctaClass}
-          aria-label={`${tier.ctaLabel}, ${formatIDR(price)} ${
-            mode === 'monthly' ? 'per 30 hari' : 'sekali bayar, akses selamanya'
-          }`}
+          aria-label={`${tier.ctaLabel}, ${formatIDR(price)} sekali bayar, akses selamanya`}
         >
           <span>{tier.ctaLabel}</span>
           <span

@@ -14,7 +14,7 @@ import {
 /* ── PREFERENSI TEMA KARTU DI PERANGKAT (paket 77) ───────────────────────────
    Kenapa ada store kecil di sini padahal tema kartu hanya "tampilan":
    pilihan tema HARUS hidup di luar komponen. Kalau ia jadi state lokal, kartu
-   yang sama akan tampil beda di /wallet dan di /wallet/[id] — persis pelanggaran
+   yang sama akan tampil beda di /wallet dan di /wallet/[id] - persis pelanggaran
    yang dicegah `wallet-card-face.tsx` (satu sumber visual). Jadi peta
    `walletId → themeId` disimpan di `localStorage` dan dibaca lewat SATU hook
    yang dipakai muka kartu di mana pun ia muncul.
@@ -25,7 +25,7 @@ import {
    mount ia berpindah ke peta hidup dari localStorage. Alternatifnya (membaca
    localStorage saat render) menghasilkan markup server ≠ client.
 
-   Kunci penyimpanannya SATU — `WALLET_THEME_STORAGE_KEY` di lapis data — supaya
+   Kunci penyimpanannya SATU - `WALLET_THEME_STORAGE_KEY` di lapis data - supaya
    tidak ada dua nama key yang bisa berbeda (pola yang sama dengan
    `PRIVACY_MASKED_KEY` / `CATEGORY_PREFS_STORAGE_KEY`).
    ────────────────────────────────────────────────────────────────────────── */
@@ -91,7 +91,7 @@ export function useWalletThemePrefs(): WalletThemePrefs {
  *
  * Preferensi ini murni TAMPILAN: ia tidak menyentuh store uang, ledger, maupun
  * saldo (tema kartu bukan uang). Karena itu jalurnya pun terpisah dari
- * `addWalletAccount()` — pemanggil menulis temanya setelah store selesai
+ * `addWalletAccount()` - pemanggil menulis temanya setelah store selesai
  * membuat dompetnya (id sudah pasti saat itu).
  */
 export function setWalletTheme(walletId: string, themeId: string | null): void {
@@ -109,7 +109,7 @@ export function setWalletTheme(walletId: string, themeId: string | null): void {
 }
 
 /**
- * Dompet yang SUDAH memakai temanya — dipakai `WalletFace` supaya /wallet,
+ * Dompet yang SUDAH memakai temanya - dipakai `WalletFace` supaya /wallet,
  * /wallet/[id], dan pratinjau Tambah Dompet mustahil berbeda tampilan.
  * Nama & tanda tangannya sengaja mempertahankan bentuk yang dioper pemanggil.
  */

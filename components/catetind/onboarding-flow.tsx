@@ -43,7 +43,7 @@ import {
 import { AI_CAPTURE_COPY } from '@/lib/ai-chat'
 
 /**
- * Onboarding Flow (/app/onboarding) — inventaris #10, PRD Domain 6 Section 5.
+ * Onboarding Flow (/app/onboarding) - inventaris #10, PRD Domain 6 Section 5.
  *
  * Karakter yang dijaga (versi redesign "modern clean minimalis"):
  * - 3 langkah: langkah 1 (situasi) & langkah 3 (transaksi pertama) WAJIB supaya
@@ -51,7 +51,7 @@ import { AI_CAPTURE_COPY } from '@/lib/ai-chat'
  *   karena tidak semua user punya penghasilan tetap per bulan.
  * - Chrome seminim mungkin: tanpa sidebar/nav, tanpa tulisan "Langkah x dari 3",
  *   tanpa bar progres dobel. Penanda progres cuma deret titik di atas konten.
- * - Satu CTA bentuk pil (label kiri + tombol panah bulat kanan) — bahasa visual
+ * - Satu CTA bentuk pil (label kiri + tombol panah bulat kanan) - bahasa visual
  *   yang sama dengan referensi mobile fintech, tetap warna brand (forest).
  * - Tiap step slide horizontal + fade 200ms (AnimatePresence).
  */
@@ -80,7 +80,7 @@ export function OnboardingFlow() {
   const [walletBalance, setWalletBalance] = useState<number | null>(null)
   const [firstTransactionDone, setFirstTransactionDone] = useState(false)
   const [reminderEnabled, setReminderEnabled] = useState(false)
-  /* isian mini input transaksi — tinggal di flow supaya CTA bawah bisa tahu
+  /* isian mini input transaksi - tinggal di flow supaya CTA bawah bisa tahu
      kapan tombol "Catat Pertama" boleh aktif */
   const [txType, setTxType] = useState<TransactionTypeId>('expense')
   const [txDigits, setTxDigits] = useState('')
@@ -88,7 +88,7 @@ export function OnboardingFlow() {
 
   /**
    * Modul hasil gating (Domain 2B.5/2C.5/2D.7) DITURUNKAN dari kartu situasi
-   * yang dipilih — bukan state terpisah, supaya tidak pernah ada dua sumber
+   * yang dipilih - bukan state terpisah, supaya tidak pernah ada dua sumber
    * kebenaran yang bisa berbeda.
    */
   const selectedModules = useMemo<OnboardingModule[]>(() => {
@@ -101,14 +101,14 @@ export function OnboardingFlow() {
   const canContinueStep1 = selectedSituations.length > 0
   /* Pemasukan TIDAK ikut jadi syarat (opsional). Yang wajib cuma dompet +
      saldo awalnya, karena transaksi pertama butuh tempat menempel; saldo boleh
-     0 (rekening baru dibuat) — yang penting field-nya terisi. */
+     0 (rekening baru dibuat) - yang penting field-nya terisi. */
   const canContinueStep2 = walletName !== '' && walletBalance !== null
   const txAmount = txDigits === '' ? 0 : Number(txDigits)
   const canSubmitTransaction = txAmount > 0
 
   /* ── 5D: cegah keluar tidak sengaja ─────────────────────────────────
      Dua lapis: (1) beforeunload untuk refresh / tutup tab / ketik URL lain,
-     (2) sentinel history + popstate untuk tombol Back browser/HP — kalau user
+     (2) sentinel history + popstate untuk tombol Back browser/HP - kalau user
      pilih tinggal, entri history-nya dikembalikan jadi isian tetap utuh.
      Guard dilonggarkan begitu transaksi pertama tersimpan (data wajib lengkap).
      Catatan: App Router belum punya API navigation guard resmi, jadi lapis (2)
@@ -119,13 +119,13 @@ export function OnboardingFlow() {
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
       try {
         /* Reload yang diminta sendiri oleh notice data lama bukan "keluar tidak
-           sengaja" — jangan blokir dengan dialog. */
+           sengaja" - jangan blokir dengan dialog. */
         if (sessionStorage.getItem(ONBOARDING_RELOAD_KEY) === '1') {
           sessionStorage.removeItem(ONBOARDING_RELOAD_KEY)
           return
         }
       } catch {
-        /* private mode — tetap pasang guard */
+        /* private mode - tetap pasang guard */
       }
       event.preventDefault()
       event.returnValue = ''
@@ -142,7 +142,7 @@ export function OnboardingFlow() {
         try {
           sessionStorage.setItem(ONBOARDING_SKIP_KEY, '1')
         } catch {
-          /* private mode — biarkan percobaan keluar tetap jalan */
+          /* private mode - biarkan percobaan keluar tetap jalan */
         }
         window.location.assign(POST_ONBOARDING_ROUTE)
         return
@@ -184,7 +184,7 @@ export function OnboardingFlow() {
      selesai onboarding TANPA satu dompet pun: 500k yang ia isi tidak pernah jadi
      saldo, dan Home menampilkan keadaan kosong.
 
-     Sekarang satu pintu: `ensureWalletAccount()` (idempoten — dompet yang sudah
+     Sekarang satu pintu: `ensureWalletAccount()` (idempoten - dompet yang sudah
      ada dipakai apa adanya, `opening` tidak pernah ditimpa). Dipanggil dari
      "Catat Pertama" (sebelum baris ditulis) DAN dari `finishOnboarding()`
      (termasuk saat langkah 3 dilewati). `true` = dompetnya ada setelah panggilan. */
@@ -203,7 +203,7 @@ export function OnboardingFlow() {
     return Boolean(walletIdOfName(getMoneySnapshot(), walletName))
   }
 
-  /** 4B — simpan transaksi pertama: tulis LEDGER, lalu haptic + toast + upacara. */
+  /** 4B - simpan transaksi pertama: tulis LEDGER, lalu haptic + toast + upacara. */
   function handleFirstTransaction() {
     if (!canSubmitTransaction) {
       toast('Isi nominalnya dulu ya 🧩')
@@ -212,7 +212,7 @@ export function OnboardingFlow() {
     if (firstTransactionDone) return
     /* ── CATAT KE LEDGER (paket 65 · Tugas B) ────────────────────────────────
        Dulu langkah ini cuma menampilkan toast "berhasil" TANPA menulis satu baris
-       pun — klaim tanpa jejak. Sekarang ia menulis lewat pintu yang sama dengan
+       pun - klaim tanpa jejak. Sekarang ia menulis lewat pintu yang sama dengan
        app (`recordTransaction` → `postTransaction`), dan dompet dari langkah 2
        dibuat lewat `ensureWalletAccount()` supaya saldo awalnya benar-benar ada.
        Kalau penulisan gagal, user diberi tahu apa adanya (bukan toast sukses). */
@@ -266,7 +266,7 @@ export function OnboardingFlow() {
        satu-satunya untuk user yang MELEWATI langkah 3. Tanpa panggilan ini,
        "Lewati dulu, catat nanti" menghasilkan akun tanpa dompet: nama + saldo
        yang sudah user isi di langkah 2 (mis. Rp 500.000) hanya tersimpan sebagai
-       teks di `OnboardingResult`, tidak pernah jadi saldo — lalu Home berkata
+       teks di `OnboardingResult`, tidak pernah jadi saldo - lalu Home berkata
        "akun ini kosong". Idempoten: kalau langkah 3 sudah membuatnya, dompet yang
        ada dipakai apa adanya (saldo tidak pernah ditimpa).
 
@@ -299,7 +299,7 @@ export function OnboardingFlow() {
     /* ── KONFIGURASI UANG IKUT DISIMPAN (bukan cuma "diwarisi") ──────────────
        Kartu "Jatah Hari Ini" & konteks AI membaca `lib/user-money-settings.ts`.
        Sebelumnya nilai itu hanya diwarisi dari hasil onboarding SELAMA belum ada
-       konfigurasi tersimpan — akibatnya mengulang onboarding (mis. lewat tombol
+       konfigurasi tersimpan - akibatnya mengulang onboarding (mis. lewat tombol
        "Mulai Lagi dari Onboarding" di kartu akun kosong) tidak pernah
        memperbarui pemasukan yang sudah tersimpan 0.
 
@@ -327,7 +327,7 @@ export function OnboardingFlow() {
   }
 
   /**
-   * Langkah 3 DILEWATI user — selesai onboarding tanpa transaksi pertama.
+   * Langkah 3 DILEWATI user - selesai onboarding tanpa transaksi pertama.
    *
    * Dashboard tetap punya konteks sejak hari pertama (situasi, periode, dompet
    * dari langkah 1–2); yang tidak ada cuma satu catatan, dan memang belum ada

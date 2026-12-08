@@ -17,11 +17,11 @@ import {
 import { hasSupabaseConfig, hasSupabaseServiceRole, supabaseServiceKey, supabaseUrl } from '@/lib/supabase/config'
 import { serverSupabase } from '@/lib/supabase/server'
 
-/* ── POST /api/auth/owner — SESI PEMILIK TANPA EMAIL ─────────────────────────
+/* ── POST /api/auth/owner - SESI PEMILIK TANPA EMAIL ─────────────────────────
    Kenapa route ini ada: login normal mengirim OTP ke inbox. Pemilik aplikasi
    butuh masuk ke akunnya tanpa menunggu email (uji build produksi, perangkat
    tanpa akses inbox). Route ini membuat sesi Supabase SUNGGUHAN untuk akun di
-   env `OWNER_TEST_EMAIL` saat kode `OWNER_TEST_OTP` dikirim — tanpa SMTP.
+   env `OWNER_TEST_EMAIL` saat kode `OWNER_TEST_OTP` dikirim - tanpa SMTP.
 
    DUA TAHAP (satu endpoint):
      · `{ email }` tanpa kode  → PROBE: `{ ok, fastLogin }`. Layar masuk
@@ -36,23 +36,23 @@ import { serverSupabase } from '@/lib/supabase/server'
      3. `admin.generateLink({ type: 'magiclink' })` → `hashed_token`
         (jalur admin ini TIDAK mengirim email);
      4. tukar `hashed_token` jadi sesi DI SERVER lewat `verifyOtp` pada klien
-        `@supabase/ssr` — cookie sesi ditulis `setAll`, persis seperti login OTP
+        `@supabase/ssr` - cookie sesi ditulis `setAll`, persis seperti login OTP
         biasa. Token TIDAK pernah dikirim ke browser.
 
    Keamanan yang berlaku:
      · kredensialnya hanya dari env (`lib/data/owner-access.ts`), tidak ditulis
-       di kode — repo publik, jadi tidak ada email/kode yang ikut ter-commit;
+       di kode - repo publik, jadi tidak ada email/kode yang ikut ter-commit;
      · env kosong = jalur mati (probe menjawab `fastLogin:false`);
      · butuh `SUPABASE_SERVICE_ROLE_KEY` (server-only, tidak pernah NEXT_PUBLIC_);
      · rate-limit percobaan per IP (best-effort, per instance server);
      · pesan error tidak membocorkan detail Supabase;
-     · akun pemilik tetap akun biasa — RLS & gerbang paket berlaku sama.
+     · akun pemilik tetap akun biasa - RLS & gerbang paket berlaku sama.
      · env `OWNER_TEST_LOGIN_ENABLED=0` mematikan route ini (403). */
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-/** maksimum percobaan per IP dalam satu jendela waktu — kode tetap hanya 6
+/** maksimum percobaan per IP dalam satu jendela waktu - kode tetap hanya 6
  *  angka, jadi batas ketat inilah yang membuatnya tidak bisa ditebak */
 /* ── PEMBATAS PERCOBAAN ─────────────────────────────────────────────────────
    Penghitungnya hidup di `lib/auth/owner-attempts.ts`: file `route` hanya boleh
@@ -101,7 +101,7 @@ export async function POST(request: NextRequest) {
     return fail(OWNER_RATE_LIMIT_MESSAGE, 429)
   }
 
-  /* Satu pesan untuk email salah MAUPUN kode salah — endpoint ini tidak boleh
+  /* Satu pesan untuk email salah MAUPUN kode salah - endpoint ini tidak boleh
      menjadi alat menebak email mana yang punya jalur khusus. */
   if (!isOwnerTestEmail(email) || !isOwnerTestCode(email, code)) {
     return fail(OWNER_CREDENTIALS_MESSAGE, 401)
@@ -118,7 +118,7 @@ export async function POST(request: NextRequest) {
     auth: { autoRefreshToken: false, persistSession: false },
   })
 
-  /* 1 — pastikan akun pemilik ada & terkonfirmasi. `createUser` mengembalikan
+  /* 1 - pastikan akun pemilik ada & terkonfirmasi. `createUser` mengembalikan
      error kalau emailnya sudah terdaftar; itu keadaan normal (login kedua dst.),
      jadi bukan kegagalan. */
   try {
@@ -139,7 +139,7 @@ export async function POST(request: NextRequest) {
     console.error('[owner-login] createUser melempar:', error)
   }
 
-  /* 2 — buat token sesi lewat Admin API (tanpa mengirim email). */
+  /* 2 - buat token sesi lewat Admin API (tanpa mengirim email). */
   try {
     const link = await admin.auth.admin.generateLink({
       type: 'magiclink',
@@ -151,8 +151,8 @@ export async function POST(request: NextRequest) {
       return fail(OWNER_SESSION_FAILED_MESSAGE, 502)
     }
 
-    /* 3 — tukar token jadi sesi DI SERVER. `serverSupabase()` adalah klien
-       `@supabase/ssr`, jadi cookie sesi ditulis ke response oleh `setAll` —
+    /* 3 - tukar token jadi sesi DI SERVER. `serverSupabase()` adalah klien
+       `@supabase/ssr`, jadi cookie sesi ditulis ke response oleh `setAll` -
        browser tidak pernah melihat `token_hash`. */
     const supabase = await serverSupabase()
     if (!supabase) {

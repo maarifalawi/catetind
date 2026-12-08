@@ -9,7 +9,7 @@ import { WALLET_BRAND_OPTIONS } from '../wallets'
 /* ── Test "TAMBAH DOMPET CEPAT": TOP 3 + LAINNYA (paket 77) ──────────────────
    Rail ini berhenti menggulir: yang tampil PERSIS tiga saran, lalu tombol
    "Lainnya" lebar penuh. Yang dikunci di sini adalah aturan pemilihan tiga
-   saran itu — bukan tampilannya:
+   saran itu - bukan tampilannya:
      • user tidak pernah ditawari dompet yang sudah ia miliki;
      • brand yang paling sering dipakai naik ke atas;
      • tanpa sinyal pakai, urutannya tetap urutan kanon (stabil, bukan acak);

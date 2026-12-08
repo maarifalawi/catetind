@@ -23,7 +23,7 @@ describe('transactionFormOpenKey', () => {
     expect(transactionFormOpenKey(true, null)).toBe('new')
     expect(transactionFormOpenKey(true, 'tx-1')).toBe('edit:tx-1')
     expect(transactionFormOpenKey(true, 'tx-2')).toBe('edit:tx-2')
-    /* id transaksi riwayat berupa ANGKA — harus tetap jadi kunci yang berbeda */
+    /* id transaksi riwayat berupa ANGKA - harus tetap jadi kunci yang berbeda */
     expect(transactionFormOpenKey(true, 42)).toBe('edit:42')
     expect(transactionFormOpenKey(true, 0)).toBe('edit:0')
   })
@@ -79,7 +79,7 @@ describe('transactionFormResume', () => {
     expect(state.category).toBe('Makanan')
     /* tipe pilihan user menang atas tipe bawaan shell */
     expect(state.type).toBe('income')
-    /* keyboard tidak ditarik sendiri — tombol Catat jangan tertutup */
+    /* keyboard tidak ditarik sendiri - tombol Catat jangan tertutup */
     expect(state.focusAmount).toBe(false)
   })
 

@@ -5,7 +5,7 @@ import { LANDING_META } from '@/lib/data/landing'
 import { GOOGLE_SITE_VERIFICATION, SITE_ORIGIN } from '@/lib/site'
 import './globals.css'
 
-/* ── LAYOUT AKAR — KERANGKA DOKUMEN SAJA (TANPA CANGKANG APLIKASI) ───────────
+/* ── LAYOUT AKAR - KERANGKA DOKUMEN SAJA (TANPA CANGKANG APLIKASI) ───────────
    Layout ini HANYA memasang <html>/<body>, font, metadata, dan Analytics.
    Sebelum paket 108 ia juga memasang seluruh cangkang app:
 
@@ -15,23 +15,23 @@ import './globals.css'
      OfflineBanner, MobileBottomNav, AIChatWidget, Toaster,
      OnboardingWelcomeToast, SmoothScrollProvider, ServiceWorkerRegistration)
 
-   Akibatnya SETIAP halaman publik — termasuk landing — mengunduh 2 MB JS
+   Akibatnya SETIAP halaman publik - termasuk landing - mengunduh 2 MB JS
    (28 chunk, termasuk @supabase 254 KB) dan menembak `/api/session` +
    `/api/data` yang dijawab 401 untuk pengunjung anonim. Lighthouse mobile
    landing tertahan di skor 57 karena itu.
 
    SEKARANG pemisahannya fisik (bukan `if (pathname)`):
-     • `app/(public)/layout.tsx` — halaman publik non-landing (login, kontak,
+     • `app/(public)/layout.tsx` - halaman publik non-landing (login, kontak,
        bantuan, legal, checkout, undangan). Isinya cuma <Toaster/> (sonner),
        karena halaman-halaman itu memang memanggil `toast()`.
-     • `app/(app)/layout.tsx`    — seluruh cangkang app di atas, dipasang
+     • `app/(app)/layout.tsx`    - seluruh cangkang app di atas, dipasang
        HANYA untuk rute aplikasi (dashboard, dompet, tagihan, pengaturan,
        admin, …).
-     • `app/page.tsx` (landing)  — memakai layout INI saja: nol provider, nol
+     • `app/page.tsx` (landing)  - memakai layout INI saja: nol provider, nol
        panggilan sesi, nol request 401.
 
    KONSEKUENSI YANG DITERIMA: gulir halus (Lenis) dan registrasi service worker
-   kini hanya hidup di halaman app. Halaman publik memakai gulir native — lebih
+   kini hanya hidup di halaman app. Halaman publik memakai gulir native - lebih
    ringan dan di HP memang sudah 1:1 (Lenis pun sebelumnya dimatikan di
    perangkat sentuh).
 
@@ -40,23 +40,23 @@ import './globals.css'
    Ada tes penjaga di `app/layout-isolation.test.ts`. */
 
 
-/* ── TIPOGRAFI — HANYA SATU FONT DI SELURUH SISTEM: INTER DISPLAY ────────────
+/* ── TIPOGRAFI - HANYA SATU FONT DI SELURUH SISTEM: INTER DISPLAY ────────────
    Inter DIBUNDEL DI REPO (`app/fonts/inter-latin-variable.woff2`, satu berkas
    variable `wght 100–900` + `opsz 14–32`, subset latin) dan dimuat
    `next/font/local`. Jadi:
      · tidak ada request ke CDN font saat runtime MAUPUN saat build,
      · tidak ada layout shift (Next menambahkan fallback ber-metrik sama),
-     · hasilnya SAMA di semua perangkat — Windows, macOS, Android.
+     · hasilnya SAMA di semua perangkat - Windows, macOS, Android.
 
    KENAPA BUKAN `next/font/google` LAGI: memuat font lewat Google Fonts berarti
    build/`dev` WAJIB bisa menghubungi fonts.googleapis.com. Saat koneksi itu
-   gagal, Next TIDAK menggagalkan build — ia diam-diam memakai fallback Arial
+   gagal, Next TIDAK menggagalkan build - ia diam-diam memakai fallback Arial
    ber-`size-adjust` (`@font-face { font-family: "Inter Fallback" }`) sehingga
    seluruh app tiba-tiba merender Arial: huruf terasa "asing" dan teks kecil
    tidak terbaca sejelas Inter. Berkas lokal menghapus ketergantungan itu.
 
    Inter mengisi KEDUA slot: `--font-sans` (teks/body) DAN `--font-display`
-   (judul, angka besar & metrik) — lihat app/globals.css. Jadi seluruh app
+   (judul, angka besar & metrik) - lihat app/globals.css. Jadi seluruh app
    hanya memakai SATU typeface.
 
    Axis `opsz` (optical size 14–32) ikut dibawa berkas variable-nya karena
@@ -72,7 +72,7 @@ const interDisplay = localFont({
   /* `swap` = teks tampil SEKARANG dengan font cadangan, berkas Inter menyusul.
      Tidak ada layar kosong menunggu font (FOIT). Next tetap menyuntikkan
      `@font-face` fallback ber-`size-adjust` supaya lebar huruf tidak melompat
-     saat Inter tiba — CLS tetap 0. */
+     saat Inter tiba - CLS tetap 0. */
   display: 'swap',
   preload: true,
   /* Daftar cadangan eksplisit: system-ui di Android/Windows, lalu Arial. */
@@ -94,14 +94,14 @@ export const metadata: Metadata = {
 
      `metadataBase` WAJIB dipasang. Tanpa itu Next tidak tahu alamat absolut
      situs, sehingga `og:image: "/og-image.png"` dikirim sebagai path relatif
-     (atau diresolusi ke `http://localhost:3000`) — WhatsApp/X/Facebook lalu
+     (atau diresolusi ke `http://localhost:3000`) - WhatsApp/X/Facebook lalu
      gagal menampilkan kartu pratinjau. Dengan `metadataBase`, SEMUA metadata
      gambar relatif di seluruh rute otomatis menjadi URL absolut.
 
      `alternates.canonical` di root = halaman utama (`https://catetind.com`).
      Halaman publik lain WAJIB memasang canonical-nya sendiri (`/contact`,
      `/changelog`, `/bantuan`, `/privacy`, `/terms`, `/security`, `/checkout`)
-     — kalau tidak, ia mewarisi nilai ini dan Google menganggapnya duplikat
+     - kalau tidak, ia mewarisi nilai ini dan Google menganggapnya duplikat
      dari beranda. Halaman `noindex` (`/login`, `/registered`, `/share/[id]`,
      `/join/[code]`) aman karena tetap tidak diindeks. `/welcome` tidak lagi
      halaman: ia 301 ke sini (`next.config.mjs`). */
@@ -157,7 +157,7 @@ export const metadata: Metadata = {
      APK (kotak penuh, digenerate `scripts/generate-icons.mjs`) dan tidak boleh
      berubah hanya karena favicon berganti. Sejak permintaan pemilik produk
      ("latar APK polos putih + logo CatetInd"), ikon Home Screen itu juga
-     kanvas PUTIH dengan wordmark resmi — bukan lagi kotak gradien forest.
+     kanvas PUTIH dengan wordmark resmi - bukan lagi kotak gradien forest.
      Ikon Home Screen tetap public/icons/*.png supaya saat di-Add to Home
      Screen logonya kotak penuh, bukan ikon polos transparan. */
   icons: {
@@ -180,7 +180,7 @@ export const viewport: Viewport = {
      `interactive-widget=resizes-content` membuat CHROME ANDROID benar-benar
      menyusutkan viewport saat keyboard terbuka.
 
-     Penting: iOS Safari MENGABAIKAN atribut ini — di sana keyboard hanya
+     Penting: iOS Safari MENGABAIKAN atribut ini - di sana keyboard hanya
      mengubah *visual viewport*, dan justru itu yang dulu membuat bottom sheet
      "melayang". Karena itu fix sesungguhnya TIDAK bergantung pada baris ini:
      `useSheetViewportCage` + `[data-catetind-sheet-cage]` (lihat
@@ -191,7 +191,7 @@ export const viewport: Viewport = {
 }
 
 
-/* ── BODY ROOT — SENGAJA TANPA SATU PUN PROVIDER APP ─────────────────────────
+/* ── BODY ROOT - SENGAJA TANPA SATU PUN PROVIDER APP ─────────────────────────
    `light` mengunci palet terang (lihat viewport.colorScheme). `suppressHydration-
    Warning` adalah perisai ekstensi browser (custom cursor / penerjemah) yang
    menyuntikkan atribut ke <html>/<body> sebelum React hydrate; itu bukan bug

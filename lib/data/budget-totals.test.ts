@@ -79,7 +79,7 @@ describe('fundsTotals', () => {
     expect(totals).toEqual({ current: 3_000_000, target: 10_000_000, percent: 30 })
   })
 
-  it('persen dijepit 100 — celengan tidak punya makna "over target"', () => {
+  it('persen dijepit 100 - celengan tidak punya makna "over target"', () => {
     expect(fundsTotals([fund({ target: 100, current: 250 })]).percent).toBe(100)
   })
 

@@ -1,5 +1,5 @@
 /**
- * Gerbang sesi — kontrak yang tidak boleh regresi:
+ * Gerbang sesi - kontrak yang tidak boleh regresi:
  *   · halaman app (di luar `PUBLIC_ROUTES`) tanpa sesi → 307 ke /login?next=…
  *   · halaman publik/pre-app → lolos apa adanya
  *
@@ -20,7 +20,7 @@ function passesThrough(response: Response): boolean {
   return response.headers.get('x-middleware-next') === '1'
 }
 
-describe('middleware — gerbang sesi', () => {
+describe('middleware - gerbang sesi', () => {
   it('/help (Pusat Bantuan DI DALAM app) tanpa sesi → /login?next=/help', async () => {
     const response = await middleware(request('/help'))
 
@@ -69,7 +69,7 @@ describe('middleware — gerbang sesi', () => {
   /* ── SATU-SATUNYA PENGECUALIAN GERBANG SESI: PREVIEW DESAIN ────────────────
      `/preview-onboarding` merender layar onboarding tanpa sesi untuk review
      desain (lihat `lib/preview-routes.ts`). Dua test di bawah mengunci janjinya:
-     terbuka saat dev/test, DAN tertutup begitu `NODE_ENV=production` — supaya
+     terbuka saat dev/test, DAN tertutup begitu `NODE_ENV=production` - supaya
      tidak pernah ada layar app yang bisa dibuka anonim di build produksi. */
   it('/preview-onboarding terbuka di luar produksi (dev & test)', async () => {
     const response = await middleware(request('/preview-onboarding'))

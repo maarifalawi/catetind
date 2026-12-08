@@ -1,10 +1,10 @@
-# Laporan 55 — Alur Pindah Dana Dibuat Jelas & Jalur "Ngambang" Ditutup
+# Laporan 55 - Alur Pindah Dana Dibuat Jelas & Jalur "Ngambang" Ditutup
 
 **Status:** selesai diimplementasikan & divalidasi · **Paket:** temuan uji pemakaian 28 Sep 2026 · **Fase 13**
 · **Depends on:** paket 47 (badge konteks) · **Berkaitan dengan:** 49 (kalender), 53/54 (engine input)
 
-> Ringkas: pindah dana sekarang **satu alur tiga langkah** — *dari dompet mana → ke dompet mana →
-> berapa* — dan alur itu dibuka dari **empat pintu** (popover kartu di `/wallet`, tombol di
+> Ringkas: pindah dana sekarang **satu alur tiga langkah** - *dari dompet mana → ke dompet mana →
+> berapa* - dan alur itu dibuka dari **empat pintu** (popover kartu di `/wallet`, tombol di
 > `/wallet/[id]`, menu "Lainnya" di bottom-nav, sidebar desktop). Semua pintu memakai **satu**
 > komponen (`TransferFlow` → `TransferSheet`) dan **satu** jalur tulis
 > (`useTransferSubmit()` → `postTransfer()`), jadi tidak ada modal transfer kedua.
@@ -20,13 +20,13 @@
 |---|---|---|---|---|
 | 1 | `transaction-input-engine.tsx:140-146` chip `transfer` + `:566-572` submit `type:'transfer'` | chip "Transfer" menulis lewat `postTransaction()` yang **tidak punya dompet tujuan** → baris `transfer` lahir SATU SISI | ✅ FIXED (opsi b) | `TYPES` hanya berisi Pengeluaran/Pemasukan/Tabungan; `transaction-input-engine.tsx:169-187`. Tipe yang sudah terlanjur jadi (baris lama) tetap tampil lewat `RETIRED_TYPES` di mode edit |
 | 2 | `lib/money/ledger.ts:17-21,81-88` | invariant mewajibkan baris `transfer` seimbang → tulisan satu sisi ditolak/dilempar, user tidak dapat apa pun setelah "Catat" | ✅ FIXED | pagar ditambahkan di **`postTransaction()`** (`store.ts:1151`): `type: 'transfer'` → `null`, tanpa menulis apa pun. Uji: `store.test.ts` "pagar pindah dana di jalur catatan umum" |
-| 3 | `wallet-detail-screen.tsx:410` | halaman detail dompet hanya menyebut "pindah dana" di komentar — tidak ada tombolnya | ✅ FIXED | tombol "Pindah Dana" di bar aksi sticky (zona ibu jari) + `<TransferFlow source={wallet}/>`; `wallet-detail-screen.tsx:494-521` |
+| 3 | `wallet-detail-screen.tsx:410` | halaman detail dompet hanya menyebut "pindah dana" di komentar - tidak ada tombolnya | ✅ FIXED | tombol "Pindah Dana" di bar aksi sticky (zona ibu jari) + `<TransferFlow source={wallet}/>`; `wallet-detail-screen.tsx:494-521` |
 | 4 | `cashflow-calendar-screen.tsx:177-196` tipe `money_movement` "Pindah dana" menulis CATATAN saja | catatan yang mengaku pindah dana tanpa perpindahan dana | ✅ FIXED (ditegaskan) | `CALENDAR_NOTE_TYPES = ['expense','income']` (paket 49) **+** pagar store (paket 55) menutup jalur lain; komentar jujur tentang entri demo `money_movement` ada di `lib/data/calendar.ts:805-823` |
 | 5 | `MobileBottomNav.tsx` + `desktop-sidebar.tsx` | tidak ada pintu "Pindah Dana" | ✅ FIXED | entri "Pindah Dana" di menu "Lainnya" (kelompok "Aksi Cepat") & di sidebar desktop (grup "Kelola Uang") |
 
 **Akar masalahnya satu:** satu aksi punya beberapa pintu, tapi **tidak ada satu pun pintu yang tahu
 kedua ujung uangnya**. Form input manual tahu dompet asal saja, kalender tahu tanggal saja, dan
-popover kartu dompet — yang justru sudah benar — tersembunyi di menu titik tiga di dalam kartu.
+popover kartu dompet - yang justru sudah benar - tersembunyi di menu titik tiga di dalam kartu.
 Akibatnya aksi terasa "ngambang": chip tersedia, tapi hasilnya tidak masuk akal (uang keluar tanpa
 mendarat) atau tidak bisa ditemukan (pintunya tidak kelihatan).
 
@@ -34,7 +34,7 @@ mendarat) atau tidak bisa ditemukan (pintunya tidak kelihatan).
 
 ## 2. Keputusan desain & alasannya
 
-### 2.1 Chip "Transfer" **DIHAPUS** dari engine (prompt poin 2 — opsi b)
+### 2.1 Chip "Transfer" **DIHAPUS** dari engine (prompt poin 2 - opsi b)
 
 Dua pilihan yang ditawarkan prompt: (a) chip menutup engine lalu membuka `TransferSheet`, atau
 (b) chip dihapus & pintunya diletakkan di tempat yang wajar. **Dipilih (b)**, alasannya:
@@ -42,23 +42,23 @@ Dua pilihan yang ditawarkan prompt: (a) chip menutup engine lalu membuka `Transf
 1. **Opsi (a) memindahkan masalah, bukan menutupnya.** Engine tidak tahu dompet asal yang benar:
    yang ia punya cuma `sourceLabel` (string) dari shell. Untuk membuka sheet dengan asal yang benar,
    *setiap* shell (bottom sheet FAB, modal web, kalender, joint, onboarding) harus ikut tahu daftar
-   dompet + memilih asal — artinya logika pindah dana bercabang ke lima tempat, dan salah satu pasti
+   dompet + memilih asal - artinya logika pindah dana bercabang ke lima tempat, dan salah satu pasti
    tertinggal.
 2. **Pindah dana bukan "tipe catatan".** Form ini mencatat SATU dompet; pindah dana adalah operasi
    dua dompet. Menaruhnya sebagai salah satu chip di antara "Pengeluaran/Pemasukan/Tabungan" membuat
    user mengira ia mengisi form yang sama (padahal dua pertanyaan wajibnya tidak ada di sana).
 3. **Pintu yang wajar sudah jelas dan bisa dilengkapi**: kartu dompet (dua ujungnya diketahui),
    halaman dompet detail (asal diketahui), dan menu "Lainnya"/sidebar (user memilih asalnya di
-   langkah 1 sheet) — semuanya memakai sheet yang sama.
+   langkah 1 sheet) - semuanya memakai sheet yang sama.
 
 Yang **wajib** dari prompt tetap dipenuhi: tidak ada lagi jalur yang bisa menulis baris transfer
-tanpa tujuan — dijaga tiga lapis (§2.6).
+tanpa tujuan - dijaga tiga lapis (§2.6).
 
 ### 2.2 Satu alur tiga langkah, langkahnya MUNCUL berurutan
 
 Urutan yang dipakai semua pintu: **dari dompet mana → ke dompet mana → berapa** (+ tanggal hari ini,
 + catatan opsional) → ringkasan `Rp 250.000 · BCA → GoPay` → tombol **"Pindah Rp 250.000"**.
-Langkah 2 & 3 dibungkus `RevealStep`, jadi user selalu tahu ia di langkah ke berapa — itu yang
+Langkah 2 & 3 dibungkus `RevealStep`, jadi user selalu tahu ia di langkah ke berapa - itu yang
 membuat alur ini bisa dijelaskan dalam satu kalimat dan berhenti terasa "ngambang".
 
 Dua perubahan perilaku kecil di sheet, keduanya demi kejelasan:
@@ -72,35 +72,35 @@ Dua perubahan perilaku kecil di sheet, keduanya demi kejelasan:
 
 ### 2.3 Kategori baris = `'Transfer'` (kanon, bukan karangan)
 
-`postTransfer()` dulu menulis kategori **`'Pindah Dana'`** — label yang **tidak ada** di
+`postTransfer()` dulu menulis kategori **`'Pindah Dana'`** - label yang **tidak ada** di
 `TRANSACTION_CATEGORY_OPTIONS`, jadi baris pindah dana mustahil terjaring filter kategori apa pun di
-Riwayat. Sekarang store memakai `WALLET_TRANSFER_LOG_COPY.transferCategory` (`'Transfer'`) — satu
+Riwayat. Sekarang store memakai `WALLET_TRANSFER_LOG_COPY.transferCategory` (`'Transfer'`) - satu
 konstanta yang sudah ada dan memang salah satu nilai kanon. Konstanta kembar `'Pindah Dana'` di
 `lib/data/wallet-detail.ts` **dihapus** supaya tidak ada dua "kebenaran" kategori.
 
 ### 2.4 Membatalkan pindah dana: tombstone **+ dua baris koreksi** (prompt poin 6)
 
 Prompt meminta pembatalan lewat jalur hapus, dan meminta bukti kedua saldo kembali. Fakta repo yang
-harus dihormati: **tombstone tidak mengembalikan uang** (kanon paket 46/49/51 — "yang dihapus
+harus dihormati: **tombstone tidak mengembalikan uang** (kanon paket 46/49/51 - "yang dihapus
 barisnya, bukan uangnya"; `removeRow` cuma menandai, `balancesOf` tetap menghitung barisnya).
 
 Karena itu `cancelTransferRow(id)` (baru, `lib/money/store.ts`) melakukan **dua** hal dalam satu
 panggilan:
 
 1. menulis **tombstone** baris `transfer`-nya (hilang dari Riwayat/Home/dompet, server ikut
-   menghapusnya) — persis hapus catatan biasa;
+   menghapusnya) - persis hapus catatan biasa;
 2. menulis **dua baris `balance_adjustment` bertanda**: `+nominal` ke dompet asal dan `−nominal` ke
    dompet tujuan, dengan nama yang menjelaskan dirinya sendiri ("Batal pindah ke GoPay" / "Batal
    terima dari BCA"), kategori `Koreksi Saldo`.
 
-Mesin ledger **tidak disentuh** (`walletDelta`, `netEffect`, invariant apa adanya) — yang berubah
+Mesin ledger **tidak disentuh** (`walletDelta`, `netEffect`, invariant apa adanya) - yang berubah
 hanya baris yang ditulis, dan Σ pengaruhnya nol sehingga kas total tidak bergerak.
 
 Dua keputusan tepi yang diambil sadar:
 
 * **Ditolak kalau uangnya sudah terpakai di dompet tujuan** (`saldo tujuan < nominal` → `null`, dan
   **tidak** ada yang dihapus/ditulis). Membalikkan uang yang sudah dibelanjakan akan membuat saldo
-  dompet itu MINUS — dan dompet/e-wallet Indonesia tidak bisa minus; itu klaim palsu tentang uang
+  dompet itu MINUS - dan dompet/e-wallet Indonesia tidak bisa minus; itu klaim palsu tentang uang
   user. Yang terjadi: barisnya **tidak** dibatalkan, jadi tidak ada klaim yang bohong.
 * **Undo = pembalikan ulang, bukan pencabutan tombstone.** Dialog konfirmasi hapus menjanjikan
   *"masih bisa dibalikin lewat tombol Undo selama 8 detik"*, jadi janji itu wajib benar untuk baris
@@ -113,7 +113,7 @@ Dua keputusan tepi yang diambil sadar:
 ### 2.5 Badge konteks untuk tujuan lintas konteks (prompt poin 5)
 
 `WalletAccount` sekarang membawa `context` (sebelumnya hanya hidup di `WalletSeed`/`Wallet`), jadi
-sheet bisa memberi tahu saat tujuan berada di konteks uang lain: daftar "Pindah antar konteks uang —
+sheet bisa memberi tahu saat tujuan berada di konteks uang lain: daftar "Pindah antar konteks uang -
 Total Saldo tetap sama, yang pindah cuma dompet yang menampungnya". Pindah antar konteks **tidak**
 dilarang (uangnya tetap milik user yang sama); yang dilarang adalah terjadi tanpa user sadar.
 
@@ -123,15 +123,15 @@ dilarang (uangnya tetap milik user yang sama); yang dilarang adalah terjadi tanp
 |---|---|---|
 | 1 | chip di engine input (`transaction-input-engine.tsx`, `ai-capture-bubble.tsx`, `onboarding-step-first-transaction.tsx`) | `transfer` tidak lagi ditawarkan |
 | 2 | `hooks/use-transaction-capture.ts` (`confirmCapture`) | hasil ucapan yang terdengar "transfer" **ditahan** dengan kalimat + tautan ke alur Pindah Dana (`AI_CAPTURE_COPY.needTransferFlow`), bukan disimpan sepihak |
-| 3 | `lib/money/store.ts` → `postTransaction()` | `type: 'transfer'` → `null`, **tanpa satu baris pun** — pagar yang tidak bisa dilewati jalur/shell baru mana pun |
+| 3 | `lib/money/store.ts` → `postTransaction()` | `type: 'transfer'` → `null`, **tanpa satu baris pun** - pagar yang tidak bisa dilewati jalur/shell baru mana pun |
 
-Catatan: `saving` (setoran celengan) **tetap** satu sisi dan tetap boleh — itu memang aturannya
+Catatan: `saving` (setoran celengan) **tetap** satu sisi dan tetap boleh - itu memang aturannya
 (celengan belum jadi dompet di ledger), dan diuji ulang sebagai pembanding.
 
 ### 2.7 Animasi & aksesibilitas
 
 `RevealStep` (primitif langkah sheet yang dipakai alur ini) sekarang menghormati
-`prefers-reduced-motion` (`useReducedMotion()`): langkahnya tetap muncul, gerak mengembangnya mati —
+`prefers-reduced-motion` (`useReducedMotion()`): langkahnya tetap muncul, gerak mengembangnya mati -
 pola yang sama dengan `joint-balance-scale`/`shield-meter`. Perubahan ini otomatis berlaku untuk
 semua sheet yang memakai `RevealStep` (tagihan, budget, hutang, goal, investasi, dompet, joint).
 
@@ -239,10 +239,10 @@ $ npx vitest run lib/money/store.test.ts
 $ pnpm theme:audit
 > node scripts/theme/audit-palette.mjs
 
-✓ palet bersih — 336 file diperiksa, tidak ada warna di luar palet.
+✓ palet bersih - 336 file diperiksa, tidak ada warna di luar palet.
 
 $ pnpm exec tsc --noEmit
-(tanpa keluaran — tidak ada error)
+(tanpa keluaran - tidak ada error)
 
 $ pnpm test
  ✓ 34 berkas uji · 506 test lulus · 0 gagal
@@ -261,16 +261,16 @@ ditulis). Tidak ada test lain yang dilonggarkan.
 ## 9. Yang belum bisa diverifikasi (batas yang jujur)
 
 * **Uji di perangkat sungguhan** (tap, geser, keyboard iOS/Android, animasi Vaul saat dua sheet
-  bertumpuk ketika pintu dibuka dari menu "Lainnya") belum dijalankan — hanya build + test murni.
+  bertumpuk ketika pintu dibuka dari menu "Lainnya") belum dijalankan - hanya build + test murni.
   Di repo ini tidak ada E2E/CI, jadi verifikasi visual hanya bisa dilakukan manual di browser.
 * **`prefers-reduced-motion`** dihormati lewat `useReducedMotion()` (nilai React), bukan diuji
   otomatis; gerak Vaul sendiri di luar kendali komponen ini.
 * **Simetri sisi masuk untuk baris pindah dana lawan:** halaman dompet tujuan kini menampilkan baris
   "Pindah ke X" (`incomingTransfersFor`), tapi ringkasan 30 hari & grafik dompet itu **tetap netral**
-  terhadap pindah dana — itu memang aturan lama halaman dompet (`walletDelta` transfer = 0, "pindah
+  terhadap pindah dana - itu memang aturan lama halaman dompet (`walletDelta` transfer = 0, "pindah
   dana tidak mengubah net worth"). Yang berubah hanya daftarnya, bukan rumus ringkasannya.
 * **Entri demo `money_movement`** di `CALENDAR_ENTRIES` (seri "Setor Dana Darurat" deterministik)
-  tetap tampil di kalender sebagai **pajangan** — sama seperti seluruh baris mock lain (kepala
+  tetap tampil di kalender sebagai **pajangan** - sama seperti seluruh baris mock lain (kepala
   `lib/money/ledger.ts`). Ia tidak ditulis ke ledger dan bukan hasil aksi user; yang ditambahkan
   paket ini adalah komentar eksplisit di `lib/data/calendar.ts` + pagar store, supaya tidak ada lagi
   jalur MANA PUN yang membuat catatan "pindah dana" sungguhan tanpa perpindahan.
@@ -278,26 +278,26 @@ ditulis). Tidak ada test lain yang dilonggarkan.
   sendiri (`joint-ledger`, `saving`), dan komentar di `joint-screen.tsx` tetap menunjuk
   `postTransfer()` kalau kelak uang bersama menyentuh kas pribadi.
 * **Data offline/remote:** pembatalan & Undo ikut lewat `appendRow`/`removeRow`, jadi ia memakai
-  antrean lokal & `DELETE` remote yang sama seperti baris lain — tetapi tidak ada backend Supabase
+  antrean lokal & `DELETE` remote yang sama seperti baris lain - tetapi tidak ada backend Supabase
   yang aktif di lingkungan ini, jadi sinkronisasinya tidak diuji di sini.
 
 ## 10. Yang sengaja TIDAK diubah
 
-* **Mesin ledger** (`walletDelta`, `netEffect`, `assertLedgerInvariant`) tidak disentuh sama sekali —
+* **Mesin ledger** (`walletDelta`, `netEffect`, `assertLedgerInvariant`) tidak disentuh sama sekali -
   paket ini hanya menambah baris & pagar di store, sesuai larangan prompt.
 * **Popover kartu dompet di `/wallet`** tetap ada (hanya namanya diseragamkan jadi "Pindah Dana").
 * **Kanon "hapus catatan ≠ uang kembali"** tetap berlaku untuk belanja/pemasukan. Yang khusus adalah
   baris pindah dana: ia menggerakkan dua dompet, jadi pembatalannya menulis pengembalian yang
-  bernama — persis pola yang sudah dipakai paket 51 untuk "Batal bayar Kredivo".
+  bernama - persis pola yang sudah dipakai paket 51 untuk "Batal bayar Kredivo".
 
 
 ## 11. Checklist manual sebelum melapor selesai (`CONTEXT-WAJIB` §8)
 
 | Butir | Hasil |
 |---|---|
-| Halaman bisa dibuka tanpa error runtime; tanpa hydration mismatch | Sheet baru memakai pola snapshot yang sama (tanggal mock `WALLET_TODAY_ISO`, tanpa `new Date()` di render). Diverifikasi lewat `pnpm build` (34/34 halaman statis) — **belum** dicek di browser nyata |
-| 375 px: tanpa horizontal scroll; aksi primer di zona ibu jari; bottom nav tidak menutupi konten | Tombol "Pindah Dana" di `/wallet/[id]` duduk di bar sticky `bottom-[5.5rem]` (pola yang sudah ada); bar-nya `flex-col` di mobile lalu `sm:flex-row`; sheet memakai `BudgetSheet` yang sudah aman di 375 px — **belum** dicek visual |
-| 1440 px: grid rapi; sidebar desktop tidak hilang | Entri sidebar baru mengikuti kelas item lain (termasuk keadaan `collapsed` + `NavTooltip`) — **belum** dicek visual |
+| Halaman bisa dibuka tanpa error runtime; tanpa hydration mismatch | Sheet baru memakai pola snapshot yang sama (tanggal mock `WALLET_TODAY_ISO`, tanpa `new Date()` di render). Diverifikasi lewat `pnpm build` (34/34 halaman statis) - **belum** dicek di browser nyata |
+| 375 px: tanpa horizontal scroll; aksi primer di zona ibu jari; bottom nav tidak menutupi konten | Tombol "Pindah Dana" di `/wallet/[id]` duduk di bar sticky `bottom-[5.5rem]` (pola yang sudah ada); bar-nya `flex-col` di mobile lalu `sm:flex-row`; sheet memakai `BudgetSheet` yang sudah aman di 375 px - **belum** dicek visual |
+| 1440 px: grid rapi; sidebar desktop tidak hilang | Entri sidebar baru mengikuti kelas item lain (termasuk keadaan `collapsed` + `NavTooltip`) - **belum** dicek visual |
 | Empty state (copy nurturing + CTA) & error state | dompet<2 → empty state + CTA "Tambah dompet"; saldo 0 → kalimat; nominal > saldo → kalimat "sisa saldo"; store menolak → toast `failed`. Semua teks dari `lib/data/*` |
 | Semua tautan yang dibuat/diubah menuju route yang ADA | satu tautan baru: CTA "+ Tambah dompet" → `/wallet` (ada); tautan di kartu AI capture → `/wallet` (ada) |
 | `prefers-reduced-motion` dihormati pada animasi baru | `RevealStep` kini memakai `useReducedMotion()` (durasi 0) |

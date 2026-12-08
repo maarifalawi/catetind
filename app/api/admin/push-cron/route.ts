@@ -10,7 +10,7 @@ import { readLastCronRun, runReminderCron } from '@/lib/push/cron'
      · "Mode simulasi"     → menghitung siapa & pesan apa TANPA menembakkan push
        (tidak ada notifikasi nyasar ke user saat pengujian).
 
-   Penjagaan: `requireAdminApi()` — sesi diverifikasi ke Supabase Auth DAN email
+   Penjagaan: `requireAdminApi()` - sesi diverifikasi ke Supabase Auth DAN email
    pemanggil harus ada di daftar admin (`lib/admin/access.ts`). Route ini TIDAK
    menerima `CRON_SECRET`: jalur rahasia itu khusus mesin (Vercel), sedangkan
    manusia lewat sesi admin. Dengan begitu membocorkan satu jalur tidak otomatis

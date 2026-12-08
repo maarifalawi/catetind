@@ -11,10 +11,10 @@ import {
   type SinkingFundItem,
 } from '@/lib/data/budget'
 
-/* ── 3G. Sapu Bersih — pindahkan sisa budget jadi tabungan impian ────────────
+/* ── 3G. Sapu Bersih - pindahkan sisa budget jadi tabungan impian ────────────
    Modal kecil: rincian sisa tiap kategori + satu dropdown tujuan celengan.
    Setelah dikonfirmasi, sisa tiap kategori dianggap terpakai (limitnya nol)
-   dan saldo celengan tujuan bertambah — mock, diganti API nanti.
+   dan saldo celengan tujuan bertambah - mock, diganti API nanti.
    ────────────────────────────────────────────────────────────────────────── */
 
 export function SweepSheet({
@@ -93,7 +93,7 @@ export function SweepSheet({
         </span>
       </div>
 
-      {/* tujuan celengan — dropdown, hemat ruang */}
+      {/* tujuan celengan - dropdown, hemat ruang */}
       <div className="mt-5 pb-1">
         <p className="text-[14px] font-medium text-forest">Sapu ke celengan mana?</p>
         <span className="relative mt-2 flex items-center gap-2 rounded-2xl bg-cream px-4 py-3 ring-1 ring-soil/16 focus-within:ring-2 focus-within:ring-forest/35">

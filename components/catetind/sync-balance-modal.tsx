@@ -13,11 +13,11 @@ import { useSubscriptionGate } from './subscription-gate-provider'
 import { SubscriptionLockNote } from './subscription-lock-note'
 import { formatIDR, type WalletAccount } from '@/lib/wallets'
 
-/* ── SyncBalanceModal — "Magic Vault" Smart Sync (koreksi saldo) ──────────────
+/* ── SyncBalanceModal - "Magic Vault" Smart Sync (koreksi saldo) ──────────────
    Drawer Vaul yang muncul saat user memilih "Sesuaikan Saldo" di kartu dompet.
 
    Alur: user mengetik saldo ASLI yang ia baca sendiri di aplikasi bank/e-wallet
-   (input 100% manual — CatetInd tidak punya open-banking) → selisih terhadap
+   (input 100% manual - CatetInd tidak punya open-banking) → selisih terhadap
    saldo sistem dihitung live (merah kalau minus, hijau kalau plus) → tombol
    "Koreksi Otomatis" mengembalikan angka baru ke parent, yang lalu memperbarui
    state dompet + menembak toast non-blocking.
@@ -30,22 +30,22 @@ export function SyncBalanceModal({
   onClose,
   onConfirm,
 }: {
-  /** dompet yang sedang disesuaikan — null sebelum pernah dibuka */
+  /** dompet yang sedang disesuaikan - null sebelum pernah dibuka */
   wallet: WalletAccount | null
   open: boolean
   onClose: () => void
   /** dipanggil dengan saldo hasil koreksi; parent yang menutup modal & update state */
   onConfirm: (newBalance: number) => void
 }) {
-  /** digit mentah tanpa titik — satu-satunya sumber kebenaran format Rupiah */
+  /** digit mentah tanpa titik - satu-satunya sumber kebenaran format Rupiah */
   const [digits, setDigits] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
-  /* "Koreksi Otomatis" menulis ulang saldo + menambah pengeluaran tak tercatat —
+  /* "Koreksi Otomatis" menulis ulang saldo + menambah pengeluaran tak tercatat -
      itu input data keuangan, jadi ikut terkunci saat paket belum aktif.
      Saldo & selisihnya tetap terbaca; yang berhenti hanya koreksinya. */
   const { inputLocked } = useSubscriptionGate()
 
-  /* Keyboard virtual × bottom sheet — pola yang sama dengan sheet transaksi &
+  /* Keyboard virtual × bottom sheet - pola yang sama dengan sheet transaksi &
      BudgetSheet. Modal ini punya satu input nominal yang auto-focus, jadi tanpa
      kandang visual viewport tombol "Koreksi Otomatis" tertinggal di belakang
      keyboard di iOS Safari. */
@@ -54,7 +54,7 @@ export function SyncBalanceModal({
   useSheetBackgroundIsolation(open)
 
   /* Snapshot dompet terakhir: Vaul masih menjalankan animasi tutup setelah
-     parent mengosongkan `wallet` — tanpa snapshot, judul & saldo modal berkedip
+     parent mengosongkan `wallet` - tanpa snapshot, judul & saldo modal berkedip
      kosong di tengah animasi keluar. */
   const [shown, setShown] = useState<WalletAccount | null>(wallet)
   useEffect(() => {
@@ -62,7 +62,7 @@ export function SyncBalanceModal({
   }, [wallet])
 
   /* Reset input tiap kali modal dibuka / dompet berganti, lalu auto-focus
-     nominal — ditunda ~200ms supaya tidak berebut dengan animasi buka Vaul dan
+     nominal - ditunda ~200ms supaya tidak berebut dengan animasi buka Vaul dan
      keyboard native tidak "nabrak" layout di tengah animasi. */
   useEffect(() => {
     if (!open) return
@@ -73,7 +73,7 @@ export function SyncBalanceModal({
 
   const systemBalance = shown?.balance ?? 0
   const entered = Number(digits || '0')
-  /** selisih saldo asli vs saldo sistem — inti dari Smart Sync */
+  /** selisih saldo asli vs saldo sistem - inti dari Smart Sync */
   const diff = entered - systemBalance
   /** 1000000 → "1.000.000" (auto-format Indonesia seketika saat diketik) */
   const display = digits ? entered.toLocaleString('id-ID') : ''
@@ -138,7 +138,7 @@ export function SyncBalanceModal({
                   tulis angkanya di sini.
                 </Drawer.Description>
               </div>
-              {/* badge brand — warnanya mengikuti kartu dompetnya */}
+              {/* badge brand - warnanya mengikuti kartu dompetnya */}
               <span
                 className={cn(
                   'flex size-10 shrink-0 items-center justify-center rounded-full text-cream shadow-sm ring-1 ring-soil/12',
@@ -148,7 +148,7 @@ export function SyncBalanceModal({
                 </span>
             </div>
 
-            {/* saldo sistem — pembanding koreksi */}
+            {/* saldo sistem - pembanding koreksi */}
             <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-sage/40 px-4 py-3 ring-1 ring-inset ring-forest/[0.06]">
               <span className="flex items-center gap-2 text-[12.5px] font-medium text-forest-muted">
                 <span className={cn('size-2 rounded-full', shown?.color ?? 'bg-forest')} />
@@ -159,7 +159,7 @@ export function SyncBalanceModal({
               </span>
             </div>
 
-            {/* input saldo asli — nominal raksasa, keyboard numerik */}
+            {/* input saldo asli - nominal raksasa, keyboard numerik */}
             <label className="mt-3 flex cursor-text items-baseline gap-2 rounded-2xl border-2 border-dashed border-oat px-4 py-4 transition-colors focus-within:border-mint focus-within:bg-mint/[0.07]">
               <span aria-hidden className="shrink-0 text-xl font-medium text-forest-muted">
                 Rp
@@ -184,7 +184,7 @@ export function SyncBalanceModal({
               />
             </label>
 
-            {/* selisih dinamis — merah kalau minus, hijau kalau plus */}
+            {/* selisih dinamis - merah kalau minus, hijau kalau plus */}
             <div className="mt-3.5 flex items-start gap-2.5">
               <span
                 className={cn(

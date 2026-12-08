@@ -1,4 +1,4 @@
-# 59 — Riwayat & Dompet: kalibrasi dari data nyata, hapus semua catatan, dompet hanya dompetnya, sensor tanpa geser
+# 59 - Riwayat & Dompet: kalibrasi dari data nyata, hapus semua catatan, dompet hanya dompetnya, sensor tanpa geser
 
 **Baca dulu:** `docs/handoff/AUDIT-UANG-2026-09.md` (AKAR A & B, §4 aturan hapus, §5, §6) +
 `docs/handoff/CONTEXT-WAJIB.md` §2–§10 (khusus §5.7 privasi).
@@ -25,9 +25,9 @@ DILARANG mengubah `lib/money/ledger.ts` dan rumus `balanceOf`.
   pengeluaran/hutang), **JANGAN tampilkan 72**. Tampilkan varian kalibrasi saja.
 - `insight-cards.tsx:97` ("Kategori terbesar bulan ini: Makanan (45% …)") dan komentar `:28`
   (angka 40% / 22% / 45% "menyusul dari backend") → turunkan dari data user, atau jangan tampilkan
-  angkanya sampai nyata. Ambang `threshold` (`:90`, `:99`) memakai hitungan nyata — perhatikan
+  angkanya sampai nyata. Ambang `threshold` (`:90`, `:99`) memakai hitungan nyata - perhatikan
   `:567` mengirim `contextCount` yang bisa berasal dari mock.
-- AC: buktikan TIGA keadaan — 0 transaksi, 24 transaksi, ≥ 30 transaksi — dan apa yang
+- AC: buktikan TIGA keadaan - 0 transaksi, 24 transaksi, ≥ 30 transaksi - dan apa yang
   tampil/tidak tampil di masing-masing.
 - Test: tambahan di `lib/data/history.test.ts` (≥ 6 kasus: hitung transaksi, ambang 30, skor hanya
   saat data cukup, 0 data → tidak bisa dihitung).
@@ -55,13 +55,13 @@ DILARANG mengubah `lib/money/ledger.ts` dan rumus `balanceOf`.
   baris sesi di-match **by NAME** (`tx.wallet === wallet.name`, baris 173),
   mock by ID (`walletTransactions(wallet.id)`, baris 179),
   transfer masuk via `incomingTransfersFor(snapshot, wallet.id)` (`lib/money/store.ts:1867`).
-- Aturan baru: **semua** baris yang tampil harus punya identitas dompet yang bisa ditelusuri —
+- Aturan baru: **semua** baris yang tampil harus punya identitas dompet yang bisa ditelusuri -
   `row.walletId === wallet.id`, plus `counterWalletId === wallet.id` untuk transfer masuk.
   **DILARANG match by name untuk data apa pun.** Baris lama tanpa `walletId` ditandai apa adanya
   di komentar; jangan dipaksa masuk ke dompet mana pun.
 - Judul periode harus jujur: `WALLET_PERIOD_COPY.title = 'Ringkas 30 Hari'`
   (`lib/data/wallet-detail.ts:226`) sementara jendelanya dihitung MUNDUR DARI CATATAN TERBARU
-  (`:99-104`) — itu sebabnya pernah tampil rentang "27 Sep – 28 Sep" dengan judul "30 Hari".
+  (`:99-104`) - itu sebabnya pernah tampil rentang "27 Sep – 28 Sep" dengan judul "30 Hari".
   Pilih SATU dan sebut alasannya: (a) jendela dipaksa 30 hari mundur dari "hari ini" (hasil paket
   57), atau (b) judulnya ikut jendela nyata.
 - Dompet BARU harus kosong: "Belum ada catatan di dompet ini" + CTA (bukan angka apa pun).
@@ -100,7 +100,7 @@ DILARANG mengubah `lib/money/ledger.ts` dan rumus `balanceOf`.
   `/history`, `/budget`, `/wealth`, sumbu-Y chart, dan toast.
 - AC per tempat: posisi elemen **SEBELUM == SESUDAH** toggle mata. Bukti boleh berupa nilai
   `getBoundingClientRect()` sebelum/sesudah atau perbandingan HTML hasil build (pola laporan 56).
-  Kalau tidak ada browser: tulis bahwa uji visual belum dilakukan — jangan diklaim.
+  Kalau tidak ada browser: tulis bahwa uji visual belum dilakukan - jangan diklaim.
 
 ## 3. Definition of Done paket 59
 

@@ -1,4 +1,4 @@
-# 🗺️ PETA HALAMAN & ALUR (FLOW) — CatetInd
+# 🗺️ PETA HALAMAN & ALUR (FLOW) - CatetInd
 
 > **Tujuan dokumen ini:** memetakan **SEMUA** halaman/route yang benar-benar ada
 > di `app/**`, lalu menyusunnya jadi **alur antar-halaman (A → B → C)** sesuai
@@ -21,7 +21,7 @@
 ## 0. Cara baca dokumen ini
 
 - **§1** = inventaris lengkap semua halaman (dikelompokkan per wilayah app).
-- **§2** = alur utama (Flow 1 … Flow 21) — tiap langkah TAUTAN yang bisa diklik.
+- **§2** = alur utama (Flow 1 … Flow 21) - tiap langkah TAUTAN yang bisa diklik.
 - **§3** = peta navigasi global (sidebar desktop & bottom-nav mobile).
 - **§4** = tabel ringkas "dari halaman mana → bisa ke halaman mana".
 - **§5** = gerbang global (siapa boleh lihat apa).
@@ -48,26 +48,26 @@ di kondisi tertentu · `🔒` butuh sesi/login · `🧩` deviasi sengaja dari in
 Total **38 route halaman** (`page.tsx`) + halaman sistem. Dikelompokkan jadi
 7 wilayah:
 
-### 1A. Publik / Pra-App (tanpa navigasi app — `FOCUS_ROUTES`)
+### 1A. Publik / Pra-App (tanpa navigasi app - `FOCUS_ROUTES`)
 
 | # | Route | File | Komponen | Peran |
 |---|---|---|---|---|
 | 1 | [`/`](https://catetind.com/) | `app/page.tsx` | `landing/*` | **Landing page** pemasaran (root). Hero, Pain Calculator, Wealth Gap, Social Proof, Pricing, FAQ, Sticky CTA. |
-| 2 | ~~`/welcome`~~ | — | — | **DIHAPUS** — 301 ke [`/`](https://catetind.com/) (`next.config.mjs`). Dulu halaman depan editorial gelap; sejak landing baru hidup di `/` ia tidak dipakai satu tautan pun, tetapi tetap terdaftar di sitemap `priority 0.9` sehingga Google mengindeks dua halaman merek sekaligus. |
+| 2 | ~~`/welcome`~~ | - | - | **DIHAPUS** - 301 ke [`/`](https://catetind.com/) (`next.config.mjs`). Dulu halaman depan editorial gelap; sejak landing baru hidup di `/` ia tidak dipakai satu tautan pun, tetapi tetap terdaftar di sitemap `priority 0.9` sehingga Google mengindeks dua halaman merek sekaligus. |
 | 3 | [`/registered`](https://catetind.com/registered) | `app/registered/page.tsx` | (inline server) | **"Terima kasih"** setelah registrasi dari landing. Bawa `?email=` & `?plan=`. CTA lanjut bayar. |
 | 4 | [`/privacy`](https://catetind.com/privacy) | `app/privacy/page.tsx` | `legal-shell.tsx` + `lib/legal/privacy.ts` | Kebijakan Privasi (data = dokumen). |
 | 5 | [`/terms`](https://catetind.com/terms) | `app/terms/page.tsx` | `legal-shell.tsx` + `lib/legal/terms.ts` | Syarat & Ketentuan. |
 | 6 | [`/join/[code]`](https://catetind.com/join/A7K2M9) | `app/join/[code]/page.tsx` | `join-invite-screen.tsx` | **Landing undangan Joint Wallet** (sisi B). Kode 6 karakter. |
-| 7 | [`/r/[code]`](https://catetind.com/r/A7K2M9) ⟲ | `app/r/[code]/page.tsx` | — | **Tautan referral** → redirect ke [`/checkout`](https://catetind.com/checkout)`?kode=<KODE>`. |
+| 7 | [`/r/[code]`](https://catetind.com/r/A7K2M9) ⟲ | `app/r/[code]/page.tsx` | - | **Tautan referral** → redirect ke [`/checkout`](https://catetind.com/checkout)`?kode=<KODE>`. |
 | 8 | [`/share/[id]`](https://catetind.com/share/1) | `app/share/[id]/page.tsx` | `share-preview-screen.tsx` | **Pratinjau kartu share** publik (nol angka rupiah). |
-| 9 | [`/help`](https://catetind.com/help) 🔒 | `app/help/page.tsx` | `help-center-screen.tsx` | Pusat Bantuan **di dalam app** — memakai `ScreenShell` (sidebar + data). Wajib login; tidak pernah ada di `PUBLIC_ROUTES`. |
+| 9 | [`/help`](https://catetind.com/help) 🔒 | `app/help/page.tsx` | `help-center-screen.tsx` | Pusat Bantuan **di dalam app** - memakai `ScreenShell` (sidebar + data). Wajib login; tidak pernah ada di `PUBLIC_ROUTES`. |
 | 9b | [`/bantuan`](https://catetind.com/bantuan) | `app/bantuan/page.tsx` | `landing/lp/help-center.tsx` | Pusat Bantuan **publik** (artikel + kontak, tanpa sidebar app). Tujuan tautan "Emailmu nggak ketemu?" di [`/login`](https://catetind.com/login). |
 
 ### 1B. Auth (pintu masuk)
 
 | # | Route | File | Komponen | Peran |
 |---|---|---|---|---|
-| 10 | [`/login`](https://catetind.com/login) | `app/login/page.tsx` | `login-screen.tsx` | **Masuk** — kode OTP 6 angka (tanpa password). Baca `?next=`. |
+| 10 | [`/login`](https://catetind.com/login) | `app/login/page.tsx` | `login-screen.tsx` | **Masuk** - kode OTP 6 angka (tanpa password). Baca `?next=`. |
 | 11 | [`/login/verify`](https://catetind.com/login/verify) | `app/login/verify/page.tsx` | `verify-email-screen.tsx` | **Cek email / callback** magic link. Baca `?email=`,`?status=`,`?code=`,`?next=`. |
 
 ### 1C. Pre-App (fokus, tanpa sidebar & bottom-nav)
@@ -100,7 +100,7 @@ Total **38 route halaman** (`page.tsx`) + halaman sistem. Dikelompokkan jadi
 | 25 | [`/joint`](https://catetind.com/joint) | `app/joint/page.tsx` | `joint-screen.tsx` | Joint Wallet (buku bersama, split, invite, privat). |
 | 26 | [`/referral`](https://catetind.com/referral) | `app/referral/page.tsx` | `referral-screen.tsx` | Ajak Teman (kode referral + reward). |
 | 27 | [`/install`](https://catetind.com/install) | `app/install/page.tsx` | `install-guide-screen.tsx` | Panduan install PWA per platform. |
-| 28 | [`/insight`](https://catetind.com/insight) ⟲ | `app/insight/page.tsx` | — | **Redirect** lama → `/history` (jaga bookmark). |
+| 28 | [`/insight`](https://catetind.com/insight) ⟲ | `app/insight/page.tsx` | - | **Redirect** lama → `/history` (jaga bookmark). |
 
 ### 1F. Pengaturan (master–detail, semua di bawah `/settings`)
 
@@ -110,15 +110,15 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
 
 | # | Route | File | Panel | Isi |
 |---|---|---|---|---|
-| 29 | [`/settings`](https://catetind.com/settings) | `app/settings/page.tsx` | Daftar menu (mobile) / `ProfileSettingsPanel` (desktop) | **Indeks Pengaturan** — di mobile berisi daftar menu; di desktop panel **Profil & Akun** tampil di kolom kanan. |
-| 29b | [`/settings/profile`](https://catetind.com/settings/profile) | `app/settings/profile/page.tsx` | `ProfileSettingsPanel` | **Profil & Akun** — nama, email, gajian, konteks uang (dibuka dari indeks di mobile). |
-| 30 | [`/settings/billing`](https://catetind.com/settings/billing) | `app/settings/billing/page.tsx` | `BillingSettingsPanel` | **Langganan** — kartu paket, kuota AI, jalur **upgrade**, top-up token. |
-| 32 | [`/settings/categories`](https://catetind.com/settings/categories) | `app/settings/categories/page.tsx` | `settings-panel-preferences.tsx` | **Kategori** — atur/hapus/pulihkan kategori. |
-| 33 | [`/settings/ai`](https://catetind.com/settings/ai) | `app/settings/ai/page.tsx` | `settings-panel-preferences.tsx` | **AI** — auto-kategori & gaya Minca (`lib/ai-prefs.ts`). |
-| 34 | [`/settings/notifications`](https://catetind.com/settings/notifications) | `app/settings/notifications/page.tsx` | `notification-settings.tsx` | **Notifikasi** — Web Push (`use-push-notifications.ts`). |
-| 35 | [`/settings/security`](https://catetind.com/settings/security) | `app/settings/security/page.tsx` | `settings-panel-*` | **Keamanan** — PIN (PBKDF2) + biometrik (WebAuthn) + hapus akun. |
-| 36 | [`/settings/data`](https://catetind.com/settings/data) | `app/settings/data/page.tsx` | `DataExportSettingsPanel` | **Export Data** — unduh semua data user (JSON). |
-| 37 | [`/settings/logout`](https://catetind.com/settings/logout) | `app/settings/logout/page.tsx` | `LogoutSettingsPanel` | **Keluar** — akhiri sesi (redirect ke `/login`). |
+| 29 | [`/settings`](https://catetind.com/settings) | `app/settings/page.tsx` | Daftar menu (mobile) / `ProfileSettingsPanel` (desktop) | **Indeks Pengaturan** - di mobile berisi daftar menu; di desktop panel **Profil & Akun** tampil di kolom kanan. |
+| 29b | [`/settings/profile`](https://catetind.com/settings/profile) | `app/settings/profile/page.tsx` | `ProfileSettingsPanel` | **Profil & Akun** - nama, email, gajian, konteks uang (dibuka dari indeks di mobile). |
+| 30 | [`/settings/billing`](https://catetind.com/settings/billing) | `app/settings/billing/page.tsx` | `BillingSettingsPanel` | **Langganan** - kartu paket, kuota AI, jalur **upgrade**, top-up token. |
+| 32 | [`/settings/categories`](https://catetind.com/settings/categories) | `app/settings/categories/page.tsx` | `settings-panel-preferences.tsx` | **Kategori** - atur/hapus/pulihkan kategori. |
+| 33 | [`/settings/ai`](https://catetind.com/settings/ai) | `app/settings/ai/page.tsx` | `settings-panel-preferences.tsx` | **AI** - auto-kategori & gaya Minca (`lib/ai-prefs.ts`). |
+| 34 | [`/settings/notifications`](https://catetind.com/settings/notifications) | `app/settings/notifications/page.tsx` | `notification-settings.tsx` | **Notifikasi** - Web Push (`use-push-notifications.ts`). |
+| 35 | [`/settings/security`](https://catetind.com/settings/security) | `app/settings/security/page.tsx` | `settings-panel-*` | **Keamanan** - PIN (PBKDF2) + biometrik (WebAuthn) + hapus akun. |
+| 36 | [`/settings/data`](https://catetind.com/settings/data) | `app/settings/data/page.tsx` | `DataExportSettingsPanel` | **Export Data** - unduh semua data user (JSON). |
+| 37 | [`/settings/logout`](https://catetind.com/settings/logout) | `app/settings/logout/page.tsx` | `LogoutSettingsPanel` | **Keluar** - akhiri sesi (redirect ke `/login`). |
 
 ### 1G. Halaman sistem internal
 
@@ -130,7 +130,7 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
 
 | File | Peran |
 |---|---|
-| `app/not-found.tsx` | **404** — URL tak dikenal (status HTTP 404) → `not-found-screen`. |
+| `app/not-found.tsx` | **404** - URL tak dikenal (status HTTP 404) → `not-found-screen`. |
 | `app/error.tsx` | Error boundary **akar** (menangkap `/app` dst.) → `segment-error-screen`. |
 | `app/app/error.tsx`, `app/budget/error.tsx`, `app/history/error.tsx`, `app/joint/error.tsx`, `app/wallet/error.tsx`, `app/wealth/error.tsx` | Error boundary **per segmen**. |
 | `app/settings/layout.tsx` | Layout bersama semua `/settings/*` (sidebar tetap). |
@@ -138,7 +138,7 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
 | [`robots.txt`](https://catetind.com/robots.txt), [`sitemap.xml`](https://catetind.com/sitemap.xml), `app/manifest.ts` | SEO & PWA manifest. |
 | `app/share/[id]/opengraph-image.tsx`, `app/share/[id]/twitter-image.tsx` | Gambar kartu share 1200×630 (`next/og`). |
 
-### 1I. Endpoint API (`app/api/**`) — pendukung halaman, bukan halaman
+### 1I. Endpoint API (`app/api/**`) - pendukung halaman, bukan halaman
 
 | Endpoint | Method | Dipakai oleh |
 |---|---|---|
@@ -159,11 +159,11 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
 
 ## 2. ALUR ANTAR-HALAMAN (A → B → C)
 
-### FLOW 1 — Pengunjung baru → daftar → bayar → onboarding → dashboard
+### FLOW 1 - Pengunjung baru → daftar → bayar → onboarding → dashboard
 *(alur terpanjang & paling penting)*
 
 1. [`/`](https://catetind.com/) **Landing** → klik CTA "Daftar / Coba gratis / pilih paket"
-   - → [`/checkout`](https://catetind.com/checkout) — pilih paket + isi email & nama (RegistrationSheet)
+   - → [`/checkout`](https://catetind.com/checkout) - pilih paket + isi email & nama (RegistrationSheet)
      - ⌛ sudah punya akun? → [`/login`](https://catetind.com/login)`?next=/checkout?plan=…&kode=…`
      - "Buat akun" → [`/registered`](https://catetind.com/registered)`?email=…&plan=…` *(layar "Terima kasih")*
        - ⌛ butuh verifikasi email → [`/login/verify`](https://catetind.com/login/verify)`?email=…&next=/checkout/bayar?plan=…`
@@ -185,10 +185,10 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
 | [`/checkout/selesai`](https://catetind.com/checkout/selesai) | [`/checkout`](https://catetind.com/checkout) | pembayaran belum tercatat | tombol `homeCta`. |
 | [`/app/onboarding`](https://catetind.com/app/onboarding) | [`/app`](https://catetind.com/app) | selesai 3 langkah | `router.replace(POST_ONBOARDING_ROUTE)`. |
 
-### FLOW 2 — Masuk untuk user yang sudah punya akun
+### FLOW 2 - Masuk untuk user yang sudah punya akun
 
 1. Dari [`/`](https://catetind.com/) / halaman mana pun yang butuh sesi
-   - → [`/login`](https://catetind.com/login) — ketik email → kirim kode 6 angka
+   - → [`/login`](https://catetind.com/login) - ketik email → kirim kode 6 angka
      - → [`/login/verify`](https://catetind.com/login/verify)`?email=…&next=…` *(opsi magic link dari inbox)*
        - `resolveAuthLanding(next)`:
          - ⌛ ada `?next=` aman → halaman tujuan (mis. [`/checkout/bayar`](https://catetind.com/checkout/bayar)`?plan=…`)
@@ -198,10 +198,10 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
 - Pintu lain ke [`/login`](https://catetind.com/login): navbar landing, navbar situs, layar kunci (lupa PIN), [`/settings/notifications`](https://catetind.com/settings/notifications).
 - Setelah keluar ([`/settings/logout`](https://catetind.com/settings/logout) → `signOut`) → [`/login`](https://catetind.com/login).
 
-### FLOW 3 — Checkout & pembayaran (detail)
+### FLOW 3 - Checkout & pembayaran (detail)
 
 1. [`/checkout`](https://catetind.com/checkout)
-   - pilih kartu paket (`PLANS`: catet-aja / waras / sultan — "sekali bayar")
+   - pilih kartu paket (`PLANS`: catet-aja / waras / sultan - "sekali bayar")
    - isi RegistrationSheet (email + nama) → akun dibuat
    - ⌛ (opsional) kode teman `?kode=XXXXXX` → diskon 10%
    - "Lanjut bayar"
@@ -218,7 +218,7 @@ section. Daftar menunya satu sumber: `SETTINGS_MENU` di `settings-shell.tsx`.
 Nominal = **selisih** dari `priceFor()`. Pintu masuk:
 [`/settings/billing`](https://catetind.com/settings/billing) + `upgrade-modal`.
 
-### FLOW 4 — Onboarding 3 langkah (pre-app)
+### FLOW 4 - Onboarding 3 langkah (pre-app)
 
 [`/app/onboarding`](https://catetind.com/app/onboarding)
 
@@ -230,9 +230,9 @@ Nominal = **selisih** dari `priceFor()`. Pintu masuk:
 
 Guard keluar (`EXIT_WARNING`) aktif selama belum selesai (beforeunload + popstate).
 
-### FLOW 5 — Alur harian di dalam app (Dashboard sebagai pusat)
+### FLOW 5 - Alur harian di dalam app (Dashboard sebagai pusat)
 
-[`/app`](https://catetind.com/app) — Dashboard / Home
+[`/app`](https://catetind.com/app) - Dashboard / Home
 
 - header cari transaksi → [`/history`](https://catetind.com/history)`?q=…`
 - kartu saldo (BalanceRing) → [`/joint`](https://catetind.com/joint) · [`/history`](https://catetind.com/history)
@@ -241,7 +241,7 @@ Guard keluar (`EXIT_WARNING`) aktif selama belum selesai (beforeunload + popstat
 - FAB input transaksi → sheet catat (data tersimpan di ledger)
 - bottom-nav / sidebar → seluruh halaman app (lihat §3)
 
-### FLOW 6 — Catat transaksi (3 cara)
+### FLOW 6 - Catat transaksi (3 cara)
 
 Dari [`/app`](https://catetind.com/app) (atau halaman app mana pun lewat FAB bottom-nav)
 
@@ -251,7 +251,7 @@ Dari [`/app`](https://catetind.com/app) (atau halaman app mana pun lewat FAB bot
   - ↓ konfirmasi → catatan masuk ledger → tampil di [`/app`](https://catetind.com/app) (5 terakhir) & [`/history`](https://catetind.com/history)
   - (butuh dompet baru? ada tautan pintas ke [`/wallet`](https://catetind.com/wallet))
 
-### FLOW 7 — Dompet & pindah dana
+### FLOW 7 - Dompet & pindah dana
 
 [`/app`](https://catetind.com/app) → [`/wallet`](https://catetind.com/wallet) *(daftar dompet + total saldo)*
 
@@ -261,7 +261,7 @@ Dari [`/app`](https://catetind.com/app) (atau halaman app mana pun lewat FAB bot
 - menu kartu → "Pindah Dana" → `TransferFlow` (sheet)
 - menu kartu → "Hapus dompet" → ConfirmDialog + Undo
 
-### FLOW 8 — Budget & celengan (sinking fund)
+### FLOW 8 - Budget & celengan (sinking fund)
 
 [`/app`](https://catetind.com/app) → [`/budget`](https://catetind.com/budget) *(Zona A: jatah harian · Zona B: celengan)*
 
@@ -274,30 +274,30 @@ Dari [`/app`](https://catetind.com/app) (atau halaman app mana pun lewat FAB bot
   - ⌛ id tidak dikenal → empty state ramah (bukan 404 mentah)
 - dari toast MonthlyReviewModal "atur target" → [`/budget`](https://catetind.com/budget)
 
-### FLOW 9 — Tagihan rutin
+### FLOW 9 - Tagihan rutin
 
 [`/app`](https://catetind.com/app) → [`/bills`](https://catetind.com/bills) *(daftar tagihan + pengingat jatuh tempo)*
 
 - "+ Tambah" → AddBillSheet → tetap di [`/bills`](https://catetind.com/bills)
 - tandai lunas → tombol aksi / geser → "Batal lunas" (undo)
 
-### FLOW 10 — Kalender cashflow
+### FLOW 10 - Kalender cashflow
 
 [`/app`](https://catetind.com/app) → [`/calendar`](https://catetind.com/calendar) *(grid bulan + inspector hari)*
 
 - tap tanggal → CashflowInspector (detail arus uang hari itu)
 - ⌛ tambah catatan kalender → AddCalendarNoteSheet → tetap di [`/calendar`](https://catetind.com/calendar)
 
-### FLOW 11 — Kekayaan & Hutang
+### FLOW 11 - Kekayaan & Hutang
 
 [`/app`](https://catetind.com/app) → [`/wealth`](https://catetind.com/wealth) *(Aset vs Hutang · Net Worth)*
 
 - Tab Investasi → AddInvestmentSheet (beli/jual, RDN)
-- Tab Properti → teaser "Segera" 🧩 (PRD A12 — di luar V1, bukan utang)
+- Tab Properti → teaser "Segera" 🧩 (PRD A12 - di luar V1, bukan utang)
 - Tab Hutang → AddDebtSheet (simple / platform berbunga)
   - → "Snowball" / DTI badge → angka ikut memotong jatah harian di [`/app`](https://catetind.com/app) & [`/budget`](https://catetind.com/budget)
 
-### FLOW 12 — Joint Wallet + undangan pasangan (Key Flow #2)
+### FLOW 12 - Joint Wallet + undangan pasangan (Key Flow #2)
 
 [`/app`](https://catetind.com/app) → [`/joint`](https://catetind.com/joint) *(buku bersama, timbangan settlement, timeline)*
 
@@ -322,19 +322,19 @@ Dari [`/app`](https://catetind.com/app) (atau halaman app mana pun lewat FAB bot
 Pintu lain ke [`/join/[code]`](https://catetind.com/join/A7K2M9):
 [`/settings`](https://catetind.com/settings) (kartu "Ajak Pasangan").
 
-### FLOW 13 — Share Report (privacy-safe) & pratinjau publik
+### FLOW 13 - Share Report (privacy-safe) & pratinjau publik
 
 [`/app`](https://catetind.com/app) atau [`/history`](https://catetind.com/history)
 
 - panel rekap (WeeklyRecapModal / ShareProgressPanel) → "Share Report"
-  - → kartu share (slide 1/2/4 — NOL angka rupiah)
+  - → kartu share (slide 1/2/4 - NOL angka rupiah)
     - Web Share files → dibagikan ke aplikasi lain
     - fallback unduh → [`/api/share/[id]/image`](https://catetind.com/api/share/1/image) (Story 1080×1920)
     - tautan publik → [`/share/[id]`](https://catetind.com/share/1)
       - ⌛ kartu dikenal → SharePreviewScreen
       - ⌛ id tak dikenal → empty state hangat (bukan 404)
 
-### FLOW 14 — Referral "Ajak Teman" (dua sisi)
+### FLOW 14 - Referral "Ajak Teman" (dua sisi)
 
 [`/app`](https://catetind.com/app) → [`/referral`](https://catetind.com/referral) *(kode unik + riwayat + reward)*
 
@@ -345,7 +345,7 @@ Pintu lain ke [`/join/[code]`](https://catetind.com/join/A7K2M9):
 - `POST` [`/api/referral/validate`](https://catetind.com/api/referral/validate) (validasi kode → DB)
 - setelah webhook pembayaran sukses → reward otomatis (idempoten per `order_id`)
 
-### FLOW 15 — Pengaturan (master–detail)
+### FLOW 15 - Pengaturan (master–detail)
 
 Semua di bawah satu layout, sidebar **tidak pernah hilang**:
 
@@ -361,13 +361,13 @@ Semua di bawah satu layout, sidebar **tidak pernah hilang**:
 Mobile: [`/settings`](https://catetind.com/settings) hanya daftar menu; memilih menu
 membuka sub-section + tombol "‹ Pengaturan" untuk kembali.
 
-### FLOW 16 — Keluar (logout)
+### FLOW 16 - Keluar (logout)
 
 [`/settings`](https://catetind.com/settings) (paling bawah: tombol "Keluar" bergaya plum) · atau [`/settings/logout`](https://catetind.com/settings/logout) langsung
 
 - → LogoutSettingsPanel → konfirmasi → `signOut()` → [`/login`](https://catetind.com/login)
 
-### FLOW 17 — Kunci app (PIN/biometrik)
+### FLOW 17 - Kunci app (PIN/biometrik)
 
 [`/settings/security`](https://catetind.com/settings/security) → aktifkan PIN
 
@@ -375,7 +375,7 @@ membuka sub-section + tombol "‹ Pengaturan" untuk kembali.
   - ⌛ buka dengan PIN / biometrik → isi app muncul
   - ⌛ "lupa PIN" → [`/login`](https://catetind.com/login) (ganti akun)
 
-### FLOW 18 — Offline & antrean transaksi
+### FLOW 18 - Offline & antrean transaksi
 
 Kapan pun koneksi putus (halaman app mana pun)
 
@@ -384,23 +384,23 @@ Kapan pun koneksi putus (halaman app mana pun)
   - ⌛ sukses → hilang penanda (✓)
   - ⌛ `FAILED_PERMANENT` → (🔴) + tombol retry manual di daftar transaksi ([`/history`](https://catetind.com/history))
 
-### FLOW 19 — Push notification
+### FLOW 19 - Push notification
 
 [`/app/onboarding`](https://catetind.com/app/onboarding) Step 3 · [`/settings/notifications`](https://catetind.com/settings/notifications)
 
 - → izin Web Push → `POST` [`/api/push/subscribe`](https://catetind.com/api/push/subscribe)
 - pengingat harian / tagihan / rekap dikirim lewat `POST` [`/api/push/send`](https://catetind.com/api/push/send)
 
-### FLOW 20 — Bantuan & Panduan Install
+### FLOW 20 - Bantuan & Panduan Install
 
 - (publik) navbar situs / footer / kaki [`/login`](https://catetind.com/login) "Emailmu nggak ketemu?" → [`/bantuan`](https://catetind.com/bantuan) *(tanpa sidebar app; aman dibuka sebelum login)*
 - (app) sidebar "Pusat Bantuan" → [`/help`](https://catetind.com/help) 🔒 *(memakai `ScreenShell`; hanya untuk user yang sudah masuk)*
 - (app) sidebar "Panduan Install" → [`/install`](https://catetind.com/install) → QR + langkah per platform (iOS Safari / Android Chrome / Desktop)
 
-### FLOW 21 — Halaman legal & 404 / error
+### FLOW 21 - Halaman legal & 404 / error
 
 - [`/login`](https://catetind.com/login), footer landing, [`/registered`](https://catetind.com/registered)
-  - → [`/privacy`](https://catetind.com/privacy) *(Kebijakan Privasi — logo = pintu ke [`/`](https://catetind.com/))*
+  - → [`/privacy`](https://catetind.com/privacy) *(Kebijakan Privasi - logo = pintu ke [`/`](https://catetind.com/))*
   - → [`/terms`](https://catetind.com/terms) *(Syarat & Ketentuan)*
 - URL apa pun yang tidak dikenal → `app/not-found.tsx` (HTTP **404**)
 - error render di [`/app`](https://catetind.com/app), [`/wallet`](https://catetind.com/wallet), [`/budget`](https://catetind.com/budget), [`/history`](https://catetind.com/history), [`/joint`](https://catetind.com/joint), [`/wealth`](https://catetind.com/wealth) → `error.tsx` per segmen (tombol reset)
@@ -413,7 +413,7 @@ Kapan pun koneksi putus (halaman app mana pun)
 Satu sumber kebenaran: `lib/navigation.ts` (`NAV_GROUPS`). Keduanya membaca
 daftar yang sama supaya hierarki desktop & mobile tidak pernah beda.
 
-**Sidebar desktop — 5 grup:**
+**Sidebar desktop - 5 grup:**
 
 | Grup | Item |
 |---|---|
@@ -428,7 +428,7 @@ daftar yang sama supaya hierarki desktop & mobile tidak pernah beda.
 FAB (input transaksi / pindah dana) · menu "Lainnya" (laci berisi semua grup
 kecuali Menu Utama = `MOBILE_MENU_GROUPS`).
 
-**Navigasi non-app** — semua halaman publik/pre-app memakai `LandingNavbarLp`
+**Navigasi non-app** - semua halaman publik/pre-app memakai `LandingNavbarLp`
 (`components/landing/lp/navbar.tsx`): logo → [`/`](https://catetind.com/),
 "Cara Kerja" / "Harga" / "FAQ" (anchor landing; di halaman non-landing
 diarahkan ke `/#…` lewat prop `basePath`), "Masuk" →
@@ -498,7 +498,7 @@ Gerbang hidup di root layout / middleware, bukan di tiap halaman:
 |---|---|---|
 | **Sesi** | `middleware.ts` + `lib/public-routes.ts` | Halaman app (di luar `PUBLIC_ROUTES`) tanpa sesi Supabase yang **diverifikasi** (`supabase.auth.getUser()`, bukan cuma cookie) → `⟲` [`/login`](https://catetind.com/login)`?next=<tujuan>`. **Tidak ada jalan pintas demo/env**: `NEXT_PUBLIC_DEMO=1` dan Supabase kosong tetap ditolak. `/help` & `/install` termasuk halaman app; `/bantuan` & `/contact` publik. |
 | **Langganan** | `SubscriptionGateProvider` | Mengunci input transaksi bagi user tanpa paket; dilewati di `PUBLIC_ROUTES`. |
-| **Akses halaman per paket** | `PAGE_ACCESS` (`lib/subscription/page-access.ts`) + `ScreenShell` + `UpgradeGateProvider` | Catet Aja: `/joint` & `/settings/ai` 🔒 (butuh Waras); halaman terkunci tidak dirender — klik menu/URL langsung memunculkan popup upgrade. Waras & Sultan: semua halaman app. Rincian & matriks: [`docs/AKSES-HALAMAN-PER-PAKET.md`](./AKSES-HALAMAN-PER-PAKET.md). |
+| **Akses halaman per paket** | `PAGE_ACCESS` (`lib/subscription/page-access.ts`) + `ScreenShell` + `UpgradeGateProvider` | Catet Aja: `/joint` & `/settings/ai` 🔒 (butuh Waras); halaman terkunci tidak dirender - klik menu/URL langsung memunculkan popup upgrade. Waras & Sultan: semua halaman app. Rincian & matriks: [`docs/AKSES-HALAMAN-PER-PAKET.md`](./AKSES-HALAMAN-PER-PAKET.md). |
 | **Kunci perangkat (PIN)** | `AppLockProvider` | PIN aktif & belum dibuka → `AppLockScreen` menggantikan seluruh isi app. Dilewati di halaman publik. |
 | **Toggle nominal (mata)** | `lib/shows-amounts.ts` | Tombol sensor hanya di `AMOUNT_ROUTES`: [app](https://catetind.com/app), [wallet](https://catetind.com/wallet), [history](https://catetind.com/history), [budget](https://catetind.com/budget), [bills](https://catetind.com/bills), [calendar](https://catetind.com/calendar), [wealth](https://catetind.com/wealth), [joint](https://catetind.com/joint). |
 | **Seed demo** | `DemoSeedGate` + `lib/demo.ts` | Data contoh hanya saat `NEXT_PUBLIC_DEMO=1`; produksi = kosong jujur. |
@@ -513,7 +513,7 @@ Gerbang hidup di root layout / middleware, bukan di tiap halaman:
 [`/app/onboarding`](https://catetind.com/app/onboarding).
 
 > `/welcome` **masih terdaftar** di `PUBLIC_ROUTES` walau halamannya sudah
-> dihapus — disengaja: kalau redirect 301 di `next.config.mjs` suatu hari
+> dihapus - disengaja: kalau redirect 301 di `next.config.mjs` suatu hari
 > hilang, pengunjung lama tidak jatuh ke `307 /login?next=/welcome`.
 
 ---
@@ -527,7 +527,7 @@ Gerbang hidup di root layout / middleware, bukan di tiap halaman:
   Halaman app lain tanpa prefix: [wallet](https://catetind.com/wallet),
   [history](https://catetind.com/history), [budget](https://catetind.com/budget),
   [settings](https://catetind.com/settings), dst.
-- **Profil & Akun** tidak di `/settings/profile` — digabung sebagai section
+- **Profil & Akun** tidak di `/settings/profile` - digabung sebagai section
   default di [settings](https://catetind.com/settings).
 - **Sebagian/mock:** generator gambar share sekarang **nyata** (`next/og`);
   tab **Properti** di [wealth](https://catetind.com/wealth) tetap **teaser**

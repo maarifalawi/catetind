@@ -6,7 +6,7 @@ import {
   readCallerOnboarding,
 } from '@/lib/subscription/onboarding'
 
-/* ── GET/POST /api/onboarding — STATUS & PENYIMPANAN ONBOARDING ──────────────
+/* ── GET/POST /api/onboarding - STATUS & PENYIMPANAN ONBOARDING ──────────────
    GET  → dipakai `OnboardingGate` untuk memutuskan apakah user baru harus
           diarahkan ke `/app/onboarding`.
    POST → dipanggil SETELAH flow onboarding selesai. Hasilnya disimpan di

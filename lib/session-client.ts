@@ -5,7 +5,7 @@ import { buildVerifyHref } from './data/auth'
 import { releaseAccount } from './account-scope'
 
 /* ── SESI DARI SISI CLIENT (paket 45: SUPABASE AUTH, BUKAN MOCK) ─────────────
-   Versi paket 39 meminta cookie ke `POST /api/session` — endpoint demo yang
+   Versi paket 39 meminta cookie ke `POST /api/session` - endpoint demo yang
    menulis cookie tanpa tanda tangan. Sejak paket 45 sesinya milik Supabase:
 
      · masuk  → `signInWithOtp` mengirim tautan/kode ke email;
@@ -13,7 +13,7 @@ import { releaseAccount } from './account-scope'
      · keluar → `DELETE /api/session` (server yang mencabut token + hapus cookie).
 
    Pengecualian tunggal: akun pemilik (env `OWNER_TEST_EMAIL` / `OWNER_TEST_OTP`
-   di server) masuk dengan kode tetap lewat `POST /api/auth/owner` — tidak ada
+   di server) masuk dengan kode tetap lewat `POST /api/auth/owner` - tidak ada
    email, sesi dibuat server. Klien tidak pernah tahu email/kodenya; ia hanya
    BERTANYA ke route itu (lihat `ownerFastLoginAvailable`).
 
@@ -35,12 +35,12 @@ export interface SessionUserView {
   email: string
   name: string
   /**
-   * Foto profil (data URL ≤ 20 KB) dari `profiles.avatar_url` — TIDAK PERNAH
+   * Foto profil (data URL ≤ 20 KB) dari `profiles.avatar_url` - TIDAK PERNAH
    * dari cookie sesi: cookie dibatasi 4096 byte (lihat `app/api/profile`).
    */
   avatarUrl?: string | null
   /**
-   * true = akun pemilik/admin. Hanya BOOLEAN yang dikirim server — daftar
+   * true = akun pemilik/admin. Hanya BOOLEAN yang dikirim server - daftar
    * emailnya tetap di `lib/admin/access.ts`. Dipakai menampilkan tautan
    * Dashboard Admin; BUKAN dasar izin (halaman & API memeriksa ulang).
    */
@@ -48,7 +48,7 @@ export interface SessionUserView {
 }
 
 /**
- * Alamat tujuan tautan masuk — halaman /login/verify yang sudah ada. `next`
+ * Alamat tujuan tautan masuk - halaman /login/verify yang sudah ada. `next`
  * opsional: diteruskan supaya user yang membuka TAUTAN dari emailnya mendarat
  * di halaman yang dituju (mis. `/checkout/bayar?…`), bukan Dashboard.
  */
@@ -62,7 +62,7 @@ export function loginRedirectUrl(email: string, next?: string | null): string {
  *
  * Klien sengaja TIDAK menyimpan email/kode pemilik (nilainya hanya di env
  * server, bukan `NEXT_PUBLIC_*`). Kalau route belum dikonfigurasi, dimatikan,
- * atau tidak terjangkau, jawabannya `false` — login OTP biasa berjalan normal.
+ * atau tidak terjangkau, jawabannya `false` - login OTP biasa berjalan normal.
  */
 async function ownerFastLoginAvailable(email: string): Promise<boolean> {
   try {
@@ -84,7 +84,7 @@ async function ownerFastLoginAvailable(email: string): Promise<boolean> {
  * mendaftarkan user hanya dengan email (zero password, PRD 5933).
  *
  * Konfirmasi email WAJIB di project ini (`mailer_autoconfirm: false`), jadi user
- * baru harus membuka inbox dulu — layar /login/verify yang menjelaskan langkahnya.
+ * baru harus membuka inbox dulu - layar /login/verify yang menjelaskan langkahnya.
  */
 export async function sendLoginLink(email: string, next?: string | null): Promise<AuthResult> {
   /* Jalur kode tetap pemilik: TIDAK ada email yang dikirim. Supaya permintaan
@@ -170,7 +170,7 @@ export async function verifyEmailOtp(
 
 /**
  * Tukar `?code=` dari tautan email jadi sesi (PKCE). Dipanggil halaman
- * /login/verify — jalur pertama yang selesai oleh user yang membuka email di
+ * /login/verify - jalur pertama yang selesai oleh user yang membuka email di
  * browser yang sama.
  */
 export async function completeMagicLink(code: string): Promise<AuthResult> {
@@ -193,7 +193,7 @@ export async function endSession(ownerHint: string | null = null): Promise<boole
        `releaseAccount()` memarkir seluruh penyimpanan browser milik akun ini
        (`catet-#<userId>`) dan mengosongkan penanda sesi tab, sehingga akun
        berikutnya yang masuk di browser yang sama tidak mewarisi apa pun.
-       Dikerjakan di sini — bukan hanya di panel Keluar — supaya SEMUA jalur
+       Dikerjakan di sini - bukan hanya di panel Keluar - supaya SEMUA jalur
        keluar (panel, kunci aplikasi, penghapusan akun) memakai aturan yang
        sama. Kalau server menolak, penyimpanan TIDAK disentuh: user masih
        masuk, jadi datanya harus tetap di tempatnya. */
@@ -205,12 +205,12 @@ export async function endSession(ownerHint: string | null = null): Promise<boole
 }
 
 /**
- * Pindah halaman SETELAH sesi jadi — RELOAD PENUH, bukan `router.push`.
+ * Pindah halaman SETELAH sesi jadi - RELOAD PENUH, bukan `router.push`.
  *
  * Kenapa bukan navigasi client: store uang (dan seluruh store domain lain)
  * hidup di memory modul dan hanya dihidrasi SEKALI per dokumen
  * (`hydrateMoneyStore()`). Dengan `router.push`, tab yang tadinya berisi sesi
- * lain / data lokal tetap memakai state lama sampai user menekan refresh —
+ * lain / data lokal tetap memakai state lama sampai user menekan refresh -
  * persis gejala "setelah login tampilannya beda, setelah refresh baru benar".
  * `assign` memastikan semua modul lahir kosong dan membaca sesi yang baru.
  *
@@ -225,14 +225,14 @@ export function navigateAfterSignIn(path: string): void {
 /**
  * Siapa yang sedang masuk? Dibaca lewat `/api/session` (bukan
  * `supabase.auth.getSession()` di klien) supaya jawabannya SAMA dengan yang
- * dipakai route server — satu sumber kebenaran identitas, seperti sebelum paket
+ * dipakai route server - satu sumber kebenaran identitas, seperti sebelum paket
  * 45; yang berubah cuma isinya (sekarang token Supabase yang sah).
  */
 /* ── GANTI NAMA TAMPILAN (perbaikan: nama benar-benar tersimpan) ──────────────
    Sebelum ini tombol "Simpan Perubahan" di Pengaturan → Profil & Akun hanya
    menutup penanda `dirty` lalu menampilkan toast sukses. Tidak ada satu pun
    tulisan yang keluar dari perangkat, jadi sapaan Dashboard & identitas di
-   sidebar tetap memakai nama lama selamanya — persis keluhan "di pengaturan
+   sidebar tetap memakai nama lama selamanya - persis keluhan "di pengaturan
    bilang berhasil, tapi nyatanya nggak berubah".
 
    Sekarang namanya disimpan di DUA tempat, dan dua-duanya memang dipakai:
@@ -243,12 +243,12 @@ export function navigateAfterSignIn(path: string): void {
 
    `profiles` diperlakukan best-effort: kalau barisnya tidak bisa diperbarui,
    hasilnya tetap `ok` TAPI `profileSynced: false` supaya UI bisa mengatakan apa
-   yang belum ikut berubah — bukan mengaku semuanya beres. */
+   yang belum ikut berubah - bukan mengaku semuanya beres. */
 
-/** panjang maksimum nama tampilan — cukup untuk nama lengkap, tidak untuk paragraf */
+/** panjang maksimum nama tampilan - cukup untuk nama lengkap, tidak untuk paragraf */
 export const DISPLAY_NAME_MAX = 40
 
-/** copy panel nama — satu sumber untuk validasi & pesan yang dilihat user */
+/** copy panel nama - satu sumber untuk validasi & pesan yang dilihat user */
 export const DISPLAY_NAME_COPY = {
   empty: 'Nama nggak boleh kosong ya.',
   tooLong: `Nama maksimal ${DISPLAY_NAME_MAX} karakter.`,
@@ -278,7 +278,7 @@ export async function updateDisplayName(raw: string): Promise<DisplayNameResult>
   if (name.length > DISPLAY_NAME_MAX) return { ok: false, error: DISPLAY_NAME_COPY.tooLong }
   if (typeof window === 'undefined') return { ok: false, error: DISPLAY_NAME_COPY.noBackend }
 
-  /* JALUR 1 — klien browser (token user, RLS yang menjaga). */
+  /* JALUR 1 - klien browser (token user, RLS yang menjaga). */
   const client = browserSupabase()
   if (client) {
     try {
@@ -307,7 +307,7 @@ export async function updateDisplayName(raw: string): Promise<DisplayNameResult>
     }
   }
 
-  /* JALUR 2 — server dengan cookie sesi. Ini yang membuat user yang BISA
+  /* JALUR 2 - server dengan cookie sesi. Ini yang membuat user yang BISA
      membuka app (middleware menerimanya) tidak pernah gagal mengganti nama
      hanya karena klien Supabase di browser tidak punya sesi. */
   return saveNameViaServer(name)
@@ -396,12 +396,12 @@ export async function fetchSessionUser(): Promise<SessionUserView | null> {
    Langkah 1 checkout dulu cuma mengumpulkan email + nama lalu lanjut ke
    "pembayaran" mock. Sekarang ia benar-benar MENDAFTARKAN akun:
 
-     1. validasi kode teman di BACKEND (kalau ada) — integritas referral; kode
+     1. validasi kode teman di BACKEND (kalau ada) - integritas referral; kode
         yang tidak ada di database MENOLAK proses sebelum akun difinalkan;
      2. `signInWithOtp` + `shouldCreateUser` = pendaftaran tanpa password,
         persis kanon PRD 5933 (satu email, nol password). Nama panggilan ikut
         sebagai metadata user supaya trigger profil memakainya;
-     3. LIFECYCLE HANDOFF — kalau Supabase mengembalikan `session` (auto-confirm
+     3. LIFECYCLE HANDOFF - kalau Supabase mengembalikan `session` (auto-confirm
         ON) → `dashboard`; kalau verifikasi email wajib (produksi:
         `mailer_autoconfirm: false`) → `verify`, dan UI merender langkah "buka
         emailmu" yang jelas.
@@ -462,7 +462,7 @@ export async function registerAccount({
   const trimmedEmail = email.trim()
   const trimmedNickname = nickname.trim()
 
-  /* 1 — integritas referral DULU: menolak lebih awal berarti tidak ada akun
+  /* 1 - integritas referral DULU: menolak lebih awal berarti tidak ada akun
      setengah jadi yang menunggu dibersihkan. */
   const code = referralCode?.trim()
   if (code) {
@@ -470,7 +470,7 @@ export async function registerAccount({
     if (!check.ok) return { ok: false, error: check.error }
   }
 
-  /* 2 — buat akun (passwordless) + simpan nama panggilan di metadata user */
+  /* 2 - buat akun (passwordless) + simpan nama panggilan di metadata user */
   try {
     const { data, error } = await client.auth.signInWithOtp({
       email: trimmedEmail,
@@ -481,7 +481,7 @@ export async function registerAccount({
       },
     })
     if (error) return { ok: false, error: error.message }
-    /* 3 — handoff: sesi ada = auto-login; tidak ada = wajib cek email dulu */
+    /* 3 - handoff: sesi ada = auto-login; tidak ada = wajib cek email dulu */
     return { ok: true, next: data.session ? 'dashboard' : 'verify' }
   } catch {
     return { ok: false, error: NETWORK_ERROR }

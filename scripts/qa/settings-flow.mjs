@@ -1,5 +1,5 @@
 /**
- * scripts/qa/settings-flow.mjs — P5.3 · Pengaturan (qa:settings).
+ * scripts/qa/settings-flow.mjs - P5.3 · Pengaturan (qa:settings).
  *
  *   · Ubah nama (auth metadata + tabel `profiles`).
  *   · Upload avatar ≤ 20 KB; total cookie sesi < 4096 B.
@@ -226,6 +226,6 @@ log(`\nRingkasan settings-flow: ${results.length - failed.length}/${results.leng
 fs.writeFileSync('qa-settings-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }

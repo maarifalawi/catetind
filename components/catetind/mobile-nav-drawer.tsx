@@ -24,7 +24,7 @@ import { TransactionWebModal } from '@/components/dashboard/transaction-web-moda
 
    Kenapa lewat provider, bukan state di satu komponen: tombolnya hidup di dalam
    header Dashboard (anak dari `ScreenShell`), sementara overlay drawer-nya harus
-   menutupi SELURUH layar — jadi ia di-render oleh `ScreenShell` sendiri. Satu
+   menutupi SELURUH layar - jadi ia di-render oleh `ScreenShell` sendiri. Satu
    nilai `open` di provider ini yang menjembatani keduanya, sehingga tidak ada
    dua state yang bisa berbeda cerita (pola yang sama dengan MoneyContextProvider).
 
@@ -39,7 +39,7 @@ interface MobileNavValue {
   toggle: () => void
   /**
    * Pindah Dana dari DALAM drawer. Sheet-nya di-host DI SINI (bukan di dalam
-   * `DesktopSidebar`), karena drawer ditutup sebelum sheet dibuka — kalau
+   * `DesktopSidebar`), karena drawer ditutup sebelum sheet dibuka - kalau
    * sheet hidup di dalam drawer, ia ikut ter-unmount dan pop-up langsung
    * hilang. `requestTransfer` menutup drawer lebih dulu, lalu membuka sheet
    * setelah drawer benar-benar lepas.
@@ -47,7 +47,7 @@ interface MobileNavValue {
   transferOpen: boolean
   setTransferOpen: (open: boolean) => void
   requestTransfer: () => void
-  /** modal Catat dari dalam drawer — host-nya juga di luar drawer (alasan sama) */
+  /** modal Catat dari dalam drawer - host-nya juga di luar drawer (alasan sama) */
   addOpen: boolean
   setAddOpen: (open: boolean) => void
   requestAdd: () => void
@@ -96,7 +96,7 @@ export function useMobileNav(): MobileNavValue {
   return context
 }
 
-/** tombol hamburger header mobile — membuka drawer konten sidebar */
+/** tombol hamburger header mobile - membuka drawer konten sidebar */
 export function MobileNavButton({ className }: { className?: string }) {
   const { setOpen } = useMobileNav()
   return (
@@ -119,7 +119,7 @@ export function MobileNavDrawer() {
   const { open, setOpen, transferOpen, setTransferOpen, addOpen, setAddOpen } = useMobileNav()
   const pathname = usePathname()
 
-  /* menavigasi lewat drawer harus menutupnya — kalau tidak, drawer tetap terbuka
+  /* menavigasi lewat drawer harus menutupnya - kalau tidak, drawer tetap terbuka
      di atas halaman tujuan (dan posisi scroll halaman baru terkunci) */
   useEffect(() => {
     setOpen(false)

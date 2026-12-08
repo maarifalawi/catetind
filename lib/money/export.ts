@@ -1,14 +1,14 @@
-/* ── EXPORT DATA SAYA — FILE JSON YANG BENAR-BENAR TERUNDUH (paket 43) ────────
+/* ── EXPORT DATA SAYA - FILE JSON YANG BENAR-BENAR TERUNDUH (paket 43) ────────
    Temuan audit Stage 6 #1: halaman `/settings/data` bernama "Export Data Saya",
    tombolnya menampilkan toast "Menyiapkan file…" lalu mengaku "Data berhasil
-   dikirim ke emailmu" — dan TIDAK ADA file yang pernah keluar, tidak ada email
+   dikirim ke emailmu" - dan TIDAK ADA file yang pernah keluar, tidak ada email
    yang pernah dikirim. Untuk aplikasi keuangan, itu janji portabilitas data yang
    tidak ditepati.
 
    File ini menutupnya dengan dua hal:
 
      1. `downloadMoneyExport()` benar-benar membuat Blob JSON dan memicunya lewat
-        `URL.createObjectURL` + `<a download>` — file itu ada di folder unduhan
+        `URL.createObjectURL` + `<a download>` - file itu ada di folder unduhan
         user, bisa dibuka tanpa app ini.
      2. Isinya bisa DIAUDIT: `schema`, `schemaVersion`, `exportedAt`, `counts`
         (jumlah baris per bagian), dan `limits` (batas yang masih terbuka).
@@ -44,7 +44,7 @@ import { readMaskedSetting } from '@/lib/privacy-settings'
 import { readUserMoneySettings, type UserMoneySettings } from '@/lib/user-money-settings'
 import { balanceOf } from './ledger'
 
-/** penanda bentuk file — supaya penerima bisa tahu ini file apa sebelum dibaca */
+/** penanda bentuk file - supaya penerima bisa tahu ini file apa sebelum dibaca */
 export const EXPORT_SCHEMA = 'catetind.money-export'
 
 /**
@@ -52,16 +52,16 @@ export const EXPORT_SCHEMA = 'catetind.money-export'
  * ekspor tahun lalu harus bisa tahu mengapa field-nya berbeda. (Sama seperti
  * `schema_version` di produksi.)
  *
- * v2 (paket 51): menambah bagian `bills` — daftar tagihan rutin yang dibaca dari
+ * v2 (paket 51): menambah bagian `bills` - daftar tagihan rutin yang dibaca dari
  * store perangkat, bukan dari konstanta seed lagi.
- * v3 (paket 57): menambah `settings.money` — konfigurasi uang user (pemasukan
+ * v3 (paket 57): menambah `settings.money` - konfigurasi uang user (pemasukan
  * bulanan, total cicilan, tanggal gajian, periode dashboard) yang hidup di
  * localStorage. Tanpa ikut diekspor, janji portabilitas & janji privasi
  * berbeda isi: file "Export Data Saya" tidak memuat angka yang menentukan
  * Jatah Harian user.
  * v4 (paket 62): menambah `removedWalletIds` + penanda `removed` per dompet.
  * Sejak dompet bisa dihapus user, ekspor yang hanya memuat dompet yang masih ada
- * akan MENYEMBUNYIKAN sesuatu yang pernah dimiliki user — dan `totals.cash`
+ * akan MENYEMBUNYIKAN sesuatu yang pernah dimiliki user - dan `totals.cash`
  * (angka yang sama dengan yang dibaca halaman) hanya menjumlahkan dompet yang
  * masih hidup, jadi bedanya harus bisa dilihat di dalam file.
  */
@@ -73,13 +73,13 @@ export interface ExportedPrivacySettings {
   amountsMasked: boolean
 }
 
-/** semua bahan yang dibutuhkan file ekspor — bentuk eksplisit supaya bisa diuji */
+/** semua bahan yang dibutuhkan file ekspor - bentuk eksplisit supaya bisa diuji */
 export interface MoneyExportSources {
   wallets: MoneySnapshot['wallets']
   rows: MoneySnapshot['rows']
   removedIds: MoneySnapshot['removedIds']
   /**
-   * Tombstone DOMPET (paket 62) — id dompet yang dihapus user. Ikut ke file
+   * Tombstone DOMPET (paket 62) - id dompet yang dihapus user. Ikut ke file
    * supaya penerima ekspor bisa membedakan "dompet yang tidak pernah ada" dari
    * "dompet yang dihapus pemiliknya", dan supaya `totals.cash` (yang hanya
    * menjumlahkan dompet hidup) bisa direkonsiliasi dengan daftar dompet di file.
@@ -94,7 +94,7 @@ export interface MoneyExportSources {
   monthlyTarget: ReturnType<typeof readSavedTarget>
   privacy: ExportedPrivacySettings
   /**
-   * Konfigurasi uang user (paket 57) — pemasukan bulanan, total cicilan, tanggal
+   * Konfigurasi uang user (paket 57) - pemasukan bulanan, total cicilan, tanggal
    * gajian, periode dashboard. Dibaca dari `lib/user-money-settings.ts`, sumber
    * yang sama dengan kartu Jatah Hari Ini; jadi file ekspor memuat angka yang
    * benar-benar dipakai menghitung uang di layar.
@@ -104,7 +104,7 @@ export interface MoneyExportSources {
 }
 
 export interface MoneyExportCounts {
-  /** jumlah DOMPET di file — termasuk yang sudah dihapus (ditandai `removed`) */
+  /** jumlah DOMPET di file - termasuk yang sudah dihapus (ditandai `removed`) */
   wallets: number
   ledgerRows: number
   removedRows: number
@@ -122,7 +122,7 @@ export interface MoneyExportFile {
   exportedAt: string
   app: { name: string; buildStage: string }
   user: { id: string; name: string; email: string } | null
-  /** jumlah baris per bagian — supaya file bisa diaudit tanpa membacanya habis */
+  /** jumlah baris per bagian - supaya file bisa diaudit tanpa membacanya habis */
   counts: MoneyExportCounts
   totals: { cash: number; investments: number; receivables: number; debts: number; netWorth: number }
   wallets: {
@@ -153,7 +153,7 @@ export interface MoneyExportFile {
   /** celengan / target tabungan (sinking fund) */
   goals: { funds: SinkingFundItem[] }
   /**
-   * Tagihan rutin (paket 51). Yang ikut hanyalah tagihan yang benar-benar ada —
+   * Tagihan rutin (paket 51). Yang ikut hanyalah tagihan yang benar-benar ada -
    * tagihan yang baru saja dihapus user (masih di jendela Undo) TIDAK ikut, karena
    * daftarnya dibaca dari store yang sama dengan halaman Tagihan.
    */
@@ -182,7 +182,7 @@ export function buildMoneyExport(
   const removedWallets = new Set(sources.removedWalletIds)
   /* `totals.cash` = angka yang SAMA dengan yang dibaca halaman (`cashTotal()`
      hanya menjumlahkan dompet hidup, paket 62). Daftar `wallets` di bawah tetap
-     memuat dompet yang sudah dihapus — ditandai `removed` — supaya file-nya bisa
+     memuat dompet yang sudah dihapus - ditandai `removed` - supaya file-nya bisa
      diaudit: selisih antara jumlah seluruh saldo di daftar dan `totals.cash`
      selalu bisa dijelaskan oleh dompet yang ditandai terhapus. */
   const liveWallets = sources.wallets.filter((wallet) => !removedWallets.has(wallet.id))
@@ -237,7 +237,7 @@ export function buildMoneyExport(
       balance: balanceOf(sources.rows, wallet.id, wallet.opening),
       removed: removedWallets.has(wallet.id),
     })),
-    /* SEMUA baris ikut, termasuk yang sudah dihapus (ditandai `removed`) —
+    /* SEMUA baris ikut, termasuk yang sudah dihapus (ditandai `removed`) -
        ekspor yang menyembunyikan baris yang pernah ada bukan ekspor yang jujur */
     ledgerRows: sources.rows.map((row) => ({ ...row, removed: removed.has(row.id) })),
     removedRowIds: [...sources.removedIds],
@@ -271,13 +271,13 @@ export function collectExportSources(): MoneyExportSources {
   const snapshot = getMoneySnapshot()
   /* kekayaan (hutang/piutang/pembayaran/investasi) dibaca dari STORE perangkat
      (`lib/money/wealth-store.ts`), bukan konstanta seed: file ekspor harus
-     memuat catatan yang benar-benar dimiliki user — temuan D laporan 46 */
+     memuat catatan yang benar-benar dimiliki user - temuan D laporan 46 */
   const wealth = getWealthSnapshot()
   return {
     wallets: snapshot.wallets,
     rows: snapshot.rows,
     removedIds: snapshot.removedIds,
-    /* tombstone dompet (paket 62) — file ekspor harus memuat dompet yang dihapus
+    /* tombstone dompet (paket 62) - file ekspor harus memuat dompet yang dihapus
        user, ditandai, supaya tidak ada data yang "hilang" tanpa jejak */
     removedWalletIds: snapshot.removedWalletIds,
     debts: liveDebts(wealth),
@@ -285,20 +285,20 @@ export function collectExportSources(): MoneyExportSources {
     investments: liveInvestments(wealth),
     /* tagihan dibaca dari STORE perangkat (`lib/money/bills-store.ts`), bukan
        konstanta `INITIAL_BILLS`: file ekspor harus memuat tagihan yang benar-benar
-       dimiliki user — termasuk yang baru ditambah/diubah/dihapus (temuan E
+       dimiliki user - termasuk yang baru ditambah/diubah/dihapus (temuan E
        laporan 46, paket 51). `liveBills()` menyaring tombstone Undo, jadi yang
        ikut hanyalah tagihan yang memang masih ada di daftar. */
     bills: liveBills(getBillsSnapshot()),
     /* celengan dibaca dari STORE perangkat (`lib/money/funds-store.ts`), bukan
        konstanta seed: ekspor harus memuat celengan & progres yang benar-benar
        dimiliki user di perangkat ini, termasuk yang baru ditanam (paket 46).
-       Sejak paket 60 daftarnya lewat `liveFunds()` — penyaring tombstone yang
+       Sejak paket 60 daftarnya lewat `liveFunds()` - penyaring tombstone yang
        SAMA dengan `liveBills()` di atas, jadi celengan yang dihapus user tidak
        ikut terunduh lagi. */
     funds: liveFunds(getFundsSnapshot()),
     monthlyTarget: readSavedTarget(),
     privacy: { amountsMasked: readMaskedSetting() },
-    /* konfigurasi uang user (paket 57) — sumber yang sama dengan kartu Jatah
+    /* konfigurasi uang user (paket 57) - sumber yang sama dengan kartu Jatah
        Hari Ini; tanpa bagian ini file ekspor tidak memuat angka yang menentukan
        jatah harian, dan janji "data saya bisa saya bawa" jadi setengah. */
     moneySettings: readUserMoneySettings(),
@@ -311,7 +311,7 @@ export function moneyExportFileName(exportedAt: string): string {
   return `catetind-export-${exportedAt.replace(/[:.]/g, '-')}.json`
 }
 
-/** JSON siap unduh — dipisah dari unduhannya supaya bisa diuji & diperiksa */
+/** JSON siap unduh - dipisah dari unduhannya supaya bisa diuji & diperiksa */
 export function moneyExportJson(user: SessionUser | null = null, exportedAt = new Date().toISOString()): {
   fileName: string
   content: string
@@ -336,7 +336,7 @@ export interface MoneyExportDownload {
 /**
  * Unduh ekspor sebagai file `.json` yang BENAR-BENAR keluar dari browser.
  *
- * `null` = tidak bisa mengunduh di lingkungan ini (SSR/test tanpa DOM) — dan itu
+ * `null` = tidak bisa mengunduh di lingkungan ini (SSR/test tanpa DOM) - dan itu
  * dikatakan apa adanya oleh pemanggil, bukan ditutup dengan toast palsu.
  */
 export function downloadMoneyExport(user: SessionUser | null = null): MoneyExportDownload | null {

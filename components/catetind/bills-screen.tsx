@@ -65,28 +65,28 @@ import { notifyBillDue } from '@/lib/money/notification-events'
    Desain halaman ini sengaja TIPIS: satu ringkasan, satu strip tanggal, satu
    daftar berwarna lembut, satu ajakan menambah.
 
-   1. Ringkasan   — hanya nominal belum dibayar, cincin persentase, bar progres,
+   1. Ringkasan   - hanya nominal belum dibayar, cincin persentase, bar progres,
                     dan satu baris status. Tidak ada "Gaji terpakai": porsi
                     pemasukan adalah cerita Dashboard & Budget.
-   2. Kalender 14 hari — tanggal + satu titik aksen untuk hari yang punya tagihan.
+   2. Kalender 14 hari - tanggal + satu titik aksen untuk hari yang punya tagihan.
                     Ketuk tanggalnya → bubble berisi nama & nominal saja.
                     Tidak ada baris pratinjau duplikat dan tidak ada legenda.
-   3. Daftar       — baris diberi tint Earth Pastel per status (hangat = belum
+   3. Daftar       - baris diberi tint Earth Pastel per status (hangat = belum
                     dibayar, hijau dingin = lunas, plum tipis = telat). Saat
                     tagihannya ≤5, tab filter diganti pembatas grup yang tenang.
-   4. Kartu tagihan — tombol "Bayar →" selalu terlihat; geser kanan tetap jadi
+   4. Kartu tagihan - tombol "Bayar →" selalu terlihat; geser kanan tetap jadi
                     jalur cepat cap LUNAS, geser kiri untuk Edit / Hapus.
 
    Privasi memakai state GLOBAL (<GlobalPrivacyToggle /> + usePrivacy) supaya
    tombol mata di halaman ini menyensor nominal yang sama dengan halaman lain.
    "Hari ini" dibaca dari `useTodayISO()` (paket 57): status "telat" memakai
-   tanggal yang berjalan, bukan konstanta `CURRENT_DAY` — konstanta itu tinggal
+   tanggal yang berjalan, bukan konstanta `CURRENT_DAY` - konstanta itu tinggal
    sebagai jangkar seed.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** jeda sampai stempel "fresh" menyusut jadi stempel samar milik kartu lunas.
  *  (Dulu ada jeda 600ms sebelum kartunya pindah grup supaya stempelnya sempat
- *  terlihat. Sejak paket 51 statusnya berubah BEGITU baris kasnya tertulis —
+ *  terlihat. Sejak paket 51 statusnya berubah BEGITU baris kasnya tertulis -
  *  uangnya harus bergerak saat itu juga, bukan setengah detik kemudian.) */
 const STAMP_SETTLE = 1600
 /** cubic-bezier khas app: masuk cepat lalu settle lembut */
@@ -96,7 +96,7 @@ export function BillsScreen() {
   /* ── STATE ──────────────────────────────────────────────────────────────── */
   /* privasi nominal: state GLOBAL (PrivacyProvider) */
   const { masked } = usePrivacy()
-  /* konteks uang (Pribadi/Keluarga/Bersama) — state GLOBAL yang sama dengan
+  /* konteks uang (Pribadi/Keluarga/Bersama) - state GLOBAL yang sama dengan
      switcher halaman lain (paket 47). Daftar tagihan mengikutinya; ringkasan
      (tameng, waterfall, % beban tetap) tetap menghitung SEMUA tagihan. */
   const { context, setContext } = useMoneyContext()
@@ -104,13 +104,13 @@ export function BillsScreen() {
   const [showAddBill, setShowAddBill] = useState(false)
   /** tagihan yang sedang dibuka di sheet EDIT (null = sheet-nya mode tambah) */
   const [editingBill, setEditingBill] = useState<Bill | null>(null)
-  /** tagihan yang menunggu konfirmasi hapus — hapus TIDAK pernah langsung jalan */
+  /** tagihan yang menunggu konfirmasi hapus - hapus TIDAK pernah langsung jalan */
   const [pendingDelete, setPendingDelete] = useState<Bill | null>(null)
   /** tagihan yang sedang dibayar (null = sheet "Tandai Lunas" tertutup) */
   const [payTarget, setPayTarget] = useState<Bill | null>(null)
   /**
    * Tagihan yang minta DIBATALKAN lunasnya (paket 60.4). Pintu ini lahir karena
-   * "Batal lunas" dulu cuma bisa lewat tombol Undo di toast — 5 detik setelah
+   * "Batal lunas" dulu cuma bisa lewat tombol Undo di toast - 5 detik setelah
    * membayar, tidak ada lagi jalan membatalkannya. Sekarang tombolnya selalu
    * terlihat untuk tagihan yang punya catatan pembayaran, dan karena uangnya
    * benar-benar kembali ke dompet, ia selalu lewat konfirmasi dulu.
@@ -118,7 +118,7 @@ export function BillsScreen() {
   const [unpaidTarget, setUnpaidTarget] = useState<Bill | null>(null)
   /** jejak Undo HAPUS yang MASIH berlaku (dikosongkan begitu jendelanya lewat) */
   const undoRef = useRef<string | null>(null)
-  /** jejak Undo "LUNAS" yang masih berlaku — untuk mencabut stempel + barisnya */
+  /** jejak Undo "LUNAS" yang masih berlaku - untuk mencabut stempel + barisnya */
   const paidUndoRef = useRef<string | null>(null)
   /** true = sheet bayar ditutup karena baris kasnya sudah tertulis (bukan batal) */
   const paidRef = useRef(false)
@@ -126,7 +126,7 @@ export function BillsScreen() {
   const [stampId, setStampId] = useState<string | null>(null)
   /**
    * "Bersihkan" = HAPUS semua tagihan lunas sekaligus (bukan disembunyikan).
-   * Aksi merusak, jadi selalu lewat dialog konfirmasi lebih dulu — dan setelah
+   * Aksi merusak, jadi selalu lewat dialog konfirmasi lebih dulu - dan setelah
    * dihapus masih ada jendela Undo yang sama dengan hapus satu tagihan.
    */
   const [pendingClearPaid, setPendingClearPaid] = useState<Bill[] | null>(null)
@@ -136,7 +136,7 @@ export function BillsScreen() {
   /* ── SATU SUMBER TAGIHAN (paket 51 · temuan E laporan 46) ────────────────
      Daftar tagihan sekarang hidup di `lib/money/bills-store.ts`, bukan di
      `useState` halaman ini. Sebelumnya: tagihan yang ditambah/diubah/dihapus
-     hilang setelah refresh, dan "Tandai Lunas" cuma menempelkan stempel — kasnya
+     hilang setelah refresh, dan "Tandai Lunas" cuma menempelkan stempel - kasnya
      tidak bergerak sama sekali. Dengan store ini, halaman Tagihan, file ekspor
      (`/settings/data` & `/help`), dan alur "Hapus Akun" membaca data yang SAMA. */
   const billsStore = useBillsStore()
@@ -155,10 +155,10 @@ export function BillsScreen() {
   const today = useTodayISO()
   const todayIso = today || TODAY_ISO
   const currentDay = today ? dayOfMonth(today, CURRENT_DAY) : CURRENT_DAY
-  /** hari terakhir bulan berjalan — dipakai clamp jatuh tempo 29/30/31 (paket 103) */
+  /** hari terakhir bulan berjalan - dipakai clamp jatuh tempo 29/30/31 (paket 103) */
   const daysInMonth = daysInMonthOf(todayIso)
 
-  /** semua timer halaman — dibersihkan saat unmount supaya tidak ada set state
+  /** semua timer halaman - dibersihkan saat unmount supaya tidak ada set state
    *  pada komponen yang sudah hilang */
   const timers = useRef<number[]>([])
   useEffect(() => {
@@ -170,13 +170,13 @@ export function BillsScreen() {
   }
 
   /* ── DATA TURUNAN ───────────────────────────────────────────────────────── */
-  /** tagihan konteks aktif (paket 47) — dasar chip jumlah & angka filter.
+  /** tagihan konteks aktif (paket 47) - dasar chip jumlah & angka filter.
    *  Penyaringnya `billsForContext()` dari store (memakai `scopedItems` kanon),
    *  jadi tidak ada logika penyaring kedua di komponen. */
   const scopedBills = useMemo(() => billsForContext(billsStore, context), [billsStore, context])
   /** angka di pill filter dihitung dari DAFTAR YANG DISARING (scopedBills), bukan
    *  dari seluruh tagihan: pill "Telat (1)" yang membuka daftar kosong adalah
-   *  janji palsu — angka itu milik daftar yang benar-benar ia saring. */
+   *  janji palsu - angka itu milik daftar yang benar-benar ia saring. */
   const counts = useMemo(
     () => billFilterCounts(scopedBills, currentDay, daysInMonth),
     [scopedBills, currentDay, daysInMonth],
@@ -203,9 +203,9 @@ export function BillsScreen() {
     () => groupBills(visibleBills, currentDay, daysInMonth),
     [visibleBills, currentDay, daysInMonth],
   )
-  /** tagihan yang benar-benar ada di list "Aktif" (belum lunas) — dipakai
+  /** tagihan yang benar-benar ada di list "Aktif" (belum lunas) - dipakai
    *  timeline supaya kalender & daftar tidak kontradiksi (audit #3) */
-  /** tagihan AKTIF (belum lunas) milik konteks yang sedang dilihat — dipakai
+  /** tagihan AKTIF (belum lunas) milik konteks yang sedang dilihat - dipakai
    *  kalender 14 hari. Memakai `scopedBills` supaya agenda dan daftar bercerita
    *  sama; sebelumnya strip membaca SEMUA konteks sehingga tanggal yang
    *  ditandai bisa tidak punya kartu di daftar. */
@@ -235,7 +235,7 @@ export function BillsScreen() {
   }, [payTarget, walletChoices, money, context])
   /**
    * Nominal yang BENAR-BENAR dibayar (dibaca dari baris kasnya), dipakai dialog
-   * "Batal lunas" — bukan `bill.amount`, karena tagihan dengan nominal fleksibel
+   * "Batal lunas" - bukan `bill.amount`, karena tagihan dengan nominal fleksibel
    * bisa dibayar berapa saja (paket 51). Kalau barisnya tidak ketemu, jatuh ke
    * nominal tagihannya supaya dialog tidak menyebut Rp 0 yang menyesatkan.
    */
@@ -248,7 +248,7 @@ export function BillsScreen() {
   /* ── AKSI ───────────────────────────────────────────────────────────────── */
 
   /**
-   * 7C — "Tandai Lunas" (paket 51): sekarang MEMBUKA pemilih dompet, bukan
+   * 7C - "Tandai Lunas" (paket 51): sekarang MEMBUKA pemilih dompet, bukan
    * langsung menempelkan stempel. Sebabnya bisa dibuktikan: stempel LUNAS tanpa
    * uang keluar adalah klaim palsu (temuan E laporan 46). Uangnya benar-benar
    * keluar dari dompet yang dipilih user di `confirmBillPaid()` di bawah.
@@ -260,7 +260,7 @@ export function BillsScreen() {
         navigator.vibrate([30, 50, 30])
       }
     } catch {
-      /* iOS Safari tanpa Vibration API — abaikan */
+      /* iOS Safari tanpa Vibration API - abaikan */
     }
     setPayTarget(bill)
   }
@@ -268,7 +268,7 @@ export function BillsScreen() {
   /**
    * Baris kasnya ditulis DI SINI (lewat `markBillPaid` → `postExpense`), baru
    * stempelnya naik. `false` = store menolak (dompet tidak dikenal / saldo
-   * kurang) dan TIDAK ada yang berubah — sheet yang menampilkan alasannya,
+   * kurang) dan TIDAK ada yang berubah - sheet yang menampilkan alasannya,
    * bukan layar yang berbunyi "lunas".
    */
   function confirmBillPaid(amount: number, walletName: string): boolean {
@@ -280,7 +280,7 @@ export function BillsScreen() {
     setPayTarget(null)
     paidUndoRef.current = result.bill.id
     setStampId(result.bill.id)
-    /* Toast-nya menyebut NOMINAL + DOMPET — itulah bukti yang bisa dicek user
+    /* Toast-nya menyebut NOMINAL + DOMPET - itulah bukti yang bisa dicek user
        sendiri di /wallet, Home, dan Riwayat. */
     toast.success(
       MARK_PAID_TOAST(result.bill.name, maskMoney(result.amount, masked), result.walletName),
@@ -300,7 +300,7 @@ export function BillsScreen() {
 
   /**
    * Batal "Lunas" (salah tekan): `unmarkBillPaid()` mencabut stempelnya DAN
-   * membalikkan baris kasnya (`removeRow`), jadi saldo dompetnya pulih — bukan
+   * membalikkan baris kasnya (`removeRow`), jadi saldo dompetnya pulih - bukan
    * cuma tanda di layar yang hilang.
    */
   function undoPaid(billId: string) {
@@ -321,11 +321,11 @@ export function BillsScreen() {
   }
 
   /**
-   * Batal "Lunas" lewat TOMBOL (paket 60.4) — dua langkah jujur:
+   * Batal "Lunas" lewat TOMBOL (paket 60.4) - dua langkah jujur:
    *   1. `handleUnmarkPaid` menahan niatnya (dialog konfirmasi), karena uangnya
    *      benar-benar berpindah balik ke dompet;
-   *   2. `confirmUnpaid` memanggil `unmarkBillPaid()` — baris kasnya dibalikkan
-   *      (`removeRow` + koreksi saldo), jadi saldo dompetnya pulih — lalu
+   *   2. `confirmUnpaid` memanggil `unmarkBillPaid()` - baris kasnya dibalikkan
+   *      (`removeRow` + koreksi saldo), jadi saldo dompetnya pulih - lalu
    *      menyebut NOMINAL & DOMPET yang menerima uang itu kembali.
    *
    * Beda dari tombol Undo di toast: jalur ini TIDAK dibatasi jendela 5 detik.
@@ -353,7 +353,7 @@ export function BillsScreen() {
 
     if (!result.row) {
       /* tagihan contoh yang stempelnya tidak punya baris kas: stempelnya dicabut,
-         tapi TIDAK ada uang yang kembali — dan itu dikatakan apa adanya */
+         tapi TIDAK ada uang yang kembali - dan itu dikatakan apa adanya */
       toast(UNPAID_TOAST.noRow)
       return
     }
@@ -377,24 +377,24 @@ export function BillsScreen() {
     if (!paid) toast(MARK_PAID_SHEET_COPY.closedNote)
   }
 
-  /** 7D — Edit: buka sheet yang SAMA dengan sheet tambah, tapi terisi data
+  /** 7D - Edit: buka sheet yang SAMA dengan sheet tambah, tapi terisi data
    *  tagihan ini (paket 03). Tidak ada toast "segera hadir" lagi: menekan Edit
    *  langsung membawa user ke form yang bisa langsung dibetulkan. */
   function handleEdit(bill: Bill) {
     setEditingBill(bill)
   }
 
-  /** 7D — Hapus: tolak dulu, jangan langsung hilang (aksi merusak + Undo) */
+  /** 7D - Hapus: tolak dulu, jangan langsung hilang (aksi merusak + Undo) */
   function handleDelete(bill: Bill) {
     setPendingDelete(bill)
   }
 
   /**
-   * Hapus sesungguhnya: `deleteBill()` memasang TOMBSTONE di store — barisnya
-   * tetap disimpan beserta status lunasnya — TAPI hak mengembalikannya masih
+   * Hapus sesungguhnya: `deleteBill()` memasang TOMBSTONE di store - barisnya
+   * tetap disimpan beserta status lunasnya - TAPI hak mengembalikannya masih
    * hidup selama UNDO_WINDOW_MS (PRD 2251). Toast-nya membawa tombol Undo;
    * setelah jendelanya tutup, jejaknya dibuang sehingga undo yang datang
-   * terlambat ditolak dengan jujur — bukan diam-diam tidak terjadi apa-apa.
+   * terlambat ditolak dengan jujur - bukan diam-diam tidak terjadi apa-apa.
    *
    * Baris kas pembayarannya sengaja TIDAK ikut dihapus: kalau uangnya memang
    * sudah keluar, menghapus tagihannya bukan alasan menghapus jejak uang itu.
@@ -403,7 +403,7 @@ export function BillsScreen() {
     if (!pendingDelete) return
     const bill = pendingDelete
     if (!deleteBill(bill.id)) {
-      /* sudah dihapus sebelumnya (mis. dari perangkat lain) — tidak ada yang
+      /* sudah dihapus sebelumnya (mis. dari perangkat lain) - tidak ada yang
          berubah, jadi tidak ada toast "berhasil" */
       setPendingDelete(null)
       return
@@ -423,7 +423,7 @@ export function BillsScreen() {
     }, UNDO_WINDOW_MS)
   }
 
-  /** Undo: cabut tombstone-nya — tagihannya balik BESERTA status "lunas bulan
+  /** Undo: cabut tombstone-nya - tagihannya balik BESERTA status "lunas bulan
    *  ini"-nya, jadi jendela Undo tidak pernah menelan status yang benar. */
   function undoDelete(billId: string) {
     if (undoRef.current !== billId) {
@@ -443,7 +443,7 @@ export function BillsScreen() {
   /**
    * "Bersihkan" = hapus SEMUA tagihan lunas yang tadi tampil, sekaligus.
    * Sebelum menghapus, statusnya dibaca ULANG dari store: bisa saja salah satu
-   * sudah dibatalkan lunas di tab lain antara dialog dibuka dan tombol ditekan —
+   * sudah dibatalkan lunas di tab lain antara dialog dibuka dan tombol ditekan -
    * tagihan seperti itu tidak boleh ikut terhapus.
    *
    * Baris kas pembayarannya TIDAK ikut dihapus (sama seperti hapus satuan):
@@ -501,9 +501,9 @@ export function BillsScreen() {
     })
   }
 
-  /** 9D — tagihan baru masuk sebagai lajur kosong berikutnya di tameng */
+  /** 9D - tagihan baru masuk sebagai lajur kosong berikutnya di tameng */
   function handleSaveBill(data: NewBill) {
-    /* Mode EDIT: id & status "lunas bulan ini" dipertahankan — yang berubah cuma
+    /* Mode EDIT: id & status "lunas bulan ini" dipertahankan - yang berubah cuma
        field yang benar-benar dikoreksi user (termasuk tenor & catatannya). Yang
        mengubahnya store, jadi halaman lain & file ekspor ikut melihatnya. */
     if (editingBill) {
@@ -520,7 +520,7 @@ export function BillsScreen() {
     /* `scope` ditempelkan DI SINI, dari konteks yang sedang aktif (paket 47):
        tagihan yang dicatat saat konteks "Keluarga" masuk konteks Keluarga, jadi
        ia langsung terlihat di daftar yang user lihat sendiri. Sheet-nya sengaja
-       tidak punya kontrol konteks — konteks itu satu state global.
+       tidak punya kontrol konteks - konteks itu satu state global.
        `id` dibuat store (dan langsung disimpan ke perangkat), jadi tagihan baru
        tidak lagi hilang saat halaman di-refresh (temuan E laporan 46). */
     addBill({ ...data, isPaidThisMonth: false, scope: context })
@@ -529,7 +529,7 @@ export function BillsScreen() {
     toast.success(ADD_BILL_TOAST.title)
   }
 
-  /** 5 — tap tanggal di timeline: buka filternya, gulir ke kartu, sorot sebentar */
+  /** 5 - tap tanggal di timeline: buka filternya, gulir ke kartu, sorot sebentar */
   function handlePickBill(bill: Bill) {
     setActiveFilter('semua')
     setHighlightId(bill.id)
@@ -540,7 +540,7 @@ export function BillsScreen() {
       try {
         element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })
       } catch {
-        /* browser lawas tanpa scrollIntoView halus — kartunya tetap terlihat */
+        /* browser lawas tanpa scrollIntoView halus - kartunya tetap terlihat */
       }
     }, 80)
     later(() => setHighlightId((current) => (current === bill.id ? null : current)), 1800)
@@ -553,7 +553,7 @@ export function BillsScreen() {
   /* ── RENDER ─────────────────────────────────────────────────────────────── */
   return (
     <ScreenShell>
-      {/* HEADER — judul saja. Eyebrow "Kewajiban bulanan" dicabut: "Tagihan
+      {/* HEADER - judul saja. Eyebrow "Kewajiban bulanan" dicabut: "Tagihan
           Rutin" sudah menjelaskan dirinya sendiri. Pemilih konteks & tombol
           mata di kanan. */}
       <header className="mt-4 flex items-start justify-between gap-3 lg:mt-0">
@@ -569,7 +569,7 @@ export function BillsScreen() {
       </header>
 
         {bills.length === 0 ? (
-          /* 10. EMPTY STATE — ajakan mencatat tagihan pertama */
+          /* 10. EMPTY STATE - ajakan mencatat tagihan pertama */
           <EmptyState onAdd={() => setShowAddBill(true)} />
         ) : scopedBills.length === 0 ? (
           /* EMPTY STATE PER KONTEKS (paket 47): tagihan ada, tapi tidak satu pun
@@ -603,7 +603,7 @@ export function BillsScreen() {
               daysInMonth={daysInMonth}
             />
 
-            {/* 6. PIL FILTER + TAMBAH — SATU baris rapat, selalu tampil.
+            {/* 6. PIL FILTER + TAMBAH - SATU baris rapat, selalu tampil.
                 Angka dihitung dari daftar yang disaring, bukan seluruh tagihan. */}
             <div className="mt-3 flex items-center gap-2">
                 <div
@@ -667,7 +667,7 @@ export function BillsScreen() {
               </button>
             </div>
 
-            {/* 7. DAFTAR TAGIHAN — baris rapat, satu kolom */}
+            {/* 7. DAFTAR TAGIHAN - baris rapat, satu kolom */}
             <div className="mt-3 flex flex-col gap-3 pb-1">
                 {groups.length === 0 ? (
                   <p className="rounded-2xl bg-cream px-4 py-5 text-center text-[13px] font-medium text-forest-muted ring-1 ring-soil/8">
@@ -682,7 +682,7 @@ export function BillsScreen() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.32, ease: EASE }}
                     >
-                      {/* kepala grup — SATU baris tenang: label muted + jumlah,
+                      {/* kepala grup - SATU baris tenang: label muted + jumlah,
                           ditutup hairline. Grup "Sudah dibayar" punya aksi
                           Bersihkan = HAPUS semua baris lunas, lewat konfirmasi. */}
                       <div className="flex items-center gap-3 px-1">
@@ -737,7 +737,7 @@ export function BillsScreen() {
           </div>
         )}
 
-      {/* bottom sheet (mobile) / dialog (desktop) — SATU sheet untuk dua mode:
+      {/* bottom sheet (mobile) / dialog (desktop) - SATU sheet untuk dua mode:
           mode TAMBAH (`initial` kosong) dan mode EDIT (paket 03). `initial`-lah
           yang menentukan modenya, jadi tidak ada dua form yang harus dijaga
           supaya perilakunya tetap sama. */}
@@ -751,7 +751,7 @@ export function BillsScreen() {
         onSave={handleSaveBill}
       />
 
-      {/* sheet "Tandai Lunas" (paket 51) — pemilih DOMPET, bukan stempel. Ini
+      {/* sheet "Tandai Lunas" (paket 51) - pemilih DOMPET, bukan stempel. Ini
           satu-satunya jalan stempel LUNAS muncul: baris kasnya ditulis lebih dulu
           (`markBillPaid` → `postExpense`), jadi tidak ada status lunas tanpa uang
           yang benar-benar keluar dari dompet yang dipilih user. */}
@@ -781,7 +781,7 @@ export function BillsScreen() {
       </AnimatePresence>
 
       {/* konfirmasi "Batal lunas" (paket 60.4): uangnya kembali ke dompet, jadi
-          nominal & akibatnya disebut lebih dulu — termasuk bahwa catatan
+          nominal & akibatnya disebut lebih dulu - termasuk bahwa catatan
           pembayarannya tetap tersimpan di Riwayat. */}
       <AnimatePresence>
         {unpaidTarget && (
@@ -797,7 +797,7 @@ export function BillsScreen() {
         )}
       </AnimatePresence>
 
-      {/* konfirmasi "Bersihkan": menghapus SEMUA tagihan lunas sekaligus —
+      {/* konfirmasi "Bersihkan": menghapus SEMUA tagihan lunas sekaligus -
           aksi merusak, jadi ditolak dulu; setelah itu pun masih ada Undo. */}
       <AnimatePresence>
         {pendingClearPaid && (
@@ -839,7 +839,7 @@ function EmptyState({ onAdd }: { onAdd: () => void }) {
 }
 
 /* Toggle privasi halaman ini memakai komponen baku GLOBAL (audit UX #4):
-   <GlobalPrivacyToggle /> — state sensor dibaca dari PrivacyProvider (usePrivacy)
+   <GlobalPrivacyToggle /> - state sensor dibaca dari PrivacyProvider (usePrivacy)
    sehingga benar-benar menyensor seluruh halaman dan sinkron dengan halaman lain.
    Di halaman ini tombolnya hanya tampil di desktop (`hidden lg:flex`); di mobile
    header global sudah memuatnya (lib/shows-amounts.ts mencakup '/bills'). */

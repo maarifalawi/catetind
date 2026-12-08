@@ -18,11 +18,11 @@ import { getMoneySnapshot, postExpense, postTransaction, removeRow, resetMoneySt
 
      1. konteks menyaring DAFTAR (baris pribadi tidak bocor ke keluarga);
      2. baris yang konteksnya TIDAK bisa dipastikan (dompetnya belum ada di
-        daftar dompet) TETAP tampil di SEMUA konteks — dengan penanda, bukan
+        daftar dompet) TETAP tampil di SEMUA konteks - dengan penanda, bukan
         disembunyikan (kanon "jujur di setiap klaim", PRD 244).
 
    Dompet kanon mock:   bca + gopay = pribadi · tunai = keluarga
-   (lihat WALLET_SEED di lib/wallets.ts) — jadi baris "Tunai" adalah cara
+   (lihat WALLET_SEED di lib/wallets.ts) - jadi baris "Tunai" adalah cara
    termurah menguji bahwa penyaringnya benar-benar memisahkan konteks.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -64,7 +64,7 @@ describe('walletContextOf / walletNameContext', () => {
   })
 })
 
-describe('rowsForContext — menyaring daftar, bukan total', () => {
+describe('rowsForContext - menyaring daftar, bukan total', () => {
   it('baris dompet BCA (pribadi) tidak muncul saat konteks Keluarga/Bersama', () => {
     postExpense({ walletId: 'bca', amount: 20_000, note: 'Kopi kedua' })
     const snapshot = getMoneySnapshot()
@@ -123,7 +123,7 @@ describe('rowsForContext — menyaring daftar, bukan total', () => {
 })
 
 describe('catatan pajangan (HistoryTransaction) ikut konteks', () => {
-  /** satu baris mock minimal — bentuk `HistoryTransaction` yang sebenarnya */
+  /** satu baris mock minimal - bentuk `HistoryTransaction` yang sebenarnya */
   function mockTx(id: number, wallet: string) {
     return {
       id,
@@ -153,7 +153,7 @@ describe('catatan pajangan (HistoryTransaction) ikut konteks', () => {
     const snapshot = getMoneySnapshot()
     const tagged = tagTransactionsForContext(HISTORY_TRANSACTIONS, snapshot)
 
-    /* penanda selalu sejalan dengan konteksnya — tidak ada baris yang salah tag */
+    /* penanda selalu sejalan dengan konteksnya - tidak ada baris yang salah tag */
     for (const tx of tagged) expect(tx.unknownContext).toBe(tx.context === 'unknown')
 
     const ovo = tagged.filter((tx) => tx.wallet === 'OVO')

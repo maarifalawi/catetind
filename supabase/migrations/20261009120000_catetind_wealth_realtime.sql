@@ -3,7 +3,7 @@
 --
 -- Kenapa: halaman /wealth (portofolio investasi, hutang/piutang, riwayat
 -- pembayaran, dan aset fisik/properti) baru melihat perubahan dari tab atau
--- perangkat LAIN setelah di-refresh — karena hanya `joint_transactions` yang
+-- perangkat LAIN setelah di-refresh - karena hanya `joint_transactions` yang
 -- ada di publication realtime. Migrasi ini menambahkan tabel kekayaan + aset
 -- fisik supaya klien menerima barisnya sendiri lewat Postgres Changes
 -- (lihat `lib/supabase/realtime.ts` → `subscribeWealthChanges` /

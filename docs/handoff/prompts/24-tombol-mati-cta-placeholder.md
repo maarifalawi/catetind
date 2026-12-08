@@ -1,18 +1,18 @@
-# 24 — Tutup Tombol Mati & CTA Placeholder (sisa terakhir)
+# 24 - Tutup Tombol Mati & CTA Placeholder (sisa terakhir)
 
 **Paket:** perbaikan kecil lintas halaman · **Fase 8** · **Depends on:** #21 (kuota sudah satu sumber)
 
 > Baca `docs/handoff/CONTEXT-WAJIB.md` sampai habis + pembuka di `ROADMAP-HALAMAN.md` §0.
 
-## Bukti gap (audit ulang setelah task 17–23 — tinggal 2 buah)
+## Bukti gap (audit ulang setelah task 17–23 - tinggal 2 buah)
 
 | # | Lokasi | Masalah |
 |---|---|---|
-| 1 | `components/catetind/home-banner.tsx:182-189` | Tombol **`Beli Add-On →`** (banner "Kuota AI-mu menyusut", muncul saat pemakaian > 70%) **tidak punya `onClick` sama sekali** — tombol mati di beranda |
+| 1 | `components/catetind/home-banner.tsx:182-189` | Tombol **`Beli Add-On →`** (banner "Kuota AI-mu menyusut", muncul saat pemakaian > 70%) **tidak punya `onClick` sama sekali** - tombol mati di beranda |
 | 2 | `components/catetind/insight-cards.tsx:67` | Insight `spending-spike` punya `actions: [{ label: 'Atur Limit Kopi' }]` **tanpa `href`** → jatuh ke `onAction`, dan `components/catetind/history-screen.tsx:238-241` masih membalas **toast** *"Aksi insight '…' segera tersedia."* |
 
 Catatan penting: di file yang sama sudah ada komitmen tertulis
-(`insight-cards.tsx:51`) — *"insight tanpa CTA = dead-end"* — dan PRD **2A.5**
+(`insight-cards.tsx:51`) - *"insight tanpa CTA = dead-end"* - dan PRD **2A.5**
 mensyaratkan kartu savings-rate punya CTA nyata ke Sinking Fund/Reksadana (itu **sudah** benar).
 Yang tersisa hanya satu aksi: **Atur Limit Kopi**.
 
@@ -20,29 +20,29 @@ Yang tersisa hanya satu aksi: **Atur Limit Kopi**.
 
 **PRD:**
 
-- **570–593** — 2A.5 Insight/Alert System (termasuk resolusi: insight harus punya tindak lanjut)
-- **4759–4900** — 5C Token AI & add-on (sumber aksi "Beli Add-On")
-- **4892–4937** — Fuel Gauge: framing **sisa**, tanpa kata habis/limit, tanpa warna merah
-- **178–191** — Home: banner kontekstual sebagai trigger (nudge di momen yang tepat)
+- **570–593** - 2A.5 Insight/Alert System (termasuk resolusi: insight harus punya tindak lanjut)
+- **4759–4900** - 5C Token AI & add-on (sumber aksi "Beli Add-On")
+- **4892–4937** - Fuel Gauge: framing **sisa**, tanpa kata habis/limit, tanpa warna merah
+- **178–191** - Home: banner kontekstual sebagai trigger (nudge di momen yang tepat)
 
 **Kode acuan:**
 
-- `components/catetind/top-up-modal.tsx` — modal beli add-on **sudah ada** & (setelah task 21)
+- `components/catetind/top-up-modal.tsx` - modal beli add-on **sudah ada** & (setelah task 21)
   sudah membaca paket dari satu sumber kuota. **Pakai ulang, jangan bikin modal baru.**
-- `components/catetind/billing-panel.tsx` — contoh pemanggil `TopUpModal` (tiru pola buka/tutupnya)
-- `components/catetind/add-budget-sheet.tsx` — sheet tambah budget **dengan progressive disclosure**
+- `components/catetind/billing-panel.tsx` - contoh pemanggil `TopUpModal` (tiru pola buka/tutupnya)
+- `components/catetind/add-budget-sheet.tsx` - sheet tambah budget **dengan progressive disclosure**
   (kategori → limit); kategori dari `BUDGET_CATEGORY_OPTIONS` di `lib/data/budget.ts`
-- `components/catetind/insight-cards.tsx` — `ActionButton` (baris 190–210) sudah mendukung
+- `components/catetind/insight-cards.tsx` - `ActionButton` (baris 190–210) sudah mendukung
   **dua bentuk**: `href` (navigasi) dan `onAction` (callback) → pakai salah satu, jangan keduanya
-- `lib/data/history.ts` — mock transaksi & kategori (untuk memetakan "Kopi" → kategori nyata)
+- `lib/data/history.ts` - mock transaksi & kategori (untuk memetakan "Kopi" → kategori nyata)
 
 ## Kenapa dua hal ini penting
 
 Keduanya adalah **janji yang tidak ditepati** tepat di momen paling sensitif:
 
-1. Banner kuota muncul justru saat user **butuh** menambah token — dan tombolnya diam.
+1. Banner kuota muncul justru saat user **butuh** menambah token - dan tombolnya diam.
    (Kanon 5C: top-up harus terasa mudah, bukan ditahan.)
-2. Insight "boros di Kopi" memberi tahu masalah **tanpa memberi jalan keluar** — ini
+2. Insight "boros di Kopi" memberi tahu masalah **tanpa memberi jalan keluar** - ini
    persis pola yang PRD larang ("pujian/peringatan tanpa tindak lanjut = dead-end").
 
 ## Yang harus dibangun
@@ -61,14 +61,14 @@ Keduanya adalah **janji yang tidak ditepati** tepat di momen paling sensitif:
      arahkan ke `/budget` dengan sheet terbuka. Tulis keputusanmu + alasannya di komentar.
    - **Hapus** `handleInsightAction` beserta toastnya di `history-screen.tsx` bila sudah
      tidak ada aksi yang memakainya (cek: semua aksi lain punya `href`).
-3. **Sweep terakhir — buktikan nol tombol mati.** Jalankan dan laporkan hasilnya:
+3. **Sweep terakhir - buktikan nol tombol mati.** Jalankan dan laporkan hasilnya:
    ```bash
    grep -rn "segera tersedia\|segera hadir" components app lib
    ```
    Hasil yang diterima: **hanya** komentar/stale yang jelas bukan teks user-facing
    (mis. catatan "dulu ini toast segera hadir"), dan badge Properti di `/wealth`
    (`wealth-screen.tsx:389-392`) yang **memang** di luar V1 per PRD **A12**.
-4. **Jangan menyentuh** harga paket langganan (keputusan pemilik produk — `ROADMAP-HALAMAN.md` §3).
+4. **Jangan menyentuh** harga paket langganan (keputusan pemilik produk - `ROADMAP-HALAMAN.md` §3).
 
 ## Acceptance criteria
 
@@ -83,4 +83,4 @@ Keduanya adalah **janji yang tidak ditepati** tepat di momen paling sensitif:
 
 - Membuat modal top-up kedua, atau menyalin harga/token di komponen.
 - Menghidupkan Properti (di luar V1).
-- Mengganti dead-end jadi toast/pesan baru — harus jadi aksi nyata.
+- Mengganti dead-end jadi toast/pesan baru - harus jadi aksi nyata.

@@ -1,10 +1,10 @@
 // ---------------------------------------------------------------------------
-// AI Coach CatetInd — kontrak data & konten copy (Domain 4B).
+// AI Coach CatetInd - kontrak data & konten copy (Domain 4B).
 // Semua copy AI Coach dikumpulkan di sini supaya hook (use-ai-chat) dan widget
-// (ai-chat-widget) pakai satu sumber kebenaran — nanti tinggal diganti respons
+// (ai-chat-widget) pakai satu sumber kebenaran - nanti tinggal diganti respons
 // asli dari /api/ai/text tanpa menyentuh UI.
 // CATATAN MEREK: berkas ini ikut ke bundel KLIEN, jadi ia TIDAK BOLEH menyebut
-// nama penyedia model — dulu itu yang membuat nama vendor bisa dibaca siapa pun
+// nama penyedia model - dulu itu yang membuat nama vendor bisa dibaca siapa pun
 // dari berkas .js. Nama mesin yang dilihat user hidup di `lib/ai/engine.ts`.
 // ---------------------------------------------------------------------------
 
@@ -25,14 +25,14 @@ export type AIMessageKind = 'coaching' | 'appreciation'
  * Tombol aksi inline di dalam bubble AI (Quick Actions, Domain 4B).
  *
  * `href` WAJIB: aksi AI yang tidak menuju ke mana-mana (tombol yang diam saat
- * ditekan) adalah janji kosong — dan widget ini dulu punya satu, tombol demo
+ * ditekan) adalah janji kosong - dan widget ini dulu punya satu, tombol demo
  * tanpa tujuan yang menunggu disambungkan ke flow Budget. `kind` cuma memilih
  * ikon di UI (`create` = bikin sesuatu, `open` = buka halaman), jadi ikon tetap
  * tinggal di komponen dan maknanya tetap di data.
  */
 export interface ChatAction {
   label: string
-  /** route tujuan — harus route yang SUDAH ada di repo */
+  /** route tujuan - harus route yang SUDAH ada di repo */
   href: string
   /** 'create' (ikon +) atau 'open' (ikon panah); default 'open' */
   kind?: 'create' | 'open'
@@ -49,18 +49,18 @@ export interface ChatMessage {
    *
    * Dipakai `hooks/use-ai-chat.ts` untuk menandai balasan yang dihitung dari
    * data lokal (bukan model). Sejak revisi UI, widget TIDAK lagi mencetak label
-   * teknis di setiap bubble — penanda ini tetap ada supaya perilaku fallback
+   * teknis di setiap bubble - penanda ini tetap ada supaya perilaku fallback
    * bisa dibedakan di log/test.
    */
   ruleBased?: boolean
 }
 
-/** Domain 4B — sliding window: maks 10 pesan terakhir sebagai context window */
+/** Domain 4B - sliding window: maks 10 pesan terakhir sebagai context window */
 export const AI_CONTEXT_WINDOW = 10
 
 /* ── JALAN MENUJU AI YANG SUNGGUHAN (paket 44) ───────────────────────────────
    Label & route-nya tinggal di sini karena dipakai DUA tempat: tombol di bubble
-   balasan jujur dan banner status di panel AI Coach. Satu literal, satu route —
+   balasan jujur dan banner status di panel AI Coach. Satu literal, satu route -
    dan route-nya harus route yang SUDAH ada (`app/settings/ai/page.tsx`). */
 export const AI_CONNECT_LABEL = 'Hubungkan AI'
 export const AI_CONNECT_HREF = '/settings/ai'
@@ -74,17 +74,17 @@ export const AI_CONNECT_HREF = '/settings/ai'
  */
 export const AI_COACH_ROUTES: string[] = ['/app']
 
-/* Sisa kuota AI TIDAK didefinisikan di sini — angka itu milik
+/* Sisa kuota AI TIDAK didefinisikan di sini - angka itu milik
    `lib/ai-usage-store.ts` + `lib/ai-quota.ts` (satu sumber kebenaran). Widget AI
    Coach membaca `useAiQuota().remainingPct` dari sana supaya gauge di header
    tidak beda cerita dengan kartu sidebar / halaman Billing, dan angkanya BENAR-
    BENAR turun setiap kali user memakai AI (paket 42). */
 
 /**
- * C. Sapaan pembuka CADANGAN — dipakai HANYA kalau ringkasan data nyata tidak
+ * C. Sapaan pembuka CADANGAN - dipakai HANYA kalau ringkasan data nyata tidak
  * tersedia. Sejak paket 65 sapaan utama DIHITUNG dari data user nyata
  * (`buildWelcomeText(collectCoachSummary())` di `hooks/use-ai-chat.ts`), jadi
- * kalimat di bawah TIDAK boleh menyebut nominal apa pun — angka template
+ * kalimat di bawah TIDAK boleh menyebut nominal apa pun - angka template
  * ("Sisa jatah kamu hari ini Rp 150.000", "Kopi naik 35%") adalah halusinasi
  * yang dilarang kanon "jujur di setiap klaim" (PRD 244).
  */
@@ -93,10 +93,10 @@ export const PROACTIVE_WELCOME: Omit<ChatMessage, 'id'> = {
   kind: 'coaching',
   ruleBased: true,
   content:
-    'Yo! Gue Minca, temen ngobrol lo soal duit. Gue bisa bantu catat pengeluaran/pemasukan dan cek kondisi uang lo dari data di app ini — tanpa ngejudge. Mau mulai dari mana?',
+    'Yo! Gue Minca, temen ngobrol lo soal duit. Gue bisa bantu catat pengeluaran/pemasukan dan cek kondisi uang lo dari data di app ini - tanpa ngejudge. Mau mulai dari mana?',
 }
 
-/** C. Quick-suggestion chips di bawah sapaan — tap = kirim sebagai pesan user */
+/** C. Quick-suggestion chips di bawah sapaan - tap = kirim sebagai pesan user */
 export const QUICK_REPLIES = [
   'Pengeluaranku gimana minggu ini?',
   'Ada tips hemat buat tanggal tua?',
@@ -105,10 +105,10 @@ export const QUICK_REPLIES = [
 ] as const
 
 /**
- * G. AI BELUM TERSAMBUNG KE MODEL — jawaban jujur + jalan keluarnya (paket 44).
+ * G. AI BELUM TERSAMBUNG KE MODEL - jawaban jujur + jalan keluarnya (paket 44).
  *
  * Menggantikan `MOCK_FALLBACK_REPLY` yang berbunyi "Fitur AI Coach sedang dalam
- * pengembangan. Nanti aku bisa bantu analisis keuanganmu secara real-time!" —
+ * pengembangan. Nanti aku bisa bantu analisis keuanganmu secara real-time!" -
  * kalimat yang (a) menjanjikan kemampuan yang belum ada, dan (b) tidak
  * menyebutkan satu pun jalan keluar, sehingga user hanya bisa menunggu.
  *
@@ -124,14 +124,14 @@ export const AI_NOT_CONNECTED_REPLY: Omit<ChatMessage, 'id'> = {
   action: { label: AI_CONNECT_LABEL, href: AI_CONNECT_HREF },
 }
 
-/** D. Demo Quick Action — dipicu chip "Bantu atur ulang budget".
+/** D. Demo Quick Action - dipicu chip "Bantu atur ulang budget".
  *  `href` menuju halaman Budget yang SUDAH ada, tempat limit kategori dibuat:
  *  tombol demo yang berhenti dengan pesan "menyusul" lebih buruk daripada tombol
  *  yang mengantar user ke layar yang benar. */
 export const MOCK_LIMIT_REPLY: Omit<ChatMessage, 'id'> = {
   role: 'ai',
   kind: 'coaching',
-  /** aturan lokal (bukan model) — TIDAK menyebut angka yang tidak dihitung */
+  /** aturan lokal (bukan model) - TIDAK menyebut angka yang tidak dihitung */
   ruleBased: true,
   content:
     'Oke, limit kategori bisa kita atur di halaman Budget. Lo bisa tentuin batas per kategori, sisa jatah harian ikut nyesuain otomatis. Mau buka sekarang?',
@@ -144,14 +144,14 @@ export const MOCK_LIMIT_REPLY: Omit<ChatMessage, 'id'> = {
 
 /** F. Balasan untuk seed dari panel "Review Pengeluaran Hari Ini" (prompt 19).
  *  Seed-nya diperiksa SEBELUM pola lain supaya pertanyaan panel tidak jatuh ke
- *  balasan fallback "sedang dalam pengembangan" — panel yang baru menampilkan
+ *  balasan fallback "sedang dalam pengembangan" - panel yang baru menampilkan
  *  angka lengkap lalu dijawab "fitur menyusul" itu pengalaman yang bodoh.
  *  Angkanya sengaja TIDAK diulang di sini (panelnya sudah menampilkan) dan tidak
  *  ada klaim baru soal kondisi user; isinya ajakan melanjutkan obrolan. */
 export const MOCK_SPENDING_REVIEW_REPLY: Omit<ChatMessage, 'id'> = {
   role: 'ai',
   kind: 'coaching',
-  /** melanjutkan panel yang angkanya dihitung data lokal — tanpa model */
+  /** melanjutkan panel yang angkanya dihitung data lokal - tanpa model */
   ruleBased: true,
   content:
     'Barusan kita udah lihat bareng di panel, jadi angkanya nggak gue ulang di sini. Mau lanjut yang mana dulu: rapikan limit kategori, atau cari celah buat nyisihin ke celengan?',
@@ -161,14 +161,14 @@ export const MOCK_SPENDING_REVIEW_REPLY: Omit<ChatMessage, 'id'> = {
 
    Dua kalimat kanon untuk dua keadaan yang dulu diserahkan bulat-bulat ke model:
 
-   1. `AI_OUT_OF_SCOPE_REPLY` — user bertanya hal yang bukan urusan app ini
+   1. `AI_OUT_OF_SCOPE_REPLY` - user bertanya hal yang bukan urusan app ini
       (koding, tugas sekolah, politik, resep, atau soal AI-nya sendiri). Dulu
       model menjawabnya sebagai asisten umum; sejak paket 80 pertanyaan seperti
-      itu DITOLAK dengan kalimat ini — dan TIDAK dikirim ke model, jadi
+      itu DITOLAK dengan kalimat ini - dan TIDAK dikirim ke model, jadi
       penolakannya tidak bergantung pada suasana model (kuota user pun tidak
       terbakar untuk pertanyaan yang memang tidak akan dijawab).
 
-   2. `AI_NO_RECORD_REPLY` — balasan model terbaca sebagai klaim "sudah aku
+   2. `AI_NO_RECORD_REPLY` - balasan model terbaca sebagai klaim "sudah aku
       catat" padahal tidak ada baris yang tertulis (temuan uji pakai: "makn
       gacoan 30k" → dijawab "sudah tercatat sebagai pengeluaranmu", Riwayat tetap
       kosong). Kalimat ini menggantikan klaim itu dan menyebut satu-satunya jalan
@@ -176,7 +176,7 @@ export const MOCK_SPENDING_REVIEW_REPLY: Omit<ChatMessage, 'id'> = {
 export const AI_OUT_OF_SCOPE_REPLY: Omit<ChatMessage, 'id'> = {
   role: 'ai',
   kind: 'coaching',
-  /** tolakan ini datang dari ATURAN app, bukan dari model — labelnya jujur */
+  /** tolakan ini datang dari ATURAN app, bukan dari model - labelnya jujur */
   ruleBased: true,
   content:
     'Ini di luar jangkauan gue. Gue cuma nemenin keuangan lo di CatetInd: catat transaksi, jatah harian, budget per kategori, celengan, sampai hutang. Lanjut ke pengeluaran lo hari ini?',
@@ -188,7 +188,7 @@ export const AI_NO_RECORD_REPLY: Omit<ChatMessage, 'id'> = {
   kind: 'coaching',
   ruleBased: true,
   content:
-    'Gue belum nyatet apa pun dari pesan itu. Catatan baru masuk kalau lo setujui kartu konfirmasi (tombol “Catat”) — gue nggak bisa nulis sendiri ke riwayat. Ketik ulang plus nominalnya, mis. “catet makan gacoan 30k”, nanti gue rapikan di kartunya.',
+    'Gue belum nyatet apa pun dari pesan itu. Catatan baru masuk kalau lo setujui kartu konfirmasi (tombol “Catat”) - gue nggak bisa nulis sendiri ke riwayat. Ketik ulang plus nominalnya, mis. “catet makan gacoan 30k”, nanti gue rapikan di kartunya.',
 }
 
 /* ── BAHASA SHELL PANEL AI COACH ─────────────────────────────────────────────
@@ -211,7 +211,7 @@ export const AI_CHAT_COPY = {
   /**
    * Status AI di panel saat server belum punya kunci model. Copy-nya menyebut
    * sumber jawabannya (data di perangkatmu) tanpa label teknis di setiap bubble
-   * — permintaan pemilik produk: label teknis soal status model dihapus dari UI.
+   * - permintaan pemilik produk: label teknis soal status model dihapus dari UI.
    */
   notConnectedNote:
     'Minca sedang menjawab dari data di perangkatmu, jadi pertanyaan bebas belum bisa dijawab.',
@@ -225,7 +225,7 @@ export const AI_CHAT_COPY = {
    copy di JSX, dan nadanya bisa diaudit sekali jalan.
 
    Nadanya mengikuti PRD 542–568: kolaboratif, bukan otoriter. "AI mengusulkan,
-   user yang memutuskan" — karena itu setiap hasil selalu lewat kartu konfirmasi
+   user yang memutuskan" - karena itu setiap hasil selalu lewat kartu konfirmasi
    yang bisa diedit, dan setiap kegagalan teknis menyebut jalan keluarnya
    (ketik aja), bukan istilah mesin. */
 export const AI_CAPTURE_COPY = {
@@ -243,7 +243,7 @@ export const AI_CAPTURE_COPY = {
   listeningHint: 'Bicara santai aja, nanti aku yang rapikan.',
   listeningPlaceholder: 'Belum kedengeran suara...',
   /**
-   * PAKET 101 — contoh ucapan & cara membatalkan, dipakai stage input suara
+   * PAKET 101 - contoh ucapan & cara membatalkan, dipakai stage input suara
    * milik form Catat (engine). Sebelumnya dua kalimat ini menempel di JSX engine;
    * sekarang copy user-facing tetap tinggal di `lib/` (aturan repo).
    */
@@ -257,7 +257,7 @@ export const AI_CAPTURE_COPY = {
   /**
    * Judul kartu per SUMBER (paket 79). Kalimatnya menyebut apa yang benar-benar
    * terjadi: struk dibaca, suara didengar, tulisan dibaca. User yang MENGETIK
-   * tidak boleh diberi tahu "Ucapanmu udah aku rapikan" — itu klaim palsu, dan
+   * tidak boleh diberi tahu "Ucapanmu udah aku rapikan" - itu klaim palsu, dan
    * itu temuan yang memicu paket ini.
    */
   confirmTitle: {
@@ -265,14 +265,14 @@ export const AI_CAPTURE_COPY = {
     voice: 'Ucapanmu udah aku rapikan',
     chat: 'Tulisanmu udah aku rapikan',
   } as Record<CaptureSource, string>,
-  /** label jejak mentah per sumber — yang mendengar ≠ yang membaca ketikan */
+  /** label jejak mentah per sumber - yang mendengar ≠ yang membaca ketikan */
   transcriptLabel: {
     voice: 'Yang aku denger',
     chat: 'Yang kamu tulis',
   } as Record<'voice' | 'chat', string>,
   /** sedang merapikan KETIKAN user lewat model (sebelum kartu konfirmasi) */
   parsingTitle: 'Lagi aku rapikan tulisanmu... ✨',
-  /** PAKET 101 — versi untuk UCAPAN yang sedang dirapikan di form Catat */
+  /** PAKET 101 - versi untuk UCAPAN yang sedang dirapikan di form Catat */
   parsingVoiceTitle: 'Lagi aku rapikan ucapannya... ✨',
   parsingHint: 'Sebentar ya, aku cocokin nominal, kategori, dan dompetnya',
   fieldLabels: {
@@ -287,7 +287,7 @@ export const AI_CAPTURE_COPY = {
    * PRD A11: confidence < 0.5 → AI wajib mengaku belum yakin.
    *
    * PAKET 79: kalimatnya menyebut "hasil bacanya" (bukan "hasil scan") karena
-   * kartu yang sama juga melayani ucapan & ketikan chat — user yang mengetik tidak
+   * kartu yang sama juga melayani ucapan & ketikan chat - user yang mengetik tidak
    * pernah men-scan apa pun.
    */
   lowConfidenceAlarm: 'AI kurang yakin dengan hasil bacanya. Tolong cek ulang datanya ya ✨',
@@ -295,7 +295,7 @@ export const AI_CAPTURE_COPY = {
   lowFieldHint: 'Yang ini aku belum yakin, boleh dicek dulu?',
   needAmount: 'Isi nominalnya dulu ya 🧩',
   /**
-   * PAKET 54: hasil ekstraksi bisa datang tanpa kategori — itu keadaan sah saat
+   * PAKET 54: hasil ekstraksi bisa datang tanpa kategori - itu keadaan sah saat
    * user mematikan "Kategorisasi Otomatis oleh AI" di Pengaturan
    * (`lib/ai-prefs.ts`), bukan hasil AI yang ragu. Karena itu kalimatnya bukan
    * "aku belum yakin", tapi ajakan memilih: kategori karangan tidak boleh
@@ -303,7 +303,7 @@ export const AI_CAPTURE_COPY = {
    */
   needCategory: 'Pilih kategorinya dulu ya 🧩 Kategori di Riwayat ikut pilihanmu.',
   /**
-   * PAKET 79 — dompet kartu konfirmasi. Dua kalimat terpisah karena dua keadaan
+   * PAKET 79 - dompet kartu konfirmasi. Dua kalimat terpisah karena dua keadaan
    * yang berbeda: (a) tebakan AI tak ada di daftar dompet user, (b) user memang
    * belum punya dompet sama sekali.
    *
@@ -322,14 +322,14 @@ export const AI_CAPTURE_COPY = {
   walletOtherContextNote: (wallet: string) =>
     `Dompet ${wallet} ada di konteks lain, jadi catatan ini ikut ke konteks dompetnya. Pilih dompet lain di kolom Dompet kalau mau tetap di konteks ini.`,
   /**
-   * PAKET 81 — DOMPET DEFAULT DIKATAKAN APA ADANYA.
+   * PAKET 81 - DOMPET DEFAULT DIKATAKAN APA ADANYA.
    *
    * Pertanyaan pemilik produk: "kalau menambah transaksi, defaultnya pakai
-   * dompet yang mana?" Jawabannya aturan yang sudah ada sejak paket 59/79 —
+   * dompet yang mana?" Jawabannya aturan yang sudah ada sejak paket 59/79 -
    * dompet pertama di KONTEKS UANG yang sedang dibuka (Pribadi/Keluarga/Bersama),
    * dan tebakan user sendiri ("pakai gopay") selalu menang atas default itu.
    * Yang tadinya tidak kelihatan adalah ALASANNYA: kartu diam-diam mengisi
-   * dompet, dan user baru sadar saat melihat Riwayat. Kalimat ini menutup itu —
+   * dompet, dan user baru sadar saat melihat Riwayat. Kalimat ini menutup itu -
    * dipakai hanya kalau dompetnya memang tidak disebut user sendiri.
    */
   walletContextNote: (contextLabel: string, wallet: string) =>
@@ -343,7 +343,7 @@ export const AI_CAPTURE_COPY = {
 
   /**
    * PAKET 55: parser suara bisa MENDENGAR kata "transfer", tapi jalur ini tidak
-   * punya tempat menanyakan dompet TUJUAN — dan pindah dana tanpa tujuan bikin
+   * punya tempat menanyakan dompet TUJUAN - dan pindah dana tanpa tujuan bikin
    * saldo dompet berbeda dari cerita (uang keluar, tidak mendarat di mana pun).
    * Jadi kalimatnya mengarahkan ke alur yang benar, bukan menawarkan simpan.
    */
@@ -377,7 +377,7 @@ export const AI_CAPTURE_COPY = {
   voiceFailed: 'Aku keputus di tengah jalan. Coba lagi, atau ketik aja ya 🧩',
   /**
    * PAKET 63: OCR nyata bisa gagal (provider mati, kuota penyedia penuh, atau foto
-   * tak terbaca). Saat itu terjadi, hasilnya TIDAK dikarang — halaman bilang apa
+   * tak terbaca). Saat itu terjadi, hasilnya TIDAK dikarang - halaman bilang apa
    * adanya dan menawarkan foto ulang atau isi manual.
    */
   scanFailed:
@@ -397,11 +397,11 @@ export const AI_CAPTURE_COPY = {
   finishDraftFirst: 'Selesaikan dulu catatan di atas ya, sebentar aja 🧩',
 } as const
 
-/** E. Demo pesan Appreciation — di production dipicu event "transaksi tercatat" */
+/** E. Demo pesan Appreciation - di production dipicu event "transaksi tercatat" */
 export const MOCK_APPRECIATION_REPLY: Omit<ChatMessage, 'id'> = {
   role: 'ai',
   kind: 'appreciation',
-  /** pujian terkurasi (bukan hasil model) — labelnya jujur karena itu */
+  /** pujian terkurasi (bukan hasil model) - labelnya jujur karena itu */
   ruleBased: true,
   content:
     'Makasih udah mau cerita! Ngomongin duit itu nggak gampang, dan lo udah ambil langkah paling penting 💚',
@@ -412,7 +412,7 @@ export const MOCK_APPRECIATION_REPLY: Omit<ChatMessage, 'id'> = {
  *
  * Saat user mengetik ucapan transaksi ("gua habis makan 50k, catet ya"), widget
  * menampilkan KARTU KONFIRMASI yang sama dengan jalur suara/struk. AI baru boleh
- * bilang "sudah aku catat" SETELAH barisnya benar-benar tertulis — karena itu
+ * bilang "sudah aku catat" SETELAH barisnya benar-benar tertulis - karena itu
  * balasannya dibentuk dari `buildRecordedReply()` dengan angka SESUDAH mencatat.
  */
 export const AI_CAPTURE_REPLY = {
@@ -426,28 +426,28 @@ export const AI_CAPTURE_REPLY = {
 /* ── STATUS AI DI HALAMAN PENGATURAN → AI (paket 44 · diperbarui paket 82) ────
    Tombol "Hubungkan AI" di AI Coach menuju `/settings/ai`. Sejak paket 63 model
    AI benar-benar tersambung (kunci HANYA di server), jadi halaman itu menyebut
-   keadaan hari ini apa adanya — termasuk apa yang terjadi kalau sambungannya
+   keadaan hari ini apa adanya - termasuk apa yang terjadi kalau sambungannya
    sedang tak bisa dihubungi (jatuh ke aturan lokal, dengan label jujur).
 
    NAMA MESIN (revisi privasi merek): copy ini dulu menulis nama PENYEDIA di
-   dalam kurung, dan kalimatnya ikut ke bundel klien — jadi siapa pun bisa
+   dalam kurung, dan kalimatnya ikut ke bundel klien - jadi siapa pun bisa
    membacanya dari berkas .js tanpa membuka app. Yang dibutuhkan user bukan nama
    vendor, melainkan tahu APA yang dikirim dan APA yang terjadi saat gagal.
    Karena itu namanya diganti nama mesin milik produk (`AI_ENGINE_NAME` di
-   `lib/ai/engine.ts`, satu sumber) — merek pihak ketiga yang tidak dipakai app
+   `lib/ai/engine.ts`, satu sumber) - merek pihak ketiga yang tidak dipakai app
    ini DILARANG dipakai, dan identitas pemroses data tetap disebut di dokumen
    hukum `lib/legal/privacy.ts` (hak tahu user, UU PDP). */
 
-/* ── 6b. KARTU STATUS AI — DIHAPUS (revisi pemilik repo) ─────────────────────
+/* ── 6b. KARTU STATUS AI - DIHAPUS (revisi pemilik repo) ─────────────────────
    Sebelumnya ada `AI_STATUS_COPY` (badge status sambungan model, judul kartu
    status AI, plus dua paragraf tentang Minca Engine) yang dirender sebagai kartu
    pertama di Pengaturan → AI.
 
    Kartunya dicabut atas permintaan pemilik repo: halaman itu dibuka untuk MENGATUR
    dua switch, bukan untuk membaca cara kerja mesin. Semua isi yang dijanjikan
-   kartu itu TETAP tertulis di dokumen hukum — identitas pemroses & apa yang
+   kartu itu TETAP tertulis di dokumen hukum - identitas pemroses & apa yang
    dikirim ada di `lib/legal/privacy.ts` §AI, sedangkan batas AI Coach ada di
-   `lib/legal/terms.ts` §7 — jadi tidak ada janji yang hilang, hanya tempatnya
+   `lib/legal/terms.ts` §7 - jadi tidak ada janji yang hilang, hanya tempatnya
    yang pindah ke halaman yang memang untuk itu.
 
    `AI_ENGINE_NAME` sendiri tetap hidup di `lib/ai/engine.ts` (dipakai label

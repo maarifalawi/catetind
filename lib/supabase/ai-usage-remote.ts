@@ -8,18 +8,18 @@ import { browserSupabase } from './client'
    kembali ke titik berangkat demo, dan kuota user satu tab tidak pernah sepakat
    dengan tab lainnya (temuan audit Stage 5 #5 yang baru setengah ditutup).
 
-   CATATAN PENTING (keputusan produk — kuota dasar TIDAK di-refill):
+   CATATAN PENTING (keputusan produk - kuota dasar TIDAK di-refill):
    baris `ai_usage` tetap ditulis per (user, bulan, aktivitas) untuk jejak audit,
    tetapi PEMBACAANNYA MENJUMLAHKAN SELURUH BULAN. Artinya kuota dasar hanya
    berlaku SEKALI di bulan pertama paket; begitu bulan berganti, tangki tidak
    otomatis penuh lagi. Untuk memakai AI lagi user membeli token add-on (yang
    memang tidak hangus). Sebelumnya pembacaan hanya bulan berjalan, sehingga
-   setiap tanggal 1 tangki kembali 100% — bukan model bisnis yang diinginkan.
+   setiap tanggal 1 tangki kembali 100% - bukan model bisnis yang diinginkan.
 
    Batas jujur: yang disimpan adalah PEMAKAIAN (jumlah panggilan), bukan token
    provider sungguhan. */
 
-/** bulan berjalan `YYYY-MM` — kunci TULIS baris `ai_usage` (jejak audit).
+/** bulan berjalan `YYYY-MM` - kunci TULIS baris `ai_usage` (jejak audit).
  *  Diturunkan dari `monthKeyOf()` (`lib/ai-quota.ts`) supaya kuncinya SATU
  *  definisi dengan tanggal yang ditampilkan UI. */
 export function currentMonthKey(now = new Date()): string {
@@ -59,7 +59,7 @@ export async function readAiUsage(): Promise<RemoteAiUsage | null> {
       purchased = Math.max(purchased, row.purchased_tokens ?? 0)
     }
     /* Token add-on yang DIBELI berlaku SELAMANYA, jadi saldonya dibaca dari
-       `ai_addons` (satu baris per order_id) — bukan dari `ai_usage` yang kuncinya
+       `ai_addons` (satu baris per order_id) - bukan dari `ai_usage` yang kuncinya
        per BULAN (token di sana akan "hilang" saat bulan berganti). RLS
        `ai_addons` menyaring `user_id = auth.uid()`, jadi yang terbaca hanya
        milik user sendiri. */

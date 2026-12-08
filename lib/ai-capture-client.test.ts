@@ -4,7 +4,7 @@ import type { ExtractedTransaction } from './transaction-ai'
 
 /* Test ini mengunci KONTRAK jembatan klien (paket 101): route dipanggil dengan
    teks/sumber yang benar, balasan yang bentuknya asing tidak pernah dipercaya,
-   dan kegagalan provider TIDAK melempar — pemanggil harus bisa jatuh ke parser
+   dan kegagalan provider TIDAK melempar - pemanggil harus bisa jatuh ke parser
    aturan lokal tanpa kehilangan apa pun. */
 
 const TRANSACTION: ExtractedTransaction = {

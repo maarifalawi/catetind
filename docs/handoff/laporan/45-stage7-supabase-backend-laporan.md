@@ -1,4 +1,4 @@
-# 45 — Stage 7 · Backend Nyata: Supabase (Auth + RLS + Ledger di Server)
+# 45 - Stage 7 · Backend Nyata: Supabase (Auth + RLS + Ledger di Server)
 
 **Paket:** audit fintech lanjutan #45 · **Status:** selesai · **Tanggal:** 27 Sep 2026
 **Project:** `wmswtoyikvgzcvbgdceo` (Northeast Asia · Seoul) · **Kunci klien:** publishable (`NEXT_PUBLIC_SUPABASE_ANON_KEY`, ada di `.env.local` yang gitignored)
@@ -24,8 +24,8 @@ Semua klaim di bawah disertai bukti `curl`/SQL yang bisa diulang.
 
 **Skrip (baru):**
 
-- `scripts/supabase/apply-migrations.mjs` — menerapkan migrasi lewat Management API (`pnpm supabase:migrate`), mencatat riwayat di `supabase_migrations.schema_migrations`, dan **me-reload cache skema PostgREST** di akhir;
-- `scripts/supabase/verify-rls.mjs` — membuktikan "tanpa sesi = tidak ada data" untuk 21 tabel/view + 7 RPC (`pnpm supabase:verify`); keluar dengan kode 1 kalau ada yang bocor.
+- `scripts/supabase/apply-migrations.mjs` - menerapkan migrasi lewat Management API (`pnpm supabase:migrate`), mencatat riwayat di `supabase_migrations.schema_migrations`, dan **me-reload cache skema PostgREST** di akhir;
+- `scripts/supabase/verify-rls.mjs` - membuktikan "tanpa sesi = tidak ada data" untuk 21 tabel/view + 7 RPC (`pnpm supabase:verify`); keluar dengan kode 1 kalau ada yang bocor.
 
 **Kode app (baru):** `lib/supabase/{config,session-cookie,client,server,rest,mappers,money-remote,local-migration,user-settings-remote,ai-usage-remote,invite-remote,realtime}.ts` + `lib/supabase/session-fixture.ts` (helper test).
 
@@ -47,7 +47,7 @@ Semua klaim di bawah disertai bukti `curl`/SQL yang bisa diulang.
 `ledger_row_effects`, `wallet_balances`, `wallet_cash_total`, `debt_balances`,
 `investment_values`, `goal_savings`, `joint_transactions_public`, `user_net_worth`.
 
-**Aturan uang tetap berlaku di server — tidak ada kolom saldo yang bisa ditulis:**
+**Aturan uang tetap berlaku di server - tidak ada kolom saldo yang bisa ditulis:**
 
 ```sql
 select c.table_name, c.column_name
@@ -63,10 +63,10 @@ Saldo = `opening + Σ baris` (`view wallet_balances`), sisa utang =
 `Σ goal_contributions` (`view goal_savings`), net worth = kas + aset + piutang − utang
 (`view user_net_worth`).
 
-**Policy RLS — 67 total, 0 tabel tanpa RLS:**
+**Policy RLS - 67 total, 0 tabel tanpa RLS:**
 
 - 13 tabel ber-`user_id` → empat policy per tabel (`select`/`insert`/`update`/`delete`, semuanya `user_id = auth.uid()`, dengan `with check` untuk tulis) dihasilkan satu loop supaya tidak ada tabel yang "lupa satu operasi";
-- tabel joint berbasis **keanggotaan** (`catetind_is_joint_member(joint_wallet_id)`), bukan `user_id`, karena di dompet bersama `user_id` = siapa yang mengetik catatan — bukan siapa yang boleh melihatnya;
+- tabel joint berbasis **keanggotaan** (`catetind_is_joint_member(joint_wallet_id)`), bukan `user_id`, karena di dompet bersama `user_id` = siapa yang mengetik catatan - bukan siapa yang boleh melihatnya;
 - insert `joint_transactions` juga memaksa `user_id = auth.uid()` dan `paid_by_user_id` salah satu anggota dompet itu;
 - `invite_codes` hanya bisa dibaca/ditulis pembuatnya (penerima lewat RPC). `resolve_invite` sengaja tetap boleh **anon** karena halaman `/join/[code]` menampilkan status undangan sebelum user masuk.
 
@@ -75,7 +75,7 @@ Saldo = `opening + Σ baris` (`view wallet_balances`), sisa utang =
 ## 3. Bukti (a): `curl` REST **tanpa login** → 0 baris / 401
 
 `node scripts/supabase/verify-rls.mjs` (hanya memakai kunci publishable yang memang
-ada di klien — sengaja TIDAK memakai kunci rahasia, karena "aman karena kunci
+ada di klien - sengaja TIDAK memakai kunci rahasia, karena "aman karena kunci
 rahasia" bukan bukti):
 
 ```
@@ -114,7 +114,7 @@ Aman: tidak ada data yang bisa dibaca tanpa sesi.
 ```
 
 Dua baris terakhir perlu dijelaskan apa adanya: `catetind_handle_new_user` adalah
-**fungsi trigger** — ia tidak punya jalur pemanggilan dari luar sama sekali
+**fungsi trigger** - ia tidak punya jalur pemanggilan dari luar sama sekali
 (Postgres menolak fungsi bertipe kembalian `trigger`), jadi "aman"-nya bukan karena
 izinnya dicabut, melainkan karena memang tidak bisa dipanggil; dan
 `resolve_invite` **boleh** dipanggil tanpa login (itu desainnya untuk halaman
@@ -173,17 +173,17 @@ B INSERT ledger_rows memakai user_id A (dipalsukan) -> HTTP 403 |
 dompet A sesudah semua percobaan B -> HTTP 200 | {"id":"bca","name":"BCA"}
 ```
 
-Baca hasilnya begini: `PATCH`/`DELETE` menjawab `200` **dengan isi kosong** — itu
+Baca hasilnya begini: `PATCH`/`DELETE` menjawab `200` **dengan isi kosong** - itu
 cara PostgREST melaporkan "nol baris terpengaruh"; tidak satu pun baris A berubah
 (`dompet A sesudahnya` masih ada). Yang benar-benar ditolak keras adalah **insert
-dengan `user_id` palsu: `403` + `42501`** — persis yang dulu bisa dilakukan sebelum
+dengan `user_id` palsu: `403` + `42501`** - persis yang dulu bisa dilakukan sebelum
 paket ini.
 
 **Batas yang harus dibaca:** token yang sudah di-logout masih diterima PostgREST
 sampai masa berlakunya habis, karena PostgREST memverifikasi JWT secara stateless
 (ia tidak bertanya ke GoTrue tiap request). Yang sudah dibuktikan: token itu tidak
 bisa diperpanjang (`refresh_token_not_found`) dan sudah ditolak Auth
-(`session_not_found`) — sesi memang putus di sisi yang berwenang. Pencabutan yang
+(`session_not_found`) - sesi memang putus di sisi yang berwenang. Pencabutan yang
 instan sampai ke PostgREST perlu JWT berumur pendek; itu belum diubah di project ini.
 
 
@@ -209,7 +209,7 @@ A (perangkat 2) GET wallet_balances -> HTTP 200 | {"wallet_id":"bca","balance":1
 ```
 
 "Perangkat kedua" di sini adalah **sesi baru akun A** lewat tautan berbeda di mesin
-yang sama — itulah yang bisa dibuktikan tanpa browser kedua. Datanya identik dan
+yang sama - itulah yang bisa dibuktikan tanpa browser kedua. Datanya identik dan
 saldonya konsisten (1.450.000 − 25.000 − 15.000 − 32.000 = 1.378.000).
 
 ---
@@ -241,7 +241,7 @@ yang sekarang benar-benar mengirim).
 
 ---
 
-## 7. Bukti (e): dompet bersama (joint) — 2 akun diterima, akun ketiga ditolak
+## 7. Bukti (e): dompet bersama (joint) - 2 akun diterima, akun ketiga ditolak
 
 ```
 === 11. JOINT: A owner, B masuk lewat kode undangan, C ditolak ===
@@ -298,7 +298,7 @@ view joint_transactions_public (B/pasangan) -> HTTP 200 |
 ## 8. Peran IndexedDB setelah migrasi, & cara data lokal dinaikkan
 
 - **IndexedDB bukan lagi sumber kebenaran, tapi tetap dipakai** (`lib/money/idb.ts`
-  TIDAK dihapus — Stage 5 tidak diturunkan): saat login, `hydrateMoneyStore()`
+  TIDAK dihapus - Stage 5 tidak diturunkan): saat login, `hydrateMoneyStore()`
   membaca server lebih dulu (`wallets` + `ledger_rows` + `wallet_balances`); kalau
   tidak ada sesi / server tidak bisa dihubungi, store jatuh ke jalur lokal seperti
   sebelumnya. IndexedDB sekarang berperan sebagai **cache + antrean offline**:
@@ -330,7 +330,7 @@ Dipilih **proxy**, bukan dihapus: `app/api/wallets/store.ts` meneruskan perminta
 ke PostgREST dengan `Authorization: Bearer <token pemanggil>`, jadi database yang
 memutuskan izin (RLS) dan tidak ada state kedua yang bisa berbeda dari database.
 Route handler tetap `requireUser()` sebagai baris pertama (401 tanpa sesi) dan tetap
-`404` — bukan `403` — untuk id milik orang lain, supaya keberadaan baris user lain
+`404` - bukan `403` - untuk id milik orang lain, supaya keberadaan baris user lain
 tidak bocor. Fallback store memory hanya hidup saat `NEXT_PUBLIC_SUPABASE_*` tidak
 ada (test & build tanpa backend) dan tidak pernah aktif kalau backend dipasangkan.
 
@@ -350,7 +350,7 @@ $ pnpm build
  ✓ build sukses; seluruh route ter-render (termasuk /login/verify yang dinamis)
 
 $ pnpm theme:audit
- ✓ palet bersih — 314 file diperiksa, tidak ada warna di luar palet.
+ ✓ palet bersih - 314 file diperiksa, tidak ada warna di luar palet.
 
 $ node scripts/supabase/verify-rls.mjs
  Aman: tidak ada data yang bisa dibaca tanpa sesi.
@@ -358,14 +358,14 @@ $ node scripts/supabase/verify-rls.mjs
 
 **Grep kunci rahasia** (pola kunci rahasia peran server / `sb_`+`secret_`): **0 hasil**
 di `app/`, `lib/`, `components/`, `hooks/`, `scripts/`, `supabase/`. Kunci
-publishable memang ada di `.env.local` (gitignored) dan di prompt handoff — itu
+publishable memang ada di `.env.local` (gitignored) dan di prompt handoff - itu
 memang boleh, karena yang melindungi data adalah RLS (dibuktikan bagian 3).
 
 ---
 
 ## 11. Bug nyata yang ketemu & diperbaiki selama paket ini
 
-Empat hal ini ditemukan karena diuji ke server sungguhan — bukan dari membaca kode:
+Empat hal ini ditemukan karena diuji ke server sungguhan - bukan dari membaca kode:
 
 1. **Rekursi tak berujung di policy `joint_members`** (`42P17`): policy `select`
    memakai subquery ke tabelnya sendiri. Diperbaiki memakai fungsi
@@ -377,7 +377,7 @@ Empat hal ini ditemukan karena diuji ke server sungguhan — bukan dari membaca 
 3. **Grants yang "hidup lagi"**: `drop function` + `create or replace`
    mengembalikan hak default Postgres (EXECUTE untuk PUBLIC), jadi revoke/grant
    harus berada **setelah** definisi fungsi. Versi pertama migrasi menaruhnya
-   sebelum, dan `catetind_push_targets` sempat bisa dipanggil tanpa sesi — ketahuan
+   sebelum, dan `catetind_push_targets` sempat bisa dipanggil tanpa sesi - ketahuan
    oleh `scripts/supabase/verify-rls.mjs`.
 4. **Cache skema PostgREST**: setelah bentuk fungsi berubah, REST masih melayani
    versi lama (gejalanya menyesatkan: `42702` padahal SQL-nya sudah benar). Skrip

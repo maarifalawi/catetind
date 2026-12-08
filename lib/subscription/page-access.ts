@@ -8,13 +8,13 @@
    File ini menjawab pertanyaan itu secara eksplisit. Aturannya:
 
      • `capability: null` → halaman terbuka untuk SEMUA PAKET. Perhatikan:
-       user yang BELUM PUNYA PAKET tidak sampai ke halaman-halaman ini — ia
+       user yang BELUM PUNYA PAKET tidak sampai ke halaman-halaman ini - ia
        dialihkan middleware ke `/checkout` oleh gerbang `app-access.ts`. Jadi
        `capability: null` di sini berarti "tidak ada kunci per-tier", bukan
        "boleh dibuka tanpa bayar".
      • `capability: '...'` → halaman hanya terbuka bila paket memiliki kemampuan
        itu. Sumber kebenaran kemampuan tetap `PLAN_CAPABILITIES` di
-       `lib/data/pricing.ts` — file ini TIDAK menyalin peta paket, hanya
+       `lib/data/pricing.ts` - file ini TIDAK menyalin peta paket, hanya
        menunjuk kemampuan yang membuka halaman.
      • Rute yang tidak terdaftar = TIDAK dikunci. Halaman baru tidak boleh
        mendadak terkunci hanya karena lupa didaftarkan; kalau memang berbayar,
@@ -23,7 +23,7 @@
    Halaman PUBLIK/pre-app tidak didaftarkan di sini: gerbangnya adalah
    `lib/public-routes.ts` (sesi), bukan paket. Jadi `/`, `/login`, `/checkout`,
    `/join`, `/share`, `/bantuan`, dll. selalu bisa dibuka tanpa
-   paket — dan memang harus begitu.
+   paket - dan memang harus begitu.
 
    Pemakaian:
      • `ScreenShell` → menahan render halaman berbayar sampai paket diperiksa;
@@ -64,13 +64,13 @@ export const PAGE_ACCESS: PageAccessRule[] = [
   { path: '/bills', label: 'Tagihan Rutin', capability: null },
   /* Modul lanjutan: terbuka untuk Waras ke atas. Catet Aja tetap punya
      pencatatan manual + budget + tagihan, tapi proyeksi arus uang & net worth
-     adalah nilai utama Paket Waras — lihat `PLANS[].features`. */
+     adalah nilai utama Paket Waras - lihat `PLANS[].features`. */
   { path: '/calendar', label: 'Kalender Cashflow', capability: 'cashflow-calendar' },
   { path: '/wealth', label: 'Kekayaan & Hutang', capability: 'wealth-tracking' },
   /* `/joint` TIDAK dikunci di lapis halaman. Alasannya produk, bukan teknis:
      orang yang DIUNDANG (akun gratis) harus selalu bisa membuka halaman ini
      untuk memasukkan kode undangan. Setelah ia menjadi anggota aktif, seluruh
-     fitur Dompet Bersama terbuka untuknya tanpa membeli paket sendiri —
+     fitur Dompet Bersama terbuka untuknya tanpa membeli paket sendiri -
      yang berlangganan cukup PEMBUAT dompet. Aksi "Buat Dompet" tetap memakai
      gerbang `joint-wallet` di dalam halaman (`LockedFeatureNote`), jadi paket
      gratis tidak mendapat fitur berbayar tanpa undangan. */
@@ -82,7 +82,7 @@ export const PAGE_ACCESS: PageAccessRule[] = [
   { path: '/settings', label: 'Pengaturan', capability: null },
 ]
 
-/** rute paling spesifik lebih dulu — `/settings/ai` sebelum `/settings` */
+/** rute paling spesifik lebih dulu - `/settings/ai` sebelum `/settings` */
 const RULES_BY_SPECIFICITY = [...PAGE_ACCESS].sort((a, b) => b.path.length - a.path.length)
 
 function normalizePath(pathname: string): string {
@@ -110,7 +110,7 @@ export function pageLockCapability(pathname: string): Capability | null {
  * true = paket boleh membuka halaman ini.
  *
  * `planId = null` berarti belum punya paket (atau paket sudah tidak aktif).
- * Halaman tanpa kemampuan tetap terbuka — user tetap boleh membaca dan
+ * Halaman tanpa kemampuan tetap terbuka - user tetap boleh membaca dan
  * mencatat secara manual; yang menahan penulisan adalah `inputLocked`.
  */
 export function canAccessPage(planId: PlanId | null | undefined, pathname: string): boolean {
@@ -142,7 +142,7 @@ export function pageLockText(pathname: string): string | null {
 
 /* ── COPY POPUP UPGRADE UNTUK HALAMAN ───────────────────────────────────────
    Dipakai `UpgradeGateProvider` sebagai alasan spesifik di `UpgradeModal`.
-   Nominal & target paket TIDAK ditulis di sini — modal mengambilnya dari
+   Nominal & target paket TIDAK ditulis di sini - modal mengambilnya dari
    `priceFor()` (sumber yang sama dengan yang ditagih server). */
 
 export const PAGE_ACCESS_COPY = {

@@ -1,5 +1,5 @@
 /**
- * scripts/qa/dump-ui.mjs — daftar kontrol yang BISA DIKLIK di rute nyata
+ * scripts/qa/dump-ui.mjs - daftar kontrol yang BISA DIKLIK di rute nyata
  * (nama aksesibel + label input), dipakai untuk menulis skrip uji berikutnya
  * tanpa menebak selector.
  *

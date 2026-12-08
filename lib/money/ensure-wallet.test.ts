@@ -19,7 +19,7 @@ import {
    Home berbunyi "Akun ini kosong, datanya sudah dihapus" dan deck dompet kosong.
 
    Sebabnya: dompet hanya ditulis di dalam langkah 3. `ensureWalletAccount()`
-   adalah pintu yang dipakai jalur "selesai onboarding" SEHARUSNYA — idempoten,
+   adalah pintu yang dipakai jalur "selesai onboarding" SEHARUSNYA - idempoten,
    jadi aman dipanggil dari langkah 2, langkah 3, pemulihan akun, atau onboarding
    yang diulang.
 
@@ -35,7 +35,7 @@ beforeEach(() => {
   resetMoneyStore()
 })
 
-describe('ensureWalletAccount — dompet hasil onboarding tidak boleh hilang', () => {
+describe('ensureWalletAccount - dompet hasil onboarding tidak boleh hilang', () => {
   it('membuat dompet yang belum ada, lengkap dengan saldo awalnya', () => {
     const wallet = ensureWalletAccount({
       name: 'Dompet Onboarding',
@@ -116,7 +116,7 @@ describe('penanda `purged` di snapshot (dasar kalimat keadaan kosong)', () => {
 
     expect(purged.purged).toBe(true)
     expect(getMoneySnapshot().purged).toBe(true)
-    /* refresh berikutnya membaca penanda dari state tersimpan — kalau hilang di
+    /* refresh berikutnya membaca penanda dari state tersimpan - kalau hilang di
        sini, Home kembali mengklaim "akun ini kosong karena dihapus" padahal
        datanya memang sudah dibuang user (janji privasi paket 43) */
     expect(mergeMoneySnapshot({ wallets: [], rows: [], purged: true }).purged).toBe(true)
@@ -133,14 +133,14 @@ describe('penanda `purged` di snapshot (dasar kalimat keadaan kosong)', () => {
     purgeMoneyStore()
     ensureWalletAccount({ name: 'BCA', type: 'Bank', opening: 500_000 })
     /* kartu keadaan kosong dijaga oleh `isAccountEmpty()`, bukan oleh `purged`
-       sendirian — jadi dompet baru langsung mematikannya */
+       sendirian - jadi dompet baru langsung mematikannya */
     expect(isAccountEmpty(getMoneySnapshot())).toBe(false)
   })
 
   /* ── PENANDA DICABUT SAAT AKUN DIPAKAI LAGI (sinkronisasi) ───────────────────
      Selama `purged` menyala, hidrasi tidak membaca server & antrean kirim sengaja
      pulang. Kalau penandanya tidak dicabut saat user mulai lagi, dompet barunya
-     hanya hidup di perangkat ini — perangkat lain melihat akun kosong. */
+     hanya hidup di perangkat ini - perangkat lain melihat akun kosong. */
   it('menambah dompet mencabut penanda "akun dihapus" (state + yang tersimpan)', async () => {
     purgeMoneyStore()
     expect(getMoneySnapshot().purged).toBe(true)

@@ -2,7 +2,7 @@
 
 /* ── PEMBUKA LAYAR KUNCI DENGAN SENSOR PERANGKAT (WebAuthn lokal) ────────────
    Paket 39. Sebelumnya baris "Buka dengan Sidik Jari / Face ID" hanya
-   `useState` + toast sukses — tidak ada sensor yang pernah dipanggil.
+   `useState` + toast sukses - tidak ada sensor yang pernah dipanggil.
 
    Yang benar-benar terjadi sekarang:
      1. `registerBiometric()` memanggil `navigator.credentials.create()` dengan
@@ -15,7 +15,7 @@
 
    ⚠️ BATAS YANG TIDAK BOLEH DISAMARKAN: tanda tangan (`signature`) dari assertion
    TIDAK diverifikasi di sini, karena verifikasinya wajib dilakukan server
-   (challenge dibuat server, public key disimpan server) — dan repo ini demo tanpa
+   (challenge dibuat server, public key disimpan server) - dan repo ini demo tanpa
    backend. Artinya sensor ini dipakai sebagai **pembuka layar di perangkat yang
    sama**, bukan sebagai otorisasi data. Yang benar-benar menjaga data tetap
    `lib/session.ts` + RLS di produksi. Jangan pakai pola ini untuk hal yang butuh
@@ -40,7 +40,7 @@ function fromBase64Url(value: string): Uint8Array {
 /**
  * Perangkat punya platform authenticator (Windows Hello, Touch ID, Android
  * biometrik, …)? Dipakai pengaturan untuk memutuskan baris biometrik tampil atau
- * tidak — user tidak pernah menjumpai switch yang pasti gagal.
+ * tidak - user tidak pernah menjumpai switch yang pasti gagal.
  */
 export async function isBiometricAvailable(): Promise<boolean> {
   if (
@@ -72,7 +72,7 @@ export async function registerBiometric(user: {
         user: {
           id: new TextEncoder().encode(user.id),
           name: user.email,
-          /* nama boleh kosong (akun tanpa nickname) — WebAuthn tetap butuh label
+          /* nama boleh kosong (akun tanpa nickname) - WebAuthn tetap butuh label
              yang bisa dibaca user di dialog sidik jari, jadi pakai emailnya */
           displayName: user.name || user.email,
         },

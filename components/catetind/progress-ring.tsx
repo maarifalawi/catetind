@@ -12,8 +12,8 @@ import { cn } from '@/lib/utils'
 
    Implementasi sengaja tanpa library chart: dua <circle> + satu <line>. Busur
    mulai dari jam 12 (rotasi -90°) dan `stroke-dasharray` dianimasikan halus
-   (aman untuk `prefers-reduced-motion`). `tickPct` menggambar garis pacing —
-   posisi pengeluaran IDEAL hari ini — sehingga garis ideal dari desain lama
+   (aman untuk `prefers-reduced-motion`). `tickPct` menggambar garis pacing -
+   posisi pengeluaran IDEAL hari ini - sehingga garis ideal dari desain lama
    tidak hilang, hanya pindah ke atas cincin. */
 export function ProgressRing({
   percent,
@@ -31,7 +31,7 @@ export function ProgressRing({
   percent: number
   size?: number
   stroke?: number
-  /** warna hex busur — dari `PACING_HEX` (sumber tunggal status) */
+  /** warna hex busur - dari `PACING_HEX` (sumber tunggal status) */
   color: string
   /** kelas warna track (mis. `text-cream/15` di permukaan gelap) */
   trackClassName?: string

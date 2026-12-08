@@ -41,7 +41,7 @@ export function JointInviteFlow({
   defaultWalletName: string
   /** CTA ditekan: nama dompet disimpan & modal kode undangan dibuka */
   onCreated: (walletName: string) => void
-  /** kembali ke pilihan "Buat / Gabung" (opsional — dipakai `/joint`) */
+  /** kembali ke pilihan "Buat / Gabung" (opsional - dipakai `/joint`) */
   onBack?: () => void
 }) {
   const [walletName, setWalletName] = useState(defaultWalletName)
@@ -200,7 +200,7 @@ export function JointInviteCodeModal({
     let cancelled = false
 
     void (async () => {
-      /* 1. dompet di server dipastikan ada — RPC pembuatan kode menolak pemanggil
+      /* 1. dompet di server dipastikan ada - RPC pembuatan kode menolak pemanggil
          yang belum punya baris `joint_wallets`/`joint_members` */
       const pocket = await ensureJointPocketRemote(walletName)
       if (cancelled) return
@@ -225,7 +225,7 @@ export function JointInviteCodeModal({
       /* 3. belum ada kode aktif MILIK AKUN INI di server: buat kode BARU.
          JANGAN memakai ulang kode sisa localStorage di sini. Kode itu bisa
          milik akun lain di browser yang sama, dan `catetind_create_invite`
-         versi lama memindahkan `created_by` ke akun pengirim — akibatnya
+         versi lama memindahkan `created_by` ke akun pengirim - akibatnya
          pembuat aslinya ditolak dengan "Itu kode undanganmu sendiri". Kode
          yang benar-benar hidup sudah ditangani langkah 2 (dibaca dari server). */
       const local = createInvite(walletId)
@@ -252,7 +252,7 @@ export function JointInviteCodeModal({
    * Kode boleh DIBAGIKAN hanya kalau benar-benar tercatat di `invite_codes`.
    *
    * Sebelum ini kode lokal tetap tampil + tombol Bagikan/Salin hidup walau
-   * pengiriman ke server gagal — user membagikan tautan yang pasti dijawab
+   * pengiriman ke server gagal - user membagikan tautan yang pasti dijawab
    * "Kodenya nggak ketemu" di perangkat pasangannya. Saklar ini menutupnya:
    * gagal kirim = tidak ada tombol bagikan, yang ada tombol coba lagi.
    */

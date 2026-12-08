@@ -1,14 +1,14 @@
 /* ── PENGATURAN PRIVASI DI PERANGKAT (dipakai provider & file ekspor) ─────────
    Satu-satunya preferensi privasi yang benar-benar disimpan adalah "sensor
    nominal" (tombol mata). Sebelum paket 43, kuncinya hidup sebagai konstanta
-   privat di dalam `components/catetind/privacy-provider.tsx` — artinya file
+   privat di dalam `components/catetind/privacy-provider.tsx` - artinya file
    EKSPOR tidak punya cara jujur membacanya tanpa mengimpor KOMPONEN dari `lib/`
    (arah impor repo ini selalu komponen → lib).
 
    Karena itu kuncinya pindah ke sini: provider & file ekspor membaca sumber
    yang sama, dan tidak ada dua kunci yang bisa berbeda. */
 
-/** kunci localStorage — nama lama dipertahankan supaya preferensi user tidak hilang */
+/** kunci localStorage - nama lama dipertahankan supaya preferensi user tidak hilang */
 export const PRIVACY_MASKED_KEY = 'catet-ind-privacy-masked'
 
 /**
@@ -28,13 +28,13 @@ export function readMaskedSetting(): boolean {
    Keluhan nyata pemilik produk: "setelah pindah tab, angka tersensor dan tetap
    tersensor". Penyebabnya versi pertama MEMPERSIST sensor otomatis, jadi satu
    kali app switcher dibuka user terkurung di mode sensor sampai ia menekan tombol
-   mata sendiri. Dua fungsi murni di bawah ini mengunci aturan penggantinya —
+   mata sendiri. Dua fungsi murni di bawah ini mengunci aturan penggantinya -
    dieksekusi langsung oleh `components/catetind/privacy-provider.tsx`:
 
-     1. `maskedForVisibility()` — yang tampil = pilihan user ATAU sensor sementara;
-     2. `autoMaskedForHidden()`  — sensor sementara hidup HANYA selama tab
+     1. `maskedForVisibility()` - yang tampil = pilihan user ATAU sensor sementara;
+     2. `autoMaskedForHidden()`  - sensor sementara hidup HANYA selama tab
         disembunyikan, jadi begitu app kembali terlihat nominalnya LANGSUNG tampil;
-     3. `maskedSettingValue()`   — yang disimpan ke localStorage cuma pilihan user.
+     3. `maskedSettingValue()`   - yang disimpan ke localStorage cuma pilihan user.
 
    Dipisah dari provider (yang butuh React/DOM) supaya aturan ini bisa diuji
    sebagai logika biasa: `lib/privacy-settings.test.ts`. */
@@ -53,7 +53,7 @@ export function maskedForVisibility(userMasked: boolean, autoMasked: boolean): b
 }
 
 /**
- * Nilai yang DIPERSIST — SENGAJA hanya pilihan user.
+ * Nilai yang DIPERSIST - SENGAJA hanya pilihan user.
  *
  * Sensor sementara tidak pernah ikut disimpan: itulah perbedaan yang membuat
  * "pindah tab → sensor, kembali → tampil" mungkin. Tombol mata tetap permanen

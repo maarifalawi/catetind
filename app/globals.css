@@ -1,30 +1,30 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-/* CSS wajib Lenis (smooth scroll global) — mengatur tinggi wrapper, area yang
+/* CSS wajib Lenis (smooth scroll global) - mengatur tinggi wrapper, area yang
    di-prevent (data-lenis-prevent), dan kunci overflow saat instance di-stop */
 @import 'lenis/dist/lenis.css';
 
-/* Docs tidak pernah dirender — jangan ikut dipindai Tailwind sebagai sumber
+/* Docs tidak pernah dirender - jangan ikut dipindai Tailwind sebagai sumber
    kelas. Tanpa ini, contoh nama kelas di docs/theme/PALETTE.md ikut
    menghasilkan utility nyasar di CSS produksi (mis. `bg-ivory`). */
 @source not '../docs';
 
 @custom-variant dark (&:is(.dark *));
 
-/* ── TIPOGRAFI — HANYA SATU FONT DI SELURUH SISTEM: INTER DISPLAY ────────────
+/* ── TIPOGRAFI - HANYA SATU FONT DI SELURUH SISTEM: INTER DISPLAY ────────────
    Inter Display → SEMUA teks (body, label, chip, tombol, judul, angka).
 
    Satu typeface untuk semua peran: `--font-sans` dan `--font-display`
    sama-sama menunjuk `var(--font-inter)`, dan potongan optiknya DIKUNCI ke
    "Display" oleh blok `html` di bawah. Jadi kelas `font-sans` maupun
    `font-display` yang sudah tersebar di seluruh komponen merender wajah huruf
-   yang PERSIS sama — tidak ada font kedua di mana pun.
+   yang PERSIS sama - tidak ada font kedua di mana pun.
 
    Inter DIBUNDEL DI REPO (`app/fonts/inter-latin-variable.woff2`) dan dimuat
    `next/font/local` di app/layout.tsx. Jadi TIDAK ada `@font-face` manual di
    file ini, TIDAK ada request ke CDN font (build maupun runtime), dan TIDAK ada
-   layout shift — hasilnya sama persis di Windows, macOS, dan Android.
+   layout shift - hasilnya sama persis di Windows, macOS, dan Android.
 
    KENAPA TIDAK LAGI `next/font/google`: kalau fonts.googleapis.com tidak bisa
    dihubungi, Next cuma memberi PERINGATAN lalu memakai fallback Arial
@@ -33,22 +33,22 @@
 
    Kenapa "Inter Display" bukan family terpisah: Inter adalah SATU keluarga
    variable dengan axis `opsz` 14–32. Potongan "Inter Display" adalah instance
-   `opsz: 32` dari font yang sama — bukan file/family kedua. Karena itu optical
+   `opsz: 32` dari font yang sama - bukan file/family kedua. Karena itu optical
    sizing otomatis dimatikan dan `opsz` dipaku ke 32 untuk SEMUA ukuran teks,
    bukan hanya teks besar seperti perilaku `font-optical-sizing: auto`.
 
-   ── SKALA BOBOT — TIDAK ADA BOLD BERAT ──────────────────────────────────────
+   ── SKALA BOBOT - TIDAK ADA BOLD BERAT ──────────────────────────────────────
    Inter Display sudah terlihat lebih tegas pada bobot yang sama, jadi bobot
    maksimum app ini adalah `font-semibold` (600). Utility `font-bold` (700),
    `font-extrabold` (800), dan `font-black` (900) DIPETAKAN ke 600 lewat blok
-   `@theme` di bawah, dan `<b>`/`<strong>` juga dikunci di 600 — supaya tidak
+   `@theme` di bawah, dan `<b>`/`<strong>` juga dikunci di 600 - supaya tidak
    ada teks yang tiba-tiba terasa terlalu tebal.
      • Judul (h1–h3) & angka besar/metrik  → `font-semibold` (600).
      • Semua teks lain (label, chip, eyebrow, tombol, catatan, input) →
        `font-medium` (500) atau lebih ringan.
    Hierarki dibawa selisih tipis (600 vs 500) + ukuran/opasitas, bukan tebal.
 
-   ── RESEP JUDUL HALAMAN (H1) — SATU RESEP UNTUK SEMUA HALAMAN ──────────────
+   ── RESEP JUDUL HALAMAN (H1) - SATU RESEP UNTUK SEMUA HALAMAN ──────────────
    Resep kanonik (dipakai Dashboard, Riwayat & Insight, Tagihan Rutin, Budget &
    Target, Pengaturan + sub-halaman, Kalender, Bantuan, Lainnya, Ajak Teman,
    Panduan Install, Overview):
@@ -63,27 +63,27 @@
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* BREAKPOINT LANDING — dua nilai ini PERSIS batas media query export Framer
+  /* BREAKPOINT LANDING - dua nilai ini PERSIS batas media query export Framer
      (tablet 810–1199.98px, desktop ≥1200px). Dipakai lewat varian
      `landing-tab:` dan `landing:` di components/landing/lp/* supaya responsifnya
-     tidak bergeser dari desain asli — bukan `md:`/`xl:` bawaan Tailwind. */
+     tidak bergeser dari desain asli - bukan `md:`/`xl:` bawaan Tailwind. */
   --breakpoint-landing-tab: 810px;
   --breakpoint-landing: 1200px;
-  /* animasi panah panduan install iOS — token @theme supaya utility-nya tetap
+  /* animasi panah panduan install iOS - token @theme supaya utility-nya tetap
      bisa dimatikan lewat varian motion-reduce:animate-none */
   --animate-install-arrow-bounce: install-arrow-bounce 1.5s ease-in-out infinite;
-  /* halaman depan (welcome) — kartu-kartu mini mengapung pelan di atas kanvas
+  /* halaman depan (welcome) - kartu-kartu mini mengapung pelan di atas kanvas
      hitam. Durasi & delay di-set inline per kartu supaya tidak bergerak
      serempak; token @theme supaya tetap bisa dimatikan lewat
      `motion-reduce:animate-none`. */
   --animate-welcome-float: welcome-float 6s ease-in-out infinite;
-  /* adegan hero landing (ponsel di tangan) — mengapung SANGAT pelan; token
+  /* adegan hero landing (ponsel di tangan) - mengapung SANGAT pelan; token
      @theme supaya utility-nya bisa dimatikan lewat `motion-reduce:animate-none` */
   --animate-hero-device: hero-device-float 9s ease-in-out infinite;
-  /* marquee avatar landing — 20 detik linear tanpa jeda; dimatikan lewat
+  /* marquee avatar landing - 20 detik linear tanpa jeda; dimatikan lewat
      `motion-reduce:animate-none` dan dipause saat hover/fokus */
   --animate-landing-marquee: landing-marquee 20s linear infinite;
-  /* ── SHADOW LANDING — SATU SUMBER ────────────────────────────────────────
+  /* ── SHADOW LANDING - SATU SUMBER ────────────────────────────────────────
      Sebelumnya 18 nilai `rgba(69,89,78,…)`/hitam ditulis langsung di className.
      Semua bayangan landing sekarang memakai token ini; jangan menulis
      `shadow-[0_…_rgba(…)]` lagi di komponen. */
@@ -101,7 +101,7 @@
   --shadow-landing-rail: 0 8px 24px rgba(0, 0, 0, 0.06);
   --shadow-landing-thumb: 0 1px 4px rgba(0, 0, 0, 0.18);
   /* ═══════════════════════════════════════════════════════════════════════════
-     PALET WARNA KANON — "EARTH PASTEL"  ·  SATU SUMBER KEBENARAN WARNA
+     PALET WARNA KANON - "EARTH PASTEL"  ·  SATU SUMBER KEBENARAN WARNA
      Dokumen lengkap + cara kembali ke palet lama: docs/theme/PALETTE.md
      Snapshot palet lama (Forest/Lime): docs/theme/legacy-palette-forest-lime.css
 
@@ -113,37 +113,37 @@
   /* ── LAPIS 1 · PALET KANON (10 warna) ──────────────────────────────────── */
   /* REVISI: Soil awalnya coklat tanah `503A3A`. Atas permintaan desain diganti
      HITAM murni. Sejak revisi tipografi terakhir, HITAM dipakai untuk GARIS,
-     scrim, dan permukaan (`bg-ink`), TIDAK lagi untuk teks di latar terang —
+     scrim, dan permukaan (`bg-ink`), TIDAK lagi untuk teks di latar terang -
      teks kini memakai Evergreen (`forest` `#45594e`). Turunan "soil-deep/
      deepest" ikut hitam dan bayangan memakai rgba(0, 0, 0, …) yang netral. */
-  --color-soil: #000000; /* 15% · hitam — garis, scrim, permukaan (bukan teks) */
-  --color-evergreen: #45594e; /* 15% · hijau tua — permukaan brand */
+  --color-soil: #000000; /* 15% · hitam - garis, scrim, permukaan (bukan teks) */
+  --color-evergreen: #45594e; /* 15% · hijau tua - permukaan brand */
   /* Ivory tetap tersimpan di palet, tapi BUKAN permukaan dasar lagi: latar &
      kartu memakai PUTIH (token `canvas`, alias `cream`) sesuai arah desain.
      Pakai ivory hanya kalau butuh aksen hangat yang eksplisit. */
-  --color-ivory: #fbf6d9; /* 15% · gading — aksen hangat (bukan permukaan) */
-  --color-oat: #ebe4de; /* 15% · gandum — permukaan sekunder */
-  --color-plum: #b89191; /* 7.5% · prem — alert / lewat batas */
-  --color-olive: #b5b987; /* 7.5% · zaitun — status aman */
-  --color-thistle: #91a0b8; /* 7.5% · biru dusty — info / netral */
+  --color-ivory: #fbf6d9; /* 15% · gading - aksen hangat (bukan permukaan) */
+  --color-oat: #ebe4de; /* 15% · gandum - permukaan sekunder */
+  --color-plum: #b89191; /* 7.5% · prem - alert / lewat batas */
+  --color-olive: #b5b987; /* 7.5% · zaitun - status aman */
+  --color-thistle: #91a0b8; /* 7.5% · biru dusty - info / netral */
   /* `leaf` = palet "Sage" (#91bb9e). Dinamai leaf karena `--color-sage`
      sudah dipakai sebagai PERMUKAAN PUCAT (kini = Oat) di ratusan tempat. */
-  --color-leaf: #91bb9e; /* 7.5% · hijau sage — uang & positif */
-  --color-cantelope: #ffb885; /* 5% · melon — pengeluaran / hati-hati */
-  --color-daisy: #ecd768; /* 5% · kuning — pop brand & highlight */
+  --color-leaf: #91bb9e; /* 7.5% · hijau sage - uang & positif */
+  --color-cantelope: #ffb885; /* 5% · melon - pengeluaran / hati-hati */
+  --color-daisy: #ecd768; /* 5% · kuning - pop brand & highlight */
 
   /* ── NETRAL TEKNIS ─────────────────────────────────────────────────────── */
   /* Dasar halaman & kartu = PUTIH RATA. Satu-satunya warna di luar 10 warna
      palet. Karena kartu juga putih, batas antar-permukaan dibawa oleh hairline
-     `ring`/`border`-soil (skala 8–16%) + shadow lembut — bukan perbedaan hue.
+     `ring`/`border`-soil (skala 8–16%) + shadow lembut - bukan perbedaan hue.
      Jangan pakai `canvas` untuk chip/pill kecil: itu tugasnya Oat (`sage`). */
   --color-canvas: #ffffff;
 
   /* ── LAPIS 2 · ALIAS SEMANTIK (nama yang dipakai komponen) ─────────────── */
-  --color-ink: #000000; /* = soil (hitam) — `bg-ink`/ring/scrim, BUKAN teks */
+  --color-ink: #000000; /* = soil (hitam) - `bg-ink`/ring/scrim, BUKAN teks */
   --color-forest: #45594e; /* = evergreen */
   --color-forest-soft: #52685c; /* turunan evergreen (dicerahkan) */
-  /* ── TEKS SEKUNDER — SOLID, BUKAN OPACITY ────────────────────────────────
+  /* ── TEKS SEKUNDER - SOLID, BUKAN OPACITY ────────────────────────────────
      Opacity 40–60% di atas putih cuma menghasilkan 1,9–2,9:1 dan gagal WCAG
      AA. Dua token ini SATU-SATUNYA cara menurunkan hierarki teks:
        forest-muted   5,7:1 di canvas · 4,6:1 di sage   → body, label, catatan
@@ -156,10 +156,10 @@
   --color-mint-soft: #dbe4c7; /* turunan leaf (tint) */
   --color-sage: #ebe4de; /* = oat (permukaan pucat) */
   --color-cream: #ffffff; /* = canvas (dasar putih) */
-  /* Charcoal CTA hero landing — token khusus untuk badan tombol CTA hero,
+  /* Charcoal CTA hero landing - token khusus untuk badan tombol CTA hero,
      diambil dari computed style export Framer. Bukan teks/permukaan umum. */
   --color-graphite: #35363b;
-  /* palet status Daily HUD — kanon PRD Domain 2B.2 (BUKAN merah untuk over-budget) */
+  /* palet status Daily HUD - kanon PRD Domain 2B.2 (BUKAN merah untuk over-budget) */
   --color-hud-sage: #b5b987; /* = olive   · aman / on-track */
   --color-hud-amber: #ffb885; /* = cantelope · mendekati batas */
   --color-hud-terracotta: #b89191; /* = plum  · lewat batas */
@@ -172,7 +172,7 @@
      perlu lagi menulis `from-[#hex]` / `to-[#hex]` langsung. */
   --color-evergreen-light: #c4c7af; /* Evergreen + Ivory 70% */
   --color-evergreen-deep: #1f2823; /* Evergreen ×0.45 */
-  --color-evergreen-deeper: #161c19; /* Evergreen ×0.32 — shade tergelap kartu */
+  --color-evergreen-deeper: #161c19; /* Evergreen ×0.32 - shade tergelap kartu */
   --color-olive-light: #e6e4c0; /* Olive + Ivory 70% */
   --color-olive-deep: #51533d; /* Olive ×0.45 */
   --color-thistle-light: #dbdccf; /* Thistle + Ivory 70% */
@@ -228,9 +228,9 @@
 
 :root {
   color-scheme: light;
-  /* token shadcn/ui — dipetakan ke palet kanon "Earth Pastel" (docs/theme/PALETTE.md) */
-  --background: #ffffff; /* canvas — latar halaman putih rata */
-  --foreground: #45594e; /* evergreen — teks di latar terang (bukan hitam) */
+  /* token shadcn/ui - dipetakan ke palet kanon "Earth Pastel" (docs/theme/PALETTE.md) */
+  --background: #ffffff; /* canvas - latar halaman putih rata */
+  --foreground: #45594e; /* evergreen - teks di latar terang (bukan hitam) */
   --card: #ffffff; /* putih */
   --card-foreground: #45594e; /* evergreen */
   --popover: #ffffff; /* putih */
@@ -266,7 +266,7 @@
 /* ── BOBOT FONT: BOLD DIPETAKAN KE SEMIBOLD ──────────────────────────────────
    Permintaan desain: teks yang perlu tegas cukup semibold, jangan lebih berat.
    Dengan memetakan token `bold`/`extrabold`/`black` ke 600, kelas lama (atau
-   kelas baru yang tidak sengaja memakai `font-bold`) tetap ringan — tidak perlu
+   kelas baru yang tidak sengaja memakai `font-bold`) tetap ringan - tidak perlu
    berburu kelas satu per satu. `font-semibold` sendiri tetap 600. */
 @theme {
   --font-weight-bold: 600;
@@ -281,8 +281,8 @@
    catatan kaki.
 
    Perbaikannya SATU TINGKAT, bukan desain ulang: seluruh teks di bawah 20 px
-   naik 1 px — termasuk kelas `text-[…px]` yang tersebar di komponen app
-   (`components/catetind`, `components/dashboard`, `components/ui`) — sehingga
+   naik 1 px - termasuk kelas `text-[…px]` yang tersebar di komponen app
+   (`components/catetind`, `components/dashboard`, `components/ui`) - sehingga
    hierarkinya tetap:
      · label mikro 10 → 11 px, meta 11,5 → 12,5 px,
      · body/label 13 → 14 px,
@@ -295,13 +295,13 @@
    baris tidak terasa sesak setelah hurufnya membesar (mis. sm: 21,4 px).
    Angka px di komentar = nilai hasil (bukan tebakan). */
 @theme {
-  --text-xs: 0.8125rem; /* 13 px — sebelumnya 12 */
+  --text-xs: 0.8125rem; /* 13 px - sebelumnya 12 */
   --text-xs--line-height: 1.0625rem; /* 17 px */
-  --text-sm: 0.9375rem; /* 15 px — sebelumnya 14 */
+  --text-sm: 0.9375rem; /* 15 px - sebelumnya 14 */
   --text-sm--line-height: 1.34375rem; /* 21,5 px */
-  --text-base: 1.0625rem; /* 17 px — sebelumnya 16 */
+  --text-base: 1.0625rem; /* 17 px - sebelumnya 16 */
   --text-base--line-height: 1.59375rem; /* 25,5 px */
-  --text-lg: 1.1875rem; /* 19 px — sebelumnya 18 */
+  --text-lg: 1.1875rem; /* 19 px - sebelumnya 18 */
   --text-lg--line-height: 1.84375rem; /* 29,5 px */
 }
 
@@ -345,7 +345,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {
     color-scheme: dark;
-    /* nilai SAMA dengan `.dark` di atas — palet kanon, sisi gelap */
+    /* nilai SAMA dengan `.dark` di atas - palet kanon, sisi gelap */
     --background: #000000; /* hitam */
     --foreground: #ffffff; /* putih */
     --card: #000000; /* hitam */
@@ -388,7 +388,7 @@
     @apply text-foreground;
   }
   /* `b`/`strong` bawaan browser memakai `bolder` (dari 500 bisa melompat ke
-     700) — dikunci ke semibold supaya penekanan teks tidak pernah berat. */
+     700) - dikunci ke semibold supaya penekanan teks tidak pernah berat. */
   b,
   strong {
     font-weight: 600;
@@ -411,22 +411,22 @@ html {
   letter-spacing: -0.011em;
 }
 
-/* ── KANVAS DOKUMEN: SELALU PUTIH — TERMASUK AREA "PULL-DOWN" ─────────────────
+/* ── KANVAS DOKUMEN: SELALU PUTIH - TERMASUK AREA "PULL-DOWN" ─────────────────
      `html`/`body` DIKUNCI ke putih kanonik (`canvas`), tidak lagi mengikuti
      `--background` yang jadi HITAM di tema gelap.
 
      Kenapa ini perlu: SELURUH permukaan app ini putih dengan token STATIS
-     (`bg-canvas` / `bg-cream`, plus `text-forest`) — jadi tema gelap cuma
+     (`bg-canvas` / `bg-cream`, plus `text-forest`) - jadi tema gelap cuma
      memetakan token shadcn/ui, bukan mewarnai halaman. Selama `--background`
      masih hitam, semua area yang TIDAK tertutup konten jadi hitam polos di
      tengah app yang putih:
        • karet overscroll saat halaman ditarik ke bawah di HP ("pull-down"),
        • sisa ruang di bawah halaman yang isinya lebih pendek dari layar.
      Contoh nyata: Dashboard tampak putih seluruhnya, tapi begitu ditarik ke
-     bawah muncul pita hitam — terlihat seperti bug, dan memang bug. Benchmark
+     bawah muncul pita hitam - terlihat seperti bug, dan memang bug. Benchmark
      (Fundy) menampilkan pita putih polos; itu yang kita samakan.
 
-     `html` yang menahan warna ini — bukan hanya `body` — karena latar ELEMEN
+     `html` yang menahan warna ini - bukan hanya `body` - karena latar ELEMEN
      AKAR itulah yang dipakai browser untuk area di luar dokumen (rubber-band /
      overscroll) dan untuk menebak warna UI bawaannya. `body` ikut dikunci
      supaya tidak ada celah warna lain di bawah konten.
@@ -442,13 +442,13 @@ html {
      dalam layer (cascade layer), sedangkan blok `.dark` dan blok
      `@media (prefers-color-scheme: dark)` di atas sama-sama ditulis di luar
      layer. Kalau aturan ini ditaruh di dalam `@layer base`, `color-scheme:
-     dark` milik mereka tetap menang — jadi ia sengaja diletakkan di sini,
+     dark` milik mereka tetap menang - jadi ia sengaja diletakkan di sini,
      setelah keduanya, dengan selector `:root.light`/`:root.dark` yang
      spesifikasinya juga lebih tinggi (0,1,1 vs 0,1,0).
 
      Satu-satunya efek samping yang perlu diingat: karena tanpa layer, latar ini
      juga mengalahkan utility `bg-*` yang dipasang di `html`/`body`. Tidak ada
-     satu pun tempat di repo ini yang mewarnai `html`/`body` dari sisi JSX —
+     satu pun tempat di repo ini yang mewarnai `html`/`body` dari sisi JSX -
      dan memang tidak boleh, karena halaman yang butuh latar gelap mewarnai
      elemennya sendiri (`bg-ink` di `<main>`), bukan dokumennya.
 
@@ -484,7 +484,7 @@ body {
   background: rgb(69 89 78 / 0.32);
 }
 
-/* kontainer gulir horizontal (chip filter, deret kartu insight, tab kekayaan) —
+/* kontainer gulir horizontal (chip filter, deret kartu insight, tab kekayaan) -
    scrollbar disembunyikan supaya tepi kartu tidak
    terpotong garis; gulir tetap jalan lewat swipe jari / trackpad. Dipakai
    bersama `snap-x snap-mandatory` sehingga kartu berhenti rapi di tepi.
@@ -499,7 +499,7 @@ body {
   display: none;
 }
 
-/* kilau berjalan di bar progres "Progress to Unlock" (Riwayat & Insight) —
+/* kilau berjalan di bar progres "Progress to Unlock" (Riwayat & Insight) -
    garis cahaya tipis menyapu dari kiri ke kanan supaya progres yang belum
    selesai terasa hidup & bikin penasaran. Dipakai via `.progress-shimmer`
    (posisi absolut di dalam isi bar). */
@@ -604,7 +604,7 @@ body {
   }
 }
 
-/* deck dompet memakai engine slot-based di wallet-card-stack.tsx —
+/* deck dompet memakai engine slot-based di wallet-card-stack.tsx -
    transisi kartu dihitung per frame via rAF, bukan keyframe CSS */
 /* baris transaksi masuk satu per satu dari bawah */
 @keyframes row-in {
@@ -649,7 +649,7 @@ body {
   }
 }
 
-/* titik-titik "AI lagi ngetik" — naik turun berurutan via animation-delay inline */
+/* titik-titik "AI lagi ngetik" - naik turun berurutan via animation-delay inline */
 @keyframes typing-dot {
   0%,
   60%,
@@ -667,7 +667,7 @@ body {
   animation: bubble-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-/* kepingan puzzle baru "nempel" ke papan — dipakai `puzzle-piece-enter` di
+/* kepingan puzzle baru "nempel" ke papan - dipakai `puzzle-piece-enter` di
    plant-illustration.tsx. `transform-box: fill-box` WAJIB untuk SVG: tanpa itu
    transform-origin `center` dihitung dari viewBox, bukan dari kepingannya. */
 @keyframes puzzle-snap {
@@ -725,7 +725,7 @@ body {
   animation: typing-dot 1.1s ease-in-out infinite;
 }
 
-/* angka live (FOMO counter & sisa slot early bird) — pop halus tiap kali
+/* angka live (FOMO counter & sisa slot early bird) - pop halus tiap kali
    bertambah/berkurang supaya mata user tertarik ke perubahannya. Elemen
    di-remount via key={angka} sehingga animasi ikut terputar ulang. */
 @keyframes count-pop {
@@ -742,8 +742,8 @@ body {
 /* ── ATURAN PERFORMA: overlay fullscreen JANGAN pakai backdrop-blur ──────────
    `backdrop-filter: blur()` seluas viewport memaksa browser menghitung ulang
    blur di SETIAP frame selama overlay beranimasi (buka/tutup). Konten di
-   belakang overlay memang terus repaint — komet CashFlowCard, ayunan tanaman,
-   titik `animate-ping`, `.progress-shimmer` — sehingga hasilnya frame drop
+   belakang overlay memang terus repaint - komet CashFlowCard, ayunan tanaman,
+   titik `animate-ping`, `.progress-shimmer` - sehingga hasilnya frame drop
    besar: popup terasa "patah-patah".
 
    Overlay CatetInd (Vaul sheet, modal web, dialog konfirmasi) karenanya hanya
@@ -752,7 +752,7 @@ body {
    1. pakai blur tapi PAUSE semua animasi halaman di belakangnya
       (`animation-play-state: paused` pada subtree halaman), atau
    2. batasi blur ke area panel saja, bukan selebar viewport.
-   Blur di panel/kartu kecil (mis. headerAI Coach, kartu kaca) tetap boleh —
+   Blur di panel/kartu kecil (mis. headerAI Coach, kartu kaca) tetap boleh -
    luasnya kecil dan backdrop-nya relatif statis. */
 
 /* ── PERFORMA MOBILE: JEDA ANIMASI HIAS SAAT OVERLAY TERBUKA (paket 86) ──────
@@ -760,20 +760,20 @@ body {
    biayanya masih ada: konten di BELAKANG overlay tetap beranimasi (ayunan
    tanaman, kilau `.progress-shimmer`, denyut `animate-ping`) selama animasi
    buka/tutup overlay. Di WebKit (iOS Safari) kombinasi inilah yang terasa
-   sebagai frame drop — terutama di HP kelas menengah.
+   sebagai frame drop - terutama di HP kelas menengah.
 
-   Karena itu begitu ada overlay yang mengunci halaman — bottom sheet Vaul
+   Karena itu begitu ada overlay yang mengunci halaman - bottom sheet Vaul
    (`body[data-catetind-sheet-open]`), panel yang memakai `useBodyScrollLock`
    (`body[data-catetind-overlay-open]`, hooks/use-body-scroll-lock.ts), atau jalur
-   `react-remove-scroll` milik Vaul (`body[data-scroll-locked]`) — animasi HIAS di
+   `react-remove-scroll` milik Vaul (`body[data-scroll-locked]`) - animasi HIAS di
    dalam konten halaman DIJEDA.
 
    Sengaja BUKAN "semua animasi": daftarnya cuma elemen dekoratif latar. Penanda
    `[class*=…]` dipakai karena animasinya ditulis sebagai utility Tailwind
    (`animate-ping`, `animate-[…]`). Ruang lingkup dibatasi ke
-   `[data-catetind-page-root]` supaya animasi di dalam panel/sheet — slide-in
+   `[data-catetind-page-root]` supaya animasi di dalam panel/sheet - slide-in
    overlay, titik mengetik, denyut scan struk yang di-render lewat PORTAL ke
-   <body> — TIDAK ikut berhenti; justru dialah yang sedang berinteraksi user.
+   <body> - TIDAK ikut berhenti; justru dialah yang sedang berinteraksi user.
    (Selector ini tidak berlapis `@layer`, jadi menang atas utility Tailwind
    tanpa perlu `!important`.) */
 body[data-catetind-sheet-open='true'] [data-catetind-page-root] :is(
@@ -821,7 +821,7 @@ textarea::placeholder {
   transition-duration: 0.28s;
 }
 
-/* overlay ikut menutup lebih cepat — jangan ada delay yang bikin terasa berat */
+/* overlay ikut menutup lebih cepat - jangan ada delay yang bikin terasa berat */
 [data-vaul-overlay][data-catetind-overlay='true'] {
   animation-duration: 0.22s;
   animation-timing-function: ease-out;
@@ -830,7 +830,7 @@ textarea::placeholder {
 /* ── INPUT FOCUS LIFECYCLE: keyboard virtual × bottom sheet ──────────────────
    KENAPA INI ADA. Layout sheet `bottom-0` + `max-h-[92dvh]` terlihat benar
    sampai keyboard HP terbuka. Di iOS Safari, membuka keyboard TIDAK menyusutkan
-   layout viewport (`100vh`/`dvh` tetap) — yang berubah cuma *visual viewport*:
+   layout viewport (`100vh`/`dvh` tetap) - yang berubah cuma *visual viewport*:
    tingginya menyusut setinggi keyboard, dan `visualViewport.offsetTop` bergeser
    karena Safari menggeser visual viewport untuk mengejar input. Akibatnya:
      • elemen `fixed bottom-0` di latar (CTA "Daftar & mulai" di /checkout)
@@ -867,8 +867,8 @@ textarea::placeholder {
    keyboard, bukan menyisakan celah ~34px.
 
    DUA JENIS FOOTER yang sama-sama memakai atribut ini:
-     • `budget-sheet.tsx` — footer milik SHELL (di luar area gulir, `shrink-0`);
-     • `transaction-input-engine.tsx` — baris 📸/Catat/🎤 milik ENGINE, memakai
+     • `budget-sheet.tsx` - footer milik SHELL (di luar area gulir, `shrink-0`);
+     • `transaction-input-engine.tsx` - baris 📸/Catat/🎤 milik ENGINE, memakai
        `position: sticky; bottom: 0` DI DALAM area gulir supaya tombol tidak
        pernah ikut tergulir keluar layar. Keduanya harus menempel tepat di atas
        keyboard, jadi aturan ini sengaja tidak membedakan keduanya. */
@@ -878,7 +878,7 @@ textarea::placeholder {
 
 /* Latar aplikasi dibekukan selagi sheet terbuka. `overflow: hidden` menahan
    gulir latar (lapis jaring pengaman di samping kunci milik Vaul), sedangkan
-   blok kedua melumpuhkan SENTUHAN ke latar — lapis kedua setelah atribut `inert`
+   blok kedua melumpuhkan SENTUHAN ke latar - lapis kedua setelah atribut `inert`
    yang dipasang `useSheetBackgroundIsolation`. Hasilnya tidak ada elemen
    sticky/fixed latar yang bisa ikut dihitung ulang saat keyboard muncul, dan
    tidak ada sentuhan yang menembus ke belakang sheet. Sheet sendiri ada DI LUAR
@@ -922,7 +922,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
   }
 }
 
-/* panah panduan install iOS — naik-turun lembut biar mata user tertuju ke
+/* panah panduan install iOS - naik-turun lembut biar mata user tertuju ke
    tombol Share Safari di toolbar bawah (dipakai ios-install-arrow.tsx via
    token --animate-install-arrow-bounce) */
 @keyframes install-arrow-bounce {
@@ -935,7 +935,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
   }
 }
 
-/* kartu mini di halaman depan (welcome) mengapung naik-turun pelan — gerakan
+/* kartu mini di halaman depan (welcome) mengapung naik-turun pelan - gerakan
    yang tenang, bukan memantul; rotasi kartu ada di pembungkus luarnya supaya
    tidak bertabrakan dengan transform animasi ini. */
 @keyframes welcome-float {
@@ -953,7 +953,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
    Dulu blok ini berisi `water-drop`: tetes air yang menyiram benih pertama.
    Karena metaforanya berganti jadi puzzle, tetesan itu DICABUT (tidak ada yang
    menyiram kepingan) dan diganti satu denyut halo lembut di belakang papan
-   puzzle — dijalankan `onboarding-puzzle-glow` di onboarding-plant-ceremony.tsx. */
+   puzzle - dijalankan `onboarding-puzzle-glow` di onboarding-plant-ceremony.tsx. */
 @keyframes onboarding-puzzle-glow {
   0%,
   100% {
@@ -981,7 +981,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
    bawaan Tailwind supaya bisa dimatikan sendiri saat user minta gerakan
    minimal: spinner/denyut yang tak bisa berhenti itu masalah aksesibilitas,
    bukan sekadar selera. Saat dimatikan, halo-nya tetap terlihat sebagai cincin
-   tipis — statusnya masih terbaca, cuma tanpa gerakan. */
+   tipis - statusnya masih terbaca, cuma tanpa gerakan. */
 @keyframes ai-scan-pulse {
   0% {
     transform: scale(0.86);
@@ -1026,7 +1026,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
 
 /* ── Landing page · ponsel di tangan mengapung (Section 1) ───────────────────
    Adegan hero (bingkai iPhone + tangan + layar app) naik-turun 10px dengan
-   sedikit rotasi supaya terasa seperti benda yang dipegang — bukan stiker yang
+   sedikit rotasi supaya terasa seperti benda yang dipegang - bukan stiker yang
    ditempel. Tangan & ponsel ada di SATU pembungkus yang dianimasikan, jadi
    keduanya mustahil bergeser sendiri-sendiri; kartu kaca melayang di sekitarnya
    sengaja TIDAK ikut bergerak (mereka jangkar visualnya). Dipasang lewat token
@@ -1127,7 +1127,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
   animation: landing-nav-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* umpan pembeli (kiri/kanan bawah) — masuk, keluar, dan bilah waktu memakai
+/* umpan pembeli (kiri/kanan bawah) - masuk, keluar, dan bilah waktu memakai
    CSS; dulu tiga animasi ini berasal dari framer-motion dan membuat pustaka
    224 KB ikut ke bundel landing. */
 @keyframes landing-toast-in {
@@ -1185,9 +1185,9 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
   }
 }
 
-/* panel FAQ landing — tinggi dianimasikan lewat trik grid `0fr → 1fr`
+/* panel FAQ landing - tinggi dianimasikan lewat trik grid `0fr → 1fr`
    (didukung Chrome 107+, Safari 16+, Firefox 120+; di browser lama panel
-   langsung terbuka/tertutup tanpa animasi — tetap benar). */
+   langsung terbuka/tertutup tanpa animasi - tetap benar). */
 .landing-faq-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -1208,7 +1208,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
   }
 }
 
-/* panel menu mobile landing — muncul dari atas 8px (dulu framer-motion).
+/* panel menu mobile landing - muncul dari atas 8px (dulu framer-motion).
    Hanya dirender saat menu dibuka, jadi keyframe ini tidak pernah jalan di
    muat pertama dan pustaka animasi tidak perlu ikut ke bundel navbar. */
 @keyframes landing-menu-in {
@@ -1226,7 +1226,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
   animation: landing-menu-in 200ms ease-out both;
 }
 
-/* hormati permintaan gerak minimal — konten LANGSUNG tampil, bukan opacity 0 */
+/* hormati permintaan gerak minimal - konten LANGSUNG tampil, bukan opacity 0 */
 @media (prefers-reduced-motion: reduce) {
   .landing-reveal,
   .landing-nav-reveal,
@@ -1251,7 +1251,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
      truntum      → kanan atas   (bunga bintang + taburan titik)
 
    Hasilnya: kartu terasa seperti kain yang dicap di keempat tepinya, sementara
-   bidang tengah — tempat nominal & daftar fitur — tetap bersih. Mask, bukan
+   bidang tengah - tempat nominal & daftar fitur - tetap bersih. Mask, bukan
    opacity: yang memudar hanya pola, bukan teks di atasnya. */
 .batik-mask-kawung {
   -webkit-mask-image: radial-gradient(
@@ -1296,7 +1296,7 @@ body[data-catetind-sheet-open='true'] [data-catetind-page-root] {
 /* ── Kartu hero ber-batik · dua scrim lokal di atas kain ─────────────────────
    Revisi 11 Nov 2026 (pemilik produk): "batiknya masih kurang, terus teksnya
    jadi ngga terlalu keliatan". Dua hal itu jangan diselesaikan dengan menutup
-   seluruh kartu memakai lapisan gelap — caranya justru membuat batik hilang.
+   seluruh kartu memakai lapisan gelap - caranya justru membuat batik hilang.
 
    Solusinya: gelapkan HANYA area tempat teks duduk, bentuknya radial lembut
    yang menyatu dengan kain:

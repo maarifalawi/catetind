@@ -1,5 +1,5 @@
 /**
- * scripts/qa/probe-dataapi.mjs — uji langsung `/api/data` (jalur server yang
+ * scripts/qa/probe-dataapi.mjs - uji langsung `/api/data` (jalur server yang
  * dipakai store saat klien browser tidak punya sesi) untuk wallets + ledger_rows.
  */
 import {

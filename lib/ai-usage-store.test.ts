@@ -29,7 +29,7 @@ import { setAnalyticsSink } from './analytics'
    601.500 − 464.020 = 137.480 sisa (23%)
 
    Yang diuji BUKAN angka itu, tapi bahwa angka itu BERGESER ketika user memakai
-   AI — itulah yang dulu tidak pernah terjadi. */
+   AI - itulah yang dulu tidak pernah terjadi. */
 
 const snapshot = (): ReturnType<typeof aiQuotaSnapshot> =>
   aiQuotaSnapshot(readAiUsageState().callsUsed, readPurchasedAddonTokens())
@@ -128,7 +128,7 @@ describe('state KUOTA HABIS + degradasi', () => {
 
   it('token tambahan NYATA (top-up/bonus admin) menutup limpahan itu', () => {
     /* angka yang sama, tapi akun ini punya 200.000 token tercatat di
-       `ai_addons` — tangki menutup 142.520 limpahan dan menyisakan 57.480. */
+       `ai_addons` - tangki menutup 142.520 limpahan dan menyisakan 57.480. */
     const calls = { ...AI_SEED_USAGE_CALLS, categorize: AI_SEED_USAGE_CALLS.categorize + 1_000 }
     const denganTopUp = aiQuotaSnapshot(calls, 200_000)
 
@@ -159,7 +159,7 @@ describe('state KUOTA HABIS + degradasi', () => {
   })
 })
 
-describe('pembelian add-on (Top Up) — naik DAN bisa turun', () => {
+describe('pembelian add-on (Top Up) - naik DAN bisa turun', () => {
   it('membeli token menambah sisa tangki + memberi tahu pelanggan', () => {
     const sebelum = snapshot()
     const total = purchaseAiAddon(400_000)
@@ -218,13 +218,13 @@ describe('jejak analitik kuota menipis (paket 43 · audit Stage 6 #4)', () => {
   })
 })
 
-/* ── TITIK BERANGKAT PRODUKSI — TANPA DATA CONTOH (paket 86) ─────────────────
+/* ── TITIK BERANGKAT PRODUKSI - TANPA DATA CONTOH (paket 86) ─────────────────
    Temuan produk: user baru melihat tangki AI "sudah terpakai separuh" karena
    store SELALU mulai dari `AI_SEED_USAGE_CALLS` (angka contoh milik siapa pun).
    Test ini mengunci dua sisi gerbangnya:
      · build PRODUKSI tanpa `NEXT_PUBLIC_DEMO=1` → titik berangkat NOL;
      · test (NODE_ENV=test) → seed tetap tampil supaya angka kanon di atas stabil. */
-describe('titik berangkat produksi — tanpa data contoh (paket 86)', () => {
+describe('titik berangkat produksi - tanpa data contoh (paket 86)', () => {
   it('build produksi tanpa NEXT_PUBLIC_DEMO mulai dari nol', async () => {
     vi.resetModules()
     vi.stubEnv('NODE_ENV', 'production')

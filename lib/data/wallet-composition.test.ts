@@ -3,11 +3,11 @@ import { walletShares } from './wallet-composition'
 
 /* ── Test PORSI DOMPET (%) (paket 95) ─────────────────────────────────────────
    Yang dikunci:
-     1. jumlah porsi SELALU tepat 100 saat total > 0 — walaupun angka mentahnya
+     1. jumlah porsi SELALU tepat 100 saat total > 0 - walaupun angka mentahnya
         menghasilkan pecahan (78 + 19 + 3 → tidak boleh 99/101);
      2. porsi mengikuti proporsi saldo, bukan urutan;
      3. porsi besar tetap menang, sisanya dibagikan ke pecahan terbesar
-        (largest remainder) — deterministik, bukan acak;
+        (largest remainder) - deterministik, bukan acak;
      4. total 0 / tidak wajar → semua 0 (jangan menggambar porsi dari ketiadaan).
    Rumus ini dipakai SATU untuk bar komposisi, legenda, label "% dari total", dan
    lebar bar di kaki kartu dompet, jadi angkanya mustahil berbeda antar tempat. */

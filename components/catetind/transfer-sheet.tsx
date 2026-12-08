@@ -27,7 +27,7 @@ import type { WalletAccount } from '@/lib/wallets'
        (tanggal = hari ini, catatan opsional) → ringkasan `Rp 250.000 · BCA → GoPay`
        → tombol “Pindah Rp 250.000”
 
-   Semua pintu masuk memakai sheet INI — tidak ada modal transfer kedua:
+   Semua pintu masuk memakai sheet INI - tidak ada modal transfer kedua:
      · popover kartu dompet di /wallet          (asal sudah diketahui: kartu itu)
      · tombol “Pindah Dana” di /wallet/[id]     (asal sudah diketahui: dompet itu)
      · entri menu “Lainnya” & sidebar desktop   (asal BELUM diketahui → langkah 1)
@@ -36,7 +36,7 @@ import type { WalletAccount } from '@/lib/wallets'
 
    1. PINDAH DANA BUKAN TINDAKAN MENAKUTKAN. Tidak ada istilah bank
       (debit/kredit/mutasi), tidak ada nomor referensi, dan nominalnya selalu
-      bisa dilihat utuh di “Ringkasan” sebelum disimpan — jadi user tahu persis
+      bisa dilihat utuh di “Ringkasan” sebelum disimpan - jadi user tahu persis
       apa yang akan terjadi pada DUA saldonya.
    2. PENOLAKAN HARUS TERASA DITEMANI. Nominal di atas saldo bukan “error 400”:
       sistem menyebut sisa saldonya lalu mengajak memperkecil. Saldo nol pun
@@ -47,17 +47,17 @@ import type { WalletAccount } from '@/lib/wallets'
       dua ujungnya jelas. Itu yang membuat alurnya “nggak ngambang”: user selalu
       tahu ia sedang di langkah ke berapa.
    4. TUJUAN TIDAK PERNAH DITEBAK kalau pilihannya lebih dari satu. Versi
-      sebelumnya otomatis memilih dompet tujuan PERTAMA — dengan tiga dompet,
+      sebelumnya otomatis memilih dompet tujuan PERTAMA - dengan tiga dompet,
       saldo bisa pindah ke dompet yang tidak pernah dipilih user. Sekarang
       pemilihan otomatis hanya terjadi kalau memang cuma ada satu kandidat
       (yaitu saat dompetnya cuma dua).
 
    Nominal yang DITAMPILKAN (saldo dompet asal/tujuan, ringkasan, chip “Semua”,
    tombol simpan) ikut tombol mata privasi global. Yang TIDAK disensor hanya
-   angka yang sedang user ketik sendiri — menyembunyikan angka yang baru saja ia
+   angka yang sedang user ketik sendiri - menyembunyikan angka yang baru saja ia
    tekan itu menghambat, bukan melindungi. Saldo di TILE pemilih dikecualikan
    dengan alasan yang sama (tile dipakai untuk memilih, bukan untuk memamerkan
-   angka) — lihat catatan di `WalletTile`.
+   angka) - lihat catatan di `WalletTile`.
    ────────────────────────────────────────────────────────────────────────── */
 
 export function TransferSheet({
@@ -67,7 +67,7 @@ export function TransferSheet({
   onClose,
   onTransfer,
 }: {
-  /** daftar dompet terkini (state halaman /wallet) — calon asal & tujuan */
+  /** daftar dompet terkini (state halaman /wallet) - calon asal & tujuan */
   wallets: WalletAccount[]
   /** dompet asal yang sudah diketahui pintu masuknya (null = user memilih sendiri) */
   source: WalletAccount | null
@@ -89,7 +89,7 @@ export function TransferSheet({
   /**
    * Tanggal "hari ini" untuk baris tanggal di sheet (paket 57).
    *
-   * Sheet ini tidak punya pemilih tanggal — barisnya hanya memberi tahu bahwa
+   * Sheet ini tidak punya pemilih tanggal - barisnya hanya memberi tahu bahwa
    * baris ledger akan bertanggal hari ini. Dulu nilainya konstanta
    * `WALLET_TODAY_ISO` (27 Sep) sehingga sheet bisa menyebut tanggal yang bukan
    * hari ini; sekarang dari jam perangkat, diisi setelah mount (hidrasi aman).
@@ -108,7 +108,7 @@ export function TransferSheet({
    *
    * Dibuat ulang SETIAP kali sheet dibuka, lalu dipakai untuk semua penulisan
    * dari pembukaan itu. Double-tap pada tombol "Pindah" mengirim kunci yang sama,
-   * dan store mengembalikan baris yang SUDAH ADA — bukan mentransfer dua kali.
+   * dan store mengembalikan baris yang SUDAH ADA - bukan mentransfer dua kali.
    * Membuka sheet lagi = kunci baru, jadi dua transfer sah berturut-turut dengan
    * nominal sama tetap tercatat dua kali.
    */
@@ -131,14 +131,14 @@ export function TransferSheet({
   useFocusOnOpen(open, amountRef)
 
   const origin = wallets.find((wallet) => wallet.id === fromId) ?? null
-  /** dompet selain asal — pindah dana ke dompet yang sama itu mustahil */
+  /** dompet selain asal - pindah dana ke dompet yang sama itu mustahil */
   const destinations = useMemo(
     () => wallets.filter((wallet) => wallet.id !== origin?.id),
     [wallets, origin?.id],
   )
   /**
    * Tujuan terpilih: pilihan user, ATAU satu-satunya kandidat (dompetnya cuma
-   * dua). Kalau kandidatnya lebih dari satu dan user belum memilih, `null` —
+   * dua). Kalau kandidatnya lebih dari satu dan user belum memilih, `null` -
    * sheet menunggu, bukan menebak.
    */
   const destination =
@@ -192,7 +192,7 @@ export function TransferSheet({
             {TRANSFER_SHEET_COPY.needSecondTitle}
           </p>
           {/* CTA-nya menuju halaman yang benar-benar bisa menambah dompet
-              (rail “Tambah Dompet Cepat” di /wallet) — bukan jalan buntu */}
+              (rail “Tambah Dompet Cepat” di /wallet) - bukan jalan buntu */}
           <Link
             href="/wallet"
             onClick={onClose}
@@ -208,7 +208,7 @@ export function TransferSheet({
 
           {/* ── LANGKAH 1: DARI DOMPET MANA ──────────────────────────────────
               Pintu yang sudah tahu asalnya (kartu dompet / dompet detail)
-              menampilkan kartu terkunci + tombol ganti — user tidak memilih dua
+              menampilkan kartu terkunci + tombol ganti - user tidak memilih dua
               kali. Pintu “Lainnya” menampilkan pemilihnya langsung. */}
           {showFromPicker ? (
             <div>
@@ -250,8 +250,8 @@ export function TransferSheet({
             </div>
           ) : (
             /* ── LANGKAH 1 (lanjutan): kartu dompet asal + tombol ganti ────────
-                Pintu yang sudah tahu asalnya menampilkan kartunya TERKUNCI —
-                user tidak perlu memilih dua kali — tapi tetap boleh membetulkan
+                Pintu yang sudah tahu asalnya menampilkan kartunya TERKUNCI -
+                user tidak perlu memilih dua kali - tapi tetap boleh membetulkan
                 lewat “Ganti dompet asal” tanpa menutup sheet. */
             <div className="flex items-center gap-3 rounded-2xl bg-cream p-3.5 ring-1 ring-soil/12">
               <span
@@ -285,7 +285,7 @@ export function TransferSheet({
 
           {/* ── LANGKAH 2: KE DOMPET MANA ────────────────────────────────────
               Muncul setelah asalnya jelas. Tujuan yang berada di konteks uang
-              lain DIBERI TAHU (paket 47) — pindah antar konteks itu sah, yang
+              lain DIBERI TAHU (paket 47) - pindah antar konteks itu sah, yang
               tidak boleh adalah terjadi tanpa user sadar. */}
           <RevealStep show={origin !== null && !showFromPicker} className="mt-5">
             <p className="text-[14px] font-medium leading-snug text-forest">
@@ -338,7 +338,7 @@ export function TransferSheet({
 
 
           {/* ── LANGKAH 3: BERAPA ────────────────────────────────────────────
-              Baru muncul setelah kedua ujungnya jelas — user selalu tahu ia
+              Baru muncul setelah kedua ujungnya jelas - user selalu tahu ia
               sedang di langkah ke berapa (keputusan #3 di kepala file). */}
           <RevealStep show={origin !== null && destination !== null}>
             <RupiahField
@@ -399,7 +399,7 @@ export function TransferSheet({
               </div>
             )}
 
-            {/* ── tanggal (otomatis hari ini — tidak ada yang perlu dipilih) ── */}
+            {/* ── tanggal (otomatis hari ini - tidak ada yang perlu dipilih) ── */}
             <div className="mt-4 flex items-center gap-2.5 rounded-2xl bg-cream px-4 py-3 ring-1 ring-soil/12">
               <CalendarDays className="size-4 shrink-0 text-forest-muted" strokeWidth={2.2} />
               <span className="text-[12.5px] font-medium text-forest-muted">
@@ -453,14 +453,14 @@ export function TransferSheet({
 }
 
 /**
- * Tile dompet untuk pemilih asal & tujuan — satu muka, dipakai dua kali di
+ * Tile dompet untuk pemilih asal & tujuan - satu muka, dipakai dua kali di
  * sheet, supaya “Dari dompet ini” dan “Ke dompet mana?” terbaca sebagai dua
  * langkah dari satu alur (bukan dua komponen yang kebetulan mirip).
  *
  * Saldo di tile TIDAK ikut tombol mata privasi global, beda dengan ringkasan &
  * tombol simpan. Alasannya: tile ini dipakai untuk MEMILIH, dan pilihan yang
  * angkanya tidak bisa dibedakan membuat user menebak dompet mana yang mau
- * dipakai — persis “menghambat, bukan melindungi”.
+ * dipakai - persis “menghambat, bukan melindungi”.
  */
 function WalletTile({ wallet, active }: { wallet: WalletAccount; active: boolean }) {
   return (

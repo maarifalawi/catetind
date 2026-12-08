@@ -1,7 +1,7 @@
 /* ── SIAPA YANG BOLEH MASUK DASHBOARD ADMIN (Founder Command Center) ─────────
    Dashboard Admin membaca SELURUH data bisnis: akun, langganan, pembayaran, dan
    hitungan aktivitas semua user. Karena itu daftar orang yang boleh masuk
-   sengaja KECIL dan hidup di satu tempat — file ini.
+   sengaja KECIL dan hidup di satu tempat - file ini.
 
    Aturan yang mengikat:
 
@@ -15,23 +15,23 @@
      3. PERBANDINGAN PERSIS. Tidak ada domain/alias/wildcard: `nama@domain.com`
         hanya cocok dengan dirinya sendiri (trim + huruf kecil).
      4. KEPUTUSAN MURNI. Fungsi di sini tidak menyentuh jaringan dan tidak
-        membaca cookie — route & Server Component yang memverifikasi sesi lebih
+        membaca cookie - route & Server Component yang memverifikasi sesi lebih
         dulu (`lib/admin/guard.ts`). Dengan begitu aturan ini bisa diuji tanpa
         Supabase, dan tidak ada jalur "percaya pada cookie" yang bisa dipalsukan.
 
    ⚠️ File ini TIDAK boleh diimpor komponen klien untuk MENENTUKAN akses. Satu-
    satunya nilai admin yang boleh sampai ke browser adalah boolean `isAdmin`
-   dari `/api/session` — bukan daftar emailnya.
+   dari `/api/session` - bukan daftar emailnya.
    ────────────────────────────────────────────────────────────────────────── */
 
 import { normalizeOwnerEmail, ownerTestEmail } from '@/lib/data/owner-access'
 
-/** email pemilik produk — selalu punya akses dashboard admin */
+/** email pemilik produk - selalu punya akses dashboard admin */
 export const OWNER_EMAIL = 'shiimaify@gmail.com'
 
 /** env berisi daftar email admin tambahan (dipisah koma) */
 export const ADMIN_EMAILS_ENV = 'ADMIN_EMAILS'
-/** alias env yang diterima — nama lama/alternatif, isinya sama-sama dibaca */
+/** alias env yang diterima - nama lama/alternatif, isinya sama-sama dibaca */
 export const OWNER_EMAILS_ENV = 'OWNER_EMAILS'
 
 /** halaman dashboard admin */
@@ -47,7 +47,7 @@ export function parseEmailList(raw: string | null | undefined): string[] {
   const seen = new Set<string>()
   for (const part of (raw ?? '').split(',')) {
     const email = normalizeAdminEmail(part)
-    /* bentuk minimum yang masuk akal; bukan validasi email penuh — tujuannya
+    /* bentuk minimum yang masuk akal; bukan validasi email penuh - tujuannya
        hanya membuang nilai kosong/spasi yang tidak mungkin cocok */
     if (email.includes('@')) seen.add(email)
   }
@@ -81,7 +81,7 @@ export function isAdminEmail(email: string | null | undefined): boolean {
   return value.length > 0 && adminEmails().includes(value)
 }
 
-/** hasil keputusan akses — dipakai bersama oleh halaman & route API */
+/** hasil keputusan akses - dipakai bersama oleh halaman & route API */
 export type AdminAccessDecision = 'admin' | 'forbidden' | 'unauthenticated'
 
 /**
@@ -105,7 +105,7 @@ export function adminAccessDecision(input: {
  *
  * · belum masuk → landing (`/`). Middleware sudah mengarahkan ke `/login`, jadi
  *   nilai ini hanya terpakai kalau halaman sempat dirender tanpa sesi.
- * · user biasa → Dashboard app (`/app`) — "halaman utama aplikasi", bukan
+ * · user biasa → Dashboard app (`/app`) - "halaman utama aplikasi", bukan
  *   halaman harga, supaya penolakan tidak terasa seperti ajakan membayar.
  */
 export function adminDeniedPath(decision: Exclude<AdminAccessDecision, 'admin'>): string {

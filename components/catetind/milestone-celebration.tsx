@@ -11,12 +11,12 @@ import { CELEBRATION_COPY, triggerMilestoneHaptic, type Milestone } from '@/lib/
 
 /* ── Milestone Celebration (inventaris #k · PRD 1819–1823, 2024–2033) ────────
    Overlay PENUH ini adalah puncak loop kebiasaan: satu momen untuk merasa
-   dihargai. Isinya sengaja cuma empat hal — tanaman versi terbaru, judul
+   dihargai. Isinya sengaja cuma empat hal - tanaman versi terbaru, judul
    milestone, SATU kalimat personal, dan tombol "Lanjut".
 
    Pagar yang dipegang di sini:
    - TIDAK ada poin, badge generik, papan peringkat, atau angka streak besar.
-     Satu-satunya "angka" adalah hari aktif di dalam kalimat apresiasi — sama
+     Satu-satunya "angka" adalah hari aktif di dalam kalimat apresiasi - sama
      seperti contoh kanon PRD 2062.
    - TIDAK ada copy menghukum: kalimat "streak-mu putus" dilarang muncul ke sini.
      Semua kalimat datang dari template di `lib/data/milestones.ts` (nol API).
@@ -24,7 +24,7 @@ import { CELEBRATION_COPY, triggerMilestoneHaptic, type Milestone } from '@/lib/
      bisa langsung ditekan, Escape & tap backdrop juga menutup, dan overlay
      auto-dismiss setelah ~2.5 detik (durasi confetti kanon).
    - Haptic dijalankan HANYA lewat `triggerMilestoneHaptic()` yang menyaring
-     dukungan browser — iOS Safari PWA tidak punya Vibration API (PRD 566).
+     dukungan browser - iOS Safari PWA tidak punya Vibration API (PRD 566).
    - Tap target utama ada di zona ibu jari: di mobile kartunya menempel BAWAH
      layar (`justify-end`), di desktop baru di tengah (PRD 2141–2145).
    ─────────────────────────────────────────────────────────────────────────── */
@@ -38,7 +38,7 @@ export function MilestoneCelebration({
   onClose,
 }: {
   open: boolean
-  /** perayaan yang sedang dirayakan — `null` = belum ada yang layak */
+  /** perayaan yang sedang dirayakan - `null` = belum ada yang layak */
   milestone: Milestone | null
   onClose: () => void
 }) {
@@ -65,7 +65,7 @@ export function MilestoneCelebration({
 
     /* aksi primer langsung siap: overlay tidak menahan user sampai animasi selesai */
     continueRef.current?.focus()
-    /* getaran itu bonus — `triggerMilestoneHaptic` memastikan tidak error di
+    /* getaran itu bonus - `triggerMilestoneHaptic` memastikan tidak error di
        perangkat yang tidak mendukungnya (mis. iOS Safari PWA) */
     triggerMilestoneHaptic()
 
@@ -87,7 +87,7 @@ export function MilestoneCelebration({
 
   return (
     <div className="fixed inset-0 z-[80] flex flex-col justify-end overflow-hidden p-4 sm:items-center sm:justify-center sm:p-6">
-      {/* backdrop — tombol, jadi tap di mana saja juga menutup perayaan */}
+      {/* backdrop - tombol, jadi tap di mana saja juga menutup perayaan */}
       <button
         type="button"
         aria-label={CELEBRATION_COPY.closeBackdropLabel}
@@ -95,7 +95,7 @@ export function MilestoneCelebration({
         className="absolute inset-0 cursor-default bg-ink/60"
       />
 
-      {/* confetti penuh layar — berhenti sendiri setelah ~2.5 detik */}
+      {/* confetti penuh layar - berhenti sendiri setelah ~2.5 detik */}
       <ConfettiOverlay />
 
       <motion.div
@@ -118,7 +118,7 @@ export function MilestoneCelebration({
           <PlantIllustration stage={stage} className="relative w-36" />
         </div>
 
-        {/* tahap tanaman sebagai baris teks kecil — bukan badge generik */}
+        {/* tahap tanaman sebagai baris teks kecil - bukan badge generik */}
         <p className="mt-4 text-[11.5px] font-medium uppercase tracking-[0.14em] text-forest-muted">
           {CELEBRATION_COPY.stageCaption(STAGE_NAMES[stage])}
         </p>
@@ -127,7 +127,7 @@ export function MilestoneCelebration({
           {milestone.title}
         </h2>
 
-        {/* SATU pesan personal — template dari lib/data/milestones.ts, nol API */}
+        {/* SATU pesan personal - template dari lib/data/milestones.ts, nol API */}
         <p className="mx-auto mt-2.5 max-w-[34ch] text-[15px] leading-relaxed text-forest-soft">
           {milestone.message}
         </p>

@@ -1,16 +1,16 @@
 /**
- * scripts/qa/tx-sheet-fit.mjs — UJI TATA LETAK SHEET TRANSAKSI SAAT KEYBOARD
+ * scripts/qa/tx-sheet-fit.mjs - UJI TATA LETAK SHEET TRANSAKSI SAAT KEYBOARD
  *
  * Memeriksa tiga hal yang dilaporkan pemilik produk (4 Des 2026):
  *   1. sheet tidak lagi "tenggelam" di balik keyboard / terpotong tepi layar;
- *   2. baris tombol (📸 / Catat / 🎤) SELALU terlihat penuh — tidak kepotong;
+ *   2. baris tombol (📸 / Catat / 🎤) SELALU terlihat penuh - tidak kepotong;
  *   3. saat nominal difokuskan, form memakai mode RAPAT (kategori & dompet
  *      sebaris, catatan ditutup) sehingga semuanya muat satu layar.
  *
  * Keyboard asli tidak ada di Chromium headless, tapi dua hal yang menentukan
  * bisa diukur persis: (a) mode rapat dipicu oleh FOKUS, bukan oleh keyboard;
  * (b) menyusutkan viewport 375x420 menirukan ruang yang tersisa setelah keyboard
- * naik — kandang visual viewport harus mengikuti dan tombol tetap terlihat.
+ * naik - kandang visual viewport harus mengikuti dan tombol tetap terlihat.
  *
  * Pakai: node scripts/qa/tx-sheet-fit.mjs [--base=http://localhost:3000]
  */
@@ -233,7 +233,7 @@ try {
   )
 
   /* TUTUP SHEET: latar harus dilepas kembali dari `inert`/kunci gulir. Kalau
-     tidak, aplikasi di belakangnya mati total — tidak bisa diklik selamanya. */
+     tidak, aplikasi di belakangnya mati total - tidak bisa diklik selamanya. */
   await page.keyboard.press('Escape')
   await wait(600)
   await page.keyboard.press('Escape')
@@ -263,7 +263,7 @@ log(`\nRingkasan tata letak sheet transaksi: ${results.length - failed.length}/$
 fs.writeFileSync('qa-tx-sheet-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} — ${f.detail}`)
+  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} - ${f.detail}`)
   process.exit(1)
 }
 

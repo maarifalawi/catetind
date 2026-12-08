@@ -3,7 +3,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * SAPU BERSIH IKON HIASAN (keputusan produk, sesi 3).
  *
- * Yang dicabut: ikon lucide yang murni hiasan — kilau AI (`Sparkles`,
+ * Yang dicabut: ikon lucide yang murni hiasan - kilau AI (`Sparkles`,
  * `Sparkle`), `Crown`, `Trophy`, `Flame`, `Wand2`, `Gem`. Ikon FUNGSIONAL
  * (tutup X, panah, tambah +, tempat sampah, lonceng, ikon menu, cari, salin,
  * bagikan, unduh, pensil, kunci, centang, chevron) TIDAK disentuh.

@@ -6,7 +6,7 @@ import { InfoNote } from './info-note'
 /* ── Batasan PWA di halaman /install ─────────────────────────────────────────
    Kartu ini adalah pasangan jujur dari tiga kartu benefit di hero: bukan
    menakuti, tapi memberi tahu apa yang TIDAK bisa dijanjikan (PRD 4A + aturan
-   copy PRD 5.6 — "jangan pernah memberi false promise"). Trust dibangun justru
+   copy PRD 5.6 - "jangan pernah memberi false promise"). Trust dibangun justru
    dari keberanian menyebut batas sebelum user menemukannya sendiri.
 
    Ikon dipetakan di sini (bukan di lib/data) supaya file data tetap bebas React.

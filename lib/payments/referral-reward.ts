@@ -1,10 +1,10 @@
 import { restConfigured, restFetch } from '@/lib/supabase/rest'
 
-/* ── LEDGER REWARD REFERRAL (paket 63) — IDEMPOTEN BY SCHEMA ─────────────────
+/* ── LEDGER REWARD REFERRAL (paket 63) - IDEMPOTEN BY SCHEMA ─────────────────
    `grantReferralReward()` dirancang untuk dipanggil WEBHOOK PEMBAYARAN: reward
    pengundang baru masuk setelah yang diundang benar-benar membayar (Domain 7D,
    Key Flow #6). Karena pembayaran belum aktif, ledger-nya **kosong secara jujur**
-   — fungsi ini tidak pernah dipanggil dari UI.
+   - fungsi ini tidak pernah dipanggil dari UI.
 
    Idempotensi bukan janji kode, tapi kenyataan SKEMA: `referral_rewards` punya
    `unique (referral_id)`, dan penulisan memakai `resolution=ignore-duplicates`.
@@ -12,7 +12,7 @@ import { restConfigured, restFetch } from '@/lib/supabase/rest'
    bisa memberi dua reward untuk satu relasi.
 
    Penulisan memakai `accessToken` PEMANGGIL. Di produksi token itu milik kunci
-   peran server (webhook), bukan klien — dan RLS `referral_rewards` tidak punya
+   peran server (webhook), bukan klien - dan RLS `referral_rewards` tidak punya
    policy insert, jadi klien tidak punya jalur menulis sama sekali. */
 
 export interface RewardGrant {

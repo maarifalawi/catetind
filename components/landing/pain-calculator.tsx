@@ -47,7 +47,7 @@ import { LandingReveal } from './lp/reveal'
    Hanya satu angka hasil yang tampil pada satu waktu. Tab mengganti angka
    (1 tahun / 5 tahun / diinvestasikan) tanpa memuat ulang apa pun; hitungan
    tetap client-side lewat useMemo, dan count-up memakai requestAnimationFrame
-   (bukan framer-motion — pustaka itu tidak boleh masuk bundel landing). */
+   (bukan framer-motion - pustaka itu tidak boleh masuk bundel landing). */
 
 const COPY = PAIN_CALCULATOR_COPY
 const DEFAULTS = PAIN_CALCULATOR_DEFAULTS
@@ -70,7 +70,7 @@ export function LandingPainCalculator() {
   const caption = resultCaptionForTab(tab, result)
   const formattedAmount = formatIDR(amount)
   /* nominal panjang (miliaran) memakai skala lebih kecil supaya tidak meluber
-     dari kolom kanan — heuristik berbasis jumlah karakter, bukan tebak-tebakan */
+     dari kolom kanan - heuristik berbasis jumlah karakter, bukan tebak-tebakan */
   const compactAmount = formattedAmount.length > 13
   const activeTab = PAIN_RESULT_TABS.find((item) => item.id === tab) ?? PAIN_RESULT_TABS[0]
 
@@ -99,11 +99,11 @@ export function LandingPainCalculator() {
     const next = clampLeak(parsed)
     setLeak(next)
     /* kalau ketikan melewati batas manual, field ikut menampilkan angka yang
-       benar-benar dipakai hasil — jangan sampai ada dua nominal berbeda. */
+       benar-benar dipakai hasil - jangan sampai ada dua nominal berbeda. */
     setDraft(next !== parsed ? formatLeakInput(next) : display)
   }
 
-  /** panah kiri/kanan memindah tab — pola yang sama dengan toggle pricing */
+  /** panah kiri/kanan memindah tab - pola yang sama dengan toggle pricing */
   function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
@@ -254,7 +254,7 @@ export function LandingPainCalculator() {
                 })}
               </div>
 
-              {/* Pembaca layar menerima satu kalimat utuh — bukan angka yang
+              {/* Pembaca layar menerima satu kalimat utuh - bukan angka yang
                   berubah tiap frame saat count-up berjalan. */}
               <p aria-live="polite" className="sr-only">
                 {activeTab.label}: {formattedAmount}. {caption}
@@ -320,7 +320,7 @@ function AnimatedRupiah({ value, className }: { value: number; className?: strin
   const shownRef = useRef(value)
   const startedRef = useRef(false)
 
-  /* "sekali terlihat" — observer langsung dilepas supaya tidak ada beban sisa */
+  /* "sekali terlihat" - observer langsung dilepas supaya tidak ada beban sisa */
   useEffect(() => {
     const node = ref.current
     if (!node || typeof IntersectionObserver === 'undefined') {
@@ -383,7 +383,7 @@ function AnimatedRupiah({ value, className }: { value: number; className?: strin
 /* ── RANGE RUPIAH ───────────────────────────────────────────────────────────
    Range native (keyboard + tap target besar) dengan trek ramping 4px. Thumb
    dibuat TERANG dengan cincin forest supaya terbaca sebagai pegangan di atas
-   bagian trek yang sudah terisi — bersih, tanpa bayangan berlebih. */
+   bagian trek yang sudah terisi - bersih, tanpa bayangan berlebih. */
 function RangeSlider({
   id,
   label,

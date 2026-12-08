@@ -58,20 +58,20 @@ import {
 /* ── Test SATU STORE KANTONG BERSAMA (paket 52 · temuan F laporan 46) ────────
    Empat janji yang dikunci di sini, karena empat-empatnya pernah gagal:
 
-     1. SATU SUMBER & BERTAHAN — catatan bersama, pembagian, nama kantong, dan
+     1. SATU SUMBER & BERTAHAN - catatan bersama, pembagian, nama kantong, dan
         penanda settle yang diubah user tetap ada setelah `mergeJointState()`
         (simulasi refresh);
-     2. ANTI-DOBEL — baris (realtime/mock) yang sama datang dua kali tidak
+     2. ANTI-DOBEL - baris (realtime/mock) yang sama datang dua kali tidak
         digandakan, dan baris settle turunan penanda bulan tidak muncul dua kali;
-     3. SETTLE MENYELESAIKAN — `recordSettlement()` mengunci timbangan (net 0)
+     3. SETTLE MENYELESAIKAN - `recordSettlement()` mengunci timbangan (net 0)
         tanpa membuat "Total Pengeluaran Bersama" membengkak, dan sisa yang belum
         tertutup benar-benar menyeberang ke bulan berikutnya;
-     4. TIDAK MENYENTUH KAS PRIBADI — kantong bersama tidak mengubah `cashTotal()`.
+     4. TIDAK MENYENTUH KAS PRIBADI - kantong bersama tidak mengubah `cashTotal()`.
 
    Tidak ada komponen yang diuji: halaman hanya menyusun tampilan dari selector
    yang sama, jadi janji "satu sumber" cukup dikunci di lapis data. */
 
-/** state bersih sebelum tiap kasus — seed kanon, tanpa sisa kasus sebelumnya */
+/** state bersih sebelum tiap kasus - seed kanon, tanpa sisa kasus sebelumnya */
 beforeEach(() => {
   resetMoneyStore()
   resetJointStore()
@@ -113,7 +113,7 @@ function newRecord(over: Partial<JointSettlementRecord> = {}): JointSettlementRe
  * Pasangan dianggap SUDAH bergabung untuk kasus uji yang membutuhkannya.
  *
  * Di lingkungan test `NEXT_PUBLIC_DEMO` mati, jadi kantong mulai dengan SATU
- * anggota (`JOINT_MEMBER_SEED`) — persis perilaku produksi. Karena pembayar &
+ * anggota (`JOINT_MEMBER_SEED`) - persis perilaku produksi. Karena pembayar &
  * arah settle harus anggota kantong, kasus uji yang melibatkan partner mencatat
  * keanggotaannya lebih dulu, bukan mengakali validasinya.
  */
@@ -162,7 +162,7 @@ describe('satu pintu tulis: catatan, pembagian, kantong, nama', () => {
     expect(created?.date.slice(0, 7)).toBe(todayISO().slice(0, 7))
   })
 
-  it('menolak input yang tidak masuk akal — dan tidak menulis apa pun', () => {
+  it('menolak input yang tidak masuk akal - dan tidak menulis apa pun', () => {
     const before = getJointSnapshot().transactions.length
 
     expect(addJointTransaction({ description: 'Nol', amount: 0, paidByUserId: JOINT_ME.id })).toBeNull()
@@ -212,7 +212,7 @@ describe('satu pintu tulis: catatan, pembagian, kantong, nama', () => {
 
     const moved = setPaidBy(created.id, JOINT_PARTNER.id)
     expect(moved?.paidByUserId).toBe(JOINT_PARTNER.id)
-    /* angka timbangan ikut berpindah — itu tujuan koreksinya */
+    /* angka timbangan ikut berpindah - itu tujuan koreksinya */
     const settlement = computeSettlement(jointLedgerFeed(getJointSnapshot(), JOINT_MONTH_KEY))
     expect(settlement.partnerTotalSpent).toBeGreaterThan(0)
 
@@ -270,7 +270,7 @@ describe('bertahan setelah refresh (IndexedDB key `joint`)', () => {
     expect(jointPartnerJoined(afterRefresh)).toBe(true)
   })
 
-  it('badge "Baru" (justArrived) TIDAK ikut tersimpan — pajangan, bukan data', async () => {
+  it('badge "Baru" (justArrived) TIDAK ikut tersimpan - pajangan, bukan data', async () => {
     applyJointRow(newRow({ id: 'rt-uji', justArrived: true }))
 
     const persisted = await loadDeviceState<PersistedJoint>(JOINT_STATE_KEY)
@@ -301,7 +301,7 @@ describe('bertahan setelah refresh (IndexedDB key `joint`)', () => {
     expect(jointNotes(afterPurge)).toEqual([])
   })
 
-  it('state tersimpan jadi DASAR — data contoh tidak muncul di sampingnya', () => {
+  it('state tersimpan jadi DASAR - data contoh tidak muncul di sampingnya', () => {
     const merged = mergeJointState({
       version: 1,
       transactions: [newRow({ id: 'simpan-1', description: 'WiFi rumah' })],
@@ -555,7 +555,7 @@ describe('anti-dobel: baris realtime & baris settle turunan', () => {
     const second = applyJointRow(row)
 
     expect(first?.justArrived).toBe(true)
-    /* `null` = TIDAK ada yang ditulis — bukan error, tapi "sudah ada" */
+    /* `null` = TIDAK ada yang ditulis - bukan error, tapi "sudah ada" */
     expect(second).toBeNull()
     expect(getJointSnapshot().transactions).toHaveLength(before + 1)
     expect(getJointSnapshot().transactions.filter((tx) => tx.id === 'rt-1')).toHaveLength(1)
@@ -783,7 +783,7 @@ describe('Hapus Akun & invariant kas pribadi', () => {
     expect(persisted?.transactions).toEqual([])
   })
 
-  it('kantong bersama TIDAK mengubah cashTotal() — kas pribadi utuh', () => {
+  it('kantong bersama TIDAK mengubah cashTotal() - kas pribadi utuh', () => {
     withPartner()
     const before = cashTotal(getMoneySnapshot())
     const rowsBefore = getMoneySnapshot().rows.length
@@ -803,7 +803,7 @@ describe('Hapus Akun & invariant kas pribadi', () => {
 
   it('hook store & snapshot biasa adalah sumber yang sama (tanpa hydration mismatch)', () => {
     expect(typeof useJointStore).toBe('function')
-    /* snapshot hidup berisi data seed pada kunjungan pertama — sama dengan yang
+    /* snapshot hidup berisi data seed pada kunjungan pertama - sama dengan yang
        dirender server, jadi render pertama client tidak berbeda */
     expect(getJointSnapshot().transactions).toHaveLength(INITIAL_JOINT_TRANSACTIONS.length)
   })
@@ -812,8 +812,8 @@ describe('Hapus Akun & invariant kas pribadi', () => {
 /* ── HAPUS PER BARIS + KANTONG BARU YANG BENAR-BENAR KOSONG (paket 61.3) ─────
    Store ini sebelumnya NOL fungsi hapus: catatan bareng yang salah hanya bisa
    "dilawan" dengan mencatat ulang dan menutupi angka yang salah. Test di bawah
-   mengunci aturan yang dipilih — hanya CATATAN, hanya bulan yang BELUM disettle
-   — plus janji bahwa kantong yang baru dibuat benar-benar kosong (kalau tidak,
+   mengunci aturan yang dipilih - hanya CATATAN, hanya bulan yang BELUM disettle
+   - plus janji bahwa kantong yang baru dibuat benar-benar kosong (kalau tidak,
    klaim "baru dibuat" tidak bisa dipercaya). */
 
 describe('hapus satu baris & kantong baru kosong (paket 61.3)', () => {
@@ -840,7 +840,7 @@ describe('hapus satu baris & kantong baru kosong (paket 61.3)', () => {
     expect(Math.round(after.myNet + after.partnerNet)).toBe(0)
   })
 
-  it('bulan yang sudah ditandai settle DIKUNCI — hapus ditolak & tidak ada yang ditulis', () => {
+  it('bulan yang sudah ditandai settle DIKUNCI - hapus ditolak & tidak ada yang ditulis', () => {
     withPartner()
     const tx = addJointTransaction({
       description: 'Nonton bareng',
@@ -930,7 +930,7 @@ describe('hapus satu baris & kantong baru kosong (paket 61.3)', () => {
     expect(jointLedgerFeed(getJointSnapshot(), JOINT_MONTH_KEY)).toHaveLength(0)
     expect(createJointPocket('   ')).toBeNull()
 
-    /* setelah refresh: nama bertahan DAN buku besarnya tetap kosong — catatan
+    /* setelah refresh: nama bertahan DAN buku besarnya tetap kosong - catatan
        contoh tidak boleh lahir lagi (inilah yang dulu terjadi) */
     const merged = mergeJointState({
       version: 1,
@@ -1052,7 +1052,7 @@ describe('kantong bersama menyentuh kas pribadi (Sumber Dana)', () => {
 
     deleteJointTransaction(tx.id)
     /* aturan kanon: menghapus catatan TIDAK mengembalikan uang (uangnya sudah
-       benar-benar keluar). Yang hilang hanya catatannya — dan baris kasnya juga
+       benar-benar keluar). Yang hilang hanya catatannya - dan baris kasnya juga
        tidak lagi tampil, supaya tidak ada dua cerita untuk satu kejadian. */
     expect(walletBalance(getMoneySnapshot(), 'bca')).toBe(before - 150_000)
     expect(recordedTransactions(getMoneySnapshot()).some((row) => row.name === 'Bensin')).toBe(false)
@@ -1123,7 +1123,7 @@ describe('kantong bersama menyentuh kas pribadi (Sumber Dana)', () => {
 
 /* ── GABUNG PAKAI KODE (sisi B) ───────────────────────────────────────────────
    Yang bisa dikunci tanpa jaringan: kode yang bentuknya tidak sah DITOLAK
-   sebelum satu pun panggilan ke server — jadi tidak ada layar "menghubungkan"
+   sebelum satu pun panggilan ke server - jadi tidak ada layar "menghubungkan"
    untuk kode 3 karakter, dan tidak ada keanggotaan yang ditulis. */
 describe('joinJointPocketByCode · validasi sebelum menyentuh server', () => {
   beforeEach(() => {
@@ -1234,7 +1234,7 @@ describe('dedupe baris yang datang dari server', () => {
   })
 
   it('baris yang belum sampai ke server (`pendingSync`) tetap ada setelah baca ulang', () => {
-    /* Baris yang gagal terkirim HARUS bertahan melewati `mergeJointRows` —
+    /* Baris yang gagal terkirim HARUS bertahan melewati `mergeJointRows` -
        kalau tidak, `retryPendingJointRows()` tidak punya apa pun untuk dikirim
        dan catatan itu hilang dari perangkat pengirim tanpa pernah sampai ke
        pasangan. `pendingSync` juga wajib ikut terbawa, supaya chip "Belum

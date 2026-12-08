@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 }
 
 /**
- * `?q=<kata>` — jalur pintas dari kolom "Cari transaksi..." di header Home
+ * `?q=<kata>` - jalur pintas dari kolom "Cari transaksi..." di header Home
  * (paket 29): halaman ini yang MEMILIKI pencariannya, jadi kata kuncinya
  * diteruskan ke sana sebagai nilai awal kolom cari. Hasilnya user mendarat di
  * daftar yang sudah tersaring, bukan di kolom kosong.

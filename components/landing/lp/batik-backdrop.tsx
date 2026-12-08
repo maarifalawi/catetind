@@ -14,8 +14,8 @@ import { cn } from '@/lib/utils'
      · TRUNTUM (Solo) → bunga bintang empat kelopak runcing dengan taburan
        titik (isen-isen) dan inti emas, tersebar selang-seling.
 
-   Emas memakai token `daisy` (kuning brand) hanya untuk aksen kecil — mlinjon &
-   inti truntum — supaya terasa batik pesisir, bukan pola vektor generik.
+   Emas memakai token `daisy` (kuning brand) hanya untuk aksen kecil - mlinjon &
+   inti truntum - supaya terasa batik pesisir, bukan pola vektor generik.
 
    REVISI 17 Nov 2026 (pemilik produk): corak batik TIDAK BOLEH hanya ada di
    kartu dompet. Karena itu komponen ini dipasang di SEMUA kartu paket (bukan
@@ -72,7 +72,7 @@ export function BatikBackdrop({
         className,
       )}
     >
-      {/* PARANG — sudut kiri bawah */}
+      {/* PARANG - sudut kiri bawah */}
       <svg
         data-catetind-batik
         className={cn(
@@ -124,7 +124,7 @@ export function BatikBackdrop({
         </defs>
         <rect width="100%" height="100%" fill={`url(#${id}-parang)`} />
       </svg>
-      {/* KAWUNG — sudut kiri atas */}
+      {/* KAWUNG - sudut kiri atas */}
       <svg
         data-catetind-batik
         className={cn(
@@ -183,7 +183,7 @@ export function BatikBackdrop({
         </defs>
         <rect width="100%" height="100%" fill={`url(#${id}-kawung)`} />
       </svg>
-      {/* MEGA MENDUNG — sudut kanan bawah */}
+      {/* MEGA MENDUNG - sudut kanan bawah */}
       <svg
         data-catetind-batik
         className={cn(
@@ -201,7 +201,7 @@ export function BatikBackdrop({
                 strokeWidth={1.5}
                 strokeOpacity={0.55}
               />
-              {/* tiga lapis awan di dalamnya — gradasi khas mega mendung */}
+              {/* tiga lapis awan di dalamnya - gradasi khas mega mendung */}
               <path
                 d="M-33 15C-37 7 -30 -2 -21 -2C-19 -12 -8 -17 0 -13C6 -20 18 -17 21 -8C30 -9 35 0 30 8C27 13 21 17 14 15C8 19 0 19 -5 15C-11 19 -19 19 -24 15C-29 17 -33 16 -33 15Z"
                 strokeWidth={1.2}
@@ -239,7 +239,7 @@ export function BatikBackdrop({
         </defs>
         <rect width="100%" height="100%" fill={`url(#${id}-mendung)`} />
       </svg>
-      {/* TRUNTUM — sudut kanan atas */}
+      {/* TRUNTUM - sudut kanan atas */}
       <svg
         data-catetind-batik
         className={cn(

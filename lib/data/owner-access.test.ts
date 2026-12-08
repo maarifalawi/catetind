@@ -13,7 +13,7 @@ import {
 /* ── Akses pemilik (kode tetap, tanpa email) ─────────────────────────────────
    Yang dikunci di sini adalah aturan "HANYA email + kode dari env" dan
    "env kosong = jalur MATI". Kalau salah satu assertion ini dilonggarkan, jalur
-   bypass OTP bisa hidup dengan nilai cadangan yang tidak disengaja — jadi test
+   bypass OTP bisa hidup dengan nilai cadangan yang tidak disengaja - jadi test
    ini adalah pagar keamanan, bukan sekadar dokumentasi. */
 
 /* Nilai di bawah ini HANYA untuk test: nilainya datang dari env, jadi tidak ada

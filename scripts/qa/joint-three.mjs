@@ -1,5 +1,5 @@
 /**
- * scripts/qa/joint-three.mjs — P3 · Dompet bersama 3 jendela browser.
+ * scripts/qa/joint-three.mjs - P3 · Dompet bersama 3 jendela browser.
  *
  *   · 1 akun Waras (pemilik) + 2 akun Gratis (@catetind.test).
  *   · Kode undangan 6 karakter dipakai bergabung 3× (2 anggota baru + 1 percobaan
@@ -10,7 +10,7 @@
  *   · Pelunasan PER PASANGAN: melunasi A↔B tidak melunasi utang C.
  *   · Bar kontribusi 50%/50% setelah settle (dua anggota).
  *   · "Cerita Kita" ada di kotak gulir (overflow-y auto, isinya bisa digulir).
- *   · Hapus catatan, keluar dompet, keluarkan anggota, hapus dompet bersama —
+ *   · Hapus catatan, keluar dompet, keluarkan anggota, hapus dompet bersama -
  *     state lokal anggota lain bersih.
  *
  * Pakai: node scripts/qa/joint-three.mjs [--base=http://localhost:3000]
@@ -40,7 +40,7 @@ const OWNER = { email: `qa.joint.o.${stamp}@catetind.test`, password: `Qa!${stam
 const G1 = { email: `qa.joint.a.${stamp}@catetind.test`, password: `Qa!${stamp}Aa2`, name: 'Anggota Satu' }
 const G2 = { email: `qa.joint.b.${stamp}@catetind.test`, password: `Qa!${stamp}Bb3`, name: 'Anggota Dua' }
 const WALLET_NAME = `Dompet Tiga ${stamp}`
-/** nama tampilan pemilik di dalam dompet bersama — UI menyebutnya "Kamu" */
+/** nama tampilan pemilik di dalam dompet bersama - UI menyebutnya "Kamu" */
 const ME_LABEL = 'Kamu'
 
 const ownerAuth = await createUser(OWNER)
@@ -258,7 +258,7 @@ try {
   record('undangan', 'layar pemilik menyebut 3 ORANG', /3 ORANG/i.test(await screen(owner.page)))
 
   /* ══ 5. LIMA MODE PEMBAGIAN ═══════════════════════════════════════════════ */
-  /* 5a — Bagi Rata penuh (3 peserta) */
+  /* 5a - Bagi Rata penuh (3 peserta) */
   const eqSheet = await openJointSheet(owner.page, { amount: 300_000, note: 'Rata tiga orang', payer: G1.name })
   await openSplit(owner.page)
   await pickSplitMode(owner.page.locator('[role="dialog"][aria-label="Atur Pembagian"]').last(), 'Bagi Rata')
@@ -273,7 +273,7 @@ try {
     JSON.stringify(eqTx ?? null),
   )
 
-  /* 5b — Porsi: Bagi Rata dengan peserta dipilih (2 dari 3) */
+  /* 5b - Porsi: Bagi Rata dengan peserta dipilih (2 dari 3) */
   const porsiSheet = await openJointSheet(owner.page, { amount: 200_000, note: 'Porsi dua dari tiga', payer: G1.name })
   const porsiSplit = await openSplit(owner.page)
   await pickSplitMode(porsiSplit, 'Bagi Rata')
@@ -285,7 +285,7 @@ try {
   const porsiTx = (await jointTx(walletId)).find((row) => row.description.includes('Porsi dua dari tiga'))
   record('split', 'mode Porsi: hanya 2 peserta yang menanggung', porsiTx?.split_type === 'equal' && (porsiTx?.split_members?.length ?? 0) === 2, JSON.stringify(porsiTx ?? null))
 
-  /* 5c — Persentase: total ≠ 100 ditolak, 50/30/20 diterima */
+  /* 5c - Persentase: total ≠ 100 ditolak, 50/30/20 diterima */
   const pctSheet = await openJointSheet(owner.page, { amount: 300_000, note: 'Persen tiga orang', payer: G1.name })
   const pctSplit = await openSplit(owner.page)
   await pickSplitMode(pctSplit, 'Persentase')
@@ -307,7 +307,7 @@ try {
   const pctValues = Object.values(pctTx?.split_percents ?? {}).map(Number).sort((a, b) => a - b)
   record('split', 'mode Persentase tersimpan 50/30/20 di server', pctTx?.split_type === 'percentage' && JSON.stringify(pctValues) === JSON.stringify([20, 30, 50]), JSON.stringify(pctTx ?? null))
 
-  /* 5d — Nominal Custom: total ≠ nominal ditolak, 150/100/50 diterima */
+  /* 5d - Nominal Custom: total ≠ nominal ditolak, 150/100/50 diterima */
   const nomSheet = await openJointSheet(owner.page, { amount: 300_000, note: 'Nominal tiga orang', payer: G1.name })
   const nomSplit = await openSplit(owner.page)
   await pickSplitMode(nomSplit, 'Nominal Custom')
@@ -328,7 +328,7 @@ try {
   const nomValues = Object.values(nomTx?.split_amounts ?? {}).map(Number).sort((a, b) => a - b)
   record('split', 'mode Nominal Custom tersimpan 150/100/50 ribu di server', nomTx?.split_type === 'nominal' && JSON.stringify(nomValues) === JSON.stringify([50_000, 100_000, 150_000]), JSON.stringify(nomTx ?? null))
 
-  /* 5e — Traktir: satu orang menanggung 100% (G1 mentraktir semua) */
+  /* 5e - Traktir: satu orang menanggung 100% (G1 mentraktir semua) */
   const treatSheet = await openJointSheet(owner.page, { amount: 150_000, note: 'Traktir pemilik', payer: G1.name })
   const treatSplit = await openSplit(owner.page)
   await pickSplitMode(treatSplit, 'Yang Ini Gue Yang Bayar')
@@ -347,7 +347,7 @@ try {
     JSON.stringify(treatTx ?? null),
   )
 
-  /* 5f — Beban khusus G2 (100%) supaya utang pasangan kedua tetap di atas
+  /* 5f - Beban khusus G2 (100%) supaya utang pasangan kedua tetap di atas
      ambang transfer setelah pasangan pertama dilunasi. */
   const g2Sheet = await openJointSheet(owner.page, { amount: 200_000, note: 'Beban G2 saja', payer: G1.name })
   const g2Split = await openSplit(owner.page)
@@ -450,7 +450,7 @@ try {
 
   const deleteWallet = owner.page.getByRole('button', { name: 'Hapus dompet bersama' }).first()
   /* setelah mengeluarkan anggota, segarkan layar pemilik dulu (realtime bisa
-     sempat menutup kartu) — dompet & perannya tetap milik pemilik. */
+     sempat menutup kartu) - dompet & perannya tetap milik pemilik. */
   await owner.page.reload({ waitUntil: 'networkidle' })
   await wait(owner.page, 3500)
   record('dompet', 'pemilik masih melihat dompetnya setelah mengeluarkan anggota', (await screen(owner.page)).includes(WALLET_NAME))
@@ -482,6 +482,6 @@ log(`\nRingkasan joint-three: ${results.length - failed.length}/${results.length
 fs.writeFileSync('qa-joint-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }

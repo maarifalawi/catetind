@@ -24,31 +24,31 @@ import type { CapturePhase, VoiceSupport } from '@/hooks/use-transaction-capture
 import type { TransactionType } from '@/lib/types'
 
 /* ── Bubble alur voice & scan struk di dalam chat (prompt 20) ───────────────
-   Satu komponen, empat wujud — semuanya memakai kerangka bubble AI yang sama
+   Satu komponen, empat wujud - semuanya memakai kerangka bubble AI yang sama
    supaya alur ini tetap terasa bagian dari percakapan, bukan panel asing:
 
      reading   → "Lagi baca struknya... ✨" (loading DI DALAM bubble, bukan
-                 spinner layar penuh — user tetap bisa melihat konteks chat)
+                 spinner layar penuh - user tetap bisa melihat konteks chat)
      listening → gelombang suara + transkrip hidup + tombol Selesai
      confirm   → SEMUA field bisa diedit (PRD 409), ditandai amber per field
                  yang keyakinannya rendah (PRD A11), micro-copy PRD 550
      problem   → penjelasan + jalan keluar; tidak pernah menyebut istilah mesin
 
    Yang tidak dilakukan komponen ini: menyimpan apa pun. Menekan "Catat" cuma
-   memanggil `onConfirm` — hook yang memutuskan. */
+   memanggil `onConfirm` - hook yang memutuskan. */
 
-/** tinggi tiap bar gelombang suara (px) — versi ramping untuk lebar bubble chat */
+/** tinggi tiap bar gelombang suara (px) - versi ramping untuk lebar bubble chat */
 const VOICE_WAVE = [8, 16, 24, 14, 20, 12]
 
-/** kontrol kecil di dalam bubble — senada dengan field mode edit engine */
+/** kontrol kecil di dalam bubble - senada dengan field mode edit engine */
 const CAPTURE_CONTROL =
   'w-full rounded-xl bg-soil/[0.09] px-3 py-2.5 text-[13.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all focus:bg-cream focus:ring-forest/15'
 
 /**
- * Urutan pil tipe — sama dengan mesin input manual (Pengeluaran default).
+ * Urutan pil tipe - sama dengan mesin input manual (Pengeluaran default).
  *
  * PAKET 55: `transfer` DIHAPUS dari daftar. Parser suara memang bisa MENDENGAR
- * kata "transfer" (`lib/transaction-ai.ts`) — tapi yang bisa dilakukan kartu ini
+ * kata "transfer" (`lib/transaction-ai.ts`) - tapi yang bisa dilakukan kartu ini
  * cuma mencatat satu sisi uang, karena tidak ada tempat menanyakan dompet tujuan.
  * Baris `transfer` satu sisi = uang keluar dari dompet dan tidak mendarat di
  * mana pun (temuan uji pemakaian 28 Sep 2026). Karena itu tipe itu tidak
@@ -70,7 +70,7 @@ function CaptureShell({
     <div className="flex items-start gap-2" role="status" aria-live="polite" aria-label={label}>
       <AIAvatar className="mt-0.5 size-7" />
       {/* PAKET 94 (revisi): stroke bubble = `ring-forest` 1px (ijo tua), sama
-          dengan bubble chat AI yang lain — permintaan pemilik produk ("gausah ada
+          dengan bubble chat AI yang lain - permintaan pemilik produk ("gausah ada
           stroke ijo, bikin stroke ijo tua aja dengan ketebalan 1"). */}
       <div className="min-w-0 flex-1 rounded-2xl rounded-bl-md bg-cream px-3.5 py-3 text-sm leading-relaxed text-forest shadow-sm ring-1 ring-forest">
         {children}
@@ -81,7 +81,7 @@ function CaptureShell({
 
 /**
  * Satu field di kartu konfirmasi. Saat keyakinan AI rendah, field-nya dibungkus
- * sorotan amber tipis + satu kalimat jujur di bawahnya (PRD A11) — bukan ikon
+ * sorotan amber tipis + satu kalimat jujur di bawahnya (PRD A11) - bukan ikon
  * peringatan merah, karena ini ajakan memeriksa, bukan kesalahan user.
  */
 function CaptureField({
@@ -117,7 +117,7 @@ function CaptureField({
   )
 }
 
-/** pil pilih-satu tipe transaksi — hemat ruang (paket 55: tiga tipe uang) */
+/** pil pilih-satu tipe transaksi - hemat ruang (paket 55: tiga tipe uang) */
 function TypePills({
   value,
   onChange,
@@ -152,7 +152,7 @@ function TypePills({
 
 /* ── wujud 1: AI lagi MEMBACA (struk) atau MERAPIKAN tulisan user (chat) ─────
    Satu wujud, dua kalimat: yang berubah hanya judul & keterangannya. Dulu fase
-   ini selalu berkata "Lagi baca struknya" — padahal sejak paket 79 fase yang sama
+   ini selalu berkata "Lagi baca struknya" - padahal sejak paket 79 fase yang sama
    juga dipakai saat user MENGETIK transaksi di chat (`phase: 'parsing'`). */
 function ReadingBubble({
   title = AI_CAPTURE_COPY.readingTitle,
@@ -171,7 +171,7 @@ function ReadingBubble({
           {icon === 'scan' ? (
             <ScanLine className="size-5" strokeWidth={2} aria-hidden />
           ) : null}
-          {/* denyut halus — dimatikan otomatis saat `prefers-reduced-motion` */}
+          {/* denyut halus - dimatikan otomatis saat `prefers-reduced-motion` */}
           <span aria-hidden className="ai-scan-pulse absolute inset-0 rounded-full bg-mint/40" />
         </span>
         <span className="min-w-0">
@@ -213,7 +213,7 @@ function ListeningBubble({
       </div>
 
       {/* transkrip hidup: apa yang benar-benar didengar mesin STT, tampil
-          SEBELUM diproses (PRD 516) — bukan ringkasan bikinan AI */}
+          SEBELUM diproses (PRD 516) - bukan ringkasan bikinan AI */}
       <p
         className={cn(
           'mt-2.5 rounded-xl bg-soil/[0.07] px-3 py-2 text-[13.5px] leading-relaxed',
@@ -238,9 +238,9 @@ function ListeningBubble({
   )
 }
 
-/* ── wujud 3: kartu konfirmasi — semua field bisa diedit (PRD 409/518) ────────
+/* ── wujud 3: kartu konfirmasi - semua field bisa diedit (PRD 409/518) ────────
    Micro-copy PRD 550 dibuka di atas form: "AI udah bantu catat. Cek dulu ya,
-   udah pas belum datanya?" — kalimat kolaboratif, bukan "tersimpan!" yang
+   udah pas belum datanya?" - kalimat kolaboratif, bukan "tersimpan!" yang
    mengunci keputusan sebelum user melihatnya. */
 function ConfirmBubble({
   draft,
@@ -252,7 +252,7 @@ function ConfirmBubble({
 }: {
   draft: TransactionDraftForm
   formError: string | null
-  /** tombol mata privasi global — saldo dompet di pemilih ikut disensor */
+  /** tombol mata privasi global - saldo dompet di pemilih ikut disensor */
   masked: boolean
   onDraftChange: (patch: Partial<TransactionDraftForm>, touched?: ExtractedField) => void
   onConfirm: () => void
@@ -272,16 +272,16 @@ function ConfirmBubble({
      yang benar-benar ada di ledger user, karena nama yang tidak ada di ledger
      melahirkan baris "Belum berkonteks".
 
-     PAKET 81 — kenapa lewat `captureWalletOptionsFor`, bukan daftar nama lagi:
+     PAKET 81 - kenapa lewat `captureWalletOptionsFor`, bukan daftar nama lagi:
      pemilih dompet memakai `id` sebagai React key, sedangkan daftar lama berisi
      NAMA. Begitu user punya dua dompet bernama sama (`addWalletAccount()`
      mengizinkannya), `<select key={nama}>` melahirkan galat React "two children
      with the same key, `OVO`". Sekarang kuncinya unik dari sumbernya, dan urutan
-     pilihannya konteks aktif dulu — sama dengan urutan yang dihitung
+     pilihannya konteks aktif dulu - sama dengan urutan yang dihitung
      `captureWalletChoice()` untuk nilai defaultnya.
 
      Nilai yang sedang terpakai tetap disertakan kalau kebetulan belum ada di
-     daftar (mis. dompetnya baru dihapus user lewat perangkat lain) — supaya tidak
+     daftar (mis. dompetnya baru dihapus user lewat perangkat lain) - supaya tidak
      pernah ada pilihan yang hilang diam-diam dari pemilihnya. Baris itu jujur
      tidak menampilkan saldo: yang diketahui hanya "tidak ada di daftarmu". */
   const snapshot = useMoneyStore()
@@ -318,7 +318,7 @@ function ConfirmBubble({
         </p>
       )}
 
-      {/* jejak jujur: persis apa yang didengar STT — atau apa yang user ketik */}
+      {/* jejak jujur: persis apa yang didengar STT - atau apa yang user ketik */}
       {draft.transcript && (
         <div className="mt-2 rounded-xl bg-soil/[0.07] px-3 py-2">
           <span className="block text-[11px] font-medium uppercase tracking-wide text-forest-muted">
@@ -337,7 +337,7 @@ function ConfirmBubble({
             Parser suara memang mengenali kata transfer, tapi jalur ini tidak
             bisa mencatatnya dengan benar: pindah dana butuh dompet TUJUAN, dan
             kartu konfirmasi ini tidak punya tempat menanyakannya. Catatan
-            sepihak seperti itu membuat saldo dompet berbeda dari cerita — jadi
+            sepihak seperti itu membuat saldo dompet berbeda dari cerita - jadi
             yang ditampilkan bukan form palsu, tapi arahan ke alur yang benar
             (PRD 2A.6: satu aksi, satu pintu). Tombol "Catat" pun ditahan oleh
             `confirmCapture()` dengan pesan yang sama. */}
@@ -384,9 +384,9 @@ function ConfirmBubble({
         </CaptureField>
 
         {/* ── KATEGORI & DOMPET: PEMILIH KUSTOM, BUKAN `<select>` BAWAAN ────────
-            PAKET 81 — dua field ini dulu `<select>` bawaan, dan di HP itu berarti
+            PAKET 81 - dua field ini dulu `<select>` bawaan, dan di HP itu berarti
             roda pilihan sistem operasi: tidak ada emoji kategori, tidak ada
-            pencarian, tidak ada saldo dompet, dan yang paling parah — kuncinya
+            pencarian, tidak ada saldo dompet, dan yang paling parah - kuncinya
             NAMA, sehingga dua dompet bernama sama melahirkan galat React
             "two children with the same key".
 
@@ -398,11 +398,11 @@ function ConfirmBubble({
                 saldo live + ikut tombol mata privasi.
 
             Keduanya dibuka sebagai bottom sheet DI DALAM panel chat (host-nya
-            ditemukan dari tombol pemicunya sendiri — lihat catatan "PAKET 70" di
+            ditemukan dari tombol pemicunya sendiri - lihat catatan "PAKET 70" di
             `picker-sheet.tsx`), jadi mengetuknya tidak menutup kartu konfirmasi
             dan tidak ada form yang tidak tersimpan karena salah ketuk. */}
         <CaptureField label={AI_CAPTURE_COPY.fieldLabels.category} flagged={flagged('category')}>
-          {/* PAKET 54: nilai ini bisa KOSONG dengan sengaja — saat user mematikan
+          {/* PAKET 54: nilai ini bisa KOSONG dengan sengaja - saat user mematikan
               "Kategorisasi Otomatis oleh AI". Pemilih menampilkan ajakan memilih
               (bukan kategori karangan), dan "Catat" tetap tertahan sampai
               user memutuskan. Nilai di luar katalog (mis. tebakan AI `Makanan`,
@@ -431,7 +431,7 @@ function ConfirmBubble({
             options={walletChoices}
             onChange={(name, id) =>
               /* begitu user memilih sendiri, catatan "AI nebak ..." / "dompet ini
-                 ada di konteks lain" tidak berlaku lagi — dua flag itu memang
+                 ada di konteks lain" tidak berlaku lagi - dua flag itu memang
                  keterangan tentang keputusan AWAL draft, bukan status permanen */
               onDraftChange(
                 {
@@ -459,7 +459,7 @@ function ConfirmBubble({
           </p>
         )}
 
-        {/* dompetnya milik user, tapi konteksnya lain daripada yang sedang dibuka —
+        {/* dompetnya milik user, tapi konteksnya lain daripada yang sedang dibuka -
             disebut supaya user tidak menemukan sendiri di Riwayat */}
         {!draft.unknownWalletGuess && draft.walletOutsideContext && draft.wallet && (
           <p className="rounded-xl bg-soil/[0.07] px-2.5 py-2 text-[12.5px] leading-relaxed text-forest-soft">
@@ -504,7 +504,7 @@ function ConfirmBubble({
         )}
       </div>
 
-      {/* guard lembut: nominal wajib — catatan nol rupiah tidak berarti apa-apa */}
+      {/* guard lembut: nominal wajib - catatan nol rupiah tidak berarti apa-apa */}
       {formError && (
         <p role="alert" className="mt-2 text-[12.5px] font-medium text-hud-terracotta">
           {formError}
@@ -583,7 +583,7 @@ function ProblemBubble({
 
 /**
  * Bubble alur voice/scan struk. Widget cukup menyerahkan state dari
- * `useTransactionCapture` dan menerima aksi user — tidak ada logika di sini.
+ * `useTransactionCapture` dan menerima aksi user - tidak ada logika di sini.
  */
 export function AICaptureBubble({
   phase,
@@ -607,14 +607,14 @@ export function AICaptureBubble({
   formError: string | null
   voiceSupport: VoiceSupport
   /**
-   * PAKET 101 — fase `parsing` bisa berarti dua hal: KETIKAN user dirapikan,
+   * PAKET 101 - fase `parsing` bisa berarti dua hal: KETIKAN user dirapikan,
    * atau UCAPAN yang barusan didengar dirapikan. Kalimatnya beda ("tulisanmu"
    * vs "ucapannya"), jadi bubble menerima sumbernya, bukan menebak dari
    * `liveTranscript` (yang bisa saja sudah kosong).
    */
   parsingSource: 'voice' | 'chat' | null
   /**
-   * Tombol mata privasi global (paket 81) — diteruskan ke pemilih dompet supaya
+   * Tombol mata privasi global (paket 81) - diteruskan ke pemilih dompet supaya
    * saldo yang tampil di sana ikut disensor. Nominal yang sedang DIKETIK tetap
    * tampil apa adanya: menyensor field yang sedang diisi membuat catatannya
    * mustahil diperiksa (pola yang sama dengan form Catat & sheet Edit).
@@ -628,7 +628,7 @@ export function AICaptureBubble({
   onRetryVoice: () => void
 }) {
   /* KUNCI PAKET (paket 84): scan struk & voice adalah kemampuan berbayar.
-     Kalau paket user tidak memuatnya, bubble ini MENAMPILKAN ajakan upgrade —
+     Kalau paket user tidak memuatnya, bubble ini MENAMPILKAN ajakan upgrade -
      bukan alur yang jalan lalu gagal 403 di server. Hook tetap dipanggil
      sebelum early-return mana pun supaya urutan hook tidak berubah. */
   const { planKnown, canUse } = useSubscriptionGate()

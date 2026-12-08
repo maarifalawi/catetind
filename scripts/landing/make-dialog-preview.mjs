@@ -91,7 +91,7 @@ const browser = await launchBrowser()
 const page = await browser.newPage()
 await page.goto(`${origin}/__paint`, { waitUntil: 'domcontentloaded' })
 
-/* Font Inter yang SAMA dengan app (variable, dibundel di repo) — bukan CDN. */
+/* Font Inter yang SAMA dengan app (variable, dibundel di repo) - bukan CDN. */
 const inter = fs.readFileSync(path.join(process.cwd(), 'app/fonts/inter-latin-variable.woff2'))
 await page.addStyleTag({
   content: `@font-face{font-family:'InterPatch';src:url(data:font/woff2;base64,${inter.toString('base64')}) format('woff2');font-weight:100 900;font-style:normal;font-display:block}`,

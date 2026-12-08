@@ -12,18 +12,18 @@ import { MenuOption, MenuPanel } from './menu-panel'
 /* ── MENU KONTEKS UANG (paket 65 · Tugas E) ──────────────────────────────────
    Pengganti segmented control `ContextSwitcher` di Dashboard. Trigger-nya
    menampilkan konteks AKTIF (ikon + label PENUH + chevron) sehingga label
-   panjang seperti "Keluarga"/"Bersama" TIDAK PERNAH terpotong — persis keluhan
+   panjang seperti "Keluarga"/"Bersama" TIDAK PERNAH terpotong - persis keluhan
    yang mau ditutup. Menu-nya dropdown yang duduk DI SAMPING kolom search,
    bisa dibuka dengan keyboard, ditutup dengan `Esc` / klik di luar, dan
    menandai pilihan aktif (`role="listbox"` + `aria-selected`).
 
-   State-nya tetap `useMoneyContext()` yang sama (satu sumber kebenaran) —
+   State-nya tetap `useMoneyContext()` yang sama (satu sumber kebenaran) -
    komponen ini cuma cara memilih, bukan state kedua.
 
    PAKET 75: menu ini jadi SATU-SATUNYA pemilih konteks di SELURUH halaman.
    Segmented control `ContextSwitcher` (yang MEMOTONG label panjang di lebar
    sempit) dicabut dari semua halaman dan diganti komponen ini, jadi desainnya
-   seragam — dropdown label-penuh, di Dashboard maupun halaman lain. */
+   seragam - dropdown label-penuh, di Dashboard maupun halaman lain. */
 
 const OPTIONS: { id: MoneyContext; icon: LucideIcon }[] = [
   { id: 'pribadi', icon: User },
@@ -44,7 +44,7 @@ export function ContextMenu({
   const rootRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const { availableContexts: available } = useMoneyContext()
-  /* PAKET 87 — hanya konteks yang tersedia (pilihan user ∪ konteks berisi dompet).
+  /* PAKET 87 - hanya konteks yang tersedia (pilihan user ∪ konteks berisi dompet).
      Urutan tetap dari `OPTIONS` (Pribadi → Keluarga → Bersama). */
   const options = useMemo(
     () => OPTIONS.filter((option) => available.includes(option.id)),
@@ -102,7 +102,7 @@ export function ContextMenu({
             transition={{ duration: reduce ? 0 : 0.16, ease: 'easeOut' }}
             className="absolute right-0 z-[60] mt-2 origin-top-right"
           >
-            {/* PAKET 95: panel daftar memakai komponen bersama `MenuPanel` —
+            {/* PAKET 95: panel daftar memakai komponen bersama `MenuPanel` -
                 ikon di tile + judul + keterangan baris kedua + centang pilihan
                 aktif, bukan daftar teks polos. */}
             <MenuPanel label={CONTEXT_MENU_COPY.menuAria} className="w-60">

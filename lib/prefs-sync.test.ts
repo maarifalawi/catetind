@@ -11,7 +11,7 @@ import { DEFAULT_NOTIF_PREFS, NOTIF_PREF_IDS, readNotifPrefs } from './notificat
      · server lebih baru → menang;
      · server lebih lama → DIABAIKAN (jangan memutar balik pilihan user);
      · payload server tanpa `updatedAt` (mis. hasil migrasi) → TIDAK PERNAH
-       menimpa perangkat — lebih baik mempertahankan pilihan yang terlihat user
+       menimpa perangkat - lebih baik mempertahankan pilihan yang terlihat user
        daripada menggantinya dengan data yang tidak punya bukti waktu. */
 
 describe('readUpdatedAt', () => {
@@ -60,7 +60,7 @@ describe('shouldAdoptRemote', () => {
 })
 
 describe('preferensi notifikasi (default & id kanon)', () => {
-  it('tanpa window (test/SSR) nilai default dipakai — semua menyala', () => {
+  it('tanpa window (test/SSR) nilai default dipakai - semua menyala', () => {
     const prefs = readNotifPrefs()
     for (const id of NOTIF_PREF_IDS) expect(prefs[id]).toBe(true)
   })

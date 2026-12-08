@@ -24,7 +24,7 @@ import {
   type Bill,
 } from '@/lib/data/bills'
 
-/* ── 9. Tambah / Edit Tagihan — bottom sheet dengan progressive disclosure ────
+/* ── 9. Tambah / Edit Tagihan - bottom sheet dengan progressive disclosure ────
    Step 1 identitas (emoji + nama + nominal opsional) → Step 2 jadwal
    (auto-reveal begitu nama terisi) → Step 3 detail tambahan (accordion,
    tertutup default). Tombol simpan baru hidup kalau data wajibnya lengkap,
@@ -32,18 +32,18 @@ import {
 
    SATU komponen, DUA mode (paket 03): mode tambah (`initial` kosong) dan mode
    edit (`initial` = tagihan yang sedang diubah). Yang berganti cuma judul, CTA,
-   dan isi awal formnya — bukan komponen baru yang menyalin 90% logika di sini.
+   dan isi awal formnya - bukan komponen baru yang menyalin 90% logika di sini.
    Mode edit otomatis membuka accordion "Detail Tambahan" karena isinya memang
    sudah berisi (kalau dibiarkan tertutup, user diberi kesan datanya kosong).
 
    Shell & atom form-nya memakai kit bersama `budget-sheet.tsx` (Vaul di mobile,
    dialog di desktop) supaya tempo buka/tutup sheet-nya sama dengan halaman
-   lain di app — bukan modal baru dengan ritme sendiri.
+   lain di app - bukan modal baru dengan ritme sendiri.
    ────────────────────────────────────────────────────────────────────────── */
 
 /**
  * Bentuk tagihan yang DIKIRIM sheet ke halaman. `scope` sengaja tidak ada di
- * sini: sheet tidak punya kontrol konteks (dan tidak boleh punya — konteks itu
+ * sini: sheet tidak punya kontrol konteks (dan tidak boleh punya - konteks itu
  * satu state global), jadi halaman Tagihan yang menempelkan konteks aktif saat
  * menyimpan (paket 47). `id` & `isPaidThisMonth` juga milik halaman.
  */
@@ -65,7 +65,7 @@ export function AddBillSheet({
    */
   initial?: Bill | null
 }) {
-  /** mode yang sedang TAMPIL — di-latch saat sheet dibuka supaya judulnya tidak
+  /** mode yang sedang TAMPIL - di-latch saat sheet dibuka supaya judulnya tidak
    *  berkedip berubah ketika halaman mengosongkan `initial` (sheet menutup) */
   const [mode, setMode] = useState<'add' | 'edit'>('add')
   const copy = BILL_SHEET_COPY[mode]
@@ -98,7 +98,7 @@ export function AddBillSheet({
     if (initial) {
       setEmoji(initial.emoji)
       /* kalau ikonnya dari grid "Lainnya", buka grid-nya supaya ikon terpilih
-         benar-benar terlihat — bukan seolah tidak ada yang dipilih */
+         benar-benar terlihat - bukan seolah tidak ada yang dipilih */
       setMoreEmojiOpen(!(BILL_EMOJI_PRESETS as readonly string[]).includes(initial.emoji))
       setName(initial.name)
       setDigits(initial.amount > 0 ? String(initial.amount) : '')
@@ -131,7 +131,7 @@ export function AddBillSheet({
 
   /* auto-focus nama hanya di mode TAMBAH. Di mode edit formnya sudah terisi,
      jadi mengangkat keyboard sendiri justru menutupi field di bawahnya dan
-     memaksa user menutupnya dulu — padahal yang salah mungkin tanggalnya. */
+     memaksa user menutupnya dulu - padahal yang salah mungkin tanggalnya. */
   useFocusOnOpen(open && initial === null, nameRef)
 
   const amount = Number(digits || '0')
@@ -157,7 +157,7 @@ export function AddBillSheet({
       reminderDaysBefore: recurring ? reminderDays : 0,
       endAfterMonths: recurring && endMode === 'limited' ? endMonthsNumber : undefined,
       /* Cicilan yang sudah berjalan TIDAK boleh balik ke bulan ke-1 cuma karena
-         tagihannya diedit — progres tenornya milik user, bukan milik form. */
+         tagihannya diedit - progres tenornya milik user, bukan milik form. */
       currentMonth:
         recurring && endMode === 'limited' ? (initial?.currentMonth ?? 1) : undefined,
       note: note.trim() || undefined,
@@ -175,7 +175,7 @@ export function AddBillSheet({
         </SheetSubmit>
       }
     >
-      {/* ── STEP 1 — identitas: ikon + nama + nominal (opsional) ─────────── */}
+      {/* ── STEP 1 - identitas: ikon + nama + nominal (opsional) ─────────── */}
       <div>
         <p className="text-[14px] font-medium leading-snug text-forest">Pilih ikonnya</p>
         <div
@@ -249,7 +249,7 @@ export function AddBillSheet({
         />
       </div>
 
-      {/* ── STEP 2 — jadwal (auto-reveal begitu nama terisi) ──────────────── */}
+      {/* ── STEP 2 - jadwal (auto-reveal begitu nama terisi) ──────────────── */}
       <RevealStep show={stepOneDone}>
         <div className="mt-5">
           <label className="block">
@@ -363,7 +363,7 @@ export function AddBillSheet({
         </div>
       </RevealStep>
 
-      {/* ── STEP 3 — detail tambahan (accordion, tertutup default) ────────── */}
+      {/* ── STEP 3 - detail tambahan (accordion, tertutup default) ────────── */}
       <RevealStep show={stepTwoDone}>
         <div className="mt-5 pb-1">
           <button
@@ -444,7 +444,7 @@ export function AddBillSheet({
   )
 }
 
-/** satu pilihan ikon di picker — garis Lucide, sama dengan ikon di daftar */
+/** satu pilihan ikon di picker - garis Lucide, sama dengan ikon di daftar */
 function BillIconOption({
   emoji,
   active,
@@ -476,7 +476,7 @@ function BillIconOption({
   )
 }
 
-/** Switch kecil on/off — pola sama dengan sheet Budget supaya satu bahasa UI */
+/** Switch kecil on/off - pola sama dengan sheet Budget supaya satu bahasa UI */
 function Switch({
   checked,
   onChange,

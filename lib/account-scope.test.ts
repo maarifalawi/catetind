@@ -21,7 +21,7 @@ import { CATEGORY_PREFS_STORAGE_KEY } from './data/category-prefs'
 /* ── ISOLASI DUA AKUN DI SATU BROWSER ───────────────────────────────────────
    Yang dibuktikan di sini adalah janji privasi yang paling mudah dilanggar
    aplikasi keuangan: akun B yang masuk setelah akun A di browser yang SAMA
-   tidak boleh melihat — apalagi mengirim ke server — angka milik A.
+   tidak boleh melihat - apalagi mengirim ke server - angka milik A.
 
    Skenarionya meniru pemakaian nyata:
      1. A masuk, mengisi pemasukan/cicilan/gajian, limit budget, kategori kustom,
@@ -147,7 +147,7 @@ describe('ganti akun di browser yang sama', () => {
     expect(local.getItem(CATEGORY_PREFS_STORAGE_KEY)).toBeNull()
     expect(session.getItem('catet-onboarding-selesai')).toBeNull()
 
-    /* tidak ada satu pun kunci GLOBAL yang masih memuat angka/kategori A —
+    /* tidak ada satu pun kunci GLOBAL yang masih memuat angka/kategori A -
        inilah yang nanti dikirim `SettingsSync` ke server B */
     for (const [key, value] of local.entries()) {
       if (key.includes('#')) continue
@@ -224,7 +224,7 @@ describe('awalan kunci', () => {
     /* Obrolan AI hidup di state React widget (bertahan selama tab hidup, hilang
        saat reload/logout). Kalau suatu saat ia mulai menulis ke localStorage,
        kunci itu WAJIB berawalan `catet` supaya ikut terparkir saat akun
-       berganti — test ini menjadi alarm untuk perubahan itu. */
+       berganti - test ini menjadi alarm untuk perubahan itu. */
     const { readFile } = await import('node:fs/promises')
     const source = await readFile(
       new URL('../hooks/use-ai-chat.ts', import.meta.url),

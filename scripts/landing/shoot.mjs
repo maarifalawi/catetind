@@ -4,7 +4,7 @@
  * Screenshot halaman untuk QA visual (landing asli di Framer vs hasil port).
  *
  * Memakai browser yang SUDAH terpasang di mesin (Edge/Chrome) lewat
- * `playwright-core` — tidak mengunduh Chromium (~150 MB). Ini penting karena
+ * `playwright-core` - tidak mengunduh Chromium (~150 MB). Ini penting karena
  * script ini alat kerja, bukan dependency runtime.
  *
  * Pakai:

@@ -8,7 +8,7 @@ import { hasSupabaseConfig, supabaseAnonKey, supabaseUrl } from './config'
    perlu menulis cookie dari sisi server). `cookies()` di Next 16 async, jadi
    seluruh fungsi di file ini async juga.
 
-   Cookie ditulis oleh `setAll` — itulah satu-satunya cara `@supabase/ssr`
+   Cookie ditulis oleh `setAll` - itulah satu-satunya cara `@supabase/ssr`
    memindahkan sesi hasil refresh ke browser. Gagal menulis cookie BUKAN alasan
    menggagalkan permintaan user (mis. saat dipanggil dari Server Component yang
    read-only), jadi kegagalannya dibiarkan senyap seperti contoh resmi
@@ -27,7 +27,7 @@ export async function serverSupabase(): Promise<SupabaseClient | null> {
         try {
           for (const { name, value, options } of cookiesToSet) store.set(name, value, options)
         } catch {
-          /* dipanggil dari konteks yang tidak boleh menulis cookie — sesi tetap sah */
+          /* dipanggil dari konteks yang tidak boleh menulis cookie - sesi tetap sah */
         }
       },
     },

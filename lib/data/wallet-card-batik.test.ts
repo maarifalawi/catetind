@@ -8,10 +8,10 @@ import { describe, expect, it } from 'vitest'
         motifnya dicabut dan kartu tampil polos; sekarang setiap komponen wajib
         membawa penanda `data-catetind-batik` yang juga dipakai
         `scripts/qa/visual-audit.mjs` sebagai pengecualian resmi.
-     2. BATIK TAMPIL DI SEMUA KARTU — bukan hanya kartu pertama. Karena itu
+     2. BATIK TAMPIL DI SEMUA KARTU - bukan hanya kartu pertama. Karena itu
         motif per dompet harus punya fallback (`kawung`) dan definisi pattern
         harus dirender di halaman yang memakai `<WalletFace/>`.
-     3. PERMUKAAN KARTU BERSIH — tidak ada kode kartu, nomor rekening masking
+     3. PERMUKAAN KARTU BERSIH - tidak ada kode kartu, nomor rekening masking
         (•••• 1234), atau badge jaringan yang tercetak di kartu.
 
    Test ini menyisir SUMBER (bukan DOM) dengan alasan yang sama seperti
@@ -66,7 +66,7 @@ describe('corak batik di kartu dompet', () => {
     }
   })
 
-  it('motif tak dikenal jatuh ke kawung — tidak ada kartu tanpa corak', () => {
+  it('motif tak dikenal jatuh ke kawung - tidak ada kartu tanpa corak', () => {
     expect(CARD_FACE).toContain('KNOWN_ART')
     expect(CARD_FACE).toContain(": 'kawung'")
     expect(CARD_STACK).toContain('CARD_ARTS')

@@ -1,6 +1,6 @@
-# 25 — Hygiene Repo & Titik Aman Git
+# 25 - Hygiene Repo & Titik Aman Git
 
-**Fase 8** · **Depends on:** — (task pendek, non-UI)
+**Fase 8** · **Depends on:** - (task pendek, non-UI)
 
 > Baca `docs/handoff/CONTEXT-WAJIB.md` sampai habis + pembuka di `ROADMAP-HALAMAN.md` §0.
 
@@ -8,11 +8,11 @@
 
 | Item | Temuan |
 |---|---|
-| `cline-dev-server.log` | **Masih di-track git** (432 KB log dev lama — bahkan memuat `GET /overview 200`, route yang sudah dihapus) |
+| `cline-dev-server.log` | **Masih di-track git** (432 KB log dev lama - bahkan memuat `GET /overview 200`, route yang sudah dihapus) |
 | `dev-smoke.log`, `dev-smoke-err.log` | Untracked di root; **tidak tertutup** pola ignore yang ada (`dev-server*.log`) |
 | `dev-server.log`, `dev-server-err.log`, `dev-server.previous.log` | Sudah di-ignore (task 22) tapi **masih ada di disk**: total **±6,6 MB** |
 | `next.config.mjs` | `typescript.ignoreBuildErrors: true` → **`pnpm build` tidak memvalidasi tipe sama sekali** ("Skipping validation of types"), jadi `tsc` satu-satunya gerbang tipe |
-| `git status` | **±158 baris perubahan belum di-commit** (seluruh hasil 23 task) — belum ada satu titik aman |
+| `git status` | **±158 baris perubahan belum di-commit** (seluruh hasil 23 task) - belum ada satu titik aman |
 
 ## Kenapa task ini ada
 
@@ -33,7 +33,7 @@ Dua alasan praktis, bukan kerapian kosmetik:
    ```
    lalu **hapus file log dari disk**: `cline-dev-server.log`, `dev-server*.log`,
    `dev-smoke.log`, `dev-smoke-err.log`.
-2. **Perluas `.gitignore`** agar tidak terulang — satu pola yang mencakup semuanya, mis.:
+2. **Perluas `.gitignore`** agar tidak terulang - satu pola yang mencakup semuanya, mis.:
    ```
    # log dev lokal (dev-server, dev-smoke, probe sekali-pakai)
    *.log
@@ -73,7 +73,7 @@ Dua alasan praktis, bukan kerapian kosmetik:
 ## Dilarang
 
 - Melakukan `git commit`/`git push` sendiri (itu keputusan pemilik repo).
-- Mematikan kembali `ignoreBuildErrors` bila `pnpm build` gagal — **perbaiki tipe-nya**,
+- Mematikan kembali `ignoreBuildErrors` bila `pnpm build` gagal - **perbaiki tipe-nya**,
   atau laporkan error itu sebagai temuan bila memang di luar scope.
 - Menghapus file yang masih dipakai (mis. `docs/`, `inventaris_ui_definitif.md`,
   `CatetInd_Master_PRD_Lengkap.md`).

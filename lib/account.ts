@@ -1,14 +1,14 @@
-/* ── HAPUS AKUN — YANG BENAR-BENAR DIJALANKAN (paket 43 · audit Stage 6 #2) ────
+/* ── HAPUS AKUN - YANG BENAR-BENAR DIJALANKAN (paket 43 · audit Stage 6 #2) ────
    Temuan audit: repo ini tidak punya penghapusan akun sama sekali. Satu-satunya
    pintu keluar adalah `/settings/logout`, dan itu memang mengakhiri sesi TANPA
    menghapus apa pun. Untuk aplikasi keuangan, "hapus akun" adalah hak dasar user
-   — bukan hiasan menu.
+   - bukan hiasan menu.
 
    Yang dilakukan file ini, berurutan dan satu arah:
 
      1. `purgeDeviceData()`
         a. buang SEMUA penanda lokal milik app ini (localStorage &
-           sessionStorage, awalan `catet`) — preferensi PIN, kode undangan,
+           sessionStorage, awalan `catet`) - preferensi PIN, kode undangan,
            target bulanan, preferensi notifikasi, penanda settle legacy
            `/joint`, semuanya;
         b. hapus BASIS DATA IndexedDB tempat baris ledger, dompet, celengan,
@@ -19,11 +19,11 @@
            `lib/money/wealth-store.ts`, `lib/money/bills-store.ts`,
            `lib/money/joint-store.ts`);
         d. kosongkan store yang hidup di memory: antrean undangan & pemakaian AI.
-     2. `endSession()` — cookie sesi dihapus server (`DELETE /api/session`).
+     2. `endSession()` - cookie sesi dihapus server (`DELETE /api/session`).
 
    ⚠️ BATAS YANG HARUS JUJUR DIKATAKAN (dan sudah tertulis di UI):
      · TIDAK ada penghapusan di sisi server, karena demo ini tidak punya server
-       penyimpanan — jadi tidak ada salinan yang bisa diminta dihapus.
+       penyimpanan - jadi tidak ada salinan yang bisa diminta dihapus.
      · Di produksi fungsi yang sama memanggil `DELETE /api/account`: satu transaksi
        yang menghapus baris `wallets`/`ledger_rows`/`debt*`/`goals` milik
        `auth.uid()`, menghapus objek di storage, lalu menghapus auth user Supabase.
@@ -49,7 +49,7 @@ import { browserSupabase } from './supabase/client'
 /**
  * Bentuk terkecil dari Web Storage yang dibutuhkan pembersihan ini. Ditulis
  * sebagai tipe sendiri supaya jalur pembersihan bisa diuji dengan penyimpanan
- * palsu (`lib/account.test.ts`) — `localStorage` tidak ada di lingkungan test.
+ * palsu (`lib/account.test.ts`) - `localStorage` tidak ada di lingkungan test.
  */
 export interface StorageLike {
   readonly length: number
@@ -70,7 +70,7 @@ export const APP_STORAGE_PREFIX = 'catet'
 /**
  * Buang semua kunci ber-awalan `catet` dari satu penyimpanan. Mengembalikan
  * nama kunci yang benar-benar dihapus, supaya hasilnya bisa DIBUKTIKAN (dipakai
- * test & laporan) — bukan cuma diklaim.
+ * test & laporan) - bukan cuma diklaim.
  */
 export function purgeStorageKeys(storage: StorageLike): string[] {
   const doomed: string[] = []
@@ -86,7 +86,7 @@ export function purgeStorageKeys(storage: StorageLike): string[] {
       storage.removeItem(key)
       removed.push(key)
     } catch {
-      /* storage diblokir — kunci berikutnya tetap dicoba */
+      /* storage diblokir - kunci berikutnya tetap dicoba */
     }
   }
   return removed
@@ -104,7 +104,7 @@ export interface PurgeReport {
   /**
    * jumlah celengan yang ikut hilang dari store perangkat (paket 46). State
    * celengan hidup di database yang SAMA dengan uang, jadi "Hapus Akun" yang
-   * benar harus membersihkannya juga — dan jumlahnya dilaporkan sebagai bukti,
+   * benar harus membersihkannya juga - dan jumlahnya dilaporkan sebagai bukti,
    * bukan cuma diklaim.
    */
   fundsCleared: number
@@ -112,7 +112,7 @@ export interface PurgeReport {
    * jumlah catatan kekayaan yang ikut hilang dari store perangkat (paket 50):
    * hutang/piutang, aset investasi, dan baris riwayat pembayarannya. Ketiganya
    * hidup di database IndexedDB yang SAMA dengan uang, jadi "Hapus Akun" yang
-   * benar harus membersihkannya juga — dan jumlahnya dilaporkan sebagai bukti.
+   * benar harus membersihkannya juga - dan jumlahnya dilaporkan sebagai bukti.
    */
   debtsCleared: number
   investmentsCleared: number
@@ -120,7 +120,7 @@ export interface PurgeReport {
   /**
    * jumlah tagihan rutin yang ikut hilang dari store perangkat (paket 51).
    * Tagihan hidup di database IndexedDB yang SAMA dengan uang, jadi "Hapus Akun"
-   * yang benar harus membersihkannya juga — dan jumlahnya dilaporkan sebagai
+   * yang benar harus membersihkannya juga - dan jumlahnya dilaporkan sebagai
    * bukti, bukan cuma diklaim. Tanpa langkah ini, tagihan contoh (Kos, Netflix,
    * cicilan HP) muncul kembali setelah refresh.
    */
@@ -128,7 +128,7 @@ export interface PurgeReport {
   /**
    * jumlah catatan kantong bersama yang ikut hilang dari store perangkat
    * (paket 52). Kantong bersama hidup di database IndexedDB yang SAMA dengan
-   * uang, jadi "Hapus Akun" yang benar harus membersihkannya juga — dan
+   * uang, jadi "Hapus Akun" yang benar harus membersihkannya juga - dan
    * jumlahnya dilaporkan sebagai bukti, bukan cuma diklaim. Tanpa langkah ini,
    * kantong contoh (Dompet Kita, catatan WiFi) muncul kembali setelah refresh.
    */
@@ -138,7 +138,7 @@ export interface PurgeReport {
    * gajian, periode dashboard) sudah dibuang & ditandai `purged` (paket 57).
    *
    * Dilaporkan sebagai boolean, bukan jumlah baris: yang dibuang cuma satu
-   * catatan kecil, tapi efeknya besar — tanpa langkah ini "Hapus Akun" bisa
+   * catatan kecil, tapi efeknya besar - tanpa langkah ini "Hapus Akun" bisa
    * meninggalkan pemasukan user hidup di perangkat, dan Jatah Harian berikutnya
    * dihitung dari angka yang seharusnya sudah dihapus.
    */
@@ -162,15 +162,15 @@ function storageOf(kind: 'local' | 'session'): StorageLike | null {
  */
 export async function purgeDeviceData(): Promise<PurgeReport> {
   const before = getMoneySnapshot()
-  /* celengan & kekayaan dibaca SEBELUM dibersihkan — jumlahnya jadi bukti di laporan */
+  /* celengan & kekayaan dibaca SEBELUM dibersihkan - jumlahnya jadi bukti di laporan */
   const fundsBefore = getFundsSnapshot().funds.length
   const wealthBefore = getWealthSnapshot()
   const debtsBefore = wealthBefore.debts.length
   const investmentsBefore = wealthBefore.investments.length
   const debtPaymentsBefore = wealthBefore.payments.length
-  /* tagihan dibaca SEBELUM dibersihkan — jumlahnya jadi bukti di laporan (paket 51) */
+  /* tagihan dibaca SEBELUM dibersihkan - jumlahnya jadi bukti di laporan (paket 51) */
   const billsBefore = liveBills(getBillsSnapshot()).length
-  /* kantong bersama dibaca SEBELUM dibersihkan (paket 52) — jumlah CATATAN-nya
+  /* kantong bersama dibaca SEBELUM dibersihkan (paket 52) - jumlah CATATAN-nya
      yang dilaporkan, karena itu bagian yang user kenali sebagai datanya */
   const jointBefore = getJointSnapshot()
   const jointRowsBefore = jointNotes(jointBefore).length
@@ -180,29 +180,29 @@ export async function purgeDeviceData(): Promise<PurgeReport> {
   const localStorageKeys = local ? purgeStorageKeys(local) : []
   const sessionStorageKeys = session ? purgeStorageKeys(session) : []
 
-  /* urutannya penting: HAPUS dulu database-nya, baru tulis state kosong — kalau
+  /* urutannya penting: HAPUS dulu database-nya, baru tulis state kosong - kalau
      dibalik, tulisan state kosong itu ikut terhapus dan tidak ada penanda
      `purged` yang tersisa untuk refresh berikutnya */
   const indexedDbCleared = await clearMoneyState()
   purgeMoneyStore()
   /* state celengan hidup di database yang sama (key `funds`), jadi ia harus
-     dikosongkan di memory JUGA — database yang terhapus tidak menghapus isi
+     dikosongkan di memory JUGA - database yang terhapus tidak menghapus isi
      memory modul */
   purgeFundsStore()
   /* state kekayaan hidup di database yang sama (key `wealth`), jadi ia harus
-     dikosongkan di memory JUGA — database yang terhapus tidak menghapus isi
+     dikosongkan di memory JUGA - database yang terhapus tidak menghapus isi
      memory modul. Tanpa langkah ini, hutang Kredivo & saham BBCA muncul kembali
      di `/wealth` sampai user refresh. */
   purgeWealthStore()
   purgePhysicalStore()
-  /* Tagihan juga hidup di database yang sama (key `bills`) — dikosongkan di
+  /* Tagihan juga hidup di database yang sama (key `bills`) - dikosongkan di
      memory JUGA, supaya daftar contoh tidak muncul kembali di `/bills` sampai
      user refresh (temuan E laporan 46, paket 51). */
   purgeBillsStore()
-  /* Notifikasi juga milik akun — dikosongkan di memory supaya lonceng tidak
+  /* Notifikasi juga milik akun - dikosongkan di memory supaya lonceng tidak
      sempat menampilkan aktivitas akun yang baru saja dihapus. */
   purgeNotifications()
-  /* Kantong bersama juga hidup di database yang sama (key `joint`) — dikosongkan
+  /* Kantong bersama juga hidup di database yang sama (key `joint`) - dikosongkan
      di memory JUGA, dan langganan realtime-nya dilepas. Tanpa langkah ini,
      kantong contoh & catatan WiFi muncul kembali di `/joint` sampai user refresh
      (temuan F laporan 46, paket 52). */
@@ -217,7 +217,7 @@ export async function purgeDeviceData(): Promise<PurgeReport> {
 
   /* Konfigurasi UANG user (paket 57): pemasukan bulanan, total cicilan, tanggal
      gajian, periode dashboard. Dipanggil SETELAH penyapuan kunci `catet*` di
-     atas — `purgeUserMoneySettings()` justru MENULIS penanda `purged` supaya
+     atas - `purgeUserMoneySettings()` justru MENULIS penanda `purged` supaya
      nilainya tidak "lahir kembali" dari hasil onboarding yang mungkin masih ada
      di perangkat lain (pola yang sama dengan store uang). */
   purgeUserMoneySettings()
@@ -244,14 +244,14 @@ export interface DeleteAccountResult {
   sessionEnded: boolean
   /** true = baris milik user benar-benar sudah dihapus di server (RPC jalan) */
   serverPurged: boolean
-  /** jumlah baris server yang dihapus per tabel — bukti, bukan klaim */
+  /** jumlah baris server yang dihapus per tabel - bukti, bukan klaim */
   serverCounts: Record<string, number> | null
 }
 
 /**
  * Hapus data akun DI SERVER: RPC `security definer`
  * `catetind_delete_account_data()` (migrasi 04). `null` = tidak ada sesi/backend
- * atau RPC-nya ditolak — dan itu dibedakan dari "berhasil menghapus nol baris":
+ * atau RPC-nya ditolak - dan itu dibedakan dari "berhasil menghapus nol baris":
  * user berhak tahu kalau datanya masih ada di server.
  */
 async function deleteServerData(): Promise<{ counts: Record<string, number> | null } | null> {

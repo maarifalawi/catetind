@@ -8,7 +8,7 @@ import {
 /* ── Test ATURAN NAV UTAMA MEMADAT SAAT DIGULIR (paket 75) ────────────────────
    Yang dikunci apa adanya: menggulir ke bawah → nav memadat; menggulir ke atas
    → nav penuh lagi; di dekat puncak nav tidak pernah memadat (jitter iOS /
-   overscroll). Fungsi murni ini dipakai langsung oleh hook — bukan salinannya. */
+   overscroll). Fungsi murni ini dipakai langsung oleh hook - bukan salinannya. */
 
 /** helper: menjalankan urutan posisi gulir lewat aturan yang sama dengan hook. */
 function runScroll(steps: number[], compact = false) {

@@ -8,12 +8,12 @@ import { AI_ENGINE_ID, AI_ENGINE_NAME } from './engine'
      · nama penyedia tertulis di copy UI yang ikut ke bundel klien;
      · field `model` di balasan route AI memakai nama model penyedia.
 
-   Daftar di bawah bukan daftar hitam lengkap — ia jagaAN terhadap kebiasaan
+   Daftar di bawah bukan daftar hitam lengkap - ia jagaAN terhadap kebiasaan
    lama, termasuk kebiasaan "menumpang" nama model terkenal yang modelnya TIDAK
    dipakai app ini. Itu klaim palsu ke pembeli yang membayar, sekaligus tabrakan
    merek: pembeli yang sadar berhak menuntut refund, dan pemilik mereknya bisa
    mengirim somasi. Identitas pemroses data yang sebenarnya tetap disebut di
-   `lib/legal/privacy.ts` (hak tahu user, UU PDP) — yang dijaga di sini hanya
+   `lib/legal/privacy.ts` (hak tahu user, UU PDP) - yang dijaga di sini hanya
    nama merek di UI dan di response API. */
 
 /** merek model/penyedia pihak ketiga yang tidak boleh muncul di nama publik */

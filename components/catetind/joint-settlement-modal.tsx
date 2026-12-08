@@ -29,13 +29,13 @@ import { cn } from '@/lib/utils'
 /* ── Settlement Modal (Section 7) ────────────────────────────────────────────
    SATU layar, SATU angka: berapa yang perlu ditransfer, ke siapa, lewat mana.
    Versi sebelumnya menumpuk delapan baris penjelasan (dua blok rekap, jargon
-   "posisi bersih", "yang ditimbang/traktiran", dan paragraf disclaimer) —
+   "posisi bersih", "yang ditimbang/traktiran", dan paragraf disclaimer) -
    user harus membaca semuanya untuk menemukan satu angka yang ia cari.
 
    Yang DIPERTAHANKAN hanya yang dibutuhkan untuk bertindak:
      • nominal transfer (satu transfer penuh menyelesaikan bulan itu),
      • arah transfer (siapa → siapa),
-     • metode (BCA/GoPay/Cash) — pilihannya ikut tersimpan di penanda settle,
+     • metode (BCA/GoPay/Cash) - pilihannya ikut tersimpan di penanda settle,
      • satu baris kecil bahwa uangnya dipindah manual.
 
    Mobile: bottom sheet. Desktop: dialog tengah (translate dipakai sebagai
@@ -63,18 +63,18 @@ export function JointSettlementModal({
   settlement: SettlementState
   masked: boolean
   /**
-   * user menekan "Tandai Sudah Settle" — halaman menulis penanda bulan.
+   * user menekan "Tandai Sudah Settle" - halaman menulis penanda bulan.
    *
    * TIDAK ada pilihan dompet pribadi di sini (permintaan pemilik produk,
    * 11 Nov 2026): kantong bersama murni buku besar, jadi settle hanya mencatat
    * KESEPAKATAN dan tidak menggeser saldo dompet mana pun. Kalau uangnya
    * benar-benar dipindah, user mencatatnya sendiri di dompetnya (atau lewat
-   * alur Pindah Dana) — bukan diam-diam dari layar patungan.
+   * alur Pindah Dana) - bukan diam-diam dari layar patungan.
    */
   onSettle: (method: SettlementMethod) => void
   /** penanda bulan lalu yang masih menyisakan utang (null = tidak ada sisa) */
   carryOverRecord?: JointSettlementRecord | null
-  /** penanda bulan ini (null = belum settle) — sumber tanggal & metode settle */
+  /** penanda bulan ini (null = belum settle) - sumber tanggal & metode settle */
   settledRecord?: JointSettlementRecord | null
   /** tanggal perangkat (`YYYY-MM-DD`) untuk label "Hari ini" */
   today?: string
@@ -104,7 +104,7 @@ export function JointSettlementModal({
      ANGGOTA AKTIF dikecualikan: mereka tidak perlu langganan sendiri. */
   const { inputLocked: planInputLocked } = useSubscriptionGate()
   const inputLocked = planInputLocked && !memberAccess
-  /* metode transfer yang dipilih user — ikut tersimpan di penanda settle */
+  /* metode transfer yang dipilih user - ikut tersimpan di penanda settle */
   const [method, setMethod] = useState<SettlementMethod>(DEFAULT_SETTLEMENT_METHOD)
 
   /* Escape menutup modal (pola yang sama dengan detail transaksi) */
@@ -118,7 +118,7 @@ export function JointSettlementModal({
   }, [open, onClose])
 
   /* metode yang sudah tercatat dipakai lagi saat modal dibuka untuk bulan yang
-     sudah settle — supaya barisnya tidak "berubah metode" di mata user */
+     sudah settle - supaya barisnya tidak "berubah metode" di mata user */
   useEffect(() => {
     if (!open || !settledRecord) return
     setMethod(settledRecord.method)
@@ -132,7 +132,7 @@ export function JointSettlementModal({
    */
   const settledOnly = settled && settlement.level !== 'settle'
 
-  /** `Hari ini · 21:05 · BCA` — dari penanda yang benar-benar tersimpan */
+  /** `Hari ini · 21:05 · BCA` - dari penanda yang benar-benar tersimpan */
   const settledMoment = settledRecord?.settledAt
     ? [jointDateLabel(settledRecord.settledAt, today), settledRecord.settledTime, settledRecord.method]
         .filter(Boolean)
@@ -146,11 +146,11 @@ export function JointSettlementModal({
         navigator.vibrate([30, 50, 30])
       }
     } catch {
-      /* haptic itu bonus — jangan sampai memblokir aksi utama */
+      /* haptic itu bonus - jangan sampai memblokir aksi utama */
     }
     toast.success(settled ? JOINT_SETTLE_REMAINDER_TOAST : SETTLED_TOAST)
     /* metode transfer ikut dikirim: halaman yang menulis penanda bulan, bukan
-       modal ini. Tidak ada dompet pribadi yang ikut — settle hanya kesepakatan. */
+       modal ini. Tidak ada dompet pribadi yang ikut - settle hanya kesepakatan. */
     onSettle(method)
     onClose()
   }
@@ -207,7 +207,7 @@ export function JointSettlementModal({
                   Semua blok rekap versi lama (total catatan, net per orang,
                   "yang ditimbang/traktiran", jargon panci) DIHAPUS. Yang
                   tersisa: nominal transfer, arah, dan (untuk grup) daftar
-                  transfernya — angka yang benar-benar dipakai user. */}
+                  transfernya - angka yang benar-benar dipakai user. */}
               {settledOnly ? (
                 <div className="mt-7 text-center">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-hud-sage/20 px-3 py-1 text-[11.5px] font-medium text-forest ring-1 ring-hud-sage/35">

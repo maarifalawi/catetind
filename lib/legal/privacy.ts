@@ -1,12 +1,12 @@
 /* ── Kebijakan Privasi (/privacy, inventaris #4) · PRD Domain 4C & 5E ──────────
    Halaman ini bukan formalitas. Positioning produk kita adalah "jujur di setiap
    klaim" (PRD 244), dan audiensnya orang yang sudah pernah dikecewakan aplikasi
-   keuangan lain — kebijakan yang kabur akan langsung terbaca sebagai "data gue
+   keuangan lain - kebijakan yang kabur akan langsung terbaca sebagai "data gue
    dijual". Karena itu isinya SPESIFIK: sebut yang benar-benar dilakukan sistem
    (RLS per akun, admin zero-access, screenshot policy), sebut juga yang memang
    kami kirim ke luar (data ke fitur AI), dan jangan mengklaim yang belum ada.
 
-   Semua kalimat user-facing tinggal di file ini (CONTEXT-WAJIB §4) — legal-shell
+   Semua kalimat user-facing tinggal di file ini (CONTEXT-WAJIB §4) - legal-shell
    hanya menyusunnya jadi halaman. Tiap bagian punya komentar singkat berisi
    sumber PRD-nya, supaya klaim bisa ditelusuri balik.
 
@@ -23,7 +23,7 @@
    tenggat tanggapan permintaan data, (c) perjanjian pemrosesan data/no-training
    dengan penyedia model bahasa, (d) nama badan hukum + lokasi server. Poin yang
    memang belum bisa dijawab sekarang DITAMPILKAN ke pembaca sebagai kotak
-   "REVIEW LEGAL" (`note.tone: 'review'`) — bukan disembunyikan di komentar kode,
+   "REVIEW LEGAL" (`note.tone: 'review'`) - bukan disembunyikan di komentar kode,
    supaya pembaca tahu status dokumen ini apa adanya.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -50,14 +50,14 @@ export const PRIVACY_LINK_COPY = {
   /**
    * `hint` DIHAPUS (revisi pemilik repo): kalimat "Versi tertulis dari janji
    * privasi & aturan layanan…" hanya menjelaskan bahwa dua tombol di bawahnya
-   * adalah dokumen — sesuatu yang sudah terbaca dari labelnya sendiri
+   * adalah dokumen - sesuatu yang sudah terbaca dari labelnya sendiri
    * ("Kebijakan Privasi", "Syarat & Ketentuan"). `pairNote` TETAP ada karena ia
    * dipakai sebagai `crossNote` di kaki kedua dokumen legal (bukan di Pengaturan).
    */
   /**
    * Sejak prompt 13 `/terms` sudah terbit, jadi catatan "sedang disiapkan" di
    * sini WAJIB diganti. Isinya sekarang menjelaskan bahwa dua dokumen legal
-   * diterbitkan sebagai satu paket — dipakai di kartu Pengaturan dan di kaki
+   * diterbitkan sebagai satu paket - dipakai di kartu Pengaturan dan di kaki
    * KEDUA dokumen (`related.crossNote`), supaya pembaca tidak perlu menebak
    * versi mana yang lebih baru.
    */
@@ -78,7 +78,7 @@ export const PRIVACY_DOC: LegalDocument = {
   tocLabel: 'Isi dokumen',
   homeLabel: 'Balik ke halaman depan CatetInd',
   sections: [
-    /* ── 1. RINGKASAN — dibaca 30 detik, sebelum orang menyerah membaca ───── */
+    /* ── 1. RINGKASAN - dibaca 30 detik, sebelum orang menyerah membaca ───── */
     {
       id: 'ringkasan',
       title: 'Ringkasan singkat',
@@ -93,7 +93,7 @@ export const PRIVACY_DOC: LegalDocument = {
       ],
     },
 
-    /* ── 2. DATA YANG DISIMPAN — inventaris akun PRD 5933 (dua field, nol password) */
+    /* ── 2. DATA YANG DISIMPAN - inventaris akun PRD 5933 (dua field, nol password) */
     {
       id: 'data-yang-kami-simpan',
       title: 'Data yang kami simpan, dan kenapa',
@@ -113,7 +113,7 @@ export const PRIVACY_DOC: LegalDocument = {
         tone: 'info',
       },
     },
-    /* ── 3. YANG TIDAK DIAMBIL — PRD 7036 (ZERO open banking) & 5025 (DILARANG
+    /* ── 3. YANG TIDAK DIAMBIL - PRD 7036 (ZERO open banking) & 5025 (DILARANG
        selamanya menjual lead data) ───────────────────────────────────────── */
     {
       id: 'yang-tidak-kami-ambil',
@@ -135,7 +135,7 @@ export const PRIVACY_DOC: LegalDocument = {
       },
     },
 
-    /* ── 4. SIAPA YANG BISA MELIHAT — tulang punggung klaim privasi:
+    /* ── 4. SIAPA YANG BISA MELIHAT - tulang punggung klaim privasi:
        RLS single user (PRD 3079–3131), admin ZERO individual access
        (PRD 3353–3433), lapisan privasi joint wallet (PRD 2D.1) ──────────── */
     {
@@ -157,7 +157,7 @@ export const PRIVACY_DOC: LegalDocument = {
         tone: 'info',
       },
     },
-    /* ── 5. BANTUAN TANPA AKSES — PRD 3435–3504: Export Data Saya, Screenshot
+    /* ── 5. BANTUAN TANPA AKSES - PRD 3435–3504: Export Data Saya, Screenshot
        Policy, error telemetry tanpa PII ──────────────────────────────────── */
     {
       id: 'bantuan-tanpa-akses',
@@ -178,7 +178,7 @@ export const PRIVACY_DOC: LegalDocument = {
       },
     },
 
-    /* ── 6a. AI: DATA YANG DIPROSES — PRD Domain 4B (satu provider DeepSeek
+    /* ── 6a. AI: DATA YANG DIPROSES - PRD Domain 4B (satu provider DeepSeek
        untuk teks & gambar + konteks yang dikirim tiap request) ──────────── */
     {
       id: 'ai-data',
@@ -199,7 +199,7 @@ export const PRIVACY_DOC: LegalDocument = {
       },
     },
 
-    /* ── 6b. KUOTA & SAKELAR AI — PRD 5C (kuota dasar sekali pakai, add-on tidak hangus)
+    /* ── 6b. KUOTA & SAKELAR AI - PRD 5C (kuota dasar sekali pakai, add-on tidak hangus)
        + panel AI Preferences yang sudah ada di Settings ─────────────────── */
     {
       id: 'ai-kontrol',
@@ -215,7 +215,7 @@ export const PRIVACY_DOC: LegalDocument = {
         tone: 'info',
       },
     },
-    /* ── 7. PIHAK KETIGA — nama vendor HANYA yang ada di PRD: Supabase & Vercel
+    /* ── 7. PIHAK KETIGA - nama vendor HANYA yang ada di PRD: Supabase & Vercel
        (PRD 4693–4694), DeepSeek (PRD 2785), Midtrans (PRD 5974), Resend
        (PRD 3471) ─────────────────────────────────────────────────────────── */
     {
@@ -239,7 +239,7 @@ export const PRIVACY_DOC: LegalDocument = {
       },
     },
 
-    /* ── 8. HAK KAMU — semua jalurnya SUDAH ada di repo: /settings/data,
+    /* ── 8. HAK KAMU - semua jalurnya SUDAH ada di repo: /settings/data,
        /settings/security, /settings/ai, /help. Tidak ada janji kosong. ──── */
     {
       id: 'hak-kamu',
@@ -315,7 +315,7 @@ export const PRIVACY_DOC: LegalDocument = {
     title: 'Lihat juga',
     links: [
       {
-        /* dokumen kembarnya, prompt 13 — sekarang route-nya ada, jadi boleh
+        /* dokumen kembarnya, prompt 13 - sekarang route-nya ada, jadi boleh
            ditautkan (sebelumnya hanya disebut sebagai "menyusul") */
         href: '/terms',
         label: 'Syarat & Ketentuan',

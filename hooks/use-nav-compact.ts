@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
 
 /* ── NAVIGASI UTAMA YANG MENYUSUT SAAT DIGULIR (paket 75) ─────────────────────
-   Permintaan pemilik produk: navigasi utama yang DINAMIS — scroll ke BAWAH =
+   Permintaan pemilik produk: navigasi utama yang DINAMIS - scroll ke BAWAH =
    nav memadat (py-2, ikon/teks lebih kecil), scroll ke ATAS = kembali ke ukuran
    normal. Nav TIDAK pernah menghilang (itu keputusan paket 70: "di-fix aja,
    selalu stay"); yang berubah cuma kerapatannya, jadi tetap satu navigasi yang
@@ -12,11 +12,11 @@ import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
 
    Kenapa "memadat", bukan "sembunyi": di layar HP, nav setinggi 64px di atas
    konten adalah 64px data yang hilang. Saat user sedang membaca ke bawah, ia
-   sudah tahu di mana ia berada — jadi nav boleh mengecil. Begitu jarinya
+   sudah tahu di mana ia berada - jadi nav boleh mengecil. Begitu jarinya
    berbalik ke atas, niatnya berpindah tempat, dan nav harus kembali penuh.
 
    Keputusan "padat atau tidak" SENGAJA dipisah jadi fungsi MURNI
-   (`nextNavCompact`) supaya bisa diuji tanpa DOM — pola yang sama dengan
+   (`nextNavCompact`) supaya bisa diuji tanpa DOM - pola yang sama dengan
    `nextNavAutoHide` di `hooks/use-nav-auto-hide.ts`: aturannya cuma ada SATU
    tempat, dan test menguji aturan itu apa adanya.
 
@@ -31,12 +31,12 @@ import { useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
  *  padat–penuh di setiap frame. */
 export const NAV_COMPACT_THRESHOLD = 6
 
-/** Di bawah ketinggian ini (px) nav SELALU penuh — puncak halaman tidak boleh
+/** Di bawah ketinggian ini (px) nav SELALU penuh - puncak halaman tidak boleh
  *  terasa "menyempit" hanya karena gulir palsu dari address bar iOS. */
 export const NAV_COMPACT_IGNORE_UNTIL = 96
 
 export type NavCompactInput = {
-  /** kondisi nav sekarang (hasil keputusan sebelumnya) — dipertahankan saat
+  /** kondisi nav sekarang (hasil keputusan sebelumnya) - dipertahankan saat
    *  perpindahan gulir masih di bawah ambang. */
   compact: boolean
   /** posisi gulir sekarang (`window.scrollY` lewat `useScroll`). */
@@ -78,7 +78,7 @@ export function nextNavCompact({
  * @returns `true` kalau nav seharusnya memadat (ikon/teks lebih kecil, py-2).
  *
  * `prefers-reduced-motion` dihormati: saat user meminta gerak minimal, nav
- * TIDAK menyusut sama sekali — ukurannya tetap, jadi tidak ada gerakan yang
+ * TIDAK menyusut sama sekali - ukurannya tetap, jadi tidak ada gerakan yang
  * mengganggu (menyusut = perubahan ukuran yang, tanpa animasi, terasa "lompat").
  */
 export function useNavCompact(enabled = true): boolean {

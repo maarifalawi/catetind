@@ -1,5 +1,5 @@
 /**
- * scripts/qa/isolation.mjs — P4 · isolasi ganti akun di SATU konteks browser.
+ * scripts/qa/isolation.mjs - P4 · isolasi ganti akun di SATU konteks browser.
  *
  * Skenario: Uji 1 mencatat data unik (transaksi, budget, dompet) → cookie
  * diganti ke Uji 2 (logout→login di konteks yang sama, localStorage TETAP
@@ -191,7 +191,7 @@ log(`\nRingkasan isolation: ${results.length - failed.length}/${results.length} 
 fs.writeFileSync('qa-isolation-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} — ${f.detail}`)
+  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} - ${f.detail}`)
   process.exit(1)
 }
 

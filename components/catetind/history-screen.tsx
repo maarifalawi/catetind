@@ -27,7 +27,7 @@ import { InsightCards } from './insight-cards'
 import { SpendingHeatmap } from './spending-heatmap'
 import { HistoryTransactionRow } from './history-transaction-row'
 import { ConfirmDialog } from './confirm-dialog'
-/* H3-5: MonthlyTargetCard dipindah ke Dashboard — impor di sini dihapus. */
+/* H3-5: MonthlyTargetCard dipindah ke Dashboard - impor di sini dihapus. */
 import { TransactionBottomSheet } from '@/components/dashboard/transaction-bottom-sheet'
 import { useMonthlyReview } from '@/hooks/use-monthly-review'
 import { cn } from '@/lib/utils'
@@ -147,7 +147,7 @@ function warmLazySheets(): () => void {
 
 /* ── FILTER BAR (1 baris, hemat teks) ────────────────────────────────────────
    Dulu tiap filter punya satu BARIS pill sendiri (Waktu / Wallet / Tipe /
-   Kategori) — 4 baris pill + label kecil = ramai dan susah dibaca. Sekarang
+   Kategori) - 4 baris pill + label kecil = ramai dan susah dibaca. Sekarang
    cukup satu baris chip: chip menampilkan nama filter saat masih "Semua", dan
    menampilkan PILIHANNYA saat aktif. Opsi lengkapnya dibuka di bottom sheet,
    jadi tidak ada lagi dinding pill. */
@@ -161,18 +161,18 @@ const FILTER_ROWS: { key: Exclude<FilterKey, 'wallet'>; label: string; options: 
 
 export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
   /* ── state ─────────────────────────────────────────────────────────────── */
-  /* privasi nominal: state GLOBAL (PrivacyProvider) — toggle di header
+  /* privasi nominal: state GLOBAL (PrivacyProvider) - toggle di header
      menyensor halaman ini dengan state yang sama seperti halaman lain */
   const { masked: isMasked } = usePrivacy()
-  /* konteks uang (Pribadi/Keluarga/Bersama) — state GLOBAL (paket 47). Daftar,
+  /* konteks uang (Pribadi/Keluarga/Bersama) - state GLOBAL (paket 47). Daftar,
      ringkasan, insight, dan heatmap halaman ini mengikutinya; angka yang memang
      total (skor kewarasan) tetap seluruh catatan. */
   const { context, setContext } = useMoneyContext()
-  /* Kata kunci awal dari URL (`/history?q=...`) — jalur pintas dari kolom cari di
+  /* Kata kunci awal dari URL (`/history?q=...`) - jalur pintas dari kolom cari di
      header Home (paket 29). Nilainya datang sebagai PROP SERVER, bukan
      `useSearchParams()`: HTML server & render pertama client jadi identik (tidak
      ada kedipan kolom kosong → terisi), dan tidak perlu Suspense boundary.
-     Setelahnya kolom ini tetap milik user — ia bisa mengubah/menghapusnya. */
+     Setelahnya kolom ini tetap milik user - ia bisa mengubah/menghapusnya. */
   const [searchQuery, setSearchQuery] = useState(initialQuery ?? '')
   const [activeFilters, setActiveFilters] = useState<HistoryFilters>(INITIAL_FILTERS)
   /** false = daftar Catatan berhenti di `HISTORY_PAGE_SIZE` baris pertama */
@@ -182,7 +182,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
   const [selectedTransaction, setSelectedTransaction] = useState<HistoryTransaction | null>(null)
 
   /**
-   * Catatan yang dihapus user + catatan sesi — keduanya dari SATU store uang
+   * Catatan yang dihapus user + catatan sesi - keduanya dari SATU store uang
    * (`lib/money/store.ts`). Tidak ada state `removedIds` per halaman lagi: dulu
    * hapus di Home tidak terlihat di sini (dan sebaliknya) karena daftar hapusnya
    * hidup di masing-masing komponen (audit #7).
@@ -224,16 +224,16 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
   /** id yang hak Undo-nya MASIH hidup (dikosongkan begitu jendelanya lewat) */
   const undoRef = useRef<number | null>(null)
   /**
-   * Pembatalan pindah dana yang sedang bisa di-Undo (paket 55) — ref, bukan
+   * Pembatalan pindah dana yang sedang bisa di-Undo (paket 55) - ref, bukan
    * state: isinya dipakai HANYA oleh tombol Undo (dua baris koreksi yang harus
    * dicabut bersamanya), bukan untuk dirender.
    */
   const undoCancelRef = useRef<TransferCancellation | null>(null)
-  /** timer jendela Undo — dibersihkan saat unmount supaya tidak ada timer nyasar */
+  /** timer jendela Undo - dibersihkan saat unmount supaya tidak ada timer nyasar */
   const undoTimer = useRef<number | null>(null)
   const [recapOpen, setRecapOpen] = useState(false)
   const [recapDismissed, setRecapDismissed] = useState(false)
-  /** tab aktif — dideklarasikan di sini supaya perhitungan turunan bisa TIDAK
+  /** tab aktif - dideklarasikan di sini supaya perhitungan turunan bisa TIDAK
    *  dikerjakan untuk panel yang sedang tidak terlihat. */
   const [tab, setTab] = useState<HistoryTab>('riwayat')
   /** true setelah modal pernah dibuka: komponen berat tetap ter-mount supaya
@@ -243,14 +243,14 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
   /** banner rekap hanya Jumat–Minggu; dihitung di client supaya HTML server
    *  dan client identik (pola yang sama dengan WeeklyRecapBanner di Home) */
   const [recapWindow, setRecapWindow] = useState(false)
-  /** tanggal hari ini — juga dihitung setelah mount supaya label "Hari Ini"
+  /** tanggal hari ini - juga dihitung setelah mount supaya label "Hari Ini"
    *  / "Kemarin" tidak pernah beda antara server & client */
   const [today, setToday] = useState('')
-  /* Target bulanan (paket 32) — alur target ikut hidup di /history supaya CTA
+  /* Target bulanan (paket 32) - alur target ikut hidup di /history supaya CTA
      recap "Atur target nabung" tidak lagi menjanjikan modal lalu mendarat di
      halaman lain. State-nya TETAP satu: hook yang sama dengan Home (localStorage
      `catet-ind-monthly-target`), jadi target yang disimpan di sini langsung
-     terbaca kartu Target di Home — bukan store/context kedua.
+     terbaca kartu Target di Home - bukan store/context kedua.
      `auto: false` = ritual tanggal 1–3 tetap milik Home: di halaman riwayat,
      modal ini hanya terbuka karena aksi user (kartu Target atau CTA recap).
      `recapOnDemand: true` = jangan menghitung recap bulan lalu sebelum modalnya
@@ -269,7 +269,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
   /** muat chunk sheet setelah halaman idle (bukan saat hidrasi awal) */
   useEffect(() => warmLazySheets(), [])
 
-  /* Catatan sesi dari store uang (bukan bus lagi) — lihat `useMoneyStore` di
+  /* Catatan sesi dari store uang (bukan bus lagi) - lihat `useMoneyStore` di
      atas. Baris yang sudah dihapus (tombstone) juga tersaring dari mock
      `HISTORY_TRANSACTIONS`, jadi halaman ini & Home tidak pernah beda daftar. */
 
@@ -294,7 +294,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
   )
 
   /* ── data turunan ──────────────────────────────────────────────────────── */
-  /* HANYA catatan NYATA dari store (`recordedTransactions`) — tidak ada lagi
+  /* HANYA catatan NYATA dari store (`recordedTransactions`) - tidak ada lagi
      baris contoh yang disuntikkan (revisi "tanpa seed"). Catatan yang dihapus
      sudah disaring tombstone di dalam `recordedTransactions()`, dan catatan yang
      diedit tampil versi barunya, sehingga total harian (dayNet) & ringkasan di
@@ -309,7 +309,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
    *
    * Konteks dibaca dari DOMPET catatan (`lib/money/context-filter.ts`), bukan
    * dari kolom `context` di baris: dompet sudah satu-satunya pemilik fakta itu.
-   * Catatan yang dompetnya belum ada di daftar dompet TIDAK hilang — ia ditandai
+   * Catatan yang dompetnya belum ada di daftar dompet TIDAK hilang - ia ditandai
    * "Belum berkonteks" dan tetap tampil di semua konteks (aturan kanon #2).
    */
   const visibleTransactions = useMemo(
@@ -317,7 +317,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
     [transactions, context],
   )
   /* Pencarian memakai nilai TERTUNDA: kolom input tetap responsif, sementara
-     filter/group/insight dihitung setelah React punya waktu — penting saat
+     filter/group/insight dihitung setelah React punya waktu - penting saat
      ledger berisi ribuan baris. */
   const deferredQuery = useDeferredValue(searchQuery)
   const filtered = useMemo(
@@ -354,7 +354,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
   )
   const summary = useMemo(() => summarizeTransactions(filtered), [filtered])
   /**
-   * Jumlah catatan yang DIKONTEKS ini punya (sebelum filter/pencarian user) —
+   * Jumlah catatan yang DIKONTEKS ini punya (sebelum filter/pencarian user) -
    * dipakai pill "x dari y", empty state, dan ambang insight: kalau konteksnya
    * memang belum punya catatan, insight yang mengklaim sesuatu soal konteks itu
    * harus ikut hilang (kanon "jangan pernah kasih false insight").
@@ -368,7 +368,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
                                bisa dihitung (data < 30 atau belum ada pemasukan);
        · `insights`          = kartu AI yang angkanya dari catatan KONTEKS AKTIF
                                (ambangnya di `buildHistoryInsights`).
-     Hanya dihitung saat tab Insight terlihat — tab Riwayat tidak membutuhkannya,
+     Hanya dihitung saat tab Insight terlihat - tab Riwayat tidak membutuhkannya,
      dan perhitungan ini menyapu SELURUH catatan. */
   const totalTransactions = recordedTxs.length
   const showInsight = tab === 'insight'
@@ -403,7 +403,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
 
   /* "Atur target nabung" di recap mingguan menyambung ke alur target yang sama
      dengan Home (`useMonthlyReview` + `MonthlyReviewModal`). Recap ditutup DULU
-     supaya tidak ada dua overlay bertumpuk di layar — aturan yang sama dengan
+     supaya tidak ada dua overlay bertumpuk di layar - aturan yang sama dengan
      `monthly.open && !renewal.open` di Home. `monthly.openModal` disimpan sebagai
      variabel supaya callback ini stabil antar render. */
   const openMonthlyTarget = monthly.openModal
@@ -427,7 +427,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
    * Baris store (`session-*`) → barisnya benar-benar diperbarui, jadi Home,
    * `/wallet/[id]`, dan grafik arus uang membaca angka yang sama.
    * Baris MOCK → override di store (konstanta `lib/data/*` tidak disunting).
-   * Toast hanya berbunyi kalau store benar-benar menulis sesuatu — `null` berarti
+   * Toast hanya berbunyi kalau store benar-benar menulis sesuatu - `null` berarti
    * input ditolak atau barisnya sudah dihapus, dan itu bukan "tersimpan".
    */
   const handleSaveEdit = useCallback((next: HistoryTransaction) => {
@@ -444,7 +444,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
     }
     /* DITANYA LEBIH DULU: kalau yang menolak adalah saldo dompet, user harus
        membaca sebabnya. Tanpa ini, `editRow` → `null` cuma menutup sheet tanpa
-       satu pun tulisan — tombol Simpan terasa rusak. */
+       satu pun tulisan - tombol Simpan terasa rusak. */
     const shortfall = editFundsProblem(next.id, patch)
     const written = editRow(next.id, patch)
     setEditingTx(null)
@@ -464,7 +464,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
     })
   }, [])
 
-  /** Undo: catatannya balik ke posisi semula — tombstone di store dibuang */
+  /** Undo: catatannya balik ke posisi semula - tombstone di store dibuang */
   const restoreTransaction = useCallback((id: number) => {
     if (undoRef.current !== id) {
       toast(DELETE_TRANSACTION_TOAST.expired)
@@ -492,9 +492,9 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
    * Hapus sesungguhnya: catatannya keluar dari riwayat, TAPI hak
    * mengembalikannya masih hidup selama UNDO_WINDOW_MS (PRD 2251). Sesudah
    * jendelanya tutup, jejaknya dibuang sehingga undo yang terlambat ditolak
-   * dengan jujur — bukan tombol yang diam-diam tidak bekerja.
+   * dengan jujur - bukan tombol yang diam-diam tidak bekerja.
    *
-   * PAKET 55 — baris `transfer` diperlakukan istimewa: ia menggerakkan DUA
+   * PAKET 55 - baris `transfer` diperlakukan istimewa: ia menggerakkan DUA
    * dompet, jadi tombstone saja menyisakan uang di dompet tujuan sementara
    * dompet asal tetap kosong. `cancelTransferRow()` menghapus catatannya
    * SEKALIGUS mengembalikan uangnya ke kedua sisi lewat dua baris koreksi; kalau
@@ -541,14 +541,14 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
 
   /* ── HAPUS SEMUA RIWAYAT (paket 59 · item 59.2) ──────────────────────────────
      Satu pintu tulis: `removeRows()` (store) menulis SEMUA tombstone dalam satu
-     commit — bukan perulangan `removeRow()` yang berarti N tulisan & N siaran.
+     commit - bukan perulangan `removeRow()` yang berarti N tulisan & N siaran.
 
      Hak Undo-nya memakai jendela yang SAMA (`UNDO_WINDOW_MS`) dan mekanisme yang
      SAMA dengan hapus satu catatan: selama jendelanya hidup, `restoreRows()`
      mengembalikan seluruh daftar; sesudahnya tombol yang datang terlambat
      ditolak dengan kalimat jujur (`DELETE_TRANSACTION_TOAST.expired`).
 
-     Catatan yang dihapus di sini TIDAK mengembalikan uang (kanon §4.5) — kalau
+     Catatan yang dihapus di sini TIDAK mengembalikan uang (kanon §4.5) - kalau
      user ingin uangnya balik, jalurnya `cancelTransferRow` satu per satu
      (paket 55). Karena itu dialognya menyebut dampaknya SEBELUM ditekan. */
   const [clearAllOpen, setClearAllOpen] = useState(false)
@@ -569,7 +569,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
   const confirmClearAll = useCallback(() => {
     setClearAllOpen(false)
     /* yang dihapus = SELURUH catatan user (semua konteks), bukan cuma yang lolos
-       filter — tombolnya bernama "Hapus Semua Riwayat" dan dialognya menyebut
+       filter - tombolnya bernama "Hapus Semua Riwayat" dan dialognya menyebut
        cakupan itu apa adanya. `transactions` sudah bebas tombstone. */
     const ids = transactions.map((tx) => tx.id)
     const removed = removeRows(ids)
@@ -604,7 +604,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
     setMenuTx(null)
   }, [menuTx])
 
-  /* H3-1 (audit UI/UX) — halaman dipecah jadi dua tab supaya tidak menumpuk
+  /* H3-1 (audit UI/UX) - halaman dipecah jadi dua tab supaya tidak menumpuk
      semua di satu gulungan panjang: "Riwayat" (heatmap + catatan) dan "Insight"
      (skor + insight AI). State tab-nya hidup lebih atas (dekat state lain) supaya
      perhitungan turunan bisa dilewati saat panelnya tidak terlihat. */
@@ -623,8 +623,8 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
           </h1>
         </div>
         {/* cluster aksi desktop: pemilih konteks + tombol mata global (paket 47).
-            Di MOBILE keduanya sudah disediakan header mobile GLOBAL (paket 75) —
-            termasuk tombol mata, karena /history menampilkan nominal — jadi blok
+            Di MOBILE keduanya sudah disediakan header mobile GLOBAL (paket 75) -
+            termasuk tombol mata, karena /history menampilkan nominal - jadi blok
             mobile-nya sengaja tidak digambar lagi di sini (dulu ada, = dua mata). */}
         <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <ContextMenu value={context} onChange={setContext} className="w-44" />
@@ -632,7 +632,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         </div>
       </header>
 
-      {/* pemilih konteks (mobile) — baris sendiri di bawah header, pola Home/Budget */}
+      {/* pemilih konteks (mobile) - baris sendiri di bawah header, pola Home/Budget */}
       <div className="mt-4 flex justify-center lg:hidden">
         <ContextMenu value={context} onChange={setContext} className="w-56" />
       </div>
@@ -661,7 +661,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
 
       {/* ── KERANGKA SAAT DATA MASIH DIHIDRASI (paket 110) ────────────────────
          Sebelumnya halaman sempat menampilkan "Belum ada catatan / 0 transaksi"
-         selama snapshot uang dibaca, lalu isinya berubah — terbaca sebagai
+         selama snapshot uang dibaca, lalu isinya berubah - terbaca sebagai
          halaman lambat yang "memuat dua kali". Header & tab tetap tampil; yang
          menunggu hanya isi. `hidden` dipakai supaya kerangka tidak menambah
          tinggi permanen setelah data siap. */}
@@ -685,7 +685,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
          panel Riwayat, jadi pindah ke Insight = layar kosong tanpa penjelasan.
 
          Dulu di keadaan ini kartu kalibrasi menuliskan "0/30 transaksi" dan
-         insight menyebut angka mock — dua permukaan yang bicara tentang data
+         insight menyebut angka mock - dua permukaan yang bicara tentang data
          yang tidak ada. Sekarang keduanya digantikan SATU kartu jujur berisi
          apa yang bisa dihitung (belum apa-apa) + CTA mencatat.
 
@@ -722,7 +722,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         </section>
       )}
 
-      {/* ── FILTER GLOBAL — tepat di bawah judul, di ATAS semua konten ──────────
+      {/* ── FILTER GLOBAL - tepat di bawah judul, di ATAS semua konten ──────────
           Audit hierarki (Gestalt): dulu search + filter nyempil di TENGAH
           halaman (antara insight dan list) sehingga terlihat hanya berlaku
           untuk list di bawahnya. Sekarang dia duduk paling atas & diberi label
@@ -735,7 +735,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
             <SlidersHorizontal className="size-3.5" strokeWidth={2.4} aria-hidden />
             Filter Global
           </span>
-          {/* reset muncul HANYA saat ada yang perlu direset — hemat ruang & teks */}
+          {/* reset muncul HANYA saat ada yang perlu direset - hemat ruang & teks */}
           {(activeFilterCount > 0 || searchQuery) && (
             <button
               type="button"
@@ -803,10 +803,10 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         </div>
       </section>
 
-      {/* ── KAPAN KAMU SERING BOROS? (heatmap) — tepat di bawah Filter Global,
+      {/* ── KAPAN KAMU SERING BOROS? (heatmap) - tepat di bawah Filter Global,
           sesuai urutan yang diminta: filter → keborosan → ritual → catatan →
           skor → insight. Pola mengikuti konteks aktif (paket 47). */}
-      {/* hanya ada pola kalau ada pengeluaran NYATA di konteks ini — kalau tidak,
+      {/* hanya ada pola kalau ada pengeluaran NYATA di konteks ini - kalau tidak,
           heatmap dibiarkan tidak muncul (jangan gambar pola dari data kosong) */}
       {tab === 'riwayat' && visibleTransactions.some((tx) => tx.type === 'expense') && (
         <div className="mt-5 lg:mt-6">
@@ -814,7 +814,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         </div>
       )}
 
-      {/* banner rekap mingguan — HANYA Jumat–Sabtu–Minggu, dan bisa di-dismiss */}
+      {/* banner rekap mingguan - HANYA Jumat–Sabtu–Minggu, dan bisa di-dismiss */}
       {recapWindow && !recapDismissed && (
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -851,14 +851,14 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         </motion.div>
       )}
 
-      {/* kartu Target bulan ini (paket 32) — slot yang sama dengan Home:
+      {/* kartu Target bulan ini (paket 32) - slot yang sama dengan Home:
           tepat di bawah "pintu" recap. Dua pintu ke alur yang sama: recap
           (recapnya dibaca dulu) dan kartu ini (targetnya ditinjau langsung,
           bahkan di hari kerja saat banner recap sedang tidak muncul).
           `monthly.ready` menahan render sampai penanda localStorage dibaca,
           supaya kartunya tidak berkedip dari "belum ada" ke nominalnya. */}
       {/* H3-5 (audit UI/UX): kartu "Hemat Rp ..." (MonthlyTargetCard) yang dulu
-          terselip di sini DIPINDAH — ia sudah punya rumahnya di Dashboard
+          terselip di sini DIPINDAH - ia sudah punya rumahnya di Dashboard
           (kartu target bulan ini di baris strip Home), jadi menampilkannya lagi
           di /history membuat posisinya terasa acak. */}
 
@@ -867,7 +867,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
           hari → kartu putih per transaksi, dengan banyak pill (label hari, chip
           "pindah dana" biru, pill net harian, pill "PINDAH DANA" per baris).
           Sekarang: SATU kartu putih, kepala hari jadi baris garis-rambut, dan
-          baris transaksi dipisah garis tipis — tidak ada kotak di dalam kotak.
+          baris transaksi dipisah garis tipis - tidak ada kotak di dalam kotak.
           Warna nominal seragam lewat `MONEY_TONE` (hijau masuk · terracotta
           keluar · tinta netral untuk pindah dana). */}
       <section className="mt-5 rounded-[2rem] bg-cream p-5 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] ring-1 ring-soil/12 sm:p-6 lg:mt-6">
@@ -888,7 +888,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
               Tombolnya hanya ada kalau memang ada yang bisa dihapus: aksi
               merusak yang tidak punya sasaran cuma bikin ragu. Ditaruh di
               kepala section "Catatan" (bukan di menu tersembunyi) karena
-              scope-nya memang section ini — dan dialognya yang menjelaskan
+              scope-nya memang section ini - dan dialognya yang menjelaskan
               dampaknya, bukan labelnya. */}
           <div className="flex flex-wrap items-center justify-end gap-2">
             {(activeFilterCount > 0 || searchQuery) && (
@@ -915,7 +915,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
             onReset={resetFilters}
             hasFilters={activeFilterCount > 0 || !!searchQuery}
             /* konteks yang memang belum punya catatan: sebut apa adanya + CTA
-               (paket 47) — bukan "belum ada catatan di sini" yang bikin user
+               (paket 47) - bukan "belum ada catatan di sini" yang bikin user
                mengira datanya hilang */
             emptyContext={contextCount === 0}
             contextLabel={CONTEXT_LABEL[context]}
@@ -925,7 +925,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
             {groups.map((group) => (
               <section key={group.date}>
                 {/* kepala hari: label + garis + (pindah dana) + net harian.
-                    Semua angka polos berwarna, tanpa pill — jadi mata membaca
+                    Semua angka polos berwarna, tanpa pill - jadi mata membaca
                     kolom angka yang lurus, bukan deretan chip. */}
                 <div className="flex items-center gap-2.5">
                   <p className="shrink-0 text-[12px] font-medium uppercase tracking-[0.12em] text-forest-muted">
@@ -960,7 +960,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
                     sini SAMA dengan daftar transaksi Dashboard
                     (`recent-transactions-card.tsx`): kolom flex + `gap-1.5`,
                     dengan `mt-2` supaya baris pertama tidak menempel ke kepala
-                    hari. Nol warna baru — hanya jarak. */}
+                    hari. Nol warna baru - hanya jarak. */}
                 <ul className="mt-2 flex flex-col gap-1.5">
                   {group.items.map((tx) => {
                     const delay = 60 + rowIndex++ * 45
@@ -970,7 +970,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
                         tx={tx}
                         masked={isMasked}
                         delay={delay}
-                        /* penanda "Belum berkonteks" (paket 47) — baris yang
+                        /* penanda "Belum berkonteks" (paket 47) - baris yang
                            dompetnya belum ada di daftar dompet tetap tampil di
                            semua konteks, jadi ia harus berlabel apa adanya */
                         unknownContext={tx.unknownContext}
@@ -1016,9 +1016,9 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
 
       {/* ---- TAB "INSIGHT": skor kewarasan + insight AI ---- */}
       <div className={cn(tab !== 'insight' && 'hidden')}>
-      {/* ── SKOR KEWARASAN + INSIGHT AI — isi tab Insight.
+      {/* ── SKOR KEWARASAN + INSIGHT AI - isi tab Insight.
           Skor dihitung dari SELURUH catatan (metrik global user), sedangkan
-          insight lahir dari catatan KONTEKS AKTIF — konteks yang datanya tipis
+          insight lahir dari catatan KONTEKS AKTIF - konteks yang datanya tipis
           tidak diberi klaim sama sekali. */}
       {tab === 'insight' && totalTransactions > 0 && (
         <div className="mt-5 grid grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-6">
@@ -1095,9 +1095,9 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         </Drawer.Portal>
       </Drawer.Root>
 
-      {/* ── SHEET AKSI BARIS (ikon titik tiga) — komponen bersama ─────────────
+      {/* ── SHEET AKSI BARIS (ikon titik tiga) - komponen bersama ─────────────
           Affordance non-gesture untuk Lihat detail / Edit / Hapus. Menggantikan
-          teks instruksi manual "Geser: kanan Edit · kiri Hapus" yang dihapus —
+          teks instruksi manual "Geser: kanan Edit · kiri Hapus" yang dihapus -
           kontrolnya sekarang benar-benar bisa ditekan, bukan hafalan gesture.
           Wujudnya dipakai bersama halaman Dompet Detail (transaction-actions). */}
       {menuTx && (
@@ -1111,7 +1111,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         />
       )}
 
-      {/* detail transaksi — modal (desktop) / bottom sheet (mobile) */}
+      {/* detail transaksi - modal (desktop) / bottom sheet (mobile) */}
       {selectedTransaction && (
         <TransactionDetailSheet
           tx={selectedTransaction}
@@ -1122,7 +1122,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         />
       )}
 
-      {/* sheet EDIT transaksi (paket 03) — engine yang sama dengan tombol "+",
+      {/* sheet EDIT transaksi (paket 03) - engine yang sama dengan tombol "+",
           tapi terbuka sudah terisi data catatan ini */}
       {editingTx && (
         <EditTransactionSheet
@@ -1144,7 +1144,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         )}
       </AnimatePresence>
 
-      {/* konfirmasi HAPUS SEMUA RIWAYAT (paket 59 · 59.2) — memakai bentuk
+      {/* konfirmasi HAPUS SEMUA RIWAYAT (paket 59 · 59.2) - memakai bentuk
           dialog yang sama dengan hapus tagihan/transaksi (`ConfirmDialog`),
           dengan isi yang menyebut jumlah catatan DAN fakta bahwa saldo tidak
           ikut kembali. Mesin Undo-nya dijelaskan sebagai `safety`, bukan
@@ -1172,7 +1172,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
 
       {/* Rekap Mingguan 5 slide (inventaris g). `onSetTarget` WAJIB & diisi
           (paket 32): CTA "Atur target nabung" di slide Rencana Minggu Depan
-          membuka modal target di bawah — recap ditutup dulu oleh handler. */}
+          membuka modal target di bawah - recap ditutup dulu oleh handler. */}
       {recapMounted && (
         <WeeklyRecapModal
           open={recapOpen}
@@ -1181,7 +1181,7 @@ export function HistoryScreen({ initialQuery }: { initialQuery?: string }) {
         />
       )}
 
-      {/* Modal Monthly Review & Target Setup (inventaris #i) — komponen yang SAMA
+      {/* Modal Monthly Review & Target Setup (inventaris #i) - komponen yang SAMA
           dengan Home, bukan modal kedua. Di sini `open` hanya bisa jadi true dari
           aksi user (`auto: false`): kartu Target di atas atau CTA recap. */}
       {monthlyMounted && (
@@ -1255,7 +1255,7 @@ function EmptyState({
 }
 
 /* Toggle privasi halaman kini komponen baku GLOBAL (audit UX #7): satu bentuk
-   tombol mata yang sama di semua halaman — lihat <GlobalPrivacyToggle />. */
+   tombol mata yang sama di semua halaman - lihat <GlobalPrivacyToggle />. */
 
 /* ── catatan: baris filter lama (Waktu/Wallet/Tipe/Kategori) sudah digantikan
    chip + bottom sheet di atas, jadi tidak ada lagi 4 baris pill di halaman. */

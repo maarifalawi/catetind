@@ -26,16 +26,16 @@ export function OverviewPanel({
   open: boolean
   onClose: () => void
   /**
-   * Kartu yang dipencet user di deck dompet. Isi panel MENGIKUTI kartu ini —
-   * kartu BCA → detail BCA, kartu GoPay → detail GoPay — bukan selalu total
+   * Kartu yang dipencet user di deck dompet. Isi panel MENGIKUTI kartu ini -
+   * kartu BCA → detail BCA, kartu GoPay → detail GoPay - bukan selalu total
    * gabungan semua dompet.
    */
   selection?: DeckSelection
   /**
-   * Total Saldo SELURUH dompet (`cashTotal()`) — dipakai sebagai cadangan saat
+   * Total Saldo SELURUH dompet (`cashTotal()`) - dipakai sebagai cadangan saat
    * panel belum punya pilihan kartu. Sebelum paket 44 cadangannya `0`, sehingga
    * satu kondisi balapan kecil (panel terbuka sebelum kartu depan terpilih)
-   * menampilkan donat Rp 0 — angka yang tidak pernah benar.
+   * menampilkan donat Rp 0 - angka yang tidak pernah benar.
    */
   allTotal?: number
 }) {
@@ -81,7 +81,7 @@ export function OverviewPanel({
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
-  // kunci scroll background selama panel terbuka — mobile saja; di desktop
+  // kunci scroll background selama panel terbuka - mobile saja; di desktop
   // panel jadi dialog di tengah, scroll konten utama tetap diizinkan
   useBodyScrollLock(open, true)
 
@@ -105,11 +105,11 @@ export function OverviewPanel({
         )}
       />
 
-      {/* panel — bottom sheet di mobile, dialog di TENGAH layar di desktop
+      {/* panel - bottom sheet di mobile, dialog di TENGAH layar di desktop
           (sebelumnya menempel di sisi kanan; sekarang konsisten dengan sheet lain).
           PAKET 77: lebar desktop dinaikkan 512px → 640px. Isinya dua blok besar
           (donat saldo + kartu Pemasukan dengan grid 2 kolom & grafik 6 bulan), dan
-          di 512px keduanya terasa berdesakan — angka pemasukan harus turun baris. */}
+          di 512px keduanya terasa berdesakan - angka pemasukan harus turun baris. */}
       <div
         role="dialog"
         aria-modal="true"
@@ -126,7 +126,7 @@ export function OverviewPanel({
             <h2 className="text-xl font-semibold leading-tight tracking-tight text-forest lg:text-2xl">
               {OVERVIEW_PANEL_COPY.title}
             </h2>
-            {/* penanda kartu mana yang sedang ditampilkan — panel ini mengikuti
+            {/* penanda kartu mana yang sedang ditampilkan - panel ini mengikuti
                 kartu yang dipencet user di deck dompet. Subjudul pemasaran lama
                 ("Pantau pemasukan, pengeluaran, & wawasan keuanganmu") DIHAPUS
                 (paket 82): panel ini sudah menjelaskan dirinya lewat angka, dan
@@ -139,7 +139,7 @@ export function OverviewPanel({
                   : OVERVIEW_PANEL_COPY.badgeAll}
               </span>
             </span>
-            {/* konteks dompet (jenis · nomor) — hanya saat kartu dompet yang dipencet */}
+            {/* konteks dompet (jenis · nomor) - hanya saat kartu dompet yang dipencet */}
             {selection?.type === 'wallet' && (
               <p className="mt-1.5 truncate text-[12px] text-forest-muted">{ring.subtitle}</p>
             )}

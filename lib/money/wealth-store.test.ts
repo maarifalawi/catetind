@@ -59,11 +59,11 @@ import {
 
 const CANON_CASH = 1_850_000
 
-/** Net Worth yang dihitung dari KEDUA store (uang + kekayaan) — rumusnya tetap
+/** Net Worth yang dihitung dari KEDUA store (uang + kekayaan) - rumusnya tetap
  *  milik `netWorthParts()`, jadi test ini tidak mendefinisikan ulang apa pun.
  *
- *  Paket 61: daftarnya dibaca lewat `liveDebts()`/`liveInvestments()` — persis
- *  yang dipakai halaman & file ekspor — supaya Net Worth di sini tidak pernah
+ *  Paket 61: daftarnya dibaca lewat `liveDebts()`/`liveInvestments()` - persis
+ *  yang dipakai halaman & file ekspor - supaya Net Worth di sini tidak pernah
  *  menghitung catatan yang sudah dihapus user. */
 function netWorthOfStores(): number {
   const wealth = getWealthSnapshot()
@@ -370,7 +370,7 @@ describe('hidrasi IndexedDB & Hapus Akun', () => {
     expect(first.payments).toHaveLength(INITIAL_DEBT_PAYMENTS.length)
   })
 
-  it('state tersimpan jadi DASAR — data contoh tidak muncul lagi', () => {
+  it('state tersimpan jadi DASAR - data contoh tidak muncul lagi', () => {
     const stored = { ...INITIAL_DEBTS[0], id: 'dita-1', counterparty: 'Dita', remaining: 300_000 }
 
     const merged = mergeWealthState({ version: 1, debts: [stored], investments: [], payments: [] })
@@ -440,7 +440,7 @@ describe('hidrasi IndexedDB & Hapus Akun', () => {
    Sebelum paket 61 `deleteDebt()`/`deleteInvestment()` membuang barisnya
    (`filter()`), jadi dua hal tidak mungkin: (a) Undo yang benar-benar
    mengembalikan catatan beserta riwayatnya, dan (b) hapus yang BERTAHAN saat
-   SELURUH daftar kosong — karena `baseOf()` lalu memakai `INITIAL_DEBTS`
+   SELURUH daftar kosong - karena `baseOf()` lalu memakai `INITIAL_DEBTS`
    sebagai dasar, sehingga hutang contoh yang sudah dihapus user bisa "lahir
    lagi" setelah refresh. Test di bawah mengunci janji barunya: yang dihapus
    DISEMBUNYIKAN (bukan dibuang), angka Net Worth-nya benar, dan uang yang sudah
@@ -520,7 +520,7 @@ describe('hapus = tombstone + undo (paket 61)', () => {
     expect(netWorthOfStores()).toBe(netWorthBefore)
   })
 
-  it('Undo yang tidak sah gagal dengan jujur — bukan diam-diam "berhasil"', () => {
+  it('Undo yang tidak sah gagal dengan jujur - bukan diam-diam "berhasil"', () => {
     expect(restoreDebt('tidak-ada')).toBeNull()
     /* belum dihapus → tidak ada tombstone yang bisa dicabut */
     expect(restoreDebt('1')).toBeNull()
@@ -580,7 +580,7 @@ describe('hapus = tombstone + undo (paket 61)', () => {
   })
 })
 
-/* ── LEDGER RIWAYAT ASET — DATA NYATA, BUKAN SEED (paket 84) ──────────────────
+/* ── LEDGER RIWAYAT ASET - DATA NYATA, BUKAN SEED (paket 84) ──────────────────
    Halaman `/wealth` dulu mengisi "Riwayat beli/jual" dari konstanta MOCK
    `INITIAL_ASSET_TRANSACTIONS`. Sekarang ledger itu hidup di store: barisnya
    lahir dari transaksi yang benar-benar dicatat user, dan riwayat per aset

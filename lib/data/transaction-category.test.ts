@@ -12,11 +12,11 @@ import { MONEY_TONE } from './history'
    halaman mana pun tanpa rasa takut:
 
      1. nama kanon Dashboard TIDAK berubah warnanya (tabelnya pindah rumah, bukan
-        diganti) — kalau ini gagal, user melihat warna berbeda untuk kategori
+        diganti) - kalau ini gagal, user melihat warna berbeda untuk kategori
         yang sama di dua halaman;
      2. pemetaan TIDAK PERNAH `undefined`: kategori kosong, asing, atau katalog
         yang tidak punya keluarga warna selalu jatuh ke satu kunci fallback;
-     3. nada nominal (`moneyToneFor`) cuma menunjuk ke `MONEY_TONE` — tidak ada
+     3. nada nominal (`moneyToneFor`) cuma menunjuk ke `MONEY_TONE` - tidak ada
         tabel tone kedua yang bisa menyimpang. */
 
 describe('categoryVisualKey · warna kanon Dashboard tidak bergeser', () => {
@@ -100,7 +100,7 @@ describe('moneyToneFor · nada nominal cuma menunjuk MONEY_TONE', () => {
     expect(moneyToneFor('transfer')).toBe(MONEY_TONE.transfer)
   })
 
-  it('uang keluar terracotta & pindah dana netral — bahasa warna kanon', () => {
+  it('uang keluar terracotta & pindah dana netral - bahasa warna kanon', () => {
     expect(moneyToneFor('expense').text).toBe('text-hud-terracotta')
     expect(moneyToneFor('saving').text).toBe(moneyToneFor('transfer').text)
   })

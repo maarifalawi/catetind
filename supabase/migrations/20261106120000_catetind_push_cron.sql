@@ -1,23 +1,23 @@
--- ── PENGINGAT OTOMATIS (CRON) — STEMPEL ANTI-SPAM & RIWAYAT EKSEKUSI ────────
+-- ── PENGINGAT OTOMATIS (CRON) - STEMPEL ANTI-SPAM & RIWAYAT EKSEKUSI ────────
 -- Paket: notifikasi otomatis (Web Push + Vercel Cron).
 --
 -- Dua hal yang disimpan di sini:
 --
--- 1. `user_settings.push_state` — stempel kirim terakhir per user (jsonb):
+-- 1. `user_settings.push_state` - stempel kirim terakhir per user (jsonb):
 --       { "lastSentAt": "2026-11-06T01:00:03.120Z",
 --         "lastDay":    "2026-11-06",
 --         "lastKind":   "bills" }
 --    `lastDay` = tanggal WIB, dipakai aturan "maksimal 1 push per user per
 --    hari kalender". Disimpan di SERVER (bukan perangkat) supaya cron yang
---    terulang — retry Vercel, instance berbeda, tombol admin ditekan dua kali —
+--    terulang - retry Vercel, instance berbeda, tombol admin ditekan dua kali -
 --    tidak pernah mengirim pesan ganda.
 --
--- 2. `push_cron_runs` — satu baris per eksekusi cron, sumber "Ringkasan Hasil
+-- 2. `push_cron_runs` - satu baris per eksekusi cron, sumber "Ringkasan Hasil
 --    Terakhir" di /admin. Tanpa tabel ini laporan hasil hanya hidup di memori
 --    fungsi serverless dan hilang begitu eksekusi selesai.
 --
 -- RLS: tabel ini TIDAK dibuka untuk anon/authenticated. Hanya kunci peran
--- server (cron & dashboard admin) yang membacanya — lihat
+-- server (cron & dashboard admin) yang membacanya - lihat
 -- `lib/push/cron.ts`.
 
 alter table public.user_settings

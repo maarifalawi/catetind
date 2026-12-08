@@ -24,7 +24,7 @@ import {
    Regresi audit fintech #4: sistem lama bilang "Dany transfer Rp 10.000 ke Jon"
    karena hanya melihat siapa yang bayar lebih banyak dan mengabaikan split 60/40
    pada WiFi IndiHome. Angka yang benar: Jon yang harus transfer Rp 25.000 ke
-   Dany — kewajibannya (Rp 1.160.000) lebih besar dari uang yang keluar dari
+   Dany - kewajibannya (Rp 1.160.000) lebih besar dari uang yang keluar dari
    kantongnya (Rp 1.135.000). */
 
 function jointTx(
@@ -82,7 +82,7 @@ describe('computeSettlement · data seed', () => {
     expect(settlement.weighedTotal + settlement.treatTotal).toBe(settlement.totalSpent)
   })
 
-  it('Σ net semua anggota selalu 0 — tidak ada uang yang muncul/hilang', () => {
+  it('Σ net semua anggota selalu 0 - tidak ada uang yang muncul/hilang', () => {
     const totals = ledgerTotalsOf(INITIAL_JOINT_TRANSACTIONS)
     const sum = JOINT_MEMBERS.reduce((acc, id) => acc + (totals.net[id] ?? 0), 0)
     expect(sum).toBe(0)
@@ -260,7 +260,7 @@ describe('PRIVATE_EXPENSE_POLICY mengubah angka settlement (bisa dibalik satu ba
     expect(settlement.partnerWeighedSpent).toBe(585_000)
     expect(settlement.myNet).toBe(50_000)
     expect(settlement.whoOwes.id).toBe(JOINT_PARTNER.id)
-    /* Σ net tetap 0 — uang tidak pernah muncul/hilang */
+    /* Σ net tetap 0 - uang tidak pernah muncul/hilang */
     const totals = ledgerTotalsOf(INITIAL_JOINT_TRANSACTIONS, { privatePolicy: 'excluded' })
     expect(JOINT_MEMBERS.reduce((acc, id) => acc + (totals.net[id] ?? 0), 0)).toBe(0)
     /* dan tidak ada yang perlu diungkapkan: tidak ada tanggungannya */

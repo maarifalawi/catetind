@@ -55,7 +55,7 @@ import {
 import { downloadMoneyExport } from '@/lib/money/export'
 import { ScreenShell } from './screen-shell'
 
-/* ── Pusat Bantuan (/app/help) — inventaris #30 · Domain 4C ──────────────────
+/* ── Pusat Bantuan (/app/help) - inventaris #30 · Domain 4C ──────────────────
    Tiga lapis pertahanan, persis seperti rencana produk:
 
      1. PENCARIAN + "SERING BIKIN BINGUNG" → mematikan 90% pertanyaan simpel
@@ -68,13 +68,13 @@ import { ScreenShell } from './screen-shell'
 
    Konsekuensinya: pintu kontak di dalam artikel TETAP hanya muncul setelah 👎.
    Satu-satunya pintu lain adalah BLOK DI KAKI HALAMAN ("Masih butuh
-   manusia?") — revisi 11 Nov 2026, menggantikan tombol melayang yang dulu
+   manusia?") - revisi 11 Nov 2026, menggantikan tombol melayang yang dulu
    menutupi navigasi bawah. Pintu itu tidak pernah muncul sebagai overlay, jadi
    halaman ini tetap "cari dulu, baru ngobrol".
 
    Tata letak: SATU kolom yang mengalir penuh (judul → pencarian → chip topik →
    kartu pertanyaan → kaki kontak). Dulu kolom kiri 3/12 memuat daftar topik,
-   tetapi pilihan topiknya cuma chip — kolom itu menyisakan ruang kosong dan
+   tetapi pilihan topiknya cuma chip - kolom itu menyisakan ruang kosong dan
    membuat chip terpotong di tepi kanan. Sekarang chip MENGALIR di atas konten,
    tepi kiri-kanannya sejajar dengan kartu, jadi halaman terbaca rapi & simetris
    di lebar mana pun.
@@ -83,22 +83,22 @@ import { ScreenShell } from './screen-shell'
 /** cubic-bezier khas app: masuk cepat lalu settle lembut */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
-/** pilihan user di kaki artikel — 👍 puas, 👎 butuh manusia */
+/** pilihan user di kaki artikel - 👍 puas, 👎 butuh manusia */
 type FeedbackVote = 'up' | 'down'
 
 /* ── AKSI (murni, tidak butuh state komponen) ─────────────────────────────── */
 
 /**
- * 📦 Export Data Saya — PRD Domain 4C (Mekanisme 1).
+ * 📦 Export Data Saya - PRD Domain 4C (Mekanisme 1).
  *
  * Menyusun file JSON berisi SEMUA data user, lalu menyerahkannya ke perangkat
- * user sendiri. Tidak ada satu byte pun yang lewat ke server kami — itulah
+ * user sendiri. Tidak ada satu byte pun yang lewat ke server kami - itulah
  * "kompensasi" dari keputusan privacy-first: kami tidak bisa melihat data, jadi
  * kami pastikan user selalu bisa mengambilnya sendiri, tanpa minta izin.
  */
 function handleExportData() {
   /* Pakai SATU jalur ekspor yang sama dengan `/settings/data`
-     (`downloadMoneyExport`) — jadi file yang keluar dari sini memuat data NYATA
+     (`downloadMoneyExport`) - jadi file yang keluar dari sini memuat data NYATA
      milik user (dompet, ledger, tagihan, celengan, kekayaan), bukan daftar
      contoh dari konstanta. `null` = lingkungan tanpa DOM (SSR/test) → katakan
      apa adanya, jangan janjikan file yang tidak ada. */
@@ -115,7 +115,7 @@ function handleExportData() {
 }
 
 /**
- * ✉️ Hubungi Founder — draft email yang sudah terisi info perangkat + waktu.
+ * ✉️ Hubungi Founder - draft email yang sudah terisi info perangkat + waktu.
  *
  * Browser & waktu otomatis dilampirkan karena kami TIDAK bisa membuka data atau
  * log per akun: satu-satunya cara mendebug adalah apa yang user bawa sendiri
@@ -136,16 +136,16 @@ function handleContactFounder() {
 }
 
 export function HelpCenterScreen() {
-  /** topik aktif — `null` = tampilkan konten default "Sering Bikin Bingung" */
+  /** topik aktif - `null` = tampilkan konten default "Sering Bikin Bingung" */
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   /** kartu quick answer yang sedang terbuka (boleh lebih dari satu) */
   const [openAnswers, setOpenAnswers] = useState<Record<string, boolean>>({})
-  /** hasil vote per artikel — key = HelpArticle.id */
+  /** hasil vote per artikel - key = HelpArticle.id */
   const [votes, setVotes] = useState<Record<string, FeedbackVote>>({})
 
   const reduceMotion = useReducedMotion()
-  /** penanda awal kolom konten — tujuan lompatan saat user ganti topik */
+  /** penanda awal kolom konten - tujuan lompatan saat user ganti topik */
   const contentRef = useRef<HTMLDivElement | null>(null)
 
   /** pencarian real-time: memfilter judul + isi artikel dan quick answer */
@@ -192,7 +192,7 @@ export function HelpCenterScreen() {
 
   return (
     <ScreenShell>
-      {/* ── HEADER — resep kanonik H1 yang sama dengan Dashboard & halaman lain ── */}
+      {/* ── HEADER - resep kanonik H1 yang sama dengan Dashboard & halaman lain ── */}
       <header>
         <h1 className="font-display text-2xl font-semibold tracking-tight text-forest sm:text-3xl">
           {HELP_TITLE}
@@ -203,11 +203,11 @@ export function HelpCenterScreen() {
         <SearchBar query={query} onChange={setQuery} />
       </div>
 
-      {/* ── TOPIK + ISI — satu kolom, keduanya sejajar tepi ──────────────────────
+      {/* ── TOPIK + ISI - satu kolom, keduanya sejajar tepi ──────────────────────
           `mt-5` (bukan `mt-4`) memberi jeda yang sama dengan jarak judul →
           pencarian, jadi ritme vertikal halaman ini seragam dari atas ke bawah. */}
       <div className="mt-5 flex flex-col gap-5">
-        {/* ── TOPIK — deret chip yang MENGALIR ────────────────────────────────
+        {/* ── TOPIK - deret chip yang MENGALIR ────────────────────────────────
             Revisi 11 Nov 2026 (pemilik produk): deret chip dulu dipaksa satu
             baris dengan `overflow-x-auto` + margin negatif, sehingga chip
             terakhir terpotong di tepi kanan dan stroke pilnya ikut hilang.
@@ -238,11 +238,11 @@ export function HelpCenterScreen() {
           })}
         </div>
 
-        {/* ── ISI — hasil pencarian → topik aktif → konten default ───────────── */}
+        {/* ── ISI - hasil pencarian → topik aktif → konten default ───────────── */}
         <div ref={contentRef} className="flex min-w-0 flex-col gap-4">
           {/* pencarian sudah dipindah ke atas (di bawah judul) */}
           {/* H11-1 (audit UI/UX): saran pencarian muncul saat user mulai
-              mengetik — diambil dari pertanyaan populer yang NYATA. */}
+              mengetik - diambil dari pertanyaan populer yang NYATA. */}
           {query.trim().length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[12px] font-medium text-forest-muted">{HELP_SUGGEST_LABEL}</span>
@@ -296,12 +296,12 @@ export function HelpCenterScreen() {
       {/* ── KAKI HALAMAN ─────────────────────────────────────────────────────
           Dua hal, dua baris, urutannya sengaja:
 
-            1. PINTU KONTAK — dulu tombol MELAYANG (`fixed bottom-24 right-4`)
+            1. PINTU KONTAK - dulu tombol MELAYANG (`fixed bottom-24 right-4`)
                yang menutupi tombol Catat transaksi di navigasi bawah dan ikut
                menempel di atas konten saat halaman digulir. Sekarang ia blok
                biasa di kaki halaman: tetap mudah ditemukan, tidak menghalangi
                apa pun.
-            2. DOKUMEN RESMI — versi tertulis dari klaim "data kamu aman" di
+            2. DOKUMEN RESMI - versi tertulis dari klaim "data kamu aman" di
                atas, dan satu-satunya tautan ke sana yang bisa ditempuh orang
                TANPA masuk ke Pengaturan lebih dulu. */}
       <footer className="mt-8 border-t border-soil/12 pt-6 lg:mt-10">
@@ -346,7 +346,7 @@ export function HelpCenterScreen() {
 /* ── komponen kecil halaman ini ───────────────────────────────────────────── */
 
 /**
- * 2B — Pencarian besar. Placeholder-nya CONTOH PERTANYAAN (bukan "Cari
+ * 2B - Pencarian besar. Placeholder-nya CONTOH PERTANYAAN (bukan "Cari
  * bantuan…" yang kosong makna) supaya user tahu ia boleh nulis pakai bahasa
  * sehari-hari. Tinggi 14/16 + ikon = elemen paling menonjol di kolom ini.
  */
@@ -377,7 +377,7 @@ function SearchBar({ query, onChange }: { query: string; onChange: (value: strin
 }
 
 /**
- * Accordion halus — pola yang sama dengan `<Reveal>` di budget-sheet.tsx:
+ * Accordion halus - pola yang sama dengan `<Reveal>` di budget-sheet.tsx:
  * tinggi 0 → auto, `overflow-hidden` hanya selama animasi. Dipakai kartu
  * quick answer (dan panel support di kaki artikel memakai pola motion yang
  * sama, langsung di tempatnya).
@@ -402,7 +402,7 @@ function Reveal({ show, children }: { show: boolean; children: ReactNode }) {
 }
 
 /**
- * Section 3 — "Sering Bikin Bingung". Ini konten DEFAULT halaman: pertanyaan
+ * Section 3 - "Sering Bikin Bingung". Ini konten DEFAULT halaman: pertanyaan
  * yang benar-benar bikin panik, bukan daftar fitur. Grid 2–3 kolom mengikuti
  * lebar layar; di HP tetap satu kolom supaya teksnya lega.
  */
@@ -446,7 +446,7 @@ function QuickAnswerSection({
 
 /**
  * Kartu pertanyaan populer. Seluruh kepala kartu adalah tombol (target klik
- * besar) dan jawabannya terbuka INLINE — user tidak dipaksa pindah halaman
+ * besar) dan jawabannya terbuka INLINE - user tidak dipaksa pindah halaman
  * hanya untuk tahu jawaban singkat. "Buka topik" sengaja jadi tombol terpisah
  * supaya tidak ada salah klik antara "baca jawaban" dan "masuk topik".
  */
@@ -482,7 +482,7 @@ function QuickAnswerCard({
       >
         <span className="min-w-0 flex-1">
           {/* H11-3 (audit UI/UX): kartu keamanan/privasi ditandai lebih
-              menonjol. Badge-nya sekarang duduk SEBARIS dengan chip topik —
+              menonjol. Badge-nya sekarang duduk SEBARIS dengan chip topik -
               dulu `absolute right-4 top-4` sehingga ia menutupi chevron dan
               satu-satunya kartu yang paling penting justru kehilangan tanda
               "bisa dibuka". Semua kartu kini punya susunan yang sama:
@@ -535,7 +535,7 @@ function QuickAnswerCard({
 }
 
 /**
- * Section 4 — tampilan satu topik: kepala topik (emoji + sapaan Minca) lalu
+ * Section 4 - tampilan satu topik: kepala topik (emoji + sapaan Minca) lalu
  * artikel-artikelnya berurutan. Tetap satu kolom di semua lebar: langkah
  * bernomor yang panjang lebih enak dibaca bertumpuk daripada berdampingan.
  */
@@ -569,7 +569,7 @@ function TopicArticles({
             </p>
           </div>
         </div>
-        {/* jalan pulang ke konten default — tanpa ini user bisa "tersesat" di topik */}
+        {/* jalan pulang ke konten default - tanpa ini user bisa "tersesat" di topik */}
         <button
           type="button"
           onClick={onBack}
@@ -596,7 +596,7 @@ function TopicArticles({
 
 
 /**
- * Section 4 — template SATU artikel: judul, langkah bernomor, callout opsional,
+ * Section 4 - template SATU artikel: judul, langkah bernomor, callout opsional,
  * lalu kaki feedback. `topicLabel` hanya dipakai di hasil pencarian, tempat
  * artikel muncul jauh dari judul topik pemiliknya.
  */
@@ -622,7 +622,7 @@ function ArticleCard({
         {article.title}
       </h3>
 
-      {/* langkah bernomor — nomor digambar DI SINI (bukan di dalam teks data)
+      {/* langkah bernomor - nomor digambar DI SINI (bukan di dalam teks data)
           supaya spasi antar langkah lega dan nomornya duduk rapi di lingkaran */}
       <ol className="mt-4 space-y-3.5">
         {article.steps.map((step, index) => (
@@ -665,11 +665,11 @@ function ProTipCallout({ children }: { children: ReactNode }) {
 }
 
 /**
- * Section 5 — DEFLECTION LOOP. Kaki SETIAP artikel.
+ * Section 5 - DEFLECTION LOOP. Kaki SETIAP artikel.
  *
  * 👎 membuka panel support; 👍 hanya berterima kasih. Urutannya sengaja begini:
  * user melewati artikel sampai habis dulu, dan hanya yang benar-benar mentok
- * yang memberi sinyal 👎 — di situlah gerbang ke manusia terbuka. Tombol kontak
+ * yang memberi sinyal 👎 - di situlah gerbang ke manusia terbuka. Tombol kontak
  * TIDAK hadir di tempat lain mana pun di halaman ini.
  */
 function FeedbackStrip({
@@ -752,7 +752,7 @@ function FeedbackStrip({
 /**
  * Panel support (hanya muncul setelah 👎): segel privasi + dua jalan keluar.
  *
- * Keduanya menjawab satu pertanyaan yang sama — "kalau kalian tidak bisa lihat
+ * Keduanya menjawab satu pertanyaan yang sama - "kalau kalian tidak bisa lihat
  * data gue, terus gimana gue dibantu?":
  *   1. Export Data Saya → user memegang datanya sendiri, tanpa minta izin.
  *   2. Hubungi Founder  → draft email + info perangkat, jadi founder bisa
@@ -766,7 +766,7 @@ function SupportPanel() {
         <p className="text-[13.5px] leading-relaxed text-forest-soft">{HELP_PRIVACY_SHIELD}</p>
       </div>
 
-      {/* `sm:grid-cols-2` — di HP dua label panjang lebih enak bertumpuk;
+      {/* `sm:grid-cols-2` - di HP dua label panjang lebih enak bertumpuk;
           dari tablet ke atas barulah berdampingan seperti rencana desain */}
       <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
         <Button
@@ -883,7 +883,7 @@ function SearchResults({
 /**
  * Hasil kosong. Tidak menawarkan tombol kontak (gerbang support hanya lewat 👎
  * di kaki artikel); yang ditawarkan adalah KATA KUNCI alternatif dan topik
- * pilihan — biar user tetap di jalur "cari dulu, baru ngobrol".
+ * pilihan - biar user tetap di jalur "cari dulu, baru ngobrol".
  */
 function EmptyResults() {
   return (

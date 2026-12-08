@@ -1,15 +1,15 @@
 /* ── Share Preview Publik (/share/[id]) · Domain 7D Loop 2 & 3 ───────────────
    Ini SATU-SATUNYA halaman CatetInd yang dibuka oleh orang yang belum kenal
-   produknya — dan ia datang karena rasa bangga seseorang, bukan karena iklan.
+   produknya - dan ia datang karena rasa bangga seseorang, bukan karena iklan.
    Dua hal itu menentukan seluruh isi file ini:
 
-     1. PRIVACY GUARD (PRD 6572–6576) — kartu ini DIPUBLIKASIKAN, jadi isinya
+     1. PRIVACY GUARD (PRD 6572–6576) - kartu ini DIPUBLIKASIKAN, jadi isinya
         dipotong dari akarnya: hanya jumlah transaksi, hari konsisten, milestone,
         dan tahap tanaman. Nominal rupiah, kategori, nama merchant, dan persentase
-        DILARANG ada di tipe `ShareCard` — bukan disensor saat render, tapi memang
+        DILARANG ada di tipe `ShareCard` - bukan disensor saat render, tapi memang
         tidak pernah diambil dari sumber data keuangan (`buildSharePayload()`
         memilih field satu per satu; tidak boleh `...spread` objek keuangan).
-     2. JUJUR (PRD 5174–5177 & 572) — kalau datanya masih tipis, kartu ditampilkan
+     2. JUJUR (PRD 5174–5177 & 572) - kalau datanya masih tipis, kartu ditampilkan
         apa adanya sebagai "masih disusun". Tidak ada pencapaian, testimoni, atau
         angka sosial yang dikarang.
 
@@ -28,8 +28,8 @@ import { SITE_DOMAIN, SITE_ORIGIN } from '../site'
  * Tahap puzzle yang boleh tampil di kartu publik. Nilainya SENGAJA identik
  * dengan `PlantStage` di `components/catetind/plant-illustration.tsx`
  * (1 Awal tersusun … 4 Puzzle lengkap), tapi ditulis ulang di sini supaya lapis
- * data tidak pernah mengimpor komponen UI — dan supaya perubahan visual papan
- * puzzle tidak mengubah bentuk data yang beredar di kartu share — dan tidak
+ * data tidak pernah mengimpor komponen UI - dan supaya perubahan visual papan
+ * puzzle tidak mengubah bentuk data yang beredar di kartu share - dan tidak
  * diam-diam mengubah kontrak publik halaman ini.
  */
 export type SharePlantStage = 1 | 2 | 3 | 4
@@ -38,7 +38,7 @@ export type SharePlantStage = 1 | 2 | 3 | 4
    ⛔ DILARANG menambah field nominal / kategori / merchant / persentase ke tipe
       di bawah ini. Kartu ini dipublikasikan lewat tautan yang bisa dibuka
       siapa pun tanpa login (PRD 6572–6576). Kalau butuh angka keuangan, itu
-      bukan kartu ini — pakai panel rekap di dalam app yang sudah ada
+      bukan kartu ini - pakai panel rekap di dalam app yang sudah ada
       (mis. slide "Pengeluaran" di `weekly-recap-modal.tsx`).
    ════════════════════════════════════════════════════════════════════════════ */
 
@@ -46,12 +46,12 @@ export type SharePlantStage = 1 | 2 | 3 | 4
 export interface ShareCard {
   /** slug publik di URL `/share/<id>` */
   id: string
-  /** nama pemilik — nama panggilan saja (PRD 5176: nama depan, bukan identitas penuh) */
+  /** nama pemilik - nama panggilan saja (PRD 5176: nama depan, bukan identitas penuh) */
   ownerName: string
-  /** label bulan yang SUDAH diformat ("September 2026") — string statis supaya
+  /** label bulan yang SUDAH diformat ("September 2026") - string statis supaya
    *  render server & client identik (pola anti hydration-mismatch repo) */
   monthLabel: string
-  /** jumlah catatan yang berhasil dibuat bulan itu — bukan jumlah uang */
+  /** jumlah catatan yang berhasil dibuat bulan itu - bukan jumlah uang */
   totalTransactions: number
   /** hari beruntun mencatat; tidak pernah ditampilkan sebagai "kegagalan" */
   streakDays: number
@@ -67,7 +67,7 @@ export interface ShareCard {
  *   • `dimas-okt` → kartu tipis (di bawah `SHARE_MIN_TRANSACTIONS`) → tampil
  *                   apa adanya sebagai "masih disusun"
  * Angka `totalTransactions` dimasukkan apa adanya: 87 & 5 adalah jumlah CATATAN,
- * bukan rupiah — satu-satunya keluarga angka yang diizinkan PRD 6575.
+ * bukan rupiah - satu-satunya keluarga angka yang diizinkan PRD 6575.
  */
 export const SHARE_CARDS: Record<string, ShareCard> = {
   'rina-sep': {
@@ -91,10 +91,10 @@ export const SHARE_CARDS: Record<string, ShareCard> = {
   },
 }
 
-/** kartu milik user yang sedang login di demo ini — dipakai trigger di dalam app */
+/** kartu milik user yang sedang login di demo ini - dipakai trigger di dalam app */
 export const ACTIVE_SHARE_CARD_ID = 'rina-sep'
 
-/** id yang pasti tidak ada di registry — dipakai tautan review state "tidak tersedia" */
+/** id yang pasti tidak ada di registry - dipakai tautan review state "tidak tersedia" */
 export const DEMO_UNKNOWN_SHARE_ID = 'kartu-lama'
 
 /** hasil pencarian kartu: kartu, atau penanda tegas bahwa id-nya asing */
@@ -102,7 +102,7 @@ export type ShareLookup = ShareCard | 'unknown'
 
 /**
  * Baca kartu dari registry. Mengembalikan `'unknown'` (bukan `null` bertopi tipis)
- * supaya pemanggil WAJIB memikirkan keadaan "kartu tidak ada" — di halaman
+ * supaya pemanggil WAJIB memikirkan keadaan "kartu tidak ada" - di halaman
  * publik itu empty state hangat, bukan 404 kaku (inventaris #16).
  */
 export function getShareCard(id: string): ShareLookup {
@@ -114,7 +114,7 @@ export function getShareCard(id: string): ShareLookup {
    Sama seperti referral: link yang DIKIRIM harus https absolut, sedangkan yang
    DITAMPILKAN cukup tanpa skema biar ringkas di kotak mono. */
 
-/** basis URL share — selalu https + domain, satu sumber dengan `lib/site.ts` */
+/** basis URL share - selalu https + domain, satu sumber dengan `lib/site.ts` */
 export const SHARE_URL_BASE = `${SITE_ORIGIN}/share/`
 
 /** route internal (dipakai `<Link>` di dalam app) */
@@ -134,15 +134,15 @@ export function buildShareLinkText(id: string): string {
 
 /* ── HASHTAG & PAYLOAD SHARE ──────────────────────────────────────────────── */
 
-/** hashtag kanon kampanye (PRD 6566) — satu-satunya "ajakan" di dalam kartu */
+/** hashtag kanon kampanye (PRD 6566) - satu-satunya "ajakan" di dalam kartu */
 export const SHARE_HASHTAG = '#CatetAjaDulu'
 
-/** judul share di sistem operasi (WhatsApp/IG/Twitter) — tanpa angka keuangan */
+/** judul share di sistem operasi (WhatsApp/IG/Twitter) - tanpa angka keuangan */
 export const SHARE_ACTION_TITLE = 'CatetInd | Kartu Pencapaian'
 
 /**
  * Kalimat yang menemani link saat dibagikan. Disusun dari kalimat tetap + link;
- * TIDAK ada angka rupiah, kategori, atau nama merchant di sini (PRD 6572–6576) —
+ * TIDAK ada angka rupiah, kategori, atau nama merchant di sini (PRD 6572–6576) -
  * jumlah catatan/hari hanya boleh muncul di kartu, bukan di teks chat, supaya
  * yang pertama dibaca orang tetap terasa hangat, bukan seperti laporan.
  */
@@ -153,13 +153,13 @@ export function buildShareActionText(id: string): string {
 export interface SharePayload {
   title: string
   text: string
-  /** URL absolut — dipakai `navigator.share({ url })` */
+  /** URL absolut - dipakai `navigator.share({ url })` */
   url: string
 }
 
 /**
  * Kumpulkan payload share untuk satu kartu. Field diambil SATU PER SATU dari
- * `ShareCard` — tidak ada `...spread` objek keuangan apa pun, jadi menambah
+ * `ShareCard` - tidak ada `...spread` objek keuangan apa pun, jadi menambah
  * field uang di tempat lain tidak akan pernah ikut bocor ke halaman publik.
  */
 export function buildSharePayload(id: string): SharePayload | null {
@@ -187,14 +187,14 @@ export interface ShareAchievementRow {
 /** dipakai saat belum ada milestone jujur untuk ditulis (PRD 5174–5177) */
 export const SHARE_MILESTONE_GROWING = 'Lagi menumbuhkan pencapaian pertamanya'
 
-/** teks baris "hari berturut-turut" — angka streak boleh tampil (PRD 6575) */
+/** teks baris "hari berturut-turut" - angka streak boleh tampil (PRD 6575) */
 export function streakLabel(days: number): string {
   return `${days} hari berturut-turut`
 }
 
 /**
  * Tiga baris pencapaian kartu. Milestone hanya ditampilkan kalau memang ada;
- * kalau belum ada, barisnya jujur mengatakan masih menumbuhkan — bukan
+ * kalau belum ada, barisnya jujur mengatakan masih menumbuhkan - bukan
  * dipaksa jadi "Capai 1 target" yang tidak terjadi.
  */
 export function achievementRows(card: ShareCard): ShareAchievementRow[] {
@@ -205,7 +205,7 @@ export function achievementRows(card: ShareCard): ShareAchievementRow[] {
   ]
 }
 
-/** milestone kedua dan seterusnya — ditampilkan sebagai pil kecil di bawah baris */
+/** milestone kedua dan seterusnya - ditampilkan sebagai pil kecil di bawah baris */
 export function extraMilestones(card: ShareCard): string[] {
   return card.milestones.slice(1)
 }
@@ -228,7 +228,7 @@ export function isThinCard(card: ShareCard): boolean {
 export const SHARE_PAGE_EYEBROW = 'Kartu pencapaian'
 
 /**
- * H1 halaman. Nama pemilik dipakai apa adanya supaya terasa personal — ini
+ * H1 halaman. Nama pemilik dipakai apa adanya supaya terasa personal - ini
  * kartu ORANG, bukan halaman fitur (bandingkan `/join/[code]` yang menaruh nama
  * pengundang di depan).
  */
@@ -256,7 +256,7 @@ export const SHARE_STAGE_CAPTION: Record<SharePlantStage, string> = {
   4: 'Puzzle keuanganku udah lengkap! 🧩',
 }
 
-/** footer kecil di dalam kartu — alamat yang bisa diketik manual */
+/** footer kecil di dalam kartu - alamat yang bisa diketik manual */
 export const SHARE_CARD_DOMAIN = SITE_DOMAIN
 
 /* ── PRIVASI (WAJIB, DUA LAPIS) ───────────────────────────────────────────────
@@ -264,11 +264,11 @@ export const SHARE_CARD_DOMAIN = SITE_DOMAIN
    wajib mengulang janji privasi. Lapis pertama menjelaskan APA yang tampil,
    lapis kedua mengutip janji share dari PRD 6633 apa adanya (verbatim). */
 
-/** lapis 1 — di bawah kartu, satu baris, menjelaskan isi kartu */
+/** lapis 1 - di bawah kartu, satu baris, menjelaskan isi kartu */
 export const SHARE_CARD_PRIVACY_LINE =
   'Yang tampil di kartu ini cuma jumlah catatan, hari konsisten, dan tahap puzzle, tanpa nominal, kategori, atau nama merchant.'
 
-/** lapis 2 — PRD 6633, VERBATIM, jangan diedit gayanya */
+/** lapis 2 - PRD 6633, VERBATIM, jangan diedit gayanya */
 export const SHARE_PRIVACY_NOTE =
   'Beberapa slide bersifat pribadi dan tidak termasuk dalam share. Privasi kamu kami jaga 💚'
 
@@ -280,7 +280,7 @@ export function shareVisitorPledge(ownerName: string): string {
 /* ── CTA (PRD 6568 & inventaris #16) ──────────────────────────────────────── */
 
 export const SHARE_CTA = 'Mau kayak gini? Gabung CatetInd'
-/** route yang ADA di repo ini (`app/checkout/page.tsx`) — jangan ganti tanpa route-nya */
+/** route yang ADA di repo ini (`app/checkout/page.tsx`) - jangan ganti tanpa route-nya */
 export const SHARE_CTA_HREF = '/checkout'
 export const SHARE_CTA_HINT = 'Empat tap buat nyatat, satu puzzle buat nemenin konsistenmu.'
 
@@ -321,9 +321,9 @@ export const SHARE_PANEL_COPY = {
     'Yang ikut terkirim cuma jumlah catatan, hari konsisten, dan milestone. Nggak ada satu pun angka rupiah di dalamnya.',
   shareLabel: 'Bagikan',
   copyLabel: 'Salin link',
-  /** paket 63 — ekspor kartu sebagai GAMBAR (Web Share API, fallback unduh) */
+  /** paket 63 - ekspor kartu sebagai GAMBAR (Web Share API, fallback unduh) */
   shareImageLabel: 'Share Report',
-  /** toast + status inline — pola sama dengan serah-terima /install */
+  /** toast + status inline - pola sama dengan serah-terima /install */
   status: {
     copied: 'Link kartu tersalin!',
     shared: 'Kartu terkirim! 🧩',
@@ -339,7 +339,7 @@ export const SHARE_PANEL_COPY = {
    Kartu yang sama dengan `share-achievement-card.tsx`, dibangkitkan server-side
    (`next/og` `ImageResponse`) untuk pratinjau tautan (OG/Twitter) dan untuk
    tombol "Share Report". Isinya HANYA yang boleh publik: nama panggilan, bulan,
-   jumlah catatan, hari konsisten, milestone, tahap puzzle — nol angka rupiah
+   jumlah catatan, hari konsisten, milestone, tahap puzzle - nol angka rupiah
    (PRD 6572–6576). Semua teks di gambar tinggal di sini, bukan di komponen. */
 
 export const SHARE_IMAGE_COPY = {
@@ -380,7 +380,7 @@ export const DEMO_SHARE_STATES: { label: string; id: string }[] = [
 
 /* ── METADATA (dibaca `generateMetadata` di route) ───────────────────────────
    Tautan ini beredar lewat WhatsApp/IG, jadi judul & deskripsi harus enak
-   dipratinjau — DAN tetap bebas angka keuangan (PRD 6572–6576). Karena itu
+   dipratinjau - DAN tetap bebas angka keuangan (PRD 6572–6576). Karena itu
    penulisannya sengaja TIDAK menyisipkan nominal apa pun. */
 
 export function shareMetadataTitle(card: ShareCard): string {

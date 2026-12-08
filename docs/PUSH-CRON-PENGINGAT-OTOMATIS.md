@@ -28,7 +28,7 @@ di mana kodenya, dan apa yang harus disiapkan saat deploy.
 | `0 13 * * 0` | 20:00 setiap Minggu | Rekap santai penutup pekan |
 
 Konversi dilakukan eksplisit di `lib/push/plan.ts` (`WIB_OFFSET_MINUTES = 420`),
-bukan mengandalkan zona waktu server — Vercel berjalan di UTC.
+bukan mengandalkan zona waktu server - Vercel berjalan di UTC.
 
 ## 3. Aturan produk yang dikunci
 
@@ -51,9 +51,9 @@ bukan mengandalkan zona waktu server — Vercel berjalan di UTC.
 
 1. **`CRON_SECRET`** di Environment Variables Vercel (produksi + preview).
    Vercel mengirim `Authorization: Bearer <CRON_SECRET>` otomatis. Kosong =
-   endpoint menjawab **401** (fail-closed) — jangan biarkan terbuka.
+   endpoint menjawab **401** (fail-closed) - jangan biarkan terbuka.
 2. **VAPID**: `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`,
-   `VAPID_SUBJECT`. Kunci di `.env.local` repo ini adalah kunci demo — rotasi
+   `VAPID_SUBJECT`. Kunci di `.env.local` repo ini adalah kunci demo - rotasi
    sebelum produksi.
 3. **`SUPABASE_SERVICE_ROLE_KEY`**: dipakai cron untuk membaca langganan lintas
    user (RLS `user_id = auth.uid()` menutup jalur ini untuk sesi biasa).
@@ -84,4 +84,4 @@ kartu **Pengingat push** → **Mode simulasi** dulu, baru **Jalankan sekarang**.
 - Notifikasi hanya sampai bila perangkat sudah subscribe push dan izin browser
   diberikan; iOS mensyaratkan install ke Home Screen lebih dulu.
 - Satu eksekusi dibatasi 500 kiriman & 2000 langganan; bila batas tersentuh,
-  laporan menyebutkannya (`note`) — bukan diam-diam mengirim sebagian.
+  laporan menyebutkannya (`note`) - bukan diam-diam mengirim sebagian.

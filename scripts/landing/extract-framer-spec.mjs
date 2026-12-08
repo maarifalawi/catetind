@@ -9,12 +9,12 @@
  * section dengan setia, kita butuh tiga hal dari file itu:
  *
  *   1. pohon markup-nya (tag + class + inline style),
- *   2. aturan CSS untuk class-class tersebut — TERMASUK media query-nya
+ *   2. aturan CSS untuk class-class tersebut - TERMASUK media query-nya
  *      (layout Framer punya 3 breakpoint: ≥1200, 810–1199.98, ≤809.98),
  *   3. token warna + skala tipografi (12 style preset).
  *
  * Script ini menulis semuanya ke `docs/landing/` supaya porting tidak pernah
- * menebak angka. Bukan bagian dari runtime — hanya alat kerja.
+ * menebak angka. Bukan bagian dari runtime - hanya alat kerja.
  *
  * Pakai:
  *   node scripts/landing/extract-framer-spec.mjs

@@ -17,7 +17,7 @@ import { INITIAL_DEBTS, activeDebtRemaining, netWorthParts, type Debt } from './
    bisa dipercaya:
 
      1. Pelunasan selalu punya baris kas (tidak ada hutang lunas tanpa uang
-        keluar — temuan audit #1);
+        keluar - temuan audit #1);
      2. Uang yang benar-benar berpindah tangan === Σ nominal barisnya (tidak ada
         rupiah yang lahir/hilang di tengah jalan);
      3. Kembalian tercatat UTUH: piutang Rp 50.000 dibayar Rp 100.000 → catatan
@@ -34,7 +34,7 @@ const plan = (input: {
   return result
 }
 
-/** Σ efek baris terhadap kas user — dibaca dengan aturan `lib/money/ledger.ts` */
+/** Σ efek baris terhadap kas user - dibaca dengan aturan `lib/money/ledger.ts` */
 function cashEffect(row: { type: string; amount: number }): number {
   switch (row.type) {
     case 'income':
@@ -88,7 +88,7 @@ describe('planDebtSettlement · bayar hutang (kas keluar)', () => {
       amount: 50_000,
       counterparty: 'Andi',
     })
-    /* kas benar-benar keluar 100.000 — sesuai uang yang diserahkan user */
+    /* kas benar-benar keluar 100.000 - sesuai uang yang diserahkan user */
     expect(p.rows.reduce((sum, row) => sum + cashEffect(row), 0)).toBe(-100_000)
     expect(p.changeNote).toContain('harus kamu terima')
   })
@@ -126,7 +126,7 @@ describe('planDebtSettlement · piutang (kas masuk)', () => {
     expect(p.settled).toBe(false)
   })
 
-  it('menolak permintaan yang tidak masuk akal — tidak ada baris yang lahir', () => {
+  it('menolak permintaan yang tidak masuk akal - tidak ada baris yang lahir', () => {
     expect(
       planDebtSettlement({ direction: 'in', owedAmount: 0, paidAmount: 10_000, counterparty: 'X' }),
     ).toBeNull()

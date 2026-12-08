@@ -8,10 +8,10 @@ import { TRANSACTION_CATEGORY_OPTIONS, TRANSACTION_FALLBACK_CATEGORY } from '@/l
 import { parseSpokenTransaction } from '@/lib/transaction-ai'
 import { requireCapability } from '@/lib/subscription/capability'
 
-/* ── POST /api/ai/categorize — saran kategori (Domain 4B) ────────────────────
+/* ── POST /api/ai/categorize - saran kategori (Domain 4B) ────────────────────
    Body: `{ name: string, amount?: number }` → `{ ok:true, category, source }`.
    `model` (hanya muncul di jalur model) = nama mesin versi PUBLIK
-   (`AI_ENGINE_ID`, lihat `lib/ai/engine.ts`) — bukan nama penyedianya.
+   (`AI_ENGINE_ID`, lihat `lib/ai/engine.ts`) - bukan nama penyedianya.
 
    Resolusi konflik PRD 2791: kategorisasi punya FALLBACK rule-based (keyword),
    karena kalau provider down, user tetap harus bisa menyimpan catatan. Karena

@@ -12,18 +12,18 @@ import {
   type ShareCard,
 } from '@/lib/data/share'
 
-/* ── Kartu Pencapaian (PRD 6547–6576) — SATU komponen, dua pemakai ───────────
+/* ── Kartu Pencapaian (PRD 6547–6576) - SATU komponen, dua pemakai ───────────
    Dipakai oleh halaman publik `/share/[id]` dan oleh panel bagikan di dalam app,
    supaya yang di-share user PERSIS sama dengan yang dilihat penerimanya. Kalau
-   kartu ini digambar dua kali, cepat atau lambat keduanya akan berbeda isi —
+   kartu ini digambar dua kali, cepat atau lambat keduanya akan berbeda isi -
    dan yang berbeda itu bocor di halaman publik.
 
    Keputusan desain:
-   · Permukaan Evergreen gelap (`forest`) — kartu ini memang pajangan, bukan
+   · Permukaan Evergreen gelap (`forest`) - kartu ini memang pajangan, bukan
      formulir. Di antara kanvas putih app, inilah satu-satunya tempat yang
      "berteriak" dan itu disengaja: layak di-screenshot ulang (PRD 6576).
    · Jendela tanaman PUTIH di tengah kartu: pot & daun SVG memakai Evergreen,
-     jadi di atas latar gelap ia butuh alas terang supaya tetap terbaca —
+     jadi di atas latar gelap ia butuh alas terang supaya tetap terbaca -
      sekaligus mengikuti aturan permukaan repo (putih = `bg-canvas`).
    · Tanpa satu pun tombol di dalam kartu: kalau ada aksi, screenshot-nya jadi
      angkuh. Aksi hidup di luar kartu (CTA & panel bagikan).
@@ -47,7 +47,7 @@ export function ShareAchievementCard({
         className,
       )}
     >
-      {/* kepala — wordmark di kiri (pemiliknya jelas), bulan di kanan */}
+      {/* kepala - wordmark di kiri (pemiliknya jelas), bulan di kanan */}
       <header className="flex items-center justify-between gap-3">
         <LogoWordmark tone="light" className="h-4" />
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cream/15 px-2.5 py-1 text-[11.5px] font-medium text-cream">
@@ -56,7 +56,7 @@ export function ShareAchievementCard({
         </span>
       </header>
 
-      {/* tiga baris pencapaian — jumlah catatan, hari konsisten, milestone */}
+      {/* tiga baris pencapaian - jumlah catatan, hari konsisten, milestone */}
       <div className="mt-5">
         <p className="font-display text-[20px] font-medium leading-snug tracking-tight text-cream">
           {shareCardLead(card.ownerName)}
@@ -85,7 +85,7 @@ export function ShareAchievementCard({
           })}
         </ul>
 
-        {/* milestone kedua dan seterusnya jadi pil kecil — tidak menambah baris
+        {/* milestone kedua dan seterusnya jadi pil kecil - tidak menambah baris
             keempat supaya ritme "3 pencapaian" tetap terbaca */}
         {extra.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1.5">
@@ -101,7 +101,7 @@ export function ShareAchievementCard({
         )}
       </div>
 
-      {/* jendela tanaman — ilustrasi yang SUDAH ada di app, tanpa aset baru */}
+      {/* jendela tanaman - ilustrasi yang SUDAH ada di app, tanpa aset baru */}
       <div className="mt-5 rounded-[1.75rem] bg-canvas px-4 pb-2.5 pt-3 ring-1 ring-cream/20">
         <PlantIllustration
           stage={card.plantStage}

@@ -1,4 +1,4 @@
-# Laporan paket 102 — Dompet bersama: hapus lintas akun & kode undangan tidak bisa diklaim
+# Laporan paket 102 - Dompet bersama: hapus lintas akun & kode undangan tidak bisa diklaim
 
 **Halaman:** `/joint` (modal kode + form gabung), `/join/[code]`
 **Migrasi:** `20261111120000_catetind_joint_hapus_dan_kode.sql` **(baru, sudah diterapkan)**
@@ -41,7 +41,7 @@ Jadi server membedakan dengan benar; yang membuat user bingung adalah **dua kode
 
 1. `joint_transactions_author_delete` **dijatuhkan**; satu aturan hapus tersisa:
    `joint_transactions_member_delete … using (catetind_is_joint_member(joint_wallet_id))`
-   — semua anggota dompet boleh menghapus catatan di dompetnya (salah input / simpan dobel).
+   - semua anggota dompet boleh menghapus catatan di dompetnya (salah input / simpan dobel).
 2. `catetind_create_invite` **menolak** (`23505`) kode yang sudah dimiliki akun lain,
    tidak lagi menimpa `created_by`; kode yang sedang dipakai ulang juga tidak ikut dicabut.
 
@@ -86,19 +86,19 @@ tanpa itu tombol Bagikan bisa mati tanpa penjelasan.
 ## 5. Catatan jujur & langkah user
 
 1. **Satu browser = satu akun.** Sesi Supabase disimpan di cookie/localStorage origin yang sama
-   (`lib/account-scope.ts:30-32`). Dua tab di browser yang sama tidak bisa dua akun — tab yang
+   (`lib/account-scope.ts:30-32`). Dua tab di browser yang sama tidak bisa dua akun - tab yang
    "akun pertama" bisa saja masih memakai sesi akun kedua. Mulai sekarang pesan *"Kamu sedang masuk
    sebagai …"* muncul saat kode sendiri dimasukkan, jadi penyebabnya langsung terbaca.
    Untuk uji dua akun: **dua browser berbeda** (atau satu jendela privat).
 2. **Masih ada dua dompet** di database:
-   - `83e235c9…` — milik `shiimaify`, berisi 3 catatan (dompet yang dipakai);
-   - `0a2f7fd6…` — milik `maarifalaawii`, kosong (dibuat 11:15 UTC saat percobaan tadi).
+   - `83e235c9…` - milik `shiimaify`, berisi 3 catatan (dompet yang dipakai);
+   - `0a2f7fd6…` - milik `maarifalaawii`, kosong (dibuat 11:15 UTC saat percobaan tadi).
    Langkah beres-beres: login **shiimaify** → `/joint` → salin kode (atau **Buat kode baru**);
    login **maarifalaawii** di browser lain → `/joint?kode=1` → masukkan kode → **Gabung Sekarang**.
    Setelah itu dompet kosong `0a2f7fd6…` bisa dihapus dari akun maarifalaawii (tombol
-   "Hapus Dompet Bersama" hanya bekerja untuk pemiliknya — akun itu pemiliknya).
+   "Hapus Dompet Bersama" hanya bekerja untuk pemiliknya - akun itu pemiliknya).
 3. `PHCKRQ` berlaku sampai **11 Nov 2026 18.12 WIB**. Kalau lewat, buat kode baru dari akun
-   shiimaify — kode lama otomatis tidak berlaku (satu dompet satu kode aktif).
+   shiimaify - kode lama otomatis tidak berlaku (satu dompet satu kode aktif).
 4. Token akses Supabase yang dikirim lewat chat **wajib di-rotate** (Account → Access Tokens).
    Token itu bisa menjalankan SQL apa pun di akun, bukan cuma di project ini.
 

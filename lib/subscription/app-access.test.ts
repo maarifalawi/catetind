@@ -24,7 +24,7 @@ const fetchRest = restFetch as unknown as Mock
 
 afterEach(() => vi.clearAllMocks())
 
-describe('isSubscriptionActive() — satu aturan "paket masih memberi akses"', () => {
+describe('isSubscriptionActive() - satu aturan "paket masih memberi akses"', () => {
   const now = Date.parse('2026-10-19T12:00:00Z')
 
   it('lifetime aktif selama is_active true, tanpa peduli expires_at', () => {
@@ -77,7 +77,7 @@ describe('isSubscriptionActive() — satu aturan "paket masih memberi akses"', (
   })
 })
 
-describe('appAccessDecision() — sesi sah ≠ boleh masuk app', () => {
+describe('appAccessDecision() - sesi sah ≠ boleh masuk app', () => {
   it('paket aktif → allow', () => {
     expect(appAccessDecision({ configured: true, active: true, failed: false })).toBe('allow')
   })
@@ -95,7 +95,7 @@ describe('appAccessDecision() — sesi sah ≠ boleh masuk app', () => {
   })
 })
 
-describe('requiresPaidAccess() — halaman app vs halaman publik', () => {
+describe('requiresPaidAccess() - halaman app vs halaman publik', () => {
   it('halaman app wajib paket aktif', () => {
     for (const path of [
       '/app',

@@ -7,7 +7,7 @@ import {
 import { cn } from '@/lib/utils'
 import { useBodyScrollLock } from '@/hooks/use-body-scroll-lock'
 /* gestur panel penuh (swipe-down mobile + deteksi bottom sheet) kini SATU sumber
-   di `hooks/use-sheet-drag.ts` — dipakai bersama Monthly Review (inventaris #i) */
+   di `hooks/use-sheet-drag.ts` - dipakai bersama Monthly Review (inventaris #i) */
 import { useIsBottomSheet, useSheetDrag } from '@/hooks/use-sheet-drag'
 import { PlantIllustration, PUZZLE_TOTAL, STAGE_NAMES, piecesForProgress } from './plant-illustration'
 import { ShareProgressPanel } from './share-progress-panel'
@@ -26,7 +26,7 @@ import { useSubscriptionGate } from './subscription-gate-provider'
 import { LockedFeatureNote } from './locked-feature-note'
 
 /* Seluruh angka slide (termasuk tahap papan puzzle) kini datang dari `WeeklyRecap`
-   yang diturunkan `useWeeklyRecap()` — tidak ada lagi `WEEK_DATA`, `WEEK_PLANT`,
+   yang diturunkan `useWeeklyRecap()` - tidak ada lagi `WEEK_DATA`, `WEEK_PLANT`,
    `WEEK_SEGMENTS`, `PLANT_STAGE`, `TOP_SEGMENT`, atau `TOTAL_PCT` di tingkat
    modul. Itu justru akar masalahnya: konstanta modul TIDAK BISA membaca ledger
    user, jadi rekap selalu menampilkan angka contoh. */
@@ -40,9 +40,9 @@ const SHARE_CARD = getShareCard(ACTIVE_SHARE_CARD_ID)
 
 type SlideDef = {
   id: string
-  /** label PENDEK untuk chip tab — 4 chip harus muat penuh di mobile tanpa terpotong */
+  /** label PENDEK untuk chip tab - 4 chip harus muat penuh di mobile tanpa terpotong */
   label: string
-  /** judul slide (heading di body, bukan di chip) — TANPA caption kecil di bawah */
+  /** judul slide (heading di body, bukan di chip) - TANPA caption kecil di bawah */
   title: string
   icon: ReactNode
 }
@@ -126,12 +126,12 @@ function PctBadge({
   )
 }
 
-/* ─────────────────────────── Slide 1 — Minggu Kamu Sekilas ─────────────────────────── */
+/* ─────────────────────────── Slide 1 - Minggu Kamu Sekilas ─────────────────────────── */
 function SlideOverview({ recap }: { recap: WeeklyRecap }) {
   /* nominal ikut tombol mata global: `money()` = formatIDR + sensor satu langkah,
      `hide()` untuk label yang sudah berbentuk string (tanda + / − dipertahankan) */
   const { money, hide } = usePrivacy()
-  /* SEMUA angka di bawah datang dari rekap NYATA (`recap`) — nol nominal keras */
+  /* SEMUA angka di bawah datang dari rekap NYATA (`recap`) - nol nominal keras */
   const { income, expense, net, avgPerDay, spentPct, keptPct, savingPct } = recap
   const hasIncome = income > 0
   const netSign = net < 0 ? '-' : '+'
@@ -140,7 +140,7 @@ function SlideOverview({ recap }: { recap: WeeklyRecap }) {
 
   return (
     <div className="space-y-4">
-      {/* hero — angka utama minggu ini di atas kartu forest */}
+      {/* hero - angka utama minggu ini di atas kartu forest */}
       <section className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-forest-soft via-forest to-evergreen-deep p-5 text-cream ring-1 ring-inset ring-cream/10 shadow-[0_20px_44px_-26px_rgba(0,0,0,0.8)]">
         <span
           aria-hidden
@@ -192,7 +192,7 @@ function SlideOverview({ recap }: { recap: WeeklyRecap }) {
           </dl>
 
           {/* split pemasukan: terpakai vs disisihkan. Tanpa pemasukan bar ini
-              tidak bisa dihitung (0/0) — jadi DIGANTI kalimat jujur, bukan
+              tidak bisa dihitung (0/0) - jadi DIGANTI kalimat jujur, bukan
               digambar "0% terpakai / 100% aman" yang menyesatkan. */}
           <div className="mt-4">
             {hasIncome ? (
@@ -229,7 +229,7 @@ function SlideOverview({ recap }: { recap: WeeklyRecap }) {
         </section>
       </div>
 
-      {/* saving rate — angka & badge JUJUR: saat pengeluaran melebihi pemasukan,
+      {/* saving rate - angka & badge JUJUR: saat pengeluaran melebihi pemasukan,
           saving ratenya negatif dan badge TIDAK bilang "sehat" */}
       <section className="rounded-[1.75rem] bg-cream p-5 ring-1 ring-soil/12">
         <div className="flex items-start justify-between gap-3">
@@ -265,7 +265,7 @@ function SlideOverview({ recap }: { recap: WeeklyRecap }) {
   )
 }
 
-/* ──────────────────────── Slide 2 — Ke Mana Uangmu Pergi (donut) ──────────────────────── */
+/* ──────────────────────── Slide 2 - Ke Mana Uangmu Pergi (donut) ──────────────────────── */
 function SlideExpenses({ recap }: { recap: WeeklyRecap }) {
   /* semua nominal slide ini (donut, rata-rata, per kategori, highlight) lewat `money()` */
   const { money } = usePrivacy()
@@ -288,7 +288,7 @@ function SlideExpenses({ recap }: { recap: WeeklyRecap }) {
   })
 
   /* catatan ada tapi belum ada PENGELUARAN (mis. pekan isinya pemasukan saja):
-     donut 0-kategori tidak digambar — diganti kalimat jujur supaya tidak terlihat
+     donut 0-kategori tidak digambar - diganti kalimat jujur supaya tidak terlihat
      seperti grafik kosong yang rusak */
   if (!top) {
     return (
@@ -318,14 +318,14 @@ function SlideExpenses({ recap }: { recap: WeeklyRecap }) {
             Pengeluaran
           </span>
           {/* Cakupan + rentang BERGERAK: "pekan ini · 28 Sep – 4 Okt". Dulu
-              "dalam 7 hari terakhir" — padahal jendelanya pekan kalender
+              "dalam 7 hari terakhir" - padahal jendelanya pekan kalender
               (Senin–Minggu) yang masih memuat besok, jadi kalimatnya berbohong. */}
           <p className="mt-2.5 text-[12px] text-cream-muted">
             {WEEKLY_RECAP_COPY.expensesScope} · {recap.periodLabel}
           </p>
 
           <div className="mt-4 flex items-center gap-5">
-            {/* donut — SVG hanya untuk ring; teks tengah pakai overlay HTML supaya
+            {/* donut - SVG hanya untuk ring; teks tengah pakai overlay HTML supaya
                 TIDAK ikut ter-rotate oleh -rotate-90 (pola balance-ring.tsx).
                 Revisi desain: cap ROUND + gap lebih lebar + drop-shadow lembut
                 supaya ringnya tidak kaku; seluruhnya fade-pop saat slide masuk. */}
@@ -392,7 +392,7 @@ function SlideExpenses({ recap }: { recap: WeeklyRecap }) {
         </div>
       </section>
 
-      {/* rincian per kategori — bar berwarna + nominal (ala bar chart referensi) */}
+      {/* rincian per kategori - bar berwarna + nominal (ala bar chart referensi) */}
       <section className="rounded-[1.75rem] bg-cream p-5 ring-1 ring-soil/12">
         <MicroLabel>Pengeluaran per kategori</MicroLabel>
         <ul className="mt-4 space-y-4">
@@ -428,7 +428,7 @@ function SlideExpenses({ recap }: { recap: WeeklyRecap }) {
         </ul>
       </section>
 
-      {/* highlight pos terbesar — ikon bertint warna kategori */}
+      {/* highlight pos terbesar - ikon bertint warna kategori */}
       <section className="flex items-start gap-3 rounded-[1.75rem] bg-cream p-4 ring-1 ring-soil/12">
         <span
           aria-hidden
@@ -446,7 +446,7 @@ function SlideExpenses({ recap }: { recap: WeeklyRecap }) {
   )
 }
 
-/* ─────────────────────────── Slide 3 — Puzzle Kamu (habit loop) ─────────────────────────── */
+/* ─────────────────────────── Slide 3 - Puzzle Kamu (habit loop) ─────────────────────────── */
 function SlidePuzzle({ recap }: { recap: WeeklyRecap }) {
   /* tahap, hari aktif, & jumlah catatan semuanya turunan dari LEDGER pekan ini.
      `puzzleProgress` = porsi hari aktif (0–100) → jumlah KEPINGAN papan, jadi
@@ -471,7 +471,7 @@ function SlidePuzzle({ recap }: { recap: WeeklyRecap }) {
           </span>
           <PlantIllustration stage={stage} progress={progress} className="mt-3 w-36" />
           {/* jumlah kepingan ditulis eksplisit supaya tidak perlu ditebak
-              dari gambar — dan angkanya sama dengan papan yang digambar di sini */}
+              dari gambar - dan angkanya sama dengan papan yang digambar di sini */}
           <p className="mt-2 text-[12px] font-medium tabular-nums text-forest-muted">
             {WEEKLY_RECAP_COPY.puzzlePieces(pieces, PUZZLE_TOTAL)}
           </p>
@@ -513,14 +513,14 @@ function SlidePuzzle({ recap }: { recap: WeeklyRecap }) {
         </div>
 
         {/* sumber angka: hari aktif pekan ini, BUKAN progres celengan seperti
-            papan di Dashboard — perbedaan dua papan itu dinyatakan, bukan
+            papan di Dashboard - perbedaan dua papan itu dinyatakan, bukan
             dibiarkan jadi teka-teki. */}
         <p className="relative mt-4 text-[11.5px] leading-relaxed text-forest-muted">
           {WEEKLY_RECAP_COPY.puzzleSource}
         </p>
       </section>
 
-      {/* progres level (streak tersembunyi — yang tampil cuma level & framing positif) */}
+      {/* progres level (streak tersembunyi - yang tampil cuma level & framing positif) */}
       <section className="rounded-[1.75rem] bg-cream p-5 ring-1 ring-soil/12">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -572,7 +572,7 @@ function SlidePuzzle({ recap }: { recap: WeeklyRecap }) {
   )
 }
 
-/* ──────────────────────── Slide 4 — Rencana Minggu Depan (action) ──────────────────────── */
+/* ──────────────────────── Slide 4 - Rencana Minggu Depan (action) ──────────────────────── */
 function SlidePlan({
   recap,
   onSetTarget,
@@ -580,7 +580,7 @@ function SlidePlan({
 }: {
   /** seluruh angka pengeluaran & pos terbesar dari LEDGER pekan ini */
   recap: WeeklyRecap
-  /** Aksi CTA "Atur target nabung" — WAJIB, sejalan dengan prop luar di
+  /** Aksi CTA "Atur target nabung" - WAJIB, sejalan dengan prop luar di
    *  `WeeklyRecapModal`. Dua halaman yang membuka rekap ini (Home & `/history`)
    *  sama-sama memasang hook targetnya sendiri, jadi tidak ada lagi jalur
    *  "prop tidak dikirim" seperti dulu (yang jatuh ke tautan /budget). */
@@ -618,7 +618,7 @@ function SlidePlan({
   ]
 
   /* tiga langkah kecil yang bisa langsung dikerjakan. Langkah kategori hanya
-     muncul kalau memang ADA pos pengeluaran — tidak mengarang kategori. */
+     muncul kalau memang ADA pos pengeluaran - tidak mengarang kategori. */
   const steps = [
     ...(top
       ? [
@@ -661,7 +661,7 @@ function SlidePlan({
         </p>
       </section>
 
-      {/* bar perbandingan — nominal di atas bar, tumbuh dari bawah (keyframe bar-grow) */}
+      {/* bar perbandingan - nominal di atas bar, tumbuh dari bawah (keyframe bar-grow) */}
       <section className="rounded-[1.75rem] bg-cream p-5 ring-1 ring-soil/12">
         <div className="flex items-start justify-between gap-3">
           <MicroLabel className="pt-1">Pengeluaran: sekarang vs rencana</MicroLabel>
@@ -734,11 +734,11 @@ function SlidePlan({
         </ul>
       </section>
 
-      {/* aksi — dua-duanya punya tujuan nyata (sebelumnya dua tombol mati,
+      {/* aksi - dua-duanya punya tujuan nyata (sebelumnya dua tombol mati,
           padahal PRD 2141–2145 meminta CTA recap duduk di zona ibu jari).
           `onSetTarget` kini WAJIB karena labelnya "Atur target nabung": yang
           terbuka harus benar-benar alur target. Dulu prop ini opsional dan
-          ketiadaannya (kasus /history) jatuh ke tautan /budget — label
+          ketiadaannya (kasus /history) jatuh ke tautan /budget - label
           menjanjikan modal, yang datang halaman lain (paket 32). Sekarang tidak
           ada lagi jalan itu: /history memasang hook targetnya sendiri. */}
       <div className="space-y-3 pt-1">
@@ -769,13 +769,13 @@ function SlidePlan({
   )
 }
 
-/* ───────────────────── Shell sheet — pola sama dengan OverviewPanel ───────────────────── */
+/* ───────────────────── Shell sheet - pola sama dengan OverviewPanel ───────────────────── */
 
 /**
  * Popup "Rekap Mingguan" (inventaris modal g, Domain 3A Habit Loop 2).
  * Shell meniru OverviewPanel ("Your Balance Overview") untuk GESTURnya:
  * mobile = bottom sheet menempel bawah (+ swipe-down untuk menutup).
- * Desktop = MODAL TENGAH (audit "Weekly Recap Layout") — dulu panel kanan
+ * Desktop = MODAL TENGAH (audit "Weekly Recap Layout") - dulu panel kanan
  * 440px yang terasa sesak; lihat `WeekRecapSheet` untuk geometrinya.
  */
 export function WeeklyRecapModal({
@@ -797,10 +797,10 @@ export function WeeklyRecapModal({
   onSetTarget: () => void
 }) {
   const [slide, setSlide] = useState(0)
-  /** panel "Bagikan kartu pencapaian" — dibuka dari tombol Share di kepala sheet */
+  /** panel "Bagikan kartu pencapaian" - dibuka dari tombol Share di kepala sheet */
   const [shareOpen, setShareOpen] = useState(false)
 
-  /* paket user (paket 84) — menentukan apakah rekap AI terbuka. Dipanggil di sini
+  /* paket user (paket 84) - menentukan apakah rekap AI terbuka. Dipanggil di sini
      supaya urutan hook stabil (lihat early-return kunci di bawah). */
   const { planKnown, canUse } = useSubscriptionGate()
 
@@ -821,7 +821,7 @@ export function WeeklyRecapModal({
         else onClose()
         return
       }
-      /* selama panel bagikan terbuka, panah kiri/kanan jangan memindah slide —
+      /* selama panel bagikan terbuka, panah kiri/kanan jangan memindah slide -
          fokus user sedang di panel, bukan di carousel */
       if (shareOpen) return
       if (e.key === 'ArrowLeft') setSlide((s) => Math.max(0, s - 1))
@@ -836,7 +836,7 @@ export function WeeklyRecapModal({
 
   /* ── KUNCI PAKET (paket 84) ────────────────────────────────────────────────
      Rekap mingguan AI (`ai-report`) ada di paket Waras ke atas. Kalau paket user
-     tidak memuatnya, modal ini menampilkan ajakan upgrade — bukan ringkasan yang
+     tidak memuatnya, modal ini menampilkan ajakan upgrade - bukan ringkasan yang
      seolah-olah jalan, dan bukan tombol yang gagal diam-diam. Early-return legal:
      seluruh hook sudah dipanggil di atas (`useBodyScrollLock`, dua `useEffect`,
      `useWeeklyRecap`). */
@@ -903,13 +903,13 @@ function WeekRecapSheet({
   slide: number
   setSlide: (n: number) => void
   slides: Record<string, ReactNode>
-  /** rekap NYATA (ledger pekan ini) — dipakai kepala sheet & caption slide */
+  /** rekap NYATA (ledger pekan ini) - dipakai kepala sheet & caption slide */
   recap: WeeklyRecap
   shareOpen: boolean
   onToggleShare: () => void
 }) {
   /* rentang pekan & jumlah transaksi TURUNAN dari ledger + tanggal perangkat
-     (audit Temporal Desync) — bukan literal maupun konstanta demo */
+     (audit Temporal Desync) - bukan literal maupun konstanta demo */
   const periodLabel = recap.periodLabel
   const closeRef = useRef<HTMLButtonElement>(null)
   const bodyRef = useRef<HTMLDivElement>(null)
@@ -948,7 +948,7 @@ function WeekRecapSheet({
     bodyRef.current?.scrollTo({ top: 0 })
   }, [open, slide])
 
-  /* transform sheet ditulis inline hanya saat drag/fling — kalau tidak,
+  /* transform sheet ditulis inline hanya saat drag/fling - kalau tidak,
      biarkan class transition yang mengatur (buka & tutup normal) */
   const sheetStyle: CSSProperties = flinging
     ? { transform: 'translateY(100%)', transition: 'transform 240ms cubic-bezier(0.4,0,1,1)' }
@@ -962,7 +962,7 @@ function WeekRecapSheet({
       inert={!open}
       aria-hidden={!open}
     >
-      {/* backdrop — ikut meredup saat sheet ditarik ke bawah */}
+      {/* backdrop - ikut meredup saat sheet ditarik ke bawah */}
       <button
         type="button"
         aria-label="Tutup rekap mingguan"
@@ -978,7 +978,7 @@ function WeekRecapSheet({
       {/* sheet: bottom sheet di mobile, MODAL TENGAH di desktop ────────────────
           Audit "Weekly Recap Layout": panel ini dulu menjuntai di kanan (440px)
           dan terasa sesak/timpang dari grid Dashboard. Sekarang ia modal yang
-          berpusat di kolom tengah dengan lebar lega — tetap satu bahasa visual
+          berpusat di kolom tengah dengan lebar lega - tetap satu bahasa visual
           "modal penuh", tapi seimbang dengan konten di belakangnya. */}
       <div
         role="dialog"
@@ -992,7 +992,7 @@ function WeekRecapSheet({
             : 'translate-y-full opacity-0 lg:translate-y-3 lg:scale-[0.98]',
         )}
       >
-        {/* zona drag (mobile): handle saja — tanpa teks petunjuk */}
+        {/* zona drag (mobile): handle saja - tanpa teks petunjuk */}
         <div
           {...handlers}
           style={{ touchAction: 'none' }}
@@ -1000,7 +1000,7 @@ function WeekRecapSheet({
         >
           <div className="mx-auto h-1.5 w-10 rounded-full bg-ink/15" aria-hidden />
         </div>
-        {/* handle statis di desktop (modal tengah — tanpa swipe) */}
+        {/* handle statis di desktop (modal tengah - tanpa swipe) */}
         <div
           className="mx-auto mt-3 hidden h-1.5 w-10 shrink-0 rounded-full bg-ink/15 lg:block"
           aria-hidden
@@ -1012,7 +1012,7 @@ function WeekRecapSheet({
             <h2 className="text-2xl font-medium leading-tight tracking-tight text-forest">
               Rekap Mingguan
             </h2>
-            {/* meta sebagai chip — bukan tiga baris teks bertingkat */}
+            {/* meta sebagai chip - bukan tiga baris teks bertingkat */}
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-cream px-2.5 py-1 text-[12px] font-medium text-forest-muted ring-1 ring-soil/12">
                 <Calendar className="size-3.5 text-forest-muted" strokeWidth={2.2} />
@@ -1026,7 +1026,7 @@ function WeekRecapSheet({
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {/* Tombol Share dulu yatim (ikon tanpa handler). Sekarang ia membuka
-                panel bagikan: tautan `/share/<id>` + Web Share API/clipboard —
+                panel bagikan: tautan `/share/<id>` + Web Share API/clipboard -
                 PRD 6614–6615 minta tombol ini ada di dalam rekap. */}
             <button
               type="button"
@@ -1055,7 +1055,7 @@ function WeekRecapSheet({
           </div>
         </div>
 
-        {/* panel bagikan — DI LUAR area scroll: user bisa membuka rekap di slide
+        {/* panel bagikan - DI LUAR area scroll: user bisa membuka rekap di slide
             mana pun, lalu langsung membagikan kartunya. Isinya sengaja tidak
             menggambar ulang kartu; pratinjau sebenarnya ada di `/share/<id>`. */}
         {shareOpen && SHARE_CARD !== 'unknown' && (
@@ -1067,7 +1067,7 @@ function WeekRecapSheet({
           </div>
         )}
 
-        {/* tab slide — segmented control di dalam track sage. 2 kolom di HP,
+        {/* tab slide - segmented control di dalam track sage. 2 kolom di HP,
             4 sebaris di ≥sm: SELALU muat, jadi tidak ada chip/stroke yang
             terpotong (dulu barisnya scroll horizontal dan ring-nya kepotong). */}
         <div
@@ -1101,7 +1101,7 @@ function WeekRecapSheet({
           })}
         </div>
 
-        {/* progress slide — di alur normal (bukan absolute) supaya tidak menimpa tab;
+        {/* progress slide - di alur normal (bukan absolute) supaya tidak menimpa tab;
             segmen slide aktif lebih panjang sebagai penanda posisi */}
         <div className="mt-2.5 flex shrink-0 gap-1" aria-hidden>
           {SLIDES.map((s, i) => (
@@ -1116,7 +1116,7 @@ function WeekRecapSheet({
           ))}
         </div>
 
-        {/* body — hanya area ini yang scroll, header/tab/footer tetap diam */}
+        {/* body - hanya area ini yang scroll, header/tab/footer tetap diam */}
         <div
           ref={bodyRef}
           data-lenis-prevent
@@ -1130,7 +1130,7 @@ function WeekRecapSheet({
             )}
           >
             {recap.empty ? (
-              /* EMPTY STATE — pekan tanpa catatan: slide TIDAK menggambar Rp 0 /
+              /* EMPTY STATE - pekan tanpa catatan: slide TIDAK menggambar Rp 0 /
                  donut kosong (itu terbaca seperti grafik rusak). Satu panel jujur
                  + satu tindakan. */
               <div data-catetind-empty className="flex flex-col items-center rounded-[1.75rem] border-2 border-dashed border-forest/15 bg-cream px-6 py-10 text-center">
@@ -1141,7 +1141,7 @@ function WeekRecapSheet({
               </div>
             ) : (
               <>
-                {/* judul slide — menggantikan label panjang di chip tab */}
+                {/* judul slide - menggantikan label panjang di chip tab */}
                 <header className="mb-4">
                   <h3 className="text-lg font-medium tracking-tight text-forest">{current.title}</h3>
                 </header>
@@ -1152,7 +1152,7 @@ function WeekRecapSheet({
           </div>
         </div>
 
-        {/* footer — bukan sticky, tidak pakai backdrop-blur */}
+        {/* footer - bukan sticky, tidak pakai backdrop-blur */}
         <div className="mt-3 flex shrink-0 items-center gap-3 border-t border-soil/12 pt-3 pb-[env(safe-area-inset-bottom)]">
           <button
             type="button"

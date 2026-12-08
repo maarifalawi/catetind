@@ -7,16 +7,16 @@ import { VISUAL_CAPTION, type InstallVisualKey } from '@/lib/data/install'
    Share menyelesaikan lebih banyak kebingungan daripada tiga paragraf.
 
    Aturan gambar (sama dengan ios-install-arrow.tsx):
-   • SVG inline, `aria-hidden` — maknanya dibawa caption teks yang bisa dibaca
+   • SVG inline, `aria-hidden` - maknanya dibawa caption teks yang bisa dibaca
      screen reader & ikut ukuran font user (bukan teks di dalam SVG).
    • Warna HANYA dari palet: `currentColor` mewarisi warna teks figura
      (`text-forest`), sorotan memakai kelas token (`text-mint`). Nol hex/rgb.
-   • Bentuk geometris abstrak — TIDAK menyalin ikon/logo browser & OS berlisensi.
+   • Bentuk geometris abstrak - TIDAK menyalin ikon/logo browser & OS berlisensi.
    • Kanvas tetap 0 0 320 88 + `w-full` supaya skalanya sama di 375 px maupun
      desktop, dan tidak pernah memaksa horizontal scroll.
    ─────────────────────────────────────────────────────────────────────────── */
 
-/** baris teks palsu — menggambarkan label tanpa merender huruf (nol dependency font) */
+/** baris teks palsu - menggambarkan label tanpa merender huruf (nol dependency font) */
 function TextLine({
   x,
   y,
@@ -33,7 +33,7 @@ function TextLine({
   return <rect x={x} y={y} width={w} height={h} rx={h / 2} fill="currentColor" opacity={opacity} />
 }
 
-/** tombol ikon netral (belum disorot) — kotak kecil di toolbar/menu */
+/** tombol ikon netral (belum disorot) - kotak kecil di toolbar/menu */
 function MutedIconBox({ x, y, w = 13, h = 12 }: { x: number; y: number; w?: number; h?: number }) {
   return <rect x={x} y={y} width={w} height={h} rx={3} fill="currentColor" opacity={0.22} />
 }
@@ -74,7 +74,7 @@ function InstallGlyph({ x, y }: { x: number; y: number }) {
   )
 }
 
-/** kelima diagram langkah — dipetakan lewat kunci dari data, bukan if-bertingkat */
+/** kelima diagram langkah - dipetakan lewat kunci dari data, bukan if-bertingkat */
 const DIAGRAMS: Record<InstallVisualKey, () => ReactNode> = {
   'ios-share-button': IosShareButtonDiagram,
   'ios-add-to-home': IosAddToHomeDiagram,
@@ -84,7 +84,7 @@ const DIAGRAMS: Record<InstallVisualKey, () => ReactNode> = {
 }
 
 /**
- * InstallStepVisual — satu diagram untuk satu langkah panduan.
+ * InstallStepVisual - satu diagram untuk satu langkah panduan.
  *
  * `visual` datang dari `lib/data/install.ts`, jadi menambah/menghapus langkah
  * bergambar cukup diubah di data; langkah tanpa visual jujur tidak punya blok
@@ -162,7 +162,7 @@ function IosAddToHomeDiagram() {
         strokeOpacity={0.18}
         strokeWidth={1.5}
       />
-      {/* tombol 'Tambah' di pojok kanan atas — digambar sebagai pill + tanda plus */}
+      {/* tombol 'Tambah' di pojok kanan atas - digambar sebagai pill + tanda plus */}
       <g className="text-forest">
         <rect x={204} y={8} width={62} height={18} rx={9} fill="currentColor" opacity={0.14} />
         <g
@@ -263,7 +263,7 @@ function AndroidInstallItemDiagram() {
         strokeOpacity={0.18}
         strokeWidth={1.5}
       />
-      {/* item netral di atas & bawah — konteks menu, bukan target */}
+      {/* item netral di atas & bawah - konteks menu, bukan target */}
       <rect x={136} y={11} width={164} height={20} rx={8} fill="currentColor" opacity={0.05} />
       <MutedIconBox x={146} y={15} />
       <TextLine x={166} y={16} w={88} opacity={0.26} />
@@ -284,7 +284,7 @@ function AndroidInstallItemDiagram() {
 }
 
 /* ── Diagram 5 · Desktop: ikon install di ujung kanan address bar ───────────
-   Di desktop, ikon ini sering terlewat karena kecil dan nyempil di kanan —
+   Di desktop, ikon ini sering terlewat karena kecil dan nyempil di kanan -
    jadi posisinya digambar apa adanya, bukan diidealkan. */
 function DesktopAddressBarDiagram() {
   return (

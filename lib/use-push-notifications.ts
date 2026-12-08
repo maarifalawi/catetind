@@ -7,7 +7,7 @@ const VAPID_PUBLIC = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''
 /** batas tunggu service worker siap (ms).
  *
  *  KENAPA ADA BATAS: `navigator.serviceWorker.ready` TIDAK PERNAH resolve kalau
- *  tidak ada service worker terdaftar (bukan reject — promise-nya menggantung).
+ *  tidak ada service worker terdaftar (bukan reject - promise-nya menggantung).
  *  Dulu itulah yang membuat tombol "Aktifkan Notifikasi" berputar selamanya di
  *  `pnpm dev` tanpa pesan apa pun. Dengan batas ini, semua jalur gagal berakhir
  *  dengan pesan yang bisa dibaca user. */
@@ -45,11 +45,11 @@ export type PushActionResult = 'ok' | 'no-session' | 'failed'
 /**
  * Hasil aktivasi push. Dibedakan supaya layar Pengaturan bisa menjelaskan
  * APA yang gagal, bukan hanya berhenti berputar:
- *   · `unsupported`   — browser ini tidak punya Web Push;
- *   · `denied`        — izin notifikasi ditolak user/browser;
- *   · `no-worker`     — service worker tidak siap (mis. dev tanpa SW, HTTPS salah);
- *   · `no-session`    — endpoint menolak (401): belum masuk akun;
- *   · `failed`        — subscribe/izin gagal karena sebab lain (mis. VAPID kosong).
+ *   · `unsupported`   - browser ini tidak punya Web Push;
+ *   · `denied`        - izin notifikasi ditolak user/browser;
+ *   · `no-worker`     - service worker tidak siap (mis. dev tanpa SW, HTTPS salah);
+ *   · `no-session`    - endpoint menolak (401): belum masuk akun;
+ *   · `failed`        - subscribe/izin gagal karena sebab lain (mis. VAPID kosong).
  */
 export type PushActivateResult =
   | 'ok'
@@ -60,19 +60,19 @@ export type PushActivateResult =
   | 'failed'
 
 /**
- * Hook Web Push — permission, subscribe/unsubscribe, test lokal & remote.
+ * Hook Web Push - permission, subscribe/unsubscribe, test lokal & remote.
  * iOS: butuh install ke Home Screen dulu (audit PRD evidence #18).
  *
  * Sejak paket 39, `POST /api/push/subscribe` & `/api/push/send` MENOLAK request
  * tanpa sesi (401) karena subscription kini disimpan per user. Hook ini
- * meneruskan fakta itu apa adanya (`'no-session'`) — dulu respons gagal pun
+ * meneruskan fakta itu apa adanya (`'no-session'`) - dulu respons gagal pun
  * dianggap sukses karena endpoint-nya tidak memeriksa apa pun.
  *
  * DEV (perbaikan "tombol Aktifkan Notifikasi berputar terus"): semua akses
  * `navigator.serviceWorker.ready` dibatasi waktu (`withTimeout`). Dulu, saat
  * `pnpm dev` tidak punya service worker terdaftar, promise itu menggantung
  * selamanya sehingga spinner tidak pernah berhenti. Sekarang `sw-push-dev.js`
- * didaftarkan di dev, dan kalau tetap tidak ada SW, hasilnya `'no-worker'` —
+ * didaftarkan di dev, dan kalau tetap tidak ada SW, hasilnya `'no-worker'` -
  * user melihat kalimat penjelas, bukan spinner abadi.
  */
 export function usePushNotifications() {
@@ -120,7 +120,7 @@ export function usePushNotifications() {
     )
   }, [])
 
-  /** minta izin + subscribe push server — hasilnya dibaca layar Pengaturan */
+  /** minta izin + subscribe push server - hasilnya dibaca layar Pengaturan */
   const activate = useCallback(async (): Promise<PushActivateResult> => {
     if (support !== 'supported') return 'unsupported'
     try {
@@ -174,7 +174,7 @@ export function usePushNotifications() {
     setSubscribed(false)
   }, [readyRegistration])
 
-  /** test lokal — muncul langsung, tapi butuh tab app terbuka */
+  /** test lokal - muncul langsung, tapi butuh tab app terbuka */
   const testLocal = useCallback(() => {
     if (Notification.permission !== 'granted') return
     new Notification('CatetInd 🧩', {
@@ -183,7 +183,7 @@ export function usePushNotifications() {
     })
   }, [])
 
-  /** test remote — dikirim server, muncul walau tab app ditutup */
+  /** test remote - dikirim server, muncul walau tab app ditutup */
   const testRemote = useCallback(async (): Promise<PushActionResult> => {
     try {
       const res = await fetch('/api/push/send', {

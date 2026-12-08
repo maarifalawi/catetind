@@ -24,7 +24,7 @@ export function daysUntil(iso: string | null | undefined, now: number): number |
 }
 
 /**
- * Nama paket siap tampil. `null` = akun belum punya langganan — disebut
+ * Nama paket siap tampil. `null` = akun belum punya langganan - disebut
  * "Tanpa paket", BUKAN "Gratis": sistem ini tidak memiliki paket gratis, dan
  * menyebutnya gratis membuat seolah-olah ada tier yang tidak pernah ada.
  */
@@ -33,7 +33,7 @@ export function planLabelOf(planId: string | null | undefined): string {
 }
 
 /**
- * SISA KUOTA AI SEBUAH AKUN, DALAM PERSEN — dipakai kolom "Sisa AI" di Direktori
+ * SISA KUOTA AI SEBUAH AKUN, DALAM PERSEN - dipakai kolom "Sisa AI" di Direktori
  * User.
  *
  * Tiga keadaan yang sengaja dibedakan, karena menampilkan angka untuk ketiganya
@@ -52,7 +52,7 @@ export function planLabelOf(planId: string | null | undefined): string {
  *
  * Batas yang perlu diingat admin: `ai_usage` disimpan per bulan, sedangkan kuota
  * dasar berlaku sekali untuk seluruh masa paket. Untuk paket lifetime, angka ini
- * adalah pemakaian BULAN BERJALAN terhadap kuota dasar — bukan total seumur
+ * adalah pemakaian BULAN BERJALAN terhadap kuota dasar - bukan total seumur
  * paket. Label kolomnya menyebut hal ini, bukan menyembunyikannya.
  */
 export type AdminAiQuota =
@@ -116,7 +116,7 @@ export function matchesUserQuery(user: AdminUserRow, query: string): boolean {
   )
 }
 
-/** kelompok status pembayaran — satu aturan untuk filter, ringkasan & CSV */
+/** kelompok status pembayaran - satu aturan untuk filter, ringkasan & CSV */
 export function paymentStatusGroup(status: string | null | undefined): AdminPaymentStatusGroup {
   const value = (status ?? '').toLowerCase()
   if (value === 'settlement' || value === 'capture') return 'paid'
@@ -134,7 +134,7 @@ export function matchesPaymentFilter(
   return filter === 'all' ? true : paymentStatusGroup(payment.status) === filter
 }
 
-/** jumlah tiap chip filter — dipakai lencana angka di layar */
+/** jumlah tiap chip filter - dipakai lencana angka di layar */
 export function countByFilter(
   users: readonly AdminUserRow[],
   now = Date.now(),

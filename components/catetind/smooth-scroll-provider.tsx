@@ -17,7 +17,7 @@ function isPageScrollLocked() {
 }
 
 /**
- * Smooth scroll global (Lenis) — dipasang sekali di root layout, jadi berlaku
+ * Smooth scroll global (Lenis) - dipasang sekali di root layout, jadi berlaku
  * di SEMUA halaman (dashboard, wallet, budget, settings, dst.), bukan hanya
  * dashboard.
  *
@@ -26,17 +26,17 @@ function isPageScrollLocked() {
  *   di baliknya, sehingga `position: sticky`, `window.scrollY`, dan anchor
  *   link tetap berfungsi normal.
  * - Area yang punya scroll sendiri (sidebar, area pesan AI Coach, drawer,
- *   modal rekap) tidak dirampas — lihat `data-lenis-prevent` di tiap panel
+ *   modal rekap) tidak dirampas - lihat `data-lenis-prevent` di tiap panel
  *   plus `allowNestedScroll` sebagai jaring pengaman.
  * - `prefers-reduced-motion` dihormati otomatis oleh Lenis (smoothing mati,
  *   scroll kembali 1:1 dengan input device).
  * - Saat overlay (bottom sheet / modal / panel) terbuka, Lenis DI-PAUSE dan
- *   sisa inersianya dimatikan — lihat blok MutationObserver di dalam effect;
+ *   sisa inersianya dimatikan - lihat blok MutationObserver di dalam effect;
  *   ini yang mencegah frame drop selama animasi buka/tutup popup.
  */
 export function SmoothScrollProvider() {
   const lenisRef = useRef<Lenis | null>(null)
-  /** status lock terakhir. Dibaca `virtualScroll` pada tiap event wheel —
+  /** status lock terakhir. Dibaca `virtualScroll` pada tiap event wheel -
    *  sengaja disimpan di ref supaya kita tidak perlu memanggil
    *  `getComputedStyle` (yang memaksa style recalc) di tengah interaksi user. */
   const lockedRef = useRef(false)
@@ -47,7 +47,7 @@ export function SmoothScrollProvider() {
        Di perangkat sentuh gulirnya sudah 1:1 native, jadi membiarkan instance
        Lenis hidup hanya menambah satu loop `requestAnimationFrame` +
        MutationObserver yang berjalan terus-menerus. Di `hover: none & pointer:
-       coarse` (praktis semua HP) kita SAMA SEKALI tidak memasang Lenis — satu
+       coarse` (praktis semua HP) kita SAMA SEKALI tidak memasang Lenis - satu
        sumber beban hilang, dan gulir kembali 100% native. */
     if (
       typeof window !== 'undefined' &&
@@ -77,19 +77,19 @@ export function SmoothScrollProvider() {
     lockedRef.current = isPageScrollLocked()
 
     /* Semua overlay di app ini mengunci scroll dengan mengubah `document.body`
-       — baik lewat hook kita (use-body-scroll-lock.ts) maupun lewat Vaul /
+       - baik lewat hook kita (use-body-scroll-lock.ts) maupun lewat Vaul /
        react-remove-scroll yang menandai body dengan `data-scroll-locked`.
        Perubahan itu kita ikuti, lalu Lenis DI-PAUSE selama terkunci:
 
        - `stop()` memanggil `animate.stop()`, jadi sisa inersia dari scroll
          sebelum popup dibuka langsung mati. Tanpa ini Lenis masih menulis
-         posisi scroll tiap frame di balik layar selama animasi buka panel —
+         posisi scroll tiap frame di balik layar selama animasi buka panel -
          bersamaan dengan animasi overlay itu sendiri, inilah yang membuat
          frame drop terasa sebagai "patah-patah".
        - permintaan scroll baru juga tidak menumpuk untuk "melompat" begitu
          overlay ditutup (alasan yang sama seperti guard di `virtualScroll`).
 
-       MutationObserver dipilih — bukan pemanggilan langsung dari hook — supaya
+       MutationObserver dipilih - bukan pemanggilan langsung dari hook - supaya
        SEMUA jalur lock ikut terjaga, termasuk Vaul yang mengunci body sendiri
        tanpa melewati hook kita. */
     const syncLockState = () => {

@@ -13,35 +13,35 @@ import { useNudgeState } from '@/hooks/use-nudge-state'
 
 /* ── Slot Nudge Kontekstual (Habit Loop, PRD Domain 3A) ───────────────────────
    Satu slot KECIL yang sifatnya conditional: tempat AI ngobrol singkat dengan
-   user. Sifatnya bukan banner promosi — ia cuma muncul kalau memang ada yang
+   user. Sifatnya bukan banner promosi - ia cuma muncul kalau memang ada yang
    perlu diingatkan, dan boleh ditutup untuk hari itu.
 
-   Pembagian peran (supaya tidak ada CTA dobel — pelajaran dari audit #1):
+   Pembagian peran (supaya tidak ada CTA dobel - pelajaran dari audit #1):
    · WeeklyRecapBanner  → rekap akhir pekan (Jumat–Minggu)
    · HomeBanners        → renewal, kuota AI, sinking fund nudge
-   · DailyNudge (ini)   → "hari ini belum ada catatan" — satu-satunya nudge yang
+   · DailyNudge (ini)   → "hari ini belum ada catatan" - satu-satunya nudge yang
      menyentuh kebiasaan harian, CTA-nya membuka modal input yang SAMA dengan
      tombol utama di sidebar (Single Entry Point).
 
-   PAKET 58 — PICUNYA KINI NYATA (temuan AKAR A): dulu baris `HAS_RECORD_TODAY =
+   PAKET 58 - PICUNYA KINI NYATA (temuan AKAR A): dulu baris `HAS_RECORD_TODAY =
    false` adalah konstanta, jadi "hari ini belum ada catatan" diucapkan bahkan
    ketika user baru saja mencatat. Sekarang fakta itu dibaca dari SATU store
    uang (`recordedTransactions()`), dan tanggalnya dari store nudge
-   (`lib/nudge-store.ts`, yang memakai `todayISO()` lokal perangkat — bukan UTC).
-   PAKET 64 — gerbang tanggal & penanda "sudah ditutup hari ini" ikut store itu,
+   (`lib/nudge-store.ts`, yang memakai `todayISO()` lokal perangkat - bukan UTC).
+   PAKET 64 - gerbang tanggal & penanda "sudah ditutup hari ini" ikut store itu,
    sehingga tidak ada lagi `useEffect` "hydrate dulu baru render" yang membuat
    nudge sempat berkedip muncul-hilang saat halaman dimuat. Nada nudge ini tetap
    benar-benar berhenti begitu ada catatan hari ini. Akun yang sudah dikosongkan
    ("Hapus Akun") tidak dinudge: tidak ada apa pun untuk dicatat di akun kosong. */
 
-/** paksa tampil untuk kebutuhan review desain — perilaku produksi (default):
+/** paksa tampil untuk kebutuhan review desain - perilaku produksi (default):
  *  nudge hanya muncul sore hari & hanya kalau hari ini belum dicatat.
  *  Saklarnya ikut `NEXT_PUBLIC_DEMO` (paket 42). */
 const DEMO_FORCE_SHOW = DEMO_MODE
 
 
 /** jam perangkat dibaca lewat `useSyncExternalStore`: server memakai `null`,
- *  client mengisi angka SAAT hidrasi (bukan sesudah cat pertama) — jadi nudge
+ *  client mengisi angka SAAT hidrasi (bukan sesudah cat pertama) - jadi nudge
  *  sore hari tidak "pop-in". Subscribe-nya no-op karena satu render = satu jam. */
 const subscribeHour = () => () => {}
 const readHour = (): number | null => (typeof window === 'undefined' ? null : new Date().getHours())
@@ -50,13 +50,13 @@ const seedHour = (): number | null => null
 export function DailyNudge() {
   const [addOpen, setAddOpen] = useState(false)
   const hour = useSyncExternalStore(subscribeHour, readHour, seedHour)
-  /* tanggal + penanda "sudah ditutup hari ini" dari SATU store nudge — persisten
+  /* tanggal + penanda "sudah ditutup hari ini" dari SATU store nudge - persisten
      lintas reload tanpa hydration mismatch (lihat `lib/nudge-store.ts`). */
   const nudges = useNudgeState()
   const today = nudges.today
   const snapshot = useMoneyStore()
 
-  /* apakah sudah ada catatan bertanggal HARI INI di ledger? — fakta dari store,
+  /* apakah sudah ada catatan bertanggal HARI INI di ledger? - fakta dari store,
      bukan konstanta. `recordedTransactions()` sudah membuang tombstone. */
   const hasRecordToday = useMemo(
     () => recordedTransactions(snapshot).some((tx) => tx.date === today),
@@ -77,7 +77,7 @@ export function DailyNudge() {
   })
   if (!show) return null
 
-  /* ditutup untuk HARI INI saja (per hari kalender) — penandanya di store nudge */
+  /* ditutup untuk HARI INI saja (per hari kalender) - penandanya di store nudge */
   const dismiss = () => dismissNudge('daily-nudge', today)
 
   return (
@@ -118,7 +118,7 @@ export function DailyNudge() {
         </button>
       </section>
 
-      {/* modal input yang sama dengan tombol utama di sidebar — Single Entry Point */}
+      {/* modal input yang sama dengan tombol utama di sidebar - Single Entry Point */}
       <TransactionWebModal open={addOpen} onOpenChange={setAddOpen} />
     </>
   )

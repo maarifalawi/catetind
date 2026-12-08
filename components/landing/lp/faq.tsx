@@ -21,7 +21,7 @@ import { LandingReveal } from './reveal'
    Label Inggris + isi template Makro dari live TIDAK dipakai.
 
    Desktop memakai rail tombol filter (aria-pressed + aria-controls). Di bawah
-   1200 rail diganti dropdown kustom (`role="listbox"`) — bukan <select> polos,
+   1200 rail diganti dropdown kustom (`role="listbox"`) - bukan <select> polos,
    supaya tampilan tetap dekat export. Keduanya mengubah daftar accordion yang
    SAMA (satu instance, tidak diduplikasi per breakpoint → tidak ada id ganda).
 
@@ -39,7 +39,7 @@ export function LandingFaqLp() {
 
   const selectCategory = (id: LpFaqCategoryId) => {
     setCategory(id)
-    /* item pertama kategori aktif terbuka default — tidak pernah tab kosong */
+    /* item pertama kategori aktif terbuka default - tidak pernah tab kosong */
     setOpenId(firstItemId(id))
   }
 
@@ -74,7 +74,7 @@ export function LandingFaqLp() {
         </div>
 
         <div className="grid grid-cols-1 items-start gap-4 landing:grid-cols-[288px_minmax(0,1fr)] landing:gap-6">
-          {/* rail kategori — desktop ≥1200 */}
+          {/* rail kategori - desktop ≥1200 */}
           <div
             role="group"
             aria-label={LP_FAQ.categoryRailLabel}
@@ -104,7 +104,7 @@ export function LandingFaqLp() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-4">
-            {/* dropdown kategori — tablet & mobile <1200 */}
+            {/* dropdown kategori - tablet & mobile <1200 */}
             <CategoryDropdown value={category} onChange={selectCategory} />
 
             {/* SATU daftar accordion untuk kedua pola kategori */}
@@ -337,7 +337,7 @@ function FaqRow({
           yang hilang saat tertutup; tinggi 0 (grid `0fr`) + aria-hidden
           menyembunyikannya. Animasi tinggi memakai trik grid `0fr → 1fr`
           (app/globals.css → `.landing-faq-panel`) sehingga TIDAK perlu
-          framer-motion — pustaka itu dulu menyeret ±224 KB ke bundel landing. */}
+          framer-motion - pustaka itu dulu menyeret ±224 KB ke bundel landing. */}
       <div
         id={panelId}
         role="region"

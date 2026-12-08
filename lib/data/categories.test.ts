@@ -17,7 +17,7 @@ import {
 /* ── Test sistem kategori 3 layer (paket 69) ───────────────────────────────────
    Yang dijaga di sini adalah janji UX-nya, bukan "ada berapa kategori":
 
-     1. katalognya memang 9 grup & setiap subkategori punya nama unik — kalau ada
+     1. katalognya memang 9 grup & setiap subkategori punya nama unik - kalau ada
         nama kembar, nilai yang tersimpan di baris transaksi jadi ambigu;
      2. Quick Pick SELALU berisi 6 item (grid 3×2 tidak pernah bolong) dan
         menghormati urutan "terakhir dipakai dulu";

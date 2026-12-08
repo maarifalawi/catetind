@@ -1,4 +1,4 @@
-# Laporan Paket 98 — Corak Batik Khas Indonesia pada Kartu Harga
+# Laporan Paket 98 - Corak Batik Khas Indonesia pada Kartu Harga
 
 > **Tanggal:** 19 Okt 2026
 > **Pemicu:** “pas pemilihan harga kan itu jadi batik gitu ya, ada coraknya. itu di improve lagi. biar bener bener sama kaya batik khas indonesia.”
@@ -8,10 +8,10 @@
 
 `BatikBackdrop` hanya menggambar dua pola:
 
-1. **“Kawung”** berupa lima lingkaran saling beririsan — di mata user ini terbaca sebagai cincin/gelembung, bukan kawung.
-2. **“Mega mendung”** berupa tiga kurva sinus — terbaca sebagai gelombang laut, bukan awan Cirebon.
+1. **“Kawung”** berupa lima lingkaran saling beririsan - di mata user ini terbaca sebagai cincin/gelembung, bukan kawung.
+2. **“Mega mendung”** berupa tiga kurva sinus - terbaca sebagai gelombang laut, bukan awan Cirebon.
 3. Keduanya memakai satu mask radial raksasa (135% × 115%), sehingga pola menyebar hampir ke seluruh kartu dan bersaing dengan nominal.
-4. Tidak ada isen-isen, cecek, mlinjon, garis rangkap, atau aksen emas — unsur yang membuat batik terasa dicap tangan, bukan pola vektor.
+4. Tidak ada isen-isen, cecek, mlinjon, garis rangkap, atau aksen emas - unsur yang membuat batik terasa dicap tangan, bukan pola vektor.
 
 ## Motif pengganti
 
@@ -22,7 +22,7 @@
 | **Parang** | Solo/Yogyakarta | pita **lidah parang** berbentuk S berisi, dua garis tepi kain sejajar, dan **mlinjon** (belah ketupat) di ruang antar-bilah; pola diputar 45° supaya jalannya diagonal seperti parang asli | kiri bawah |
 | **Truntum** | Solo | bunga bintang empat kelopak runcing, inti emas, taburan isen-isen delapan titik (4 diagonal + 4 mata angin); tersebar selang-seling | kanan atas |
 
-Aksen emas memakai token **`daisy`** (`--color-brand`), bukan hex lepas, dan hanya untuk mlinjon + inti truntum — secukupnya seperti batik pesisir, tanpa mengubah palet kartu.
+Aksen emas memakai token **`daisy`** (`--color-brand`), bukan hex lepas, dan hanya untuk mlinjon + inti truntum - secukupnya seperti batik pesisir, tanpa mengubah palet kartu.
 
 ## Aturan tata letak
 

@@ -53,13 +53,13 @@ export function NotificationsSettingsPanel() {
 /* ── Panel: Kustomisasi Kategori (Domain 2A.3 · paket 62) ─────────────────────
    Dua bagian, sesuai aturan kategorisasi CatetInd:
 
-     1. BAWAAN — tidak bisa dihapus, hanya BISA DISEMBUNYIKAN dari daftar
+     1. BAWAAN - tidak bisa dihapus, hanya BISA DISEMBUNYIKAN dari daftar
         pilihan. Alasannya sekarang DIJELASKAN di layar
         (`CATEGORY_PREFS_COPY.defaultExplain`): laporan & insight lintas bulan
         dibandingkan per kategori, jadi kategori bawaannya harus tetap ada di
-        data. Sebelum paket 62 alasannya cuma hidup di komentar kode ini — user
+        data. Sebelum paket 62 alasannya cuma hidup di komentar kode ini - user
         melihat toggle tanpa pernah tahu kenapa tombol hapusnya tidak ada.
-     2. CUSTOM — bebas dibuat, diedit (emoji + nama), dan dihapus. Sejak paket 62
+     2. CUSTOM - bebas dibuat, diedit (emoji + nama), dan dihapus. Sejak paket 62
         hapusnya lewat konfirmasi + Undo, sama seperti aksi merusak lain di app.
 
    Daftar & fungsi murni hapus/pulihkannya tinggal di lapis data
@@ -83,7 +83,7 @@ export function CategoriesSettingsPanel() {
   /**
    * Bukti hapus yang hak Undo-nya masih hidup: itemnya + posisinya di daftar,
    * supaya tombol Undo bisa mengembalikannya TEPAT di urutan semula. Disimpan di
-   * ref karena ia bukan bahan render — hanya tombol Undo di toast yang membacanya.
+   * ref karena ia bukan bahan render - hanya tombol Undo di toast yang membacanya.
    */
   const undoRef = useRef<RemovedCategory | null>(null)
   const undoTimer = useRef<number | null>(null)
@@ -103,7 +103,7 @@ export function CategoriesSettingsPanel() {
       if (parsed?.hidden) setHidden(parsed.hidden)
       if (parsed?.custom) setCustom(parsed.custom)
     } catch {
-      /* JSON rusak / storage diblokir — biarkan default yang tampil */
+      /* JSON rusak / storage diblokir - biarkan default yang tampil */
     }
   }, [])
 
@@ -112,7 +112,7 @@ export function CategoriesSettingsPanel() {
     try {
       localStorage.setItem(CATEGORY_PREFS_STORAGE_KEY, JSON.stringify(prefs))
     } catch {
-      /* abaikan — perubahan tetap berlaku untuk sesi ini */
+      /* abaikan - perubahan tetap berlaku untuk sesi ini */
     }
     /* ── SIMPAN KE AKUN (lintas perangkat) ───────────────────────────────────
        Kategori kustom & pilihan sembunyi itu DATA AKUN, bukan preferensi
@@ -187,7 +187,7 @@ export function CategoriesSettingsPanel() {
     const result = removeCategory({ hidden, custom }, pendingDelete.id)
     setPendingDelete(null)
     if (!result.removed) {
-      /* kategori bawaan / sudah tidak ada — tidak ada yang berubah */
+      /* kategori bawaan / sudah tidak ada - tidak ada yang berubah */
       toast(CATEGORY_PREFS_COPY.undoExpired)
       return
     }
@@ -348,7 +348,7 @@ export function CategoriesSettingsPanel() {
 
       </SettingsCard>
 
-      {/* konfirmasi hapus kategori kustom — dialog yang SAMA dengan aksi merusak
+      {/* konfirmasi hapus kategori kustom - dialog yang SAMA dengan aksi merusak
           lain di app (paket 62) */}
       <AnimatePresence>
         {pendingDelete && (
@@ -391,7 +391,7 @@ function CategoryForm({
     <div className="rounded-2xl bg-sage/50 p-4 ring-1 ring-forest/10">
       <p className="text-[13.5px] font-medium text-forest">{title}</p>
 
-      {/* emoji picker ringkas — cukup satu baris yang bisa di-wrap */}
+      {/* emoji picker ringkas - cukup satu baris yang bisa di-wrap */}
       <div
         role="radiogroup"
         aria-label={CATEGORY_PREFS_COPY.emojiLabel}
@@ -455,11 +455,11 @@ function CategoryForm({
 /* ── Panel: AI Preferences (Domain 4B) ─────────────────────────────────────────
    Dua switch perilaku AI saat mencatat + satu pilihan "kepribadian" Minca.
    Mode bicara ini bukan hiasan: ia yang menentukan nada balasan AI Coach dan
-   copy toast — jadi posisinya sengaja setara dengan switch fungsional lain.
+   copy toast - jadi posisinya sengaja setara dengan switch fungsional lain.
 
    PAKET 54: kunci & bentuk preferensinya pindah ke `lib/ai-prefs.ts` karena
    dua switch di atasnya dulu TIDAK DIBACA siapa pun (grep berhenti di berkas
-   ini) — kontrol yang tidak mengontrol apa pun. Sekarang switch
+   ini) - kontrol yang tidak mengontrol apa pun. Sekarang switch
    "Kategorisasi/Penamaan Otomatis" dibaca jalur AI capture
    (`hooks/use-transaction-capture.ts` → `withCapturePrefs()`), dan helper-nya
    menyebut batas itu apa adanya: catatan manual selalu memakai kategori pilihan
@@ -485,7 +485,7 @@ export function AiSettingsPanel() {
 
   /* hidrasi preferensi dari localStorage SETELAH mount supaya render server &
      client identik (pola yang sama dengan preferensi tema & notifikasi).
-     Pembacanya satu sumber dengan jalur AI capture — `readAiPrefs()`.
+     Pembacanya satu sumber dengan jalur AI capture - `readAiPrefs()`.
      Perubahan dari PERANGKAT LAIN masuk lewat event `ai` (`settings-sync` yang
      menulis nilai barunya ke perangkat ini setelah lolos cek `updatedAt`). */
   useEffect(() => {
@@ -507,7 +507,7 @@ export function AiSettingsPanel() {
     <SettingsPanel title="AI Preferences">
       {/* ── 1. BANTUAN SAAT MENCATAT ───────────────────────────────────────
           Dua saklar ini hidup di jalur AI capture (scan struk & input suara) dan
-          tidak pernah menyentuh catatan manual — kalimatnya tinggal di
+          tidak pernah menyentuh catatan manual - kalimatnya tinggal di
           `lib/ai-prefs.ts` (`AI_PREFS_COPY`), sehingga tidak ada lagi kontrol
           yang menjanjikan sesuatu yang tidak terjadi (paket 54). */}
       <SettingsCard title="Bantuan AI saat Mencatat">

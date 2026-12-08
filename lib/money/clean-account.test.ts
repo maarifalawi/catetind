@@ -11,7 +11,7 @@ import {
 
 /* ── Test AKUN BERSIH = NOL DOMPET (paket 65 · Tugas C) ──────────────────────
    Gejala yang ditutup: setelah semua dompet dihapus, halaman Dompet & Akun masih
-   menampilkan "Total Saldo Rp 3.600.000 · 8 dompet" — jumlah yang BUKAN seed
+   menampilkan "Total Saldo Rp 3.600.000 · 8 dompet" - jumlah yang BUKAN seed
    bawaan (3 dompet) sehingga jelas ada sumber pengisi lain.
 
    Akarnya: dompet contoh (`WALLET_SEED`) di-inject sebagai STATE AWAL + jadi
@@ -28,7 +28,7 @@ describe('akun bersih = nol dompet (Tugas C)', () => {
     expect(cashTotal(merged)).toBe(0)
   })
 
-  it('state server (render pertama) juga kosong — HTML server = render pertama client', () => {
+  it('state server (render pertama) juga kosong - HTML server = render pertama client', () => {
     const server = getServerMoneySnapshot()
     expect(server.wallets).toHaveLength(0)
     expect(cashTotal(server)).toBe(0)
@@ -43,7 +43,7 @@ describe('akun bersih = nol dompet (Tugas C)', () => {
     const after = getMoneySnapshot()
     expect(walletAccounts(after)).toHaveLength(0)
 
-    /* simulasi refresh: state yang tersimpan dibaca ulang — tombstone tetap
+    /* simulasi refresh: state yang tersimpan dibaca ulang - tombstone tetap
        dihormati, jadi tidak ada dompet yang "lahir lagi" */
     const reloaded = mergeMoneySnapshot(
       {

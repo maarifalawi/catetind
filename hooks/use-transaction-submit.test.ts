@@ -8,7 +8,7 @@ import type { DraftTransactionInput } from '@/lib/transaction-bus'
    sebagai catatan BARU (kalau tidak, catatan lama "lahir ulang" jadi baris
    kedua), sementara form TAMBAH `/calendar` memang membawa tanggal sendiri.
 
-   Fungsi murni dipakai apa adanya oleh hook-nya — bukan salinan aturannya. */
+   Fungsi murni dipakai apa adanya oleh hook-nya - bukan salinan aturannya. */
 
 /** draft khas form TAMBAH FAB/web: tanpa tanggal & tanpa dompet */
 const addDraft: DraftTransactionInput = { amount: 25_000, note: 'Kopi', type: 'expense' }
@@ -56,7 +56,7 @@ describe('shouldWriteDraft', () => {
     expect(shouldWriteDraft(editDraft, { backdated: false })).toBe(false)
   })
 
-  it('tanggal saja (tanpa dompet) bukan penanda draft edit — perilaku lama dipertahankan', () => {
+  it('tanggal saja (tanpa dompet) bukan penanda draft edit - perilaku lama dipertahankan', () => {
     /* penjaganya butuh KEDUANYA, jadi draft bertanggal tanpa dompet sudah boleh
        ditulis sejak dulu; `backdated` tetap dikirim halaman kalender karena ia
        memang mengisi dompetnya sendiri (dan itu harus tetap sah) */

@@ -46,7 +46,7 @@ describe('seedDemoDataOnce', () => {
 
     const money = getMoneySnapshot()
     expect(money.wallets.length).toBeGreaterThan(0)
-    /* baris ledger NYATA (dompet bergerak) — bukan mock yang tidak menyentuh saldo */
+    /* baris ledger NYATA (dompet bergerak) - bukan mock yang tidak menyentuh saldo */
     expect(money.rows.length).toBeGreaterThan(0)
     expect(cashTotal(money)).toBeGreaterThan(0)
 
@@ -74,7 +74,7 @@ describe('seedDemoDataOnce', () => {
   it('setelah penanda dicabut DAN state bersih, seed bisa jalan lagi', () => {
     seedDemoDataOnce()
     resetDemoSeedMarker()
-    /* state harus benar-benar bersih — lihat test berikutnya untuk alasannya */
+    /* state harus benar-benar bersih - lihat test berikutnya untuk alasannya */
     resetMoneyStore()
     expect(seedDemoDataOnce()).toBe(true)
   })
@@ -82,7 +82,7 @@ describe('seedDemoDataOnce', () => {
   /* ── PENANDA HILANG ≠ BOLEH MENUMPUK (perbaikan "transaksi berubah") ─────────
      Penanda demo hidup di localStorage. Begitu ia hilang (browser membersihkan
      data situs, mode privat, profil lain), versi lama menulis persona demo DI
-     ATAS baris yang sudah ada — angka user berubah tanpa ia mencatat apa pun.
+     ATAS baris yang sudah ada - angka user berubah tanpa ia mencatat apa pun.
      Sekarang seed menolak jalan selama store sudah berisi baris; pengguna yang
      memang ingin demo mereset perangkat dulu ("fresh start"). */
   it('penanda dicabut TIDAK cukup: seed menolak menumpuk di atas catatan yang ada', () => {
@@ -98,7 +98,7 @@ describe('seedDemoDataOnce', () => {
   })
 
   /* Jalur review desain yang EKSPLISIT (`NEXT_PUBLIC_DEMO_ALLOW_SESSION=1`)
-     tetap bisa memaksa persona ditulis di atas state yang ada — itulah gunanya
+     tetap bisa memaksa persona ditulis di atas state yang ada - itulah gunanya
      `force`. Tanpa `force`, perilaku defaultnya menolak (test di atas).
 
      CATATAN KENAPA TIDAK `rowsBefore * 2`: `force` menulis persona LAGI, tetapi
@@ -107,11 +107,11 @@ describe('seedDemoDataOnce', () => {
          digandakan), jadi baris setoran celengan hanya lahir sekali;
        · baris pengeluaran demo ditolak `postExpense` kalau saldo dompet sumber
          belum cukup. Di test, `resetMoneyStore()` memakai `WALLET_SEED` (saldo
-         GoPay 350rb), sedangkan cerita seed butuh ±610rb — jadi panggilan
+         GoPay 350rb), sedangkan cerita seed butuh ±610rb - jadi panggilan
          pertama bisa menulis lebih sedikit baris daripada panggilan kedua yang
          mewarisi sisa saldo + top-up. Jumlah eksaknya karena itu bergantung
          saldo & tanggal, bukan kontrak.
-     Yang MEMANG dijanjikan fungsi ini — dan yang diuji di sini — adalah: seed
+     Yang MEMANG dijanjikan fungsi ini - dan yang diuji di sini - adalah: seed
      kedua BENAR-BENAR menulis catatan baru di atas state lama, tanpa
      menggandakan entitas domain. */
   it('force (khusus review) tetap boleh menulis ulang di atas state yang ada', () => {
@@ -125,14 +125,14 @@ describe('seedDemoDataOnce', () => {
 
     const after = getMoneySnapshot()
     expect(after.rows.length).toBeGreaterThan(rowsBefore)
-    /* dompet & celengan yang sudah ada dipakai ulang — tidak ada kembaran */
+    /* dompet & celengan yang sudah ada dipakai ulang - tidak ada kembaran */
     expect(after.wallets.length).toBe(walletsBefore)
     expect(getFundsSnapshot().funds.length).toBe(fundsBefore)
   })
 
   /* Penanda demo sekarang menyimpan VERSI (`2`), bukan boolean. Perangkat yang
      masih memegang persona lama (atau belum pernah di-seed) akan melewati
-     "fresh start" — di browser itu = bersihkan state lokal + reload sekali; di
+     "fresh start" - di browser itu = bersihkan state lokal + reload sekali; di
      test/SSR (tanpa `window`) langsung ditulis. Yang dikunci di sini: setelah
      persona ada, seed ulang TIDAK jalan (idempoten lewat versi). */
   it('penanda versi: isDemoSeeded() true setelah seed, seed ulang tidak jalan', () => {
@@ -143,7 +143,7 @@ describe('seedDemoDataOnce', () => {
     expect(seedDemoDataOnce()).toBe(false)
   })
 
-  it('akun bersih: snapshot state awal (server) benar-benar kosong — seed tidak di-inject', () => {
+  it('akun bersih: snapshot state awal (server) benar-benar kosong - seed tidak di-inject', () => {
     /* state awal yang dibaca render pertama = snapshot server; TIDAK ada satu pun
        baris contoh di sana (produksi & demo sama-sama kosong sampai user/seed mengisi) */
     expect(getServerMoneySnapshot().wallets).toHaveLength(0)
@@ -159,9 +159,9 @@ describe('seedDemoDataOnce', () => {
    Mengunci ANGKA PERSIS persona demo supaya "cermin" di landing/dashboard tidak
    diam-diam bergeser saat seed diubah. Yang dibuktikan: saldo tiap dompet jatuh
    di angka cerita, total pemasukan/pengeluaran persis, dan celengan Bali ada di
-   25% (tahap "Tunas", bukan "Benih" — ambangnya memang ≥25%). */
+   25% (tahap "Tunas", bukan "Benih" - ambangnya memang ≥25%). */
 describe('cerita akun demo · anak 20-an, gaji 7,3jt', () => {
-  /* Mulai dari state KOSONG — persis kunjungan pertama browser di mode demo.
+  /* Mulai dari state KOSONG - persis kunjungan pertama browser di mode demo.
      `resetMoneyStore()` di beforeEach luar mengisi dompet KANON (bca/gopay/tunai);
      kalau dibiarkan, setoran celengan (ditulis berdasarkan NAMA dompet) mendarat
      di dompet kanon yang bernama sama dan angka per-dompet jadi salah. */
@@ -208,7 +208,7 @@ describe('cerita akun demo · anak 20-an, gaji 7,3jt', () => {
   })
 
   /* Kartu "Arus Uang" menggambar SATU TITIK PER HARI. Sebelum ini semua
-     pengeluaran menumpuk di 2–3 tanggal, jadi grafiknya tampak seperti paku —
+     pengeluaran menumpuk di 2–3 tanggal, jadi grafiknya tampak seperti paku -
      lonjakan, lalu nol sepanjang bulan. Yang dikunci di sini: tanggalnya
      BENAR-BENAR tersebar, puncak hariannya wajar, dan jam tiap baris tidak
      seragam (jam seragam = ciri paling telanjang data karangan). */
@@ -234,7 +234,7 @@ describe('cerita akun demo · anak 20-an, gaji 7,3jt', () => {
    Kartu "Arus Uang" menggambar SATU TITIK PER HARI di atas sumbu yang puncaknya
    ditentukan gaji (7,3jt di tanggal 1). Versi seed sebelumnya menumpuk tagihan
    besar (kos 1,8jt · listrik · transfer ortu) di tanggal 1–4, jadi kurvanya satu
-   puncak di ujung kiri lalu GARIS RATA sampai tanggal akhir — terbaca seperti
+   puncak di ujung kiri lalu GARIS RATA sampai tanggal akhir - terbaca seperti
    "pengeluaran berhenti", bukan "gelombang". Yang dikunci di sini: puncak
    tagihan tersebar sepanjang bulan yang SUDAH berjalan, puncak terakhirnya
    mendekati hari ini, dan setiap hari 1…hari ini benar-benar punya nilai.
@@ -269,7 +269,7 @@ describe('gelombang "arus uang" sampai hari ini (seed 4)', () => {
     const perDay = expensePerDay()
     const total = [...perDay.values()].reduce((sum, value) => sum + value, 0)
 
-    /* "puncak" = hari yang menelan ≥ 10% pengeluaran bulan (≈ setengah juta) —
+    /* "puncak" = hari yang menelan ≥ 10% pengeluaran bulan (≈ setengah juta) -
        ambang ini yang membuatnya KELIHATAN di kanvas 10jt, bukan sekadar
        "ada baris di tanggal itu" */
     const peaks = [...perDay.entries()]
@@ -300,7 +300,7 @@ describe('gelombang "arus uang" sampai hari ini (seed 4)', () => {
     const perDay = expensePerDay()
 
     /* penjepitan tanggal (1..hari ini) TIDAK boleh menggabungkan semua tagihan
-       besar di tanggal 1 — itulah kenapa anchor-nya rasio, bukan tanggal tetap */
+       besar di tanggal 1 - itulah kenapa anchor-nya rasio, bukan tanggal tetap */
     expect([...perDay.keys()].sort((a, b) => a - b)).toEqual([1, 2, 3])
     expect(perDay.get(1) ?? 0).toBeLessThan(2_000_000)
   })
@@ -309,7 +309,7 @@ describe('gelombang "arus uang" sampai hari ini (seed 4)', () => {
 /* ── VARIASI KARTU "TRANSAKSI TERAKHIR" (paket 96) ───────────────────────────
    Kartu Home menampilkan 7 hari kalender terakhir lalu memotongnya ke 5 baris
    (`homeRowsInLastDays()` → `capHomeRecentRows()`). Yang dikunci di sini: daftar
-   itu BUKAN lima baris pengeluaran — ada uang MASUK & pindah dana di dalamnya,
+   itu BUKAN lima baris pengeluaran - ada uang MASUK & pindah dana di dalamnya,
    dan baris paling atas memang bukan pengeluaran. Barisnya dibangun dengan
    pipeline yang SAMA dengan komponennya (`recordedTransactions()` →
    `homeMoneyRowFrom()`), jadi tidak ada rumus kedua yang bisa melenceng. */

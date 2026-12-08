@@ -1,5 +1,5 @@
-/* ── LANDING PAGE PUBLIK (/) — copy, seed, & logika MURNI ────────────────────
-   Halaman pemasaran di ROOT — SATU-SATUNYA halaman merek. Sama seperti
+/* ── LANDING PAGE PUBLIK (/) - copy, seed, & logika MURNI ────────────────────
+   Halaman pemasaran di ROOT - SATU-SATUNYA halaman merek. Sama seperti
    `lib/data/auth.ts` dan `pricing.ts`: file ini murni (TANPA React) supaya
    komponen section nol string user-facing. (`/welcome` yang dulu halaman depan
    editorial sudah dihapus dan 301 ke sini.)
@@ -8,8 +8,9 @@
      1. Landing lama sudah dihapus; `app/page.tsx` sekarang merender section baru
         di `components/landing/lp/*`.
      2. HARGA (`LANDING_TIERS`/`LP_PRICING`) HANYA DIBACA dari `PLANS` di
-        `lib/data/pricing.ts`: lifetime 1/2/3 rupiah (harga uji sementara,
-        sekali bayar, akses selamanya). Paket bulanan sudah tidak dijual.
+        `lib/data/pricing.ts`: lifetime Rp 79.000 / 99.000 / 199.000 (sekali
+        bayar, akses selamanya). Paket bulanan sudah tidak dijual dan saklar
+        "30 Hari" sudah dihapus dari halaman harga.
         Jangan menulis nominal di komponen.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -32,15 +33,15 @@ export { formatIDR }
 export const LANDING_PATH = '/'
 export const REGISTERED_PATH = '/registered'
 
-/** nama parameter paket di `/registered` — dibawa LeadSheet dari kartu harga */
+/** nama parameter paket di `/registered` - dibawa LeadSheet dari kartu harga */
 export const REGISTERED_PLAN_PARAM = 'plan'
 
 /*
- * HARGA LANDING — SATU SUMBER.
+ * HARGA LANDING - SATU SUMBER.
  *
  * `LANDING_TIERS[].id` memakai id yang SAMA dengan `PlanId` di
  * `lib/data/pricing.ts` ('catet-aja' | 'waras' | 'sultan'), dan harganya
- * DIBACA dari `PLANS[]` (lifetime — satu-satunya periode yang dijual). Tautan
+ * DIBACA dari `PLANS[]` (lifetime - satu-satunya periode yang dijual). Tautan
  * checkout selalu membawa `period=lifetime`, jadi tidak ada dua daftar harga.
  */
 
@@ -102,24 +103,24 @@ export type LandingSectionMarker =
    keduanya membaca konstanta ini, sehingga mustahil ada judul lama yang
    tertinggal di salah satu tempat.
 
-   `ogImage` WAJIB tepat 1200×630 px (`public/og-image.png`) — rasio yang
+   `ogImage` WAJIB tepat 1200×630 px (`public/og-image.png`) - rasio yang
    dipakai WhatsApp/X/Facebook untuk kartu pratinjau besar. Berkasnya
    DIGENERATE `scripts/landing/make-og-image.mjs` (kanvas Chromium, bukan
    gambar tangan), jadi kalau skrip itu diubah, jalankan ulang skripnya. */
 
-/** rentang harga kanon dalam teks — dipakai copy landing supaya angkanya tidak ditulis tangan */
+/** rentang harga kanon dalam teks - dipakai copy landing supaya angkanya tidak ditulis tangan */
 const PRICE_RANGE_LABEL = `${formatIDR(PLANS[0].lifetime)}-${formatIDR(PLANS[PLANS.length - 1].lifetime)}`
 
-/** harga lifetime terendah & tertinggi — dipakai JSON-LD `AggregateOffer` */
+/** harga lifetime terendah & tertinggi - dipakai JSON-LD `AggregateOffer` */
 const LIFETIME_PRICES = PLANS.map((plan) => plan.lifetime)
 const LIFETIME_LOWEST = Math.min(...LIFETIME_PRICES)
 const LIFETIME_HIGHEST = Math.max(...LIFETIME_PRICES)
 
 export const LANDING_META = {
-  title: 'CatetInd — Aplikasi Catet Keuangan 4 Detik, Tanpa Ribet',
+  title: 'CatetInd - Aplikasi Catet Keuangan 4 Detik, Tanpa Ribet',
   description:
     'Aplikasi keuangan buat kamu yang males nyatet. Voice note atau foto struk, 4 detik beres. Biar tau duit ke mana dan gaji ga cuma numpang lewat.',
-  ogTitle: 'CatetInd — Aplikasi Catet Keuangan 4 Detik, Tanpa Ribet',
+  ogTitle: 'CatetInd - Aplikasi Catet Keuangan 4 Detik, Tanpa Ribet',
   ogDescription:
     'Aplikasi keuangan buat kamu yang males nyatet. Voice note atau foto struk, 4 detik beres. Biar tau duit ke mana dan gaji ga cuma numpang lewat.',
   ogSiteName: 'CatetInd',
@@ -131,7 +132,7 @@ export const LANDING_META = {
   ogImageAlt: 'CatetInd, aplikasi catet keuangan: voice note atau foto struk, 4 detik beres',
 } as const
 
-/* ── STRUCTURED DATA (JSON-LD) — SoftwareApplication ─────────────────────────
+/* ── STRUCTURED DATA (JSON-LD) - SoftwareApplication ─────────────────────────
    Dipasang `app/page.tsx` sebagai `<script type="application/ld+json">` di
    halaman `/` saja (bukan di layout) supaya tidak menumpang di setiap rute.
 
@@ -143,7 +144,7 @@ export const LANDING_META = {
         justru bisa kena manual action Google.
      2. `offers` memakai `AggregateOffer` dan `lowPrice`/`highPrice` DIBACA dari
         `PLANS` (bukan ditulis tangan). Kalau harga berubah di
-        `lib/data/pricing.ts`, markup ini ikut berubah — mustahil ada dua daftar
+        `lib/data/pricing.ts`, markup ini ikut berubah - mustahil ada dua daftar
         harga.
      3. `screenshot` menunjuk aset yang BENAR-BENAR ada di repo
         (`public/Dashboard.png`), bukan URL karangan.
@@ -176,14 +177,14 @@ export const LANDING_SOFTWARE_APP = {
   },
 } as const
 
-/* ── STRUCTURED DATA (JSON-LD) — ENTITAS MEREK ────────────────────────────────
+/* ── STRUCTURED DATA (JSON-LD) - ENTITAS MEREK ────────────────────────────────
    `LANDING_SOFTWARE_APP` di atas menjelaskan PRODUK; blok ini menjelaskan
    MEREK-nya. Keduanya dipasang `app/page.tsx` sebagai dua `<script
    type="application/ld+json">`.
 
    KENAPA ENTITAS MEREK PERLU BLOK SENDIRI: orang mencari dengan NAMA MEREK
    ("catetind"), dan Google memutuskan nama itu milik siapa dari entitas yang
-   paling konsisten — bukan dari halaman yang paling sering mengulang katanya.
+   paling konsisten - bukan dari halaman yang paling sering mengulang katanya.
    Sebelum blok ini ada, satu-satunya entitas bernama "CatetInd" yang dikenali
    Google adalah akun Instagram @catetind, sehingga hasil pencarian "catetind"
    dipenuhi akun sosial dan halaman legal, bukan situsnya.
@@ -191,7 +192,7 @@ export const LANDING_SOFTWARE_APP = {
      · `alternateName` memuat ejaan yang BENAR-BENAR dipakai orang: tanpa spasi
        ("Catetind"), dua kata ("Catet Ind"), dan nama akun sosialnya
        ("Catet Indonesia"). Tidak ada nama karangan.
-     · `sameAs` HANYA berisi akun yang benar-benar milik produk ini —
+     · `sameAs` HANYA berisi akun yang benar-benar milik produk ini -
        `instagram.com/catetind`, tautan yang sama dengan footer landing
        (dikunci `lib/data/landing.test.ts`). Menambahkan akun orang lain di
        sini adalah cara tercepat membuat Google menggabungkan dua entitas yang
@@ -212,7 +213,7 @@ export const LANDING_SITE_ENTITY = {
       url: SITE_ORIGIN,
       logo: `${SITE_ORIGIN}/icon.png`,
       description:
-        'CatetInd — aplikasi pencatatan keuangan pribadi buat Gen Z Indonesia: catet 4 detik lewat voice note atau foto struk, tanpa menyambung rekening bank.',
+        'CatetInd - aplikasi pencatatan keuangan pribadi buat Gen Z Indonesia: catet 4 detik lewat voice note atau foto struk, tanpa menyambung rekening bank.',
       sameAs: ['https://instagram.com/catetind'],
       contactPoint: [
         {
@@ -255,7 +256,7 @@ export const HERO_COPY = {
   scrollAria: 'Gulir ke bawah untuk membuka kalkulator pengeluaran',
 } as const
 
-/** mockup HUD jatah harian di hero — ILUSTRASI antarmuka, bukan data nyata.
+/** mockup HUD jatah harian di hero - ILUSTRASI antarmuka, bukan data nyata.
  *  Angkanya sengaja disamakan dengan persona demo di `lib/money/demo-bootstrap.ts`
  *  (anak 20-an, gaji Rp 7,3 juta, awal bulan sisa pas-pasan) supaya hero landing
  *  benar-benar "cermin" dari dashboard yang bisa dilihat di `/app`. */
@@ -263,14 +264,14 @@ export const HERO_HUD = {
   eyebrow: 'Jatah harian',
   amount: 'Rp 72.000',
   note: 'Aman 3 hari berturut-turut 🧩',
-  /** 0..1 — panjang bar progres */
+  /** 0..1 - panjang bar progres */
   progress: 0.62,
   plantLabel: 'Tahap 2 · Setengah jalan, terus nambah!',
 } as const
 
 /* ── SECTION 1b · ADEGAN "PONSEL DI TANGAN" ─────────────────────────────────
    Mockup hero bukan lagi satu kartu melayang, melainkan SATU ADEGAN utuh: layar
-   aplikasi di dalam bingkai iPhone yang dipegang tangan — pola "product shot"
+   aplikasi di dalam bingkai iPhone yang dipegang tangan - pola "product shot"
    yang sama dengan gambar referensi pemilik produk.
 
    Tiga hal yang mengikat isi blok ini:
@@ -278,14 +279,14 @@ export const HERO_HUD = {
      1. LAYAR = REPLIKA home sungguhan (`/app`): strip status, header, deck
         dompet, sampai kartu "Transaksi Terakhir". Karena itu seluruh kalimat
         yang SUDAH punya rumah di `lib/data/home*.ts` DIBACA dari sana
-        (`HOME_MONEY_COPY`, `HOME_MONEY_DAY_LABEL`, `OVERVIEW_PANEL_COPY`) —
+        (`HOME_MONEY_COPY`, `HOME_MONEY_DAY_LABEL`, `OVERVIEW_PANEL_COPY`) -
         tidak ada satu pun yang ditulis ulang di sini. Kalau copy app berubah,
         hero ikut berubah; mustahil ada dua versi kalimat yang sama.
 
      2. ANGKA = CERMIN persona demo (`lib/money/demo-bootstrap.ts`): dompet BCA
         1.650.000 · GoPay 320.000 · ShopeePay 85.000 · Tunai 65.000, gaji
         Rp 7.300.000, pengeluaran Rp 5.180.000. Saldo agregat kartu depan TIDAK
-        ditulis tangan — ia dijumlahkan dari daftar dompet di bawah, dan
+        ditulis tangan - ia dijumlahkan dari daftar dompet di bawah, dan
         ringkasan periode menurunkan `net` dari dua angkanya sendiri, jadi angka
         yang tidak konsisten mustahil lolos (dikunci `landing.test.ts`). Inilah
         yang membuat hero ini boleh dipakai sebagai janji: angka di landing
@@ -293,21 +294,21 @@ export const HERO_HUD = {
 
      3. LAYAR BISA DITUKAR GAMBAR. Kalau pemilik produk ingin memakai screenshot
         asli (hasil tangkapan dari HP), cukup simpan berkasnya di `public/` lalu
-        isi `HERO_DEVICE_SCREENSHOT` di bawah — tidak ada komponen yang perlu
+        isi `HERO_DEVICE_SCREENSHOT` di bawah - tidak ada komponen yang perlu
         disentuh. Selama nilainya `null`, hero memakai replika UI live yang lebih
         tajam di semua ukuran layar (tanpa aset raster, otomatis ikut token).
    ────────────────────────────────────────────────────────────────────────── */
 
-/** Salinan layar (gambar) — `null` = pakai replika UI live di komponen. */
+/** Salinan layar (gambar) - `null` = pakai replika UI live di komponen. */
 export const HERO_DEVICE_SCREENSHOT: string | null = null
 
-/** jam di strip status layar hero — angka kanon mockup Apple (bukan jam user) */
+/** jam di strip status layar hero - angka kanon mockup Apple (bukan jam user) */
 export const HERO_DEVICE_STATUS_TIME = '9:41'
 
 /**
  * Dompet di deck hero. URUTANNYA = urutan pembuatan di persona demo, dan itu
  * penting: deck app menumpuk `[Semua Dompet, ...dompet]` dengan slot 0 di depan,
- * jadi dompet TERAKHIR (Tunai) duduk paling dalam — label yang mengintip paling
+ * jadi dompet TERAKHIR (Tunai) duduk paling dalam - label yang mengintip paling
  * atas di tumpukan. Urutan itu diturunkan di bawah, bukan diketik terpisah.
  */
 const HERO_DEVICE_WALLETS = [
@@ -320,16 +321,16 @@ const HERO_DEVICE_WALLETS = [
 /** saldo kartu agregat = JUMLAH dompet di atas (Rp 2.120.000) */
 const HERO_DEVICE_BALANCE = HERO_DEVICE_WALLETS.reduce((sum, wallet) => sum + wallet.balance, 0)
 
-/** dua angka bulan berjalan — dipakai strip ringkasan layar & kartu melayang */
+/** dua angka bulan berjalan - dipakai strip ringkasan layar & kartu melayang */
 const HERO_DEVICE_MONTHLY = { income: 7_300_000, spending: 5_180_000 } as const
 
 /**
- * Baris "Transaksi Terakhir" di layar hero — nama, kategori, dan jamnya PERSIS
+ * Baris "Transaksi Terakhir" di layar hero - nama, kategori, dan jamnya PERSIS
  * baris seed persona demo untuk hari ini, jadi pengunjung yang mendaftar lalu
  * membuka `/app` melihat catatan yang sama seperti yang ia lihat di landing.
  *
  * Nominalnya angka mentah + `type`: label `-Rp …` disusun komponen lewat kanon
- * `amountSign()` + `formatIDR()` — sama seperti kartu aslinya, jadi tidak ada
+ * `amountSign()` + `formatIDR()` - sama seperti kartu aslinya, jadi tidak ada
  * string rupiah yang ditulis dua kali di dua tempat.
  */
 const HERO_DEVICE_TXN_ROWS = [
@@ -373,7 +374,7 @@ const HERO_DEVICE_TXN_ROWS = [
 /** isi layar hero: deck dompet & kartu transaksi (satu paket data) */
 export const HERO_DEVICE = {
   walletDeck: {
-    /** "Semua Dompet" — kata yang sama dengan badge panel Ringkasan Saldo */
+    /** "Semua Dompet" - kata yang sama dengan badge panel Ringkasan Saldo */
     label: OVERVIEW_PANEL_COPY.badgeAll,
     /** jumlah dompet aktif, dibaca dari daftar dompet (bukan diketik ulang) */
     sub: `${HERO_DEVICE_WALLETS.length} dompet aktif`,
@@ -390,7 +391,7 @@ export const HERO_DEVICE = {
     title: HOME_MONEY_COPY.txnTitle,
     subtitle: HOME_MONEY_COPY.txnSubtitle,
     seeAll: HOME_MONEY_COPY.seeAll,
-    /** label grup hari (ditampilkan huruf besar) — satu definisi dengan app */
+    /** label grup hari (ditampilkan huruf besar) - satu definisi dengan app */
     dayLabel: HOME_MONEY_DAY_LABEL.today,
     rows: HERO_DEVICE_TXN_ROWS,
   },
@@ -399,7 +400,7 @@ export const HERO_DEVICE = {
 /**
  * Ringkasan periode di strip bawah kartu transaksi layar hero. `net` DITURUNKAN
  * dari dua angkanya sendiri, jadi angka di layar tidak mungkin berbeda cerita
- * dengan pengurangannya; kata sambungnya (`masuk,` / `keluar — net`) memakai
+ * dengan pengurangannya; kata sambungnya (`masuk,` / `keluar - net`) memakai
  * string kanon `HOME_MONEY_COPY` yang sama dengan kartu Home sungguhan.
  */
 export const HERO_DEVICE_MONTHLY_SUMMARY = {
@@ -412,14 +413,14 @@ export const HERO_DEVICE_MONTHLY_SUMMARY = {
 } as const
 
 /**
- * Kartu kaca melayang di sekitar ponsel — pola "floating cards" pada gambar
+ * Kartu kaca melayang di sekitar ponsel - pola "floating cards" pada gambar
  * referensi pemilik produk. Isinya SENGAJA bukan hiasan acak: kartu "Jatah
  * harian" dan "Puzzle" memakai `HERO_HUD` yang sama dengan mockup lama, dan
  * dua kartu uang memakai angka bulan yang sama dengan strip ringkasan di layar.
  * Jadi seluruh hero menceritakan SATU keadaan keuangan, bukan tiga versi.
  *
  * `progress` (0..1) menggambar bar tipis seperti kartu jatah harian di Home;
- * `null` = kartu tanpa bar. Tata letaknya TIDAK di sini — posisi tiap kartu
+ * `null` = kartu tanpa bar. Tata letaknya TIDAK di sini - posisi tiap kartu
  * diatur komponen (`hero-device.tsx`) karena itu urusan tampilan, bukan isi.
  */
 export const HERO_DEVICE_FLOAT = [
@@ -456,7 +457,7 @@ export const HERO_DEVICE_FLOAT = [
 /**
  * Kalimat pengganti adegan hero untuk pembaca layar. Adegannya murni ILUSTRASI
  * (seluruh elemennya `aria-hidden`), jadi isi layarnya diringkas SEKALI di sini
- * — bukan ditulis di JSX — dan angkanya ikut data yang sama dengan yang
+ * - bukan ditulis di JSX - dan angkanya ikut data yang sama dengan yang
  * digambar, jadi deskripsinya tidak bisa melenceng dari gambarnya.
  */
 export const HERO_DEVICE_ARIA = `Ilustrasi aplikasi CatetInd: layar Home di dalam ponsel yang dipegang tangan, menampilkan ${HERO_DEVICE.walletDeck.label} ${formatIDR(HERO_DEVICE.walletDeck.total)} dari ${HERO_DEVICE.walletDeck.sub} serta daftar ${HERO_DEVICE.txn.title}. Contoh antarmuka, bukan data pengunjung.`
@@ -487,7 +488,7 @@ export const CALCULATOR_COPY = {
   softCtaHref: '#pricing',
 } as const
 
-/** parameter rumus — dikumpulkan supaya niat ekonominya terbaca jelas */
+/** parameter rumus - dikumpulkan supaya niat ekonominya terbaca jelas */
 export const CALCULATOR_RATE = {
   /** return tahunan konservatif 5% */
   ratePct: 5,
@@ -495,7 +496,7 @@ export const CALCULATOR_RATE = {
   months: 60,
 } as const
 
-/** nilai awal kolom (pre-filled) — satu sumber angka, bukan ditulis di JSX */
+/** nilai awal kolom (pre-filled) - satu sumber angka, bukan ditulis di JSX */
 export const CALCULATOR_DEFAULTS = {
   income: 5_000_000,
   spending: 1_500_000,
@@ -516,7 +517,7 @@ export interface PainResult {
 
 /**
  * Inti Pain Calculator. `PMT = unknownSpending`, `r = 0.05/12`, `n = 60`.
- * Fungsi murni — dipanggil ulang tiap ketikan, tanpa efek samping.
+ * Fungsi murni - dipanggil ulang tiap ketikan, tanpa efek samping.
  */
 export function computePain(monthlyIncome: number, unknownSpending: number): PainResult {
   const income = Math.max(0, monthlyIncome)
@@ -538,7 +539,7 @@ export function computePain(monthlyIncome: number, unknownSpending: number): Pai
 
 /* ── SECTION 3 · WEALTH GAP VISUALIZER ──────────────────────────────────────
    Dua orang bergaji SAMA, beda kebiasaan menabung. Satu-satunya pembeda adalah
-   savings rate; return-nya sama (7% p.a. — blend deposito + RDPU). */
+   savings rate; return-nya sama (7% p.a. - blend deposito + RDPU). */
 export const WEALTH_GAP_COPY = {
   eyebrow: 'Bukan soal gaji',
   headline: 'Di usia 30, gap-nya sudah Rp43 juta.',
@@ -550,7 +551,7 @@ export const WEALTH_GAP_COPY = {
     'Asumsi: Tanpa tracking = savings rate 5% (median Indonesia, BPS 2025). Dengan tracking konsisten = savings rate 15% (studi Journal of Consumer Finance 2023). Return investasi konservatif 7% p.a. Bukan jaminan, hanya proyeksi edukatif.',
 } as const
 
-/** parameter proyeksi wealth gap — angka tersimpan di satu tempat */
+/** parameter proyeksi wealth gap - angka tersimpan di satu tempat */
 export const WEALTH_GAP_PARAMS = {
   defaultMonthlyIncome: 5_000_000,
   startAge: 24,
@@ -595,7 +596,7 @@ export function buildWealthGap(
 }
 
 /**
- * Ringkas sumbu Y chart ("Xjt") — cukup jutaan utuh karena proyeksinya memang
+ * Ringkas sumbu Y chart ("Xjt") - cukup jutaan utuh karena proyeksinya memang
  * berjuta-juta; desimal justru bikin label sumbu berdesakan di 375 px.
  */
 export function formatJuta(value: number): string {
@@ -606,19 +607,19 @@ export function formatJuta(value: number): string {
 }
 
 /* ── SECTION 4 · SOCIAL PROOF ───────────────────────────────────────────────
-   Part A: feed pembelian SEEDED — bentuknya sengaja siap diganti satu query
+   Part A: feed pembelian SEEDED - bentuknya sengaja siap diganti satu query
    Supabase (satu array of object, tanpa logika di komponen). */
 export interface LiveFeedEntry {
   id: string
   name: string
   city: string
-  /** nominal paket yang dibeli (rupiah) — DIBACA dari `PLANS`, bukan angka tulis tangan */
+  /** nominal paket yang dibeli (rupiah) - DIBACA dari `PLANS`, bukan angka tulis tangan */
   price: number
-  /** waktu relatif yang sudah diformat — statis supaya bebas hydration mismatch */
+  /** waktu relatif yang sudah diformat - statis supaya bebas hydration mismatch */
   time: string
 }
 
-/** harga paket untuk feed & angka lain di file ini — satu sumber dengan penagihan */
+/** harga paket untuk feed & angka lain di file ini - satu sumber dengan penagihan */
 function planPrice(id: PlanId): number {
   return (PLANS.find((plan) => plan.id === id) ?? PLANS[0]).lifetime
 }
@@ -651,7 +652,7 @@ export const LIVE_FEED_VISIBLE = 5
    Sebelum paket 85 feed ini SELALU seed: nama & kota karangan. Endpoint
    `GET /api/pricing/recent-purchases` sudah ada, jadi komponen sekarang
    membacanya; seed hanya boleh tampil di build demo (`SHOWS_SAMPLE_DATA`).
-   Kalau tabel pembelian kosong, keadaan kosongnya JUJUR — bukan daftar palsu
+   Kalau tabel pembelian kosong, keadaan kosongnya JUJUR - bukan daftar palsu
    (PRD A10 melarang mengarang bukti sosial). */
 
 /** keadaan kosong yang benar saat belum ada pembelian (produksi) */
@@ -687,7 +688,7 @@ export interface RecentPurchaseItem {
 /**
  * Ubah baris endpoint → bentuk `LiveFeedEntry` yang SAMA dengan seed, supaya
  * komponen tidak perlu tahu asal datanya. Nilai yang tidak jelas diperlakukan
- * apa adanya (nama kosong → "Seseorang", kota kosong → "Indonesia") — tidak ada
+ * apa adanya (nama kosong → "Seseorang", kota kosong → "Indonesia") - tidak ada
  * angka atau nama karangan.
  */
 export function liveFeedFromPurchases(
@@ -711,7 +712,7 @@ export function liveFeedFromPurchases(
 
 
 /* Part B: 5 testimoni. `quote` sengaja apa adanya (bahasa user), bukan copy
-   pemasaran — karena itu kekuatan section ini. */
+   pemasaran - karena itu kekuatan section ini. */
 export interface Testimonial {
   id: string
   name: string
@@ -792,18 +793,10 @@ export interface LandingTierFeature {
 export interface LandingTier {
   id: LandingTierId
   name: string
-  /** harga sekali bayar (rupiah) — DIBACA dari `PLANS[].lifetime`, bukan angka tulis tangan */
+  /** harga sekali bayar (rupiah) - DIBACA dari `PLANS[].lifetime`, bukan angka tulis tangan */
   price: number
   periodLabel: string
   tagline: string
-  /**
-   * Tagline khusus per periode. Dipakai kartu harga: deskripsi Paket Waras
-   * menyebut SELISIH harga terhadap Paket Catet Aja, dan selisih itu berbeda
-   * antara tab 30 Hari dan Akses Selamanya. Nilainya DITURUNKAN dari `PLANS`
-   * (lihat `warasUpgradeRb()`), jadi angka di copy tidak bisa melenceng dari
-   * harga yang benar-benar ditagih.
-   */
-  taglines?: Partial<Record<LpPricingMode, string>>
   badge?: string
   /** kartu yang ditonjolkan sebagai rekomendasi */
   recommended?: boolean
@@ -812,21 +805,20 @@ export interface LandingTier {
 }
 
 /**
- * Selisih harga Paket Waras terhadap Paket Catet Aja pada periode aktif,
- * sebagai label siap tampil. Satu sumber untuk copy kartu: kalau harga di
- * `PLANS` berubah, kalimat "Nambah X" ikut berubah — tidak ada hitungan tangan.
+ * Selisih harga Paket Waras terhadap Paket Catet Aja, sebagai label siap tampil.
+ * Satu sumber untuk copy kartu: kalau harga di `PLANS` berubah, kalimat
+ * "Nambah X" ikut berubah - tidak ada hitungan tangan.
  *
  * Selisih di bawah Rp1.000 ditulis dalam rupiah utuh (mis. "Rp 1"), karena
- * pembulatan ke ribuan akan menghasilkan "0rb" yang menyesatkan saat harga uji
- * dipakai. Selisih ribuan tetap diringkas menjadi "30rb" supaya kalimat kartu
- * tidak bertele-tele.
+ * pembulatan ke ribuan akan menghasilkan "0rb" yang menyesatkan. Selisih ribuan
+ * diringkas menjadi "20rb" supaya kalimat kartu tidak bertele-tele.
  */
-function warasUpgradeLabel(mode: LpPricingMode): string {
-  const diff = lpPlanPrice('waras', mode) - lpPlanPrice('catet-aja', mode)
+function warasUpgradeLabel(): string {
+  const diff = lpPlanPrice('waras') - lpPlanPrice('catet-aja')
   return diff < 1_000 ? formatIDR(diff) : `${Math.round(diff / 1000)}rb`
 }
 
-/** harga & nama paket DIBACA dari satu sumber (PLANS) — tidak ada angka tulis tangan di sini */
+/** harga & nama paket DIBACA dari satu sumber (PLANS) - tidak ada angka tulis tangan di sini */
 function landingTier(
   id: LandingTierId,
   extra: Omit<LandingTier, 'id' | 'name' | 'price' | 'periodLabel'>,
@@ -860,11 +852,7 @@ export const LANDING_TIERS: LandingTier[] = [
     {
       /* Selisih DIHITUNG dari PLANS (`warasUpgradeLabel`), jadi kalau harga
          berubah kalimatnya ikut berubah. Tanpa em-dash (aturan copy landing). */
-      tagline: `Nambah ${warasUpgradeLabel('lifetime')} aja, gak perlu capek ngetik karena semua diberesin AI.`,
-      taglines: {
-        monthly: `Nambah ${warasUpgradeLabel('monthly')} aja, gak perlu capek ngetik karena semua diberesin AI.`,
-        lifetime: `Nambah ${warasUpgradeLabel('lifetime')} aja, gak perlu capek ngetik karena semua diberesin AI.`,
-      },
+      tagline: `Nambah ${warasUpgradeLabel()} aja, gak perlu capek ngetik, semua diberesin AI.`,
       badge: 'Paling Dipilih (98% User)',
       recommended: true,
       ctaLabel: 'Amankan Paket Waras',
@@ -941,12 +929,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'data',
     question: 'Dataku bakal aman terus nggak?',
     answer:
-      'Data kamu ngga pernah dihapus, termasuk kalau masa aktif paket 30 hari habis. Kamu tetap bisa buka dan ekspor semua catetan keuangan kapan aja. CatetInd juga ngga pernah menagih diam-diam.',
+      'Data kamu ngga pernah dihapus. Paket CatetInd dibayar sekali untuk akses selamanya, jadi tidak ada masa aktif yang bisa habis dan tidak ada fitur yang terkunci lagi karena tanggal. Kamu tetap bisa buka dan ekspor semua catetan keuangan kapan aja. CatetInd juga ngga pernah menagih diam-diam.',
   },
 ]
 
 /* ══════════════════════════════════════════════════════════════════════════════
-   LANDING LP — hasil port export Framer (`components/landing/lp/*`)
+   LANDING LP - hasil port export Framer (`components/landing/lp/*`)
    ══════════════════════════════════════════════════════════════════════════════
    Blok ini SENGAJA terpisah dari data landing lama yang sudah tidak dipakai.
    Semua string user-facing untuk landing di `/` tinggal di sini (aturan repo:
@@ -962,7 +950,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const LP_NAV_LINKS = [
   /* Export menaruh "Review" → `#testimonials`, tapi section itu tidak pernah
      ada di export maupun di live Framer. Tidak ada ulasan nyata di repo, jadi
-     tautannya DIHAPUS — lebih baik tidak ada menu daripada menu yang membawa
+     tautannya DIHAPUS - lebih baik tidak ada menu daripada menu yang membawa
      user ke dasar halaman. "Cara Kerja" sekarang menunjuk section #mission,
      yang memang menjelaskan cara kerja produk. */
   { label: 'Cara Kerja', href: '#mission' },
@@ -991,14 +979,14 @@ export const LP_NAV = {
   menuNavAria: 'Navigasi menu',
   ctaLabel: 'Pilih Paket',
   ctaHref: '#pricing',
-  /** tombol sekunder di header — sengaja terpisah dari daftar link */
+  /** tombol sekunder di header - sengaja terpisah dari daftar link */
   loginLabel: 'Masuk',
   loginHref: '/login',
   /* Sudah masuk = tombol "Masuk" TIDAK boleh tetap tampil (keluhan pemilik
      produk: posisinya sudah login, tapi header masih menawarkan "Masuk").
      Halaman yang tahu status sesi (checkout & halaman bayar, keduanya dibaca
      server) mengoper `signedIn` ke navbar, dan tombolnya berganti jadi
-     pintasan ke dashboard — bukan link login kedua. */
+     pintasan ke dashboard - bukan link login kedua. */
   dashboardLabel: 'Dashboard',
   dashboardHref: '/app',
 } as const
@@ -1006,7 +994,8 @@ export const LP_NAV = {
 /* ── SATU PINTU MASUK: PAKET + PERIODE DEFAULT ───────────────────────────────
    Hero dan section harga WAJIB menunjuk angka yang sama. Periode default
    `lifetime` karena itu satu-satunya yang dijual; konstanta ini dipakai
-   LP_HERO.ctaHref DAN LP_PRICING.defaultMode. */
+   `LP_PRICING.checkoutHref` dan tautan registrasi landing. Tidak ada lagi
+   "periode default" yang bisa diganti user - saklar 30 Hari sudah dihapus. */
 export const LANDING_DEFAULT_PLAN_ID: PlanId = 'waras'
 export const LANDING_DEFAULT_PERIOD: BillingPeriod = 'lifetime'
 
@@ -1016,12 +1005,12 @@ export const LANDING_DEFAULT_PERIOD: BillingPeriod = 'lifetime'
    label statis supaya tidak berubah-ubah saat angka riil masih kecil.
 
    Avatar memakai LIMA file lokal foto pengguna asli (sumber: `public/AVA 1.png`
-   … `public/AVA 5.png`) — bukan foto stok pihak ketiga.
+   … `public/AVA 5.png`) - bukan foto stok pihak ketiga.
 
    PAKET PERFORMA: yang dikirim ke browser adalah varian WebP 96px
    (`public/avatars/ava-N.webp`, digenerate `pnpm landing:webp`). Sebelumnya
    halaman mengunduh PNG mentah 255–483 KB untuk lima foto yang dirender
-   28–36 px — total 1,88 MB hanya untuk ticker avatar, dan `<img loading="eager">`
+   28–36 px - total 1,88 MB hanya untuk ticker avatar, dan `<img loading="eager">`
    membuat React mem-preload kelimanya di `<head>` sehingga berebut bandwidth
    dengan gambar hero (LCP). Varian 96px cukup untuk layar 3× (avatar 36px) dan
    totalnya di bawah 40 KB. File PNG asli tetap disimpan sebagai sumber
@@ -1032,7 +1021,7 @@ export const LP_LIVE_SUBSCRIBERS = {
   /** angka publik yang ditampilkan di hero */
   displayCount: 1_000,
   displaySuffix: '+',
-  /** kalimat setelah angka — mis. "1.000+ orang udah pake" */
+  /** kalimat setelah angka - mis. "1.000+ orang udah pake" */
   labelTail: 'orang udah pake',
   avatarPool: [
     { src: '/avatars/ava-1.webp' },
@@ -1049,7 +1038,7 @@ export const LP_LIVE_SUBSCRIBERS = {
    ANTI-REPETISI (revisi):
      · pool 36 akun + kota + warna avatar, bukan 8 nama yang sama terus;
      · urutan diacak per SESI (seed di sessionStorage), lalu diacak ULANG tiap
-       putaran selesai — pengunjung jam 1 siang dan jam 4 sore tidak melihat
+       putaran selesai - pengunjung jam 1 siang dan jam 4 sore tidak melihat
        urutan yang sama;
      · posisi disimpan, jadi pindah halaman (landing → checkout) melanjutkan
        rotasi, bukan mengulang dari nama pertama;
@@ -1059,9 +1048,9 @@ export const LP_LIVE_SUBSCRIBERS = {
      · jeda TIDAK tetap: 8–16 detik, sesekali 22–34 detik (bukan metronom).
 
    Sumber pembelian NYATA tetap didahulukan bila feed tersedia (`freshMs`). */
-/* ── POOL BUYER NOTIFIKASI — 36 SEED + GENERATOR PROSEDURAL ──────────────────
+/* ── POOL BUYER NOTIFIKASI - 36 SEED + GENERATOR PROSEDURAL ──────────────────
    Kenapa procedural: pool 600 nama tidak boleh ditulis manual (ribuan baris,
-   gampang duplikat). Generator ini DETERMINISTIK — tidak memakai Math.random —
+   gampang duplikat). Generator ini DETERMINISTIK - tidak memakai Math.random -
    jadi server, klien, dan test melihat daftar yang sama persis.
 
    Bahan:
@@ -1160,7 +1149,7 @@ export type NotificationBuyer = {
   tone: (typeof NOTIF_TONES)[number]
 }
 
-/** 36 akun asli — dipertahankan sebagai seed awal (handle, kota, tone aslinya) */
+/** 36 akun asli - dipertahankan sebagai seed awal (handle, kota, tone aslinya) */
 const NOTIF_SEED_BUYERS: NotificationBuyer[] = [
   { handle: '@rinajkt', city: 'Jakarta', tone: 'bg-mint' },
   { handle: '@dimasprtm', city: 'Bandung', tone: 'bg-cantelope' },
@@ -1218,7 +1207,7 @@ function notifHandleFor(
 
   let suffix =
     NOTIF_HANDLE_SUFFIXES[(nameIndex + round) % NOTIF_HANDLE_SUFFIXES.length] ?? 'prtm'
-  /* hindari handle seperti "@putriputri" — nama yang sama jadi sufiks */
+  /* hindari handle seperti "@putriputri" - nama yang sama jadi sufiks */
   if (suffix === name) {
     suffix =
       NOTIF_HANDLE_SUFFIXES[(nameIndex + round + 1) % NOTIF_HANDLE_SUFFIXES.length] ??
@@ -1274,11 +1263,11 @@ export const LP_PURCHASE_NOTIF = {
   dismissAria: 'Tutup notifikasi pembelian',
   /**
    * Pool buyer: 36 seed asli + hasil generator prosedural (total 600 unik).
-   * Lihat `buildNotifBuyers` di atas — tidak ada baris yang ditulis ribuan kali,
+   * Lihat `buildNotifBuyers` di atas - tidak ada baris yang ditulis ribuan kali,
    * dan semua handle dijamin unik oleh Set.
    */
   fallbackBuyers: NOTIF_BUYERS,
-  /** "baru aja" lebih sering — yang dipajang memang pembelian baru */
+  /** "baru aja" lebih sering - yang dipajang memang pembelian baru */
   fallbackTimes: [
     'baru aja',
     'baru aja',
@@ -1309,13 +1298,13 @@ export const LP_PURCHASE_NOTIF = {
     { start: 11 * 60 + 30, end: 14 * 60 }, // makan siang
     { start: 17 * 60, end: 22 * 60 }, // pulang kerja & malam
   ],
-  /** jeda saat di luar jam rame — cek lagi tanpa membangunkan timer tiap detik */
+  /** jeda saat di luar jam rame - cek lagi tanpa membangunkan timer tiap detik */
   offPeakCheckMs: 5 * 60_000,
 } as const
 
 /* ── JAM rame dalam WIB ─────────────────────────────────────────────────────
    WIB tidak memakai DST, jadi UTC+7 cukup dan hasilnya deterministik di
-   server maupun browser (tidak bergantung zona waktu perangkat pengunjung —
+   server maupun browser (tidak bergantung zona waktu perangkat pengunjung -
    pembeli kami di Indonesia, bukan di zona waktu server Vercel). */
 export function wibMinutesOfDay(now: Date): number {
   const utcMinutes = now.getUTCHours() * 60 + now.getUTCMinutes()
@@ -1356,7 +1345,7 @@ function planNameById(planId: PlanId): string {
 
 /**
  * Nama paket untuk notifikasi: Waras 60%, Sultan 40%.
- * Paket Catet Aja sengaja TIDAK dipakai — notifikasi hanya menampilkan paket
+ * Paket Catet Aja sengaja TIDAK dipakai - notifikasi hanya menampilkan paket
  * ber-AI, jadi tidak ada kesan bahwa yang beli cuma paket paling murah.
  * Tiap notifikasi independen; dua notifikasi berurutan boleh memakai paket
  * yang sama karena hanya ada dua pilihan.
@@ -1427,12 +1416,12 @@ export const LP_HERO = {
   /* SATU janji di headline yang langsung menyapa kebiasaan target: males
      nyatet. Kata "males" dipisah supaya komponen bisa menebalkan + memiringkan
      HANYA kata itu (jangkar visual), tanpa memecah kalimat jadi dua baris
-     paksa. Tanpa titik di akhir — headline tampil sebagai frasa, bukan kalimat
+     paksa. Tanpa titik di akhir - headline tampil sebagai frasa, bukan kalimat
      berkala.
 
      H1 WAJIB memuat frasa "catet keuangan" (SEO halaman utama): itulah satu
      satunya H1 di `/`, dan frasa itu yang dicari orang ("aplikasi catet
-     keuangan"). Kalau headline diubah, jaga frasa tersebut tetap ada —
+     keuangan"). Kalau headline diubah, jaga frasa tersebut tetap ada -
      `lib/data/landing.test.ts` menguncinya.
 
      Sapaan "lo" (bukan "kamu") di H1 ini permintaan pemilik produk: bahasa
@@ -1564,7 +1553,7 @@ export const LEAD_SHEET_COPY = {
   description: 'Tiga field aja. Nggak ada password, nggak ada data pribadi lain.',
   selectedLabel: 'Paket pilihanmu',
   referralLabel: 'Kode referral (opsional)',
-  /** contoh yang bentuknya sah tapi TIDAK ada di database — lihat `lib/data/pricing.ts` */
+  /** contoh yang bentuknya sah tapi TIDAK ada di database - lihat `lib/data/pricing.ts` */
   referralPlaceholder: 'Contoh: ABCD-123',
   referralHint: 'Punya kode dari teman? Isi biar kamu dapat diskon.',
   submit: 'Buat akun',
@@ -1576,7 +1565,7 @@ export const REGISTERED_COPY = {
   title: 'Akun kamu sudah terdaftar! 🎉',
   eyebrow: 'Sampai jumpa di dalam',
   /*
-   * Copy lama berbunyi "pembayaran akan dibuka segera" — janji waitlist yang
+   * Copy lama berbunyi "pembayaran akan dibuka segera" - janji waitlist yang
    * BERTENTANGAN dengan `/checkout`, yang sejak paket 83 benar-benar menagih
    * (Midtrans Core API). Yang ditulis sekarang hanya hal yang memang terjadi:
    * akun dibuat dan kode masuk dikirim ke email (Supabase `signInWithOtp`).
@@ -1616,7 +1605,7 @@ export const REGISTERED_COPY = {
    desktop disembunyikan di mobile lewat `.hidden-1n6me0k`.
 
    Karena itu data di bawah menyimpan dua copy per kartu dan komponen hanya
-   menampilkan SATU copy per slot di tiap breakpoint — tidak pernah dua-duanya
+   menampilkan SATU copy per slot di tiap breakpoint - tidak pernah dua-duanya
    sekaligus. Copy Inggris template ("Know what you've already committed to",
    "Track your company progress over time", "Makro shows growth…") sudah
    diterjemahkan ke nada CatetInd; nama "Makro" tidak dipakai.
@@ -1625,19 +1614,19 @@ export const REGISTERED_COPY = {
    yang penting kamu tau ke mana uang kamu lari.") dan tiga tile benefit
    ("Gak Buang Waktu", "Biar AI Mikir", "Sadar Sebelum Habis") DIHAPUS.
    Section sekarang langsung menampilkan empat kartu fitur. Tidak ada field
-   `heading`/`benefits` lagi di sini — jangan dihidupkan kembali tanpa
+   `heading`/`benefits` lagi di sini - jangan dihidupkan kembali tanpa
    permintaan baru, dan jangan menaruh copy-nya di JSX. */
 
 export interface LpMissionCard {
   id: string
   title: string
   body: string
-  /** anotasi kecil di pojok judul — penanda konteks, bukan hiasan */
+  /** anotasi kecil di pojok judul - penanda konteks, bukan hiasan */
   annotation: string
   image: string
   /**
    * dimensi asli dari markup export. Dipasang di <img> supaya browser memesan
-   * ruang sebelum gambar selesai dimuat (tidak ada layout shift) — dan gambar
+   * ruang sebelum gambar selesai dimuat (tidak ada layout shift) - dan gambar
    * dirender dengan rasio ini apa adanya, bukan di-crop.
    */
   imageWidth: number
@@ -1647,7 +1636,7 @@ export interface LpMissionCard {
 }
 
 export const LP_MISSION = {
-  /* EMPAT FITUR UTAMA — tiap kartu dirender sebagai <h2> (lihat
+  /* EMPAT FITUR UTAMA - tiap kartu dirender sebagai <h2> (lihat
      `mission.tsx`), bukan <h3>. Satu H1 (hero) → H2 section (sr-only, karena
      judul tampilnya sudah dihapus) + empat H2 fitur membuat struktur judul
      halaman terbaca mesin pencari: satu topik per blok. Judulnya sengaja
@@ -1660,7 +1649,7 @@ export const LP_MISSION = {
       title: 'Catet 4 detik lewat voice note atau scan struk',
       body: 'Tanpa ketik manual, AI langsung rapihin ke kategori yang pas.',
       annotation: 'Voice & scan',
-      /* WebP 1280px hasil `pnpm landing:webp` — PNG aslinya 78–348 KB dan
+      /* WebP 1280px hasil `pnpm landing:webp` - PNG aslinya 78–348 KB dan
          diunduh penuh walau kartu hanya dirender ~600 px. Rasio aspek identik,
          jadi `imageWidth/imageHeight` di bawah tetap nilai sumbernya. */
       image: '/landing/dialog-catat-transaksi-1280.webp',
@@ -1704,92 +1693,68 @@ export const LP_MISSION = {
 }
 
 /* ── SECTION #pricing ───────────────────────────────────────────────────────
-   SATU PERIODE: Lifetime → `PLANS[].lifetime` (1/2/3 rupiah — harga uji
-   sementara), sekali bayar untuk akses selamanya. CTA membawa
-   `period=lifetime`. Paket 30 hari sudah tidak dijual. Tidak ada nominal di
-   JSX.
+   SATU PERIODE: Lifetime → `PLANS[].lifetime` (Rp 79.000 / 99.000 / 199.000),
+   sekali bayar untuk akses selamanya. CTA membawa `period=lifetime`. Paket 30
+   hari sudah tidak dijual dan SAKLAR periode sudah dihapus: tidak ada lagi
+   pilihan "30 Hari" di halaman ini. Tidak ada nominal di JSX.
 
    Slot "Khusus Pasangan" tetap diganti fakta nyata: Joint Wallet termasuk di
    Paket Waras. Tidak ada dua akun, tidak ada harga baru. */
 
-/** SATU mode yang dijual. Tipe tetap ada supaya signature tidak berubah. */
-export type LpPricingMode = 'monthly' | 'lifetime'
+/**
+ * Klaim "cuma Rp X/hari" di judul section harga.
+ *
+ * DITURUNKAN dari paket TERMURAH dibagi SATU TAHUN pemakaian (365 hari), bukan
+ * angka tulis tangan: klaim harian yang lebih kecil dari harga sebenarnya akan
+ * menjadi janji palsu, dan klaim yang ditulis manual pasti melenceng begitu
+ * harga katalog berubah. Dengan harga rilis Rp 79.000 → Rp 216/hari.
+ */
+const LP_DAILY_PRICE_LABEL = `${formatIDR(Math.round(PLANS[0].lifetime / 365))}/hari`
 
 export const LP_PRICING = {
   eyebrow: 'Harga',
   /* Satu baris saja (tanpa subjudul): angka harian di-highlight TIPIS di
      tengah kalimat, tanpa pill/latar. Hanya nominal yang ditebalkan, jadi
-     teks terbaca: "Beresin bocor halus, cuma Rp 150/hari". */
+     teks terbaca: "Beresin bocor halus, cuma Rp 216/hari". */
   titleBefore: 'Beresin bocor halus, cuma ',
-  titleEmphasis: 'Rp 150/hari',
+  titleEmphasis: LP_DAILY_PRICE_LABEL,
   titleAfter: '',
-  /** a11y: nama grup mode harga (dua periode: 30 hari & akses selamanya) */
-  toggleAria: 'Durasi paket',
-  modes: [
-    { id: 'monthly', label: '30 Hari' },
-    { id: 'lifetime', label: 'Akses Selamanya' },
-  ] as const satisfies readonly {
-    id: LpPricingMode
-    label: string
-  }[],
-  /** default = konstanta yang SAMA dengan CTA hero (satu pintu masuk) */
-  defaultMode: LANDING_DEFAULT_PERIOD,
   /** pill pembeda di kartu (tanpa angka persen yang tidak dihitung) */
   savingsLabel: 'Paling hemat',
-  /** satuan ringkas yang tampil DI SAMPING nominal — bukan di tempat lain */
-  priceUnits: {
-    monthly: '/ 30 hari',
-    lifetime: '/ selamanya',
-  } as const satisfies Record<LpPricingMode, string>,
-  /** badge status singkat di atas nominal tiap kartu */
-  modeBadge: {
-    monthly: 'Per 30 Hari',
-    lifetime: 'Sekali Bayar',
-  } as const satisfies Record<LpPricingMode, string>,
-  /** badge di atas kartu */
-  badges: {
-    monthly: '30 Hari',
-    lifetime: LIFETIME_LABEL,
-  },
-  /** catatan mekanisme, tampil di bawah panel */
-  note: 'Sekali bayar, tanpa tagihan bulanan. Tidak ada auto-debet dan tidak ada token kartu yang disimpan.',
-  /** badge tipe pembayaran di tiap kartu (desain baru: satu periode saja) */
+  /** badge tipe pembayaran di tiap kartu - satu periode, tidak ada saklar */
   priceBadge: 'Sekali Bayar',
-  /** satuan di samping nominal — selalu akses selamanya */
+  /** satuan di samping nominal - selalu akses selamanya */
   priceUnit: '/ selamanya',
   /** judul kecil di atas daftar fitur tiap kartu */
   featuresLabel: 'Yang kamu dapet',
   /** baris trust & metode pembayaran di bawah tiga kartu */
   trustNote:
     'Pembayaran resmi terverifikasi via QRIS, GoPay, ShopeePay, OVO & VA (Midtrans). 100% data privat tanpa pernah minta akses m-Banking kamu.',
+  /** catatan mekanisme, tampil di bawah panel */
+  note: 'Sekali bayar, tanpa tagihan bulanan. Tidak ada auto-debet dan tidak ada token kartu yang disimpan.',
   tiers: LANDING_TIERS,
-  /** satu pintu tautan checkout — periode selalu ikut */
-  checkoutHref: (id: LandingTierId, mode: LpPricingMode = 'lifetime') =>
-    buildCheckoutHref(id, mode),
+  /** satu pintu tautan checkout - periode selalu lifetime */
+  checkoutHref: (id: LandingTierId) => buildCheckoutHref(id, LANDING_DEFAULT_PERIOD),
 } as const
 
 /**
- * Satu pintu pembacaan harga landing. Angka DIBACA dari `PLANS` untuk periode
- * yang sedang dipilih (30 hari atau akses selamanya) — tidak ada daftar harga
- * kedua yang bisa melenceng dari checkout.
+ * Satu pintu pembacaan harga landing. Angka DIBACA dari `PLANS[].lifetime` -
+ * tidak ada daftar harga kedua yang bisa melenceng dari checkout.
  */
-export function lpPlanPrice(id: LandingTierId, mode: LpPricingMode = 'lifetime'): number {
+export function lpPlanPrice(id: LandingTierId): number {
   const plan = PLANS.find((item) => item.id === id)
   if (!plan) throw new Error(`Paket ${id} tidak ada di PLANS`)
-  return mode === 'monthly' ? plan.monthly : plan.lifetime
+  return plan.lifetime
 }
 
-/**
- * Tagline kartu untuk periode aktif. Tagline per-periode ada di
- * `LandingTier.taglines`; kalau tidak ada, pakai `tagline` biasa.
- */
-export function lpTierTagline(tier: LandingTier, mode: LpPricingMode = 'lifetime'): string {
-  return tier.taglines?.[mode] ?? tier.tagline
+/** Tagline kartu - satu periode, jadi tidak ada varian per mode lagi. */
+export function lpTierTagline(tier: LandingTier): string {
+  return tier.tagline
 }
 
 
 /* ── SECTION #faq ───────────────────────────────────────────────────────────
-   KATEGORI PERTANYAAN (Milestone C) — 4 kategori, 11 pertanyaan yang SEMUA
+   KATEGORI PERTANYAAN (Milestone C) - 4 kategori, 11 pertanyaan yang SEMUA
    berasal dari repo/export:
      Umum            3 pertanyaan export General
      Harga & paket   1 pertanyaan export + 2 dari `FAQ_ITEMS`
@@ -1865,7 +1830,7 @@ export const LP_FAQ = {
       category: 'harga',
       question: 'Ada versi gratis ngga?',
       answer:
-        'Ngga ada. Karena berbayar, CatetInd 100% bebas iklan sampah dan data kamu ngga pernah dijual ke pihak ketiga. Kamu bisa pilih paket 30 hari buat coba dulu atau langsung sekali bayar buat akses selamanya.',
+        'Ngga ada. Karena berbayar, CatetInd 100% bebas iklan sampah dan data kamu ngga pernah dijual ke pihak ketiga. Paketnya sekali bayar buat akses selamanya, tanpa tagihan bulanan dan tanpa auto-debit, jadi kamu langsung dapet semua fitur dari hari pertama.',
     },
     {
       id: 'harga',
@@ -1914,10 +1879,10 @@ export const LP_FAQ = {
       category: 'privasi',
       question: 'Dataku bakal aman terus nggak?',
       answer:
-        'Aman dan ngga pernah dihapus, termasuk saat masa aktif paket 30 hari habis. Kamu tetap bisa buka dan ekspor semua catatan keuanganmu kapan aja.',
+        'Aman dan ngga pernah dihapus. Karena paketnya sekali bayar untuk akses selamanya, tidak ada masa aktif yang bisa habis. Kamu tetap bisa buka dan ekspor semua catatan keuanganmu kapan aja.',
     },
   ] satisfies readonly LpFaqItem[],
-  /** a11y: label tombol akordeon — pertanyaan ikut dibacakan */
+  /** a11y: label tombol akordeon - pertanyaan ikut dibacakan */
   toggle: (open: boolean, question: string) =>
     `${open ? 'Tutup' : 'Buka'} pertanyaan: ${question}`,
   contact: {
@@ -1954,10 +1919,10 @@ export interface LpContactField {
   maxLength: number
 }
 
-/** bentuk nilai form — dipakai komponen & pengujian logika WhatsApp/mailto */
+/** bentuk nilai form - dipakai komponen & pengujian logika WhatsApp/mailto */
 export interface LpContactValues {
   name: string
-  /** nomor WhatsApp ATAU email — satu kolom, dua bentuk */
+  /** nomor WhatsApp ATAU email - satu kolom, dua bentuk */
   contact: string
   question: string
 }
@@ -1992,7 +1957,7 @@ export const LP_CONTACT = {
         maxLength: 60,
       },
       /**
-       * Satu kolom untuk WhatsApp ATAU email, jadi `type="text"` —
+       * Satu kolom untuk WhatsApp ATAU email, jadi `type="text"` -
        * `type="email"` akan menolak nomor WhatsApp yang valid.
        */
       contact: {
@@ -2053,7 +2018,7 @@ export const LP_CONTACT = {
   ],
 } as const
 
-/** baris isi pesan — satu sumber untuk WhatsApp & email */
+/** baris isi pesan - satu sumber untuk WhatsApp & email */
 function contactMessageLines(values: LpContactValues): string[] {
   const fields = LP_CONTACT.form.fields
   return [

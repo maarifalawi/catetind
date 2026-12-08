@@ -1,4 +1,4 @@
-# LAPORAN paket 84 — harga akses selamanya · kunci fitur per tier · upgrade
+# LAPORAN paket 84 - harga akses selamanya · kunci fitur per tier · upgrade
 
 > Ringkas, tapi lengkap: apa yang berubah, keputusan yang saya ambil sendiri
 > beserta alasannya, dan hasil verifikasi. Semua berkas yang disebut bisa dibuka
@@ -24,7 +24,7 @@ putih). Tidak ada warna baru yang ditambahkan ke daftar izin.
 
 ---
 
-## 2. TUGAS 1 — harga akses selamanya + kunci fitur + upgrade
+## 2. TUGAS 1 - harga akses selamanya + kunci fitur + upgrade
 
 ### 2a. `lib/data/pricing.ts` = satu-satunya sumber harga & kemampuan
 
@@ -45,7 +45,7 @@ putih). Tidak ada warna baru yang ditambahkan ke daftar izin.
   `CAPABILITY_LABEL`, `lockedBadgeText()`, `buildUpgradeHref()`, copy
   `UPGRADE_COPY` + `LOCKED_FEATURE_COPY`, `SEKALI_BAYAR_BADGE`, `LIFETIME_LABEL`,
   dan `REFERRED_FRIEND_BENEFIT` (dipindah ke sini supaya `pricing.ts` tidak lagi
-  bergantung pada `referral.ts` — arah impor jadi bersih).
+  bergantung pada `referral.ts` - arah impor jadi bersih).
 
 ### 2b. Kunci fitur = peta kemampuan, **dan benar-benar terkunci di server**
 
@@ -78,7 +78,7 @@ putih). Tidak ada warna baru yang ditambahkan ke daftar izin.
   planId, purchasedAt }`.
 - `lib/subscription/plan.ts` membaca `user_subscriptions` dengan token
   pemanggil dan membedakan tiga hal: **tidak dikonfigurasi**, **belum beli**,
-  dan **gagal membaca** (`failed: true`) — ini yang membuat guard bisa
+  dan **gagal membaca** (`failed: true`) - ini yang membuat guard bisa
   fail-closed tanpa menuduh user.
 
 ### 2d. Harga landing & sisa periode
@@ -92,20 +92,20 @@ putih). Tidak ada warna baru yang ditambahkan ke daftar izin.
   `PaymentStartScreen`.
 - `app/checkout/bayar/page.tsx` sekarang menghitung paket yang sudah dimiliki
   **di server** (cookie → PostgREST) dan mengirim `ownedPlanId` + `isUpgrade`
-  ke layar bayar — jadi angka yang dilihat user di halaman itu sama persis
+  ke layar bayar - jadi angka yang dilihat user di halaman itu sama persis
   dengan angka yang diverifikasi route (tidak ada lomba waktu dengan provider
   status di klien).
 - **Diputuskan & dilaporkan**: `components/catetind/annual-plan-modal.tsx` dan
   `components/catetind/snap-payment-sheet.tsx` **DIHAPUS** (bukan dibiarkan
   mati). Keduanya sudah tidak pernah dibuka dari alur mana pun sejak paket 83;
   mempertahankannya berarti menyimpan dua jalur setengah jalan yang menjual
-  paket tahunan dan Snap — persis yang dilarang prompt.
+  paket tahunan dan Snap - persis yang dilarang prompt.
 - `components/catetind/checkout-screen.tsx`: pemilih periode dihapus total;
   yang tampil cuma `LIFETIME_LABEL`, dan daftar fitur terkunci dijelaskan.
 
 ---
 
-## 3. TUGAS 2 — nasib alur PERPANJANGAN → dijadikan UPGRADE
+## 3. TUGAS 2 - nasib alur PERPANJANGAN → dijadikan UPGRADE
 
 Karena akses sekarang selamanya, perpanjangan tidak punya arti. Yang saya
 kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6):
@@ -122,7 +122,7 @@ kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6)
    memilih paket; user yang sudah beli tapi belum di puncak → ajakan upgrade
    dengan selisihnya; di tier tertinggi → tidak dirender. Banner **hanya muncul
    saat paket user benar-benar diketahui**, dan sekarang bisa ditutup (dulu
-   sengaja tidak bisa, karena ia menjelaskan tombol yang mati — sekarang tidak
+   sengaja tidak bisa, karena ia menjelaskan tombol yang mati - sekarang tidak
    ada tombol mati yang bergantung padanya).
 4. **Fase grace/post-grace DIBUANG** dengan komentar tegas di
    `lib/data/upgrade.ts` dan `subscription-gate-provider.tsx` (alasan: mustahil
@@ -134,7 +134,7 @@ kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6)
 
 ---
 
-## 4. TUGAS 3 — identitas & data demo
+## 4. TUGAS 3 - identitas & data demo
 
 - `settings-panel-account.tsx`: `MEMBER_BADGE = '🏆 Founding Member #47'`
   (angka member KARANGAN) dihapus. Badge sekarang turunan paket nyata
@@ -154,7 +154,7 @@ kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6)
 
 ---
 
-## 5. TUGAS 4 & 5 — manifest, skeleton
+## 5. TUGAS 4 & 5 - manifest, skeleton
 
 - `app/manifest.ts`: `orientation: 'portrait'` **dihapus** (semua halaman punya
   tata letak `lg:`; memaksa portrait merusak tablet & foldable), dan
@@ -162,13 +162,13 @@ kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6)
   (`/budget`). `start_url: '/app'` & `scope: '/'` dibiarkan.
 - `components/catetind/screen-skeleton.tsx` (baru): kerangka kartu dengan token
   palet repo, `aria-busy`, animasi yang menghormati `prefers-reduced-motion`.
-  Dipakai `app/settings/loading.tsx` — **dan itu satu-satunya `loading.tsx` di
+  Dipakai `app/settings/loading.tsx` - **dan itu satu-satunya `loading.tsx` di
   repo**, karena di sana sidebar berasal dari `app/settings/layout.tsx` sehingga
   navigasi tetap hidup. Alasan arsitekturnya ditulis panjang di dalam
   `screen-skeleton.tsx` supaya orang berikutnya tidak "memperbaikinya" menjadi
   `app/loading.tsx` global (yang akan menghapus sidebar selama transisi).
   Opsi route-group `app/(app)/layout.tsx` **tidak** dikerjakan (butuh izin user,
-  risikonya besar) — saya usulkan di §7.
+  risikonya besar) - saya usulkan di §7.
 
 ---
 
@@ -191,7 +191,7 @@ kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6)
    jujur. Tidak ada jalur yang membalas 200 dengan akses yang belum tentu sah.
 4. **User yang belum pernah bayar:** di build demo TIDAK dikunci total (paket
    tidak diketahui), tapi saat backend aktif semua fitur berbayar tertutup dan
-   pencatatan ditahan (`inputLocked` — gerbang yang SUDAH ada sejak paket 23,
+   pencatatan ditahan (`inputLocked` - gerbang yang SUDAH ada sejak paket 23,
    sekarang pemicunya "belum ada paket"). **Ini pertanyaan terbuka §7.1 prompt**;
    kalau user mau app benar-benar read-only juga di build demo, jawabannya
    cukup satu baris di provider.
@@ -203,7 +203,7 @@ kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6)
    **Perlu konfirmasi user.**
 6. **`sultan` = tanpa batas kuota, tapi fair-use DITULIS** (§7.4 prompt):
    `AI_UNLIMITED_NOTE` di `lib/ai-quota.ts` dan paragraf kuota di ToS/privacy
-   menyebut pemakaian wajar secara terbuka — bukan pembatasan diam-diam.
+   menyebut pemakaian wajar secara terbuka - bukan pembatasan diam-diam.
 7. **`DEMO_PARTNER_JOINED` tetap memakai `DEMO_MODE`, bukan
    `SHOWS_SAMPLE_DATA` seperti saran prompt.** Alasannya: nilainya dikunci
    `lib/demo.test.ts` sebagai kontrak "satu gerbang `NEXT_PUBLIC_DEMO` untuk
@@ -223,7 +223,7 @@ kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6)
     sebagai nama *bagian* (paket & tagihan), dan mengganti nama berkas akan
     menyentuh banyak impor tanpa manfaat produk.
 11. **Label badge terkunci memakai `capabilityUnlockedBy()`** (paket TERENDAH
-    yang membuka), bukan paket berikutnya — supaya "buka di Paket Waras" tidak
+    yang membuka), bukan paket berikutnya - supaya "buka di Paket Waras" tidak
     berubah arti kalau user sudah di Waras dan memakai fitur Sultan.
 
 ---
@@ -231,18 +231,18 @@ kerjakan (sesuai rekomendasi prompt, dengan satu deviasi yang dijelaskan di §6)
 ## 7. Yang belum dikerjakan / perlu keputusan lanjutan
 
 1. **`app/(app)/layout.tsx` (route group)** untuk memungkinkan skeleton di
-   semua halaman app — sengaja belum, sesuai instruksi "usulkan dulu".
+   semua halaman app - sengaja belum, sesuai instruksi "usulkan dulu".
 2. **`lib/data/referral.ts` masih MOCK** (kode `RINA-X7K`, statistik teman),
    sudah diberi komentar "produksi: dari endpoint referral".
 3. **`DEMO_JOINED_CELEBRATION` / `DEMO_REALTIME_MOCK`** masih saklar demo lama;
    tidak disentuh karena di luar lingkup.
-4. **Tidak ada endpoint API khusus Joint Wallet** — datanya hidup di store
+4. **Tidak ada endpoint API khusus Joint Wallet** - datanya hidup di store
    klien (`lib/data/joint.ts`), jadi kuncinya saya pasang di layarnya
    (`joint-screen.tsx`), bukan di route server. Kalau nanti ada route API joint,
    `requireCapability(req, 'joint-wallet')` sudah tersedia untuk dipakai apa
    adanya.
 5. **`top-up-modal.tsx`** (isi ulang token AI) masih berlabel TODO untuk
-   pembayaran — di luar lingkup paket ini, tapi sekarang jadi satu-satunya jalur
+   pembayaran - di luar lingkup paket ini, tapi sekarang jadi satu-satunya jalur
    pembayaran yang tersisa di daftar TODO.
 
 ---

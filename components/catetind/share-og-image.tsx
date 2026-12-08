@@ -11,13 +11,13 @@ import {
 
 /* ── GAMBAR KARTU PENCAPAIAN (paket 63 · `next/og`) ──────────────────────────
    Membangkitkan gambar dari kartu yang SAMA dengan halaman `/share/[id]`
-   (`share-achievement-card.tsx`) — tanpa layanan luar, tanpa aset baru. Isinya
+   (`share-achievement-card.tsx`) - tanpa layanan luar, tanpa aset baru. Isinya
    HANYA field yang boleh publik (PRD 6572–6576): nol angka rupiah.
 
    Catatan implementasi: `ImageResponse` merender lewat mesin flexbox sederhana,
    jadi setiap elemen berisi anak WAJIB `display:flex`, dan warna ditulis inline
    memakai token palet (bukan kelas Tailwind). Ikon digambar sebagai bentuk
-   (lingkaran kecil) — bukan emoji — supaya tidak bergantung pada font emoji. */
+   (lingkaran kecil) - bukan emoji - supaya tidak bergantung pada font emoji. */
 
 export const SHARE_OG_SIZE = { width: 1200, height: 630 }
 export const SHARE_STORY_SIZE = { width: 1080, height: 1920 }
@@ -47,7 +47,7 @@ function ImageRow({ text, fontSize }: { text: string; fontSize: number }): React
   )
 }
 
-/** versi pratinjau tautan (OG/Twitter) — 1200×630 */
+/** versi pratinjau tautan (OG/Twitter) - 1200×630 */
 export function ShareOgImage({ card }: { card: ShareCard }): ReactElement {
   const rows = achievementRows(card)
   return (
@@ -99,7 +99,7 @@ export function ShareOgImage({ card }: { card: ShareCard }): ReactElement {
   )
 }
 
-/** versi Story (IG/WhatsApp Status) — 1080×1920, dipakai tombol "Share Report" */
+/** versi Story (IG/WhatsApp Status) - 1080×1920, dipakai tombol "Share Report" */
 export function ShareStoryImage({ card }: { card: ShareCard }): ReactElement {
   const rows = achievementRows(card)
   return (

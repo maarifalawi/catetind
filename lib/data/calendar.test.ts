@@ -56,7 +56,7 @@ const CONTEXTS = ['pribadi', 'keluarga', 'bersama'] as const
 /** periode demo yang sedang dibaca kalender: September 2026 */
 const SEPTEMBER = periodBounds(CALENDAR_TODAY, 'standard')
 const SEPT_22 = '2026-09-22'
-/** angka kanon paket 40 — dipakai sebagai pembanding, bukan diubah */
+/** angka kanon paket 40 - dipakai sebagai pembanding, bukan diubah */
 const BCA_OPENING = 1_450_000
 
 /** snapshot yang dibaca halaman kalender (satu store, tanpa React) */
@@ -92,14 +92,14 @@ describe('catat dari kalender → satu catatan di semua permukaan', () => {
         date: SEPT_22,
         clientTxId: 'kalender-1',
       },
-      /* dompet aktif konteks Pribadi — sama dengan `defaultWalletNameFor('pribadi')` */
+      /* dompet aktif konteks Pribadi - sama dengan `defaultWalletNameFor('pribadi')` */
       'BCA',
     )
 
     /* (a) daftar yang dibaca /history, kartu Home, dan /wallet/[id] */
     expect(recordedTransactions(snapshot()).map((tx) => tx.name)).toContain('Makan malam')
 
-    /* (b) saldo dompet yang DIPILIH bergerak — bukan dompet yang di-hardcode */
+    /* (b) saldo dompet yang DIPILIH bergerak - bukan dompet yang di-hardcode */
     expect(walletBalance(snapshot(), 'bca')).toBe(BCA_OPENING - 85_000)
 
     /* (c) kalender membacanya dari ledger, bukan dari daftar pribadinya */
@@ -113,7 +113,7 @@ describe('catat dari kalender → satu catatan di semua permukaan', () => {
       category: 'Makanan',
       context: 'pribadi',
     })
-    /* PAKET 56: entri tidak lagi membawa `status` — uang yang tercatat di ledger
+    /* PAKET 56: entri tidak lagi membawa `status` - uang yang tercatat di ledger
        memang uang yang sudah terjadi, jadi tidak ada ramalan yang perlu ditandai */
     expect(entry && 'status' in entry).toBe(false)
     /* jamnya pun sama dengan baris di Riwayat (`toHistoryTransaction`) */
@@ -172,13 +172,13 @@ describe('hapus & edit di Riwayat ikut terbaca kalender (tombstone & override ya
     /* BATAS YANG SUDAH DIKETAHUI (laporan 43, poin "belum bisa diverifikasi"
        #5): tombstone menyembunyikan baris dari SEMUA daftar, tapi baris
        ledger-nya masih ikut menghitung saldo (`balanceOf` membaca semua baris)
-       — jadi saldo TIDAK kembali saat catatan dihapus. Yang diuji di sini
+       - jadi saldo TIDAK kembali saat catatan dihapus. Yang diuji di sini
        adalah konsistensi DAFTAR, dan perilaku saldo itu dikunci apa adanya
        supaya perubahan rumus uang tidak lolos tanpa disadari. */
     expect(walletBalance(snapshot(), 'bca')).toBe(BCA_OPENING - 20_000)
 
     /* SIMULASI REFRESH: state dibaca ulang dari penyimpanan yang sama seperti
-       saat hidrasi IndexedDB — tombstone bertahan, catatannya tidak lahir lagi */
+       saat hidrasi IndexedDB - tombstone bertahan, catatannya tidak lahir lagi */
     const before = snapshot()
     const afterReload = mergeMoneySnapshot({
       wallets: [...before.wallets],
@@ -215,14 +215,14 @@ describe('jendela periode & konteks uang', () => {
     )
 
     expect(namesFor(snapshot(), 'all')).not.toContain('Jajan Agustus')
-    /* periode Agustus memuatnya — jadi yang menyaring adalah JENDELA, bukan bug */
+    /* periode Agustus memuatnya - jadi yang menyaring adalah JENDELA, bukan bug */
     const august = periodBounds(parseISO('2026-08-20'), 'standard')
     expect(calendarEntriesFromLedger(snapshot(), august).map((entry) => entry.name)).toContain(
       'Jajan Agustus',
     )
   })
 
-  it('catatan dompet Keluarga tidak bocor ke Pribadi — konteks dibaca dari dompetnya', () => {
+  it('catatan dompet Keluarga tidak bocor ke Pribadi - konteks dibaca dari dompetnya', () => {
     saveFromCalendar(
       { amount: 25_000, note: 'Belanja sayur', type: 'expense', date: SEPT_22 },
       /* 'Tunai' = dompet konteks Keluarga di WALLET_SEED */
@@ -259,7 +259,7 @@ describe('jendela periode & konteks uang', () => {
   })
 })
 
-describe('pindah dana bukan belanja — dan tidak ditawarkan sebagai catatan kalender', () => {
+describe('pindah dana bukan belanja - dan tidak ditawarkan sebagai catatan kalender', () => {
   it('pindah dana masuk sebagai `money_movement` dan tidak menambah belanja hari itu', () => {
     postTransfer({
       fromWalletId: 'bca',
@@ -292,11 +292,11 @@ describe('pindah dana bukan belanja — dan tidak ditawarkan sebagai catatan kal
 })
 
 
-/* ── PAKET 56 — KALENDER TANPA RAMALAN ────────────────────────────────────────
+/* ── PAKET 56 - KALENDER TANPA RAMALAN ────────────────────────────────────────
    Empat janji yang diuji di sini, semuanya lewat fungsi yang BENAR-BENAR dipakai
    halaman `/calendar`:
 
-     1. tidak ada entri yang lahir dengan status ramalan — kontrak `status`
+     1. tidak ada entri yang lahir dengan status ramalan - kontrak `status`
         hilang dari `CalendarEntry`;
      2. entri demo tidak pernah bertanggal setelah hari ini;
      3. hari masa depan yang kosong → `tone: 'none'`, tanpa `forecast`/`plannedCount`;
@@ -309,7 +309,7 @@ describe('pindah dana bukan belanja — dan tidak ditawarkan sebagai catatan kal
 /** hari masa depan di periode yang sedang dibaca (dulu: tanggal Kredivo seed) */
 const FUTURE_DAY = '2026-09-28'
 
-/** entri kalender minimal — semua field wajib terisi, `name` = id */
+/** entri kalender minimal - semua field wajib terisi, `name` = id */
 function testEntry(entry: {
   id: string
   date: string
@@ -333,7 +333,7 @@ describe('kalender cashflow tanpa ramalan (paket 56)', () => {
       expect('status' in entry).toBe(false)
       expect(entry.date <= CALENDAR_TODAY_ISO).toBe(true)
     }
-    /* dipanggil ulang pun tetap dipotong di hari ini — tidak ada entri masa depan
+    /* dipanggil ulang pun tetap dipotong di hari ini - tidak ada entri masa depan
        yang bisa "lahir sebagai fakta" setelah ramalan dihapus */
     expect(buildCalendarEntries(CALENDAR_TODAY_ISO).filter((e) => e.date > CALENDAR_TODAY_ISO)).toEqual(
       [],
@@ -351,7 +351,7 @@ describe('kalender cashflow tanpa ramalan (paket 56)', () => {
     expect(cell.totalSpend).toBe(0)
     expect(cell.tone).toBe('none')
     /* H7-4 (audit UI/UX): hari mendatang yang kosong TIDAK lagi krem `empty`
-       (dulu terbaca seperti status hijau/"nol jajan") — ia muka `upcoming` yang
+       (dulu terbaca seperti status hijau/"nol jajan") - ia muka `upcoming` yang
        netral supaya kalender tidak menjanjikan apa pun untuk uang yang belum
        terjadi. */
     expect(calendarCellLook(cell)).toBe('upcoming')
@@ -400,7 +400,7 @@ describe('kalender cashflow tanpa ramalan (paket 56)', () => {
     expect(calendarCellLook(day('2026-09-18'))).toBe('spend')
   })
 
-  it('ringkasan periode hanya berisi fakta — plannedDays & forecast dihapus', () => {
+  it('ringkasan periode hanya berisi fakta - plannedDays & forecast dihapus', () => {
     const entries: CalendarEntry[] = [
       testEntry({ id: 'kos', date: '2026-09-20', amount: 1_500_000, type: 'fixed_bill' }),
       testEntry({ id: 'kopi', date: '2026-09-24', amount: 25_000, type: 'variable_expense' }),
@@ -437,7 +437,7 @@ beforeEach(() => {
      · seri demo yang bertanggal tetap TIDAK bocor ke luar jendela periode yang
        sedang dibaca (kalau bocor, hari di luar siklus ikut dihitung statistik).
 
-   Semuanya fungsi murni yang dipakai halaman — tidak ada rumus salinan. */
+   Semuanya fungsi murni yang dipakai halaman - tidak ada rumus salinan. */
 
 describe('jangkar "hari ini" & siklus gajian user (paket 60.5)', () => {
   const HARI_INI = '2026-09-28'
@@ -456,7 +456,7 @@ describe('jangkar "hari ini" & siklus gajian user (paket 60.5)', () => {
     expect(besok.isFuture).toBe(true)
     /* hanya SATU sel yang boleh mengaku hari ini */
     expect(grid.cells.filter((cell) => cell.isToday)).toHaveLength(1)
-    /* jangkar seed tetap 25 Sep: tanpa `todayIso`, jawabannya berbeda — inilah
+    /* jangkar seed tetap 25 Sep: tanpa `todayIso`, jawabannya berbeda - inilah
        yang dulu tampil di layar (temuan AKAR B) */
     expect((selectCell(gridAt(CALENDAR_TODAY_ISO), '2026-09-25') as CalendarCell).isToday).toBe(true)
   })
@@ -494,7 +494,7 @@ describe('jangkar "hari ini" & siklus gajian user (paket 60.5)', () => {
     expect((selectCell(grid, '2026-09-26') as CalendarCell).monthShort).toBe('Sep')
 
     /* sel di minggu pertama tetap digambar (biar barisnya utuh) tapi BUKAN
-       bagian periode — statistik & ringkasan tidak ikut menghitungnya */
+       bagian periode - statistik & ringkasan tidak ikut menghitungnya */
     const sebelumPeriode = selectCell(grid, '2026-09-21') as CalendarCell
     expect(sebelumPeriode.inPeriod).toBe(false)
     expect(summarizePeriod(grid.cells).cleanDays).toBeLessThanOrEqual(grid.periodLength)
@@ -528,7 +528,7 @@ describe('jangkar "hari ini" & siklus gajian user (paket 60.5)', () => {
 
   it('entri demo bertanggal tetap tidak bocor ke ringkasan periode', () => {
     /* Seri demo dibangun dengan jangkar seed (25 Sep): gaji bulanan tgl 25 ada di
-       sana. Di siklus 26 Sep–25 Okt, entri itu di LUAR jendela — grid boleh
+       sana. Di siklus 26 Sep–25 Okt, entri itu di LUAR jendela - grid boleh
        menggambarnya sebagai sel di luar periode, tapi TIDAK boleh menjumlahkannya
        ke ringkasan periode (kalau bocor, angka pemasukan siklus jadi palsu). */
     expect(CALENDAR_ENTRIES.some((entry) => entry.date === CALENDAR_TODAY_ISO)).toBe(true)

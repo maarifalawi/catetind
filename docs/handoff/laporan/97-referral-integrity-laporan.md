@@ -1,4 +1,4 @@
-# Laporan Paket 97 — Integritas Kode Teman (Diskon 10% + Reward Pengundang)
+# Laporan Paket 97 - Integritas Kode Teman (Diskon 10% + Reward Pengundang)
 
 > **Tanggal:** 19 Okt 2026
 > **Pemicu:** “Kode dari teman (opsional) ini udah fix berfungsi apa ngga? terus potongannya berapa?”
@@ -48,10 +48,10 @@ Reward pengundang = **601.500 token AI** (`REFERRAL_REWARD_TOKENS = AI_BASE_TOKE
 
 ## Alur akhir
 
-1. `/checkout` — kode diperiksa ke `/api/referral/validate`; diskon baru tampil setelah `verified: true`.
-2. `/checkout/bayar` — kode diverifikasi lagi; total diskon dihitung dari `priceFor()`.
-3. `POST /api/payment/charge` — kode diverifikasi ulang, relasi dicatat, `expected_amount` = nominal tagihan, `referral_code` disimpan.
-4. Webhook Midtrans — nominal cocok → paket dipenuhi; relasi ditemukan lewat `referred_user_id` → reward 601.500 token ke pengundang (sekali per relasi/order).
+1. `/checkout` - kode diperiksa ke `/api/referral/validate`; diskon baru tampil setelah `verified: true`.
+2. `/checkout/bayar` - kode diverifikasi lagi; total diskon dihitung dari `priceFor()`.
+3. `POST /api/payment/charge` - kode diverifikasi ulang, relasi dicatat, `expected_amount` = nominal tagihan, `referral_code` disimpan.
+4. Webhook Midtrans - nominal cocok → paket dipenuhi; relasi ditemukan lewat `referred_user_id` → reward 601.500 token ke pengundang (sekali per relasi/order).
 
 ## Verifikasi
 
@@ -79,4 +79,4 @@ Reward pengundang = **601.500 token AI** (`REFERRAL_REWARD_TOKENS = AI_BASE_TOKE
   berikutnya untuk relasi itu bisa langsung dikaitkan webhook.
 - Pembayaran Midtrans **tidak** di-charge pada verifikasi ini (tidak membuat tagihan nyata);
   yang diuji adalah aturan harga/relasi/reward + route validasi + webhook lewat unit test.
-- Data kode & riwayat di halaman `/referral` masih MOCK (`REFERRAL_IS_SAMPLE`) — bukan bagian paket ini.
+- Data kode & riwayat di halaman `/referral` masih MOCK (`REFERRAL_IS_SAMPLE`) - bukan bagian paket ini.

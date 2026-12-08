@@ -11,7 +11,7 @@
    Akibatnya lima halaman bisa menyebut tanggal yang BERBEDA pada hari yang
    sama: strip "7 Hari ke Depan" di /bills mulai dari 25 Sep, jangkar /calendar
    25 Sep, label "Hari ini" di /joint 25 Sep, sementara Home & /budget memakai
-   27 Sep. Bukan cuma tidak konsisten — itu klaim palsu di depan user
+   27 Sep. Bukan cuma tidak konsisten - itu klaim palsu di depan user
    ("hari ini" yang bukan hari ini), dan aturan repo melarangnya (kanon
    "jujur di setiap klaim", PRD 244).
 
@@ -19,7 +19,7 @@
    ------------------------------------------------------------------
    1. Satu-satunya definisi "hari ini" = file ini. Semua jangkar UI memakai
       `todayISO()` / `useTodayISO()`; konstanta tanggal di `lib/data/*` TURUN
-      menjadi jangkar DEFAULT untuk render server, test, dan data seed — bukan
+      menjadi jangkar DEFAULT untuk render server, test, dan data seed - bukan
       lagi sumber tanggal yang dilihat user.
    2. DATA SEED tetap bertanggal tetap (demo stabil & bebas hydration
       mismatch). Yang bergerak cuma JANGKAR: "hari ini", "kemarin", rentang
@@ -35,7 +35,7 @@
    (`lib/data/history.ts`, `lib/data/joint.ts`), dan begitu ada `useState` di
    dalamnya, build Next menolak dengan "importing a module that depends on
    useState into a React Server Component module". Jadi: fungsi murni di sini,
-   hook-nya di file `'use client'` — sama seperti `lib/use-push-notifications.ts`. */
+   hook-nya di file `'use client'` - sama seperti `lib/use-push-notifications.ts`. */
 
 /** tanggal LOKAL (bukan UTC) dalam format `YYYY-MM-DD` */
 export function localISODate(date: Date = new Date()): string {
@@ -61,7 +61,7 @@ export function todayISO(): string {
  * Tanggal (1–31) dari sebuah string `YYYY-MM-DD`.
  *
  * Dipakai pemanggil yang butuh "hari ke berapa hari ini" (mis. status telat
- * tagihan) — supaya `Number(iso.slice(8, 10))` tidak ditulis ulang di setiap
+ * tagihan) - supaya `Number(iso.slice(8, 10))` tidak ditulis ulang di setiap
  * komponen, dan tanggal rusak tidak pernah jadi `NaN` yang menyebar.
  */
 export function dayOfMonth(iso: string, fallback = 1): number {

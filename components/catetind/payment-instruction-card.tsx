@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { CheckCircle2, Clock, Copy, ExternalLink, Info, RefreshCw, XCircle, ArrowLeft } from 'lucide-react'
 import { toast } from 'sonner'
@@ -9,18 +10,18 @@ import { PAY_CARD_COPY, PAY_METHOD_COPY, formatIDR } from '@/lib/data/pricing'
 import type { PaymentMethodId } from '@/lib/payments/methods'
 import type { PaymentInstructions, PaymentState } from '@/lib/payments/types'
 
-/* ── KARTU PEMBAYARAN (paket 83) — INSTRUKSI BAYAR DI DALAM APP ──────────────
+/* ── KARTU PEMBAYARAN (paket 83) - INSTRUKSI BAYAR DI DALAM APP ──────────────
    Muncul setelah user menekan "Bayar sekarang": QRIS (gambar + isi QR), nomor
-   Virtual Account, tautan e-wallet, atau kode Mandiri Bill — semuanya di dalam
+   Virtual Account, tautan e-wallet, atau kode Mandiri Bill - semuanya di dalam
    tema app, tanpa pindah domain. Di desktop isinya melebar dua kolom (QR di
    kiri, angka/kode di kanan); di mobile tetap satu kolom.
 
    Tiga hal yang sengaja TIDAK dilakukan di sini:
-     · menggambar QR/VA sendiri — kalau provider tidak mengirim instruksinya,
+     · menggambar QR/VA sendiri - kalau provider tidak mengirim instruksinya,
        kartu mengatakannya apa adanya dan menawarkan ganti metode;
-     · mengklaim "sudah dibayar" dari timer — status datang dari SERVER
+     · mengklaim "sudah dibayar" dari timer - status datang dari SERVER
        (`GET /api/payment/status`, yang membaca DB + Midtrans);
-     · membiarkan tagihan kedaluwarsa jadi layar buntu — selalu ada tombol
+     · membiarkan tagihan kedaluwarsa jadi layar buntu - selalu ada tombol
        "bikin tagihan baru" / "ganti metode". */
 
 const POLL_MS = 4000
@@ -32,7 +33,7 @@ export interface ActiveInvoice {
   method: PaymentMethodId
   amount: number
   expiresAt: string | null
-  /** instruksi QR/VA dari Core API (jalur lama) — Snap tidak mengirimnya */
+  /** instruksi QR/VA dari Core API (jalur lama) - Snap tidak mengirimnya */
   instructions: PaymentInstructions | null
   /**
    * Halaman pembayaran Midtrans (Snap). Sejak revisi ini halamannya DI-EMBED
@@ -40,7 +41,7 @@ export interface ActiveInvoice {
    * dipakai sebagai jalan keluar kalau iframe diblokir browser/jaringan.
    */
   redirectUrl?: string | null
-  /** token Snap — dipakai `snap.js` untuk menggambar instruksi bayar */
+  /** token Snap - dipakai `snap.js` untuk menggambar instruksi bayar */
   token?: string | null
   /** konfigurasi `snap.js` dari server (client key + URL skrip sesuai mode) */
   snap?: { clientKey: string; scriptUrl: string } | null
@@ -62,11 +63,11 @@ function formatRemaining(ms: number): string {
    langkah tambahan untuk satu niat yang sudah jelas.
 
    `snap.js` bisa menggambar halaman pembayarannya langsung di elemen halaman
-   kita — tetapi lewat API `snap.embed(token, { embedId })`, BUKAN
+   kita - tetapi lewat API `snap.embed(token, { embedId })`, BUKAN
    `snap.pay()`. `snap.pay()` hanya menerima opsi popup; menyelipkan `embedId`
    di sana ditolak oleh skripnya sendiri (`Unsupported option embedId`), dan
    itulah sebabnya kartu ini dulu selalu berakhir dengan pesan "instruksi bayar
-   tidak bisa ditampilkan" + tautan tab baru — di localhost MAUPUN produksi.
+   tidak bisa ditampilkan" + tautan tab baru - di localhost MAUPUN produksi.
    Jadi: satu klik → instruksi QRIS/VA muncul di kartu ini juga. Metode sudah
    terkunci dari server (`enabled_payments`, lihat `snapEnabledPayments`), jadi
    tidak ada pemilihan kedua. `redirectUrl` tetap disediakan sebagai jalan
@@ -94,7 +95,7 @@ let embeddedSnapToken: string | null = null
  * (terbukti dari `snap.js`: `case "hide": … w.onClose && w.onClose(), A.hide()`).
  * Tanpa penanda ini, saat sebuah kartu baru menggambar QR-nya dan menutup token
  * lama, handler `onClose` milik kartu lama akan dianggap "user menutup" lalu
- * mengembalikan layar QRIS yang BARU ke daftar metode — QR yang baru hilang.
+ * mengembalikan layar QRIS yang BARU ke daftar metode - QR yang baru hilang.
  * Jendela 1,5 detik cukup: event `hide` dari iframe tiba lewat postMessage,
  * bukan detik yang sama.
  */
@@ -146,7 +147,7 @@ function loadSnapScript(scriptUrl: string, clientKey: string): Promise<boolean> 
   })
 }
 
-/** nilai yang bisa disalin — polanya sama dengan referral-screen (`navigator.clipboard` + toast) */
+/** nilai yang bisa disalin - polanya sama dengan referral-screen (`navigator.clipboard` + toast) */
 function CopyField({ label, value, large = false }: { label: string; value: string; large?: boolean }) {
   const [copied, setCopied] = useState(false)
 
@@ -189,6 +190,9 @@ export function PaymentInstructionCard({
   sandbox = false,
   onSwitchMethod,
   onNewInvoice,
+  onSettled,
+  settledBody,
+  settledRedirectHref,
 }: {
   invoice: ActiveInvoice
   /** true = tagihan dari Midtrans sandbox (hanya bisa dibayar lewat simulator) */
@@ -197,10 +201,23 @@ export function PaymentInstructionCard({
   onSwitchMethod: () => void
   /** minta tagihan baru untuk metode yang sama */
   onNewInvoice: () => void
+  /** dipanggil SEKALI saat status menjadi `settled` (mis. baca ulang kuota AI) */
+  onSettled?: () => void
+  /** kalimat penutup saat lunas; default = copy checkout paket */
+  settledBody?: string
+  /**
+   * Tujuan setelah lunas. `undefined` = `/checkout/selesai` (alur paket).
+   * `null` = TETAP di tempat - dipakai Top Up token AI, karena yang bertambah
+   * hanya saldo token, bukan paket, jadi halaman "Aksesmu aktif" salah tujuan.
+   */
+  settledRedirectHref?: string | null
 }) {
   const router = useRouter()
   const [state, setState] = useState<CardState>('checking')
   const [remaining, setRemaining] = useState<number | null>(null)
+  /** true setelah mount - portal butuh `document`, yang tidak ada saat SSR */
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
 
   const methodCopy = PAY_METHOD_COPY[invoice.method]
 
@@ -225,7 +242,7 @@ export function PaymentInstructionCard({
     void check()
   }, [check])
 
-  /* polling ±4 detik selagi belum kelar — statusnya milik server, bukan timer */
+  /* polling ±4 detik selagi belum kelar - statusnya milik server, bukan timer */
   useEffect(() => {
     if (state !== 'checking' && state !== 'pending' && state !== 'unknown') return
     const timer = setInterval(() => void check(), POLL_MS)
@@ -245,14 +262,25 @@ export function PaymentInstructionCard({
     return () => clearInterval(timer)
   }, [invoice.expiresAt])
 
-  /* pembayaran masuk → halaman konfirmasi yang sudah ada (mem-poll status paket) */
+  /* pembayaran masuk → (a) beri tahu pemanggil supaya meter kuota dibaca ulang,
+     lalu (b) pindah ke halaman konfirmasi. Pemanggil bisa MEMATIKAN redirect
+     (`settledRedirectHref = null`) untuk top up token AI: yang bertambah hanya
+     saldo token, bukan paket, jadi halaman "Aksesmu aktif" bukan tujuan yang
+     benar. */
+  const settledRef = useRef(onSettled)
+  useEffect(() => {
+    settledRef.current = onSettled
+  }, [onSettled])
+
   useEffect(() => {
     if (state !== 'settled') return
-    const timer = setTimeout(() => {
-      router.push(`/checkout/selesai?order_id=${encodeURIComponent(invoice.orderId)}`)
-    }, SETTLED_REDIRECT_MS)
+    settledRef.current?.()
+    if (settledRedirectHref === null) return
+    const target =
+      settledRedirectHref ?? `/checkout/selesai?order_id=${encodeURIComponent(invoice.orderId)}`
+    const timer = setTimeout(() => router.push(target), SETTLED_REDIRECT_MS)
     return () => clearTimeout(timer)
-  }, [state, invoice.orderId, router])
+  }, [state, invoice.orderId, router, settledRedirectHref])
 
   const timeUp = remaining !== null && remaining <= 0
   const dead = state === 'expired' || state === 'failed' || (timeUp && state !== 'settled')
@@ -270,7 +298,7 @@ export function PaymentInstructionCard({
 
   /* Dua jalan keluar dari layar QRIS, satu tujuan (daftar metode):
        · tombol panah milik kita, dan
-       · tombol X DI DALAM iframe Snap — `snap.js` meneruskannya sebagai
+       · tombol X DI DALAM iframe Snap - `snap.js` meneruskannya sebagai
          `onClose` lalu menyembunyikan iframe-nya sendiri. Tanpa penanganan di
          sini, layar kita tetap terbuka dengan kotak kosong. */
   const switchRef = useRef(onSwitchMethod)
@@ -289,7 +317,7 @@ export function PaymentInstructionCard({
 
   /* Muat `snap.js` lalu gambar halaman pembayarannya di elemen `SNAP_EMBED_ID`.
      Kalau skripnya tidak bisa dimuat (diblokir), kartu memberi tahu apa adanya
-     dan menyisakan tautan "buka di tab baru" — bukan layar buntu. */
+     dan menyisakan tautan "buka di tab baru" - bukan layar buntu. */
   useEffect(() => {
     if (dead || settled) return
     if (!snapToken || !snapScriptUrl || !snapClientKey) return
@@ -329,7 +357,7 @@ export function PaymentInstructionCard({
        (`snap.js → detach()`) TANPA memanggil `onClose`. Dibuktikan di uji
        browser: iframe hilang, layar QRIS kita tetap terbuka dengan kotak
        kosong. Karena itu kepergian iframe dari container kita dipantau
-       langsung — kalau hilang dan itu bukan ulah kita sendiri, layar ditutup
+       langsung - kalau hilang dan itu bukan ulah kita sendiri, layar ditutup
        rapi lewat `handleSnapClose()` yang mengecek status lebih dulu. */
     const container = document.getElementById(SNAP_EMBED_ID)
     let closeTimer = 0
@@ -340,7 +368,7 @@ export function PaymentInstructionCard({
       if (Date.now() - programmaticSnapHideAt < 1_500) return
       /* Iframe bisa DILEPAS SESAAAT lalu dipasang lagi: tombol "Download QRIS"
          dan "Check status" membuat halaman Snap menggambar ulang dirinya. Jadi
-         tunggu dulu 0,8 detik — kalau iframe-nya kembali, ini bukan "user
+         tunggu dulu 0,8 detik - kalau iframe-nya kembali, ini bukan "user
          menutup" dan layar QRIS tidak boleh ikut tertutup. */
       window.clearTimeout(closeTimer)
       closeTimer = window.setTimeout(() => {
@@ -379,7 +407,7 @@ export function PaymentInstructionCard({
    * QRIS = SATU LAYAR, TANPA INFORMASI DOBEL.
    *
    * Kalau tagihannya QRIS (dan iframe Snap tersedia), layar ini MENGGANTIKAN
-   * kartu pembayaran — bukan ditambahkan di atasnya. Alasannya keluhan pemilik
+   * kartu pembayaran - bukan ditambahkan di atasnya. Alasannya keluhan pemilik
    * produk: satu halaman menampilkan nominal dua kali, status dua kali, dua
    * tombol keluar, plus nomor order yang tidak dipakai siapa pun.
    *
@@ -387,7 +415,7 @@ export function PaymentInstructionCard({
    * QR milik provider, atau memang tidak perlu): judul kartu, pill status,
    * label "Total", "Menunggu pembayaran selesai", "Ganti metode", "Cek status",
    * "Perbesar QR", "Scan dari aplikasi apa pun", dan nomor order. Status tetap
-   * dicek otomatis tiap ±4 detik oleh efek polling di atas — jadi tombol "Cek
+   * dicek otomatis tiap ±4 detik oleh efek polling di atas - jadi tombol "Cek
    * status" memang tidak dibutuhkan.
    */
   const qrisStage = live && snapEmbed && invoice.method === 'qris'
@@ -406,7 +434,7 @@ export function PaymentInstructionCard({
   }, [qrisStage])
 
   if (qrisStage) {
-    return (
+    const overlay = (
       <div
         role="dialog"
         aria-modal="true"
@@ -443,7 +471,7 @@ export function PaymentInstructionCard({
             </button>
           </div>
 
-          {/* QR dari provider — satu-satunya isi layar.
+          {/* QR dari provider - satu-satunya isi layar.
               TINGGI DIPAKU ±660px: halaman QRIS Snap tingginya ~640px (diukur
               di 360/390/768/1440), jadi kotak setinggi layar menyisakan ruang
               kosong besar di bawah, sedangkan kotak `flex-1` yang lebih pendek
@@ -484,6 +512,19 @@ export function PaymentInstructionCard({
         </div>
       </div>
     )
+
+    /* ── PORTAL WAJIB, BUKAN `return` BIASA ──────────────────────────────────
+       Kartu ini dipasang di dalam panel modal (Top Up) yang memakai
+       `transform` + `overflow-hidden`. Elemen `fixed inset-0` di dalam ancestor
+       ber-`transform` diposisikan relatif ke PANEL itu (bukan viewport), lalu
+       dipotong `overflow-hidden` → layar QRIS terlihat KEPOTONG di tengah
+       (laporan pemilik produk: "mau top up token, tampilannya kepotong").
+       Portal memindahkan layar QRIS ke <body>, jadi ia benar-benar layar penuh
+       dan bisa digulir. Sebelum mount (`document` belum ada) pakai render
+       biasa supaya SSR/first paint tetap sama. */
+    return mounted && typeof document !== 'undefined'
+      ? createPortal(overlay, document.body)
+      : overlay
   }
 
   return (
@@ -533,7 +574,7 @@ export function PaymentInstructionCard({
       )}
 
       {/* Cadangan: kalau konfigurasi `snap.js` belum ada di server (client key
-          kosong), kartu tetap memberi JALAN keluar ke halaman pembayaran —
+          kosong), kartu tetap memberi JALAN keluar ke halaman pembayaran -
           bukan layar buntu tanpa tombol. */}
       {live && !snapEmbed && snapRedirect && (
         <div className="mt-4 rounded-2xl bg-canvas px-4 py-4 ring-1 ring-soil/12">
@@ -679,7 +720,8 @@ export function PaymentInstructionCard({
 
       {settled && (
         <p className="mt-4 rounded-2xl bg-mint/25 px-3.5 py-3 text-[13.5px] font-medium text-forest ring-1 ring-forest/10">
-          {PAY_CARD_COPY.settledTitle} · <span className="font-normal">{PAY_CARD_COPY.settledBody}</span>
+          {PAY_CARD_COPY.settledTitle} ·{' '}
+          <span className="font-normal">{settledBody ?? PAY_CARD_COPY.settledBody}</span>
         </p>
       )}
 

@@ -1,4 +1,4 @@
-# 61 — Kekayaan & Hutang + Joint (Uang Bersama)
+# 61 - Kekayaan & Hutang + Joint (Uang Bersama)
 
 **Baca dulu:** `docs/handoff/AUDIT-UANG-2026-09.md` (AKAR A & B, §4 aturan hapus, §5);
 `docs/handoff/laporan/50-store-kekayaan-lintas-halaman-laporan.md` (khusus poin 4 di §7);
@@ -25,10 +25,10 @@
   (`wealth-hutang.tsx:990-997`). Jadikan aksi yang **LANGSUNG TERLIHAT** di kartu.
 - Tambah aksi Edit + Hapus dengan `ConfirmDeleteDialog` + Undo.
 - **Copy konfirmasi WAJIB jujur** (keputusan paket 50, `50-...:90`): menghapus catatan hutang
-  **tidak** menghapus baris kas — uang yang sudah dibayar itu fakta. Sebut juga akibatnya ke
+  **tidak** menghapus baris kas - uang yang sudah dibayar itu fakta. Sebut juga akibatnya ke
   Net Worth.
 - Sisi "Hutangku" & "Piutangku" masing-masing harus punya empty state + cara memilih yang jelas.
-- AC: skenario lengkap — buat hutang Rp X → catat bayar Rp Y → edit nominal → hapus; catat saldo
+- AC: skenario lengkap - buat hutang Rp X → catat bayar Rp Y → edit nominal → hapus; catat saldo
   dompet & Net Worth di SETIAP langkah (tabel).
 - Test: tambahan di `lib/money/wealth-store.test.ts` (≥ 6 kasus untuk `editDebt` + kombinasi
   edit setelah ada pembayaran + delete setelah ada pembayaran).
@@ -49,7 +49,7 @@
   adalah seed, sehingga kantong yang baru dibuat bisa tampil berisi catatan.
   Ini satu-satunya cara klaim "baru dibuat" bisa dipercaya.
 - Nyatakan relasinya dengan kas pribadi di UI: kantong bersama **TIDAK** menyentuh
-  `lib/money/store.ts` (`joint-store.ts:69-72`) — jangan biarkan user menebak.
+  `lib/money/store.ts` (`joint-store.ts:69-72`) - jangan biarkan user menebak.
 - Hapus transaksi joint: `joint-store.ts` **NOL** fungsi delete. Tambah hapus PER BARIS, hanya untuk
   baris yang BELUM disettle, dengan copy yang menyebut bahwa ini mengubah saldo patungan partner.
 - Jelaskan apa yang terjadi pada `isEmptyJoint` (`joint-screen.tsx:495`) saat partner belum gabung.
@@ -64,4 +64,4 @@
 2. Tabel skenario hutang/aset lengkap dengan saldo & Net Worth per langkah.
 3. Tabel 3 keadaan `/joint` + apa yang tampil di masing-masing.
 4. Laporan `docs/handoff/laporan/61-kekayaan-hutang-joint-laporan.md` + batas jujur (termasuk:
-   realtime `/joint` hanya nyata kalau ada sesi Supabase — jangan diklaim lebih).
+   realtime `/joint` hanya nyata kalau ada sesi Supabase - jangan diklaim lebih).

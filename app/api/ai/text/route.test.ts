@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { NextRequest, NextResponse } from 'next/server'
 
 /* Route AI diuji dengan identitas pemanggil, provider, dan pembatas laju
-   DI-MOCK: yang diperiksa adalah ATURAN endpoint — kapan menolak, kapan jujur
+   DI-MOCK: yang diperiksa adalah ATURAN endpoint - kapan menolak, kapan jujur
    berkata belum tersambung. Sejak paket 70 identitas dibaca `aiCallerId()`
    (sesi Supabase bila ada, kalau tidak identitas anonim per-jaringan), jadi
    endpoint ini tetap jalan di Dashboard yang memang bisa dipakai tanpa login.
@@ -14,7 +14,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
    `textModel` sengaja TIDAK lagi ada di mock: route berhenti bergantung pada
    nama model penyedia (field `model` kini `AI_ENGINE_ID`). Kalau suatu saat ada
-   yang memakainya lagi, test di file ini gagal — bukan bocor diam-diam. */
+   yang memakainya lagi, test di file ini gagal - bukan bocor diam-diam. */
 
 vi.mock('@/lib/ai/caller', () => ({ aiCallerId: vi.fn(() => 'anon:local') }))
 vi.mock('@/lib/ai/provider', async (importOriginal) => {
@@ -62,7 +62,7 @@ function answers(reply: string): void {
 afterEach(() => vi.clearAllMocks())
 
 describe('POST /api/ai/text', () => {
-  it('tanpa sesi TETAP dijawab (tidak 401) — Dashboard bisa dipakai tanpa login', async () => {
+  it('tanpa sesi TETAP dijawab (tidak 401) - Dashboard bisa dipakai tanpa login', async () => {
     ready()
     answers('Halo!')
     const res = await POST(request({ messages: [{ role: 'user', content: 'hi' }] }))
@@ -105,7 +105,7 @@ describe('POST /api/ai/text', () => {
 
   it('provider rate-limit → 429 reason rate-limit (UI jatuh ke aturan lokal)', async () => {
     ready()
-    /* `logAiFailure()` yang asli menulis ke console.warn — dibungkam di sini
+    /* `logAiFailure()` yang asli menulis ke console.warn - dibungkam di sini
        supaya keluaran test bersih (yang diuji perilakunya, bukan suara lognya;
        isi lognya sendiri dikunci di `lib/ai/provider.test.ts`). */
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -118,7 +118,7 @@ describe('POST /api/ai/text', () => {
   })
 })
 
-describe('POST /api/ai/text — pagar di luar konteks & klaim (paket 80)', () => {
+describe('POST /api/ai/text - pagar di luar konteks & klaim (paket 80)', () => {
   it('pertanyaan di luar konteks DITOLAK tanpa memanggil provider', async () => {
     ready()
     const res = await POST(
@@ -196,7 +196,7 @@ describe('POST /api/ai/text - kunci fitur per tier (paket 84)', () => {
 describe('POST /api/ai/text - nama mesin publik & kebocoran vendor (paket 86)', () => {
   /* Yang dijaga di sini bukan kerapian, melainkan dua kebocoran yang sudah
      terbukti: (1) field `model` dulu diisi nama MODEL penyedia, (2) pesan gagal
-     penyedia diteruskan apa adanya — dua-duanya bisa dibaca siapa pun dari tab
+     penyedia diteruskan apa adanya - dua-duanya bisa dibaca siapa pun dari tab
      Network. Nama penyedia di test ini sengaja dipakai sebagai contoh pesan
      PALSU dari provider untuk membuktikan ia tidak pernah ikut keluar. */
 

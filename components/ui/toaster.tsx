@@ -6,7 +6,7 @@ import { Toaster as SonnerToaster } from 'sonner'
  * Toaster global CatetInd.
  *
  * Dipasang pakai mode `unstyled` sonner supaya bentuk/warna kartunya 100% ikut
- * palet app (warm white, forest, leaf) — bukan default sonner. Dipasang sekali
+ * palet app (warm white, forest, leaf) - bukan default sonner. Dipasang sekali
  * di root layout; toast ditembak NON-BLOCKING dari TransactionBottomSheet
  * (`toast.success`) tepat setelah bottom sheet ditutup.
  *
@@ -25,7 +25,7 @@ export function Toaster() {
       toastOptions={{
         unstyled: true,
         classNames: {
-          /* kartu toast — kaca putih hangat, sudut 2xl, shadow forest lembut */
+          /* kartu toast - kaca putih hangat, sudut 2xl, shadow forest lembut */
           toast: [
             'pointer-events-auto flex w-[min(22rem,calc(100vw-2rem))] items-center gap-3',
             'rounded-2xl bg-cream/95 px-4 py-3.5 font-sans text-forest backdrop-blur-xl',

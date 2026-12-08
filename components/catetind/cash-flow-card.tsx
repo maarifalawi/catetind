@@ -39,30 +39,30 @@ import { useTodayISO } from '@/lib/use-today-iso'
 import { useMoneyContext } from './money-context-provider'
 import { usePrivacy } from './privacy-provider'
 
-/* ── ARUS UANG — bento chart modern (paket 91 · mandat desain) ───────────────
+/* ── ARUS UANG - bento chart modern (paket 91 · mandat desain) ───────────────
    ATURAN ANGKA (paket 35, tidak berubah): angka kartu ini TURUNAN, bukan
    konstanta. Baris yang SAMA dengan kartu "Transaksi Terakhir"
    (`recordedTransactions()` dari satu store uang) dibaca lewat
    `homeCashFlowSeries()`, dan totalnya dibaca dari SERI itu sendiri
-   (`summarizeCashFlowSeries()`) — jadi dua kartu mustahil bercerita beda, dan
+   (`summarizeCashFlowSeries()`) - jadi dua kartu mustahil bercerita beda, dan
    tidak ada satu pun nominal keras di komponen ini.
 
    BENTUK VISUAL (paket 91–93). Paket 90 sempat menukar kurva jadi batang (kelas &
    geometrinya masih tersimpan sebagai bentuk cadangan di `HOME_CASHFLOW_BAR`),
-   lalu pemilik produk menilai GARIS lebih baik — "tapi di-improve lagi, dibuat
+   lalu pemilik produk menilai GARIS lebih baik - "tapi di-improve lagi, dibuat
    lebih modern minimalist". Kurvanya karena itu kembali, dan kali ini yang
    ditambah SEMUANYA adalah isyarat yang membuatnya terbaca seperti GRAFIK
    sungguhan, bukan sekadar dua garis:
 
      · SUMBU-Y DI KANAN + GRID HORIZONTAL. Tiga label rupiah pendek
-       (`10 jt` · `5 jt` · `0`) dari `axisLabel()` — ikut tombol mata global
-       (sumbu = permukaan BACA, §5.7) — plus garis bantu horizontal paling pudar
+       (`10 jt` · `5 jt` · `0`) dari `axisLabel()` - ikut tombol mata global
+       (sumbu = permukaan BACA, §5.7) - plus garis bantu horizontal paling pudar
        dari `CartesianGrid`. Skalanya bulat (`niceAxisMax` atas puncak harian
        dari `cashFlowSeriesPeak`), jadi kurva tak pernah menyentuh tepi kanvas
        walau nominalnya berubah setelah user mencatat.
      · PENANDA "HARI INI" yang jujur: garis putus-putus tipis (`todayMarkerLabel`
        untuk posisi) PLUS dua titik padat di nilai hari ini (`todayCashFlowPoint`
-       — titik yang SAMA, jadi mustahil jatuh di tanggal berbeda). Serinya selalu
+       - titik yang SAMA, jadi mustahil jatuh di tanggal berbeda). Serinya selalu
        sepanjang bulan PENUH, jadi tanpa penanda ini ekor rata di ujung kanan
        terbaca seperti "pengeluaran berhenti", padahal itu sisa bulan belum jalan.
      · TOOLTIP RAPI: tanggal, baris berlabel "Masuk"/"Keluar" dengan dot warna,
@@ -71,12 +71,12 @@ import { usePrivacy } from './privacy-provider'
      · SATU HUE PER SERI (paket 93). Aturan warnanya satu: BASE (ton dalam) untuk
        GARIS + semua titik & ikon, SOFT (ton terang) untuk ISIAN area & latar
        chip. Jadi garis, titik hari, dot legenda, dot tooltip, dan chip angka
-       kunci MUSTAHIL beda warna lagi — tabelnya `HOME_CASHFLOW_COLORS`
+       kunci MUSTAHIL beda warna lagi - tabelnya `HOME_CASHFLOW_COLORS`
        (lib/data), jadi komponen tetap bebas hex.
      · GAYA GARIS DUA LAPIS + TITIK HARI (paket 92–93). Tiap kurva digambar DUA
        kali: lapisan "halo" (stroke 8 · opasitas ~0.17 · `fill="none"`) di
        belakang, lalu kurva utama stroke 2.6 berujung bulat. Di atasnya, tiap
-       HARI YANG PUNYA NILAI dapat titik kecil (`dayDot`) — tekstur "data" yang
+       HARI YANG PUNYA NILAI dapat titik kecil (`dayDot`) - tekstur "data" yang
        membuat kurvanya terbaca hidup; hari bernilai nol sengaja dilewati agar
        tidak ada titik yang berpura-pura jadi data.
      · Gradien area 3 stop (0.45 / 0.36 → 0) supaya areanya terasa berisi, bukan
@@ -88,14 +88,14 @@ import { usePrivacy } from './privacy-provider'
    bebas hex, dan animasi gambar yang dihormati `prefers-reduced-motion` (pola
    `wallet-detail-trend.tsx`). */
 
-/** titik tooltip — bentuknya persis `HomeCashFlowPoint` dari seri */
+/** titik tooltip - bentuknya persis `HomeCashFlowPoint` dari seri */
 type TooltipPoint = HomeCashFlowPoint
 
 /** props yang diberikan Recharts ke render-fungsi `dot` (cuma yang dipakai) */
 type DayDotProps = { cx?: number; cy?: number; value?: number }
 
 /**
- * Titik kecil di SETIAP HARI yang punya nilai (paket 93) — memberi tekstur
+ * Titik kecil di SETIAP HARI yang punya nilai (paket 93) - memberi tekstur
  * "data" pada kurvanya sehingga garisnya tidak lagi sekadar dua pita. Hari
  * bernilai NOL dilewati (`null`): titik di garis dasar akan terbaca seperti ada
  * catatan padahal tidak ada. Warnanya = warna GARIS serinya, jadi titik dan
@@ -108,7 +108,7 @@ function dayDot(color: string) {
   }
 }
 
-/** dua titik hari — dibuat SEKALI di module scope, bukan tiap render */
+/** dua titik hari - dibuat SEKALI di module scope, bukan tiap render */
 const INCOME_DAY_DOT = dayDot(HOME_CASHFLOW_COLORS.income)
 const EXPENSE_DAY_DOT = dayDot(HOME_CASHFLOW_COLORS.expense)
 
@@ -177,41 +177,41 @@ function CashFlowTooltip({
 
 /* Wajah tiap baris sumbu (paket 76; warna diselaraskan di paket 93): swatch +
    ikon arah. Latar chip memakai ton SOFT milik serinya (= warna ISIAN areanya),
-   dan glyph-nya memakai tinta gelap yang sama di ketiga baris — jadi chip tidak
+   dan glyph-nya memakai tinta gelap yang sama di ketiga baris - jadi chip tidak
    memperkenalkan hue ketiga. Ikon & warna cuma penanda visual, TIDAK ada teks
    baru di sini, jadi aturan copy tak tersentuh. */
 const AXIS_FACE: Record<FlowAxisKey, { swatch: string; icon: ReactNode }> = {
   income: {
-    /* SOFT hijau (mint) — pasangan chip dari GARIS evergreen */
+    /* SOFT hijau (mint) - pasangan chip dari GARIS evergreen */
     swatch: 'bg-mint/25 text-forest',
     icon: <ArrowDownLeft className="size-3.5" strokeWidth={2.6} aria-hidden />,
   },
   expense: {
-    /* SOFT melon (cantelope — sama nilainya dengan `hud-amber`) — pasangan chip
+    /* SOFT melon (cantelope - sama nilainya dengan `hud-amber`) - pasangan chip
        dari GARIS cantelope-mid. */
     swatch: 'bg-cantelope/25 text-forest',
     icon: <ArrowUpRight className="size-3.5" strokeWidth={2.6} aria-hidden />,
   },
-  /* "Sisa" bukan masuk/keluar — jadi tanpa ikon arah, cukup titik netral */
+  /* "Sisa" bukan masuk/keluar - jadi tanpa ikon arah, cukup titik netral */
   net: {
     swatch: 'bg-forest text-mint',
     icon: <span className="size-1.5 rounded-full bg-current" />,
   },
 }
 
-/** Dibungkus `memo` — kartu ini tidak menerima props, jadi tidak perlu ikut
+/** Dibungkus `memo` - kartu ini tidak menerima props, jadi tidak perlu ikut
  *  re-render saat HomeScreen mengubah state popup. Nominal di sini ikut Global
  *  Eye lewat context privasi (`money()` sudah menyensor). */
 export const CashFlowCard = memo(function CashFlowCard() {
   const { money, masked } = usePrivacy()
-  /* Baris NYATA dari SATU store uang (`lib/money/store.ts`) — paket 58: kartu
+  /* Baris NYATA dari SATU store uang (`lib/money/store.ts`) - paket 58: kartu
      ini berhenti membaca `HOME_MONEY_ROWS` (seed demo) sebagai sumber angka.
      `recordedTransactions()` sudah membuang tombstone; baris hasil edit memakai
      nilai barunya. Karena `useSyncExternalStore`, HTML server = render pertama. */
   const snapshot = useMoneyStore()
   const { context } = useMoneyContext()
   const today = useTodayISO()
-  /* Baris dompet KONTEKS AKTIF — memilih Pribadi/Keluarga/Bersama mengubah
+  /* Baris dompet KONTEKS AKTIF - memilih Pribadi/Keluarga/Bersama mengubah
      kartu ini (dulu selalu seluruh dompet, jadi filter tak terasa). */
   const rows = useMemo(() => homeMoneyRowsForContext(snapshot, context), [snapshot, context])
   /* bulan NYATA dari jam perangkat; sebelum mount label jatuh ke kanon demo
@@ -219,10 +219,10 @@ export const CashFlowCard = memo(function CashFlowCard() {
   const monthISO = today ? today.slice(0, 7) : undefined
   const monthShort = monthShortFromISO(monthISO)
   const series = useMemo(() => homeCashFlowSeries(rows, monthISO), [rows, monthISO])
-  /* total dibaca dari SERI, bukan dari daftar baris — supaya angka kunci
+  /* total dibaca dari SERI, bukan dari daftar baris - supaya angka kunci
      mustahil berbeda dari jumlah titik di grafiknya sendiri */
   const totals = useMemo(() => summarizeCashFlowSeries(series), [series])
-  /* tiga baris sumbu (Pemasukan · Pengeluaran · Sisa) — urutan & tanda dikunci
+  /* tiga baris sumbu (Pemasukan · Pengeluaran · Sisa) - urutan & tanda dikunci
      di `cashFlowAxisRows()` supaya komponen ini cuma menggambar (paket 76) */
   const axisRows = useMemo(
     () => cashFlowAxisRows(totals.income, totals.expense),
@@ -235,7 +235,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
     setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   }, [])
 
-  /* TIGA label sumbu-X saja (awal · tengah · akhir) — turunannya dari seri, jadi
+  /* TIGA label sumbu-X saja (awal · tengah · akhir) - turunannya dari seri, jadi
      tidak ada satu pun tanggal yang ditulis di komponen ini. `Set` membuang
      duplikat kalau serinya sangat pendek. */
   const xTicks = useMemo(() => {
@@ -251,7 +251,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
   const yMax = useMemo(() => niceAxisMax(cashFlowSeriesPeak(series)), [series])
   const yTicks = useMemo(() => axisTicks(yMax), [yMax])
 
-  /* titik & label "Hari ini" (garis putus-putus + dua titik padat di nilainya) —
+  /* titik & label "Hari ini" (garis putus-putus + dua titik padat di nilainya) -
      keduanya `null` saat hari ini belum terbaca (render server) atau tanggalnya
      di luar bulan yang digambar, jadi seri kanon demo tidak pernah ditandai
      "hari ini". Dua turunan ini sepakat karena `todayMarkerLabel` = `.label`
@@ -260,14 +260,14 @@ export const CashFlowCard = memo(function CashFlowCard() {
   const todayLabel = useMemo(() => todayMarkerLabel(today, series), [today, series])
 
   /* belum ada uang yang bergerak di bulan ini ⇒ empty state jujur (58.1):
-     grafik yang rata bisa disalahartikan "nol pengeluaran" — kalimat lebih baik */
+     grafik yang rata bisa disalahartikan "nol pengeluaran" - kalimat lebih baik */
   const empty = totals.income === 0 && totals.expense === 0
   const net = totals.net
   const saveRate = totals.income > 0 ? Math.round((net / totals.income) * 100) : 0
 
   return (
     <div className="flex h-full flex-col rounded-[2rem] bg-cream p-4 ring-1 ring-soil/12 sm:p-5 lg:p-6">
-      {/* header — judul + periode + badge surplus/defisit. Badge disembunyikan di
+      {/* header - judul + periode + badge surplus/defisit. Badge disembunyikan di
           keadaan kosong (58.1) karena persen dari nol tidak berarti. */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -283,7 +283,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
         </div>
         {!empty && (
           /* H2-5 (audit UI/UX): badge surplus/defisit dibuat LEBIH BESAR &
-             eye-catching — ikon arah + latar mint/terracotta lembut yang menonjol
+             eye-catching - ikon arah + latar mint/terracotta lembut yang menonjol
              dari kartu, bukan pil forest kecil yang mudah kelewat. */
           <span
             className={cn(
@@ -306,9 +306,9 @@ export const CashFlowCard = memo(function CashFlowCard() {
       </div>
 
       {empty ? (
-        /* ── EMPTY STATE (58.1) — belum ada uang yang bergerak di bulan ini.
+        /* ── EMPTY STATE (58.1) - belum ada uang yang bergerak di bulan ini.
            Grafik datar gampang dibaca sebagai "nol pengeluaran", padahal artinya
-           "belum ada catatan" — jadi kalimatnya yang dipakai, plus dua pintu
+           "belum ada catatan" - jadi kalimatnya yang dipakai, plus dua pintu
            nyata: panel input & halaman Riwayat. */
         <div data-catetind-empty className="mt-4 flex flex-1 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-forest/15 bg-cream/50 px-6 py-8 text-center">
           <p className="mt-3 text-sm font-medium text-forest">{HOME_MONEY_COPY.chartEmptyTitle}</p>
@@ -331,7 +331,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
         </div>
       ) : (
         <>
-          {/* ── TIGA ANGKA KUNCI — SIMETRI KOLOM (paket 76) ────────────────────
+          {/* ── TIGA ANGKA KUNCI - SIMETRI KOLOM (paket 76) ────────────────────
               Kesimpulan kartu, dibaca sebelum grafiknya. Ketiga baris memakai
               SATU grid dengan template kolom bersama (`HOME_CASHFLOW_AXIS`):
               label di kiri (tumbuh), nominal di kanan (auto). Karena ketiganya
@@ -372,7 +372,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
             ))}
           </div>
 
-          {/* ── GRAFIK ARUS UANG — 3.0 (paket 91) ──────────────────────────────
+          {/* ── GRAFIK ARUS UANG - 3.0 (paket 91) ──────────────────────────────
               `min-h-[190px]` menjaga tinggi di mobile (kartu content-sized),
               `flex-1` membuatnya TUMBUH mengisi sel grid di desktop (bento:
               kartu ini `h-full`, jadi tidak ada ruang mati di bawah grafik). */}
@@ -381,7 +381,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={series} margin={{ top: 12, right: 2, bottom: 0, left: 2 }}>
                   <defs>
-                    {/* gradien area 3 stop, memakai ton SOFT (isian) serinya —
+                    {/* gradien area 3 stop, memakai ton SOFT (isian) serinya -
                         turun landai supaya areanya terasa berisi, bukan dicuci */}
                     <linearGradient id="home-cashflow-income" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor={HOME_CASHFLOW_COLORS.incomeSoft} stopOpacity={0.45} />
@@ -395,7 +395,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
                     </linearGradient>
                   </defs>
 
-                  {/* grid: HANYA garis horizontal (paling pudar dari semua garis) —
+                  {/* grid: HANYA garis horizontal (paling pudar dari semua garis) -
                       ia cuma memberi isyarat skala, bukan membingkai grafik. */}
                   <CartesianGrid
                     vertical={false}
@@ -437,7 +437,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
                     content={<CashFlowTooltip money={money} />}
                     wrapperStyle={{ outline: 'none' }}
                   />
-                  {/* penanda "Hari ini" — garis putus-putus tipis di posisi tanggalnya,
+                  {/* penanda "Hari ini" - garis putus-putus tipis di posisi tanggalnya,
                       hanya saat tanggal itu benar-benar ada di bulan yang digambar,
                       jadi sisa bulan yang belum jalan tidak terbaca seperti
                       "pengeluaran berhenti" */}
@@ -458,7 +458,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
                       Salinan kurva yang SAMA dengan stroke lebar & opasitas rendah,
                       digambar di BELAKANG: memberi "bloom" halus di sekitar garis
                       sehingga kurvanya terasa hidup tanpa menambah elemen baru.
-                      `fill="none"` + dot/activeDot mati — lapisan ini murni cahaya,
+                      `fill="none"` + dot/activeDot mati - lapisan ini murni cahaya,
                       bukan area dan bukan titik. */}
                   <Area
                     type="monotone"
@@ -533,7 +533,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
                     animationDuration={900}
                     animationBegin={80}
                   />
-                  {/* dua titik padat di NILAI hari ini — penanda "posisi sekarang"
+                  {/* dua titik padat di NILAI hari ini - penanda "posisi sekarang"
                       yang di ATAS kurva. Cuma digambar kalau nilainya memang ada
                       (hari bernilai nol tidak ditaruh titik di garis dasar). */}
                   {todayLabel && todayPoint && todayPoint.expense > 0 && (
@@ -561,7 +561,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
             </div>
 
             {/* legenda inline (bukan legend Recharts): dua dot + label kanon.
-                Dotnya memakai ton BASE — SAMA PERSIS dengan warna garisnya, jadi
+                Dotnya memakai ton BASE - SAMA PERSIS dengan warna garisnya, jadi
                 legenda tidak bisa "beda warna" dari kurva yang ditunjuknya
                 (aturan satu hue per seri, paket 93). */}
             <figcaption className="mt-2 flex items-center justify-center gap-5 text-[11.5px] font-medium text-forest-muted">
@@ -583,7 +583,7 @@ export const CashFlowCard = memo(function CashFlowCard() {
               </span>
             </figcaption>
 
-            {/* grafik tidak bisa dibaca pembaca layar — isinya dikatakan dalam teks */}
+            {/* grafik tidak bisa dibaca pembaca layar - isinya dikatakan dalam teks */}
             <p className="sr-only">
               {HOME_MONEY_COPY.chartAria}. {HOME_MONEY_COPY.chartIncomeLabel}:{' '}
               {money(totals.income)}, {HOME_MONEY_COPY.chartExpenseLabel}: {money(totals.expense)},{' '}

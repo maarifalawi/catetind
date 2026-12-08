@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 /* ── Service Worker: HANYA PRODUKSI (paket 91 · perbaikan bug dev) ────────────
    `public/sw.js` menyajikan `/_next/static/**` dengan STALE-WHILE-REVALIDATE.
    Aturan itu BENAR untuk aset produksi (namanya ber-hash, jadi versi lama tidak
-   pernah "salah versi") — tapi di `pnpm dev` nama chunk Turbopack TIDAK stabil
+   pernah "salah versi") - tapi di `pnpm dev` nama chunk Turbopack TIDAK stabil
    antar-edit. Akibatnya, begitu sebuah modul berubah (mis. `lib/data/home-money.ts`
    bertambah ekspor `todayCashFlowPoint`), browser masih menjalankan chunk LAMA
    dari Cache Storage sementara modul yang mengimpornya sudah baru → melempar
@@ -14,7 +14,7 @@ import { useEffect } from 'react'
 
    Karena itu di non-produksi SW ini (a) TIDAK didaftarkan dan (b) kalau versi
    lama masih terpasang dari sesi sebelumnya, diunregister + seluruh cache-nya
-   dibersihkan — supaya `pnpm dev` selalu menyajikan kode SEGAR. Gerbang
+   dibersihkan - supaya `pnpm dev` selalu menyajikan kode SEGAR. Gerbang
    `process.env.NODE_ENV === 'production'`-nya sama dengan `<Analytics/>` di
    `app/layout.tsx`. */
 export function ServiceWorkerRegistration() {
@@ -47,7 +47,7 @@ export function ServiceWorkerRegistration() {
            Notifikasi" tidak lagi berputar selamanya di localhost. */
         .then(() => navigator.serviceWorker.register('/sw-push-dev.js'))
         .catch(() => {
-          /* diabaikan — tanpa SW, tombol aktivasi akan memberi tahu user */
+          /* diabaikan - tanpa SW, tombol aktivasi akan memberi tahu user */
         })
       if ('caches' in window) {
         void caches
@@ -60,9 +60,9 @@ export function ServiceWorkerRegistration() {
       return
     }
 
-    /* produksi: register sekali per sesi — dibutuhkan untuk Web Push */
+    /* produksi: register sekali per sesi - dibutuhkan untuk Web Push */
     navigator.serviceWorker.register('/sw.js').catch(() => {
-      /* gagal register (mis. bukan HTTPS) — push dinonaktifkan saja */
+      /* gagal register (mis. bukan HTTPS) - push dinonaktifkan saja */
     })
   }, [])
   return null

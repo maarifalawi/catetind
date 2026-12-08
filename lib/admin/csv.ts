@@ -14,7 +14,7 @@ import type { AdminPaymentView, AdminUserRow } from './types'
      · setiap sel dikutip bila perlu dan tanda kutip di-escape (""),
      · sel yang dimulai `=`, `+`, `-`, `@` diberi awalan `'` supaya tidak
        dieksekusi sebagai formula saat file dibuka (CSV injection),
-     · TIDAK ADA isi catatan pribadi user di sini — sama seperti layarnya.
+     · TIDAK ADA isi catatan pribadi user di sini - sama seperti layarnya.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** satu sel CSV yang aman (kutip + anti-formula) */
@@ -52,7 +52,7 @@ function periodLabel(user: AdminUserRow): string {
   return '30 hari'
 }
 
-/** laporan Direktori User — HANYA hitungan, tanpa isi catatan pribadi */
+/** laporan Direktori User - HANYA hitungan, tanpa isi catatan pribadi */
 export function usersCsv(users: readonly AdminUserRow[]): string {
   return toCsv([
     [...USER_HEADERS],

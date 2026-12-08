@@ -3,21 +3,21 @@ import { requireUser } from '@/lib/session'
 import { adminSupabase } from '@/lib/supabase/admin'
 
 /* ── PROFIL (NAMA + FOTO) LEWAT SESI COOKIE ──────────────────────────────────
-   PATCH /api/profile — dipakai panel Profil & Akun, dan WAJIB berfungsi walau
+   PATCH /api/profile - dipakai panel Profil & Akun, dan WAJIB berfungsi walau
    klien Supabase di browser tidak punya sesi (cookie sah, token di browser
    basi/terblokir).
 
    Kenapa lewat server, bukan langsung ke tabel `profiles` dari browser:
      · `auth.admin.updateUserById` (metadata nama) butuh kunci peran server;
      · foto profil adalah data URL base64 (± 10–20 KB). Menyimpannya di cookie
-       sesi akan menembus batas 4096 byte dan membuat request ditolak 431 —
+       sesi akan menembus batas 4096 byte dan membuat request ditolak 431 -
        karena itu ia hidup di `profiles.avatar_url`, dan cookie tetap kecil.
 
    KEAMANAN: `requireUser()` baris pertama; `user_id` dari sesi; validasi bentuk
    avatar (data URL gambar) + batas panjang. */
 
 const NAME_MAX = 40
-/** ±45 KB base64 ≈ 33 KB biner — jauh di bawah batas body route `data` */
+/** ±45 KB base64 ≈ 33 KB biner - jauh di bawah batas body route `data` */
 const AVATAR_MAX_CHARS = 60_000
 const AVATAR_PATTERN = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/
 
@@ -118,7 +118,7 @@ export async function PATCH(req: NextRequest) {
 
   /* Metadata nama ikut diperbarui supaya jalur lain yang membaca sesi Auth
      (mis. nama pelanggan Midtrans) tidak tertinggal versi lama. Avatar TIDAK
-     masuk metadata — lihat catatan di atas soal batas cookie. */
+     masuk metadata - lihat catatan di atas soal batas cookie. */
   if (name !== null) {
     try {
       await client.auth.admin.updateUserById(auth.user.id, { user_metadata: { nickname: name } })

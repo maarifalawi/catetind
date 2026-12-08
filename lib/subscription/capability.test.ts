@@ -16,7 +16,7 @@ const readPlan = readCallerPlan as unknown as Mock
 
 /* ── KUNCI FITUR DI SERVER (paket 84) ────────────────────────────────────────
    Permintaan produk: pembeli tier bawah tidak boleh memakai fitur tier atas.
-   Tombol yang disembunyikan saja bukan kunci, jadi keputusan ada di sini — dan
+   Tombol yang disembunyikan saja bukan kunci, jadi keputusan ada di sini - dan
    bentuk keputusannya sengaja dibedakan supaya tidak pernah "salah menuduh":
 
      · backend belum dikonfigurasi (demo/test) → DILEWATKAN (paket tak diketahui)

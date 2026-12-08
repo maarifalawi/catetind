@@ -25,7 +25,7 @@ import { restFetch, restRpc } from '@/lib/supabase/rest'
 
 /* ── GET /api/payment/status (paket 83) ──────────────────────────────────────
    Yang dikunci:
-     · identitas dari sesi (401) — `order_id` di query BUKAN bukti kepemilikan;
+     · identitas dari sesi (401) - `order_id` di query BUKAN bukti kepemilikan;
      · kepemilikan lewat RLS: order orang lain tampak "tidak ada" (404), bukan
        403 yang membocorkan keberadaannya;
      · statusnya jujur: baris DB `settlement` = settled (langganan sudah dicatat),
@@ -137,7 +137,7 @@ describe('GET /api/payment/status', () => {
   })
 })
 
-describe('GET /api/payment/status — status jujur', () => {
+describe('GET /api/payment/status - status jujur', () => {
   it('baris DB sudah settlement → state settled, walau provider masih pending', async () => {
     rest.mockResolvedValue({
       ok: true,
@@ -161,7 +161,7 @@ describe('GET /api/payment/status — status jujur', () => {
     )
     const body = await (await GET(request())).json()
     expect(body.state).toBe('settled')
-    /* paket 99: route ini tidak lagi hanya melaporkan — ia memenuhi order
+    /* paket 99: route ini tidak lagi hanya melaporkan - ia memenuhi order
        lewat RPC yang sama dengan webhook, jadi aksesnya langsung aktif. */
     expect(body.order.status).toBe('settlement')
     expect(body.fulfillment).toBe('fulfilled')

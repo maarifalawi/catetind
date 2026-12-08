@@ -70,7 +70,7 @@ describe('purchaseHistoryFromRows()', () => {
     expect(items.map((item) => item.status)).toEqual(['paid', 'pending'])
   })
 
-  it('baris tanpa order_id dilewati — tidak ada kwitansi tanpa identitas', () => {
+  it('baris tanpa order_id dilewati - tidak ada kwitansi tanpa identitas', () => {
     const items = purchaseHistoryFromRows([
       { status: 'settlement', price_paid: 1000 },
       null,

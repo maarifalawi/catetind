@@ -1,4 +1,4 @@
-# Laporan Paket 107 — Landing “muncul lama”: hero tidak lagi menunggu JavaScript
+# Laporan Paket 107 - Landing “muncul lama”: hero tidak lagi menunggu JavaScript
 
 > **Tanggal:** 15 Nov 2026
 > **Pemicu (kutipan pemilik produk):**
@@ -11,13 +11,13 @@
 
 | # | Temuan | Angka (sebelum) |
 |---|---|---|
-| 1 | HTML `/` membawa **18 elemen `style="opacity:0"`** | Hero h1, sub-judul, CTA, social proof, mockup, navbar — semuanya `motion.div` dengan `initial={{opacity:0}}`. Konten SUDAH ada di HTML tetapi tidak terlihat sampai framer-motion hydrate. |
-| 2 | Halaman `/` memuat **28 chunk JS** | 2.051 KB mentah (termasuk `@supabase` 254 KB) — ekor halaman app ikut ke landing lewat `app/layout.tsx`. |
+| 1 | HTML `/` membawa **18 elemen `style="opacity:0"`** | Hero h1, sub-judul, CTA, social proof, mockup, navbar - semuanya `motion.div` dengan `initial={{opacity:0}}`. Konten SUDAH ada di HTML tetapi tidak terlihat sampai framer-motion hydrate. |
+| 2 | Halaman `/` memuat **28 chunk JS** | 2.051 KB mentah (termasuk `@supabase` 254 KB) - ekor halaman app ikut ke landing lewat `app/layout.tsx`. |
 | 3 | `<head>` mem-preload lima avatar PNG | `/AVA 1.png` 457 KB · `/AVA 2.png` 346 KB · `/AVA 3.png` 483 KB · `/AVA 4.png` 255 KB · `/AVA 5.png` 342 KB = **1.883 KB** untuk foto yang dirender **28–36 px**. Preload ini berebut bandwidth dengan gambar hero (kandidat LCP). |
 | 4 | Kartu fitur memakai PNG mentah | 78 + 185 + 163 + 348 = **774 KB** untuk gambar yang dirender ~600 px. |
 | 5 | Aset `public/` dikirim dengan `cache-control: public, max-age=0, must-revalidate` | Setiap kunjungan ulang melakukan revalidasi untuk gambar yang seharusnya bisa di-cache. |
 
-**Kesimpulan:** “munculnya lama” bukan karena server lambat (`x-vercel-cache: HIT`, HTML 160 KB), melainkan karena halaman **sengaja dirender kosong** sampai JS selesai — dan JS itu sendiri diantre oleh 1,9 MB avatar.
+**Kesimpulan:** “munculnya lama” bukan karena server lambat (`x-vercel-cache: HIT`, HTML 160 KB), melainkan karena halaman **sengaja dirender kosong** sampai JS selesai - dan JS itu sendiri diantre oleh 1,9 MB avatar.
 
 ---
 
@@ -40,7 +40,7 @@
 
 ### Kenapa CSS, bukan “tunggu framer siap”
 
-Animasi CSS mulai pada frame pertama dan tetap berjalan walau chunk JS gagal dimuat. `whileInView` (dulu dipakai section di bawah lipatan) mustahil tanpa JS; karena durasinya ~0,8 detik, section sudah tampil penuh saat pengunjung menggulir — tidak ada lagi section kosong saat JS telat. `prefers-reduced-motion` dipindahkan dari hook React ke media query, jadi tidak bergantung pada hidrasi.
+Animasi CSS mulai pada frame pertama dan tetap berjalan walau chunk JS gagal dimuat. `whileInView` (dulu dipakai section di bawah lipatan) mustahil tanpa JS; karena durasinya ~0,8 detik, section sudah tampil penuh saat pengunjung menggulir - tidak ada lagi section kosong saat JS telat. `prefers-reduced-motion` dipindahkan dari hook React ke media query, jadi tidak bergantung pada hidrasi.
 
 
 ---
@@ -52,7 +52,7 @@ Dijalankan pada build produksi lokal (`next build && next start`):
 | Uji | Hasil |
 |---|---|
 | Semua request `*.js` **diblokir** (27 request dibatalkan), 1,2 s | `h1` opacity **1**, navbar opacity **1**, gambar hero termuat, avatar `.webp` termuat |
-| `currentSrc` visual hero @1280 px | `/GAMBARDEPAN-1600.webp` (**90 KB**) — bukan PNG 3,9 MB |
+| `currentSrc` visual hero @1280 px | `/GAMBARDEPAN-1600.webp` (**90 KB**) - bukan PNG 3,9 MB |
 | Transfer sebelum satu pun JS | **235 KB** (font 72 · CSS 39 · board 90 · logo 15 · 5 avatar 11 · favicon 4) |
 | Inline `opacity:0` di `.next/server/app/index.html` | **18 → 2** (dua sisanya panel FAQ yang memang tertutup) |
 | `<link rel=preload as=image>` di `<head>` | dulu `/Dashboard.png` + 5 avatar PNG; sekarang `/Dashboard.png` (15 KB) + visual hero ber-`media` |
@@ -66,7 +66,7 @@ Bukti tangkapan layar (folder `qa-shots/`, gitignored): `perf-hero-nojs.png` (he
 
 ## 4. Catatan lanjutan (belum dikerjakan, sengaja)
 
-`app/layout.tsx` masih memasang **seluruh cangkang app** (AccountScope, SubscriptionGateProvider, AppLockProvider, OnboardingGate, MobileBottomNav, AIChatWidget, Toaster, dll.) untuk semua rute — termasuk landing. Itulah sumber 28 chunk / ±2 MB JS dan request `/api/session` + `/api/data` (401 untuk pengunjung anonim) yang terlihat di console landing.
+`app/layout.tsx` masih memasang **seluruh cangkang app** (AccountScope, SubscriptionGateProvider, AppLockProvider, OnboardingGate, MobileBottomNav, AIChatWidget, Toaster, dll.) untuk semua rute - termasuk landing. Itulah sumber 28 chunk / ±2 MB JS dan request `/api/session` + `/api/data` (401 untuk pengunjung anonim) yang terlihat di console landing.
 
 Langkah berikutnya yang disarankan: pindahkan cangkang itu ke `app/(app)/layout.tsx` (route group) sehingga `/`, `/contact`, `/checkout`, `/login` hanya memuat bundle landing. Itu perubahan routing yang lebih besar, jadi dipisahkan dari paket ini agar tidak mencampur perbaikan cepat dengan refactor.
 
@@ -80,7 +80,7 @@ Diukur pada `https://catetind.com/` setelah commit `783fba6` live:
 |---|---|---|
 | Performance score | **57** | naik dari kondisi sebelumnya yang hero-nya tidak pernah terlihat sebelum JS selesai |
 | FCP | 3,3 s | |
-| LCP | 6,6 s | elemen LCP: **logo navbar** `/Dashboard.png`, bukan hero — artinya hero h1 sudah dicat lebih awal |
+| LCP | 6,6 s | elemen LCP: **logo navbar** `/Dashboard.png`, bukan hero - artinya hero h1 sudah dicat lebih awal |
 | TBT | 262 ms | |
 | CLS | **0** | tidak ada layout shift |
 | Speed Index | 9,4 s | |
@@ -89,7 +89,7 @@ Diukur pada `https://catetind.com/` setelah commit `783fba6` live:
 | `unused-javascript` | 121 KiB | |
 | bootup / main-thread | 953 ms / 2.885 ms | |
 
-Semua 28 chunk JS selesai diunduh pada ±3–4,2 s di simulasi 4G — itulah yang menahan skor. Jadi:
+Semua 28 chunk JS selesai diunduh pada ±3–4,2 s di simulasi 4G - itulah yang menahan skor. Jadi:
 
 - **Beres:** halaman tidak lagi putih menunggu JS (dibuktikan dengan memblokir 27 request JS: hero & navbar opacity 1, gambar hero termuat).
 - **Belum beres:** halaman belum “enteng”. Cangkang app di `app/layout.tsx` (±542 KB JS) masih ikut ke landing dan menjadi jalur kritis.

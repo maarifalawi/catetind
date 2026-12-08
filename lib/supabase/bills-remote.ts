@@ -13,10 +13,10 @@ import { toBill, toBillDbRow, type BillDbRow } from './domain-mappers'
    Semua fungsi di sini TIDAK PERNAH `throw`: tanpa sesi/backend → `null`/`false`,
    dan store tetap jalan di jalur lokal (cache/antrean). Baris yang dikirim
    memakai `remoteId` (uuid) sebagai primary key, terpisah dari id domain lokal
-   (`'7'`, `'1000001'`) — lihat `lib/supabase/uuid.ts`.
+   (`'7'`, `'1000001'`) - lihat `lib/supabase/uuid.ts`.
 
    `23505` (duplicate key) BUKAN kegagalan: artinya baris ini sudah sampai
-   (double-tap / retry) — pemanggil memperlakukannya sebagai "tersimpan". */
+   (double-tap / retry) - pemanggil memperlakukannya sebagai "tersimpan". */
 
 /** baca seluruh tagihan milik pemanggil; `null` = tanpa sesi/backend atau gagal */
 export async function readRemoteBills(): Promise<Bill[] | null> {
@@ -61,7 +61,7 @@ export async function pushBillToServer(bill: Bill, remoteId: string): Promise<bo
       if (!error || error.code === '23505') return true
       /* ── KUNCI ASING DOMPET (23503) ────────────────────────────────────────
          `bills.wallet_id` menunjuk `wallets(user_id, id)`. Dompet lokal yang
-         belum/ditolak terkirim membuat SELURUH baris tagihan ditolak server —
+         belum/ditolak terkirim membuat SELURUH baris tagihan ditolak server -
          tagihan lalu hidup hanya di perangkat dan hilang begitu cache akun
          tidak terbaca. Tagihan tetap sah tanpa dompet, jadi simpan ulang tanpa
          `wallet_id`; pilihan dompetnya tetap tersimpan lokal (overlay). */

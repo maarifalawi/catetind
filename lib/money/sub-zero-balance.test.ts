@@ -18,14 +18,14 @@ import { contributeToFund, getFundsSnapshot, resetFundsStore } from './funds-sto
    Temuan: saldo dompet bisa tampil MINUS walau `postExpense`/`postTransfer`
    sudah dijaga, karena ada TIGA pintu yang tidak memeriksa saldo:
 
-     1. `postTransaction` hanya memeriksa tipe `expense` — padahal `saving`
+     1. `postTransaction` hanya memeriksa tipe `expense` - padahal `saving`
         (setoran celengan) ditulis sebagai `transfer` satu sisi dan ikut
         memotong saldo;
-     2. `editRow` tidak memeriksa saldo sama sekali — menaikkan nominal,
+     2. `editRow` tidak memeriksa saldo sama sekali - menaikkan nominal,
         mengubah pemasukan jadi pengeluaran, atau memindah dompet bisa
         melewati nol;
      3. `contributeToFund` menulis progres celengan lebih dulu, baru menulis
-        baris kas — dan tidak pernah menanyakan saldo dompet sumbernya.
+        baris kas - dan tidak pernah menanyakan saldo dompet sumbernya.
 
    Angka kanon seed dipakai supaya bukti bisa dibaca: BCA Rp 1.450.000,
    GoPay Rp 350.000, Tunai Rp 50.000. */
@@ -37,7 +37,7 @@ beforeEach(() => {
   resetFundsStore()
 })
 
-describe('pagar saldo sub-nol — mencatat (`postTransaction`)', () => {
+describe('pagar saldo sub-nol - mencatat (`postTransaction`)', () => {
   it('setoran "Tabungan" di atas saldo DITOLAK tanpa menulis baris', () => {
     const row = postTransaction({
       name: 'Setor Dana Darurat',
@@ -82,7 +82,7 @@ describe('pagar saldo sub-nol — mencatat (`postTransaction`)', () => {
   })
 })
 
-describe('pagar saldo sub-nol — `walletId` eksplisit', () => {
+describe('pagar saldo sub-nol - `walletId` eksplisit', () => {
   it('dompet kedua diperiksa & ditulis menurut ID-nya (bukan dompet pertama)', () => {
     const second = addWalletAccount({ name: 'BCA Cadangan', type: 'Bank', opening: 100_000 })!
 
@@ -115,13 +115,13 @@ describe('pagar saldo sub-nol — `walletId` eksplisit', () => {
   })
 })
 
-describe('pagar saldo sub-nol — mengedit (`editRow`)', () => {
+describe('pagar saldo sub-nol - mengedit (`editRow`)', () => {
   it('menaikkan nominal pengeluaran melewati saldo DITOLAK & saldo utuh', () => {
     const row = postExpense({ walletId: 'bca', amount: 25_000, note: 'Kopi' }) as MoneyRow
 
     expect(editRow(row.id, { amount: 9_000_000 })).toBeNull()
     expect(walletBalance(getMoneySnapshot(), 'bca')).toBe(BCA - 25_000)
-    /* alasannya bisa dibaca UI — bukan tombol Simpan yang diam saja */
+    /* alasannya bisa dibaca UI - bukan tombol Simpan yang diam saja */
     expect(editFundsProblem(row.id, { amount: 9_000_000 })).toEqual({ walletName: 'BCA' })
   })
 
@@ -150,7 +150,7 @@ describe('pagar saldo sub-nol — mengedit (`editRow`)', () => {
   })
 })
 
-describe('pagar saldo sub-nol — setor celengan (`contributeToFund`)', () => {
+describe('pagar saldo sub-nol - setor celengan (`contributeToFund`)', () => {
   it('setoran di atas saldo dompet DITOLAK sebelum progres celengan ditulis', () => {
     const before = getFundsSnapshot()
     const fund = before.funds[0]!

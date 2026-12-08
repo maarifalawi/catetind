@@ -4,7 +4,7 @@ import { restConfigured, restFetch } from '@/lib/supabase/rest'
    Onboarding BUKAN sekadar halaman opsional: ia langkah pertama yang membuat
    akun punya data miliknya sendiri (dompet + transaksi pertama). Sebelum modul
    ini, hasil onboarding hanya disimpan di localStorage dan `user_settings.
-   onboarding` tidak pernah dibaca siapa pun — akibatnya user baru langsung
+   onboarding` tidak pernah dibaca siapa pun - akibatnya user baru langsung
    mendarat di Dashboard tanpa onboarding dan bisa melihat saldo yang bukan
    miliknya (mis. data lokal lama yang ikut termigrasi).
 
@@ -43,7 +43,7 @@ export interface CallerOnboarding {
    * Kenapa ikut dikirim ke klien: hasil onboarding yang sama juga disimpan di
    * perangkat, dan itulah yang dipakai pemulih dompet (`OnboardingWalletRepair`).
    * Begitu cache perangkat hilang (ganti HP, ganti browser, bersihkan data),
-   * satu-satunya salinan yang tersisa ada di server — tanpa field ini dompetnya
+   * satu-satunya salinan yang tersisa ada di server - tanpa field ini dompetnya
    * tidak bisa dipulihkan dan akun tetap terlihat kosong.
    */
   wallet: OnboardingWalletSnapshot | null
@@ -118,7 +118,7 @@ export function onboardingDecision(input: {
     return { configured: true, known: true, onboarded: true, hasWallets, legacy: false, wallet }
   }
   /* Akun lama: sudah punya dompet/catatan tetapi belum punya penanda onboarding.
-     Jangan paksa onboarding ulang — itu akan terasa seperti kehilangan data. */
+     Jangan paksa onboarding ulang - itu akan terasa seperti kehilangan data. */
   if (hasWallets || (input.rowCount ?? 0) > 0) {
     return {
       configured: true,

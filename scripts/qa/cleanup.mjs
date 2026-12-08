@@ -1,5 +1,5 @@
 /**
- * scripts/qa/cleanup.mjs — hapus SEMUA akun uji `@catetind.test` beserta datanya.
+ * scripts/qa/cleanup.mjs - hapus SEMUA akun uji `@catetind.test` beserta datanya.
  *
  * Urutan:
  *   1. baris `purchases` pending milik akun uji (order Midtrans uji);

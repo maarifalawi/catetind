@@ -29,7 +29,7 @@ import {
 
 /* ── HARGA & KEMAMPUAN (akses selamanya) ─────────────────────────────────────
    File ini mengunci keputusan produk yang paling mahal kalau salah:
-     · SATU periode yang dijual: lifetime 1/2/3 rupiah (harga uji sementara).
+     · SATU periode yang dijual: lifetime Rp 79.000 / 99.000 / 199.000.
        Harga monthly yang tersisa hanya untuk membaca pembelian LAMA (bukan
        produk aktif);
      · `asBillingPeriod('monthly')` = null → server menolak 422;
@@ -41,17 +41,17 @@ const [CATET_AJA, WARAS, SULTAN] = PLANS
 describe('katalog paket', () => {
   it('3 tier dengan harga lifetime kanon', () => {
     expect(PLANS.map((plan) => plan.id)).toEqual(['catet-aja', 'waras', 'sultan'])
-    /* Harga uji 30 Nov 2026: Catet Aja Rp1 & Waras Rp2 */
-    expect(CATET_AJA.lifetime).toBe(1)
-    expect(WARAS.lifetime).toBe(2)
-    expect(SULTAN.lifetime).toBe(3)
+    /* Harga rilis (7 Des 2026): Catet Aja Rp 79.000, Waras Rp 99.000, Sultan Rp 199.000 */
+    expect(CATET_AJA.lifetime).toBe(79_000)
+    expect(WARAS.lifetime).toBe(99_000)
+    expect(SULTAN.lifetime).toBe(199_000)
     /* harga WARISAN: hanya untuk menampilkan pembelian lama, bukan dijual */
     expect(CATET_AJA.monthly).toBe(49_000)
     expect(WARAS.monthly).toBe(79_000)
     expect(SULTAN.monthly).toBe(199_000)
   })
 
-  it('periode yang dijual hanya lifetime — monthly ditolak', () => {
+  it('periode yang dijual hanya lifetime - monthly ditolak', () => {
     expect(MONTHLY_DAYS).toBe(30)
     expect(PERIOD_LABEL.monthly).toBe('per 30 hari')
     expect(PERIOD_LABEL.lifetime).toBe(LIFETIME_LABEL)
@@ -71,7 +71,7 @@ describe('katalog paket', () => {
   })
 })
 
-describe('priceFor() — harga per periode, dari PLANS', () => {
+describe('priceFor() - harga per periode, dari PLANS', () => {
   it('monthly (WARISAN) = harga penuh monthly untuk membaca pembelian lama', () => {
     expect(priceFor(CATET_AJA, { period: 'monthly' })).toBe(49_000)
     expect(priceFor(WARAS, { period: 'monthly' })).toBe(79_000)
@@ -91,27 +91,27 @@ describe('priceFor() — harga per periode, dari PLANS', () => {
   })
 
   it('lifetime pembelian pertama = harga penuh', () => {
-    expect(priceFor(CATET_AJA, { period: 'lifetime' })).toBe(1)
-    expect(priceFor(WARAS, { period: 'lifetime' })).toBe(2)
-    expect(priceFor(SULTAN, { period: 'lifetime' })).toBe(3)
+    expect(priceFor(CATET_AJA, { period: 'lifetime' })).toBe(79_000)
+    expect(priceFor(WARAS, { period: 'lifetime' })).toBe(99_000)
+    expect(priceFor(SULTAN, { period: 'lifetime' })).toBe(199_000)
   })
 
   it('lifetime dari monthly = harga penuh lifetime (bukan selisih)', () => {
     expect(
       priceFor(WARAS, { period: 'lifetime', ownedPlanId: 'catet-aja', ownedIsLifetime: false }),
-    ).toBe(2)
+    ).toBe(99_000)
   })
 
   it('lifetime dari lifetime lebih rendah = selisih', () => {
     expect(
       priceFor(WARAS, { period: 'lifetime', ownedPlanId: 'catet-aja', ownedIsLifetime: true }),
-    ).toBe(1)
+    ).toBe(20_000)
     expect(
       priceFor(SULTAN, { period: 'lifetime', ownedPlanId: 'waras', ownedIsLifetime: true }),
-    ).toBe(1)
+    ).toBe(100_000)
     expect(
       priceFor(SULTAN, { period: 'lifetime', ownedPlanId: 'catet-aja', ownedIsLifetime: true }),
-    ).toBe(2)
+    ).toBe(120_000)
   })
 
   it('lifetime dari lifetime sama/lebih tinggi → 0', () => {
@@ -124,10 +124,10 @@ describe('priceFor() — harga per periode, dari PLANS', () => {
   })
 
   it('upgradeDiff() = priceFor() lifetime target dari paket asal lifetime', () => {
-    expect(upgradeDiff('catet-aja', 'waras')).toBe(1)
-    expect(upgradeDiff('waras', 'sultan')).toBe(1)
-    expect(upgradeDiff('catet-aja', 'sultan')).toBe(2)
-    expect(upgradeDiff(null, 'catet-aja')).toBe(1)
+    expect(upgradeDiff('catet-aja', 'waras')).toBe(20_000)
+    expect(upgradeDiff('waras', 'sultan')).toBe(100_000)
+    expect(upgradeDiff('catet-aja', 'sultan')).toBe(120_000)
+    expect(upgradeDiff(null, 'catet-aja')).toBe(79_000)
     expect(upgradeDiff('sultan', 'waras')).toBe(0)
   })
 
@@ -139,12 +139,11 @@ describe('priceFor() — harga per periode, dari PLANS', () => {
   })
 })
 
-describe('isValidOfferAmount() — nominal kiriman klien tidak dipercaya', () => {
-  /* Diskon teman diuji pada paket BESAR (bukan harga katalog 1/2/3): 10% dari
+describe('isValidOfferAmount() - nominal kiriman klien tidak dipercaya', () => {
+  /* Diskon teman diuji pada paket BESAR (bukan harga katalog): 10% dari
      Rp299.000 = Rp269.100, jadi nominal diskon benar-benar BERBEDA dari harga
-     penuh. Pada harga uji Rp3, pembulatan rupiah utuh menyamakan diskon 10%
-     dengan harga penuhnya — aturan "kode wajib" tetap dikunci di sini.
-     `isValidOfferAmount` menerima PlanDefinition apa pun, jadi paket uji ini sah. */
+     penuh dan aturan "kode wajib" bisa dibuktikan. `isValidOfferAmount`
+     menerima PlanDefinition apa pun, jadi paket uji ini sah. */
   const BIG_PLAN = { ...SULTAN, lifetime: 299_000 }
   it('harga lifetime diterima; versi diskon hanya sah bila kode terverifikasi', () => {
     expect(isValidOfferAmount(BIG_PLAN, 299_000, { period: 'lifetime' })).toBe(true)
@@ -166,16 +165,16 @@ describe('isValidOfferAmount() — nominal kiriman klien tidak dipercaya', () =>
   })
 
   it('harga lifetime penuh diterima; selisih lifetime hanya sah dari lifetime', () => {
-    expect(isValidOfferAmount(WARAS, 2, { period: 'lifetime' })).toBe(true)
+    expect(isValidOfferAmount(WARAS, 99_000, { period: 'lifetime' })).toBe(true)
     expect(
-      isValidOfferAmount(WARAS, 1, {
+      isValidOfferAmount(WARAS, 20_000, {
         period: 'lifetime',
         ownedPlanId: 'catet-aja',
         ownedIsLifetime: true,
       }),
     ).toBe(true)
     expect(
-      isValidOfferAmount(WARAS, 1, {
+      isValidOfferAmount(WARAS, 20_000, {
         period: 'lifetime',
         ownedPlanId: 'catet-aja',
         ownedIsLifetime: false,
@@ -187,18 +186,19 @@ describe('isValidOfferAmount() — nominal kiriman klien tidak dipercaya', () =>
     expect(isValidOfferAmount(WARAS, 1_000, { period: 'lifetime' })).toBe(false)
   })
 
-  it('harga uji katalog 1/2/3 rupiah sah; harga rilis lama tidak lagi sah', () => {
-    expect(isValidOfferAmount(CATET_AJA, 1, { period: 'lifetime' })).toBe(true)
-    expect(isValidOfferAmount(WARAS, 2, { period: 'lifetime' })).toBe(true)
-    expect(isValidOfferAmount(SULTAN, 3, { period: 'lifetime' })).toBe(true)
-    /* harga lama (99k/109k/129k) sudah TIDAK sah */
+  it('harga katalog rilis 79k/99k/199k sah; harga lama tidak lagi sah', () => {
+    expect(isValidOfferAmount(CATET_AJA, 79_000, { period: 'lifetime' })).toBe(true)
+    expect(isValidOfferAmount(WARAS, 99_000, { period: 'lifetime' })).toBe(true)
+    expect(isValidOfferAmount(SULTAN, 199_000, { period: 'lifetime' })).toBe(true)
+    /* harga lama (99k/109k/129k untuk tier yang sekarang berbeda) TIDAK sah
+       sebagai nominal Catet Aja / Waras */
     expect(isValidOfferAmount(CATET_AJA, 99_000, { period: 'lifetime' })).toBe(false)
     expect(isValidOfferAmount(CATET_AJA, 109_000, { period: 'lifetime' })).toBe(false)
     expect(isValidOfferAmount(WARAS, 129_000, { period: 'lifetime' })).toBe(false)
   })
 })
 
-describe('capabilitiesOf() / canUse() — kunci fitur per tier', () => {
+describe('capabilitiesOf() / canUse() - kunci fitur per tier', () => {
   it('tier 1 tidak punya AI sama sekali', () => {
     expect(capabilitiesOf('catet-aja')).toEqual([])
     expect(canUse('catet-aja', 'ai-chat')).toBe(false)
@@ -230,7 +230,7 @@ describe('capabilitiesOf() / canUse() — kunci fitur per tier', () => {
     expect(canUse(null, 'ai-chat')).toBe(false)
   })
 
-  it('daftar kemampuan adalah salinan — mengubahnya tidak merusak peta kanon', () => {
+  it('daftar kemampuan adalah salinan - mengubahnya tidak merusak peta kanon', () => {
     const list = capabilitiesOf('waras')
     list.push('ai-unlimited')
     expect(canUse('waras', 'ai-unlimited')).toBe(false)
@@ -252,7 +252,7 @@ describe('capabilitiesOf() / canUse() — kunci fitur per tier', () => {
   })
 })
 
-describe('bentuk tautan — periode selalu lifetime', () => {
+describe('bentuk tautan - periode selalu lifetime', () => {
   it('buildPayHref() default lifetime', () => {
     expect(buildPayHref('waras')).toBe(`${PAY_PATH}?plan=waras&period=lifetime`)
     expect(buildPayHref('waras', 'lifetime', 'RINA-X7K')).toBe(
@@ -295,7 +295,7 @@ describe('bentuk tautan — periode selalu lifetime', () => {
 
 /* ── LABEL UPGRADE DI PANEL BILLING ──────────────────────────────────────────
    Bug yang dikunci di sini: pemilik akses LIFETIME masih melihat tombol
-   "Upgrade ke Lifetime" — kalimat yang membingungkan karena aksesnya memang
+   "Upgrade ke Lifetime" - kalimat yang membingungkan karena aksesnya memang
    sudah lifetime. Label sekarang menyebut TIER tujuan, dan tombol hanya muncul
    bila masih ada tier yang lebih tinggi. */
 describe('BILLING_COPY · ajakan upgrade', () => {

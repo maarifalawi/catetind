@@ -7,9 +7,9 @@ import { readAiUsageState, seedAiUsageState, subscribeAiUsage } from '@/lib/ai-u
 /**
  * Kuota AI YANG BERJALAN untuk komponen (paket 42).
  *
- * Dipakai SEMUA permukaan yang menampilkan kuota — kartu sidebar
+ * Dipakai SEMUA permukaan yang menampilkan kuota - kartu sidebar
  * (`ai-fuel-card`), Fuel Gauge di `/settings/billing` (`billing-panel`), banner
- * Home (`home-banner`), dan header AI Coach (`ai-chat-widget`) — supaya tidak ada
+ * Home (`home-banner`), dan header AI Coach (`ai-chat-widget`) - supaya tidak ada
  * satu gauge pun yang menyimpan salinan angkanya sendiri (aturan yang sudah
  * berlaku sejak task 21: "satu sumber kebenaran").
  *

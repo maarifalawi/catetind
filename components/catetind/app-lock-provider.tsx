@@ -38,24 +38,24 @@ import { AppLockScreen } from './app-lock-screen'
 /* ── GERBANG KUNCI APLIKASI (paket 39) ───────────────────────────────────────
    Toggle PIN di Pengaturan dulu hanya `useState` yang tidak dibaca siapa pun
    sambil berjanji "app minta PIN tiap dibuka". Provider ini yang menepati janji
-   itu: saat PIN aktif, SELURUH halaman app tidak dirender sampai PIN benar —
+   itu: saat PIN aktif, SELURUH halaman app tidak dirender sampai PIN benar -
    bukan cuma ditutup overlay.
 
    Kapan terkunci:
      • saat app dibuka / di-refresh (`unlocked` sengaja state memori, bukan
-       sessionStorage — kalau dipersist di storage, refresh justru tidak mengunci);
-     • saat tab ditinggalkan (`visibilitychange` → hidden) — nominal tidak lagi
+       sessionStorage - kalau dipersist di storage, refresh justru tidak mengunci);
+     • saat tab ditinggalkan (`visibilitychange` → hidden) - nominal tidak lagi
        terbuka di app switcher;
      • setelah 60 detik tanpa interaksi (idle).
 
    Kapan TIDAK terkunci: di route publik/pre-app (`lib/public-routes.ts`). Kalau
    layar kunci muncul di /login, user yang lupa PIN tidak punya jalan masuk sama
-   sekali — gerbang yang salah tempat = gerbang yang menjebak.
+   sekali - gerbang yang salah tempat = gerbang yang menjebak.
 
    Batas jujur: keputusannya baru bisa diambil SETELAH mount (record PIN hidup di
    localStorage), jadi ada satu frame di mana halaman app sempat terbentuk sebelum
    layar kunci menggantikannya. Di produksi hal ini tidak terjadi karena sesi &
-   gerbangnya diputuskan server (cookie httpOnly) — lihat `lib/session.ts`.
+   gerbangnya diputuskan server (cookie httpOnly) - lihat `lib/session.ts`.
    ────────────────────────────────────────────────────────────────────────── */
 
 type AppLockValue = {
@@ -80,7 +80,7 @@ type AppLockValue = {
   /**
    * "Lupa PIN": akhiri sesi di perangkat ini + buang PIN-nya, lalu pemanggil
    * mengarahkan user ke /login untuk verifikasi email ulang. Jangan pernah
-   * membuka kunci tanpa langkah ini — itu artinya siapa pun yang memegang HP
+   * membuka kunci tanpa langkah ini - itu artinya siapa pun yang memegang HP
    * bisa melihat data keuangan.
    */
   forgotPin: () => Promise<void>
@@ -141,7 +141,7 @@ export function AppLockProvider({ children }: { children: ReactNode }) {
     }
   }, [enabled, lockNow])
 
-  /* hitung mundur masa tunggu — hanya berjalan saat memang sedang dikunci */
+  /* hitung mundur masa tunggu - hanya berjalan saat memang sedang dikunci */
   const countingDown = isLockedOut(attempts)
   useEffect(() => {
     if (!countingDown) return
@@ -214,7 +214,7 @@ export function AppLockProvider({ children }: { children: ReactNode }) {
 
   const enableBiometric = useCallback(async () => {
     if (!readLockRecord()) return false
-    /* identitas untuk kredensial: sesi (kalau ada), kalau tidak akun demo —
+    /* identitas untuk kredensial: sesi (kalau ada), kalau tidak akun demo -
        `registerBiometric` hanya memakainya sebagai label kredensial perangkat */
     const user =
       (await fetchSessionUser()) ?? {

@@ -2,11 +2,11 @@
    Form input transaksi (`transaction-input-engine.tsx`) menyimpan isian user di
    state lokal: nominal, catatan, dompet, tanggal. Isian itu HANYA boleh
    dikosongkan ketika panel BENAR-BENAR dibuka (atau baris yang diedit berganti)
-   — bukan setiap kali salah satu prop berganti identitas.
+   - bukan setiap kali salah satu prop berganti identitas.
 
    Temuan pemilik produk (11 Nov 2026): di halaman Dompet Bersama, mengetik
    nominal menghapus isian sendiri. Penyebabnya dua hal yang bertemu:
-     1. `joint-add-sheet.tsx` mengirim `types={['expense','income']}` — array
+     1. `joint-add-sheet.tsx` mengirim `types={['expense','income']}` - array
         literal, jadi identitasnya baru di setiap render;
      2. laporan isian (`onDraftChange`, dulu `onAmountChange`) milik halaman
         Joint memperbarui state induk di SETIAP digit, sehingga induk render
@@ -27,7 +27,7 @@ import { formatAmountDigits } from '../money/amount-input'
  *
  * `initialId` menerima string MAUPUN number: id transaksi riwayat berupa angka
  * (`HistoryTransaction.id`), sedangkan id baris dompet bersama berupa string.
- * Keduanya dipakai apa adanya sebagai kunci — yang penting perubahannya terlihat.
+ * Keduanya dipakai apa adanya sebagai kunci - yang penting perubahannya terlihat.
  */
 export function transactionFormOpenKey(
   active: boolean,
@@ -55,7 +55,7 @@ export function shouldResetTransactionForm(
 
 /* ── ISIAN YANG DIPULIHKAN SAAT PANEL DIBUKA LAGI ───────────────────────────
    Kasus nyata (11 Nov 2026, halaman Dompet Bersama): user mengisi nominal &
-   catatan, membuka "Atur Pembagian" (sheet itu WAJIB menutup sheet input —
+   catatan, membuka "Atur Pembagian" (sheet itu WAJIB menutup sheet input -
    dua Drawer tidak boleh hidup bersamaan), lalu kembali. Effect reset engine
    melihat "panel dibuka" dan mengosongkan form, jadi nominal yang barusan
    diketik HILANG padahal user hanya mampir ke pengaturan pembagian.

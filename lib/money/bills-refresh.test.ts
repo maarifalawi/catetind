@@ -7,10 +7,10 @@ import { mergeWithRemoteBills } from './bills-store'
    Bug yang dilaporkan: tagihan dibuat, halaman di-refresh, tagihan hilang.
    Dua jalur yang diuji di sini (tanpa jaringan):
 
-     1. BARIS YANG SUDAH SAMPAI SERVER — `Bill → baris DB → Bill` harus kembali
+     1. BARIS YANG SUDAH SAMPAI SERVER - `Bill → baris DB → Bill` harus kembali
         utuh, dan penggabungan dengan baris perangkat TIDAK boleh menggandakan
         atau membuang id domain lokalnya;
-     2. BARIS YANG BELUM TERKIRIM — tetap bertahan sebagai antrean lokal, jadi
+     2. BARIS YANG BELUM TERKIRIM - tetap bertahan sebagai antrean lokal, jadi
         refresh tidak pernah menghapus tagihan yang baru dibuat. */
 
 const bill = (over: Partial<Bill> = {}): Bill => ({

@@ -3,10 +3,10 @@
 /* ── Kontrak data Onboarding (inventaris #10, PRD Domain 6 Section 5) ──────────
    Onboarding 3 langkah "max 60 detik": (1) situasi hidup + periode dashboard,
    (2) pemasukan (OPSIONAL) + dompet pertama, (3) transaksi pertama + upacara tanaman.
-   Yang WAJIB langkah 1 & 3 — tujuannya supaya dashboard punya data nyata sejak hari 1.
+   Yang WAJIB langkah 1 & 3 - tujuannya supaya dashboard punya data nyata sejak hari 1.
 
-   File ini sengaja cuma berisi DATA + KONTRAK (tanpa JSX) — pola yang sama
-   dengan lib/wallets.ts & lib/data/budget.ts — supaya copy & kelas warna tidak
+   File ini sengaja cuma berisi DATA + KONTRAK (tanpa JSX) - pola yang sama
+   dengan lib/wallets.ts & lib/data/budget.ts - supaya copy & kelas warna tidak
    tersebar di banyak komponen. */
 
 /**
@@ -28,11 +28,11 @@ export interface LifeSituation {
   subtitle: string
   /** modul yang menyala saat kartu ini dipilih (kosong = tidak ada modul) */
   module?: OnboardingModule
-  /** nama manusiawi modul — dipakai di chip "Modul yang nyala" */
+  /** nama manusiawi modul - dipakai di chip "Modul yang nyala" */
   moduleLabel?: string
 }
 
-/** 4 kartu 2x2 di Step 1 — multi-select (bukan radio). */
+/** 4 kartu 2x2 di Step 1 - multi-select (bukan radio). */
 export const LIFE_SITUATIONS: LifeSituation[] = [
   {
     id: 'first-jobber',
@@ -66,7 +66,7 @@ export const LIFE_SITUATIONS: LifeSituation[] = [
   },
 ]
 
-/** Opsi periode dashboard (Step 1C) — default: bulan kalender. */
+/** Opsi periode dashboard (Step 1C) - default: bulan kalender. */
 export const PERIOD_OPTIONS: {
   id: DashboardPeriod
   emoji: string
@@ -88,7 +88,7 @@ export const PERIOD_OPTIONS: {
 ]
 /**
  * Auto-suggest 50/30/20 (Step 2C). `bar` = kelas bar progres; warnanya sengaja
- * diambil dari token yang SUDAH ada (hud-sage, hud-amber, forest) — bulatan biru
+ * diambil dari token yang SUDAH ada (hud-sage, hud-amber, forest) - bulatan biru
  * di copy cuma penanda baris, bukan alasan menambah warna baru ke palet.
  */
 export const BUDGET_SPLITS: {
@@ -126,9 +126,9 @@ export const BUDGET_SPLITS: {
 ]
 
 /**
- * Quick-Pick dompet (Step 2D) — ghost card 1 ketukan. `tile` memakai keluarga
+ * Quick-Pick dompet (Step 2D) - ghost card 1 ketukan. `tile` memakai keluarga
  * warna yang sudah dipakai app (Evergreen, Leaf, Olive, Thistle, Plum,
- * Cantelope, Daisy — lihat docs/theme/PALETTE.md, lib/wallets.ts &
+ * Cantelope, Daisy - lihat docs/theme/PALETTE.md, lib/wallets.ts &
  * wallet-screen.tsx), jadi tidak ada warna baru.
  */
 export const QUICK_WALLET_PICKS: {
@@ -175,13 +175,13 @@ export const WELCOME_TOAST_KEY = 'catet-welcome-toast'
 /**
  * Penanda SESI (bukan localStorage): onboarding baru saja selesai di tab ini.
  * Gerbang memakainya supaya POST ke server yang telat/gagal tidak membuat user
- * memantul balik ke setup. Sengaja tidak dibaca lintas akun/perangkat — data
+ * memantul balik ke setup. Sengaja tidak dibaca lintas akun/perangkat - data
  * milik akun tetap `user_settings.onboarding` di server.
  */
 export const ONBOARDING_SESSION_KEY = 'catet-onboarding-selesai'
 /**
  * Penanda SESI kalau user memilih keluar dari onboarding (konfirmasi browser).
- * Gerbang menghormati pilihan itu untuk sesi ini — Home menampilkan ajakan
+ * Gerbang menghormati pilihan itu untuk sesi ini - Home menampilkan ajakan
  * onboarding lagi, tapi user tidak dipenjara di layar setup. Hilang saat tab
  * ditutup/akun berganti, jadi onboarding tetap diminta lagi di sesi berikutnya.
  */
@@ -194,7 +194,7 @@ export const ONBOARDING_SKIP_KEY = 'catet-onboarding-lewati'
 export const ONBOARDING_RELOAD_KEY = 'catet-onboarding-reload'
 
 /**
- * Halaman onboarding itu sendiri — tujuan SETELAH pembayaran sukses di
+ * Halaman onboarding itu sendiri - tujuan SETELAH pembayaran sukses di
  * `/checkout` (PRD 5916–5926: "Setelah webhook Midtrans confirm payment →
  * redirect ke /app/welcome → Onboarding 3 langkah").
  *
@@ -208,7 +208,7 @@ export const ONBOARDING_ROUTE = '/app/onboarding'
  * Tujuan setelah onboarding selesai.
  *
  * PRD Domain 6 menulis `/app` untuk dashboard utama. Sejak landing page pindah
- * ke root `/`, dashboard tinggal di `/app` (lihat `app/app/page.tsx`) — jadi
+ * ke root `/`, dashboard tinggal di `/app` (lihat `app/app/page.tsx`) - jadi
  * tujuan keluar onboarding kini `/app`, bukan lagi root. Rute tujuan tetap
  * dipusatkan di satu konstanta ini supaya tidak bercabang.
  */
@@ -235,7 +235,7 @@ export function onboardingRestartHref(): string {
  *
  * Dipakai lapisan chrome global (banner langganan, banner antrean sinkron) untuk
  * MENYEMBUNYIKAN diri: selama user masih menyelesaikan setup, layar harus bersih
- * — tidak ada ajakan upgrade, status sinkronisasi, atau kontrol app lain yang
+ * - tidak ada ajakan upgrade, status sinkronisasi, atau kontrol app lain yang
  * mengalihkan perhatian sebelum dashboard benar-benar dibuka.
  */
 export function isOnboardingRoute(pathname: string | null | undefined): boolean {
@@ -259,7 +259,7 @@ export function isOnboardingRestart(search: string): boolean {
   }
 }
 
-/** Copy guard keluar (5D) — dipakai beforeunload & popstate. */
+/** Copy guard keluar (5D) - dipakai beforeunload & popstate. */
 export const EXIT_WARNING =
   'Yakin mau keluar? Progress onboarding kamu belum selesai.'
 
@@ -278,7 +278,7 @@ export interface OnboardingResult {
    * Transaksi pertama (langkah 3). `null` = user MEMILIH MELEWATI langkah itu.
    *
    * Dulu field ini wajib, dan flow mengisinya dengan nominal 0 + deskripsi
-   * karangan supaya bentuknya valid — cara paling halus untuk menulis data
+   * karangan supaya bentuknya valid - cara paling halus untuk menulis data
    * palsu ke akun user. Sekarang melewati langkah berarti benar-benar tidak ada
    * transaksi, dan semua pembaca bisa membedakannya dengan jelas.
    */
@@ -296,7 +296,7 @@ export interface OnboardingResult {
  *  PAKET 57: hasil ini juga jadi SUMBER AWAL konfigurasi uang user
  *  (`lib/user-money-settings.ts` → `monthlyIncome`, `paydayDate`,
  *  `dashboardPeriod`). Sebelum paket ini `monthlyIncome` yang diisi user di
- *  langkah 2 dibuang begitu saja — tidak ada satu pun pembacanya, sehingga kartu
+ *  langkah 2 dibuang begitu saja - tidak ada satu pun pembacanya, sehingga kartu
  *  "Jatah Hari Ini" dihitung dari konstanta contoh (temuan AKAR C/D audit
  *  2026-09-09). Nilainya dibaca LAZY (saat store konfigurasi pertama kali
  *  diakses), bukan ditulis paksa dari sini, supaya file ini tetap bebas React &
@@ -311,11 +311,11 @@ export function saveOnboardingResult(result: OnboardingResult) {
     sessionStorage.removeItem(ONBOARDING_SKIP_KEY)
     sessionStorage.removeItem(ONBOARDING_RELOAD_KEY)
   } catch {
-    /* storage penuh / private mode — jangan sampai bikin onboarding gagal */
+    /* storage penuh / private mode - jangan sampai bikin onboarding gagal */
   }
 }
 
-/** Dibaca halaman lain (mis. gating modul di Beranda) — null kalau belum ada. */
+/** Dibaca halaman lain (mis. gating modul di Beranda) - null kalau belum ada. */
 export function readOnboardingResult(): OnboardingResult | null {
   try {
     const raw = localStorage.getItem(ONBOARDING_STORE_KEY)
@@ -332,7 +332,7 @@ export function readOnboardingResult(): OnboardingResult | null {
    dengan akun yang BENAR-BENAR kosong: 500k yang ia isi hanya tersimpan sebagai
    teks di `OnboardingResult.wallet`, tidak pernah jadi saldo. Home lalu
    menampilkan keadaan kosong (dan, karena copy-nya copy "Hapus Akun", kalimat
-   "datanya sudah dihapus" — klaim palsu untuk akun baru).
+   "datanya sudah dihapus" - klaim palsu untuk akun baru).
 
    Dua helper di bawah adalah SATU sumber untuk membentuk dompet dari hasil
    onboarding, dipakai jalur "selesai onboarding" (`onboarding-flow.tsx`) dan
@@ -365,11 +365,11 @@ export interface OnboardingWalletSource {
 
 /**
  * `null` = hasil onboarding tidak memuat dompet yang bisa dipakai (belum
- * onboarding, nama kosong, atau data rusak) — pemanggil TIDAK boleh menulis apa pun.
+ * onboarding, nama kosong, atau data rusak) - pemanggil TIDAK boleh menulis apa pun.
  *
  * `balance` negatif/NaN diperlakukan 0 (sama dengan `addWalletAccount`, yang
  * menjepit `opening` ke ≥ 0). `0` tetap menghasilkan draf: user boleh menambah
- * rekening yang baru dibuka tanpa saldo — yang wajib hanya dompetnya ada.
+ * rekening yang baru dibuka tanpa saldo - yang wajib hanya dompetnya ada.
  */
 export function onboardingWalletDraft(
   result: OnboardingWalletSource | null | undefined,

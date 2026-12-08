@@ -7,13 +7,13 @@ import { DELETE_ASSET_COPY, DELETE_DEBT_COPY } from '@/lib/data/wealth'
    Hapus HUTANG dan hapus ASET dulu berjalan dengan dua cara: aset lewat toast
    polos tanpa konfirmasi, hutang bahkan belum punya tombolnya. Dua pengalaman
    untuk satu kekhawatiran yang sama ("yakin kehilangan catatan ini?") itu
-   persis yang dilarang paket 61.2 — jadi keduanya memakai dialog ini, dan
+   persis yang dilarang paket 61.2 - jadi keduanya memakai dialog ini, dan
    seluruh kalimatnya datang dari `lib/data/wealth.ts`.
 
    Komponen ini sengaja TIDAK menyimpan state & tidak menulis ke store:
    halaman (`wealth-screen.tsx`) yang memutuskan apa yang terjadi, dan halaman
    juga yang menaruh komponen ini di dalam <AnimatePresence> supaya animasi
-   keluarnya tetap jalan — pola yang sama dengan `ConfirmDeleteDialog` di
+   keluarnya tetap jalan - pola yang sama dengan `ConfirmDeleteDialog` di
    `transaction-actions.tsx` (paket 03). */
 
 export function WealthDeleteDialog({
@@ -34,7 +34,7 @@ export function WealthDeleteDialog({
   /** nama provider / lawan / aset yang akan dihapus */
   name: string
   /**
-   * Nominal yang SUDAH diformat pemanggil (`maskMoney`) — dialog ini tidak
+   * Nominal yang SUDAH diformat pemanggil (`maskMoney`) - dialog ini tidak
    * pernah mengarang angka sendiri, dan ikut tersensor saat mode privasi nyala.
    */
   amountLabel: string

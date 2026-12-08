@@ -1,4 +1,4 @@
-# 36 — Hapus Catatan Sesi Lintas Halaman (Event "removed" di Bus)
+# 36 - Hapus Catatan Sesi Lintas Halaman (Event "removed" di Bus)
 
 **Paket:** konsistensi transaksi lintas halaman · **Fase 12** · **Depends on:** #33 (pintu tulis &
 langganan bus sudah ada)
@@ -12,40 +12,40 @@ sebuah catatan sesi tidak pernah terdengar halaman lain, walau titik hapusnya me
 
 | # | Lokasi | Temuan |
 |---|---|---|
-| 1 | `components/catetind/recent-transactions-card.tsx:393-400` | `deleteTx()` membuang baris sesi dari state kartu ini saja (`setRecordedTxs`) — **tidak** menyentuh bus. Komentarnya menunjuk solusinya sendiri: *"tambahkan event 'transaction-removed' di bus, jangan diakali di komponen"* |
+| 1 | `components/catetind/recent-transactions-card.tsx:393-400` | `deleteTx()` membuang baris sesi dari state kartu ini saja (`setRecordedTxs`) - **tidak** menyentuh bus. Komentarnya menunjuk solusinya sendiri: *"tambahkan event 'transaction-removed' di bus, jangan diakali di komponen"* |
 | 2 | `lib/transaction-bus.ts:30`, `:59-63`, `:133-148` | bus hanya punya **satu** event (`TRANSACTION_RECORDED_EVENT`) + `readRecordedTransactions()`; tidak ada API hapus & tidak ada event hapus |
-| 3 | `components/catetind/history-screen.tsx:106`, `:169-173` | `removedIds` juga **page-local** — hapus di `/history` tidak terlihat di Home/`/wallet` |
+| 3 | `components/catetind/history-screen.tsx:106`, `:169-173` | `removedIds` juga **page-local** - hapus di `/history` tidak terlihat di Home/`/wallet` |
 | 4 | `components/catetind/wallet-detail-screen.tsx:106`, `:143-153` | idem untuk `/wallet/[id]` |
-| 5 | `components/catetind/history-screen.tsx:140-143` | `/history` **sudah** berlangganan bus — jadi jalur penerimaannya tinggal ditambah, bukan dibangun dari nol |
+| 5 | `components/catetind/history-screen.tsx:140-143` | `/history` **sudah** berlangganan bus - jadi jalur penerimaannya tinggal ditambah, bukan dibangun dari nol |
 
 Akibatnya di layar: user menghapus catatan yang salah dari kartu Home (gesture swipe kiri yang memang
 disediakan app), lalu membuka `/history` dan barisnya **masih ada**. Itu kelas kepercayaan yang sama
-dengan "kecatat palsu" yang baru saja ditutup paket 33 — hanya satu tingkat lebih kecil.
+dengan "kecatat palsu" yang baru saja ditutup paket 33 - hanya satu tingkat lebih kecil.
 
 ## Peta baca
 
-- **244** — "jujur di setiap klaim" (hapus yang tidak benar-benar terhapus = klaim palsu)
-- **204–205** — gesture bahasa produk: *swipe kiri = hapus* — jadi hapus harus benar-benar berlaku
-- **3064–3504** — privasi/RLS: di produksi hapus = `DELETE` di server, bukan state halaman
-- **178–191** — Home: kartu ringkasan wajib mencerminkan data user, bukan salinan beku
+- **244** - "jujur di setiap klaim" (hapus yang tidak benar-benar terhapus = klaim palsu)
+- **204–205** - gesture bahasa produk: *swipe kiri = hapus* - jadi hapus harus benar-benar berlaku
+- **3064–3504** - privasi/RLS: di produksi hapus = `DELETE` di server, bukan state halaman
+- **178–191** - Home: kartu ringkasan wajib mencerminkan data user, bukan salinan beku
 
 **Kode acuan:**
 
-- `lib/transaction-bus.ts` — pola `recordTransaction()` + `subscribeRecordedTransactions()` yang
+- `lib/transaction-bus.ts` - pola `recordTransaction()` + `subscribeRecordedTransactions()` yang
   dipakai ulang apa adanya; tambahkan pasangan `removed` dengan gaya komentar yang sama
-- `lib/ai-quota-bus.ts` — pola bus kedua di repo (contoh batas jujur bus sesi)
-- `components/catetind/history-screen.tsx:106`, `:140-143`, `:166-173` — pola `removedIds` + langganan
-- `components/catetind/recent-transactions-card.tsx:383-400` — titik hapus yang harus bicara ke bus
-- `components/catetind/transaction-actions.tsx` — `ConfirmDeleteDialog` + jendela Undo yang sudah ada
+- `lib/ai-quota-bus.ts` - pola bus kedua di repo (contoh batas jujur bus sesi)
+- `components/catetind/history-screen.tsx:106`, `:140-143`, `:166-173` - pola `removedIds` + langganan
+- `components/catetind/recent-transactions-card.tsx:383-400` - titik hapus yang harus bicara ke bus
+- `components/catetind/transaction-actions.tsx` - `ConfirmDeleteDialog` + jendela Undo yang sudah ada
 
-## Kenapa ini penting (psikologi audiens — CONTEXT-WAJIB §5)
+## Kenapa ini penting (psikologi audiens - CONTEXT-WAJIB §5)
 
-1. **§5.1–5.2 — kepercayaan pada angka.** Baris yang "sudah dihapus" tapi muncul lagi membuat user
+1. **§5.1–5.2 - kepercayaan pada angka.** Baris yang "sudah dihapus" tapi muncul lagi membuat user
    tidak percaya pada **daftar** maupun pada total yang dihitung dari daftar itu.
-2. **§5.3 poin 3 — nol pemicu kecemasan.** User yang menghapus catatan lalu melihatnya lagi akan
-   menduga uangnya masih tercatat (padahal tidak) — atau sebaliknya.
-3. **§5.4 — satu tindakan, satu hasil.** Undo/hapus yang tidak konsisten di dua halaman memaksa
-   user mengingat "di halaman mana tadi gue hapus" — kognisi ekstra yang app ini janji hilangkan.
+2. **§5.3 poin 3 - nol pemicu kecemasan.** User yang menghapus catatan lalu melihatnya lagi akan
+   menduga uangnya masih tercatat (padahal tidak) - atau sebaliknya.
+3. **§5.4 - satu tindakan, satu hasil.** Undo/hapus yang tidak konsisten di dua halaman memaksa
+   user mengingat "di halaman mana tadi gue hapus" - kognisi ekstra yang app ini janji hilangkan.
 
 ## Yang harus dibangun
 
@@ -57,9 +57,9 @@ dengan "kecatat palsu" yang baru saja ditutup paket 33 — hanya satu tingkat le
    `recent-transactions-card.tsx` (Home), `history-screen.tsx` (`/history`),
    `wallet-detail-screen.tsx` (`/wallet/[id]`).
 3. **Hapus dari halaman mana pun = hapus di bus untuk baris SESI.** Jangan menyentuh baris **seed**
-   (mock, tidak punya sumber bersama) — dan katakan itu apa adanya di komentar/laporan supaya batasnya jelas.
+   (mock, tidak punya sumber bersama) - dan katakan itu apa adanya di komentar/laporan supaya batasnya jelas.
 4. **Undo tetap bekerja.** Kalau user menekan Undo di jendela yang masih hidup, barisnya harus
-   kembali **dan** kembali juga di halaman lain (tulis di laporan bagaimana kamu menjaganya — mis.
+   kembali **dan** kembali juga di halaman lain (tulis di laporan bagaimana kamu menjaganya - mis.
    tulis ulang lewat `recordTransaction()` yang sudah ada, tanpa membuat id baru).
 5. **Jangan menambah bus/store kedua** dan jangan memindahkan sumber data ke `localStorage`
    (persist antar-refresh = batas repo demo, bukan bug).

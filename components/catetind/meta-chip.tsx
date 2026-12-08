@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
  * atau penanda konteks uang).
  *
  * Dulu ia hidup privat di dalam `home-screen.tsx`. Sekarang diekstrak ke sini
- * supaya halaman lain — mulai dari Budget & Target — bisa memakai chip yang
+ * supaya halaman lain - mulai dari Budget & Target - bisa memakai chip yang
  * PERSIS sama, sehingga baris meta di header semua halaman punya ukuran,
  * padding, dan warna yang identik (konsistensi layout lintas halaman).
  */

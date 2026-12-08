@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
-/* ── NAVIGASI APP — SATU SUMBER (audit "Navigation Clunkiness") ──────────────
+/* ── NAVIGASI APP - SATU SUMBER (audit "Navigation Clunkiness") ──────────────
    Sebelum file ini ada, daftar navigasi ditulis DUA kali: `sections` di
    `desktop-sidebar.tsx` (grup "Menu Utama / Kelola Uang / Aset & Bersama /
    Ekstra & Dukungan / Sistem") dan `menuGroups` di `MobileBottomNav.tsx` (grup
@@ -24,7 +24,7 @@ import {
    "Budget" vs "Budget & Target Nabung"), dan "Ajak Teman" pindah-pindah grup.
 
    Akibatnya user melihat hierarki yang BERBEDA di desktop dan mobile untuk app
-   yang sama — sumber keluhan "UX navigasi membingungkan". Sekarang keduanya
+   yang sama - sumber keluhan "UX navigasi membingungkan". Sekarang keduanya
    membaca daftar di bawah; menambah halaman baru cuma menyentuh satu tempat.
 
    Ikon Lucide sengaja ikut di sini (bukan di `lib/data/*` yang wajib murni
@@ -35,7 +35,7 @@ export type NavItem = {
   href: string
   icon: LucideIcon
   label: string
-  /** keterangan singkat — dipakai menu "Lainnya" mobile supaya tiap tujuan jelas */
+  /** keterangan singkat - dipakai menu "Lainnya" mobile supaya tiap tujuan jelas */
   hint: string
 }
 
@@ -50,7 +50,7 @@ export type NavGroup = {
  * jarang": Ringkasan → uang harian → aset/bersama → bantuan → sistem. Nama grup
  * lama yang ambigu ("Ekstra & Dukungan") diganti "Bantuan", dan "Ajak Teman"
  * (aksi sosial) dikelompokkan bersama Joint Wallet & Kekayaan di "Aset &
- * Bersama" — bukan lagi tercampur dengan dokumen bantuan.
+ * Bersama" - bukan lagi tercampur dengan dokumen bantuan.
  */
 export const NAV_GROUPS: NavGroup[] = [
   {
@@ -106,7 +106,7 @@ export const MOBILE_MENU_GROUPS: NavGroup[] = NAV_GROUPS.filter(
   (group) => group.label !== 'Menu Utama',
 )
 
-/** semua href menu — dipakai menandai tab bottom bar yang sedang aktif */
+/** semua href menu - dipakai menandai tab bottom bar yang sedang aktif */
 export const NAV_HREFS: string[] = MOBILE_MENU_GROUPS.flatMap((group) =>
   group.items.map((item) => item.href),
 )

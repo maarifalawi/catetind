@@ -6,11 +6,11 @@ import { TERMS_DOC } from '@/lib/legal/terms'
 import { SITE_ORIGIN } from '@/lib/site'
 
 /**
- * Syarat & Ketentuan (/terms) — inventaris #5, halaman PUBLIK.
+ * Syarat & Ketentuan (/terms) - inventaris #5, halaman PUBLIK.
  *
  * Isinya bukan teks di JSX: dokumennya ada di `lib/legal/terms.ts` sebagai
  * data, dan `LegalShell` (komponen yang sama dengan `/privacy`) yang
- * menyusunnya. Route ini sengaja tipis — hanya metadata + rangka halaman.
+ * menyusunnya. Route ini sengaja tipis - hanya metadata + rangka halaman.
  * Itu juga sebabnya dokumen ini tidak bisa berbeda desain dari Kebijakan
  * Privasi: keduanya satu shell, satu bentuk data (`LegalDocument`).
  *
@@ -18,7 +18,7 @@ import { SITE_ORIGIN } from '@/lib/site'
  * jadi pembaca dokumen bisa langsung pindah ke Beranda/Harga/FAQ. Anchor
  * navbar diarahkan ke `/#…` lewat `basePath="/"` supaya tidak ada tautan mati
  * di halaman ini. `MobileBottomNav` + widget AI Coach tetap menyembunyikan
- * diri di prefix `/terms` (FOCUS_ROUTES) — dokumen publik tidak boleh terasa
+ * diri di prefix `/terms` (FOCUS_ROUTES) - dokumen publik tidak boleh terasa
  * seperti layar app.
  *
  * Tanpa `generateMetadata` dinamis: tidak ada parameter dan tidak ada data per

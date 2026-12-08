@@ -6,7 +6,7 @@ import { normalizeTier } from './plan'
 /* ── RIWAYAT PEMBAYARAN PEMANGGIL (satu sumber, tanpa data contoh) ────────────
    Panel Pengaturan → Langganan dulu memajang TIGA baris kwitansi karangan
    (Paket Waras Rp 2, Top Up AI Rp 29.000, Paket Catet Aja Rp 1) yang sama untuk
-   semua akun — termasuk akun yang baru dibuat dan belum pernah membayar
+   semua akun - termasuk akun yang baru dibuat dan belum pernah membayar
    sepeser pun. Untuk aplikasi uang, itu bukan "data contoh": itu bukti
    pembayaran palsu di layar user.
 
@@ -25,15 +25,15 @@ import { normalizeTier } from './plan'
 const PURCHASE_COLUMNS =
   'order_id,status,price_paid,expected_amount,payment_method,purpose,tier_name,billing_period,addon_package_id,created_at,paid_at'
 
-/** status yang dipakai UI — turunan dari status mentah Midtrans/PostgREST */
+/** status yang dipakai UI - turunan dari status mentah Midtrans/PostgREST */
 export type PurchaseStatus = 'paid' | 'pending' | 'failed' | 'refunded'
 
 export interface PurchaseHistoryItem {
-  /** `order_id` Midtrans — sekaligus kunci unik baris di UI */
+  /** `order_id` Midtrans - sekaligus kunci unik baris di UI */
   orderId: string
   /** kapan pembayaran selesai (ISO); `null` selama belum lunas */
   paidAt: string | null
-  /** kapan tagihan dibuat (ISO) — dasar urutan & tanggal yang ditampilkan */
+  /** kapan tagihan dibuat (ISO) - dasar urutan & tanggal yang ditampilkan */
   createdAt: string | null
   /** label siap-render, mis. "Paket Waras - Akses selamanya" */
   label: string

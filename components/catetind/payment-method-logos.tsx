@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils'
    Strukturnya siap ditukar aset SVG resmi dari Midtrans tanpa ubah pemakaian.
 
    `va` = Virtual Account (transfer bank). Mark-nya ikon gedung generik, BUKAN
-   logo bank/QRIS berlisensi — metode hanya boleh disebut sebagai metode. */
+   logo bank/QRIS berlisensi - metode hanya boleh disebut sebagai metode. */
 
 export type PaymentMethodId = 'qris' | 'gopay' | 'ovo' | 'shopeepay' | 'dana' | 'va'
 
@@ -28,7 +28,7 @@ export const PAYMENT_METHODS: { id: PaymentMethodId; label: string; icon: Lucide
   { id: 'va', label: 'Virtual Account', icon: Landmark },
 ]
 
-/** satu chip logo (mark + wordmark) — muted & netral, tanpa warna brand */
+/** satu chip logo (mark + wordmark) - muted & netral, tanpa warna brand */
 export function PaymentLogo({ id, className }: { id: PaymentMethodId; className?: string }) {
   const method = PAYMENT_METHODS.find((item) => item.id === id)
   if (!method) return null
@@ -47,7 +47,7 @@ export function PaymentLogo({ id, className }: { id: PaymentMethodId; className?
   )
 }
 
-/** baris logo metode pembayaran — grayscale sesuai brief trust section */
+/** baris logo metode pembayaran - grayscale sesuai brief trust section */
 export function PaymentLogoRow({ className }: { className?: string }) {
   return (
     <div className={cn('flex flex-wrap items-center gap-1.5 grayscale', className)}>

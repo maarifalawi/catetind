@@ -6,7 +6,7 @@
 // layout, lihat `useAIChat`). Yang dibutuhkan panel "Review Pengeluaran Hari
 // Ini" cuma dua hal: buka panel chat-nya, lalu kirim SATU pertanyaan. Menambah
 // provider berarti memindahkan seluruh state + UI chat ke konteks baru, dan itu
-// membuka risiko dua state percakapan hidup berdampingan — persis yang dilarang
+// membuka risiko dua state percakapan hidup berdampingan - persis yang dilarang
 // prompt 19. Bus ini ~15 baris, nol duplikasi state, dan widget tetap pemilik
 // tunggal percakapan.
 //
@@ -14,7 +14,7 @@
 //   • pengirim  → `openAICoachWithSeed('Boros nggak nih hari ini?')`
 //   • pemilik   → widget mendengarkan `AI_CHAT_SEED_EVENT`, membuka panel,
 //                 menyemai sapaan proaktif (kalau history masih kosong), lalu
-//                 mengirim pertanyaannya sebagai pesan user — persis seperti
+//                 mengirim pertanyaannya sebagai pesan user - persis seperti
 //                 user mengetiknya sendiri.
 // ---------------------------------------------------------------------------
 
@@ -27,7 +27,7 @@ export interface AIChatSeedDetail {
 
 /**
  * Buka AI Coach dengan pertanyaan yang sudah terisi.
- * Aman dipanggil kapan pun — saat SSR (belum ada `window`) fungsinya no-op.
+ * Aman dipanggil kapan pun - saat SSR (belum ada `window`) fungsinya no-op.
  */
 export function openAICoachWithSeed(seed: string): void {
   if (typeof window === 'undefined') return

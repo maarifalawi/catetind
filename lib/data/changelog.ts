@@ -1,7 +1,7 @@
-/* ── CHANGELOG (/changelog) — data murni, tanpa React ─────────────────────────
+/* ── CHANGELOG (/changelog) - data murni, tanpa React ─────────────────────────
    Sumber struktur: export Framer `LP CATETIND_files/BAGIAN CHANGELOG/index.html`
    (halaman `/changelog` template). Isinya diadaptasi ke fitur CatetInd yang
-   benar-benar ada di repo ini — bukan copy template yang menyebut Stripe,
+   benar-benar ada di repo ini - bukan copy template yang menyebut Stripe,
    QuickBooks, atau "workspace".
 
    Satu sumber untuk halaman: komponen `components/landing/lp/changelog.tsx`
@@ -26,7 +26,7 @@ export interface ChangelogEntry {
   dateHuman: string
   title: string
   summary: string[]
-  /** gambar produk di dalam kartu (opsional — export Framer memakai satu) */
+  /** gambar produk di dalam kartu (opsional - export Framer memakai satu) */
   image?: string
   imageAlt?: string
   groups: ChangelogGroup[]
@@ -39,7 +39,7 @@ export const CHANGELOG_META = {
     'Fitur baru, peningkatan, dan perbaikan di setiap versi. Ringkas, tanpa bahasa marketing.',
 } as const
 
-/** terbaru lebih dulu — urutan ini yang dipakai halaman */
+/** terbaru lebih dulu - urutan ini yang dipakai halaman */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
     id: 'v1-2',

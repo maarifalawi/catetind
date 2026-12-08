@@ -29,20 +29,20 @@ import { useTodayISO } from '@/lib/use-today-iso'
 
 /* ── TAMBAH INVESTASI (Section 5E, inventaris #t) ───────────────────────────
    Bottom sheet (Vaul di mobile, dialog di desktop) memakai kit bersama
-   `budget-sheet.tsx` — tempo buka/tutup & radius-nya sama dengan halaman lain.
+   `budget-sheet.tsx` - tempo buka/tutup & radius-nya sama dengan halaman lain.
 
    Progressive disclosure tiga lapis, supaya user baru tidak disuguhi 8 field
    sekaligus:
      Step 1  jenis aset + nama/ticker + Beli/Jual        (langsung terlihat)
      Step 2  jumlah, harga per unit, tanggal, preview    (auto-reveal setelah
              nama terisi)
-     Step 3  'Detail Lanjutan' — biaya, akun RDN, catatan (accordion tertutup)
+     Step 3  'Detail Lanjutan' - biaya, akun RDN, catatan (accordion tertutup)
 
-   Akun RDN hanya muncul kalau jenisnya saham DAN user bilang punya RDN —
+   Akun RDN hanya muncul kalau jenisnya saham DAN user bilang punya RDN -
    dua lapis penyembunyian, sesuai catatan inventaris "field RDN (progressive
    disclosure toggle)".
    Sejak paket 17, sheet yang sama juga melayani MODE EDIT aset (`initial`
-   diisi) — satu komponen, dua mode, sama seperti sheet Tagihan (paket 03).
+   diisi) - satu komponen, dua mode, sama seperti sheet Tagihan (paket 03).
 
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -59,11 +59,11 @@ export interface NewInvestmentTx {
 }
 
 /**
- * Payload MODE EDIT — koreksi posisi aset yang sudah ada, BUKAN transaksi baru.
+ * Payload MODE EDIT - koreksi posisi aset yang sudah ada, BUKAN transaksi baru.
  *
  * Bentuknya sengaja beda dari `NewInvestmentTx`: arah beli/jual, biaya, akun
  * RDN, dan catatan adalah milik sebuah TRANSAKSI, sedangkan yang dikoreksi di
- * sini adalah posisi asetnya (PRD 2E.1 — nilai & harga di CatetInd diisi manual,
+ * sini adalah posisi asetnya (PRD 2E.1 - nilai & harga di CatetInd diisi manual,
  * jadi harus bisa dibetulkan).
  */
 export interface InvestmentEditDraft {
@@ -72,7 +72,7 @@ export interface InvestmentEditDraft {
   /** kode pasar/ticker: BBCA, BTC, RDPU, GOLD */
   symbol: string
   quantity: number
-  /** harga rata-rata beli per unit — penentu modal (totalInvested) */
+  /** harga rata-rata beli per unit - penentu modal (totalInvested) */
   avgBuyPrice: number
 }
 
@@ -84,7 +84,7 @@ const SIDE_OPTIONS: { id: 'buy' | 'sell'; label: string }[] = [
 /* ── SATU SHEET, DUA MODE ────────────────────────────────────────────────────
    `initial` kosong = mode TAMBAH (transaksi beli/jual baru), `initial` diisi =
    mode EDIT (koreksi posisi aset). Yang berganti cuma judul, CTA, dan isi awal
-   formnya — bukan komponen baru yang menyalin 90% logika di sini (pola yang sama
+   formnya - bukan komponen baru yang menyalin 90% logika di sini (pola yang sama
    dengan sheet Tagihan, paket 03).
 
    Yang SENGAJA tidak muncul di mode edit: pilihan Beli/Jual, tanggal transaksi,
@@ -102,18 +102,18 @@ export function AddInvestmentSheet({
   onClose: () => void
   onSave: (tx: NewInvestmentTx) => void
   /**
-   * Dipanggil di mode edit (saat `initial` ada isinya). `onSave` — payload
-   * transaksi baru — tidak ikut terpanggil supaya tidak ada aset dobel.
+   * Dipanggil di mode edit (saat `initial` ada isinya). `onSave` - payload
+   * transaksi baru - tidak ikut terpanggil supaya tidak ada aset dobel.
    */
   onEdit?: (draft: InvestmentEditDraft) => void
   /**
    * Aset yang sedang dikoreksi. Diisi = MODE EDIT. `null` (default) = mode
-   * tambah, persis seperti pemakaian sebelumnya — jadi pemakaian tambah tidak
+   * tambah, persis seperti pemakaian sebelumnya - jadi pemakaian tambah tidak
    * perlu diubah sama sekali.
    */
   initial?: Investment | null
 }) {
-  /** mode yang sedang TAMPIL — di-latch saat sheet dibuka supaya judulnya tidak
+  /** mode yang sedang TAMPIL - di-latch saat sheet dibuka supaya judulnya tidak
    *  berkedip berubah ketika halaman mengosongkan `initial` (sheet menutup) */
   const [mode, setMode] = useState<'add' | 'edit'>('add')
   const copy = INVESTMENT_SHEET_COPY[mode]
@@ -121,7 +121,7 @@ export function AddInvestmentSheet({
 
   const [assetType, setAssetType] = useState<AssetType>('mutual_fund')
   const [name, setName] = useState('')
-  /** kode pasar/ticker — disentuh HANYA di mode edit (di mode tambah ia
+  /** kode pasar/ticker - disentuh HANYA di mode edit (di mode tambah ia
    *  diturunkan dari nama, seperti sebelumnya) */
   const [symbol, setSymbol] = useState('')
   const [side, setSide] = useState<'buy' | 'sell'>('buy')
@@ -203,7 +203,7 @@ export function AddInvestmentSheet({
       onEdit?.({
         type: assetType,
         name: name.trim(),
-        /* kode pasar jarang ikut berubah, tapi ia bagian dari identitas aset —
+        /* kode pasar jarang ikut berubah, tapi ia bagian dari identitas aset -
            kalau kosong, kode lama (atau turunan nama) yang dipakai */
         symbol: (symbol.trim() || initial?.symbol || name.trim().slice(0, 6)).toUpperCase(),
         quantity,
@@ -235,7 +235,7 @@ export function AddInvestmentSheet({
         </SheetSubmit>
       }
     >
-      {/* ── STEP 1 — jenis aset, nama/ticker, arah transaksi ─────────────── */}
+      {/* ── STEP 1 - jenis aset, nama/ticker, arah transaksi ─────────────── */}
       <span className="text-[14px] font-medium leading-snug text-forest">Jenis aset</span>
       <div className="mt-2 grid grid-cols-2 gap-2">
         {ASSET_TYPE_OPTIONS.map((option) => {
@@ -310,7 +310,7 @@ export function AddInvestmentSheet({
         </div>
       )}
 
-      {/* ── STEP 2 — jumlah, harga per unit, tanggal, preview total ──────── */}
+      {/* ── STEP 2 - jumlah, harga per unit, tanggal, preview total ──────── */}
       <RevealStep show={stepOneDone}>
         <div className="mt-5 space-y-4">
           <label className="block">
@@ -340,7 +340,7 @@ export function AddInvestmentSheet({
             placeholder="Rp 9.250"
           />
 
-          {/* tanggal transaksi hanya relevan untuk transaksi BARU — posisi aset
+          {/* tanggal transaksi hanya relevan untuk transaksi BARU - posisi aset
               tidak punya tanggal pembelian di model `Investment` */}
           {!editing && (
             <DateField
@@ -389,9 +389,9 @@ export function AddInvestmentSheet({
       </RevealStep>
 
 
-      {/* ── STEP 3 — accordion 'Detail Lanjutan' (tertutup default) ────────
+      {/* ── STEP 3 - accordion 'Detail Lanjutan' (tertutup default) ────────
           Hanya untuk transaksi BARU: biaya, akun RDN, dan catatan menempel pada
-          transaksi, bukan pada posisi aset — jadi tidak ada di mode edit. */}
+          transaksi, bukan pada posisi aset - jadi tidak ada di mode edit. */}
       <RevealStep show={stepOneDone && !editing}>
         <div className="mt-4 overflow-hidden rounded-2xl bg-cream/70 ring-1 ring-soil/12">
           <button
@@ -419,7 +419,7 @@ export function AddInvestmentSheet({
                 placeholder="Rp 0"
               />
 
-              {/* akun RDN hanya untuk saham — dan hanya kalau user punya */}
+              {/* akun RDN hanya untuk saham - dan hanya kalau user punya */}
               {isStock && (
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -467,7 +467,7 @@ export function AddInvestmentSheet({
   )
 }
 
-/** hanya angka + satu pemisah desimal (koma/titik) — maksimal 8 digit belakang */
+/** hanya angka + satu pemisah desimal (koma/titik) - maksimal 8 digit belakang */
 function sanitizeDecimal(raw: string): string {
   const cleaned = raw.replace(/[^\d.,]/g, '').replace(/,/g, '.')
   const [whole, ...rest] = cleaned.split('.')
@@ -475,7 +475,7 @@ function sanitizeDecimal(raw: string): string {
   return rest.length > 0 ? `${whole}.${decimals}` : whole
 }
 
-/** Switch kecil on/off — pola sama dengan sheet Budget & Tagihan */
+/** Switch kecil on/off - pola sama dengan sheet Budget & Tagihan */
 function ToggleSwitch({
   checked,
   onChange,

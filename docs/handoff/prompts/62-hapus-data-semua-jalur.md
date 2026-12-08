@@ -1,4 +1,4 @@
-# 62 — Hapus data di semua jalur yang belum punya pintunya
+# 62 - Hapus data di semua jalur yang belum punya pintunya
 
 **Baca dulu:** `docs/handoff/AUDIT-UANG-2026-09.md` (§4 aturan uang & hapus, §5, §8) +
 `docs/handoff/CONTEXT-WAJIB.md` §2–§10.
@@ -19,7 +19,7 @@
 | **Akun (hapus akun)** | sudah ada 2 lapis (`settings-panel-privacy.tsx`) | pastikan SEMUA state baru dari paket 57–61 ikut dibersihkan `purgeDeviceData()` (`lib/account.ts:172-193`) **dan** ikut file ekspor (`lib/money/export.ts`, lihat `collectExportSources()`) |
 | **Properti & Aset Fisik** | masih placeholder (`wealth-screen.tsx:452-466`) | biarkan, tapi tulis apa adanya di UI (jangan janji bisa dikelola) |
 
-## 2. Aturan hapus dompet (paling rawan — baca dua kali)
+## 2. Aturan hapus dompet (paling rawan - baca dua kali)
 
 1. `commit()` (`lib/money/store.ts:259-263`) memanggil `assertLedgerInvariant()`; penjaganya
    (`lib/money/ledger.ts:236-242`) membandingkan `Σ efek baris` dengan `Σ saldo − Σ opening`.
@@ -29,7 +29,7 @@
 3. Yang dipakai: **tombstone/purge** (pola yang sudah ada), + pastikan rujukan tidak jadi yatim:
    baris ledger (`walletId`), tagihan (`paidRowId`), celengan (`contributions.walletId`),
    pelunasan hutang (`postDebtSettlement`), transfer (`counterWalletId`).
-4. Kalau dompet punya riwayat: tawarkan **pindahkan dulu** atau hapus catatannya — jangan biarkan
+4. Kalau dompet punya riwayat: tawarkan **pindahkan dulu** atau hapus catatannya - jangan biarkan
    user menghapus dompet lalu angkanya jadi tak bisa ditelusuri.
 
 ## 3. Aturan hapus yang seragam untuk SEMUA jenis data
@@ -46,7 +46,7 @@
 ## 4. Definition of Done paket 62
 
 1. Empat perintah validasi hijau + jumlah test baru.
-2. Tabel MATRIKS: `jenis data × (buat / baca / ubah / hapus) × jalur UI × dampak ke saldo` —
+2. Tabel MATRIKS: `jenis data × (buat / baca / ubah / hapus) × jalur UI × dampak ke saldo` -
    supaya klaim "semua data user bisa dikelola" bisa diverifikasi lewat satu tabel.
 3. Tabel: setelah hapus akun, apa yang kosong & apa yang (sengaja) masih tampil + alasannya.
 4. Laporan `docs/handoff/laporan/62-hapus-data-semua-jalur-laporan.md` + batas jujur.

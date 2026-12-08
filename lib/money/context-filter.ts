@@ -10,35 +10,35 @@ import {
   type MoneySnapshot,
 } from './store'
 
-/* ── PENYARING KONTEKS UANG — SATU IMPLEMENTASI (paket 47) ───────────────────
-   Konteks uang (Pribadi/Keluarga/Bersama — PRD Domain 2C.2) sudah jadi SATU
+/* ── PENYARING KONTEKS UANG - SATU IMPLEMENTASI (paket 47) ───────────────────
+   Konteks uang (Pribadi/Keluarga/Bersama - PRD Domain 2C.2) sudah jadi SATU
    state global sejak audit UX #6, tapi sebelum paket 47 hanya empat berkas yang
    benar-benar membacanya (Home, Budget, dua shell input). Halaman lain
    menampilkan semua konteks sekaligus, sehingga memilih "Keluarga" tidak
    mengubah apa pun di `/wallet`, `/history`, `/calendar`, `/bills`, `/wealth`.
 
-   Modul ini menutupnya di lapis paling dasar — fungsi murni, tanpa React:
+   Modul ini menutupnya di lapis paling dasar - fungsi murni, tanpa React:
 
-     · `walletContextOf()`   — konteks SATU dompet kanon. Ini satu-satunya
+     · `walletContextOf()`   - konteks SATU dompet kanon. Ini satu-satunya
                                pemilik fakta konteks (`WalletSeed.context`);
                                baris catatan TIDAK menyimpan kolom `context`
                                kedua (dua sumber fakta = dua kebenaran).
-     · `walletNameContext()` — konteks dari NAMA dompet, untuk baris pajangan
+     · `walletNameContext()` - konteks dari NAMA dompet, untuk baris pajangan
                                yang cuma punya nama (mock Riwayat, kalender).
-     · `matchesContext()`    — satu keputusan saring yang dipakai semua daftar.
-     · `rowsForContext()`    — baris ledger yang lolos konteks aktif.
-     · `hasUnknownContext()` — apakah ada baris yang konteksnya TIDAK bisa
+     · `matchesContext()`    - satu keputusan saring yang dipakai semua daftar.
+     · `rowsForContext()`    - baris ledger yang lolos konteks aktif.
+     · `hasUnknownContext()` - apakah ada baris yang konteksnya TIDAK bisa
                                dipastikan.
 
    DUA ATURAN KANON yang dikunci di sini (jangan dilanggar halaman mana pun):
 
    1. Konteks menyaring DAFTAR & ARUS, bukan TOTAL. "Total Saldo"/"Net Worth"
       tetap seluruh dompet (lihat lib/money/store.ts:557-573).
-   2. Baris yang konteksnya TIDAK bisa dipastikan — catatan dengan dompet yang
+   2. Baris yang konteksnya TIDAK bisa dipastikan - catatan dengan dompet yang
       belum ada di daftar dompet (mis. user mencatat pakai "OVO" sebelum
-      dompetnya ditambahkan) — TIDAK BOLEH hilang saat konteks aktif. Baris itu
+      dompetnya ditambahkan) - TIDAK BOLEH hilang saat konteks aktif. Baris itu
       selalu dikembalikan di SEMUA konteks dengan penanda `unknownContext`, dan
-      UI menampilkannya sebagai "Belum berkonteks" — jujur, bukan disembunyikan.
+      UI menampilkannya sebagai "Belum berkonteks" - jujur, bukan disembunyikan.
       Menyembunyikan catatan user demi kerapian filter adalah cara tercepat
       kehilangan kepercayaan (kanon "jujur di setiap klaim", PRD 244).
    ────────────────────────────────────────────────────────────────────────── */
@@ -46,7 +46,7 @@ import {
 /**
  * Konteks satu baris pajangan.
  *
- * `'unknown'` BUKAN konteks keempat — ia penanda "tidak bisa dipastikan", dan
+ * `'unknown'` BUKAN konteks keempat - ia penanda "tidak bisa dipastikan", dan
  * penyaring memperlakukannya sebagai lolos-di-mana-mana (aturan kanon #2).
  * Tipe ini sengaja dipisah dari `MoneyContext` supaya nilai yang tak diketahui
  * tidak pernah bisa tertukar dengan konteks yang sah.
@@ -66,7 +66,7 @@ export interface ContextTransaction extends HistoryTransaction {
   unknownContext: boolean
 }
 
-/** konteks dompet KANON (`WalletSeed.context`) — `'unknown'` kalau dompetnya
+/** konteks dompet KANON (`WalletSeed.context`) - `'unknown'` kalau dompetnya
  *  belum ada di daftar dompet (baris lama / nama dompet yang belum ditambah) */
 export function walletContextOf(snapshot: MoneySnapshot, walletId: string): RowContext {
   if (!walletId) return 'unknown'
@@ -75,7 +75,7 @@ export function walletContextOf(snapshot: MoneySnapshot, walletId: string): RowC
 }
 
 /**
- * Konteks dari NAMA dompet — dipakai baris pajangan yang hanya menyimpan nama
+ * Konteks dari NAMA dompet - dipakai baris pajangan yang hanya menyimpan nama
  * (mock `HISTORY_TRANSACTIONS`, entri kalender). Pencocokan tanpa peduli
  * huruf besar/kecil & spasi pinggir, dan `id` dompet juga diterima karena mock
  * lama menyimpan nama yang kebetulan sama dengan id (`tunai`/`Tunai`).
@@ -104,7 +104,7 @@ export function contextRowOf(snapshot: MoneySnapshot, row: MoneyRow): ContextRow
 }
 
 /**
- * Baris ledger yang LOLOS konteks aktif — urutan & isinya tetap seperti di
+ * Baris ledger yang LOLOS konteks aktif - urutan & isinya tetap seperti di
  * store (terbaru dulu), tombstone tetap dihormati supaya baris yang dihapus user
  * tidak lahir lagi di halaman lain.
  */
@@ -165,7 +165,7 @@ export function transactionsForContext(
  * (tombstone menang atas edit, edit menang atas baris asli).
  *
  * Dipakai kartu "Jatah Hari Ini" supaya jatah bisa ikut berubah saat user
- * berpindah Pribadi/Keluarga/Bersama — bukan angka global yang tak bergerak.
+ * berpindah Pribadi/Keluarga/Bersama - bukan angka global yang tak bergerak.
  */
 export function recordedTransactionsForContext(
   snapshot: MoneySnapshot,
@@ -177,7 +177,7 @@ export function recordedTransactionsForContext(
 }
 
 /**
- * Baris Home (`HomeMoneyRow`) yang lolos konteks aktif — turunan dari
+ * Baris Home (`HomeMoneyRow`) yang lolos konteks aktif - turunan dari
  * `recordedTransactionsForContext()`.
  *
  * Dipakai kartu uang Dashboard (Arus Uang, Distribusi Pengeluaran, Transaksi

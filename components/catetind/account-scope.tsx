@@ -14,11 +14,11 @@ import { isPublicRoute } from '@/lib/public-routes'
      · `SettingsSync` (di dalam `app/layout.tsx`) membaca localStorage lalu
        MENDORONG nilainya ke server. Kalau ia berjalan lebih dulu sementara
        penyimpanan masih berisi data akun sebelumnya, angka akun lama naik ke
-       akun baru — pencemaran yang tidak bisa dibatalkan dari layar.
+       akun baru - pencemaran yang tidak bisa dibatalkan dari layar.
      · Karena itu anak-anak gerbang ini TIDAK dirender selama cakupan belum
        ditetapkan. Kalau `activateAccount()` menyatakan penyimpanan berpindah
        tangan, halaman dimuat ulang lebih dulu (ingatan modul ikut kosong),
-       baru app dirender — jadi tidak ada satu frame pun angka akun lain.
+       baru app dirender - jadi tidak ada satu frame pun angka akun lain.
 
    Sesi yang TIDAK terbaca (`loaded && !user`) sengaja TIDAK dianggap "keluar":
    satu request gagal bukan alasan memarkir data user. Middleware yang mengurus
@@ -28,7 +28,7 @@ import { isPublicRoute } from '@/lib/public-routes'
 /**
  * `useLayoutEffect` TIDAK BOLEH dipanggil saat render server (React mencetak
  * peringatan untuk itu). Komponen ini ikut di-SSR, jadi di server ia turun
- * menjadi `useEffect` — yang memang tidak dijalankan saat SSR. Di browser ia
+ * menjadi `useEffect` - yang memang tidak dijalankan saat SSR. Di browser ia
  * tetap layout effect, sehingga penataan penyimpanan selesai SEBELUM frame
  * pertama dicat.
  */
@@ -45,7 +45,7 @@ export function AccountScope({
    *
    * Kalau ADA, gerbang ini tidak perlu menunggu `/api/session`: penyimpanan bisa
    * ditata saat mount dan app langsung dirender. Kalau TIDAK ada (dibuka di luar
-   * middleware, preview, atau build tanpa Supabase), jalur lama tetap dipakai —
+   * middleware, preview, atau build tanpa Supabase), jalur lama tetap dipakai -
    * jadi tidak ada satu pun asumsi baru tentang identitas user.
    */
   serverUserId?: string | null
@@ -61,7 +61,7 @@ export function AccountScope({
      `useLayoutEffect` dipilih (bukan `useEffect`) supaya penyimpanan ditata
      SEBELUM frame pertama dicat: user tidak melihat satu frame layar kosong
      hanya karena menunggu effect. Tidak ada hydration mismatch, karena render
-     pertama di server DAN di klien sama-sama `ready = false` — yang berbeda
+     pertama di server DAN di klien sama-sama `ready = false` - yang berbeda
      hanya momen sesudah commit, dan itu memang belum pernah terlihat user.
 
      Urutannya tetap sama seperti jalur lama: tata penyimpanan (parkir/pulih)

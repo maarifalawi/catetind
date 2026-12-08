@@ -28,7 +28,7 @@ import type { MoneyContext } from '../types'
         akan pernah terlihat di demo maupun di test.
 
    Yang TIDAK diuji di sini: penyaringan baris ledger & penanda "belum
-   berkonteks" — itu di `lib/money/context-filter.test.ts`.
+   berkonteks" - itu di `lib/money/context-filter.test.ts`.
    ────────────────────────────────────────────────────────────────────────── */
 
 const CONTEXTS = ['pribadi', 'keluarga', 'bersama'] as const
@@ -52,7 +52,7 @@ describe('scopedItems', () => {
 })
 
 describe('seed mock punya isi di KETIGA konteks', () => {
-  /** nama-nama item per konteks — dipakai agar pesan gagalnya informatif */
+  /** nama-nama item per konteks - dipakai agar pesan gagalnya informatif */
   function spread<T extends { scope: string; name?: string }>(items: T[]) {
     return Object.fromEntries(
       CONTEXTS.map((ctx) => [

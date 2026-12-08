@@ -1,5 +1,5 @@
 /**
- * scripts/qa/bills-flow.mjs — P2 · Tagihan rutin (tiga lapis).
+ * scripts/qa/bills-flow.mjs - P2 · Tagihan rutin (tiga lapis).
  *
  *   1. Geometri saklar "Berulang setiap bulan" (pil, bukan lonjong).
  *   2. Tagihan jatuh tempo 31 (server menyimpan 31; kartu menyebut hari terakhir
@@ -134,7 +134,7 @@ async function topDialog() {
 }
 
 async function markPaid(name) {
-  /* Kait data (ditambahkan sesi 5) menunjuk tombol "Bayar" yang SELALU terlihat —
+  /* Kait data (ditambahkan sesi 5) menunjuk tombol "Bayar" yang SELALU terlihat -
      bukan tombol swipe kanan yang opacity-nya 0 & pointer-events none. */
   const trigger = page.locator(`button[data-catetind-bill-pay="${name}"]`).last()
   await trigger.scrollIntoViewIfNeeded().catch(() => {})
@@ -144,7 +144,7 @@ async function markPaid(name) {
   record('cicilan', 'sheet Tandai Lunas terbuka', (await paidDlg.count()) > 0)
 
   /* Dompet sumber adalah radiogroup (role="radio"), BUKAN tombol berlabel "BCA".
-     Sesi 4 menekan Escape saat tombol itu tidak ketemu — dan Escape menutup
+     Sesi 4 menekan Escape saat tombol itu tidak ketemu - dan Escape menutup
      seluruh sheet, jadi tombol simpan ikut hilang. Sekarang pilih radionya. */
   const radios = paidDlg.getByRole('radio')
   let picked = false
@@ -300,7 +300,7 @@ try {
   await page.getByRole('button', { name: /^Hapus$/ }).last().click()
   await wait(3000)
   record('hapus', 'baris tagihan hilang dari server', (await bills()).length === beforeDelete - 1)
-  /* toast Undo menyebut nama tagihannya — jadi yang diperiksa adalah kartunya,
+  /* toast Undo menyebut nama tagihannya - jadi yang diperiksa adalah kartunya,
      bukan seluruh teks layar (toast sengaja menyebut nama selama 5 detik). */
   const remainingHooks = await page
     .locator(
@@ -323,7 +323,7 @@ log(`\nRingkasan bills-flow: ${results.length - failed.length}/${results.length}
 fs.writeFileSync('qa-bills-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} — ${f.detail}`)
+  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} - ${f.detail}`)
   process.exit(1)
 }
 

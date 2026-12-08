@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 /**
  * Dua pintasan dari halaman lain (polanya sama: URL → prop awal komponen):
  *
- *   • `?add=Kopi` — jalur pintas dari kartu Insight di /history ("Atur Limit
+ *   • `?add=Kopi` - jalur pintas dari kartu Insight di /history ("Atur Limit
  *     Kopi"): sheet tambah budget dibuka dengan kategori itu sudah terpilih.
  *     Kategori dari URL divalidasi di sini (label asing diabaikan), jadi
  *     komponen halaman tetap menerima nilai yang sudah pasti ada di
  *     `BUDGET_CATEGORY_OPTIONS`.
- *   • `?tanam=1` — jalur pintas dari tombol `+` di kartu "Tabungan Impian" Home
+ *   • `?tanam=1` - jalur pintas dari tombol `+` di kartu "Tabungan Impian" Home
  *     (paket 29): Zona B terbuka bersama sheet "Buat Celengan Baru", jadi satu
- *     tap dari Home langsung mendarat di formnya — bukan di daftar yang harus
+ *     tap dari Home langsung mendarat di formnya - bukan di daftar yang harus
  *     dicari dulu.
  *
  * Dibaca lewat prop server karena di Next 16 `searchParams` adalah Promise; cara

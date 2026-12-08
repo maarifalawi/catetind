@@ -3,11 +3,11 @@
 --
 -- Migrasi ini menutup dua lubang yang membuat kode teman belum utuh:
 --
---   1. `purchases.referral_code` — kode yang DIVERIFIKASI server saat charge.
+--   1. `purchases.referral_code` - kode yang DIVERIFIKASI server saat charge.
 --      Tanpa kolom ini, bukti "pembelian ini memakai kode X" hilang setelah
 --      nominal divalidasi, sehingga webhook tidak bisa mengaitkan reward.
 --
---   2. `referrals.referred_user_id` — selama ini hanya `referred_email` yang
+--   2. `referrals.referred_user_id` - selama ini hanya `referred_email` yang
 --      ditulis, padahal webhook mencari relasi lewat `referred_user_id`.
 --      Akibatnya reward pengundang TIDAK PERNAH cair. RPC di bawah mengisi
 --      kolom itu begitu akunnya ada, dan trigger `auth.users` melengkapinya

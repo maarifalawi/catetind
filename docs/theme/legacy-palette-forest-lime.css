@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   CATETIND — SNAPSHOT PALET LAMA (Forest / Lime)  ·  BEKU, JANGAN DIEDIT
+   CATETIND - SNAPSHOT PALET LAMA (Forest / Lime)  ·  BEKU, JANGAN DIEDIT
    ═══════════════════════════════════════════════════════════════════════════
    File ini adalah SALINAN BEKU dari blok warna app/globals.css SEBELUM migrasi
    ke palet baru. Gunanya: mengembalikan seluruh warna situs ke versi lama
@@ -72,7 +72,7 @@
    Ini daftar warna literal PALING SERING dipakai di luar globals.css pada versi
    lama. Kalau ingin balik ke versi lama tanpa `git checkout`, ganti balik
    nilai-nilai ini (tabel lengkap ada di scripts/theme/apply-palette.mjs,
-   konstanta LEGACY_TO_NEW — balik arahnya).
+   konstanta LEGACY_TO_NEW - balik arahnya).
 
    #b7e04b  brand / mint (lime)          #a3b18a  hud-sage
    #dda15e  hud-amber                    #bc6c25  hud-terracotta

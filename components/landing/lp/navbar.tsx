@@ -12,7 +12,7 @@ import { LogoWordmark } from '@/components/catetind/logo-wordmark'
      • di puncak halaman  → bar transparan, konten menyatu dengan hero;
      • setelah digulir    → bar menjadi pill PUTIH mengambang (radius 24,
                             shadow lembut);
-   JARAK ATAS: header SELALU menyisakan ruang aman dari tepi atas — 16px di
+   JARAK ATAS: header SELALU menyisakan ruang aman dari tepi atas - 16px di
    mobile, 20px di desktop. Sebelumnya bar menempel tepat di `top-0` saat
    halaman belum digulir, jadi logo terlihat "mepet" ke tepi (terutama di
    browser tanpa chrome/UI). Padding ini dipasang di <header> supaya jaraknya
@@ -48,7 +48,7 @@ export function LandingNavbarLp({
    * "Masuk" menjadi "Dashboard": user yang sudah masuk tidak boleh ditawari
    * login lagi (dan tidak ada dua tautan login di satu layar).
    * Halaman yang tidak membaca sesi (landing, kontak, bantuan) membiarkannya
-   * `false` — navbar tidak menebak dari cookie klien.
+   * `false` - navbar tidak menebak dari cookie klien.
    */
   signedIn?: boolean
 }) {
@@ -179,7 +179,7 @@ export function LandingNavbarLp({
                   : 'bg-transparent text-forest',
           )}
         >
-          {/* kiri: logo — lebar kolom sama dengan kanan supaya link benar-benar center */}
+          {/* kiri: logo - lebar kolom sama dengan kanan supaya link benar-benar center */}
           <div className="flex h-14 w-[92px] shrink-0 items-center landing:w-[236px]">
             <Link
               href={lpHref(LP_NAV.homeHref, basePath)}
@@ -267,7 +267,7 @@ export function LandingNavbarLp({
         </div>
       </header>
 
-      {/* panel menu mobile — satu surface tambahan, dimulai DI BAWAH header */}
+      {/* panel menu mobile - satu surface tambahan, dimulai DI BAWAH header */}
       {menuOpen && (
         <>
           <button
@@ -279,7 +279,7 @@ export function LandingNavbarLp({
           />
           {/* Panel menu: animasi masuknya CSS (`landing-menu-in`), bukan
               framer-motion. Dengan begitu navbar landing tidak lagi menyeret
-              pustaka animasi ke bundel awal — panel ini pun hanya dirender
+              pustaka animasi ke bundel awal - panel ini pun hanya dirender
               setelah tombol menu ditekan (tidak ada di HTML awal). */}
           <div
             ref={panelRef}

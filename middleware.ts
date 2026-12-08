@@ -22,16 +22,16 @@ import { readSupabaseSession } from '@/lib/supabase/session-cookie'
      • Supabase belum diisi  → seluruh gerbang dilewati.
    Jalan pintas pertama membuat siapa pun yang membuka `localhost:3000/app`
    (atau menekan tautan apa pun yang mengarah ke sana) langsung masuk Dashboard
-   tanpa login — persis pelanggaran yang dilaporkan. Karena itu keduanya
+   tanpa login - persis pelanggaran yang dilaporkan. Karena itu keduanya
    DIHAPUS: gerbang sekarang hanya mengenal dua keadaan, publik atau sesi.
 
    Sesi TIDAK CUKUP diperiksa dari keberadaan cookie: cookie bernama
    `sb-<ref>-auth-token` bisa ditempel siapa saja lewat DevTools, dan di build
-   demo app tetap merender data lokal — itu jalan masuk tanpa login. Karena itu
+   demo app tetap merender data lokal - itu jalan masuk tanpa login. Karena itu
    middleware memanggil `supabase.auth.getUser()` (memverifikasi token ke Auth
    server). Cookie yang dipalsukan = tidak ada user = tetap ditolak.
 
-   Tujuan asli dipulihkan lewat `?next=` — `app/login/page.tsx` sudah membacanya
+   Tujuan asli dipulihkan lewat `?next=` - `app/login/page.tsx` sudah membacanya
    dan `LoginScreen` mengembalikan user ke sana setelah masuk. */
 
 /* ── GERBANG PAKET (ATURAN: YANG BISA MASUK APP CUMA YANG BAYAR) ─────────────
@@ -40,7 +40,7 @@ import { readSupabaseSession } from '@/lib/supabase/session-cookie'
 
      · paket aktif (lifetime / masa aktif belum lewat) → lanjut;
      · belum punya paket / kedaluwarsa              → REDIRECT ke `/checkout`
-       (halaman harga). Halaman app tidak dirender sama sekali — jadi tidak ada
+       (halaman harga). Halaman app tidak dirender sama sekali - jadi tidak ada
        Dashboard yang sempat berkedip lalu ditutup popup;
      · backend mati / belum dikonfigurasi           → lanjut, karena "tidak tahu"
        tidak boleh diperlakukan sebagai "belum bayar" (pelanggan sah tidak
@@ -95,7 +95,7 @@ async function hasVerifiedSession(
     /* getUser() di atas sudah memverifikasi token ke Auth DAN bisa me-refresh
        sesi yang hampir habis. `getSession()` di sini hanya membaca sesi hasil
        verifikasi itu (bukan sumber izin), supaya pemeriksaan paket memakai
-       token yang BARU — bukan token lama yang mungkin sudah ditolak PostgREST. */
+       token yang BARU - bukan token lama yang mungkin sudah ditolak PostgREST. */
     const { data: sessionData } = await supabase.auth.getSession()
     const accessToken =
       sessionData.session?.access_token ||
@@ -128,15 +128,15 @@ export async function middleware(request: NextRequest) {
   /* Rute legacy `/preview-landing` adalah REDIRECT 301, bukan halaman app.
      Gerbang sesi harus melewatkannya supaya pengunjung anonim menerima 301
      ke `/`, bukan 307 ke `/login?next=…`. Tidak dimasukkan ke
-     `PUBLIC_ROUTES` karena ia bukan halaman — hanya redirect. */
+     `PUBLIC_ROUTES` karena ia bukan halaman - hanya redirect. */
   if (pathname === '/preview-landing') return NextResponse.next()
 
-  /* ── RUTE PREVIEW DESAIN — DEV SAJA ────────────────────────────────────────
+  /* ── RUTE PREVIEW DESAIN - DEV SAJA ────────────────────────────────────────
      `/preview-onboarding` merender layar onboarding TANPA sesi supaya bisa
      ditinjau tanpa akun. Ini SATU-SATUNYA pengecualian gerbang sesi, dan ia
      hanya hidup di luar produksi: `previewEnabled()` membaca `NODE_ENV` yang
      di-inline `'production'` saat `next build`, jadi di build produksi cabang
-     ini tidak pernah diambil — permintaan tetap jatuh ke gerbang sesi di bawah
+     ini tidak pernah diambil - permintaan tetap jatuh ke gerbang sesi di bawah
      (307 ke `/login?next=…`). Halaman preview-nya sendiri juga memanggil
      `notFound()` sebagai pertahanan kedua. Lihat `lib/preview-routes.ts`. */
   if (previewEnabled() && isPreviewRoute(pathname)) return NextResponse.next()
@@ -155,20 +155,20 @@ export async function middleware(request: NextRequest) {
   /* ── GERBANG PAKET: sesi sah ≠ boleh masuk app ────────────────────────────
      `requiresPaidAccess()` memakai daftar rute publik yang SAMA dengan gerbang
      sesi, jadi semua halaman app (termasuk `/app/onboarding`) ada di balik
-     gerbang ini. `unknown` (backend tidak terjangkau) sengaja diloloskan —
+     gerbang ini. `unknown` (backend tidak terjangkau) sengaja diloloskan -
      lihat catatan di `lib/subscription/app-access.ts`. */
   if (requiresPaidAccess(pathname) && session.accessToken) {
     const access = await readCallerAccess(session.accessToken)
     if (appAccessDecision(access) === 'paywall') {
       const paywallUrl = request.nextUrl.clone()
       paywallUrl.pathname = PAYWALL_PATH
-      /* Jangan bawa query halaman app (`?topik=…`) ke halaman harga — checkout
+      /* Jangan bawa query halaman app (`?topik=…`) ke halaman harga - checkout
          punya query-nya sendiri (`plan`, `kode`). */
       paywallUrl.search = ''
       /* `lanjut` = halaman app yang tadi dituju. /checkout memakainya untuk
          MENCOCOKKAN pembayaran yang belum tercatat (paket 99): kalau webhook
          telat tetapi Midtrans sudah bilang lunas, user dikembalikan ke halaman
-         ini — bukan disuruh memilih paket & membayar lagi. */
+         ini - bukan disuruh memilih paket & membayar lagi. */
       paywallUrl.searchParams.set('lanjut', `${pathname}${search}`)
       return NextResponse.redirect(paywallUrl)
     }

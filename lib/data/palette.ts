@@ -1,5 +1,5 @@
 /* ── HALAMAN REVIEW DESAIN: PALET KANON "EARTH PASTEL" (/palette) ─────────────
-   Satu permukaan untuk MELIHAT seluruh sistem warna — bukan untuk dipakai app.
+   Satu permukaan untuk MELIHAT seluruh sistem warna - bukan untuk dipakai app.
    Tujuannya: reviewer desain bisa membandingkan hue, porsi, alias, dan makna
    warna tanpa harus membuka `app/globals.css` atau `docs/theme/PALETTE.md`.
 
@@ -10,15 +10,15 @@
         (`swatchClass`/`onClass`), jadi tidak ada hex baru yang bocor ke desain.
      2. Semua nilai di bawah PERSIS sama dengan blok `@theme inline` di
         `app/globals.css` dan ada di daftar izin
-        `scripts/theme/audit-palette.mjs` — makanya `pnpm theme:audit` tetap
+        `scripts/theme/audit-palette.mjs` - makanya `pnpm theme:audit` tetap
         hijau walau file ini banyak memuat string hex.
      3. Kelas ditulis LITERAL (bukan `bg-${token}`) supaya terbaca scanner
-        Tailwind — pola yang sama dengan `lib/typography.ts` & `MONEY_TONE`.
+        Tailwind - pola yang sama dengan `lib/typography.ts` & `MONEY_TONE`.
 
    Sumber kebenaran tetap `app/globals.css` + `docs/theme/PALETTE.md`; file ini
    hanyalah cermin yang bisa dibaca manusia (dan diuji di `palette.test.ts`). */
 
-/** satu warna di grid — kelas token ditulis literal supaya dibaca Tailwind */
+/** satu warna di grid - kelas token ditulis literal supaya dibaca Tailwind */
 export interface PaletteEntry {
   /** nama yang tampil (kanon: "Soil"; token: "ink", "forest-soft", dst.) */
   name: string
@@ -26,9 +26,9 @@ export interface PaletteEntry {
   hex: string
   /** peran singkat / cara menurunkannya */
   note: string
-  /** kelas latar swatch — literal `bg-<token>` agar Tailwind meng-generate-nya */
+  /** kelas latar swatch - literal `bg-<token>` agar Tailwind meng-generate-nya */
   swatchClass: string
-  /** kelas teks di ATAS swatch — aturan kontras: aksen terang = `text-ink`,
+  /** kelas teks di ATAS swatch - aturan kontras: aksen terang = `text-ink`,
    *  evergreen/hitam = `text-cream` (lihat docs/theme/AGENT-PROMPT.md) */
   onClass: string
   /** opsional: warna kanon yang diwakili (mis. `ink` → `soil`) */
@@ -43,11 +43,11 @@ export interface PaletteGroup {
   entries: PaletteEntry[]
 }
 
-/** satu baris "makna warna" — swatch titik + artinya di sistem */
+/** satu baris "makna warna" - swatch titik + artinya di sistem */
 export interface PaletteMeaning {
   label: string
   hex: string
-  /** kelas titik swatch — literal `bg-<token>` */
+  /** kelas titik swatch - literal `bg-<token>` */
   dotClass: string
   note: string
 }
@@ -461,7 +461,7 @@ export const PALETTE_GROUPS: PaletteGroup[] = [
 
 /* ── MAKNA WARNA (status & uang) ─────────────────────────────────────────────
    Kanon PRD Domain 2B.2: warna status TIDAK memakai merah. Arti warna ini
-   mengikat lintas halaman — jangan ditukar antar-permukaan. */
+   mengikat lintas halaman - jangan ditukar antar-permukaan. */
 export const PALETTE_MEANINGS: PaletteMeaning[] = [
   {
     label: 'Aman / on-track',

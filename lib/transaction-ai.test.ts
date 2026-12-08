@@ -12,16 +12,16 @@ import {
    dan nama catatannya "Catatan dari suara".
 
    Yang dikunci di sini:
-     1. sumber draft dibedakan (`'chat'` vs `'voice'`) — kartu memakai kalimat
+     1. sumber draft dibedakan (`'chat'` vs `'voice'`) - kartu memakai kalimat
         yang benar; itu satu-satunya alasan field `source` diperluas;
      2. nama catatan dari KETIKAN boleh dirangkai dari satu kata, sedangkan
         ucapan tetap butuh dua kata (STT satu kata terlalu mudah salah dengar);
-     3. aturan lain (nominal, tipe, kategori, dompet, keyakinan) SAMA PERSIS —
+     3. aturan lain (nominal, tipe, kategori, dompet, keyakinan) SAMA PERSIS -
         satu mesin, jadi dua pintu tidak bisa bercerita beda. */
 
 const TODAY = '2026-10-08'
 
-describe('parseTypedTransaction — ketikan user di chat', () => {
+describe('parseTypedTransaction - ketikan user di chat', () => {
   it('"airminum 5k" jadi catatan yang bisa dibaca, bukan "Catatan dari suara"', () => {
     const result = parseTypedTransaction('airminum 5k', TODAY)
 
@@ -53,10 +53,10 @@ describe('parseTypedTransaction — ketikan user di chat', () => {
     expect(result.lowFields).toContain('category')
   })
 
-  it('nama warung yang umum tetap terbaca kategorinya (paket 80 — "makn gacoan 30k")', () => {
+  it('nama warung yang umum tetap terbaca kategorinya (paket 80 - "makn gacoan 30k")', () => {
     /* huruf yang sama diketik salah tidak mengubah nominal, dan nama warung
        yang tercatat di daftar kategori membuat hasil bacanya tidak jatuh ke
-       "Lainnya" — user tidak perlu memperbaiki manual */
+       "Lainnya" - user tidak perlu memperbaiki manual */
     const result = parseTypedTransaction('makn gacoan 30k', TODAY)
 
     expect(result.amount).toBe(30_000)
@@ -78,13 +78,13 @@ describe('parseTypedTransaction — ketikan user di chat', () => {
   })
 })
 
-describe('parseSpokenTransaction — ucapan tetap seperti semula', () => {
+describe('parseSpokenTransaction - ucapan tetap seperti semula', () => {
   it('satu kata hasil STT tidak dijadikan nama catatan', () => {
     const result = parseSpokenTransaction('airminum 5k', TODAY)
 
     expect(result.source).toBe('voice')
     expect(result.name).toBe(FALLBACK_VOICE_NAME)
-    /* sisa aturannya sama dengan jalur ketikan — satu mesin, bukan dua */
+    /* sisa aturannya sama dengan jalur ketikan - satu mesin, bukan dua */
     expect(result.amount).toBe(5_000)
     expect(result.category).toBe('Makanan')
   })

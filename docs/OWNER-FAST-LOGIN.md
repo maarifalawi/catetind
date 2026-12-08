@@ -1,4 +1,4 @@
-# Masuk Cepat Pemilik — kode tetap tanpa email
+# Masuk Cepat Pemilik - kode tetap tanpa email
 
 > **Untuk siapa:** SATU akun pemilik/uji yang dipilih lewat env
 > `OWNER_TEST_EMAIL` (bukan akun pelanggan).
@@ -6,7 +6,7 @@
 > `OWNER_TEST_OTP` dan **tidak ada email yang dikirim**. Semua email lain tetap
 > memakai OTP biasa.
 
-Kredensialnya **tidak pernah ditulis di kode** — repo ini publik. Nilainya hanya
+Kredensialnya **tidak pernah ditulis di kode** - repo ini publik. Nilainya hanya
 ada di `.env.local` (lokal) dan di environment server hosting. Kalau env kosong,
 jalur ini mati total dan tidak ada nilai cadangan.
 
@@ -15,7 +15,7 @@ jalur ini mati total dan tidak ada nilai cadangan.
 `.env.local` (lokal) dan Environment Variables di hosting (Production):
 
 ```env
-# AKUN PEMILIK — server-only, JANGAN pakai awalan NEXT_PUBLIC_
+# AKUN PEMILIK - server-only, JANGAN pakai awalan NEXT_PUBLIC_
 OWNER_TEST_EMAIL=nama@email-pemilik.com
 OWNER_TEST_OTP=123456
 # opsional: 0/false/off = matikan jalur ini sama sekali
@@ -29,13 +29,13 @@ Syarat lain: `SUPABASE_SERVICE_ROLE_KEY` terpasang di environment server (bukan
 
 | Langkah | Email lain | Email di `OWNER_TEST_EMAIL` |
 |---|---|---|
-| Tekan **Kirim kode masuk** | Supabase mengirim OTP 6 angka ke inbox | **tidak ada email** — layar langsung ke langkah kode |
+| Tekan **Kirim kode masuk** | Supabase mengirim OTP 6 angka ke inbox | **tidak ada email** - layar langsung ke langkah kode |
 | Ketik kode dari env | ditolak (bukan kode asli) | diterima |
 | Sesi | `verifyOtp` di browser | `POST /api/auth/owner` membuat sesi di **server** |
 
 Jalur pemilik tetap menghasilkan **sesi Supabase sungguhan**: cookie
 `sb-<ref>-auth-token` ditulis `@supabase/ssr`, RLS berlaku, dan gerbang paket di
-middleware tetap berjalan. Yang dilewati hanya pengiriman email — bukan
+middleware tetap berjalan. Yang dilewati hanya pengiriman email - bukan
 autentikasi.
 
 ## Bagian kodenya
@@ -71,9 +71,9 @@ alamat email itu DAN kodenya bisa masuk ke akun tersebut. Karena itu:
 
 - jangan pernah memakai jalur ini untuk akun pelanggan;
 - batas percobaan adalah 10 kali / 10 menit per IP (best-effort, per instance
-  server) — cukup mencegah tebakan buta, **bukan** pengganti kode acak;
+  server) - cukup mencegah tebakan buta, **bukan** pengganti kode acak;
 - kredensialnya hanya di env server. Kalau `.env.local` bocor, ganti nilainya
-  dan redeploy — tidak ada yang perlu di-commit ulang;
+  dan redeploy - tidak ada yang perlu di-commit ulang;
 - kalau akun pemilik mulai menyimpan data sensitif, matikan jalur ini dan pakai
   OTP email biasa.
 

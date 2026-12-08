@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 
 /* ── PANASKAN RUTE YANG SERING DITUJU (paket 110) ────────────────────────────
    Di ponsel, link Riwayat & Budget hidup di dalam drawer yang baru di-mount saat
-   dibuka — jadi prefetch bawaan `<Link>` tidak sempat bekerja sebelum user
+   dibuka - jadi prefetch bawaan `<Link>` tidak sempat bekerja sebelum user
    menekannya. Akibatnya dua halaman itu membayar penuh middleware + RSC + chunk
    setiap kali dibuka, sementara tab bottom-nav sudah hangat.
 

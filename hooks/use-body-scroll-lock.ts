@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 
-/* penghitung lintas-instance: kalau dua overlay mengunci bersamaan (jarang —
+/* penghitung lintas-instance: kalau dua overlay mengunci bersamaan (jarang -
    repo ini selalu menutup overlay sebelum membuka yang lain), penanda baru
    benar-benar dilepas setelah yang TERAKHIR menutup. */
 let lockDepth = 0
@@ -16,15 +16,15 @@ let lockDepth = 0
  *   scroll halaman tidak hilang.
  * - scrollbar dikompensasi via padding-right supaya layout tidak bergeser
  *   saat scrollbar menghilang (relevan di layar yang punya scrollbar).
- * - mobileOnly: skip lock saat viewport >= lg (1024px) — di desktop panel
+ * - mobileOnly: skip lock saat viewport >= lg (1024px) - di desktop panel
  *   mengambang kecil dan scroll halaman tetap diizinkan.
  *
  * Aman dipakai bertumpuk (chat + popup terbuka bersamaan): tiap pemanggil
  * merestore nilai yang dia simpan, sehingga unlock terjadi berantai.
  *
- * PAKET 86 — penanda `data-catetind-overlay-open`: selama terkunci, atribut ini
+ * PAKET 86 - penanda `data-catetind-overlay-open`: selama terkunci, atribut ini
  * dipasang di body supaya app/globals.css bisa MENJEDA animasi hias di latar
- * (ayunan tanaman, kilau `.progress-shimmer`, denyut `animate-ping`) — biaya
+ * (ayunan tanaman, kilau `.progress-shimmer`, denyut `animate-ping`) - biaya
  * repaint yang tidak perlu justru yang membuat animasi buka/tutup panel terasa
  * patah-patah di HP. Sengaja atribut (bukan class) supaya tidak bentrok dengan
  * kunci scroll milik `react-remove-scroll`/Vaul yang menulis inline style.

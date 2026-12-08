@@ -9,10 +9,10 @@ import { cn } from '@/lib/utils'
    Satu blok kecil di samping CTA:
      · LIMA avatar lokal (varian WebP 96px dari `public/AVA 1.png` … `AVA 5.png`,
        lihat `LP_LIVE_SUBSCRIBERS.avatarPool`), berderet dengan outline GELAP
-       TIPIS — bukan halo warna. Stroke memakai border 1px DI DALAM kotak avatar
+       TIPIS - bukan halo warna. Stroke memakai border 1px DI DALAM kotak avatar
        (bukan ring di luar), jadi tidak mungkin terpotong oleh `overflow-hidden`
        ancestor;
-     · label publik `1.000+ orang udah pake` — angka statis, supaya hero tidak
+     · label publik `1.000+ orang udah pake` - angka statis, supaya hero tidak
        pernah menampilkan seed database 234;
      · siluet `UserRound` di belakang foto: kalau file gagal dimuat, lingkaran
        tetap rapi (tidak ada ikon gambar rusak).
@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils'
    PERFORMA: `loading="lazy"` + `fetchPriority="low"` SENGAJA dipakai. Foto ini
    dirender 28–36 px, jadi tidak boleh berada di jalur kritis: versi lama
    (`loading="eager"`) membuat React 19 menaruh lima `<link rel=preload
-   as=image>` di `<head>` untuk PNG 255–483 KB — 1,88 MB yang berebut bandwidth
+   as=image>` di `<head>` untuk PNG 255–483 KB - 1,88 MB yang berebut bandwidth
    dengan gambar hero (kandidat LCP). */
 
 const NUMBER = new Intl.NumberFormat('id-ID')

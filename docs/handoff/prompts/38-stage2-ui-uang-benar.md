@@ -1,4 +1,4 @@
-# 38 — Stage 2 · UI Mengikuti Uang yang Benar (Net di Timbangan)
+# 38 - Stage 2 · UI Mengikuti Uang yang Benar (Net di Timbangan)
 
 **Paket:** audit fintech lanjutan · **Depends on:** Stage 1 **SELESAI** (`docs/handoff/FIXPLAN-AUDIT.md`)
 
@@ -21,21 +21,21 @@ Mesin uangnya sudah benar (`lib/data/joint-ledger.ts`, 23 test hijau), tapi **la
 
 ## Peta baca
 
-- **204–210** — bahasa produk gesture & ≤ 4 tap untuk aksi utama
-- **A7 / 2D.3** — ambang settle & aturan "dua pesan tidak boleh bertabrakan"
-- **178–191** — kartu ringkasan wajib mencerminkan data, bukan salinan beku
+- **204–210** - bahasa produk gesture & ≤ 4 tap untuk aksi utama
+- **A7 / 2D.3** - ambang settle & aturan "dua pesan tidak boleh bertabrakan"
+- **178–191** - kartu ringkasan wajib mencerminkan data, bukan salinan beku
 
 **Kode acuan:** `lib/data/joint-ledger.ts` (kontrak `SplitSpec`, `sharesOf`, `ledgerTotals`) · `lib/data/monthly-review.ts:424-501` (pola penanda localStorage per bulan) · `components/catetind/joint-balance-scale.tsx` · `budget-sheet.tsx` (`RupiahField`, `ChoicePills`).
 
 ## Yang harus dibangun
 
 1. **Panci & modal menampilkan NET** (`settlement.myNet`/`partnerNet`) dengan label eksplisit: `+Rp X · berhak menerima` / `−Rp X · harus transfer`. Nol nominal negatif yang tampil tanpa label. `aria-label` timbangan ikut diperbarui.
-2. **`JointSplitDraft` menyimpan `SplitSpec`** (bukan `splits`), lalu `splitSpecOf()` di `joint.ts` jadi jalur migrasi data lama saja. Label di kartu timeline memakai `SplitSpec` — jangan ada lagi pembacaan `splits` di komponen.
+2. **`JointSplitDraft` menyimpan `SplitSpec`** (bukan `splits`), lalu `splitSpecOf()` di `joint.ts` jadi jalur migrasi data lama saja. Label di kartu timeline memakai `SplitSpec` - jangan ada lagi pembacaan `splits` di komponen.
 3. **Pemilih "Siapa yang nalangin?"** di form tambah (2 chips: Aku / pasangan, default Aku) → isi `paidByUserId`. Hari ini `joint-screen.tsx:253` selalu `me.id`.
 4. **Urutan form diperbaiki:** `extraFields` pindah ke ATAS CTA "Catat"; sheet split tidak boleh dibuka saat sheet add masih terbuka (tutup dulu, atau jadikan satu sheet bertahap). Target: **mengubah pembagian ≤ 3 tap dari FAB**.
 5. **Settle = entri ledger:** `handleSettle` menulis baris `settlement {from, to, amount, method, month}` dan penanda settle **per bulan** disimpan persisten (pola `lib/data/monthly-review.ts`). Sisa bulan lalu dibawa sebagai pembuka bulan berikutnya.
 6. **Kuota AI satu turunan:** `AI_QUOTA_RESET_DAYS` dihitung dari satu tanggal kanon (hapus konstanta kedua).
-7. Sistem privasi tetap seperti sekarang (keputusan kebijakan = Stage 4B) — jangan ubah math privat di paket ini.
+7. Sistem privasi tetap seperti sekarang (keputusan kebijakan = Stage 4B) - jangan ubah math privat di paket ini.
 
 ## Acceptance criteria
 

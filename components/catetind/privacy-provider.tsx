@@ -24,21 +24,21 @@ import {
    supaya aman dibuka di KRL / kafe / ruang publik.
 
    Prinsip §5.7: yang DIBACA disensor, yang DISUNTING tidak. Permukaan yang ikut
-   sensor juga termasuk **toast/ringkasan sesudah aksi** — pajangan yang tetap
+   sensor juga termasuk **toast/ringkasan sesudah aksi** - pajangan yang tetap
    tinggal di layar beberapa detik (persis di atas kartu yang sudah disensor),
    jadi nominalnya wajib lewat `hide()`/`money()` DI TITIK TOAST DIBUAT. Field
-   input/sheet yang sedang disunting TIDAK ikut — menyensor field editable bikin
+   input/sheet yang sedang disunting TIDAK ikut - menyensor field editable bikin
    salah input.
 
    Kenapa pakai Context, bukan props: nominal tersebar di belasan kartu yang
    masing-masing dibungkus `memo`. Context membuat satu klik toggle menembus
-   semua kartu TANPA harus mengoper `masked` berlapis-lapis dari HomeScreen —
+   semua kartu TANPA harus mengoper `masked` berlapis-lapis dari HomeScreen -
    dan kartu yang di-memo tetap ikut re-render karena ia *membaca* context.
 
    Preferensi disimpan di localStorage (hidrasi SETELAH mount) supaya server &
    client render identik dulu → tidak ada hydration mismatch. */
 
-/** nominal tersensor — panjangnya dibuat mirip angka asli (titik, bukan "…").
+/** nominal tersensor - panjangnya dibuat mirip angka asli (titik, bukan "…").
  *  Definisi TUNGGAL-nya ada di `lib/data/history.ts` (dipakai juga `maskMoney`,
  *  `maskNominal`, `moneyLabel`) supaya format sensor cuma hidup di satu tempat;
  *  di-re-export dari sini agar pemanggil lama tidak perlu tahu asalnya. */
@@ -65,10 +65,10 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
   const [userMasked, setUserMasked] = useState(false)
   /**
    * Sensor SEMENTARA karena tab disembunyikan (app switcher). SENGAJA bukan
-   * preferensi: revisi 27 Sep — dulu auto-sensor ikut dipersist, sehingga sekali
+   * preferensi: revisi 27 Sep - dulu auto-sensor ikut dipersist, sehingga sekali
    * pindah tab user terkurung di mode sensor selamanya (keluhan nyata pemilik
    * produk: "default-nya kelihatan aja"). Sekarang begitu tab kembali terlihat,
-   * angka langsung tampil lagi — kecuali user memang menyalakan tombol mata.
+   * angka langsung tampil lagi - kecuali user memang menyalakan tombol mata.
    */
   const [autoMasked, setAutoMasked] = useState(false)
   /* aturannya tinggal di `lib/privacy-settings.ts` supaya bisa diuji: yang tampil
@@ -81,13 +81,13 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
     try {
       setUserMasked(localStorage.getItem(STORAGE_KEY) === '1')
     } catch {
-      /* localStorage bisa diblokir (mode privat) — default: tampil */
+      /* localStorage bisa diblokir (mode privat) - default: tampil */
     }
   }, [])
 
   useEffect(() => {
     try {
-      /* yang disimpan HANYA preferensi user (`maskedSettingValue`) — sensor
+      /* yang disimpan HANYA preferensi user (`maskedSettingValue`) - sensor
          sementara tidak pernah ikut, jadi pindah tab tidak mengurung user (paket 44) */
       localStorage.setItem(STORAGE_KEY, maskedSettingValue(userMasked))
     } catch {
@@ -98,7 +98,7 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
   /* ── AUTO-SENSOR SAAT APP DITINGGALKAN (paket 39, direvisi 27 Sep) ─────────
      Menyembunyikan tab = sensor otomatis (tanpa toast, tanpa bunyi), supaya
      nominal tidak terbaca di app switcher. Yang BERUBAH dari versi pertama:
-     sensor ini SEMENTARA — begitu tab kembali terlihat, angka tampil lagi
+     sensor ini SEMENTARA - begitu tab kembali terlihat, angka tampil lagi
      (kecuali user memang menyalakan tombol mata). Versi pertama memaksa
      `masked = true` DAN menyimpannya sebagai preferensi, sehingga satu kali
      pindah tab membuat user terkurung di mode sensor sampai ia menekan tombol

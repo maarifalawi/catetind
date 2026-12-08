@@ -22,7 +22,7 @@ import { cn } from '@/lib/utils'
    Redesign Dompet Bersama: baris di "Cerita Kita" kembali menjadi SATU TAP
    TARGET yang bersih. Semua aksi yang dulu menumpuk di dalam baris (chip split,
    tombol "Atur pembagian", pemilih "Siapa yang nalangin?", tombol hapus) pindah
-   ke sheet ini — pola yang sama dengan Detail Transaksi di halaman Riwayat.
+   ke sheet ini - pola yang sama dengan Detail Transaksi di halaman Riwayat.
 
    Yang TIDAK berubah: aturan privasi (catatan privat milik pasangan tidak punya
    detail & tidak bisa dibuka), aturan hapus (`jointDeleteState()` di store), dan
@@ -57,7 +57,7 @@ export function JointEntrySheet({
 
   const me = people[0]
   const payerId = pocketOf(tx)
-  /* pembayar yang sudah keluar tetap disebut netral — bukan diganti "Kamu" */
+  /* pembayar yang sudah keluar tetap disebut netral - bukan diganti "Kamu" */
   const payer =
     people.find((person) => person.id === payerId) ??
     ({
@@ -86,7 +86,7 @@ export function JointEntrySheet({
       title={title}
       description={hiddenFromMe ? undefined : `${payer.name} · ${tx.time}`}
     >
-      {/* nominal — bahasa warna uang yang sama dengan baris Riwayat */}
+      {/* nominal - bahasa warna uang yang sama dengan baris Riwayat */}
       <p
         className={cn(
           'font-display text-[30px] font-semibold leading-none tracking-tight tabular-nums',
@@ -119,7 +119,7 @@ export function JointEntrySheet({
         )}
       </div>
 
-      {/* rincian ringkas — tanpa kalimat penjelas */}
+      {/* rincian ringkas - tanpa kalimat penjelas */}
       <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl bg-sage/40 px-4 py-3.5">
         <div>
           <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-forest-muted">
@@ -139,7 +139,7 @@ export function JointEntrySheet({
 
       {canEdit && !locked && (
         <>
-          {/* "Siapa yang nalangin?" — koreksi kantong, ditulis ke store */}
+          {/* "Siapa yang nalangin?" - koreksi kantong, ditulis ke store */}
           {onChangePaidBy && (
             <section className="mt-5">
               <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-forest-muted">

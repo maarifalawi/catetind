@@ -6,7 +6,7 @@ import { hasNotification, notify } from './notification-store'
    Semua kejadian yang layak muncul di lonceng dirumuskan di sini supaya:
 
      · kalimatnya konsisten (pendek, tanpa basa-basi);
-     · nominal TIDAK pernah ditulis ke dalam teks — panel lonceng ikut tombol
+     · nominal TIDAK pernah ditulis ke dalam teks - panel lonceng ikut tombol
        mata privasi, dan teks yang sudah tersimpan tidak bisa disensor;
      · id notifikasi yang butuh ketahanan (jatuh tempo tagihan) stabil, jadi
        membuka halaman berkali-kali tidak menumpuk item yang sama.

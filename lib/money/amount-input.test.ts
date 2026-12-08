@@ -19,7 +19,7 @@ import {
    terbaca TIDAK diam-diam dibuang: ia keluar sebagai `problem`.
 
    PAKET 53 mengubah satu kebijakan yang dulu sengaja dikunci di file ini:
-   `display` untuk input DIGIT/TITIK tidak lagi "teks apa adanya" — sekarang
+   `display` untuk input DIGIT/TITIK tidak lagi "teks apa adanya" - sekarang
    hasil `groupDigits()` supaya titik ribuan rapi SAAT MENGETIK ("2000000" →
    "2.000.000"). Yang tetap mentah: singkatan (rb/jt) dan input bermasalah. */
 
@@ -54,7 +54,7 @@ describe('parseAmountInput · singkatan yang dihormati', () => {
   it('field dibiarkan apa adanya saat user masih mengetik singkatan', () => {
     /* penting untuk UX: kalau "2,5jt" ditulis ulang jadi "2.500.000" di tengah
        ketikan, user tidak bisa melanjutkan mengetik singkatannya. Kebijakan ini
-       TIDAK berubah di paket 53 — hanya input digit/titik yang dirapikan. */
+       TIDAK berubah di paket 53 - hanya input digit/titik yang dirapikan. */
     expect(parseAmountInput('2,5jt').display).toBe('2,5jt')
     expect(parseAmountInput('50rb').display).toBe('50rb')
   })
@@ -97,7 +97,7 @@ describe('parseAmountInput · digit & batas', () => {
     expect(parsed.amount).toBe(25_000)
     expect(parsed.problem).toBeNull()
     /* display = bentuk RAPI-nya (paket 53). Dulu di sini tertulis '2.5000'
-       "supaya user bisa melanjutkan mengetik" — kebijakan itu sudah diganti:
+       "supaya user bisa melanjutkan mengetik" - kebijakan itu sudah diganti:
        user tidak perlu mengetik titik sama sekali, field yang memasangnya. */
     expect(parsed.display).toBe('25.000')
   })
@@ -168,7 +168,7 @@ describe('helper tampilan', () => {
 })
 
 /* ── VERIFIKASI UJI PEMAKAIAN 27 SEP (paket 44, #2 & #3) ─────────────────────
-   Enam input yang diminta diuji apa adanya di prompt paket 44 — dikunci di sini
+   Enam input yang diminta diuji apa adanya di prompt paket 44 - dikunci di sini
    supaya tidak bisa mundur lagi. Sejak paket 53 `display` untuk digit/titik
    SUDAH ber-titik saat diketik (`handleAmountChange` memasang `display` dari
    parser); yang tetap mentah di tengah ketikan hanya singkatan & input
@@ -206,15 +206,15 @@ describe('parseAmountInput · enam input dari uji pemakaian', () => {
     expect(parseAmountInput('-50000')).toMatchObject({ amount: null, problem: 'negative' })
   })
 
-  it('"25." bukan error — user masih mengetik, nominal sementara 25', () => {
+  it('"25." bukan error - user masih mengetik, nominal sementara 25', () => {
     expect(parseAmountInput('25.')).toMatchObject({ amount: 25, problem: null })
   })
 })
 
-/* ── PAKET 53 — TITIK RIBUAN DIRAPIKAN SAAT MENGETIK ─────────────────────────
+/* ── PAKET 53 - TITIK RIBUAN DIRAPIKAN SAAT MENGETIK ─────────────────────────
    Daftar kasus ini yang dipakai sebagai bukti paket 53. Semuanya lewat
    `parseAmountInput()` murni (mode mengketik), jadi bisa dijalankan tanpa
-   browser — perubahan di engine tipis: `handleAmountChange` memasang `display`
+   browser - perubahan di engine tipis: `handleAmountChange` memasang `display`
    hasil parser, `handleAmountBlur`/`handleSubmit` menormalkan ke bentuk kanon.
 
    Yang dijaga di sini bukan cuma "titiknya muncul", tapi dua janji yang lebih
@@ -255,7 +255,7 @@ describe('parseAmountInput · titik ribuan saat mengetik (paket 53)', () => {
     /* Satu langkah terakhir itu SENGAJA tidak dirapikan: "2.50" cuma 3 digit, dan
        di ukuran itu titik belum pasti pemisah ribuan (user bisa sedang menulis
        desimal gaya Inggris "1.50" atau bersiap menulis "1.5jt"). Jadi field
-       menahan teksnya + masalah `fraction` — bukan mengarang tafsir. Mengetik
+       menahan teksnya + masalah `fraction` - bukan mengarang tafsir. Mengetik
        satu digit lagi membawa user kembali ke bentuk rapi. */
     expect(parseAmountInput('2.50')).toMatchObject({
       amount: null,
@@ -286,7 +286,7 @@ describe('parseAmountInput · titik ribuan saat mengetik (paket 53)', () => {
     expect(formatAmountDigits(parseAmountInput('50rb').amount ?? 0)).toBe('50.000')
   })
 
-  it('input bermasalah TIDAK dirapikan — teks mentah yang dibutuhkan user', () => {
+  it('input bermasalah TIDAK dirapikan - teks mentah yang dibutuhkan user', () => {
     expect(parseAmountInput('-50000')).toMatchObject({
       amount: null,
       problem: 'negative',
@@ -296,7 +296,7 @@ describe('parseAmountInput · titik ribuan saat mengetik (paket 53)', () => {
     expect(parseAmountInput('1,5')).toMatchObject({ problem: 'fraction', display: '1,5' })
   })
 
-  it('"25." tetap bernilai 25 — titik menggantung tidak dikarang jadi ribuan', () => {
+  it('"25." tetap bernilai 25 - titik menggantung tidak dikarang jadi ribuan', () => {
     /* Prompt paket 53 menuliskan harapan "25. → 25.000". Itu SENGAJA tidak
        diikuti: menerjemahkan titik jadi "ribuan" berarti satu ketikan titik
        melipatgandakan nominal 1000×, dan user yang mengetik pemisahnya sendiri

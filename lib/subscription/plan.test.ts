@@ -14,11 +14,11 @@ const fetchRest = restFetch as unknown as Mock
 /* ── PAKET PEMANGGIL (server) ────────────────────────────────────────────────
    Dua hal yang dikunci: (1) baris tier LAMA tidak boleh menghilangkan akses
    pembeli lama, dan (2) kegagalan membaca DB HARUS dibedakan dari "belum beli"
-   — route yang memakai guard memutuskan dua hal berbeda dari keduanya. */
+   - route yang memakai guard memutuskan dua hal berbeda dari keduanya. */
 
 afterEach(() => vi.clearAllMocks())
 
-describe('normalizeTier() — tier lama tetap punya arti', () => {
+describe('normalizeTier() - tier lama tetap punya arti', () => {
   it('id paket baru dikenali apa adanya', () => {
     expect(normalizeTier('catet-aja')).toBe('catet-aja')
     expect(normalizeTier('waras')).toBe('waras')

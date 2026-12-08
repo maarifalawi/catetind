@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AI_CAPTURE_COPY } from '@/lib/ai-chat'
 
-/* ── useVoiceTranscript — mesin STT browser, SATU salinan (paket 101) ─────────
+/* ── useVoiceTranscript - mesin STT browser, SATU salinan (paket 101) ─────────
    Web Speech API sudah dipakai kartu AI Coach sejak prompt 20, tapi form Catat
    (`transaction-input-engine.tsx`) masih memakai timer MOCK: 3 detik lalu
    mengisi "Beli kopi / Rp 25.000". Akibatnya tombol 🎤 terlihat bekerja padahal
@@ -14,7 +14,7 @@ import { AI_CAPTURE_COPY } from '@/lib/ai-chat'
      · `hooks/use-transaction-capture.ts` (kartu konfirmasi di AI Coach)
      · `components/dashboard/transaction-input-engine.tsx` (form Catat)
 
-   Yang ditangani hook ini — dan tidak perlu diulang pemanggil:
+   Yang ditangani hook ini - dan tidak perlu diulang pemanggil:
      · `lang='id-ID'`, interim results, `maxAlternatives=1`;
      · transkrip interim ditampilkan SEBELUM diproses (PRD 516);
      · `onend` tetap menyala setelah `onerror` dan bisa dua kali → satu penutup
@@ -64,7 +64,7 @@ interface SpeechRecognitionLike {
 
 type SpeechRecognitionCtor = new () => SpeechRecognitionLike
 
-/** `SpeechRecognition` atau `webkitSpeechRecognition` — null kalau tidak ada */
+/** `SpeechRecognition` atau `webkitSpeechRecognition` - null kalau tidak ada */
 function getSpeechRecognition(): SpeechRecognitionCtor | null {
   if (typeof window === 'undefined') return null
   const w = window as unknown as {
@@ -97,11 +97,11 @@ export function useVoiceTranscript({
 }: {
   /** transkrip final siap diproses (dipanggil SEKALI per sesi bicara) */
   onFinal: (transcript: string) => void
-  /** alasan mikrofon tidak bisa dipakai / tidak ada suara — copy siap tampil */
+  /** alasan mikrofon tidak bisa dipakai / tidak ada suara - copy siap tampil */
   onProblem: (message: string) => void
 }) {
   const [state, setState] = useState<VoiceState>('idle')
-  /** transkrip hidup (final + interim) — ditampilkan SEBELUM diproses */
+  /** transkrip hidup (final + interim) - ditampilkan SEBELUM diproses */
   const [transcript, setTranscript] = useState('')
   const [support, setSupport] = useState<VoiceSupport>('unknown')
 
@@ -121,7 +121,7 @@ export function useVoiceTranscript({
     setSupport(getSpeechRecognition() ? 'yes' : 'no')
   }, [])
 
-  /** lepas semua handler lalu matikan mesin STT — dipanggil di setiap transisi */
+  /** lepas semua handler lalu matikan mesin STT - dipanggil di setiap transisi */
   const release = useCallback(() => {
     const rec = recognition.current
     if (!rec) return
@@ -131,7 +131,7 @@ export function useVoiceTranscript({
     try {
       rec.abort()
     } catch {
-      /* mesin sudah mati sendiri — tidak ada yang perlu dibereskan */
+      /* mesin sudah mati sendiri - tidak ada yang perlu dibereskan */
     }
     recognition.current = null
   }, [])
@@ -165,7 +165,7 @@ export function useVoiceTranscript({
     /*
      * `onend` tetap menyala SETELAH `onerror`, dan sebagian browser bisa
      * memanggilnya dua kali. Satu penutup untuk sesi ini mencegah draft ganda
-     * atau pesan ganda dari satu ucapan — plus memastikan tidak ada setState
+     * atau pesan ganda dari satu ucapan - plus memastikan tidak ada setState
      * dari mesin yang sudah lepas.
      */
     let settled = false
@@ -203,7 +203,7 @@ export function useVoiceTranscript({
     rec.onend = () => {
       if (!settle()) return
       /* Dua sebab `onend`: user menekan "Selesai", atau mesin berhenti sendiri
-         setelah jeda. Dua-duanya diperlakukan sama — hasil yang sudah kedengeran
+         setelah jeda. Dua-duanya diperlakukan sama - hasil yang sudah kedengeran
          langsung diproses; kalau memang belum ada apa-apa, bilang jujur daripada
          berpura-pura sibuk mendengar selamanya. */
       const text = finalRef.current.trim()
@@ -226,7 +226,7 @@ export function useVoiceTranscript({
     }
   }, [release])
 
-  /** tombol "Selesai" — hentikan mendengar, hasilnya diproses oleh `onend` */
+  /** tombol "Selesai" - hentikan mendengar, hasilnya diproses oleh `onend` */
   const stop = useCallback(() => {
     try {
       recognition.current?.stop()

@@ -51,18 +51,18 @@ import {
    "Terkumpul" bisa berbeda antar layar. Itu persis pola yang dilarang kanon
    "jujur di setiap klaim" (PRD 244).
 
-   Sekarang ketiganya membaca SATU state modul ini — pola yang sama dengan
+   Sekarang ketiganya membaca SATU state modul ini - pola yang sama dengan
    `lib/money/store.ts` (dompet + baris ledger):
 
-     · `funds`         — daftar celengan (target, terkumpul, tahap tanaman,
+     · `funds`         - daftar celengan (target, terkumpul, tahap tanaman,
                          konteks uang, status setor bulan ini);
-     · `contributions` — riwayat setoran, sumber yang sama dengan baris
+     · `contributions` - riwayat setoran, sumber yang sama dengan baris
                          "Riwayat Setoran" di /budget/<id>;
-     · `hydrated`      — false sampai IndexedDB selesai dibaca, supaya HTML
+     · `hydrated`      - false sampai IndexedDB selesai dibaca, supaya HTML
                          server & render pertama client identik (tidak ada
                          hydration mismatch).
 
-   PAKET 60 menambah satu bagian state: `removedIds` — TOMBSTONE celengan yang
+   PAKET 60 menambah satu bagian state: `removedIds` - TOMBSTONE celengan yang
    dihapus user. Barisnya SENGAJA tidak dibuang (pola `deleteBill()`), karena
    Undo harus memulihkan target & progresnya apa adanya dan riwayat setoran yang
    menunjuk `fundId`-nya tidak boleh jadi yatim. Semua pembaca tampilan karena itu
@@ -72,23 +72,23 @@ import {
    ditulis ke IndexedDB (`lib/money/idb.ts`, key `funds`) supaya bertahan saat
    refresh. TIDAK ada sinkronisasi antar-perangkat. Di produksi tiap penulisan
    jadi `insert` ke `sinking_funds` / `sinking_fund_contributions` (tabelnya
-   sudah ada + RLS), lalu halaman membacanya dari server — karena itu bentuk
+   sudah ada + RLS), lalu halaman membacanya dari server - karena itu bentuk
    state di sini sengaja JSON polos yang siap dikirim HTTP. */
 
-/** bentuk yang ditulis ke IndexedDB — JSON polos, siap HTTP */
+/** bentuk yang ditulis ke IndexedDB - JSON polos, siap HTTP */
 export interface PersistedFunds {
   /** versi bentuk data; bentuk lama/asing diperlakukan sebagai "belum ada" */
   version?: number
   funds?: SinkingFundItem[]
   contributions?: FundContribution[]
   /**
-   * TOMBSTONE celengan yang dihapus user (paket 60) — pola yang persis sama
+   * TOMBSTONE celengan yang dihapus user (paket 60) - pola yang persis sama
    * dengan `removedIds` di `lib/money/bills-store.ts` & `wealth-store.ts`.
    *
    * Barisnya TIDAK dibuang dari `funds` karena tiga hal bergantung padanya:
    *   · Undo hapus (jendela 5 detik) harus memulihkan target, progres, dan
    *     posisinya seperti semula;
-   *   · riwayat setoran (`contributions`) menunjuk `fundId` yang sama — kalau
+   *   · riwayat setoran (`contributions`) menunjuk `fundId` yang sama - kalau
    *     barisnya dibuang, riwayat uang yang sudah keluar jadi yatim;
    *   · halaman /budget/<id> yang masih terbuka harus tahu bedanya "dihapus"
    *     dan "belum pernah ada", bukan menampilkan celengan hantu.
@@ -101,7 +101,7 @@ export interface PersistedFunds {
 export interface FundsState {
   funds: SinkingFundItem[]
   contributions: FundContribution[]
-  /** id celengan yang dihapus user (tombstone) — lihat `PersistedFunds.removedIds` */
+  /** id celengan yang dihapus user (tombstone) - lihat `PersistedFunds.removedIds` */
   removedIds: number[]
 }
 
@@ -110,7 +110,7 @@ export interface FundsSnapshot extends FundsState {
   hydrated: boolean
 }
 
-/** versi bentuk state di perangkat — naikkan kalau bentuknya berubah */
+/** versi bentuk state di perangkat - naikkan kalau bentuknya berubah */
 const FUNDS_STATE_VERSION = 1
 
 /* ── STATE AWAL SELALU KOSONG (paket 65 · Tugas A) ────────────────────────────
@@ -120,7 +120,7 @@ const FUNDS_STATE_VERSION = 1
 const SEED_FUNDS: SinkingFundItem[] = INITIAL_SINKING_FUNDS
 const SEED_CONTRIBUTIONS: FundContribution[] = FUND_CONTRIBUTIONS
 
-/** snapshot untuk render server & hidrasi — SELALU KOSONG sampai user mengisi */
+/** snapshot untuk render server & hidrasi - SELALU KOSONG sampai user mengisi */
 const SERVER_SNAPSHOT: FundsSnapshot = Object.freeze({
   funds: [] as SinkingFundItem[],
   contributions: [] as FundContribution[],
@@ -128,7 +128,7 @@ const SERVER_SNAPSHOT: FundsSnapshot = Object.freeze({
   hydrated: false,
 })
 
-/** snapshot seed — BAHAN test (`resetFundsStore()`), bukan state awal runtime */
+/** snapshot seed - BAHAN test (`resetFundsStore()`), bukan state awal runtime */
 const SEED_SNAPSHOT: FundsSnapshot = Object.freeze({
   funds: SEED_FUNDS,
   contributions: SEED_CONTRIBUTIONS,
@@ -136,12 +136,12 @@ const SEED_SNAPSHOT: FundsSnapshot = Object.freeze({
   hydrated: false,
 })
 
-/** snapshot kosong — keadaan setelah user MENGHAPUS AKUN-nya (pola store uang) */
+/** snapshot kosong - keadaan setelah user MENGHAPUS AKUN-nya (pola store uang) */
 const EMPTY_SNAPSHOT: FundsSnapshot = Object.freeze({
   funds: [],
   contributions: [],
   /* tombstone ikut dikosongkan: inilah "purge dari IndexedDB" milik alur Hapus
-     Akun — baris celengan yang sudah dihapus user baru-benar-benar dibuang dari
+     Akun - baris celengan yang sudah dihapus user baru-benar-benar dibuang dari
      perangkat saat itu, bersama seluruh state lain (`lib/account.ts`) */
   removedIds: [],
   hydrated: true,
@@ -172,7 +172,7 @@ export function getServerFundsSnapshot(): FundsSnapshot {
 /**
  * Berlangganan perubahan state celengan. Hidrasi IndexedDB ditunda sampai ada
  * pelanggan PERTAMA (yaitu setelah hidrasi React) supaya HTML server tidak
- * pernah berbeda dari render pertama client — pola yang sama dengan
+ * pernah berbeda dari render pertama client - pola yang sama dengan
  * `subscribeMoneyStore`.
  */
 export function subscribeFundsStore(listener: () => void): () => void {
@@ -189,8 +189,8 @@ export function subscribeFundsStore(listener: () => void): () => void {
  * Pastikan state yang dipegang store memang milik akun yang SEDANG masuk.
  *
  * Dipanggil setiap kali store dipakai lagi (mount komponen / realtime / tab
- * kembali terlihat). Kalau id user berubah — logout lalu masuk akun lain di tab
- * yang sama — seluruh state dibuang lebih dulu, lalu hidrasi membaca key akun
+ * kembali terlihat). Kalau id user berubah - logout lalu masuk akun lain di tab
+ * yang sama - seluruh state dibuang lebih dulu, lalu hidrasi membaca key akun
  * yang baru. Tanpa langkah ini, celengan akun sebelumnya menempel di akun baru
  * sampai user me-refresh paksa.
  */
@@ -234,7 +234,7 @@ function persist(snapshot: FundsState): void {
 function commit(next: FundsSnapshot): void {
   /* penjaga bentuk: `removedIds` SELALU ada di state hidup. Sebelum paket 60
      satu jalur tulis (`contributeToFund`) membangun snapshot-nya sendiri tanpa
-     menyebar `live` — dengan penjaga ini, jalur seperti itu tidak bisa lagi
+     menyebar `live` - dengan penjaga ini, jalur seperti itu tidak bisa lagi
      membuat `removedIds` menghilang jadi `undefined`. */
   live = { ...next, removedIds: next.removedIds ?? [] }
   persist(live)
@@ -248,8 +248,8 @@ function nextId(rows: readonly { id: number }[]): number {
 
 /* ── ID SEBELUM HIDRASI (anti tabrakan) ──────────────────────────────────────
    Penulisan bisa terjadi SEBELUM IndexedDB selesai dibaca (store ini hidup di
-   memory sejak render pertama). Kalau id-nya dihitung dari daftar seed — yang
-   saat itu isinya masih `INITIAL_SINKING_FUNDS` (id 1–3) — celengan baru bisa
+   memory sejak render pertama). Kalau id-nya dihitung dari daftar seed - yang
+   saat itu isinya masih `INITIAL_SINKING_FUNDS` (id 1–3) - celengan baru bisa
    dapat id yang SUDAH dipakai celengan tersimpan user, dan saat hidrasi
    `mergeFundsState` harus memilih salah satu: data user hilang.
 
@@ -274,11 +274,11 @@ function nextContributionId(): number {
 /**
  * Gabungkan state tersimpan dengan yang sudah ada di memory. Fungsi murni
  * (`current` bisa dioper dari test) supaya jalur hidrasi bisa diuji tanpa
- * browser/IndexedDB — persis pola `mergeMoneySnapshot`.
+ * browser/IndexedDB - persis pola `mergeMoneySnapshot`.
  *
  * Aturan: daftar tersimpan jadi DASAR (itu yang benar-benar dimiliki user),
  * celengan yang ditanam SEBELUM hidrasi selesai tetap ikut (dedupe per id), dan
- * riwayat setoran digabung per id juga — sekali tercatat, tetap tercatat.
+ * riwayat setoran digabung per id juga - sekali tercatat, tetap tercatat.
  */
 export function mergeFundsState(
   persisted: PersistedFunds | null,
@@ -289,7 +289,7 @@ export function mergeFundsState(
   const storedFunds = known ? (persisted?.funds ?? []).filter((fund) => fund?.id) : []
   /* daftar dasar = HANYA yang tersimpan (kunjungan pertama = KOSONG, paket 65) */
   const base = storedFunds
-  /* Yang ikut dari MEMORY hanyalah celengan yang lahir di sesi ini — atau, untuk
+  /* Yang ikut dari MEMORY hanyalah celengan yang lahir di sesi ini - atau, untuk
      KUNJUNGAN PERTAMA, celengan seed yang sedang hidup di state test. Tanpa
      penyaring "bukan seed" (saat bukan kunjungan pertama), celengan contoh akan
      muncul kembali di akun yang sudah dihapus, dan daftar tersimpan user bisa
@@ -503,7 +503,7 @@ export function startFundsRealtime(): void {
   window.addEventListener('online', wake)
 }
 
-/* ── API TULIS — satu-satunya jalur menulis celengan ─────────────────────────
+/* ── API TULIS - satu-satunya jalur menulis celengan ─────────────────────────
    Komponen tidak boleh menyentuh `funds`/`contributions` langsung: Home,
    /budget, dan /budget/<id> membaca state yang sama, jadi perubahan harus lewat
    pintu yang juga menulis riwayat setoran + menyimpan ke perangkat. */
@@ -517,7 +517,7 @@ export interface NewFundInput {
   scope: BudgetScope
 }
 
-/** buat celengan baru — selalu mulai dari nol & tahap benih (PRD 2C.3) */
+/** buat celengan baru - selalu mulai dari nol & tahap benih (PRD 2C.3) */
 export function addFund(input: NewFundInput): SinkingFundItem {
   const fund: SinkingFundItem = {
     id: nextFundId(),
@@ -568,13 +568,13 @@ export interface ContributionResult {
   /** celengan setelah setoran (angka yang harus tampil di layar) */
   fund: SinkingFundItem
   contribution: FundContribution
-  /** true kalau setoran INI yang melunasi target — dasar perayaan milestone */
+  /** true kalau setoran INI yang melunasi target - dasar perayaan milestone */
   reachedNow: boolean
 }
 
 /**
  * Setor ke celengan: menambah `current`, menumbuhkan tahap tanaman, menandai
- * kewajiban bulan ini lunas, DAN mencatat satu baris riwayat — semuanya dalam
+ * kewajiban bulan ini lunas, DAN mencatat satu baris riwayat - semuanya dalam
  * satu tulisan. `null` = input tidak sah (celengan tidak ada / nominal ≤ 0),
  * dan itu berarti TIDAK ada yang ditulis (bukan ditulis sebagian).
  */
@@ -597,13 +597,13 @@ export function contributeToFund(
      sisi), jadi saldonya diperiksa SEBELUM progres celengan ditulis. Dulu
      pemeriksaan ini tidak ada di sini: celengan bertambah Rp 4.000.000 dari
      dompet yang cuma punya Rp 1.450.000, dan saldo dompetnya jadi MINUS. Kalau
-     pemeriksaan hanya ditaruh di `postTransaction`, urutannya juga salah —
+     pemeriksaan hanya ditaruh di `postTransaction`, urutannya juga salah -
      progres celengan sudah tersimpan saat baris kasnya ditolak. Sumber
      non-dompet (Sapu Bersih) tidak diperiksa: uangnya tidak keluar dari dompet. */
   const money = getMoneySnapshot()
   const walletName = walletNameOfId(money, walletId)
   /* id sumber yang BUKAN dompet (Sapu Bersih) sengaja tidak punya nama dompet.
-     Dompet yang sudah DIHAPUS juga menjawab '' — dan itu bukan sumber sah:
+     Dompet yang sudah DIHAPUS juga menjawab '' - dan itu bukan sumber sah:
      uangnya tidak keluar dari mana pun, jadi setoran harus ditolak. */
   if (walletId !== SWEEP_SOURCE_ID && !walletName) return null
   /* Pemeriksaan memakai ID (bukan nama): dua dompet boleh bernama sama, dan yang
@@ -631,11 +631,11 @@ export function contributeToFund(
      Urutannya dibalik dari versi lama. Dulu progres celengan di-commit lebih
      dulu, lalu hasil `postTransaction` DIABAIKAN: kalau pintu kas menolak
      (dompet terhapus / nominal ditolak), celengan tetap bertambah tanpa satu
-     rupiah pun keluar dari dompet — uang yang tidak pernah ada.
+     rupiah pun keluar dari dompet - uang yang tidak pernah ada.
 
      `clientTxId` = id setoran ⇒ idempoten: pemanggilan ganda tidak menulis dua
      baris. Kalau `walletId` BUKAN dompet nyata (mis. sumber "Sisa budget" pada
-     Sapu Bersih — uang yang tidak pernah ada di dompet), name-nya kosong dan
+     Sapu Bersih - uang yang tidak pernah ada di dompet), name-nya kosong dan
      TIDAK ada baris kas yang dikarang: sapu bersih memang tidak menyentuh kas. */
   if (walletName) {
     const row = postTransaction({
@@ -677,13 +677,13 @@ export function contributeToFund(
   }
 }
 
-/** id sumber setoran "Sisa budget" (Sapu Bersih) — bukan dompet */
+/** id sumber setoran "Sisa budget" (Sapu Bersih) - bukan dompet */
 export const SWEEP_SOURCE_ID = 'sweep'
 
 /**
  * Sapu sisa budget (3G) → celengan. Uangnya datang dari sisa limit kategori,
  * bukan dari satu dompet, jadi baris riwayatnya memakai sumber `'sweep'`
- * (`CONTRIBUTION_SOURCES` di lib/data/budget.ts) — bukan dompet palsu.
+ * (`CONTRIBUTION_SOURCES` di lib/data/budget.ts) - bukan dompet palsu.
  */
 export function sweepIntoFund(
   fundId: number,
@@ -695,13 +695,13 @@ export function sweepIntoFund(
 
 /* ── TARIK DANA DARI CELENGAN (kebalikan setoran) ────────────────────────────
    Sebelum ini satu-satunya jalan mengeluarkan uang dari celengan adalah
-   MENGHAPUS celengannya — dan itu bukan penarikan: riwayat setorannya jadi
+   MENGHAPUS celengannya - dan itu bukan penarikan: riwayat setorannya jadi
    yatim, dan tidak ada satu baris pun di Riwayat yang menjelaskan ke mana uang
    itu pergi.
 
    Bentuknya sengaja CERMIN dari `contributeToFund`, dengan tiga aturan uang:
      1. `current` celengan TURUN, tahap tanaman ikut dihitung ulang;
-     2. dompet yang dipilih NAIK lewat `postFundWithdrawal()` — baris
+     2. dompet yang dipilih NAIK lewat `postFundWithdrawal()` - baris
         `saving_withdraw`, bukan `income`, jadi Arus Uang/Budget/Jatah Hari Ini
         TIDAK naik (menarik tabungan sendiri bukan pemasukan);
      3. Riwayat menyimpan satu baris `direction: 'out'`, jadi /budget/<id> bisa
@@ -768,7 +768,7 @@ export function withdrawFromFund(
    ditandai. Alasannya di sini lebih kuat daripada di tagihan:
 
      1. UNDO harus memulihkan target, progres, tahap tanaman, dan POSISI barisnya
-        — kalau barisnya dibuang, Undo cuma bisa menanam celengan kosong baru;
+        - kalau barisnya dibuang, Undo cuma bisa menanam celengan kosong baru;
      2. riwayat setoran (`contributions`) menunjuk `fundId` ini. Uangnya memang
         sudah keluar dari dompet, jadi catatannya TIDAK boleh ikut terhapus
         (aturan hapus repo: yang hilang barisnya, bukan uangnya);
@@ -791,7 +791,7 @@ export function deleteFund(fundId: number): SinkingFundItem | null {
   return fund
 }
 
-/** Undo hapus: cabut tombstone-nya — target, progres, dan posisi barisnya balik
+/** Undo hapus: cabut tombstone-nya - target, progres, dan posisi barisnya balik
  *  apa adanya karena barisnya tidak pernah dibuang. `null` = tidak ada tombstone
  *  untuk id itu (mis. Undo ditekan dua kali / jendelanya sudah lewat). */
 export function restoreFund(fundId: number): SinkingFundItem | null {
@@ -825,7 +825,7 @@ export function useFundsStore(): FundsSnapshot {
 /**
  * Celengan yang masih HIDUP: daftar penuh dikurangi tombstone (paket 60).
  *
- * Semua pembaca tampilan & angka uang memakai ini — bukan `snapshot.funds`
+ * Semua pembaca tampilan & angka uang memakai ini - bukan `snapshot.funds`
  * langsung. Kalau satu komponen saja masih membaca daftar mentah, celengan yang
  * dihapus user akan tetap ikut dihitung di `sinkingObligationOf()` (jatah harian
  * tetap terpotong) padahal kartunya sudah hilang: dua cerita di satu layar.
@@ -835,13 +835,13 @@ export function liveFunds(snapshot: FundsSnapshot): SinkingFundItem[] {
     snapshot.removedIds.length === 0
       ? snapshot.funds
       : snapshot.funds.filter((fund) => !snapshot.removedIds.includes(fund.id))
-  /* PAKET 103 — status "sudah nyisih bulan ini" dihitung dari RIWAYAT tanggal
+  /* PAKET 103 - status "sudah nyisih bulan ini" dihitung dari RIWAYAT tanggal
      setoran/penarikan, bukan dari penanda statis yang terkunci selamanya.
      · setoran bulan ini menambah; penarikan bulan ini mengurangi;
      · kalau hasilnya ≤ 0 (ditarik kembali), status kembali "belum nyisih";
      · pindah bulan membuat perhitungan ini otomatis kembali false.
      Data WARISAN yang belum punya satu pun catatan setoran tetap memakai flag
-     tersimpan sebagai fallback — supaya tidak mengubah cerita data lama. */
+     tersimpan sebagai fallback - supaya tidak mengubah cerita data lama. */
   const currentMonthKey = localISODate().slice(0, 7)
   return living.map((fund) => {
     const history = snapshot.contributions.filter((item) => item.fundId === fund.id)
@@ -856,14 +856,14 @@ export function liveFunds(snapshot: FundsSnapshot): SinkingFundItem[] {
   })
 }
 
-/** daftar celengan hidup untuk komponen — satu hook supaya pemanggilnya tidak
+/** daftar celengan hidup untuk komponen - satu hook supaya pemanggilnya tidak
  *  lupa menyaring tombstone (identitasnya stabil per snapshot) */
 export function useLiveFunds(): SinkingFundItem[] {
   const snapshot = useFundsStore()
   return useMemo(() => liveFunds(snapshot), [snapshot])
 }
 
-/** satu celengan dari id — `null` = belum ada ATAU sudah dihapus user (tombstone),
+/** satu celengan dari id - `null` = belum ada ATAU sudah dihapus user (tombstone),
  *  sehingga halaman detail tidak pernah menampilkan celengan hantu */
 export function fundById(snapshot: FundsSnapshot, fundId: number): SinkingFundItem | null {
   if (snapshot.removedIds.includes(fundId)) return null
@@ -877,7 +877,7 @@ export function contributionsOf(snapshot: FundsSnapshot, fundId: number): FundCo
 
 /**
  * Kosongkan store ke kondisi seed (dipakai test supaya tiap kasus mulai bersih).
- * Tidak pernah dipanggil UI: di produksi "reset" tidak punya arti — yang ada
+ * Tidak pernah dipanggil UI: di produksi "reset" tidak punya arti - yang ada
  * cuma `purgeFundsStore()` saat user menghapus akunnya.
  */
 export function resetFundsStore(): void {

@@ -23,24 +23,24 @@ export interface Wallet {
  *
  * Beda dengan `Wallet` (yang dipakai deck kartu Home): di sini `color` adalah
  * kelas latar Tailwind utuh (mis. `'bg-thistle'`) supaya kartu bisa diwarnai
- * langsung dari data tanpa lookup map — dan `id` berupa number karena state
+ * langsung dari data tanpa lookup map - dan `id` berupa number karena state
  * halaman ini murni mock lokal.
  */
 export interface WalletAccount {
-  /** id dompet kanon (string) — sama dengan `WalletSeed.id`, dipakai URL detail */
+  /** id dompet kanon (string) - sama dengan `WalletSeed.id`, dipakai URL detail */
   id: string
   name: string
-  /** jenis akun — dipakai sebagai label kecil di kartu */
+  /** jenis akun - dipakai sebagai label kecil di kartu */
   type: 'Bank' | 'E-Wallet' | 'Cash'
   balance: number
-  /** nomor akun tersamarkan (mis. '•••• 0849') — pajangan kecil di muka kartu,
+  /** nomor akun tersamarkan (mis. '•••• 0849') - pajangan kecil di muka kartu,
    *  bikin kartunya terasa seperti kartu asli, bukan kotak saldo */
   number?: string
   /**
    * Kelas GRADIEN aksen Tailwind (mis. `'bg-gradient-to-r from-mint-soft to-mint'`).
    *
    * Dipakai untuk halo cahaya di belakang kartu, segmen bar komposisi di hero, dan
-   * titik legenda. Sengaja gradien — bukan warna solid — supaya aksennya lembut,
+   * titik legenda. Sengaja gradien - bukan warna solid - supaya aksennya lembut,
    * tidak "blok warna" keras; semuanya tetap di palet kanon (Olive, Leaf, Thistle,
    * Plum, Cantelope, Daisy). Rujukan: docs/theme/PALETTE.md
    */
@@ -54,23 +54,23 @@ export interface WalletAccount {
    * deck kartu terasa satu sistem, bukan kumpulan warna acak.
    */
   face: string
-  /** motif aksen muka kartu — sama seperti deck di Home, jadi tiap kartu punya
+  /** motif aksen muka kartu - sama seperti deck di Home, jadi tiap kartu punya
    *  "tema" sendiri (parang/mendung/kawung/rings) seperti kartu bank edisi batik */
   art: WalletArt
   /**
-   * Konteks uang dompet ini (PRD Domain 2C.2) — ikut dibawa ke bentuk KARTU
+   * Konteks uang dompet ini (PRD Domain 2C.2) - ikut dibawa ke bentuk KARTU
    * sejak paket 55.
    *
    * Sebelumnya konteks hanya hidup di `WalletSeed`/`Wallet` (deck Home), padahal
    * sheet pindah dana bekerja dengan bentuk kartu ini. Akibatnya sheet tidak bisa
-   * memberi tahu bahwa dompet TUJUAN berada di konteks uang lain — padahal
+   * memberi tahu bahwa dompet TUJUAN berada di konteks uang lain - padahal
    * pindah dana antar konteks itu sah dan perlu disadari user (paket 47).
    */
   context: 'pribadi' | 'keluarga' | 'bersama'
 }
 
 /**
- * DOMPET KANON — SATU-SATUNYA sumber identitas dompet, warna kartunya, dan
+ * DOMPET KANON - SATU-SATUNYA sumber identitas dompet, warna kartunya, dan
  * saldo PEMBUKA-nya (paket 40).
  *
  * Sebelum paket 40 ada DUA daftar dengan nama dompet yang sama tapi saldo
@@ -83,19 +83,19 @@ export interface WalletAccount {
  *
  * `opening` = saldo SEBELUM baris ledger apa pun (`lib/money/ledger.ts`).
  * Saldo yang dibaca halaman SELALU `opening + Σ baris ledger` (lihat
- * `lib/money/store.ts`) — tidak ada lagi angka saldo yang disimpan di komponen.
+ * `lib/money/store.ts`) - tidak ada lagi angka saldo yang disimpan di komponen.
  *
  * 🚧 Produksi: `SELECT id, name, opening_balance, … FROM wallets WHERE user_id = auth.uid()`.
  */
 export interface WalletSeed {
-  /** id publik dompet — dipakai URL `/wallet/[id]` dan kunci baris ledger */
+  /** id publik dompet - dipakai URL `/wallet/[id]` dan kunci baris ledger */
   id: string
   name: string
   holder: string
   /** nomor akun tersamarkan (`•••• 0849`) atau keterangan cash (`Uang cash`) */
   number: string
   network: string
-  /** saldo pembuka (kas awal user) — integer rupiah */
+  /** saldo pembuka (kas awal user) - integer rupiah */
   opening: number
   /** jenis untuk muka kartu Home (deck) */
   kind: WalletKind
@@ -130,7 +130,7 @@ export const WALLET_SEED: WalletSeed[] = [
     faceClass: 'from-forest-soft via-forest to-evergreen-deeper', // evergreen
     glowClass: 'bg-evergreen/25',
     /* aksen & muka kartu diambil dari palet kanon (Evergreen family),
-       satu keluarga dengan hero & halaman lain — lihat docs/theme/PALETTE.md */
+       satu keluarga dengan hero & halaman lain - lihat docs/theme/PALETTE.md */
     color: 'bg-gradient-to-r from-evergreen-light to-forest',
     face: 'bg-gradient-to-br from-forest-soft via-forest to-evergreen-deeper', // evergreen → gelap
     art: 'parang',
@@ -156,7 +156,7 @@ export const WALLET_SEED: WalletSeed[] = [
     id: 'tunai',
     name: 'Tunai',
     holder: 'Jon Snow',
-    /* uang kertas tidak punya nomor seri yang ditampilkan di muka kartu —
+    /* uang kertas tidak punya nomor seri yang ditampilkan di muka kartu -
        varian muka kartu Tunai memakai ilustrasi tumpukan uang, bukan
        chip EMV / contactless / nomor akun */
     number: 'Uang cash',
@@ -175,7 +175,7 @@ export const WALLET_SEED: WalletSeed[] = [
 ]
 
 /**
- * Total saldo SELURUH dompet likuid (kas) — dipakai Dompet & Akun, Net Worth,
+ * Total saldo SELURUH dompet likuid (kas) - dipakai Dompet & Akun, Net Worth,
  * Home, dan `/wallet/[id]`.
  *
  * Daftarnya WAJIB datang dari pemanggil (state `lib/money/store.ts`); tidak ada
@@ -191,7 +191,7 @@ export function walletAccountsTotal(accounts: readonly WalletAccount[]): number 
    `lib/wallet-card-colors.ts`), dan ada DUA cara sebuah kolom warnanya berhenti
    berguna:
 
-     1. kelas hex pra-tokenisasi (`from-[#52685c]`) — ditulis sebelum palet
+     1. kelas hex pra-tokenisasi (`from-[#52685c]`) - ditulis sebelum palet
         dipindah ke token, dan sejak itu TIDAK PERNAH digenerate Tailwind lagi;
      2. kolom yang memang kosong (baris yang lahir lewat jalur yang tidak
         menyimpan warna sama sekali).
@@ -201,11 +201,11 @@ export function walletAccountsTotal(accounts: readonly WalletAccount[]): number 
    bawah (`cardFaceOf`/`cardGlowOf`/`cardStopsOf`/`cardBandOf`) TIDAK PERNAH
    mengembalikan kelas yang tidak bisa dirender: kelas lama di-tokenkan lebih
    dulu, dan bila tetap tidak bisa dipakai kartunya jatuh ke resep kanon
-   (`WALLET_SEED` — keluarga Evergreen, sama seperti kartu brand).
+   (`WALLET_SEED` - keluarga Evergreen, sama seperti kartu brand).
 
    Normalisasi dikerjakan DI SINI, bukan di `toWalletSeed` (mappers), karena
-   inilah satu-satunya pintu yang dilewati SEMUA sumber dompet — baris dari
-   Supabase maupun cache IndexedDB — jadi tidak ada jalur yang lolos.
+   inilah satu-satunya pintu yang dilewati SEMUA sumber dompet - baris dari
+   Supabase maupun cache IndexedDB - jadi tidak ada jalur yang lolos.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** arah gradien muka kartu `/wallet` (muka kartu deck memakai arahnya sendiri) */
@@ -312,12 +312,12 @@ export function filterWalletsByContext<T extends { context: WalletSeed['context'
    Modal "Tambah Dompet" tidak boleh mengarang gradien/hex baru: kalau boleh,
    deck kartu di /wallet perlahan jadi kumpulan warna acak dan halaman berhenti
    terasa satu sistem. Karena itu warna dompet baru DIBACA dari resep yang sudah
-   ada di `WALLET_SEED` — bukan diisi dari form.
+   ada di `WALLET_SEED` - bukan diisi dari form.
 
    Resepnya diangkat ke array sendiri supaya pemakaiannya bisa memutar (siklus):
    dompet ke-4 memakai lagi kartu Evergreen, ke-5 Leaf, ke-6 Olive, dan
    seterusnya. Menambah resep ke-4 berarti mengambil keluarga warna baru dari
-   docs/theme/PALETTE.md — bukan menulis hex di komponen. */
+   docs/theme/PALETTE.md - bukan menulis hex di komponen. */
 
 export interface WalletCardRecipe {
   /** halo aksen (gradien) */
@@ -328,7 +328,7 @@ export interface WalletCardRecipe {
   art: WalletArt
 }
 
-/** resep warna muka kartu dompet — SATU-SATUNYA sumber untuk kartu dompet baru */
+/** resep warna muka kartu dompet - SATU-SATUNYA sumber untuk kartu dompet baru */
 export const WALLET_CARD_RECIPES: WalletCardRecipe[] = WALLET_SEED.map(
   ({ color, face, art }) => ({ color, face, art }),
 )
@@ -341,7 +341,7 @@ export function walletCardRecipe(index: number): WalletCardRecipe {
 /**
  * Jenis akun yang bisa dipilih di modal Tambah Dompet.
  * `id` sengaja SAMA dengan `WalletAccount.type` supaya tidak perlu pemetaan;
- * `label` bahasa produk (data tetap Inggris — pola WALLET_TYPE_LABEL).
+ * `label` bahasa produk (data tetap Inggris - pola WALLET_TYPE_LABEL).
  */
 export const WALLET_KIND_OPTIONS: { id: WalletAccount['type']; label: string }[] = [
   { id: 'Bank', label: 'Bank' },
@@ -353,7 +353,7 @@ export interface WalletBrandOption {
   name: string
   /** jenis akun yang paling masuk akal untuk brand ini (mengisi jenis otomatis) */
   type: 'Bank' | 'E-Wallet'
-  /** kelas monogram brand (palet kanon) — literal supaya terbaca scanner Tailwind */
+  /** kelas monogram brand (palet kanon) - literal supaya terbaca scanner Tailwind */
   tile: string
   /** bayangan saat kartu brand di-hover (rail "Tambah Dompet Cepat") */
   frame: string
@@ -361,7 +361,7 @@ export interface WalletBrandOption {
 
 /**
  * Daftar brand populer untuk: (a) rail "Tambah Dompet Cepat" di /wallet dan
- * (b) pemilih brand di modal Tambah Dompet. SATU daftar, dua pemakai — supaya
+ * (b) pemilih brand di modal Tambah Dompet. SATU daftar, dua pemakai - supaya
  * brand yang disarankan rail tidak pernah beda warnanya dari brand di modal.
  *
  * Pool ini bukan yang langsung tampil di rail: brand yang sudah dimiliki user
@@ -412,7 +412,7 @@ export const WALLET_BRAND_OPTIONS: WalletBrandOption[] = [
   },
 ]
 
-/** brand menurut namanya (case-insensitive) — mis. ghost card "BCA" → resep BCA */
+/** brand menurut namanya (case-insensitive) - mis. ghost card "BCA" → resep BCA */
 export function walletBrandByName(name: string): WalletBrandOption | null {
   const key = name.trim().toLowerCase()
   return WALLET_BRAND_OPTIONS.find((brand) => brand.name.toLowerCase() === key) ?? null
@@ -441,22 +441,22 @@ export function maskedAccountNumber(last4: string): string {
 export interface WalletDraft {
   name: string
   type: WalletAccount['type']
-  /** nomor akun tersamarkan siap pajang (mis. '•••• 0849') — opsional */
+  /** nomor akun tersamarkan siap pajang (mis. '•••• 0849') - opsional */
   number?: string
-  /** saldo yang user ketik sendiri — 0 kalau dikosongkan */
+  /** saldo yang user ketik sendiri - 0 kalau dikosongkan */
   balance: number
   /**
-   * tema kartu kustom yang dipilih user (paket 77) — id dari
+   * tema kartu kustom yang dipilih user (paket 77) - id dari
    * `WALLET_CUSTOM_THEMES` (`lib/data/wallet-themes.ts`).
    *
    * `undefined` = kartu memakai resep palet bawaan (`walletCardRecipe`), persis
-   * seperti sebelum paket 77 — jadi form lama tetap sah tanpa menyentuh tema.
+   * seperti sebelum paket 77 - jadi form lama tetap sah tanpa menyentuh tema.
    * Warnanya tetap bukan karangan user: yang dipilih hanya kombinasi yang sudah
    * dikurasi di lapis data.
    *
    * ⚠️ Tema BUKAN bagian dari dompet di store uang: ia preferensi TAMPILAN yang
    * peta `walletId → themeId`-nya hidup di `hooks/use-wallet-theme.ts`. Karena
-   * itu `createWalletAccount()` di bawah tidak membacanya — pemanggil yang
+   * itu `createWalletAccount()` di bawah tidak membacanya - pemanggil yang
    * menerapkannya (pratinjau: langsung; dompet baru: setelah store memberi id).
    */
   themeId?: string
@@ -471,7 +471,7 @@ export interface WalletDraft {
  * kalau memang ada isinya, supaya muka kartu tidak pernah mencetak "undefined".
  *
  * `id` sengaja TIDAK ada di sini (paket 40): yang menentukan id adalah store
- * (`lib/money/store.ts`) — satu tempat yang juga menulis baris ledger-nya, jadi
+ * (`lib/money/store.ts`) - satu tempat yang juga menulis baris ledger-nya, jadi
  * mustahil ada dompet di halaman Dompet yang tidak dikenal ledger.
  */
 export function createWalletAccount(
@@ -502,7 +502,7 @@ export function createWalletAccount(
  * Kartu yang sedang di depan deck dompet (halaman Home).
  *
  * Dipakai panel "Your Balance Overview": panel MENGIKUTI kartu yang dipencet
- * user — kartu BCA → detail BCA, kartu GoPay → detail GoPay — bukan selalu
+ * user - kartu BCA → detail BCA, kartu GoPay → detail GoPay - bukan selalu
  * menampilkan total gabungan semua dompet.
  */
 export type DeckSelection =
@@ -510,7 +510,7 @@ export type DeckSelection =
   | { type: 'wallet'; wallet: Wallet }
 
 /**
- * Pool kandidat saat user menekan "Tambah Dompet" (demo) — dipakai deck Home.
+ * Pool kandidat saat user menekan "Tambah Dompet" (demo) - dipakai deck Home.
  * Saldonya jadi `opening` dompet baru saat store menambahkannya, jadi kandidat
  * ini juga ikut terhitung di "Total Saldo" baik di Home maupun `/wallet`.
  */

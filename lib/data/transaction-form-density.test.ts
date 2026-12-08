@@ -6,8 +6,8 @@ import {
 
 /* ── Test ATURAN KEPADATAN FORM TRANSAKSI ────────────────────────────────────
    Yang dikunci di sini adalah syarat "mode rapat" (penyelamat tombol Catat di
-   iPhone saat keyboard terbuka). Fungsi murni dipakai APA ADANYA oleh engine —
-   bukan salinan aturannya — jadi menambah syarat di sini langsung mengubah
+   iPhone saat keyboard terbuka). Fungsi murni dipakai APA ADANYA oleh engine -
+   bukan salinan aturannya - jadi menambah syarat di sini langsung mengubah
    perilaku form, dan sebaliknya: perilaku form tidak bisa berubah tanpa test
    ini gagal. */
 
@@ -24,7 +24,7 @@ describe('shouldCompactTransactionForm', () => {
     expect(shouldCompactTransactionForm(BASE)).toBe(true)
   })
 
-  it('viewport lebar (desktop) TIDAK pernah rapat — tidak ada keyboard yang menutupi', () => {
+  it('viewport lebar (desktop) TIDAK pernah rapat - tidak ada keyboard yang menutupi', () => {
     expect(shouldCompactTransactionForm({ ...BASE, narrowViewport: false })).toBe(false)
   })
 
@@ -32,7 +32,7 @@ describe('shouldCompactTransactionForm', () => {
     expect(shouldCompactTransactionForm({ ...BASE, amountFocused: false })).toBe(false)
   })
 
-  it('mode edit TIDAK pernah rapat — yang dibetulkan justru kategori/dompet/tanggal', () => {
+  it('mode edit TIDAK pernah rapat - yang dibetulkan justru kategori/dompet/tanggal', () => {
     expect(shouldCompactTransactionForm({ ...BASE, editing: true })).toBe(false)
   })
 

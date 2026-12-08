@@ -6,13 +6,13 @@ import { adminAccessDecision, type AdminAccessDecision } from './access'
    Dashboard Admin adalah satu-satunya permukaan yang membaca data SEMUA user.
    Karena itu:
 
-     1. Sesi diverifikasi dengan `supabase.auth.getUser()` — token benar-benar
+     1. Sesi diverifikasi dengan `supabase.auth.getUser()` - token benar-benar
         ditanyakan ke Supabase Auth, bukan disimpulkan dari keberadaan cookie
         (cookie bisa ditempel siapa saja lewat DevTools).
      2. Email pemanggil dibandingkan dengan daftar admin di `lib/admin/access.ts`.
      3. Halaman TIDAK dirender saat akses ditolak: `app/admin/page.tsx`
         memanggil `readAdminIdentity()` dan langsung `redirect()`.
-     4. Route API memakai `requireAdminApi()` dan menjawab 401/403 — bukan
+     4. Route API memakai `requireAdminApi()` dan menjawab 401/403 - bukan
         merender halaman kosong yang tampak "berhasil".
 
    ⚠️ Kunci peran server (`SUPABASE_SERVICE_ROLE_KEY`) hanya dipakai SETELAH

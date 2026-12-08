@@ -43,13 +43,13 @@ import { notifyJointEntry, notifyJointSettle } from './notification-events'
    Temuan audit 28 Sep 2026: `/joint` memegang SALINAN datanya sendiri.
 
      · `joint-screen.tsx:100-116` → `useState(INITIAL_JOINT_WALLET)` +
-       `useState(INITIAL_JOINT_TRANSACTIONS)` — kantong & buku besar bersama
+       `useState(INITIAL_JOINT_TRANSACTIONS)` - kantong & buku besar bersama
        hidup di HALAMAN;
      · semua handler halaman itu (`handleAddTransaction`, `handleSaveSplit`,
        `handleSettle`, `saveWalletName`) menulis ke state halaman itu saja;
      · penanda settle ditulis ke localStorage; "realtime" cuma timer mock;
      · langganan Postgres Changes memakai id KANON (`joint_1`) yang TIDAK ADA di
-       tabel `joint_wallets` (primary key-nya uuid) — jadi sekalipun backend
+       tabel `joint_wallets` (primary key-nya uuid) - jadi sekalipun backend
        sudah dipasangkan, tidak ada satu baris pun yang bisa masuk.
 
    Akibat yang bisa dibuktikan user: menambah catatan bareng, mengubah pembagian,
@@ -59,15 +59,15 @@ import { notifyJointEntry, notifyJointSettle } from './notification-events'
    Sekarang seluruh kantong bersama dibaca dari SATU state modul ini (resep yang
    sama dengan celengan paket 46, kekayaan paket 50, dan tagihan paket 51):
 
-     · `wallet`       — id, nama (editable), tanggal dibuat;
-     · `transactions` — buku besar bersama (catatan user + baris dari partner);
-     · `settlements`  — penanda settle PER BULAN (`{'2026-09': record}`), bentuk
+     · `wallet`       - id, nama (editable), tanggal dibuat;
+     · `transactions` - buku besar bersama (catatan user + baris dari partner);
+     · `settlements`  - penanda settle PER BULAN (`{'2026-09': record}`), bentuk
                         yang memang diminta mesin murni `settlementEntriesFor()`;
                         baris ledger-nya TIDAK disimpan di sini karena id-nya
                         turunan record (jadi tidak mungkin dobel setelah refresh);
-     · `members`      — siapa saja yang ada di kantong (menentukan halaman
+     · `members`      - siapa saja yang ada di kantong (menentukan halaman
                         berwujud undangan atau kantong aktif);
-     · `hydrated`     — false sampai IndexedDB selesai dibaca, supaya HTML server
+     · `hydrated`     - false sampai IndexedDB selesai dibaca, supaya HTML server
                         & render pertama client identik (tanpa hydration mismatch).
 
    MESINNYA TIDAK DITULIS ULANG: `lib/data/joint-ledger.ts` (`SplitSpec`,
@@ -77,17 +77,17 @@ import { notifyJointEntry, notifyJointSettle } from './notification-events'
 
    KANTONG BERSAMA BUKAN BAGIAN TOTAL SALDO: buku besar ini sengaja TIDAK
    menyentuh `lib/money/store.ts` (kas pribadi). Uang tidak dikumpulkan di satu
-   rekening — tiap orang keluar dari kantongnya sendiri lalu dihitung impas saat
+   rekening - tiap orang keluar dari kantongnya sendiri lalu dihitung impas saat
    settle. Invariant itu dikunci test (`joint-store.test.ts`).
 
-   BATAS JUJUR — dibaca sebelum mengklaim apa pun:
+   BATAS JUJUR - dibaca sebelum mengklaim apa pun:
      · state hidup di memory modul + IndexedDB (`lib/money/idb.ts`, key `joint`)
        → bertahan saat refresh, TIDAK ada sinkronisasi antar-perangkat di jalur
        ini;
      · realtime: kalau ADA sesi Supabase, dompetnya dibaca dari tabel
        `joint_wallets` lalu baris partner masuk lewat Postgres Changes (nyata).
        Kalau TIDAK ada sesi (kondisi demo repo ini), yang jalan tetap TIMER MOCK
-       di `joint-screen.tsx` — hidup hanya saat `DEMO_REALTIME_MOCK`
+       di `joint-screen.tsx` - hidup hanya saat `DEMO_REALTIME_MOCK`
        (`NEXT_PUBLIC_DEMO=1`), dan transaksinya masuk lewat pintu store yang sama
        (`applyJointRow`) sehingga tidak pernah menimpa baris yang sudah ada;
      · tulis ke server BELUM ada: di produksi tiap catatan jadi `insert` ke
@@ -97,7 +97,7 @@ import { notifyJointEntry, notifyJointSettle } from './notification-events'
        penanda bulan. Karena itu bentuk state di sini JSON polos siap HTTP. */
 
 
-/** bentuk yang ditulis ke IndexedDB — JSON polos, siap HTTP */
+/** bentuk yang ditulis ke IndexedDB - JSON polos, siap HTTP */
 export interface PersistedJoint {
   /** versi bentuk data; bentuk lama/asing diperlakukan sebagai "belum ada" */
   version?: number
@@ -110,14 +110,14 @@ export interface PersistedJoint {
   /** PEMILIK dompet menurut server (null = belum terbaca / jalur lokal) */
   ownerId?: string | null
   /**
-   * id user pemanggil (uuid Supabase) — dipakai memutuskan siapa "Kamu" di buku
+   * id user pemanggil (uuid Supabase) - dipakai memutuskan siapa "Kamu" di buku
    * besar ini. Disimpan supaya setelah refresh layar tidak perlu menebak.
    */
   viewerId?: string | null
   /** nama panggilan anggota (`user_id` → nama). Kosong = sebutan netral. */
   memberNames?: Record<string, string>
   /**
-   * TOMBSTONE id baris yang dihapus user (paket 61) — bentuk yang sama dengan
+   * TOMBSTONE id baris yang dihapus user (paket 61) - bentuk yang sama dengan
    * `removedIds` di `lib/money/store.ts`/`bills-store.ts`/`wealth-store.ts`.
    * Barisnya TIDAK dibuang supaya Undo mungkin, dan supaya catatan contoh tidak
    * "lahir lagi" saat seluruh daftar kosong dibaca ulang.
@@ -126,7 +126,7 @@ export interface PersistedJoint {
   /**
    * Bulan yang settle-nya DIBATALKAN tapi penghapusan di server belum berhasil
    * (offline). Selama bulan ada di sini, penanda dari server tidak boleh
-   * dihidupkan lagi di perangkat ini — kalau tidak, "Batalkan settle" akan
+   * dihidupkan lagi di perangkat ini - kalau tidak, "Batalkan settle" akan
    * membatalkan dirinya sendiri pada bacaan berikutnya.
    */
   settleTombstones?: string[]
@@ -148,7 +148,7 @@ export interface JointState {
    * atau mengeluarkan anggota; `null` = jalur lokal / belum terbaca.
    */
   ownerId: string | null
-  /** id user pemanggil — `null` = belum diketahui (belum ada sesi) */
+  /** id user pemanggil - `null` = belum diketahui (belum ada sesi) */
   viewerId: string | null
   /** nama panggilan anggota; yang tidak ada di peta memakai sebutan netral */
   memberNames: Record<string, string>
@@ -163,7 +163,7 @@ export interface JointSnapshot extends JointState {
   hydrated: boolean
 }
 
-/** versi bentuk state di perangkat — naikkan kalau bentuknya berubah */
+/** versi bentuk state di perangkat - naikkan kalau bentuknya berubah */
 const JOINT_STATE_VERSION = 1
 
 /**
@@ -176,7 +176,7 @@ const JOINT_STATE_VERSION = 1
  * benar bergabung (`addJointMember`) atau anggotanya terbaca dari server.
  */
 /**
- * Dompet bersama KOSONG (tanpa nama) — state awal di produksi & wujud setelah
+ * Dompet bersama KOSONG (tanpa nama) - state awal di produksi & wujud setelah
  * Hapus Akun. Alur "Ajak Pasangan" punya tempat menulis nama baru di atasnya.
  */
 const EMPTY_JOINT_WALLET: JointWallet = { ...INITIAL_JOINT_WALLET, name: '' }
@@ -185,7 +185,7 @@ const EMPTY_JOINT_WALLET: JointWallet = { ...INITIAL_JOINT_WALLET, name: '' }
  * STATE AWAL SELALU KOSONG (paket 65 · Tugas A).
  *
  * `SEED_JOINT_*` tinggal jadi BAHAN test (`resetJointStore()`) & bahan bootstrap
- * demo — BUKAN lagi isi awal store. Akun nyata (produksi) mulai dari kantong
+ * demo - BUKAN lagi isi awal store. Akun nyata (produksi) mulai dari kantong
  * kosong; akun demo diisi lewat `seedDemoDataOnce()`.
  */
 const SEED_JOINT_WALLET: JointWallet = INITIAL_JOINT_WALLET
@@ -211,7 +211,7 @@ const PARTNER_PERSONA: JointPerson = {
   name: 'Pasangan',
 }
 
-/** snapshot untuk render server & hidrasi — SELALU KOSONG sampai user mengisi */
+/** snapshot untuk render server & hidrasi - SELALU KOSONG sampai user mengisi */
 const SERVER_SNAPSHOT: JointSnapshot = Object.freeze({
   wallet: EMPTY_JOINT_WALLET,
   transactions: [] as JointTransaction[],
@@ -225,7 +225,7 @@ const SERVER_SNAPSHOT: JointSnapshot = Object.freeze({
   hydrated: false,
 })
 
-/** snapshot seed — BAHAN test (`resetJointStore()`), bukan state awal runtime */
+/** snapshot seed - BAHAN test (`resetJointStore()`), bukan state awal runtime */
 const SEED_SNAPSHOT: JointSnapshot = Object.freeze({
   wallet: SEED_JOINT_WALLET,
   transactions: SEED_JOINT_TRANSACTIONS,
@@ -241,7 +241,7 @@ const SEED_SNAPSHOT: JointSnapshot = Object.freeze({
 
 
 /**
- * Snapshot kosong — keadaan setelah user MENGHAPUS AKUN-nya.
+ * Snapshot kosong - keadaan setelah user MENGHAPUS AKUN-nya.
  *
  * Nama kantong ikut hilang (itu data user), tapi BENTUK dompetnya tetap ada
  * supaya alur "Ajak Pasangan" punya tempat menulis nama baru. `members` kosong →
@@ -263,12 +263,12 @@ const EMPTY_SNAPSHOT: JointSnapshot = Object.freeze({
 let live: JointSnapshot = SERVER_SNAPSHOT
 let accountPurged = false
 let hydrateStarted = false
-/** akun pemilik cache perangkat ini — cache kantong bersama DIPISAH per akun */
+/** akun pemilik cache perangkat ini - cache kantong bersama DIPISAH per akun */
 let deviceOwnerUserId: string | null | undefined = undefined
 let hydratedOnce = false
 const listeners = new Set<() => void>()
 
-/** dompet bersama di SERVER (uuid) — `null` = tidak ada sesi / belum terbaca */
+/** dompet bersama di SERVER (uuid) - `null` = tidak ada sesi / belum terbaca */
 let remoteWalletId: string | null = null
 /** id user sesi Supabase (dipakai masker catatan privat saat baris remote masuk) */
 let remoteViewerId: string | null = null
@@ -277,7 +277,7 @@ let realtime: JointRealtimeHandle | null = null
 /**
  * Langganan khusus KEANGGOTAAN: tanpa ini, pemilik kantong tidak pernah tahu
  * pasangannya bergabung sampai ia me-refresh. Dulu satu-satunya pemicu adalah
- * tombol "Simulasi" di perangkatnya sendiri — tombol itu sudah dihapus, jadi
+ * tombol "Simulasi" di perangkatnya sendiri - tombol itu sudah dihapus, jadi
  * sekarang keanggotaan datang dari server dan sampai lewat channel ini.
  */
 let membersRealtime: WealthRealtimeHandle | null = null
@@ -288,7 +288,7 @@ let membersRealtime: WealthRealtimeHandle | null = null
  */
 let walletRealtime: WealthRealtimeHandle | null = null
 /**
- * Langganan tabel `joint_settlements` — penanda settle per bulan. Tanpa ini,
+ * Langganan tabel `joint_settlements` - penanda settle per bulan. Tanpa ini,
  * akun yang tidak menekan tombol baru tahu statusnya setelah memuat ulang
  * halaman, padahal settle adalah kesepakatan DUA orang.
  */
@@ -304,7 +304,7 @@ let remoteJointLost = false
  * terpasang (jadi kita tahu barisnya seharusnya ada di sana).
  *
  * Kenapa perlu: layar punya empty state yang berkata "Dompet bersama kalian
- * masih kosong". Kalau bacaan jaringan gagal, kalimat itu jadi KLAIM PALSU —
+ * masih kosong". Kalau bacaan jaringan gagal, kalimat itu jadi KLAIM PALSU -
  * persis yang dilaporkan pemilik produk (akun kedua menampilkan 0 catatan
  * padahal server berisi 3). Dengan penanda ini, layar bisa bilang "gagal
  * nyegerin dari server, coba lagi" alih-alih mengaku dompetnya kosong.
@@ -325,7 +325,7 @@ export function getServerJointSnapshot(): JointSnapshot {
   return SERVER_SNAPSHOT
 }
 
-/** dompet server yang sedang dilanggani — bukti "realtime nyata", bukan mock */
+/** dompet server yang sedang dilanggani - bukti "realtime nyata", bukan mock */
 export function getJointRemoteWalletId(): string | null {
   return remoteWalletId
 }
@@ -333,7 +333,7 @@ export function getJointRemoteWalletId(): string | null {
 /**
  * Berlangganan perubahan kantong bersama. Hidrasi IndexedDB ditunda sampai ada
  * pelanggan PERTAMA (yaitu setelah hidrasi React) supaya HTML server tidak
- * pernah berbeda dari render pertama client — pola yang sama dengan
+ * pernah berbeda dari render pertama client - pola yang sama dengan
  * `subscribeMoneyStore`/`subscribeFundsStore`/`subscribeWealthStore`/
  * `subscribeBillsStore`.
  */
@@ -349,7 +349,7 @@ function emit(): void {
   for (const listener of listeners) listener()
 }
 
-/** bendera `justArrived` itu pajangan (badge "Baru") — jangan ikut tersimpan */
+/** bendera `justArrived` itu pajangan (badge "Baru") - jangan ikut tersimpan */
 function withoutArrivalBadge(tx: JointTransaction): JointTransaction {
   if (!tx.justArrived) return tx
   const { justArrived: _arrival, ...rest } = tx
@@ -392,7 +392,7 @@ function nextTransactionId(): string {
   return `joint-${Date.now().toString(36)}-${seq.toString(36)}`
 }
 
-/** jam dinding saat catatan disimpan (`HH:MM`) — hanya dipakai di jalur TULIS */
+/** jam dinding saat catatan disimpan (`HH:MM`) - hanya dipakai di jalur TULIS */
 function clockLabelOf(date: Date): string {
   const hours = String(date.getHours()).padStart(2, '0')
   const minutes = String(date.getMinutes()).padStart(2, '0')
@@ -402,7 +402,7 @@ function clockLabelOf(date: Date): string {
 /* ── ATURAN HAPUS BARIS (paket 61.3) ─────────────────────────────────────────
    Tiga fungsi kecil di bawah adalah SATU-SATUNYA tempat yang tahu kapan sebuah
    baris kantong bersama boleh dihapus. Halaman memakai `jointDeleteState()`
-   untuk memutuskan tombol & kalimatnya; pintu tulis memakai syarat yang sama —
+   untuk memutuskan tombol & kalimatnya; pintu tulis memakai syarat yang sama -
    jadi mustahil UI menawarkan hapus pada baris yang akan ditolak store. */
 function isRemovedJointRow(id: string): boolean {
   return live.removedIds.includes(id)
@@ -413,7 +413,7 @@ function isMonthSettled(dateISO: string): boolean {
   return Boolean(live.settlements[monthOf(dateISO)])
 }
 
-/** tanggal perangkat `YYYY-MM-DD` — hanya dipakai di jalur TULIS (tidak dirender) */
+/** tanggal perangkat `YYYY-MM-DD` - hanya dipakai di jalur TULIS (tidak dirender) */
 function deviceDateISO(date: Date = new Date()): string {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -427,13 +427,13 @@ function deviceDateISO(date: Date = new Date()): string {
 /**
  * Gabungkan state tersimpan dengan yang sudah ada di memory. Fungsi MURNI
  * (`current` bisa dioper dari test) supaya jalur hidrasi bisa diuji tanpa
- * browser/IndexedDB — persis pola `mergeMoneySnapshot`/`mergeFundsState`/
+ * browser/IndexedDB - persis pola `mergeMoneySnapshot`/`mergeFundsState`/
  * `mergeWealthState`/`mergeBillsState`.
  *
  * Aturan:
  *   · daftar TERSIMPAN jadi DASAR (itu yang benar-benar dimiliki user);
  *   · catatan/anggota yang lahir SEBELUM hidrasi selesai tetap ikut (dedupe per
- *     id) — kalau tidak, catatan yang ditulis di detik-detik pertama hilang;
+ *     id) - kalau tidak, catatan yang ditulis di detik-detik pertama hilang;
  *   · data contoh hanya dipakai kalau memang belum ada state tersimpan, dan
  *     TIDAK PERNAH dihidupkan lagi setelah akun dihapus (`purged`);
  *   · bendera pajangan `justArrived` dibuang (badge "Baru" tidak boleh bertahan
@@ -460,7 +460,7 @@ export function mergeJointState(
   const storedMembers = known ? (persisted?.members ?? []).filter((id) => Boolean(id)) : []
   const memberBase = storedMembers
   /* anggota yang bergabung di SESI INI (mis. pasangan menerima undangan) tidak
-     boleh hilang saat state tersimpan dibaca — yang ikut hanya yang BUKAN
+     boleh hilang saat state tersimpan dibaca - yang ikut hanya yang BUKAN
      anggota seed (kecuali kunjungan pertama: state hidup test berisi seed),
      supaya kantong yang sudah dihapus tidak "lahir lagi" */
   const memberFirstVisit = !purged && storedMembers.length === 0
@@ -480,7 +480,7 @@ export function mergeJointState(
   /* TOMBSTONE digabung (union): hapus di perangkat ini bertahan, dan hapus yang
      sudah tersimpan tidak "hidup lagi" saat state dibaca ulang. Inilah yang
      menutup lubang "kantong baru kosong": setelah `createJointPocket()` menandai
-     semua baris seed terhapus, daftar tersimpannya kosong — tanpa tombstone,
+     semua baris seed terhapus, daftar tersimpannya kosong - tanpa tombstone,
      hidrasi berikutnya akan menghidupkan kembali catatan contoh itu. */
   const storedRemoved = known ? (persisted?.removedIds ?? []).filter((id) => id) : []
   const removedIds = [...new Set([...storedRemoved, ...current.removedIds])]
@@ -516,7 +516,7 @@ export function mergeJointState(
  *
  * STORE MENANG: penanda di penyimpanan baru ditulis setelah migrasi ini, jadi
  * kalau bulannya sama ia yang benar. `migrated` = berapa bulan yang benar-benar
- * DIPINDAHKAN — dipakai test & laporan sebagai bukti, bukan klaim.
+ * DIPINDAHKAN - dipakai test & laporan sebagai bukti, bukan klaim.
  */
 export function mergeLegacySettlements(
   stored: Record<string, JointSettlementRecord>,
@@ -531,7 +531,7 @@ export function mergeLegacySettlements(
 
 /**
  * Gabungkan penanda settle SERVER dengan yang ada di perangkat. Fungsi MURNI
- * (diuji langsung) — dipakai `applyRemoteJointWallet()`.
+ * (diuji langsung) - dipakai `applyRemoteJointWallet()`.
  *
  * Aturan:
  *   · penanda server adalah KESEPAKATAN BERSAMA → jadi dasar;
@@ -560,7 +560,7 @@ export function mergeJointSettlements(
 
 /**
  * Penanda settle LAMA (dibuat sebelum 11 Nov 2026) belum punya `settledAt` dan
- * belum pernah dikirim ke server — dulu ia hanya hidup di IndexedDB perangkat.
+ * belum pernah dikirim ke server - dulu ia hanya hidup di IndexedDB perangkat.
  *
  * Kalau dibiarkan, `mergeJointSettlements()` akan membuangnya begitu server
  * terbaca (karena "tidak ada di server = dibatalkan pasangan"), sehingga user
@@ -596,7 +596,7 @@ export function upgradeLegacySettlements(
  * `attachRemoteJoint` dan diuji langsung).
  *
  * Baris server jadi DASAR, dan baris SEED dibuang: begitu ada backend, data
- * contoh bukan lagi data user — menampilkannya di samping catatan asli berarti
+ * contoh bukan lagi data user - menampilkannya di samping catatan asli berarti
  * angka bersama yang salah. Catatan yang lahir di perangkat ini (mis. ditulis
  * saat offline) tetap ikut selama id-nya belum ada di server.
  */
@@ -616,7 +616,7 @@ export function mergeJointRows(
   )
   /* Baris server tidak tahu `cashRowId` (baris kas pribadi hanya ada di
      perangkat pemilik sesi). Kalau baris lokal yang sama sudah punya tautannya,
-     tautan itu dibawa ke baris server — supaya hapus catatan setelah refresh
+     tautan itu dibawa ke baris server - supaya hapus catatan setelah refresh
      tetap mencabut baris kasnya. */
   const cashByRemoteId = new Map(
     localRows
@@ -706,12 +706,12 @@ export function applyRemoteJointWallet(remote: RemoteJointWallet): JointSnapshot
 }
 
 /**
- * Sambungkan kantong ke SERVER — hanya kalau ada sesi Supabase.
+ * Sambungkan kantong ke SERVER - hanya kalau ada sesi Supabase.
  *
  * Urutannya penting: id dompet dibaca dari tabel `joint_wallets` DULU (bukan id
  * kanon seperti sebelumnya), baris yang sudah ada dibaca dari view masker, BARU
  * langganan realtime dibuka untuk id itu. Tanpa langkah pertama, langganannya
- * menunjuk dompet yang tidak ada — persis temuan laporan 45.
+ * menunjuk dompet yang tidak ada - persis temuan laporan 45.
  */
 async function attachRemoteJoint(): Promise<void> {
   const remote = await readRemoteJointWallet()
@@ -735,7 +735,7 @@ async function attachRemoteJoint(): Promise<void> {
  * Pasang seluruh channel realtime untuk satu dompet: transaksi (insert/update/
  * delete), keanggotaan, dan tabel INDUK dompet. Dipisah supaya perpindahan
  * dompet (mis. dompet lama dihapus, lalu akun ini anggota dompet lain) ikut
- * memindahkan langganannya — bukan menempel di dompet yang sudah tidak ada.
+ * memindahkan langganannya - bukan menempel di dompet yang sudah tidak ada.
  */
 function subscribeRemoteJointChannels(walletId: string): void {
   stopJointRealtime()
@@ -834,22 +834,22 @@ export async function refreshRemoteJoint(): Promise<boolean> {
    Jalur ini yang dulu tidak ada di dalam aplikasi. Orang yang diundang hanya
    bisa gabung kalau ia membuka tautan `/join/<kode>` dari chat; kalau yang
    dikirim cuma KODE 6 karakter, halaman `/joint` miliknya tidak punya tempat
-   memasukkan apa pun — dan fiturnya terbaca sebagai "tidak ada".
+   memasukkan apa pun - dan fiturnya terbaca sebagai "tidak ada".
 
    Yang ditulis di sini BUKAN state perangkat: `catetind_accept_invite`
    (migrasi `20261030120000_catetind_join_claim.sql`) menambah baris
    `joint_members` dan menandai kode terpakai dalam satu transaksi. Setelah itu
    kantong dibaca ULANG dari server (`attachRemoteJoint`) supaya uuid dompet,
    nama anggota, catatan yang sudah ada, dan langganan realtime langsung
-   terpasang — bukan menampilkan kantong lokal kosong yang terlihat seperti
+   terpasang - bukan menampilkan kantong lokal kosong yang terlihat seperti
    data hilang.
 
    Hasilnya dibedakan apa adanya:
-     · `joined`  — keanggotaan baru ditulis;
-     · `member`  — sudah anggota (idempoten, kode tidak dibakar);
-     · `creator` — kode miliknya sendiri: TIDAK ada yang ditulis, jadi UI tidak
+     · `joined`  - keanggotaan baru ditulis;
+     · `member`  - sudah anggota (idempoten, kode tidak dibakar);
+     · `creator` - kode miliknya sendiri: TIDAK ada yang ditulis, jadi UI tidak
                    boleh mengaku "berhasil gabung";
-     · `ok:false` — server menolak / tanpa sesi, dengan alasannya.
+     · `ok:false` - server menolak / tanpa sesi, dengan alasannya.
    ─────────────────────────────────────────────────────────────────────────── */
 export type JoinJointOutcome = 'joined' | 'member' | 'creator' | 'full'
 
@@ -909,7 +909,7 @@ export async function joinJointPocketByCode(code: string): Promise<JoinJointResu
   }
 }
 
-/** hentikan langganan realtime (idempoten — dipakai Hapus Akun & test) */
+/** hentikan langganan realtime (idempoten - dipakai Hapus Akun & test) */
 export function stopJointRealtime(): void {
   realtime?.stop()
   realtime = null
@@ -926,7 +926,7 @@ export function stopJointRealtime(): void {
  *
  * Buku besar ini DUA ORANG: yang sah adalah anggota kantong ini (`members`) dan
  * pemilik sesi. Di perangkat yang BELUM punya sesi (mode demo/test), id contoh
- * (`user_a`/`user_b`) tetap diterima supaya data seed masih bisa dipakai —
+ * (`user_a`/`user_b`) tetap diterima supaya data seed masih bisa dipakai -
  * tapi begitu `viewerId` diketahui (produksi), id contoh TIDAK lagi sah sebagai
  * peserta baru: `user_b` berarti "pasangan yang tidak pernah bergabung".
  */
@@ -944,7 +944,7 @@ function isAllowedPocket(snapshot: JointSnapshot, userId: string): boolean {
 }
 
 
-/* ── API TULIS — SATU-SATUNYA JALUR MENULIS KANTONG BERSAMA ────────────────
+/* ── API TULIS - SATU-SATUNYA JALUR MENULIS KANTONG BERSAMA ────────────────
    Komponen tidak boleh menyentuh `transactions`/`wallet`/`settlements` langsung:
    halaman, modal rekap, hasil ekspor, dan Hapus Akun membaca state yang sama,
    jadi setiap perubahan harus lewat pintu yang juga menyimpan ke perangkat.
@@ -952,7 +952,7 @@ function isAllowedPocket(snapshot: JointSnapshot, userId: string): boolean {
 
 /** roster yang dipakai MEMVALIDASI bentuk split: anggota dompet + id demo lama
  *  (`user_a`/`user_b`) yang masih muncul di data seed. Id di luar itu TIDAK
- *  boleh dipakai sebagai peserta — porsi tidak bisa dibebankan ke orang yang
+ *  boleh dipakai sebagai peserta - porsi tidak bisa dibebankan ke orang yang
  *  bukan anggota dompet. */
 function splitRosterFor(snapshot: JointSnapshot, split: SplitSpec, payerId: string): string[] {
   const members = snapshot.members.length > 0 ? snapshot.members : [payerId]
@@ -989,7 +989,7 @@ export interface NewJointTransactionInput {
   split?: SplitSpec | null
   /** true = isi catatannya cuma terlihat pembuatnya (nominalnya tetap ditimbang) */
   isPrivate?: boolean
-  /** kantong yang keluar uang — pemilih "Siapa yang nalangin?" */
+  /** kantong yang keluar uang - pemilih "Siapa yang nalangin?" */
   paidByUserId: string
   /** tanggal `YYYY-MM-DD`; default HARI INI di perangkat (bukan jangkar seed) */
   dateISO?: string
@@ -1003,7 +1003,7 @@ export interface NewJointTransactionInput {
    * Kalau diisi DAN yang menalangi adalah pemilik sesi, store juga menulis satu
    * baris kas (`postExpense`, idempoten lewat `clientTxId = joint-<id>`). Kalau
    * kosong, catatan ini murni buku besar patungan dan tidak menggeser saldo
-   * siapa pun — dan itu yang dikatakan UI.
+   * siapa pun - dan itu yang dikatakan UI.
    */
   cashWalletId?: string
 }
@@ -1012,7 +1012,7 @@ export interface NewJointTransactionInput {
  * Catat satu pengeluaran bareng.
  *
  * Yang membuat catatan ini benar bukan nominalnya, melainkan DUA hal yang harus
- * eksplisit: `paidByUserId` (kantong yang keluar uang — bukan siapa yang
+ * eksplisit: `paidByUserId` (kantong yang keluar uang - bukan siapa yang
  * mengetik) dan `split` (porsi tiap orang). Keduanya divalidasi di sini, jadi
  * tidak mungkin ada baris yang "kantongnya" bukan anggota kantong ini.
  */
@@ -1058,7 +1058,7 @@ async function syncJointRow(row: JointTransaction): Promise<boolean> {
  * Tandai satu baris yang GAGAL sampai ke server (`pendingSync`).
  *
  * Baris tetap tampil (offline-first), tapi tidak lagi menyamar sebagai catatan
- * yang sudah dilihat pasangan — timeline memberi chip "Belum tersinkron" dan
+ * yang sudah dilihat pasangan - timeline memberi chip "Belum tersinkron" dan
  * store mencoba mengirimnya lagi (`retryPendingJointRows`).
  */
 function markJointRowPending(id: string): void {
@@ -1082,7 +1082,7 @@ function markJointRowPending(id: string): void {
  *
  * Dompet server belum terbaca (mis. catatan dibuat sebelum hidrasi selesai) →
  * baca ulang dompetnya dulu, baru kirim. Tanpa langkah ini, baris yang lahir
- * pada detik-detik awal tetap lokal selamanya walau server sehat — persis
+ * pada detik-detik awal tetap lokal selamanya walau server sehat - persis
  * keadaan yang membuat dua akun berbeda isi.
  */
 export async function retryPendingJointRows(): Promise<boolean> {
@@ -1149,7 +1149,7 @@ function clearSettlementTombstone(month: string): void {
 }
 
 /**
- * Kirim SATU baris ke server & tandai pending kalau gagal — dipakai SEMUA jalur
+ * Kirim SATU baris ke server & tandai pending kalau gagal - dipakai SEMUA jalur
  * tulis (tambah, ubah pembagian, pindah kantong, undo hapus).
  *
  * Tanpa penanda ini, catatan yang cuma ada di perangkat pengirim terlihat
@@ -1159,7 +1159,7 @@ function clearSettlementTombstone(month: string): void {
 function syncJointRowTracked(row: JointTransaction): void {
   void syncJointRow(row).then(async (ok) => {
     if (ok) return
-    /* Tanpa sesi sama sekali, catatan memang hidup lokal (mode tanpa login) —
+    /* Tanpa sesi sama sekali, catatan memang hidup lokal (mode tanpa login) -
        bukan kegagalan sinkronisasi yang perlu ditakuti user. */
     const hasSession = Boolean(await browserUserId())
     if (hasSession) markJointRowPending(row.id)
@@ -1184,7 +1184,7 @@ export function addJointTransaction(input: NewJointTransactionInput): JointTrans
     id: nextTransactionId(),
     /* pembuat catatan = PEMILIK SESI (uuid), bukan id contoh. Dulu nilainya
        selalu `JOINT_ME.id` ('user_a'), sehingga baris buatan akun sungguhan
-       mengaku ditulis orang yang tidak ada — dan aturan privasi/izin jadi
+       mengaku ditulis orang yang tidak ada - dan aturan privasi/izin jadi
        menebak. */
     userId: live.viewerId ?? JOINT_ME.id,
     paidByUserId: input.paidByUserId,
@@ -1193,7 +1193,7 @@ export function addJointTransaction(input: NewJointTransactionInput): JointTrans
       (kind === 'income' ? JOINT_DEFAULT_INCOME_DESCRIPTION : JOINT_DEFAULT_DESCRIPTION),
     amount,
     /* catatan privat TIDAK menampilkan kategorinya (kategori apa pun = bocoran
-       isi); nominalnya tetap ikut dihitung — lihat `weighedPaidBy()` */
+       isi); nominalnya tetap ikut dihitung - lihat `weighedPaidBy()` */
     category: isPrivate ? PRIVATE_CATEGORY : (input.category ?? JOINT_DEFAULT_CATEGORY),
     /* TANGGAL HARI INI (perangkat), bukan jangkar seed. Sebelumnya catatan yang
        baru dibuat diberi tanggal contoh 2026-09-25, jadi ia tidak pernah masuk
@@ -1221,7 +1221,7 @@ export function addJointTransaction(input: NewJointTransactionInput): JointTrans
 
      PEMASUKAN bersama arahnya KEBALIK: uang MASUK ke dompet pribadi penyetor.
      Jalur ini dulu memakai `postExpense` untuk kedua jenis, sehingga pemasukan
-     bersama malah MENGURANGI saldo dompet pribadi — bug yang dilaporkan
+     bersama malah MENGURANGI saldo dompet pribadi - bug yang dilaporkan
      pemilik produk. Sekarang `kind === 'income'` memakai `postIncome`.
      `clientTxId = joint-<id>` membuat penulisan ini idempoten terhadap
      double-tap. */
@@ -1254,7 +1254,7 @@ export function addJointTransaction(input: NewJointTransactionInput): JointTrans
 
 /**
  * Ubah pembagian satu catatan. Field lama (`splitType`/`splits`/`payerId`)
- * DIKOSONGKAN supaya tidak ada dua sumber kebenaran yang bisa bercerita beda —
+ * DIKOSONGKAN supaya tidak ada dua sumber kebenaran yang bisa bercerita beda -
  * persis yang dulu dipaksa halaman lewat `splitOverrides`.
  *
  * `null` = catatan tidak ada atau baris SETTLE (pembagiannya bukan urusan user:
@@ -1263,7 +1263,7 @@ export function addJointTransaction(input: NewJointTransactionInput): JointTrans
 export function updateSplit(id: string, split: SplitSpec): JointTransaction | null {
   const target = live.transactions.find((tx) => tx.id === id)
   if (!target || target.isSettlement || isRemovedJointRow(id)) return null
-  /* bentuk & total porsi divalidasi dengan aturan mesin ledger — pembagian yang
+  /* bentuk & total porsi divalidasi dengan aturan mesin ledger - pembagian yang
      tidak menjumlah ke nominal transaksi TIDAK boleh tersimpan */
   const roster = splitRosterFor(live, split, pocketOf(target))
   if (target.kind !== 'income' && !isValidSplit(split, roster, target.amount)) return null
@@ -1301,7 +1301,7 @@ export function setPaidBy(id: string, userId: string): JointTransaction | null {
   /* Kalau kantong pembayar berpindah MENJAUH dari pemilik sesi, baris kas yang
      tadinya mencatat uang keluar dari dompetnya harus dicabut: uang itu tidak
      pernah keluar dari kantongnya. Kalau berpindah MENJADI pemilik sesi, kas
-     tidak bisa dikarang (dompetnya tidak diketahui) — UI yang menawarkan
+     tidak bisa dikarang (dompetnya tidak diketahui) - UI yang menawarkan
      "Catat dari dompet" lewat form tambah. */
   const viewerId = live.viewerId
   let updated: JointTransaction = { ...target, paidByUserId: userId }
@@ -1327,7 +1327,7 @@ export function renameJointWallet(name: string): JointWallet | null {
   if (next === live.wallet.name) return live.wallet
   const wallet: JointWallet = { ...live.wallet, name: next }
   commit({ ...live, wallet, hydrated: true })
-  /* Nama juga ditulis ke SERVER kalau dompetnya sudah ada di sana — dulu nama
+  /* Nama juga ditulis ke SERVER kalau dompetnya sudah ada di sana - dulu nama
      hanya berubah di perangkat ini, jadi anggota lain (dan dirinya setelah
      membuka perangkat lain) tetap melihat nama lama. */
   if (remoteWalletId) void updateRemoteJointWalletName(remoteWalletId, next)
@@ -1335,19 +1335,19 @@ export function renameJointWallet(name: string): JointWallet | null {
 }
 
 /**
- * HAPUS PER BARIS (paket 61.3) — pintu yang sebelumnya TIDAK ADA sama sekali
+ * HAPUS PER BARIS (paket 61.3) - pintu yang sebelumnya TIDAK ADA sama sekali
  * (store ini nol fungsi hapus, jadi catatan bareng yang salah hanya bisa
  * "dilawan" dengan mencatat ulang dan menutupi angka yang salah).
  *
  * Tiga syarat, dan alasannya masing-masing:
  *
  *   1. Barisnya harus CATATAN. Baris settle & baris pembuka bulan BUKAN catatan
- *      user — keduanya turunan penanda bulan (`settlementEntriesFor()`), jadi
+ *      user - keduanya turunan penanda bulan (`settlementEntriesFor()`), jadi
  *      tidak punya id di daftar ini dan memang tidak bisa dihapus dari sini;
  *   2. Bulannya BELUM di-settle. Setelah "Tandai Sudah Settle", angka bulan itu
  *      sudah disepakati dua orang dan transfernya (mungkin) sudah terjadi;
  *      menghapus catatannya akan mengubah SALDO PATUNGAN PASANGAN secara
- *      retroaktif tanpa sepengetahuannya. Karena itu ditolak — dan UI menjelaskan
+ *      retroaktif tanpa sepengetahuannya. Karena itu ditolak - dan UI menjelaskan
  *      alasannya (`JOINT_DELETE_COPY.lockedNote`), bukan menyembunyikan tombolnya;
  *   3. TOMBSTONE, bukan `filter()`: barisnya tetap disimpan supaya Undo benar-benar
  *      bisa mengembalikannya BESERTA angka timbangannya selama jendelanya hidup.
@@ -1366,7 +1366,7 @@ function jointDeleteCandidate(
   id: string,
 ): { target: JointTransaction } | { reason: 'missing' | 'locked' } {
   const target = live.transactions.find((tx) => tx.id === id)
-  /* Baris TURUNAN penanda bulan (settle/carry) bukan catatan user — ia lahir
+  /* Baris TURUNAN penanda bulan (settle/carry) bukan catatan user - ia lahir
      dari record, jadi tidak bisa dihapus dari sini. Baris pelunasan per pasangan
      yang benar-benar tersimpan (id `joint-…`) BOLEH dihapus: kalau transfernya
      batal, angkanya harus bisa dikoreksi. */
@@ -1385,7 +1385,7 @@ function jointDeleteCandidate(
  * Id baris di SERVER.
  *
  * Baris yang lahir di perangkat ini membawa `remoteId` setelah terkirim. Baris
- * hasil BACAAN server TIDAK membawa `remoteId` — id-nya sendiri sudah uuid
+ * hasil BACAAN server TIDAK membawa `remoteId` - id-nya sendiri sudah uuid
  * server (`toJointTransaction()` memakai `row.id`). Versi lama hanya mengirim
  * DELETE kalau `remoteId` ada, sehingga catatan yang dibuka dari server tidak
  * pernah terhapus di sana: hilang di perangkat ini, tetap ada di perangkat
@@ -1400,7 +1400,7 @@ function jointRemoteIdOf(target: JointTransaction): string | null {
 /**
  * Tombstone lokal: baris disembunyikan & dihitung ulang timbangannya, dan baris
  * kas yang lahir bersama catatan itu ikut dicabut (sama seperti hapus catatan di
- * Riwayat) — uang yang tidak lagi punya cerita tidak boleh tetap tercatat.
+ * Riwayat) - uang yang tidak lagi punya cerita tidak boleh tetap tercatat.
  */
 function tombstoneJointRow(target: JointTransaction): JointTransaction {
   if (target.cashRowId) removeRow(target.cashRowId)
@@ -1441,8 +1441,8 @@ export interface JointDeleteOutcome {
  * HAPUS SATU BARIS SAMPAI KE SERVER (sinkron antar-akun).
  *
  * `deleteJointTransaction()` cukup untuk perangkat ini, tetapi ia menembak
- * server tanpa menunggu jawaban (`void`). Kalau server menolak — RLS, jaringan
- * putus, kode lama yang tidak mengirim DELETE sama sekali — barisnya hanya
+ * server tanpa menunggu jawaban (`void`). Kalau server menolak - RLS, jaringan
+ * putus, kode lama yang tidak mengirim DELETE sama sekali - barisnya hanya
  * hilang di sini sementara anggota lain tetap melihatnya. Fungsi ini menunggu
  * jawaban server DULU, baru menulis tombstone:
  *
@@ -1493,14 +1493,14 @@ export function restoreJointTransaction(id: string): JointTransaction | null {
  * Kenapa ini fungsi tersendiri, bukan `renameJointWallet()`: kantong yang baru
  * dibuat TIDAK BOLEH tampil berisi catatan contoh. Sebelum paket 61, alur "Buat
  * Dompet & Ajak Pasangan" hanya mengganti nama kantong seed (`INITIAL_JOINT_WALLET`),
- * sementara buku besarnya masih `INITIAL_JOINT_TRANSACTIONS` — jadi kantong yang
+ * sementara buku besarnya masih `INITIAL_JOINT_TRANSACTIONS` - jadi kantong yang
  * baru saja dibuat langsung berisi "Groceries Superindo" dan "Listrik PLN", dan
  * klaim "baru dibuat" tidak bisa dipercaya. Yang menandai barisnya terhapus
  * (bukan membuangnya) juga `settlements` dikosongkan: bulan yang sudah disettle
  * tidak berlaku lagi di kantong baru.
  *
  * `todayISO` bisa dioper supaya perilakunya bisa diuji tanpa jam mesin; di UI,
- * tanggalnya diisi hari ini — kantong yang baru dibuat tidak boleh menulis
+ * tanggalnya diisi hari ini - kantong yang baru dibuat tidak boleh menulis
  * "Bersama sejak 15 Juli 2026" (tanggal seed).
  */
 export function createJointPocket(name: string, todayISO?: string): JointWallet | null {
@@ -1511,7 +1511,7 @@ export function createJointPocket(name: string, todayISO?: string): JointWallet 
     ...live.wallet,
     name: next,
     createdAt: todayISO ?? deviceDateISO(),
-    /* bendera "kantong ini benar-benar dibuat user" — halaman memakainya untuk
+    /* bendera "kantong ini benar-benar dibuat user" - halaman memakainya untuk
        membedakan keadaan 1 (belum ada kantong) dari keadaan 2 (menunggu
        pasangan), yang tanpa ini tampak sama karena nama seed sudah terisi */
     created: true,
@@ -1535,17 +1535,17 @@ export function createJointPocket(name: string, todayISO?: string): JointWallet 
 }
 
 /**
- * Tandai satu bulan SUDAH settle — MENULIS penanda, bukan sekadar mengubah
+ * Tandai satu bulan SUDAH settle - MENULIS penanda, bukan sekadar mengubah
  * tampilan.
  *
  * Yang disimpan hanya RECORD-nya (bulan, arah, nominal, metode, sisa). Baris
  * ledger-nya TIDAK disimpan di sini karena ia turunan murni:
  * `settlementEntriesFor()` membangunnya dari record, dan id-nya
- * (`settle-<bulan>-<dari>-<ke>`) selalu sama — jadi mustahil ada dua baris
+ * (`settle-<bulan>-<dari>-<ke>`) selalu sama - jadi mustahil ada dua baris
  * settle untuk bulan yang sama walau store dibuka berkali-kali.
  *
  * `carryOver` = bagian utang yang TIDAK tertutup transfer ini. Alur sekarang
- * selalu mentransfer penuh, jadi nilainya 0 — tapi jalurnya tetap hidup &
+ * selalu mentransfer penuh, jadi nilainya 0 - tapi jalurnya tetap hidup &
  * teruji: sisa itu muncul sebagai PEMBUKA bulan berikutnya lewat
  * `buildCarryOverEntry()` (`carryOverEntryFor()` di bawah).
  *
@@ -1600,7 +1600,7 @@ export function recordSettlement(record: JointSettlementRecord): JointSettlement
     amount,
     method,
     carryOver: Math.max(0, Math.round(record.carryOver)),
-    /* KAPAN settle-nya terjadi — dibaca baris timeline. Tanpa ini, tanggal &
+    /* KAPAN settle-nya terjadi - dibaca baris timeline. Tanpa ini, tanggal &
        jamnya jatuh ke konstanta mock ("1 <bulan> · 20:30") dan user yang baru
        menekan tombol hari ini melihat tanggal yang salah. */
     settledAt: record.settledAt?.trim() || deviceDateISO(),
@@ -1624,7 +1624,7 @@ export function recordSettlement(record: JointSettlementRecord): JointSettlement
 /**
  * Kirim penanda settle ke server (`joint_settlements`).
  *
- * Inilah yang membuat akun PASANGAN ikut melihat "Sudah settle" — sebelumnya
+ * Inilah yang membuat akun PASANGAN ikut melihat "Sudah settle" - sebelumnya
  * penanda hanya hidup di perangkat penekan tombol, jadi pasangan terus diminta
  * "Settle Sekarang" untuk bulan yang sama. Gagal kirim (offline) bukan alasan
  * menghapus penandanya: record ditandai `pendingSync` dan dikirim ulang oleh
@@ -1671,7 +1671,7 @@ function markSettlementUndoPending(month: string): void {
      · porsi 100% ke PENERIMA (`split = single_payer(A)`),
      · `is_settlement`      = true (tidak menambah "Total Pengeluaran").
    Mesin net lalu menaikkan net B tepat sebesar transfer dan menurunkan net A
-   sebesar itu — C & D sama sekali tidak tersentuh. Baris ini juga yang dikirim
+   sebesar itu - C & D sama sekali tidak tersentuh. Baris ini juga yang dikirim
    ke server (`settle_to_user_id`), jadi perangkat anggota lain melihat
    pelunasannya lewat REST/realtime, bukan hanya di perangkat penekan tombol.
    ────────────────────────────────────────────────────────────────────────── */
@@ -1681,7 +1681,7 @@ export interface JointSettleTransferInput {
   month: string
   /** anggota yang mentransfer */
   from: string
-  /** anggota yang menerima — 100% manfaat ke dia */
+  /** anggota yang menerima - 100% manfaat ke dia */
   to: string
   amount: number
   method?: SettlementMethod
@@ -1705,7 +1705,7 @@ export function settleJointTransfer(input: JointSettleTransferInput): JointTrans
     ? (input.method ?? DEFAULT_SETTLEMENT_METHOD)
     : DEFAULT_SETTLEMENT_METHOD
 
-  /* Uangnya benar-benar pindah kalau dompet pribadi dipilih — dan hanya untuk
+  /* Uangnya benar-benar pindah kalau dompet pribadi dipilih - dan hanya untuk
      SISI pemilik sesi (sama seperti `recordSettlement`). */
   const viewerId = live.viewerId
   const cashWalletId = input.cashWalletId?.trim() ?? ''
@@ -1740,7 +1740,7 @@ export function settleJointTransfer(input: JointSettleTransferInput): JointTrans
     category: SETTLEMENT_CATEGORY,
     date: input.dateISO ?? deviceDateISO(),
     time: input.timeLabel ?? clockLabelOf(new Date()),
-    /* porsi 100% ke PENERIMA — inilah yang membuat utang C & D tidak berubah */
+    /* porsi 100% ke PENERIMA - inilah yang membuat utang C & D tidak berubah */
     split: { type: 'single_payer', payerId: input.to },
     isSettlement: true,
     /* BULAN yang diselesaikan: dipakai kunci anti-dobel & `month_key` di server.
@@ -1759,7 +1759,7 @@ export function settleJointTransfer(input: JointSettleTransferInput): JointTrans
 }
 
 /**
- * BATALKAN SETTLE satu bulan — mencabut penanda bulan DAN baris kasnya, lalu
+ * BATALKAN SETTLE satu bulan - mencabut penanda bulan DAN baris kasnya, lalu
  * menghapus penandanya di SERVER supaya perangkat pasangan ikut kembali
  * "Belum Impas".
  *
@@ -1778,7 +1778,7 @@ export function undoSettlement(month: string): JointSettlementRecord | null {
     /* hapus baris saja TIDAK mengembalikan uang (aturan yang sama dengan hapus
        catatan lain). Membatalkan settle berarti "transfer ini tidak pernah
        terjadi", jadi uangnya dikembalikan lewat SATU baris koreksi bernama jelas
-       — pola `unmarkBillPaid()`. */
+       - pola `unmarkBillPaid()`. */
     if (row && record.cashWalletId) {
       postBalanceAdjustment({
         walletId: record.cashWalletId,
@@ -1793,7 +1793,7 @@ export function undoSettlement(month: string): JointSettlementRecord | null {
   commit({
     ...live,
     settlements,
-    /* tombstone baru dipasang kalau penghapusan di server GAGAL — kalau
+    /* tombstone baru dipasang kalau penghapusan di server GAGAL - kalau
        berhasil, tidak ada yang perlu ditahan */
     hydrated: true,
   })
@@ -1810,7 +1810,7 @@ export function undoSettlement(month: string): JointSettlementRecord | null {
 
 /**
  * Catat bahwa seseorang benar-benar jadi anggota kantong ini (pasangan menerima
- * undangan). Sebelum paket 52 status ini cuma `useState(DEMO_PARTNER_JOINED)` —
+ * undangan). Sebelum paket 52 status ini cuma `useState(DEMO_PARTNER_JOINED)` -
  * jadi "pasangan sudah gabung" hilang setiap refresh.
  */
 export function addJointMember(userId: string): JointSnapshot {
@@ -1824,7 +1824,7 @@ export function addJointMember(userId: string): JointSnapshot {
  * PEMILIK mengeluarkan satu anggota (`catetind_remove_joint_member`).
  *
  * Keanggotaan dihapus di SERVER lebih dulu; kalau server menolak (bukan
- * pemilik / tanpa sesi), store TIDAK berpura-pura berhasil — `removed:false`.
+ * pemilik / tanpa sesi), store TIDAK berpura-pura berhasil - `removed:false`.
  * Baris catatan milik anggota itu tetap ada (riwayat tidak boleh hilang); nama
  * panggilannya dilepas dari peta sehingga timeline memakai sebutan netral,
  * bukan nama karangan.
@@ -1854,7 +1854,7 @@ export async function removeJointMember(
 }
 
 /**
- * KELUAR dari kantong bersama — aksi nyata, bukan lagi state halaman.
+ * KELUAR dari kantong bersama - aksi nyata, bukan lagi state halaman.
  *
  * Urutannya: hapus keanggotaan MILIK SENDIRI di server (RLS mengizinkan
  * `user_id = auth.uid()`), lalu kosongkan kantong di perangkat: seluruh catatan
@@ -1863,7 +1863,7 @@ export async function removeJointMember(
  * disentuh.
  *
  * `serverOk` = keanggotaan di server benar-benar terhapus. `false` berarti tidak
- * ada sesi/backend ATAU penolakan server — UI mengatakannya apa adanya, bukan
+ * ada sesi/backend ATAU penolakan server - UI mengatakannya apa adanya, bukan
  * mengklaim "sudah putus" untuk sesuatu yang masih ada di database.
  */
 export async function leaveJointPocket(): Promise<{ left: boolean; serverOk: boolean }> {
@@ -1892,16 +1892,16 @@ export async function leaveJointPocket(): Promise<{ left: boolean; serverOk: boo
  * ngehapus dompet bersama ini").
  *
  * Bedanya dengan `leaveJointPocket()`:
- *   · `leaveJointPocket()` = KELUAR — keanggotaan sendiri dilepas, dompet &
+ *   · `leaveJointPocket()` = KELUAR - keanggotaan sendiri dilepas, dompet &
  *     catatan anggota lain tetap ada di server;
- *   · `deleteJointPocket()` = HAPUS — baris `joint_wallets` dihapus, dan karena
+ *   · `deleteJointPocket()` = HAPUS - baris `joint_wallets` dihapus, dan karena
  *     foreign key-nya `on delete cascade`, seluruh `joint_members` &
  *     `joint_transactions` ikut terhapus. RLS `joint_wallets_owner_delete`
  *     membatasi ini hanya untuk PEMILIK dompet.
  *
  * Kalau yang menekan bukan pemilik (atau tidak ada sesi), `serverOk` = false dan
  * UI mengatakannya apa adanya. State perangkat tetap dibersihkan supaya layar
- * tidak menyisakan dompet yang sudah ditinggalkan — catatan lama ditandai
+ * tidak menyisakan dompet yang sudah ditinggalkan - catatan lama ditandai
  * tombstone (bukan dibuang) seperti jalur hapus lainnya.
  */
 export async function deleteJointPocket(): Promise<{ deleted: boolean; serverOk: boolean }> {
@@ -1924,12 +1924,12 @@ export async function deleteJointPocket(): Promise<{ deleted: boolean; serverOk:
 }
 
 /**
- * Masukkan satu baris yang SUDAH berbentuk domain — dipakai jalur MOCK
+ * Masukkan satu baris yang SUDAH berbentuk domain - dipakai jalur MOCK
  * (`DEMO_REALTIME_MOCK` di `/joint`) dan test. Ia masuk lewat pintu yang sama
  * dengan baris realtime, termasuk aturan anti-dobel-nya.
  *
  * `null` = TIDAK ADA yang ditulis: barisnya tidak sah, atau id-nya SUDAH ada.
- * Perbedaan itu penting — pemanggil jadi bisa memutuskan menembak toast tanpa
+ * Perbedaan itu penting - pemanggil jadi bisa memutuskan menembak toast tanpa
  * mengabarkan baris yang sama dua kali.
  */
 export function applyJointRow(
@@ -1959,7 +1959,7 @@ export function applyJointRow(
  * untuk REST & realtime), lalu aturan dedupe-nya sama dengan `applyJointRow()`.
  *
  * `viewerId` = id user sesi (bukan selalu `JOINT_ME.id`): dialah yang menentukan
- * apakah ISI catatan privat ini boleh terlihat. Nominalnya selalu ikut — aturan
+ * apakah ISI catatan privat ini boleh terlihat. Nominalnya selalu ikut - aturan
  * produk `PRIVATE_EXPENSE_POLICY = 'shared'`.
  */
 export function applyRemoteJointRow(row: JointTransactionDbRow): JointTransaction | null {
@@ -1974,7 +1974,7 @@ export function applyRemoteJointRow(row: JointTransactionDbRow): JointTransactio
  *   · baris langsung hilang dari layar & dari timbangan di perangkat ini;
  *   · bacaan REST berikutnya tidak menghidupkannya lagi;
  *   · baris kas pribadi yang lahir bersama catatan itu (kalau ada di perangkat
- *     ini) ikut dicabut — aturan yang sama dengan hapus manual.
+ *     ini) ikut dicabut - aturan yang sama dengan hapus manual.
  */
 export function applyRemoteJointDelete(remoteId: string): boolean {
   if (!remoteId) return false
@@ -2001,7 +2001,7 @@ export function applyRemoteJointDelete(remoteId: string): boolean {
  * Baris DIUBAH di perangkat lain (pembagian, kantong pembayar, jenis catatan).
  *
  * Id LOKAL dipertahankan supaya tombstone, tautan baris kas, dan badge "Baru"
- * tidak hilang; isinya diganti dengan hasil pemetaan server — jadi angka di
+ * tidak hilang; isinya diganti dengan hasil pemetaan server - jadi angka di
  * semua perangkat membaca pembagian yang sama.
  */
 export function applyRemoteJointUpdate(row: JointTransactionDbRow): JointTransaction | null {
@@ -2068,7 +2068,7 @@ export function useJointStore(): JointSnapshot {
   return useSyncExternalStore(subscribeJointStore, getJointSnapshot, getServerJointSnapshot)
 }
 
-/** penanda settle satu bulan — `null` = bulan itu belum pernah disettle */
+/** penanda settle satu bulan - `null` = bulan itu belum pernah disettle */
 export function settlementRecordFor(
   snapshot: JointSnapshot,
   month: string,
@@ -2077,7 +2077,7 @@ export function settlementRecordFor(
 }
 
 /**
- * Penanda bulan LAIN yang masih menyisakan utang — sumber catatan "Sisa bulan
+ * Penanda bulan LAIN yang masih menyisakan utang - sumber catatan "Sisa bulan
  * lalu dibawa" di modal rekap. (`settlements` menyimpan record-nya sendiri, jadi
  * `carryOver` di sini selalu diturunkan dari record bulan sebelumnya.)
  */
@@ -2101,7 +2101,7 @@ export function carryOverEntryFor(
 /** baris ledger dari penanda settle (pembuka bulan + baris settle bulan ini).
  *
  *  Nama penerima dibaca dari roster SUNGGUHAN (`memberNames`), bukan dari
- *  konstanta demo — dulu baris ini menulis "transfer ke Jon" di akun nyata.
+ *  konstanta demo - dulu baris ini menulis "transfer ke Jon" di akun nyata.
  *  Kalau penerimanya adalah pemilik sesi, namanya tidak diulang: arah transfer
  *  sudah terbaca dari baris itu sendiri.
  */
@@ -2123,7 +2123,7 @@ export function settlementEntriesOf(snapshot: JointSnapshot, month: string): Joi
  * Baris biasa = `id`-nya. Baris SETTLE/PEMBUKA memakai kunci SEMANTIK (jenis +
  * bulan + kantong + penerima), karena baris turunan penanda bulan ber-id
  * `settle-<bulan>-<dari>-<ke>` sementara baris yang datang dari server ber-id
- * uuid — dua-duanya menceritakan transfer yang SAMA, jadi tidak boleh muncul dua
+ * uuid - dua-duanya menceritakan transfer yang SAMA, jadi tidak boleh muncul dua
  * kali di layar maupun di hitungan net.
  */
 export function jointRowKey(tx: JointTransaction): string {
@@ -2139,7 +2139,7 @@ export function jointRowKey(tx: JointTransaction): string {
 
 /**
  * Buku besar bersama yang DIPAJANG halaman: baris turunan penanda settle dulu,
- * lalu catatan — semuanya lewat `jointRowKey()` supaya tidak ada baris kembar.
+ * lalu catatan - semuanya lewat `jointRowKey()` supaya tidak ada baris kembar.
  * Halaman tidak pernah menyusun daftar ini sendiri, jadi angka timbangan &
  * timeline selalu dibaca dari daftar yang sama.
  */
@@ -2147,7 +2147,7 @@ export function jointLedgerFeed(snapshot: JointSnapshot, month: string): JointTr
   const out: JointTransaction[] = []
   const seen = new Set<string>()
   const identity = jointIdentityMap(snapshot)
-  /* baris yang dihapus user tidak pernah masuk feed — timbangan, statistik, dan
+  /* baris yang dihapus user tidak pernah masuk feed - timbangan, statistik, dan
      timeline membaca daftar yang SAMA, jadi satu penyaring cukup untuk
      ketiganya (paket 61.3). Sejak halaman punya navigator bulan, catatan juga
      disaring ke BULAN yang sedang dilihat: angka hero dan isi daftar harus
@@ -2176,18 +2176,18 @@ export function jointNotes(snapshot: JointSnapshot): JointTransaction[] {
 }
 
 /**
- * Boleh dihapus atau tidak (paket 61.3) — SATU tempat yang tahu aturannya.
+ * Boleh dihapus atau tidak (paket 61.3) - SATU tempat yang tahu aturannya.
  *
  * Dipakai UI untuk memutuskan tombol & kalimatnya, dan syaratnya identik dengan
  * yang diperiksa `deleteJointTransaction()`, jadi tombol tidak pernah menawarkan
  * sesuatu yang akan ditolak store. Tiga nilai, karena UI perlu membedakan
  * "kenapa tidak ada tombol":
  *
- *   · `allowed` — catatan di bulan yang belum disettle → tombol Hapus;
- *   · `locked`  — bulannya sudah disettle → tombolnya TIDAK dipajang, tapi
+ *   · `allowed` - catatan di bulan yang belum disettle → tombol Hapus;
+ *   · `locked`  - bulannya sudah disettle → tombolnya TIDAK dipajang, tapi
  *                 alasannya dituliskan (`JOINT_DELETE_COPY.lockedNote`), jadi
  *                 user tidak mengira fiturnya lupa dibuat;
- *   · `none`    — baris turunan (settle/pembuka) atau baris yang sudah terhapus.
+ *   · `none`    - baris turunan (settle/pembuka) atau baris yang sudah terhapus.
  */
 export type JointDeleteState = 'allowed' | 'locked' | 'none'
 
@@ -2335,7 +2335,7 @@ export function jointPartnerJoined(snapshot: JointSnapshot): boolean {
 
 /**
  * Kosongkan store ke kondisi seed (dipakai test supaya tiap kasus mulai bersih).
- * Tidak pernah dipanggil UI: di produksi "reset" tidak punya arti — yang ada cuma
+ * Tidak pernah dipanggil UI: di produksi "reset" tidak punya arti - yang ada cuma
  * `purgeJointStore()` saat user menghapus akunnya.
  */
 export function resetJointStore(): void {

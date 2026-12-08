@@ -10,7 +10,7 @@ import { encodeSessionCookieValue, type SupabaseSession } from './supabase/sessi
 /* ── FOTO PROFIL: UKURAN & KESELAMATAN COOKIE ────────────────────────────────
    Dua batas yang tidak boleh dilanggar:
 
-     1. avatar ≤ 20 KB (hasil kompres klien) — kalau lebih, database penuh
+     1. avatar ≤ 20 KB (hasil kompres klien) - kalau lebih, database penuh
         gambar besar dan setiap render memuatnya;
      2. avatar TIDAK PERNAH masuk cookie sesi. Cookie yang membengkak membuat
         request ditolak `431 Request Header Fields Too Large`, dan gejalanya

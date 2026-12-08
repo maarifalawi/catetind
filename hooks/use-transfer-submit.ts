@@ -7,16 +7,16 @@ import { TRANSFER_SHEET_COPY } from '@/lib/data/add-wallet'
 import { getMoneySnapshot, postTransfer, walletAccountOf, walletNameOfId } from '@/lib/money/store'
 import { notifyTransfer } from '@/lib/money/notification-events'
 
-/* ── useTransferSubmit — SATU pintu tulis pindah dana (paket 55) ──────────────
+/* ── useTransferSubmit - SATU pintu tulis pindah dana (paket 55) ──────────────
    Semua pintu masuk “Pindah Dana” (popover kartu dompet, tombol di halaman
    dompet detail, entri menu “Lainnya”, sidebar desktop) menutup dengan fungsi
    ini. Alasannya sama dengan `useTransactionSubmit` (paket 33): kalau tiap pintu
    memanggil `postTransfer()` sendiri-sendiri, cepat atau lambat ada satu pintu
-   yang lupa mengurus penolakan atau lupa menyensor nominal di toast — dan user
+   yang lupa mengurus penolakan atau lupa menyensor nominal di toast - dan user
    membaca dua cerita berbeda untuk satu aksi yang sama.
 
    Tiga janji yang dipegang fungsi ini:
-     1. MENULIS lewat `postTransfer()` — satu baris ledger dua sisi. Tidak ada
+     1. MENULIS lewat `postTransfer()` - satu baris ledger dua sisi. Tidak ada
         jalur kedua yang bisa menulis baris `transfer` satu sisi.
      2. PENOLAKAN DIKATAKAN. `postTransfer` mengembalikan `null` kalau nominal
         tidak sah, dompetnya tidak ada, dompet asal = tujuan, atau saldo asal
@@ -24,7 +24,7 @@ import { notifyTransfer } from '@/lib/money/notification-events'
         berubah dari halaman lain setelah sheet dibuka), jadi kalimatnya memakai
         copy “sisa saldo” yang sama dengan sheet.
      3. TOAST MENYEBUT DUA DOMPET, nominalnya ikut tombol mata privasi global
-        (§5.7). Status sensornya dioper pemanggil — `hooks/` tidak mengimpor
+        (§5.7). Status sensornya dioper pemanggil - `hooks/` tidak mengimpor
         provider dari `components/`.
 
    @returns true kalau barisnya benar-benar tertulis (sheet boleh ditutup).
@@ -53,7 +53,7 @@ export function useTransferSubmit(masked = false) {
           walletNameOfId(before, toWalletId),
         ),
       })
-      /* LONCENG: pindah dana adalah aktivitas akun — satu item per transfer */
+      /* LONCENG: pindah dana adalah aktivitas akun - satu item per transfer */
       notifyTransfer(walletNameOfId(before, fromWalletId), walletNameOfId(before, toWalletId))
       return true
     },

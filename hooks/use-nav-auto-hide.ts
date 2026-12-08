@@ -12,21 +12,21 @@ import { useEffect, useState } from 'react'
    Alasannya bukan estetika: di layar HP, nav bulat setinggi 64px di atas
    konten adalah 64px data yang hilang dari pandangan. Saat user sedang membaca
    ke BAWAH ia sudah tahu di mana ia berada, jadi nav boleh menyingkir; begitu
-   jarinya berbalik ke ATAS, niatnya adalah berpindah tempat — dan di situ nav
+   jarinya berbalik ke ATAS, niatnya adalah berpindah tempat - dan di situ nav
    harus ada SEBELUM jarinya berhenti, bukan sesudah.
 
    Keputusan "tampil atau sembunyi" sengaja dipisah jadi fungsi MURNI
-   (`nextNavAutoHide`) supaya bisa diuji tanpa DOM — pola yang sama dengan
+   (`nextNavAutoHide`) supaya bisa diuji tanpa DOM - pola yang sama dengan
    `computeSheetViewport` di hooks/use-sheet-viewport-cage.ts: aturannya hanya
    ada SATU tempat, dan test menguji aturan itu apa adanya, bukan salinannya.
 
-   CATATAN — kenapa TIDAK membaca nilai absolut gulir?
+   CATATAN - kenapa TIDAK membaca nilai absolut gulir?
    Ambang `NAV_ALWAYS_VISIBLE_UNTIL` sengaja ada di sini walau sudah ada
    `hidden=false` dari arah gulir, karena dua hal di mobile:
      1. iOS Safari menggeser address bar saat menggulir dan itu memicu event
         `scroll` palsu; di area puncak, gulir palsu itu tidak boleh membuat nav
         ikut menyembunyikan diri.
-     2. Rubber-band / overscroll di puncak menghasilkan `scrollY` negatif —
+     2. Rubber-band / overscroll di puncak menghasilkan `scrollY` negatif -
         `scrollY <= ambang` menanganinya tanpa cabang khusus.
 */
 
@@ -35,12 +35,12 @@ import { useEffect, useState } from 'react'
  *  berkedip naik-turun di setiap frame. */
 export const NAV_AUTO_HIDE_THRESHOLD = 6
 
-/** Di bawah ketinggian ini (px) nav SELALU tampil — termasuk saat user menggulir
+/** Di bawah ketinggian ini (px) nav SELALU tampil - termasuk saat user menggulir
  *  ke bawah, supaya puncak halaman tidak pernah "kehilangan" navigasinya. */
 export const NAV_ALWAYS_VISIBLE_UNTIL = 72
 
 export type NavAutoHideInput = {
-  /** kondisi nav sekarang (hasil keputusan sebelumnya) — dipakai saat
+  /** kondisi nav sekarang (hasil keputusan sebelumnya) - dipakai saat
    *  perpindahan gulir masih di bawah ambang, jadi keputusan terakhir
    *  dipertahankan apa adanya. */
   hidden: boolean
@@ -88,7 +88,7 @@ export function nextNavAutoHide({
  *
  * Pengukuran sengaja dibungkus `requestAnimationFrame`: event `scroll` bisa
  * menyala puluhan kali per frame (apalagi saat mengikuti inersia Lenis), padahal
- * yang dibutuhkan hanya satu pembacaan `window.scrollY` per frame — dan
+ * yang dibutuhkan hanya satu pembacaan `window.scrollY` per frame - dan
  * pembacaan itulah yang memaksa style/layout recalc.
  */
 export function useNavAutoHide(resetKey: string, enabled = true): boolean {

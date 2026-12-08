@@ -4,7 +4,7 @@
 -- Aturan: SETIAP tabel di `public` punya RLS AKTIF dan policy
 -- `user_id = auth.uid()` (dengan `with check` untuk tulis). Tabel dompet bersama
 -- bukan pengecualian: izinnya lewat KEANGGOTAAN (`joint_members`), bukan lewat
--- `user_id`, karena di dompet bersama `user_id` = siapa yang mengetik catatan —
+-- `user_id`, karena di dompet bersama `user_id` = siapa yang mengetik catatan -
 -- bukan siapa yang boleh melihatnya.
 --
 -- Sengaja tidak ada policy untuk role `anon`: tanpa policy, `anon` membaca 0 baris
@@ -14,7 +14,7 @@
 
 -- ── 1. Tabel ber-`user_id` (13 tabel) ──────────────────────────────────────
 -- Policy ditulis lewat loop yang MENGHASILKAN EMPAT policy per tabel
--- (select/insert/update/delete) supaya tidak ada tabel yang "lupa satu operasi" —
+-- (select/insert/update/delete) supaya tidak ada tabel yang "lupa satu operasi" -
 -- kelas bug paling sering di RLS yang ditulis manual satu per satu.
 do $$
 declare
@@ -102,12 +102,12 @@ create policy joint_wallets_owner_delete on public.joint_wallets
 -- joint_members: yang terlihat hanya baris keanggotaan dompet tempat ia anggota
 -- (supaya daftar anggota satu dompet bisa tampil), dan hanya PEMILIK dompet yang
 -- boleh menambah/mengeluarkan anggota langsung. Anggota baru masuk lewat RPC
--- `catetind_accept_invite` (migrasi 04) — bukan lewat insert bebas dari klien.
+-- `catetind_accept_invite` (migrasi 04) - bukan lewat insert bebas dari klien.
 --
 -- ⚠️ JANGAN menulis subquery ke `joint_members` di policy tabel ini: Postgres
 -- mendeteksinya sebagai rekursi tak berujung (`42P17`) karena policy yang sama
 -- berlaku pada pembacaan di dalam subquery itu. Karena itu keanggotaan diperiksa
--- lewat fungsi `security definer` `catetind_is_joint_member()` — jalur yang sama
+-- lewat fungsi `security definer` `catetind_is_joint_member()` - jalur yang sama
 -- yang dipakai `joint_transactions`.
 drop policy if exists joint_members_member_select on public.joint_members;
 create policy joint_members_member_select on public.joint_members
@@ -166,7 +166,7 @@ create policy joint_transactions_author_delete on public.joint_transactions
   using (public.catetind_is_joint_member(joint_wallet_id) and user_id = auth.uid());
 
 -- invite_codes: yang bisa di-CRUD langsung cuma pembuatnya. Penerima undangan
--- TIDAK boleh membaca tabel ini (itu akan membocorkan kode aktif orang lain) —
+-- TIDAK boleh membaca tabel ini (itu akan membocorkan kode aktif orang lain) -
 -- ia memakai RPC `catetind_resolve_invite` / `catetind_accept_invite`.
 drop policy if exists invite_codes_creator_select on public.invite_codes;
 create policy invite_codes_creator_select on public.invite_codes
@@ -202,7 +202,7 @@ grant select on public.goal_savings to authenticated;
 grant select on public.joint_transactions_public to authenticated;
 
 -- `anon` (kunci publishable tanpa login) tidak diberi hak apa pun di atas view
--- agregate — supaya tidak ada jalan "hanya membaca" yang bocor tanpa sesi.
+-- agregate - supaya tidak ada jalan "hanya membaca" yang bocor tanpa sesi.
 revoke all on public.wallet_balances from anon;
 revoke all on public.wallet_cash_total from anon;
 revoke all on public.ledger_row_effects from anon;

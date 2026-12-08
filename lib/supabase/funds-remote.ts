@@ -22,7 +22,7 @@ import {
  * "tarik dana Rp 100.000", view itu justru menaikkan angka terkumpul, sehingga
  * reload menampilkan progres yang lebih besar daripada yang tersimpan di
  * layar. Arah penarikan kini ditandai di `client_tx_id` (`out:`), jadi di sini
- * angkanya bisa dijumlahkan bertanda — sumbernya tetap tabel server.
+ * angkanya bisa dijumlahkan bertanda - sumbernya tetap tabel server.
  */
 function netSavedById(rows: readonly GoalContributionDbRow[]): Map<string, number> {
   const map = new Map<string, number>()
@@ -63,7 +63,7 @@ export interface RemoteFunds {
 export async function readRemoteFunds(): Promise<RemoteFunds | null> {
   const viaBrowser = await readFundsViaBrowser()
   if (viaBrowser) return viaBrowser
-  /* jalur server (sesi cookie) — lihat `app/api/data` */
+  /* jalur server (sesi cookie) - lihat `app/api/data` */
   const goals = await dataApi<GoalDbRow>({
     table: 'goals',
     op: 'select',

@@ -1,4 +1,4 @@
-# Laporan Paket 99 — Gembok Navigasi, Hydration, dan Pemulihan Pembayaran
+# Laporan Paket 99 - Gembok Navigasi, Hydration, dan Pemulihan Pembayaran
 
 > **Tanggal:** 21 Okt 2026
 > **Pemicu:**
@@ -16,7 +16,7 @@
 
 | Lokasi | Keadaan lama |
 |---|---|
-| Sidebar desktop (terbuka) | `<Lock>` Lucide 12 px warna `forest/35` di ujung kanan — terbaca seperti hiasan, bukan status |
+| Sidebar desktop (terbuka) | `<Lock>` Lucide 12 px warna `forest/35` di ujung kanan - terbaca seperti hiasan, bukan status |
 | Sidebar desktop (ciut) | **Tidak ada penanda sama sekali**; user baru tahu setelah menekan menu |
 | Laci “Lainnya” mobile | **Tidak ada penanda sama sekali**; menu terkunci terlihat sama dengan yang terbuka |
 | Tombol “Lainnya” di bottom bar | Tidak ada isyarat bahwa di dalamnya ada menu terkunci |
@@ -24,7 +24,7 @@
 
 ### Komponen baru: `NavLockBadge`
 
-`components/catetind/nav-lock-badge.tsx` — satu komponen, dua bentuk:
+`components/catetind/nav-lock-badge.tsx` - satu komponen, dua bentuk:
 
 - **`pill`** (sidebar terbuka, laci mobile, menu Pengaturan):
   pil emas memakai gradasi token `daisy-light → daisy → daisy-light`, teks `daisy-deep`,
@@ -35,7 +35,7 @@
   lencana bulat 16 px di pojok ikon, gradasi emas yang sama, ring warna `cream`
   supaya tetap terbaca di atas latar apa pun.
 
-Warna memakai token tema (`daisy`, `daisy-light`, `daisy-deep`, `cream`) — tidak ada hex
+Warna memakai token tema (`daisy`, `daisy-light`, `daisy-deep`, `cream`) - tidak ada hex
 lepas, jadi ikut palet dan tidak “menabrak” warna alert (`plum`). Badge murni tampilan:
 ia tidak tahu paket user dan tidak membuka popup. Sumber kebenaran tetap
 `useSubscriptionGate().lockedPageCapability()`; klik menu terkunci sudah dicegat
@@ -45,7 +45,7 @@ ia tidak tahu paket user dan tidak membuka popup. Sumber kebenaran tetap
 
 | Berkas | Perubahan |
 |---|---|
-| `components/catetind/nav-lock-badge.tsx` | **baru** — `pill` & `dot`, aksesibel (`aria-hidden`; nama aksesibel ada di `aria-label` link) |
+| `components/catetind/nav-lock-badge.tsx` | **baru** - `pill` & `dot`, aksesibel (`aria-hidden`; nama aksesibel ada di `aria-label` link) |
 | `components/catetind/desktop-sidebar.tsx` | ikon dibungkus `relative`; `dot` saat ciut, `pill` saat terbuka; `title`/`aria-label` tetap menyebut paket pembuka |
 | `components/MobileBottomNav.tsx` | `NavLink` mendukung gembok (siap untuk tab berbayar di masa depan); laci “Lainnya” menampilkan `dot` + baris emas **“Buka di Waras”** menggantikan hint; tombol “Lainnya” diberi `dot` bila ada satu saja menu terkunci |
 | `components/catetind/settings-shell.tsx` | gembok inline diganti `pill` yang sama, jadi bahasa visualnya konsisten |
@@ -59,7 +59,7 @@ Berdasarkan `PAGE_ACCESS` + `PLAN_CAPABILITIES` (satu sumber, tidak ada daftar k
 - Halaman lain (Dashboard, Wallet, Riwayat, Budget, Tagihan, Kalender, Kekayaan, Referral,
   Bantuan, Install, Pengaturan) tetap tanpa gembok untuk Catet Aja.
 - Fitur AI di dalam halaman (AI Coach, scan struk, voice, auto-kategorisasi) tetap memakai
-  mekanisme `LockedFeatureNote` yang sudah ada — tidak diubah.
+  mekanisme `LockedFeatureNote` yang sudah ada - tidak diubah.
 
 ---
 
@@ -112,7 +112,7 @@ supaya tidak ada yang menghapusnya saat melihat diff di DevTools.
 | `components/catetind/verify-email-screen.tsx` | dua pemakaian (verifikasi tautan & kode OTP) jadi toast tanpa deskripsi |
 
 Tidak ada sisa referensi ke `signInToastDescription` di seluruh repo (dicek dengan grep).
-Toast tetap muncul: **“Kamu sudah masuk 🌿”** — tanpa paragraf teknis soal RLS/token.
+Toast tetap muncul: **“Kamu sudah masuk 🌿”** - tanpa paragraf teknis soal RLS/token.
 
 ---
 
@@ -122,17 +122,17 @@ Toast tetap muncul: **“Kamu sudah masuk 🌿”** — tanpa paragraf teknis so
 
 Order yang dilaporkan: `subscribe-1a4eefd2…`, GoPay, **Settlement Rp1**, 21 Okt 2026 14:12.
 
-Pembacaan langsung ke database (hanya kolom status — tanpa email/nama):
+Pembacaan langsung ke database (hanya kolom status - tanpa email/nama):
 
 | Order | Status DB | Nominal | Paket | Dibayar |
 |---|---|---|---|---|
-| `subscribe-1a4eefd2-1792566635609` | `pending` | 1 | `catet-aja` / lifetime | — |
+| `subscribe-1a4eefd2-1792566635609` | `pending` | 1 | `catet-aja` / lifetime | - |
 | `subscribe-1a4eefd2-1792566750727` | `settlement` | 1 | `catet-aja` / lifetime | `2026-10-21T07:31:04Z` |
 
 `user_subscriptions` untuk pemilik order itu: `tier_name = catet-aja`,
 `is_active = true`, `is_lifetime = true`, `expires_at = NULL`.
 
-**Kesimpulan:** uangnya benar, dan pencatatan akhirnya berhasil — tetapi **±19 menit
+**Kesimpulan:** uangnya benar, dan pencatatan akhirnya berhasil - tetapi **±19 menit
 setelah** tagihan dibuat (07:12 → 07:31 UTC). Selama jeda itu:
 
 1. Webhook Midtrans belum masuk (di localhost memang tidak mungkin: Midtrans tidak bisa
@@ -140,7 +140,7 @@ setelah** tagihan dibuat (07:12 → 07:31 UTC). Selama jeda itu:
 2. `purchases.status` masih `pending`, `user_subscriptions` belum ada.
 3. Middleware membaca paket → tidak aktif → melempar user ke `/checkout`.
 4. `/checkout/selesai` hanya membaca **database yang sama**. Tombol “Cek lagi” mengulang
-   request yang sama, jadi hasilnya selalu “Pembayaran belum tercatat” — terasa mati.
+   request yang sama, jadi hasilnya selalu “Pembayaran belum tercatat” - terasa mati.
 5. Polling otomatis berhenti setelah 10 percobaan (±30 detik). Setelah itu halaman diam.
 
 Jadi masalahnya bukan pembayaran yang gagal, melainkan **aktivasi yang hanya bergantung
@@ -155,8 +155,8 @@ Berkas baru `lib/subscription/reconcile.ts`:
 - Untuk setiap order `pending`, server memanggil `GET /v2/{order_id}/status` Midtrans.
 - Kalau provider menyatakan **settled**:
   - nominal `expected_amount` dibandingkan dengan `gross_amount` (`isAmountMismatch`,
-    aturan yang sama dengan webhook) — nominal beda **tidak pernah** dipenuhi;
-  - pemenuhan memanggil RPC **`catetind_fulfill_purchase`** dengan kunci peran server —
+    aturan yang sama dengan webhook) - nominal beda **tidak pernah** dipenuhi;
+  - pemenuhan memanggil RPC **`catetind_fulfill_purchase`** dengan kunci peran server -
     RPC yang sama, idempoten, yang dipakai webhook. Tidak ada jalur aktivasi kedua.
 - Kalau provider menyatakan **expire/deny/cancel**, status terminal itu dicatat lewat RPC
   (cabang non-settlement) supaya baris mati tidak diperiksa berulang selamanya.
@@ -193,7 +193,7 @@ login → /app → middleware tidak lihat paket → /checkout?lanjut=/app
   - **mereset** hitungan percobaan, jadi polling otomatis hidup lagi;
   - kalau masih belum ada, menampilkan catatan emas: *“Midtrans belum melaporkan
     pembayaran untuk order ini. Kalau kamu baru saja membayar, tunggu sebentar lalu tekan
-    Cek lagi — tidak perlu membayar ulang.”*
+    Cek lagi - tidak perlu membayar ulang.”*
 - Saat aktif: kartu menampilkan **“Aksesmu aktif 🎉”**, lalu otomatis membuka `/app`
   setelah 1,8 detik (CTA tetap tersedia).
 - Tautan CTA sekarang langsung `/app` (bukan `/login?next=/app`). Ini memperbaiki bug
@@ -247,7 +247,7 @@ login → /app → middleware tidak lihat paket → /checkout?lanjut=/app
 |---|---|
 | `npx tsc --noEmit` | **0 error** |
 | `npx vitest run` | **105 file / 1.488 test lulus** (sebelumnya 103 / 1.469; +2 file, +19 test) |
-| `npx next build` | **sukses** — semua route ter-compile, termasuk `/api/payment/reconcile` |
+| `npx next build` | **sukses** - semua route ter-compile, termasuk `/api/payment/reconcile` |
 | Smoke test produksi (`next start -p 3100`) | `/checkout` **200**, `/checkout/selesai?order_id=…` **200**, `/login` **200**, tanpa error server |
 | CSS build | kelas `daisy-light`/`daisy-deep` ikut ter-generate (dicek di `.next/static/**/*.css`) |
 | Grep | tidak ada sisa `signInToastDescription` / teks “Sesi ini milik Supabase Auth” |
@@ -294,7 +294,7 @@ Test baru yang paling penting:
 
 1. **Webhook di localhost tidak akan pernah masuk.** Rekonsiliasi adalah jalur resmi
    penggantinya untuk pengembangan; di produksi webhook tetap jalur utama dan rekonsiliasi
-   adalah jaring pengaman. Pastikan `SUPABASE_SERVICE_ROLE_KEY` terisi di server — tanpa itu,
+   adalah jaring pengaman. Pastikan `SUPABASE_SERVICE_ROLE_KEY` terisi di server - tanpa itu,
    rekonsiliasi dan webhook sama-sama tidak bisa menulis akses (dilaporkan jujur).
 2. **Order lama yang masih `pending`** (mis. `…1792566635609`) akan dicoba sekali lagi ke
    Midtrans saat rekonsiliasi berjalan. Kalau provider menyatakan kedaluwarsa, statusnya
@@ -310,6 +310,6 @@ Test baru yang paling penting:
    Kalau suatu saat muncul peringatan hydration pada elemen LAIN, itu tetap bug aplikasi dan
    harus diperbaiki seperti biasa.
 6. **Bahasa gembok** mengikuti `PAGE_ACCESS`: menambah halaman berbayar baru cukup
-   menambahkan satu baris aturan di sana — sidebar, laci mobile, dan menu Pengaturan otomatis
+   menambahkan satu baris aturan di sana - sidebar, laci mobile, dan menu Pengaturan otomatis
    ikut menampilkan gembok, tanpa menyalin daftar.
 

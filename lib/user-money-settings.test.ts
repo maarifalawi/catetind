@@ -18,14 +18,14 @@ import { ONBOARDING_STORE_KEY } from './onboarding'
 
      • pemasukan yang diisi user saat onboarding BENAR-BENAR jadi sumber awal
        (sebelum paket ini nilainya nol pemakai);
-     • nilai yang rusak / milik aplikasi lain diperlakukan sebagai "belum ada" —
+     • nilai yang rusak / milik aplikasi lain diperlakukan sebagai "belum ada" -
        jangan pernah menebak angka uang dari file yang tidak dikenal;
      • storage yang diblokir (mode privat / SSR / test) tidak pernah melempar;
      • "Hapus Akun" benar-benar membuang konfigurasi ini & menandainya `purged`,
        sehingga nilai lama TIDAK lahir kembali dari hasil onboarding.
 
    Catatan lingkungan: vitest repo ini berjalan di node (tanpa `window`), jadi
-   tiap kasus menyalakan localStorage tiruan — pola yang sama dengan
+   tiap kasus menyalakan localStorage tiruan - pola yang sama dengan
    `lib/ai-prefs.test.ts`. */
 
 interface FakeStore {
@@ -49,7 +49,7 @@ function withFakeStorage(seed: Record<string, string>, run: (store: FakeStore) =
      reset ikut MENGHAPUS nilai yang baru saja disemai test ini. */
   resetUserMoneySettings()
   /* `readOnboardingResult()` (lib/onboarding.ts) membaca `localStorage` LANGSUNG
-     — bukan lewat `window` — jadi keduanya perlu disiapkan agar sumber awal dari
+     - bukan lewat `window` - jadi keduanya perlu disiapkan agar sumber awal dari
      onboarding benar-benar teruji. */
   globals.window = { localStorage: store }
   globals.localStorage = store
@@ -224,7 +224,7 @@ describe('purge (Hapus Akun)', () => {
 
       expect(readUserMoneySettings().monthlyIncome).toBe(0)
       expect(hasConfiguredIncome(readUserMoneySettings())).toBe(false)
-      /* penandanya tertulis — bukti, bukan klaim */
+      /* penandanya tertulis - bukti, bukan klaim */
       expect(storedSettings(store)?.purged).toBe(true)
 
       /* MUAT ULANG HALAMAN: modul dibaca dari nol, storage dibiarkan apa adanya.

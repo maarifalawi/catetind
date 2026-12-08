@@ -25,7 +25,7 @@ import {
       gulir, horizontal dikompensasi margin negatif jadi posisi opsi tidak
       bergeser satu piksel pun) + `pt-1` pada badan gulir sheet. Berlaku untuk
       dua-opsi maupun satu-opsi, di 375px maupun desktop.
-   2. STATUS TERPILIH TERLALU KERAS. Dulu opsi aktif `ring-2 ring-forest` — garis
+   2. STATUS TERPILIH TERLALU KERAS. Dulu opsi aktif `ring-2 ring-forest` - garis
       2px hijau tua mengelilingi kotak, bertabrakan dengan nada lembut sheet ini.
       Sekarang memakai bahasa "terpilih" bersama `PICKER_OPTION_ACTIVE`
       (`bg-mint/30` + `ring-1 ring-leaf/45` + bayangan halus) yang tinggal di
@@ -52,7 +52,7 @@ export interface WalletPickerOption {
   /**
    * Baris kecil PENGGANTI "Saldo …" (paket 81).
    *
-   * Dipakai untuk dompet yang TIDAK ada di ledger hidup — nama dompet data lama
+   * Dipakai untuk dompet yang TIDAK ada di ledger hidup - nama dompet data lama
    * yang dibuka di sheet Edit, atau dompet yang baru dihapus user. Menuliskan
    * "Saldo Rp 0" untuk keadaan itu adalah angka yang tidak diketahui, jadi
    * pemilihnya mengatakan keadaan yang benar-benar bisa dipastikan
@@ -65,11 +65,11 @@ const TRIGGER_CLASS =
   'flex w-full items-center justify-between gap-2 rounded-xl bg-soil/[0.09] px-3 py-2.5 text-left text-[13.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all hover:bg-soil/[0.12] focus-visible:bg-cream focus-visible:ring-forest/15'
 
 /**
- * TRIGGER RAPAT — pasangan `TRIGGER_COMPACT_CLASS` di `category-picker.tsx`.
+ * TRIGGER RAPAT - pasangan `TRIGGER_COMPACT_CLASS` di `category-picker.tsx`.
  *
  * Dipakai saat keyboard virtual terbuka: pemilih dompet berbagi satu baris
  * dengan pemilih kategori, jadi tingginya ditekan dan SALDO tidak ikut tampil
- * (setengah layar tidak cukup untuk "BCA · ••4567 (1) Rp 1.865.905" — yang
+ * (setengah layar tidak cukup untuk "BCA · ••4567 (1) Rp 1.865.905" - yang
  * terpotong justru nama dompetnya). Saldo tetap terbaca lengkap di dalam sheet
  * pemilihnya, dan syarat "dompet yang terlihat = dompet yang saldonya bergerak"
  * tidak berubah karena daftar opsinya tetap sama.
@@ -123,7 +123,7 @@ export function WalletPicker({
    * punya dompet. Nama apa adanya lebih jujur.
    */
   const unresolved = selected ? '' : value.trim()
-  /* tombol pemicu — dikirim ke `PickerSheet` supaya host overlay dicari dari
+  /* tombol pemicu - dikirim ke `PickerSheet` supaya host overlay dicari dari
      ancestor TOMBOL INI (`closest`), bukan dari dialog pertama di dokumen
      (lihat catatan "PAKET 70" di picker-sheet.tsx). */
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -191,7 +191,7 @@ export function WalletPicker({
             </p>
           </div>
         ) : (
-          /* gutter daftar opsi (paket 78): `-mx-1 px-1 pt-1` — ruang 4px untuk
+          /* gutter daftar opsi (paket 78): `-mx-1 px-1 pt-1` - ruang 4px untuk
              stroke opsi pertama tanpa menggeser satu pun elemen */
           <ul className={cn('flex flex-col gap-1.5', PICKER_LIST_GUTTER)}>
             {options.map((option) => {
@@ -208,7 +208,7 @@ export function WalletPicker({
                     aria-pressed={active}
                     className={cn(
                       'flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-[background,box-shadow] duration-200',
-                      /* IDLE & ACTIVE masing-masing membawa `ring-1`-nya sendiri —
+                      /* IDLE & ACTIVE masing-masing membawa `ring-1`-nya sendiri -
                          jangan digabung, kelas yang bertabrakan diselesaikan
                          urutan CSS Tailwind (lihat catatan di picker-sheet.tsx) */
                       active ? PICKER_OPTION_ACTIVE : PICKER_OPTION_IDLE,

@@ -1,14 +1,14 @@
 /* ── AJAKAN UPGRADE + AKSES PAKET ────────────────────────────────────────────
-   Satu periode yang dijual: `lifetime` — sekali bayar, akses selamanya. Nilai
+   Satu periode yang dijual: `lifetime` - sekali bayar, akses selamanya. Nilai
    `monthly` hanya tersisa pada pembelian LAMA (warisan), bukan produk aktif.
 
    File ini mengurus tiga keadaan yang diturunkan dari `priceFor()`:
-     · AJAKAN UPGRADE — user sudah punya paket dan ingin tier lebih tinggi;
+     · AJAKAN UPGRADE - user sudah punya paket dan ingin tier lebih tinggi;
        nominal selalu dari `priceFor()` (selisih lifetime, atau harga penuh
        lifetime bila asalnya paket 30 hari lama).
-     · EXPIRED — paket 30 hari lama lewat tanggal; banner ramah, CTA lanjut
+     · EXPIRED - paket 30 hari lama lewat tanggal; banner ramah, CTA lanjut
        ke lifetime (bukan perpanjang bulanan yang sudah tidak dijual).
-     · KUNCI PENUH — belum punya paket; baca & jelajah tetap jalan, catat ditahan.
+     · KUNCI PENUH - belum punya paket; baca & jelajah tetap jalan, catat ditahan.
 
    Jangan mengarang nominal atau status: semua dibaca dari `pricing.ts` dan
    `SubscriptionGateProvider`. */
@@ -41,7 +41,7 @@ export function upgradeTargets(ownedPlanId: PlanId | null | undefined): PlanDefi
   return PLANS.filter((plan) => plan.rank > currentRank)
 }
 
-/** selisih lifetime untuk naik ke `target` — dari `priceFor()`, bukan angka tulis tangan */
+/** selisih lifetime untuk naik ke `target` - dari `priceFor()`, bukan angka tulis tangan */
 export function upgradeAmount(
   target: PlanDefinition,
   ownedPlanId: PlanId | null | undefined,
@@ -64,7 +64,7 @@ export interface CapabilityUpgradeOffer {
  * Satu tempat yang menerjemahkan "kemampuan terkunci" menjadi ajakan upgrade:
  * paket pembukanya, selisihnya, dan tautannya. Dipakai semua UI terkunci (AI
  * Coach, scan struk, rekap AI, Joint Wallet) supaya nominal di CTA-nya mustahil
- * berbeda antara satu layar dan layar lain — dan mustahil berbeda dari yang
+ * berbeda antara satu layar dan layar lain - dan mustahil berbeda dari yang
  * ditagih server, karena keduanya memanggil `priceFor()`.
  */
 export function capabilityUpgradeOffer(
@@ -83,7 +83,7 @@ export function capabilityUpgradeOffer(
 /* ── HIGHLIGHT FITUR YANG BARU TERBUKA ──────────────────────────────────────
    Satu turunan untuk banner, kartu sidebar, dan modal upgrade: daftar
    kemampuan yang DIMILIKI paket target tapi BELUM dimiliki paket sekarang.
-   Labelnya dari `CAPABILITY_LABEL` — bukan copy kedua yang bisa melenceng dari
+   Labelnya dari `CAPABILITY_LABEL` - bukan copy kedua yang bisa melenceng dari
    matriks `PLAN_CAPABILITIES`. */
 export function upgradeHighlights(
   ownedPlanId: PlanId | null | undefined,
@@ -115,14 +115,14 @@ export const FEATURE_LOCK_COPY = {
 } as const
 
 /* ── COPY PUZZLE "MENUNGGU PAKET" (inventaris state VI · PRD 4542) ───────────
-   Papan puzzle menunggu — bukan rusak, bukan gagal, dan TIDAK memakai angka. PRD
+   Papan puzzle menunggu - bukan rusak, bukan gagal, dan TIDAK memakai angka. PRD
    1989–1994 melarang menampilkan angka yang terasa seperti hukuman; saat
    menunggu, indikator kepingan disembunyikan. */
 
 export const PLANT_SLEEP_COPY = {
   badge: 'Belum aktif',
   caption:
-    'Puzzle-mu nunggu paket aktif dulu — kepingannya belum bisa dipasang sebelum kamu mulai catat 🌙',
+    'Puzzle-mu nunggu paket aktif dulu - kepingannya belum bisa dipasang sebelum kamu mulai catat 🌙',
   aria: 'Papan puzzle (menunggu paket aktif)',
   /** pengganti baris "Tap untuk lihat detail" saat menunggu */
   detailHint: 'Pilih paket buat mulai nyusun puzzle-nya 🧩',
@@ -134,7 +134,7 @@ export interface UpgradeBannerCopy {
   title: string
   /** baris kedua (muted) di bawah judul. Kosong = banner cukup judul + tombol. */
   body?: string
-  /** label tombol — SATU kata, satu aksi */
+  /** label tombol - SATU kata, satu aksi */
   cta: string
 }
 
@@ -149,7 +149,7 @@ function fill(template: string, values: Record<string, string>): string {
 export const UPGRADE_BANNER_COPY = {
   /**
    * Belum pernah beli. Banner ini muncul di dalam app saja (halaman publik
-   * sudah menyembunyikannya), dan CTA-nya membawa user ke halaman paket —
+   * sudah menyembunyikannya), dan CTA-nya membawa user ke halaman paket -
    * bukan memaksa apa pun: membaca & menjelajah tetap jalan.
    */
   noPurchase: {
@@ -173,7 +173,7 @@ export const UPGRADE_BANNER_COPY = {
   },
   /**
    * Paket 30 hari LAMA sudah berakhir: ramah, bukan menuduh, dan menawarkan
-   * jalan ke akses selamanya — perpanjangan bulanan sudah tidak dijual.
+   * jalan ke akses selamanya - perpanjangan bulanan sudah tidak dijual.
    */
   expired: {
     title: 'Paket {plan} sudah berakhir, lanjut ke Lifetime',
@@ -211,12 +211,12 @@ export function upgradeBannerCopy(
   const target = nextTier(plan.id)
   if (!target) return null
 
-  /* Nominal SELALU dari `priceFor()` — angka yang sama dengan yang ditagih
+  /* Nominal SELALU dari `priceFor()` - angka yang sama dengan yang ditagih
      server, bukan selisih tulis tangan. */
   const amount = priceFor(target, { period: 'lifetime', ownedPlanId: plan.id, ownedIsLifetime })
   /* satu kemampuan yang baru terbuka; `null` = tidak ada yang bisa disebut */
   const highlight = upgradeHighlights(plan.id, target, 1)[0] ?? null
-  /* nominal 0 tidak pernah ditulis "cukup tambah Rp 0" — baris nominalnya
+  /* nominal 0 tidak pernah ditulis "cukup tambah Rp 0" - baris nominalnya
      dibuang, bukan dipaksa tampil. */
   const price =
     amount > 0

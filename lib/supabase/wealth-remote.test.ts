@@ -6,7 +6,7 @@ import { formatPriceStamp } from '@/lib/data/wealth'
    Keluhan pemilik produk: "baru aja gua update, tapi terakhir di perbaruinya itu
    ngga real time". Akarnya bukan tampilan: `asset_transactions.date` bertipe
    `date` (hanya TANGGAL), dan nilai itu yang dulu dikirim sebagai `lastUpdate`.
-   Tengah malam UTC pada zona `Asia/Jakarta` = 07:00 — jadi stempelnya selalu
+   Tengah malam UTC pada zona `Asia/Jakarta` = 07:00 - jadi stempelnya selalu
    07:00, berapa pun jam user menekan "Update Harga".
 
    Sekarang stempelnya memakai `created_at` (timestamptz). Tes ini mengunci
@@ -38,7 +38,7 @@ describe('priceStampOf', () => {
   })
 
   it('jam update benar-benar terbaca di zona Asia/Jakarta (bukan 07:00)', () => {
-    /* 08:34 UTC = 15:34 WIB — jam yang user lihat di HP-nya */
+    /* 08:34 UTC = 15:34 WIB - jam yang user lihat di HP-nya */
     expect(formatPriceStamp(priceStampOf(row({ created_at: '2026-12-06T08:34:00Z' })))).toBe(
       '6 Des 2026, 15:34',
     )

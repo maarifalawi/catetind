@@ -1,4 +1,4 @@
-# Laporan paket 100 — Join Wallet akhirnya menulis data
+# Laporan paket 100 - Join Wallet akhirnya menulis data
 
 **Halaman:** `/join/[code]` (inventaris #7, KEY FLOW #2) · **Migrasi:** `supabase/migrations/20261030120000_catetind_join_claim.sql`
 
@@ -24,7 +24,7 @@
 | `components/catetind/joint-invite-flow.tsx` | Modal kode undangan menyinkronkan kode ke server: `ensureJointPocketRemote()` lalu `createInviteRemote()`, plus catatan jujur apakah kode bisa dipakai dari perangkat lain |
 | `lib/supabase/invite-remote.ts` | `AcceptInviteResult.outcome`, `readJoinStateRemote()` (dua boolean, tanpa membakar kode) |
 | `lib/supabase/invite-server.ts` (baru) | RPC status undangan dari server memakai kunci anon (halaman publik, `security definer`, tanpa data dompet) |
-| `lib/supabase/joint-remote.ts` | `ensureJointPocketRemote()` — RPC idempoten "satu pemilik = satu kantong" + baris keanggotaan owner |
+| `lib/supabase/joint-remote.ts` | `ensureJointPocketRemote()` - RPC idempoten "satu pemilik = satu kantong" + baris keanggotaan owner |
 | Migrasi `20261030120000_catetind_join_claim.sql` | `catetind_ensure_joint_pocket`, `catetind_join_state`, `catetind_accept_invite` v2 (idempoten: `creator`/`member` tidak membakar kode) |
 
 ## 3. Alur baru
@@ -49,5 +49,5 @@ Test baru di `lib/data/joint-invite.test.ts`: tautan auto-join (`buildJoinClaimH
 
 ## 5. Catatan penerapan
 
-- Jalankan `pnpm supabase:migrate` supaya tiga RPC baru ada. Tanpa migrasi, halaman tetap jalan dengan jalur lokal (status dari `localStorage`) — tidak ada layar kosong, tetapi gabung lintas perangkat baru aktif setelah RPC terpasang.
+- Jalankan `pnpm supabase:migrate` supaya tiga RPC baru ada. Tanpa migrasi, halaman tetap jalan dengan jalur lokal (status dari `localStorage`) - tidak ada layar kosong, tetapi gabung lintas perangkat baru aktif setelah RPC terpasang.
 - Kode undangan lama yang dibuat sebelum paket ini hanya hidup di perangkat pembuatnya; minta pengundang menekan "Buat kode baru" sekali agar tersinkron ke server.

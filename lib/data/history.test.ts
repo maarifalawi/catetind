@@ -25,7 +25,7 @@ import type { TransactionType } from '../types'
 /* ── Test ATURAN KATEGORI JALUR MANUAL (paket 54 · uji pemakaian 28 Sep 2026) ──
    Yang dikunci di sini adalah keluhan pemilik produk:
 
-     "Kategori di form tambah transaksi jangan otomatis — diinput manual saja
+     "Kategori di form tambah transaksi jangan otomatis - diinput manual saja
       oleh user."
 
    Dulu engine mengirim `type.suggested` (Pengeluaran→Makanan, Pemasukan→Gaji
@@ -62,7 +62,7 @@ describe('kategori form TAMBAH = pilihan user (bukan tebakan)', () => {
   })
 
   it('tabungan & transfer memakai kategori TETAP yang memang bukan tebakan', () => {
-    /* nilainya boleh apa pun yang diketik user — tipe ini tidak menanyakannya,
+    /* nilainya boleh apa pun yang diketik user - tipe ini tidak menanyakannya,
        dan yang tersimpan tetap label aturannya (bukan kategori karangan) */
     expect(manualCategoryChoice({ editing: false, type: 'saving', picked: '' })).toEqual({
       category: 'Tabungan',
@@ -76,7 +76,7 @@ describe('kategori form TAMBAH = pilihan user (bukan tebakan)', () => {
     ).toBe('Transfer')
   })
 
-  it('keempat tipe selalu menghasilkan kategori kanon — atau ditahan', () => {
+  it('keempat tipe selalu menghasilkan kategori kanon - atau ditahan', () => {
     for (const type of ALL_TYPES) {
       const decided = manualCategoryChoice({ editing: false, type, picked: 'Makanan' })
       expect(decided.needsChoice).toBe(false)
@@ -85,7 +85,7 @@ describe('kategori form TAMBAH = pilihan user (bukan tebakan)', () => {
   })
 
   it('kategori di luar daftar kanon TIDAK BISA tersimpan dari jalur manual', () => {
-    /* kasus nyata: kategori 'Proyek' dari halaman Dompet Detail — sah sebagai
+    /* kasus nyata: kategori 'Proyek' dari halaman Dompet Detail - sah sebagai
        nilai lama, tapi tidak boleh jadi nilai baru dari form tambah (barisnya
        tidak akan terjaring filter kategori mana pun di Riwayat) */
     const decided = manualCategoryChoice({ editing: false, type: 'expense', picked: 'Proyek' })
@@ -126,7 +126,7 @@ describe('kategori tetap: tipe yang memang tidak bertanya ke user', () => {
     for (const type of ALL_TYPES) {
       const fixed = TRANSACTION_FIXED_CATEGORY[type]
       if (fixed) {
-        /* nilainya wajib kanon — komentar form menyebutnya apa adanya */
+        /* nilainya wajib kanon - komentar form menyebutnya apa adanya */
         expect(TRANSACTION_CATEGORY_OPTIONS).toContain(fixed.category)
         expect(fixed.reason.length).toBeGreaterThan(20)
       }
@@ -136,13 +136,13 @@ describe('kategori tetap: tipe yang memang tidak bertanya ke user', () => {
 
 /* ── Test KALIBRASI & INSIGHT DARI DATA NYATA (paket 59 · audit #7 & #9) ──────
    Yang dikunci di sini adalah keluhan audit 28 Sep 2026: kartu hero Riwayat
-   menampilkan `TOTAL_TRANSACTIONS = 24` dan `HEALTH_SCORE = 72` — dua angka yang
+   menampilkan `TOTAL_TRANSACTIONS = 24` dan `HEALTH_SCORE = 72` - dua angka yang
    tetap tampil walau user sudah menghapus seluruh catatannya. Sekarang:
 
      · jumlah transaksi = baris sesi + baris seed yang masih hidup;
      · skor HANYA ada kalau benar-benar bisa dihitung dari rasio pemasukan vs
        pengeluaran user (`null` = belum bisa dihitung, bukan 0 dan bukan 72);
-     · insight hanya muncul kalau angkanya lahir dari catatan — kalau tidak bisa
+     · insight hanya muncul kalau angkanya lahir dari catatan - kalau tidak bisa
        dihitung, kartunya tidak ada. */
 
 /** catatan uji: nominal positif + arah lewat `type` (bentuk `HistoryTransaction`) */
@@ -165,7 +165,7 @@ function tx(
   }
 }
 
-/** n catatan pengeluaran kecil di satu tanggal — untuk menguji ambang data */
+/** n catatan pengeluaran kecil di satu tanggal - untuk menguji ambang data */
 function expenses(count: number, date = '2026-09-20'): HistoryTransaction[] {
   return Array.from({ length: count }, (_, index) => tx('expense', 10_000 + index, date))
 }
@@ -183,7 +183,7 @@ describe('jumlah transaksi NYATA user (59.1)', () => {
 })
 
 describe('skor kewarasan: hanya saat datanya cukup & bisa dihitung', () => {
-  it('di bawah ambang PRD (30) skornya BELUM ada — bukan 0, bukan 72', () => {
+  it('di bawah ambang PRD (30) skornya BELUM ada - bukan 0, bukan 72', () => {
     const txs = [tx('income', 7_500_000, '2026-09-24', 'Gaji Utama'), ...expenses(20)]
     expect(txs.length).toBe(21)
     expect(financialHealthScore(txs)).toBeNull()
@@ -221,7 +221,7 @@ describe('skor kewarasan: hanya saat datanya cukup & bisa dihitung', () => {
   })
 })
 
-describe('keadaan kartu hero (59.1) — dipisah DATA, bukan konstanta', () => {
+describe('keadaan kartu hero (59.1) - dipisah DATA, bukan konstanta', () => {
   it('0 catatan = empty (halaman menampilkan empty state jujur)', () => {
     expect(healthCardState({ totalTransactions: 0, score: null })).toBe('empty')
   })
@@ -230,7 +230,7 @@ describe('keadaan kartu hero (59.1) — dipisah DATA, bukan konstanta', () => {
     expect(healthCardState({ totalTransactions: 24, score: null })).toBe('calibrating')
   })
 
-  it('30 catatan tanpa pemasukan = no-income — bukan skor 72', () => {
+  it('30 catatan tanpa pemasukan = no-income - bukan skor 72', () => {
     expect(healthCardState({ totalTransactions: 30, score: null })).toBe('no-income')
   })
 
@@ -312,7 +312,7 @@ describe('insight AI dari catatan user (59.1)', () => {
 /* ── DAFTAR CATATAN DIPOTONG 10 BARIS (permintaan pemilik produk) ─────────────
    Halaman Riwayat dulu langsung menampilkan SEMUA catatan sehingga kepanjangan.
    Yang dikunci di sini: potongan diambil dari URUTAN TAMPIL (hari terbaru lalu
-   jam terbaru), bukan urutan array mentah — kalau salah, "10 terbaru" bisa
+   jam terbaru), bukan urutan array mentah - kalau salah, "10 terbaru" bisa
    berisi baris lama dari hari lain. */
 describe('daftar Catatan: 10 terbaru dulu, sisanya lewat tombol', () => {
   const base = tx('expense', 10_000, '2026-09-20')
@@ -350,7 +350,7 @@ describe('daftar Catatan: 10 terbaru dulu, sisanya lewat tombol', () => {
    Yang dikunci di sini:
      1. filter berisi ID memilih dompet KEMBAR yang tepat (bukan semua BCA);
      2. filter berisi nama tetap mencocokkan baris lama/mock yang tidak punya
-        `walletId` — jadi perilaku lama tidak hilang. */
+        `walletId` - jadi perilaku lama tidak hilang. */
 describe('filter dompet memakai ID dompet (paket 102)', () => {
   const base: HistoryTransaction = {
     id: 1,
@@ -380,7 +380,7 @@ describe('filter dompet memakai ID dompet (paket 102)', () => {
     expect(filtered.map((row) => row.id)).toEqual([2])
   })
 
-  it('nama tetap mencocokkan semua baris BCA — termasuk baris tanpa walletId', () => {
+  it('nama tetap mencocokkan semua baris BCA - termasuk baris tanpa walletId', () => {
     const filtered = filterHistoryTransactions(
       rows,
       { ...INITIAL_FILTERS, wallet: 'bca' },

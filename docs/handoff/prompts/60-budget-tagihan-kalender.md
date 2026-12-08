@@ -1,4 +1,4 @@
-# 60 — Budget & Target Nabung, Tagihan Rutin, Kalender Cashflow
+# 60 - Budget & Target Nabung, Tagihan Rutin, Kalender Cashflow
 
 **Baca dulu:** `docs/handoff/AUDIT-UANG-2026-09.md` (AKAR B & D, §4 aturan hapus, §5) +
 `docs/handoff/CONTEXT-WAJIB.md` §2–§10.
@@ -35,12 +35,12 @@
 - `lib/money/funds-store.ts` punya `addFund()` (`:235`) & `contributeToFund()` (`:265`), **tidak
   punya** delete. Tambah `deleteFund()` mengikuti pola `deleteBill()` (`lib/money/bills-store.ts:290`)
   → tombstone + Undo + purge dari IndexedDB.
-- UI: tombol hapus di halaman detail `/budget/<id>` (`goal-detail-screen.tsx` — sekarang hanya
+- UI: tombol hapus di halaman detail `/budget/<id>` (`goal-detail-screen.tsx` - sekarang hanya
   Setor + riwayat) dan jalur dari kartu (`budget-zone-b.tsx` / `my-goals-card.tsx`).
 - **WAJIB diperhitungkan & diberitahukan**: `sinkingObligationOf()` (`lib/data/budget.ts:634-638`)
   dipotong dari kolam sebelum Jatah Harian dibagi (`:595, 606, 615`). Jadi menghapus celengan
   **MENAIKKAN Jatah Harian**. Dialog konfirmasi harus menyebut ini + nominal kewajiban yang dilepas.
-- Riwayat setoran (`contributionsOf()`) **JANGAN dibuang** — uangnya memang sudah keluar dari dompet.
+- Riwayat setoran (`contributionsOf()`) **JANGAN dibuang** - uangnya memang sudah keluar dari dompet.
 - AC: hapus celengan dengan kewajiban bulanan Rp X → Jatah Harian naik (sebut angka sebelum/sesudah)
   dan kartu Home (`my-goals-card`) ikut berubah.
 - Test: tambahan di `lib/money/funds-store.test.ts` (≥ 6 kasus).
@@ -65,7 +65,7 @@
   (offset 0..count-1)") supaya tidak ambigu apakah hari ini ikut dihitung.
 - Aksi bayar sekarang **HANYA** muncul setelah swipe kanan (`bill-card.tsx:140-153`,
   `pointerEvents: dx > 24`). Perbaikan untuk desktop & discoverability:
-  - tambah aksi "Tandai Lunas ✓" yang TERLIHAT di kartu (tombol/menu) — swipe tetap ada sebagai
+  - tambah aksi "Tandai Lunas ✓" yang TERLIHAT di kartu (tombol/menu) - swipe tetap ada sebagai
     jalur cepat, bukan satu-satunya jalur;
   - `bill-timeline.tsx` (sekarang murni display) boleh jadi pintu bayar juga;
   - `unmarkBillPaid()` (`bills-screen.tsx:239`) juga butuh pintu "Batal lunas" yang terlihat.

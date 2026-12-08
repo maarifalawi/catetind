@@ -22,7 +22,7 @@ import { useSubscriptionGate } from './subscription-gate-provider'
 import { pageLockText, pageUnlockPlan } from '@/lib/subscription/page-access'
 import { cn } from '@/lib/utils'
 
-/* ── Pengaturan (inventaris #15–#22) — MASTER-DETAIL DI DALAM APP SHELL ────────
+/* ── Pengaturan (inventaris #15–#22) - MASTER-DETAIL DI DALAM APP SHELL ────────
    ATURAN MUTLAK: sidebar global TIDAK PERNAH hilang. Karena itu seluruh halaman
    pengaturan hidup di dalam `ScreenShell` (sidebar desktop + offset kolom
    konten), bukan di halaman full-screen terpisah.
@@ -34,7 +34,7 @@ import { cn } from '@/lib/utils'
    Kenapa rute BERSARANG (`/settings`, `/settings/billing`, …) dan bukan state
    lokal + hash? Supaya URL tetap berubah & bisa di-deep-link/share, TAPI layout
    ini (`app/settings/layout.tsx`) tidak pernah unmount saat pindah section:
-   Next hanya menukar segmen halaman di kolom kanan. Efeknya persis seperti tab —
+   Next hanya menukar segmen halaman di kolom kanan. Efeknya persis seperti tab -
    tanpa reload, tanpa keluar dari aplikasi, dan sidebar tetap di tempatnya.
 
    Di mobile kolom kiri jadi halaman indeks: `/settings` menampilkan daftar menu
@@ -60,7 +60,7 @@ export type SettingsMenuItem = {
   tone?: 'danger'
 }
 
-/** Satu sumber daftar menu — urutan & copy sesuai inventaris #15–#22. */
+/** Satu sumber daftar menu - urutan & copy sesuai inventaris #15–#22. */
 export const SETTINGS_MENU: SettingsMenuItem[] = [
   {
     id: 'profile',
@@ -111,14 +111,14 @@ export const SETTINGS_MENU: SettingsMenuItem[] = [
     title: 'Export Data',
     desc: 'Unduh semua data kamu',
   },
-  /* H12-5 (audit UI/UX): entri Keluar DIHAPUS dari menu sidebar pengaturan —
+  /* H12-5 (audit UI/UX): entri Keluar DIHAPUS dari menu sidebar pengaturan -
      ia dipindah ke paling bawah HALAMAN (lihat tombol di akhir shell). */
 ]
 
 /* H12-5 (audit UI/UX): tombol Keluar ada di paling bawah HALAMAN pengaturan,
    bukan entri menu sidebar, dan bergaya merah/destructive.
 
-   REVISI PEMILIK PRODUK: dulu tombol ini menautkan ke `/settings/logout` —
+   REVISI PEMILIK PRODUK: dulu tombol ini menautkan ke `/settings/logout` -
    satu halaman perantara berisi penjelasan + tombol konfirmasi. Sekarang klik
    Keluar LANGSUNG memunculkan dialog "yakin mau keluar?" (`LogoutButton` di
    `logout-action.tsx`); tidak ada halaman yang harus dibaca lebih dulu. */
@@ -137,12 +137,12 @@ export function SettingsShell({ children }: { children: ReactNode }) {
   const activeId = settingsSectionFromPath(pathname)
   /**
    * Indeks HANYA tepat di `/settings`: daftar menu di mobile, panel profil di
-   * desktop. Section lain — termasuk `/settings/profile` — menampilkan panelnya
+   * desktop. Section lain - termasuk `/settings/profile` - menampilkan panelnya
    * sendiri di mobile.
    *
    * PERBAIKAN MOBILE: dulu `isIndex = activeId === 'profile'`. Akibatnya
    *   · `/settings` (= href "Profil & Akun") menyembunyikan panel profil di
-   *     mobile, dan tautannya cuma kembali ke daftar menu yang sama — menu itu
+   *     mobile, dan tautannya cuma kembali ke daftar menu yang sama - menu itu
    *     terasa mati; dan
    *   · `/settings/logout` juga dianggap indeks, sehingga halaman konfirmasi
    *     keluar tidak pernah tampil di mobile.
@@ -150,12 +150,12 @@ export function SettingsShell({ children }: { children: ReactNode }) {
   const isIndex = pathname.replace(/\/+$/, '') === '/settings'
   /* Paket menentukan menu mana yang terkunci (mis. AI Preferences butuh
      `ai-chat`). Badge 🔒 hanya informatif; kliknya dicegat listener global
-     `UpgradeGateProvider` — popup upgrade muncul, bukan pindah halaman. */
+     `UpgradeGateProvider` - popup upgrade muncul, bukan pindah halaman. */
   const { lockedPageCapability } = useSubscriptionGate()
 
   return (
     <ScreenShell>
-      {/* ── HEADER — resep kanonik H1 yang sama dengan Dashboard & halaman lain */}
+      {/* ── HEADER - resep kanonik H1 yang sama dengan Dashboard & halaman lain */}
       {isIndex && (
         <header className="flex items-start justify-between gap-4">
           <div className="min-w-0">
@@ -167,7 +167,7 @@ export function SettingsShell({ children }: { children: ReactNode }) {
       )}
 
       <div className="mt-5 grid grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-6">
-        {/* ── KIRI (3/12) — daftar menu, sticky ─────────────────────────────
+        {/* ── KIRI (3/12) - daftar menu, sticky ─────────────────────────────
             Mobile: cuma tampil di halaman indeks (sub-section punya tombol
             kembali). Desktop: selalu tampil menemani panel yang panjang. */}
         <aside className={cn('min-w-0 lg:col-span-3', !isIndex && 'hidden lg:block')}>
@@ -245,7 +245,7 @@ export function SettingsShell({ children }: { children: ReactNode }) {
           </div>
         </aside>
 
-        {/* ── KANAN (9/12) — detail section aktif ───────────────────────────── */}
+        {/* ── KANAN (9/12) - detail section aktif ───────────────────────────── */}
         <div className={cn('min-w-0 lg:col-span-9', isIndex && 'hidden lg:block')}>
           {/* mobile: jalan pulang dari sub-section ke daftar menu */}
           {!isIndex && (

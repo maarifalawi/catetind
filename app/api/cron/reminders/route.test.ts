@@ -6,13 +6,13 @@ import { GET, POST } from './route'
 /* ── ENDPOINT CRON: TANPA RAHASIA = 401 ──────────────────────────────────────
    Jalur ini bisa mengirim notifikasi ke SELURUH pengguna, dan repo-nya publik.
    Karena itu penolakan harus terjadi SEBELUM satu baris database disentuh, dan
-   `CRON_SECRET` yang kosong berarti jalur MATI — bukan terbuka.
+   `CRON_SECRET` yang kosong berarti jalur MATI - bukan terbuka.
 
    Test ini sengaja menguji tiga lapis:
 
      1. `isAuthorizedCron` (aturan header: Bearer & `x-cron-secret`);
      2. route menjawab 401 saat rahasianya tidak ada / tidak cocok;
-     3. route LOLOS otorisasi saat rahasianya benar — dibuktikan dengan status
+     3. route LOLOS otorisasi saat rahasianya benar - dibuktikan dengan status
         yang berbeda (503 = backend belum siap di lingkungan test), bukan 401.
         Tanpa pemisahan ini, test "401" akan lulus walau route menolak semuanya. */
 

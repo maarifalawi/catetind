@@ -19,7 +19,7 @@ import {
 /* ── PEMULIH DOMPET ONBOARDING ───────────────────────────────────────────────
    Bug yang ditutup: langkah 2 onboarding mengumpulkan NAMA DOMPET + SALDO AWAL,
    tetapi dompet itu dulu baru ditulis ke ledger di dalam langkah 3. User yang
-   memilih "Lewati dulu, catat nanti" selesai onboarding tanpa satu dompet pun —
+   memilih "Lewati dulu, catat nanti" selesai onboarding tanpa satu dompet pun -
    500k yang ia isi tidak pernah jadi saldo, dan Home menampilkan keadaan kosong.
 
    Jalur utamanya sudah diperbaiki (`onboarding-flow.tsx` → `finishOnboarding()`
@@ -32,20 +32,20 @@ import {
    (`flushMoneyQueues`), jadi perangkat lain melihat angka yang sama.
 
    PAGAR (semuanya penting, supaya tidak ada data yang "lahir" tanpa izin):
-     · menunggu `snapshot.hydrated` — sebelum itu "kosong" belum tentu kosong;
-     · hanya saat `isAccountEmpty()` — akun yang sudah punya dompet/catatan tidak
+     · menunggu `snapshot.hydrated` - sebelum itu "kosong" belum tentu kosong;
+     · hanya saat `isAccountEmpty()` - akun yang sudah punya dompet/catatan tidak
        pernah disentuh;
      · `snapshot.purged` → BERHENTI. Akun yang baru dihapus user tidak boleh diisi
        ulang oleh hasil onboarding lama (janji "Hapus Akun");
      · `removedWalletIds` tidak kosong → BERHENTI. User pernah menghapus dompet
        sendiri; membuatnya lagi = menghidupkan data yang ia buang;
-     · TIDAK jalan di `/app/onboarding` — user sedang mengisi datanya sendiri;
+     · TIDAK jalan di `/app/onboarding` - user sedang mengisi datanya sendiri;
      · sekali per pemuatan halaman, dan `ensureWalletAccount()` sendiri idempoten
        (saldo dompet yang sudah ada tidak pernah ditimpa).
 
    Tidak merender apa pun: ini perbaikan data, bukan bagian tampilan. */
 
-/** balasan `GET /api/onboarding` — hanya field yang dipakai di sini */
+/** balasan `GET /api/onboarding` - hanya field yang dipakai di sini */
 interface ServerOnboardingStatus {
   ok?: boolean
   wallet?: { name?: unknown; balance?: unknown } | null
@@ -86,7 +86,7 @@ export function OnboardingWalletRepair() {
     /* 1 · hasil onboarding di perangkat ini */
     if (repair(onboardingWalletDraft(readOnboardingResult()))) return
 
-    /* 2 · cadangan server — untuk perangkat yang cache-nya tidak punya hasil
+    /* 2 · cadangan server - untuk perangkat yang cache-nya tidak punya hasil
        onboarding. `serverChecked` menjaga satu request per pemuatan halaman. */
     if (serverChecked.current) return
     serverChecked.current = true

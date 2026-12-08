@@ -13,7 +13,7 @@ import type { AppNotification, NotificationKind } from '@/lib/money/notification
 export const NOTIFICATIONS_CACHE_VERSION = 1
 export const NOTIFICATIONS_CACHE_LIMIT = 60
 
-/** daftar jenis yang dikenal — HARUS sama dengan `NotificationKind` di store */
+/** daftar jenis yang dikenal - HARUS sama dengan `NotificationKind` di store */
 const KINDS: readonly NotificationKind[] = [
   'expense',
   'income',

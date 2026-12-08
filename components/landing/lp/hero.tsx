@@ -6,8 +6,8 @@ import { LandingReveal } from './reveal'
    Port dari export Framer dengan Design System CatetInd (Earth Pastel + Inter):
    latar putih (`bg-canvas`), teks `forest`, aksen Sage/Mint/Daisy.
 
-   CTA hero DIHAPUS (permintaan pemilik produk). Bukti sosial — deretan lima
-   avatar + label "1.000+ orang udah pake" — sekarang duduk sendiri di bawah
+   CTA hero DIHAPUS (permintaan pemilik produk). Bukti sosial - deretan lima
+   avatar + label "1.000+ orang udah pake" - sekarang duduk sendiri di bawah
    subheadline, di tengah kolom teks, supaya komposisinya seimbang tanpa tombol
    di sebelahnya. Section harga tetap jadi satu-satunya pintu beli di halaman
    ini, dan navbar tetap punya tombol "Pilih Paket".
@@ -16,7 +16,7 @@ import { LandingReveal } from './reveal'
      section        bg-canvas, padding 0 20 (40 tablet+)
      blok teks      max-w 1200, item center, gap 48
      pill eyebrow   bg-canvas + ring halus, ikon 24
-     h1             40/56/64px — "males" semibold + italic, tanpa latar highlight
+     h1             40/56/64px - "males" semibold + italic, tanpa latar highlight
      sub            16/18, max-w 540
      social proof   lima avatar + label publik, di tengah
      visual         1200×840 object-contain (mobile: layar ponsel)
@@ -29,7 +29,7 @@ export function LandingHeroLp() {
       id="hero"
       className="relative flex w-full flex-col items-center overflow-hidden bg-canvas px-5 landing-tab:px-10"
     >
-      {/* aksen lembut Earth Pastel — glow dekoratif, bukan permukaan besar */}
+      {/* aksen lembut Earth Pastel - glow dekoratif, bukan permukaan besar */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 z-0 size-[520px] -translate-x-1/2 rounded-full bg-mint/20 blur-[140px]"
@@ -77,7 +77,7 @@ export function LandingHeroLp() {
             </p>
           </LandingReveal>
 
-          {/* Bukti sosial — satu blok di tengah, tepat di bawah subheadline.
+          {/* Bukti sosial - satu blok di tengah, tepat di bawah subheadline.
               Tidak ada tombol CTA di sini: section harga yang menjadi pintu
               beli, jadi hero berhenti pada janji + bukti. */}
           <LandingReveal y={80} delay={0.6} trigger="load" className="w-full">
@@ -88,7 +88,7 @@ export function LandingHeroLp() {
 
       {/* ── PRELOAD VISUAL HERO (LCP) ───────────────────────────────────────────
           Tanpa ini browser baru mulai mengunduh gambar hero setelah CSS & elemen
-          `<picture>` dievaluasi — padahal inilah elemen terbesar di layar
+          `<picture>` dievaluasi - padahal inilah elemen terbesar di layar
           pertama. `media` dipasang supaya HP TIDAK pernah mengunduh board
           desktop 1600px (dan sebaliknya). React 19 mengangkat `<link>` ini ke
           `<head>`, jadi urutannya tidak bergantung posisi di JSX.

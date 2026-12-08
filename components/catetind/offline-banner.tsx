@@ -15,12 +15,12 @@ import { flushPendingSync, pendingSyncCount, useMoneyStore } from '@/lib/money/s
    Tiga hal yang dulu tidak ada sama sekali di app ini, dan semuanya soal
    kepercayaan user:
 
-     1. KETIKA OFFLINE — user diberi tahu (bukan dibiarkan mengira catatannya
-        "terkirim"): "Offline — catatanmu aman di perangkat";
-     2. BERAPA YANG MENUNGGU — angka antrean dibaca dari SUMBER yang sama dengan
+     1. KETIKA OFFLINE - user diberi tahu (bukan dibiarkan mengira catatannya
+        "terkirim"): "Offline - catatanmu aman di perangkat";
+     2. BERAPA YANG MENUNGGU - angka antrean dibaca dari SUMBER yang sama dengan
         baris ledger (`pendingSyncCount(snapshot)`), bukan penghitung terpisah
         yang bisa melenceng dari daftar catatan;
-     3. SAAT INTERNET BALIK — antreannya benar-benar diproses (`flushPendingSync`)
+     3. SAAT INTERNET BALIK - antreannya benar-benar diproses (`flushPendingSync`)
         dan hasilnya dikatakan lewat toast.
 
    BATAS JUJUR (ditulis di banner, bukan cuma di komentar kode): tanpa backend,
@@ -30,11 +30,11 @@ import { flushPendingSync, pendingSyncCount, useMoneyStore } from '@/lib/money/s
    `clientTxId` sebagai Idempotency-Key.
 
    `sticky top-0` seperti banner paket, dengan z-index lebih tinggi supaya
-   saat keduanya muncul user tetap melihat kabar offline-nya. Bisa ditutup (X) —
+   saat keduanya muncul user tetap melihat kabar offline-nya. Bisa ditutup (X) -
    tapi begitu kejadian berikutnya datang (offline lagi), ia muncul kembali. */
 
 export function OfflineBanner() {
-  /* angka antrean hidup di snapshot uang — satu sumber dengan baris ledger */
+  /* angka antrean hidup di snapshot uang - satu sumber dengan baris ledger */
   const snapshot = useMoneyStore()
   const pathname = usePathname()
   /** status sebenarnya baru dibaca SETELAH mount: server & render pertama client
@@ -48,7 +48,7 @@ export function OfflineBanner() {
 
     /**
      * Baca ulang status dari browser. `applyQueue` = true saat kita baru tahu
-     * jaringan ADA (event `online` atau mount) — di situlah antrean dikirim.
+     * jaringan ADA (event `online` atau mount) - di situlah antrean dikirim.
      * Sejak paket 45 pengirimannya NYATA (ke Supabase), jadi hasilnya ditunggu:
      * pesan "N catatan terkirim" hanya muncul setelah server benar-benar menerima.
      */
@@ -84,7 +84,7 @@ export function OfflineBanner() {
 
   if (!mounted) return null
 
-  /* LAYAR SETUP: tidak ada banner sama sekali — termasuk status sinkronisasi.
+  /* LAYAR SETUP: tidak ada banner sama sekali - termasuk status sinkronisasi.
      Transaksi pertama di langkah 3 lahir di layar itu, dan strip "1 catatan
      masih nunggu" di atas form yang baru selesai diisi terbaca sebagai data sisa
      akun lain. Antreannya sendiri tetap dikirim (dan dicoba ulang otomatis oleh
@@ -102,7 +102,7 @@ export function OfflineBanner() {
       className={cn(
         'sticky top-0 z-[46] w-full px-4 py-2.5 ring-1 ring-inset backdrop-blur-md',
         /* Sama dengan `subscription-banner`: lebar dihitung dari sisa layar
-           setelah sidebar, TIDAK lagi `w-full` + margin kiri 296px — kombinasi
+           setelah sidebar, TIDAK lagi `w-full` + margin kiri 296px - kombinasi
            itu mendorong tombol tutup keluar viewport (dan memunculkan scroll
            horizontal di seluruh app). */
         'lg:w-[calc(100%_-_var(--catet-sidebar-w,280px))] lg:ml-[var(--catet-sidebar-w,280px)]',
@@ -152,7 +152,7 @@ export function OfflineBanner() {
           </InfoNote>
         </div>
 
-        {/* tombol ini benar-benar bekerja (`flushPendingSync`) — bukan pajangan */}
+        {/* tombol ini benar-benar bekerja (`flushPendingSync`) - bukan pajangan */}
         {online && pending > 0 && (
           <button
             type="button"

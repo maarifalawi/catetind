@@ -75,22 +75,22 @@ import {
 } from './ledger'
 
 /* ── SATU STORE UANG (paket 40) ──────────────────────────────────────────────
-   Semua halaman yang menampilkan uang — Home, `/wallet`, `/wallet/[id]`,
-   Kekayaan & Hutang, sampai `app/api/wallets` (lewat dompet kanon yang sama) —
+   Semua halaman yang menampilkan uang - Home, `/wallet`, `/wallet/[id]`,
+   Kekayaan & Hutang, sampai `app/api/wallets` (lewat dompet kanon yang sama) -
    membaca dari SINI. Tidak ada store kedua, tidak ada saldo yang disimpan di
    komponen.
 
    Isi state:
-     · `wallets`    — dompet kanon (`WalletSeed`) + saldo pembukanya;
-     · `rows`       — baris ledger yang benar-benar menggerakkan saldo
+     · `wallets`    - dompet kanon (`WalletSeed`) + saldo pembukanya;
+     · `rows`       - baris ledger yang benar-benar menggerakkan saldo
                       (`lib/money/ledger.ts`), termasuk baris yang sudah dihapus
                       (disaring lewat `removedIds`);
-     · `removedIds` — TOMBSTONE: id baris yang dihapus user, termasuk baris mock
+     · `removedIds` - TOMBSTONE: id baris yang dihapus user, termasuk baris mock
                       yang hidup di konstanta `lib/data/*`. Inilah yang membuat
                       "hapus" benar-benar hapus: tanpa tombstone, baris mock lahir
                       lagi setiap halaman di-mount ulang (temuan audit #7).
 
-   Saldo TIDAK PERNAH disimpan — selalu `opening + Σ baris` (`balanceOf`), jadi
+   Saldo TIDAK PERNAH disimpan - selalu `opening + Σ baris` (`balanceOf`), jadi
    mustahil ada dua angka untuk satu dompet.
 
    State-nya hidup di memory modul dan ditulis ke IndexedDB (`lib/money/idb.ts`)
@@ -109,7 +109,7 @@ import {
         belum tersinkron" (`pendingSyncCount`). Begitu jaringan kembali,
         `flushPendingSync()` memproses antreannya.
         BATAS JUJUR, dan ini penting: tanpa backend, "tersinkron" HANYA berarti
-        "sudah tersimpan di IndexedDB perangkat ini" — bukan "sudah sampai ke
+        "sudah tersimpan di IndexedDB perangkat ini" - bukan "sudah sampai ke
         server". Tidak ada satu pun baris di file ini yang mengirim data keluar.
 
    🚧 Produksi: `wallets` & `rows` datang dari Supabase (`GET /api/wallets`,
@@ -122,7 +122,7 @@ import {
 
 /** baris ledger + metadata pajangan (jam, badge ✨, nama dompet) */
 export interface MoneyRow extends LedgerRow {
-  /** nomor urut naik — dipakai sebagai `HistoryTransaction.id` (angka) */
+  /** nomor urut naik - dipakai sebagai `HistoryTransaction.id` (angka) */
   seq: number
   /** jam lokal `HH:MM` untuk subjudul baris */
   time: string
@@ -134,22 +134,22 @@ export interface MoneyRow extends LedgerRow {
 
 export interface MoneySnapshot {
   wallets: readonly WalletSeed[]
-  /** terbaru dulu — pola yang sama dengan bus transaksi lama */
+  /** terbaru dulu - pola yang sama dengan bus transaksi lama */
   rows: readonly MoneyRow[]
   /** tombstone: id baris (string) yang dihapus user */
   removedIds: readonly string[]
   /**
-   * TOMBSTONE DOMPET (paket 62) — id dompet yang dihapus user dari app.
+   * TOMBSTONE DOMPET (paket 62) - id dompet yang dihapus user dari app.
    *
    * Kenapa tombstone dan bukan hapus fisik: `commit()` memanggil penjaga
    * invariant (`assertSnapshot` → `assertLedgerInvariant`) yang membandingkan
    * `Σ efek baris` dengan `Σ saldo − Σ opening`. Membuang dompet dari daftar
    * `wallets` tanpa membuang baris-barisnya membuat invariant GAGAL, dan
-   * penulisannya DITOLAK — jadi "hard delete dompet" tidak mungkin tanpa
+   * penulisannya DITOLAK - jadi "hard delete dompet" tidak mungkin tanpa
    * memutus janji `saldo = opening + Σ baris` (AUDIT-UANG §4.3).
    *
    * Yang di-tombstone hanya TAMPILANNYA: dompet hilang dari daftar kartu,
-   * picker dompet, Total Saldo, dan Net Worth. Barisnya TIDAK ikut dibuang —
+   * picker dompet, Total Saldo, dan Net Worth. Barisnya TIDAK ikut dibuang -
    * saldo dompet lain tidak bergerak, dan riwayat uang tetap bisa ditelusuri
    * (kanon §4.5: yang dihapus dompetnya, bukan uangnya). Undo = mencabut id dari
    * daftar ini (`restoreWalletAccount`).
@@ -162,7 +162,7 @@ export interface MoneySnapshot {
   /**
    * OVERRIDE EDIT baris MOCK (paket 48), kunci = `tombstoneKey(id)`.
    *
-   * Baris yang lahir dari store (`session-9001`) diedit DI BARISNYA sendiri —
+   * Baris yang lahir dari store (`session-9001`) diedit DI BARISNYA sendiri -
    * jadi saldonya ikut bergerak dan tidak ada salinan yang bisa melenceng.
    * Baris MOCK hidup di konstanta `lib/data/*` yang tidak boleh disunting, maka
    * hasil editnya disimpan di sini: satu peta kecil yang diterapkan
@@ -178,7 +178,7 @@ export interface MoneySnapshot {
    */
   syncedIds: readonly string[]
   /**
-   * OUTBOX DOMPET — id dompet yang sudah DIKONFIRMASI server (pernah terlihat di
+   * OUTBOX DOMPET - id dompet yang sudah DIKONFIRMASI server (pernah terlihat di
    * jawaban server atau kirimannya berhasil). Dipakai untuk mendeteksi
    * PENGHAPUSAN dari perangkat lain: ada di sini tetapi tidak ada di jawaban
    * server = dihapus di perangkat lain → dibuang saat rekonsiliasi otoritatif.
@@ -187,8 +187,8 @@ export interface MoneySnapshot {
   /**
    * PERUBAHAN DOMPET YANG BELUM TERKIRIM (create / rename / undo hapus).
    *
-   * Dompet yang id-nya ada di sini memakai versi LOKAL saat rekonsiliasi —
-   * termasuk saat dompet itu sudah ada di server (kasus rename offline) — dan
+   * Dompet yang id-nya ada di sini memakai versi LOKAL saat rekonsiliasi -
+   * termasuk saat dompet itu sudah ada di server (kasus rename offline) - dan
    * dikirim ulang oleh `flushWalletOutbox()` sampai server mengonfirmasi.
    * Tanpa daftar ini, rename yang gagal terkirim akan diputar balik oleh
    * jawaban server pada refresh berikutnya.
@@ -201,7 +201,7 @@ export interface MoneySnapshot {
    * akunnya (`purgeDeviceData()` → `purgeMoneyStore()`).
    *
    * Kenapa ikut snapshot, bukan cuma variabel modul: Home perlu MEMBEDAKAN dua
-   * keadaan yang angkanya sama-sama nol —
+   * keadaan yang angkanya sama-sama nol -
    *
    *   · akun baru (belum pernah punya data) → "akunmu belum punya dompet";
    *   · akun yang baru dihapus (`purged`) → "datanya sudah dihapus".
@@ -218,11 +218,11 @@ export interface MoneySnapshot {
  *
  * Nama fieldnya sengaja SAMA dengan bentuk baris yang dilihat user
  * (`HistoryTransaction`/`HomeMoneyRow`): satu patch, dipakai untuk dua jenis
- * baris — baris ledger (diterjemahkan ke `LedgerRow`) dan baris mock (di-override
+ * baris - baris ledger (diterjemahkan ke `LedgerRow`) dan baris mock (di-override
  * saat dipajang).
  */
 export interface RowPatch {
-  /** catatan/nama baris — di baris ledger jadi `note` */
+  /** catatan/nama baris - di baris ledger jadi `note` */
   name?: string
   /** nominal pajangan SELALU positif; arah uang dibaca dari `type` */
   amount?: number
@@ -231,17 +231,17 @@ export interface RowPatch {
   /** NAMA dompet yang ditampilkan (di baris ledger diturunkan jadi `walletId`) */
   wallet?: string
   /**
-   * id dompet ledger — untuk pemanggil non-UI/test.
+   * id dompet ledger - untuk pemanggil non-UI/test.
    *
    * `''` = sengaja "belum terhubung ke dompet" (persis kondisi baris yang dicatat
-   * dengan dompet yang belum ada di ledger — lihat `postTransaction`). Id yang
+   * dengan dompet yang belum ada di ledger - lihat `postTransaction`). Id yang
    * TIDAK dikenal ledger ditolak seluruh patch-nya: baris yang menunjuk dompet
    * asing tidak menggerakkan saldo mana pun dan itu klaim palsu.
    */
   walletId?: string
   /** tanggal lokal `YYYY-MM-DD` */
   dateISO?: string
-  /** nama dirapikan AI (badge ✨) — dicabut saat user menyentuh namanya */
+  /** nama dirapikan AI (badge ✨) - dicabut saat user menyentuh namanya */
   aiGenerated?: boolean
 }
 
@@ -254,12 +254,12 @@ const EDITABLE_TYPES: readonly TransactionType[] = ['expense', 'income', 'transf
  * STATE AWAL SELALU KOSONG (paket 65 · Tugas A).
  *
  * Dulu daftar dompet contoh (`WALLET_SEED`) di-`inject` LANGSUNG sebagai state
- * awal ke setiap store saat mode demo/test — akibatnya data contoh bukan "data
+ * awal ke setiap store saat mode demo/test - akibatnya data contoh bukan "data
  * user": tidak persisten, tidak bisa diedit/dihapus, dan tidak konsisten antar
  * halaman. Sekarang state awal SELALU kosong (di produksi MAUPUN saat demo).
  *
  * Data contoh untuk AKUN DEMO ditulis lewat API tulis yang sama dengan data user
- * oleh `seedDemoDataOnce()` (`lib/money/demo-bootstrap.ts`) — jadi ia benar-benar
+ * oleh `seedDemoDataOnce()` (`lib/money/demo-bootstrap.ts`) - jadi ia benar-benar
  * baris sungguhan: persisten di IndexedDB, bisa diedit/dihapus, dan muncul di
  * semua halaman. `SEED_*` di bawah tinggal jadi BAHAN test (reset) & bahan
  * bootstrap demo, BUKAN lagi "state awal milik user".
@@ -282,7 +282,7 @@ const SERVER_SNAPSHOT: MoneySnapshot = Object.freeze({
 })
 
 /**
- * Snapshot seed — BAHAN test (`resetMoneyStore()`) & bahan bootstrap demo.
+ * Snapshot seed - BAHAN test (`resetMoneyStore()`) & bahan bootstrap demo.
  * Bukan state awal runtime: hanya test yang menuliskan ini ke state hidup, supaya
  * ratusan test yang mengunci angka seed tetap hijau tanpa data contoh bocor ke
  * produksi.
@@ -306,7 +306,7 @@ let hydrateStarted = false
 const listeners = new Set<() => void>()
 
 /**
- * SNAPSHOT KOSONG (paket 43) — keadaan setelah user MENGHAPUS AKUN-nya.
+ * SNAPSHOT KOSONG (paket 43) - keadaan setelah user MENGHAPUS AKUN-nya.
  *
  * Bedanya dengan "belum pernah punya data" penting: kalau state kosong diperlakukan
  * seperti kunjungan pertama, `mergeMoneySnapshot()` akan mengisi ulang dompet
@@ -324,7 +324,7 @@ const EMPTY_SNAPSHOT: MoneySnapshot = Object.freeze({
   syncedWalletIds: [],
   pendingWalletIds: [],
   hydrated: true,
-  /* satu-satunya snapshot yang `purged` — dipakai Home untuk memilih kalimat
+  /* satu-satunya snapshot yang `purged` - dipakai Home untuk memilih kalimat
      "datanya sudah dihapus", bukan "akunmu belum punya dompet" */
   purged: true,
 })
@@ -342,7 +342,7 @@ let accountPurged = false
    Kenapa: data uang adalah milik AKUN, bukan milik perangkat. Dulu semua akun
    berbagi satu key, lalu kepemilikannya ditebak lewat `ownerUserId`; begitu
    tebakannya salah (atau penandanya belum sempat ditulis), transaksi user
-   dianggap "milik orang lain" dan disembunyikan — itulah keluhan "data hilang
+   dianggap "milik orang lain" dan disembunyikan - itulah keluhan "data hilang
    setelah refresh" dan kenapa muncul kartu "ada data lama di perangkat".
 
    Dengan key per akun:
@@ -353,13 +353,13 @@ let accountPurged = false
 
    `accountOwnerUserId` tetap disimpan (juga di dalam snapshot) sebagai penanda
    pemilik untuk keperluan migrasi cache versi lama, dan `null` berarti "belum
-   ada sesi" — snapshot-nya memakai key `snapshot:anon`.
+   ada sesi" - snapshot-nya memakai key `snapshot:anon`.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** key cache versi lama: satu snapshot untuk seluruh perangkat (hanya dibaca) */
 const LEGACY_PENDING_IMPORT_KEY = 'pending-import'
 /**
- * Penanda "perangkat ini pernah diisi persona demo" — nilainya milik
+ * Penanda "perangkat ini pernah diisi persona demo" - nilainya milik
  * `lib/money/demo-bootstrap.ts` (`SEED_MARKER_KEY`). Dibaca langsung di sini
  * supaya modul store tidak mengimpor demo-bootstrap (itu akan jadi siklus
  * impor: demo-bootstrap memakai API tulis store).
@@ -378,7 +378,7 @@ function deviceWasDemoSeeded(): boolean {
   }
 }
 
-/** id baris ledger — mulai 9.001 supaya mustahil bertabrakan dengan id mock (1–900) */
+/** id baris ledger - mulai 9.001 supaya mustahil bertabrakan dengan id mock (1–900) */
 let nextSeq = 9001
 /** urutan dompet buatan user (`w-1`, `w-2`, …) */
 let nextWalletSeq = 1
@@ -411,13 +411,13 @@ export function subscribeMoneyStore(listener: () => void): () => void {
 /* ── PERUBAHAN DARI PERANGKAT LAIN (perbaikan: catatan baru tidak muncul) ────
    Sebelum ini store uang hanya membaca server SEKALI per pemuatan halaman
    (`hydrateMoneyStore`). Tab/perangkat yang sudah terbuka karena itu tidak
-   pernah melihat catatan yang dibuat di perangkat lain — dan itu terbaca
+   pernah melihat catatan yang dibuat di perangkat lain - dan itu terbaca
    sebagai "transaksinya tidak ada di perangkat saya", padahal barisnya ADA di
    database. Satu-satunya jalan lama adalah memuat ulang halaman.
 
    Sekarang `wallets` + `ledger_rows` berlangganan Postgres Changes (RLS tetap
    yang menyaring baris), dan sinyalnya hanya memicu BACA ULANG lewat jalur yang
-   sama dengan hidrasi (`mergeWithRemote`) — tidak ada pemetaan baris kedua yang
+   sama dengan hidrasi (`mergeWithRemote`) - tidak ada pemetaan baris kedua yang
    bisa berbeda dari jalur REST. Pembacaan diulang juga saat tab kembali terlihat
    & saat jaringan pulih, karena perubahan yang terjadi selama tab disembunyikan
    tidak dikirim ulang oleh channel yang sudah ditutup (`lib/supabase/realtime`).
@@ -433,7 +433,7 @@ let moneyRefreshInFlight: Promise<boolean> | null = null
 /**
  * Tarik ulang state uang dari server lalu gabungkan seperti hidrasi.
  * `false` = tidak ada sesi/backend, snapshot milik identitas lain, atau gagal
- * baca — dalam semua keadaan itu layar TIDAK dikosongkan.
+ * baca - dalam semua keadaan itu layar TIDAK dikosongkan.
  */
 export async function refreshMoneyFromServer(): Promise<boolean> {
   if (typeof window === 'undefined' || !hydrated || accountPurged) return false
@@ -481,7 +481,7 @@ function startMoneyRealtime(): void {
     if (document.visibilityState !== 'visible') return
     void refreshMoneyFromServer()
     /* antrean dompet & baris juga didorong saat tab aktif kembali / jaringan
-       pulih — tanpa menunggu perubahan berikutnya dari server */
+       pulih - tanpa menunggu perubahan berikutnya dari server */
     void flushMoneyQueues()
   }
   document.addEventListener('visibilitychange', refreshWhenActive)
@@ -494,12 +494,12 @@ function startMoneyRealtime(): void {
    antrean hapus `pendingWalletDeletes`.
 
    Kenapa perlu: `removeWalletAccount()` sudah mengirim DELETE, tetapi kalau
-   kiriman itu gagal (offline / token basi) dulu tidak ada yang mencobanya lagi —
+   kiriman itu gagal (offline / token basi) dulu tidak ada yang mencobanya lagi -
    dompet tetap ada di database dan muncul kembali di perangkat lain. Sekarang
    kegagalannya diingat dan dicoba ulang pada hidrasi, realtime, `online`, dan
    `visibilitychange`. */
 
-/** dompet yang BELUM dikonfirmasi server dan belum dihapus — isi antrean kirim */
+/** dompet yang BELUM dikonfirmasi server dan belum dihapus - isi antrean kirim */
 export function pendingWalletOutbox(snapshot: MoneySnapshot = live): WalletSeed[] {
   const pending = new Set(snapshot.pendingWalletIds)
   return snapshot.wallets.filter(
@@ -511,7 +511,7 @@ export function pendingWalletOutbox(snapshot: MoneySnapshot = live): WalletSeed[
 const pendingWalletDeletes = new Set<string>()
 
 /**
- * Kiriman dompet yang SEDANG berjalan — satu promise per dompet.
+ * Kiriman dompet yang SEDANG berjalan - satu promise per dompet.
  *
  * Kenapa perlu: satu dompet bisa diminta naik oleh dua jalur sekaligus (outbox
  * saat dibuat, lalu pengiriman transaksi pertama yang menunggunya). Tanpa peta
@@ -520,7 +520,7 @@ const pendingWalletDeletes = new Set<string>()
  */
 const walletPushInFlight = new Map<string, Promise<boolean>>()
 
-/** baris (`clientTxId`) yang SEDANG dikirim — cegah dua INSERT kembar (409) */
+/** baris (`clientTxId`) yang SEDANG dikirim - cegah dua INSERT kembar (409) */
 const rowPushInFlight = new Map<string, Promise<SendRowOutcome>>()
 
 /** id dompet yang hapusnya masih menunggu dikonfirmasi server (untuk test/indikator) */
@@ -579,7 +579,7 @@ function pushWalletAndMark(wallet: WalletSeed, sortIndex = 0): void {
  * Kenapa wajib: `ledger_rows.wallet_id` merujuk dompet di database. Sebelum ini
  * `addWalletAccount()` mengirim dompet tanpa ditunggu, sementara transaksi
  * pertama (onboarding: dompet + catatan dibuat berurutan dalam satu ketukan)
- * langsung berangkat — dan INSERT barisnya ditolak karena dompetnya belum
+ * langsung berangkat - dan INSERT barisnya ditolak karena dompetnya belum
  * sempat ada. Hasilnya "1 catatan masih menunggu" di akun yang baru dibuat.
  *
  * Aturan yang berlaku sekarang:
@@ -593,7 +593,7 @@ function pushWalletAndMark(wallet: WalletSeed, sortIndex = 0): void {
 export async function ensureWalletOnServer(walletId: string): Promise<boolean> {
   if (!walletId) return true
   /* Build tanpa backend (demo/test lokal): tidak ada dompet yang bisa
-     "dipastikan di server", dan perilaku paket 42 dipertahankan — antrean
+     "dipastikan di server", dan perilaku paket 42 dipertahankan - antrean
      diproses sebagai "tersimpan di perangkat ini". */
   if (!hasSupabaseConfig()) return true
   const wallet = live.wallets.find((item) => item.id === walletId)
@@ -629,7 +629,7 @@ let syncRetryAttempts = 0
 
 export function scheduleMoneySyncRetry(delayMs?: number): void {
   if (typeof window === 'undefined' || accountPurged) return
-  /* Tanpa backend tidak ada yang bisa dikonfirmasi — jangan bikin timer abadi. */
+  /* Tanpa backend tidak ada yang bisa dikonfirmasi - jangan bikin timer abadi. */
   if (!hasSupabaseConfig()) return
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return
   if (syncRetryTimer !== null) return
@@ -644,7 +644,7 @@ export function scheduleMoneySyncRetry(delayMs?: number): void {
 
 /**
  * Kirim SELURUH antrean yang belum tercatat di server: dompet dulu, lalu baris
- * ledger (urutan itu wajib — `ledger_rows.wallet_id` merujuk dompet).
+ * ledger (urutan itu wajib - `ledger_rows.wallet_id` merujuk dompet).
  *
  * Dipakai tiga tempat:
  *   · akhir hidrasi & setiap penyegaran dari server (Dashboard dibuka →
@@ -716,7 +716,7 @@ function emit(): void {
 
 function commit(next: MoneySnapshot): void {
   /* diperiksa SEBELUM dipasang: kalau ledger tidak seimbang, state yang sudah
-     benar tidak ikut rusak — dan tidak ada satu pun halaman yang sempat
+     benar tidak ikut rusak - dan tidak ada satu pun halaman yang sempat
      membaca baris yang salah */
   assertSnapshot(next)
   live = next
@@ -739,7 +739,7 @@ function commit(next: MoneySnapshot): void {
     /* penanda "akun ini sudah dihapus" ikut ditulis: tanpa itu, refresh setelah
        hapus akun akan menghidupkan lagi dompet contoh (lihat `EMPTY_SNAPSHOT`) */
     purged: accountPurged,
-    /* pemilik snapshot — dasar keputusan migrasi berikutnya */
+    /* pemilik snapshot - dasar keputusan migrasi berikutnya */
     ownerUserId: accountOwnerUserId ?? undefined,
     /* ditulis ke key MILIK AKUN INI (`snapshot:<userId>`), bukan key global:
        akun lain di browser yang sama tidak boleh menimpa/mewarisi data ini */
@@ -751,7 +751,7 @@ function openingsOf(wallets: readonly WalletSeed[]): Record<string, number> {
   return Object.fromEntries(wallets.map((wallet) => [wallet.id, wallet.opening]))
 }
 
-/** saldo semua dompet menurut ledger — satu-satunya cara saldo dihitung */
+/** saldo semua dompet menurut ledger - satu-satunya cara saldo dihitung */
 export function balancesOf(snapshot: MoneySnapshot = live): Record<string, number> {
   return Object.fromEntries(
     snapshot.wallets.map((wallet) => [wallet.id, balanceOf(snapshot.rows, wallet.id, wallet.opening)]),
@@ -768,13 +768,13 @@ function assertSnapshot(snapshot: MoneySnapshot): void {
 
 /* ── HIDRASI DARI INDEXEDDB ────────────────────────────────────────────────── */
 
-/** bentuk yang ditulis ke IndexedDB (`lib/money/idb.ts`) — JSON polos, siap HTTP */
+/** bentuk yang ditulis ke IndexedDB (`lib/money/idb.ts`) - JSON polos, siap HTTP */
 export interface PersistedMoney {
   wallets?: WalletSeed[]
   rows?: MoneyRow[]
   removedIds?: string[]
   /**
-   * tombstone DOMPET (paket 62) — id dompet yang dihapus user. Disimpan
+   * tombstone DOMPET (paket 62) - id dompet yang dihapus user. Disimpan
    * bersamaan dengan snapshot supaya dompet yang sudah dihapus TIDAK muncul
    * kembali setelah refresh (pola yang sama dengan `removedIds`, dan alasan yang
    * sama: `mergeMoneySnapshot()` akan menghidupkan dompet dari daftar tersimpan
@@ -782,7 +782,7 @@ export interface PersistedMoney {
    */
   removedWalletIds?: string[]
   /**
-   * hasil edit baris MOCK (paket 48) — bentuknya JSON polos, jadi siap dikirim
+   * hasil edit baris MOCK (paket 48) - bentuknya JSON polos, jadi siap dikirim
    * HTTP kalau nanti server menyimpan border override ini:
    *
    * ```json
@@ -802,7 +802,7 @@ export interface PersistedMoney {
   /**
    * true = akun ini datanya sudah DIHAPUS user di perangkat ini (paket 43).
    * Efeknya satu, dan penting: daftar dompet yang kosong dipercaya APA ADANYA
-   * — jangan diisi ulang dengan dompet kanon demo (`WALLET_SEED`).
+   * - jangan diisi ulang dengan dompet kanon demo (`WALLET_SEED`).
    *
    * Di produksi field ini tidak ada: setelah user menghapus akun, `GET /api/wallets`
    * mengembalikan array kosong karena barisnya memang sudah dihapus di database.
@@ -821,7 +821,7 @@ export interface PersistedMoney {
  *
  * Dulu `w-<counter>` per perangkat. Dua perangkat yang menambah dompet sebelum
  * sempat sinkron bisa menghasilkan id yang SAMA (`w-4`), dan `pushWalletToServer`
- * memakai upsert `(user_id,id)` — artinya dompet yang satu menimpa dompet yang
+ * memakai upsert `(user_id,id)` - artinya dompet yang satu menimpa dompet yang
  * lain. UUID membuat id unik tanpa koordinasi server, sementara dompet lama
  * (`w-1`, `w-2`, id seed `bca`, …) tetap sah karena kolomnya `text`.
  */
@@ -834,12 +834,12 @@ function nextWalletId(existing: readonly WalletSeed[]): string {
 /**
  * Gabungkan state tersimpan dengan yang sudah ada di memory. Bentuk fungsi murni
  * (`current` bisa dioper dari test) supaya jalur hidrasi ini bisa diuji tanpa
- * browser/IndexedDB — di runtime, `current` adalah state hidup sekarang.
+ * browser/IndexedDB - di runtime, `current` adalah state hidup sekarang.
  *
  * Aturan: daftar tersimpan jadi DASAR (itu yang benar-benar dimiliki user),
  * lalu baris/dompet yang lahir di sesi ini sebelum hidrasi selesai tetap ikut
  * (di-dedupe per id). Tombstone digabung (union), karena sekali dihapus, tetap
- * terhapus — dan `rowOverrides` (hasil edit baris mock, paket 48) ikut digabung
+ * terhapus - dan `rowOverrides` (hasil edit baris mock, paket 48) ikut digabung
  * dengan cara yang sama supaya edit tidak hilang saat halaman di-refresh.
  */
 export function mergeMoneySnapshot(
@@ -848,12 +848,12 @@ export function mergeMoneySnapshot(
 ): MoneySnapshot {
   const storedWallets = (persisted?.wallets ?? []).filter((wallet) => wallet?.id)
   /* daftar dasar = HANYA yang tersimpan. Kunjungan pertama = KOSONG (paket 65):
-     dompet contoh tidak lagi "lahir" di sini — akun baru benar-benar mulai dari
+     dompet contoh tidak lagi "lahir" di sini - akun baru benar-benar mulai dari
      nol, dan akun demo diisi lewat `seedDemoDataOnce()` yang menulis baris sungguhan. */
   const purged = persisted?.purged === true
   const base = storedWallets
   /* dompet yang ditambahkan user SEBELUM hidrasi selesai tetap ikut (dedupe by id).
-     KHUSUS akun yang sudah dihapus: dompet KANON tidak boleh ikut masuk kembali —
+     KHUSUS akun yang sudah dihapus: dompet KANON tidak boleh ikut masuk kembali -
      kalau tidak, dompet contoh itu "lahir lagi" persis di kasus yang mau dicegah. */
   const extras = purged
     ? current.wallets.filter((wallet) => !WALLET_SEED.some((seed) => seed.id === wallet.id))
@@ -867,12 +867,12 @@ export function mergeMoneySnapshot(
 
   const removedIds = Array.from(new Set([...current.removedIds, ...(persisted?.removedIds ?? [])]))
   /* tombstone DOMPET di-union dengan cara yang sama (paket 62): sekali dihapus,
-     tetap terhapus — termasuk kalau tombstone-nya datang dari sesi sebelumnya */
+     tetap terhapus - termasuk kalau tombstone-nya datang dari sesi sebelumnya */
   const removedWalletIds = Array.from(
     new Set([...current.removedWalletIds, ...(persisted?.removedWalletIds ?? [])]),
   )
   /* hasil edit baris mock juga di-union, dan yang MENANG kalau kuncinya sama
-     adalah state di memory (`current`): itu tulisan paling baru di sesi ini —
+     adalah state di memory (`current`): itu tulisan paling baru di sesi ini -
      perangkat ini satu-satunya penulisnya. Tanpa baris ini, edit di Riwayat
      hilang begitu halaman di-refresh (temuan B laporan 46). */
   const rowOverrides = { ...(persisted?.rowOverrides ?? {}), ...current.rowOverrides }
@@ -919,7 +919,7 @@ export interface MergeWithRemoteOptions {
    * `true` = SERVER otoritatif untuk baris yang statusnya sudah diketahui.
    *
    * Baris lokal yang PERNAH tersinkron (`clientTxId` ada di `syncedIds`) tetapi
-   * TIDAK ADA di server artinya sudah DIHAPUS di perangkat lain — baris itu
+   * TIDAK ADA di server artinya sudah DIHAPUS di perangkat lain - baris itu
    * dibuang dari memory & IndexedDB, bukan dihidupkan kembali. Baris yang masih
    * menunggu kiriman (belum ada di `syncedIds`) TETAP dipertahankan.
    *
@@ -928,7 +928,7 @@ export interface MergeWithRemoteOptions {
    *
    * PENGAMAN (perbaikan "data hilang setelah refresh"): kalau jawaban server
    * TIDAK memuat satu dompet pun, tidak ada bukti apa pun bahwa dompet/baris
-   * lokal sudah dihapus di perangkat lain — bisa jadi akunnya memang masih
+   * lokal sudah dihapus di perangkat lain - bisa jadi akunnya memang masih
    * kosong di server, atau bacaannya parsial. Dalam keadaan itu data lokal
    * DIPERTAHANKAN dan dompetnya dikirim ulang, bukan dibuang.
    */
@@ -954,7 +954,7 @@ export interface MergeWithRemoteOptions {
  *     tapi tombstone lokal tetap dibutuhkan untuk baris MOCK (yang hidup di
  *     konstanta `lib/data/*`, bukan di database).
  *   · `rowOverrides` → gabungan override baris mock (paket 48). Server tidak
- *     menyimpannya — edit baris ASLI sudah ikut di barisnya sendiri —
+ *     menyimpannya - edit baris ASLI sudah ikut di barisnya sendiri -
  *     jadi yang tersimpan di perangkat ini tetap yang sah untuk baris pajangan.
  */
 export function mergeWithRemote(
@@ -1063,7 +1063,7 @@ export function mergeWithRemote(
   } else if (options.authoritative) {
     /* Diminta otoritatif TAPI server tidak memuat dompet/baris apa pun: tidak ada
        bukti dompet lokal sudah dihapus. Pertahankan dompet lokal dan masukkan
-       lagi ke antrean kirim — inilah yang dulu membuat dompet yang baru dibuat
+       lagi ke antrean kirim - inilah yang dulu membuat dompet yang baru dibuat
        lenyap setelah refresh ketika bacaannya kosong. */
     wallets = [...localWalletsById.values()].filter(
       (wallet) => !tombstonedWallets.has(wallet.id),
@@ -1097,7 +1097,7 @@ export function mergeWithRemote(
     rowOverrides: { ...(persisted?.rowOverrides ?? {}), ...current.rowOverrides },
     syncedIds: prunedSyncedIds(rows, syncedIds),
     /* outbox: dompet yang masih ada, belum terkonfirmasi kiriman terbarunya,
-       dan tidak sedang dihapus — dasar `flushWalletOutbox()` */
+       dan tidak sedang dihapus - dasar `flushWalletOutbox()` */
     syncedWalletIds: [...confirmedWalletIds].filter((id) => keptIds.has(id)),
     pendingWalletIds: [...pendingWalletIds].filter(
       (id) => keptIds.has(id) && !tombstonedWallets.has(id),
@@ -1114,7 +1114,7 @@ export function mergeWithRemote(
  *
  * `commit()` memeriksa invariant ledger sebelum state dipasang. Kalau pemeriksaan
  * itu gagal (mis. satu baris menunjuk dompet yang tidak ikut terbaca), dulu
- * seluruh hidrasi berhenti TANPA `emit()` — layar tetap di keadaan SSR yang
+ * seluruh hidrasi berhenti TANPA `emit()` - layar tetap di keadaan SSR yang
  * kosong dan terlihat persis seperti "semua data hilang". Sekarang kegagalan itu
  * memakai snapshot perangkat apa adanya, tetap di-emit, dan dilaporkan.
  */
@@ -1133,14 +1133,14 @@ function commitSafely(next: MoneySnapshot, persisted: PersistedMoney | null): vo
  *
  * Key barunya `snapshot:<userId>` (`snapshot:anon` kalau belum ada sesi). Kalau
  * key itu belum ada, cache versi lama (satu `snapshot` untuk semua akun)
- * dipindahkan SEKALI ke key pemiliknya — termasuk snapshot yang dulu disembunyikan
+ * dipindahkan SEKALI ke key pemiliknya - termasuk snapshot yang dulu disembunyikan
  * di `pending-import` oleh kartu "ada data lama di perangkat", supaya data yang
  * sempat tidak tampil bisa kembali.
  *
  * Snapshot milik akun LAIN dipindah ke key akun itu: tidak dibuang dan tidak
  * dicampur, jadi akun tersebut menemukan datanya lagi saat login di perangkat ini.
  * Snapshot TANPA pemilik hanya diadopsi kalau perangkat ini tidak pernah diisi
- * persona demo — kalau pernah, isinya bisa saldo contoh yang bukan milik akun.
+ * persona demo - kalau pernah, isinya bisa saldo contoh yang bukan milik akun.
  */
 async function loadAccountSnapshot(userId: string | null): Promise<PersistedMoney | null> {
   const own = await loadDeviceState<PersistedMoney>(moneyStateKey(userId))
@@ -1179,7 +1179,7 @@ async function loadAccountSnapshot(userId: string | null): Promise<PersistedMone
  *
  * Urutannya penting:
  *
- *   1. `browserUserId()` DULU — cache uang dipisah per akun, jadi identitas
+ *   1. `browserUserId()` DULU - cache uang dipisah per akun, jadi identitas
  *      dibutuhkan sebelum membaca apa pun (`snapshot:<userId>`);
  *   2. baca cache akun itu (+ migrasi cache versi lama, sekali);
  *   3. baca server. Kalau server menjawab:
@@ -1207,7 +1207,7 @@ export async function hydrateMoneyStore(): Promise<void> {
 
   /* ── CACHE DIPUBLIKASIKAN DULU (paket 110) ────────────────────────────────
      Sebelum ini snapshot cache baru di-`commit` SETELAH `readRemoteMoney()`
-     selesai — padahal bacaan itu menarik seluruh ledger (dipaginasi 500 baris
+     selesai - padahal bacaan itu menarik seluruh ledger (dipaginasi 500 baris
      BERURUTAN) + dompet + saldo + migrasi. Di jaringan ponsel itu berarti
      beberapa detik layar kosong/seed, dan halaman yang isinya seluruhnya dari
      snapshot ini (Riwayat & Insight, Budget & Target) terasa "lambat" padahal
@@ -1269,7 +1269,7 @@ export async function hydrateMoneyStore(): Promise<void> {
  * Bandingkan saldo hasil hitung SERVER (view `wallet_balances`) dengan hasil
  * hitung klien (`opening + Σ baris`, rumus yang sama di `lib/money/ledger.ts`).
  *
- * Kalau keduanya berbeda, salah satu sisi sedang salah — dan itu jenis kesalahan
+ * Kalau keduanya berbeda, salah satu sisi sedang salah - dan itu jenis kesalahan
  * yang paling mahal di aplikasi uang (dua angka untuk satu dompet, temuan audit
  * #8). Karena itu perbedaannya DILAPORKAN, bukan dibiarkan: yang tampil tetap
  * angka klien (sumber yang sama dengan seluruh halaman), tapi peringatannya
@@ -1297,7 +1297,7 @@ function assertRemoteAggreement(remote: RemoteMoney): void {
    membuat state di memory benar-benar kosong dan menandainya "purged", supaya
    refresh berikutnya tidak mengembalikan dompet contoh.
 
-   Fungsi ini TIDAK menghapus data di server — karena di demo ini tidak ada
+   Fungsi ini TIDAK menghapus data di server - karena di demo ini tidak ada
    server yang menyimpannya (batas yang ditulis apa adanya di `lib/data/account.ts`). */
 
 /** kosongkan store karena akunnya dihapus; snapshot kosongnya jadi state hidup */
@@ -1337,15 +1337,15 @@ export function purgeMoneyStore(): MoneySnapshot {
  * Dua pemicunya dihitung dari keadaan yang benar-benar dilihat user:
  *
  *   1. akun baru saja dihapus (`purgeDeviceData()` → `purgeMoneyStore()`), DAN
- *   2. user mengosongkan datanya sendiri — menghapus semua dompet dan/atau semua
+ *   2. user mengosongkan datanya sendiri - menghapus semua dompet dan/atau semua
  *      catatannya.
  *
  * Sebelum paket 62 syaratnya `wallets.length === 0 && rows.length === 0`, dan
  * itu terlalu ketat: tombstone (hapus catatan paket 59, hapus dompet paket 62)
- * TIDAK membuang barisnya dari state — jadi setelah user menghapus seluruh
+ * TIDAK membuang barisnya dari state - jadi setelah user menghapus seluruh
  * isinya, kedua angka itu tetap > 0 dan notice kosong-akun tidak pernah muncul
  * (temuan audit #3). Yang dipakai sekarang: dompet HIDUP (`liveWalletSeeds`) dan
- * catatan yang masih tampil (`removedIds` sudah disaring) — persis yang dilihat
+ * catatan yang masih tampil (`removedIds` sudah disaring) - persis yang dilihat
  * user, bukan yang tersimpan di belakang layar.
  *
  * Dipakai Home untuk menampilkan keadaan kosong yang jujur + jalan ke onboarding,
@@ -1374,8 +1374,8 @@ export function useMoneyStore(): MoneySnapshot {
 /**
  * Apakah baris ini sudah dihapus user (tombstone)?
  *
- * Kuncinya diseragamkan lewat `tombstoneKey()` supaya satu baris yang sama —
- * yang dipanggil Home dengan `session-9001` dan Riwayat dengan `9001` — selalu
+ * Kuncinya diseragamkan lewat `tombstoneKey()` supaya satu baris yang sama -
+ * yang dipanggil Home dengan `session-9001` dan Riwayat dengan `9001` - selalu
  * dijawab sama di semua halaman.
  */
 export function isRowRemoved(snapshot: MoneySnapshot, id: string | number): boolean {
@@ -1384,7 +1384,7 @@ export function isRowRemoved(snapshot: MoneySnapshot, id: string | number): bool
 
 /**
  * Patch hasil edit satu baris (paket 48), atau `null` kalau barisnya belum
- * pernah diedit. Kuncinya diseragamkan lewat `tombstoneKey()` — sama seperti
+ * pernah diedit. Kuncinya diseragamkan lewat `tombstoneKey()` - sama seperti
  * tombstone, jadi Riwayat (`2`) dan daftar lain (`session-2`) menunjuk patch
  * yang sama.
  */
@@ -1393,14 +1393,14 @@ export function rowOverrideOf(snapshot: MoneySnapshot, id: string | number): Row
 }
 
 /**
- * Terapkan hasil edit ke baris yang SEDANG DIPAJANG — SATU-SATUNYA cara override
+ * Terapkan hasil edit ke baris yang SEDANG DIPAJANG - SATU-SATUNYA cara override
  * sampai ke layar.
  *
  * Dipakai semua daftar yang menampilkan baris mock: Riwayat
  * (`HISTORY_TRANSACTIONS`), Home (`HOME_MONEY_ROWS` + strip ringkasan), grafik
  * "Arus Uang", dan `/wallet/[id]` (`WALLET_DETAIL_TRANSACTIONS`). Karena
  * penerapannya satu fungsi, mustahil ada halaman yang menampilkan angka lama
- * setelah diedit di halaman lain — persis bug yang ditutup paket ini.
+ * setelah diedit di halaman lain - persis bug yang ditutup paket ini.
  *
  * Generic + hanya menimpa field yang MEMANG dimiliki barisnya: `HistoryTransaction`
  * punya `wallet`, baris Home tidak; jadi satu fungsi cukup untuk kedua bentuk.
@@ -1424,7 +1424,7 @@ export function applyRowOverride<T extends { id: string | number }>(
   write('category', patch.category)
   write('wallet', patch.wallet)
   /* bentuk pajangan menyimpan tanggal sebagai `date` (HistoryTransaction & baris
-     Home) — patch memakai nama ledger (`dateISO`) supaya satu patch bisa dipakai
+     Home) - patch memakai nama ledger (`dateISO`) supaya satu patch bisa dipakai
      dua-duanya */
   write('date', patch.dateISO)
   write('aiGenerated', patch.aiGenerated)
@@ -1432,7 +1432,7 @@ export function applyRowOverride<T extends { id: string | number }>(
   return next as T
 }
 
-/** saldo satu dompet — `opening + Σ baris`, tidak pernah angka tersimpan */
+/** saldo satu dompet - `opening + Σ baris`, tidak pernah angka tersimpan */
 export function walletBalance(snapshot: MoneySnapshot, walletId: string): number {
   const wallet = snapshot.wallets.find((item) => item.id === walletId)
   if (!wallet) return 0
@@ -1461,24 +1461,24 @@ export function isWalletRemoved(snapshot: MoneySnapshot, walletId: string): bool
   return snapshot.removedWalletIds.includes(walletId)
 }
 
-/** dompet yang masih hidup — SATU-SATUNYA daftar untuk tampilan & pilihan dompet */
+/** dompet yang masih hidup - SATU-SATUNYA daftar untuk tampilan & pilihan dompet */
 export function liveWalletSeeds(snapshot: MoneySnapshot): WalletSeed[] {
   return snapshot.wallets.filter((wallet) => !snapshot.removedWalletIds.includes(wallet.id))
 }
 
-/** dompet yang sudah dihapus — dipakai file ekspor & laporan, bukan layar */
+/** dompet yang sudah dihapus - dipakai file ekspor & laporan, bukan layar */
 export function removedWalletSeeds(snapshot: MoneySnapshot): WalletSeed[] {
   return snapshot.wallets.filter((wallet) => snapshot.removedWalletIds.includes(wallet.id))
 }
 
 /**
- * Jumlah catatan yang MENYENTUH satu dompet — dompet sebagai pemilik baris
+ * Jumlah catatan yang MENYENTUH satu dompet - dompet sebagai pemilik baris
  * (`walletId`) MAUPUN sebagai dompet lawan pindah dana (`counterWalletId`).
  *
  * Satu definisi, dipakai dialog konfirmasi hapus dompet ("N catatan menyentuh
  * dompet ini") supaya angka yang dibaca user di dialog tidak mungkin berbeda
  * dengan jumlah baris yang benar-benar ada. Baris yang sudah dihapus user
- * (tombstone) tidak dihitung — ia memang sudah tidak tampil di daftar mana pun.
+ * (tombstone) tidak dihitung - ia memang sudah tidak tampil di daftar mana pun.
  */
 export function walletRecordCount(snapshot: MoneySnapshot, walletId: string): number {
   if (!walletId) return 0
@@ -1514,7 +1514,7 @@ export function homeWallets(snapshot: MoneySnapshot, ctx: WalletContextFilter): 
 
 /**
  * Kartu halaman `/wallet/[id]`. `null` = dompet tidak ada ATAU sudah dihapus
- * user (paket 62) — dua keadaan itu sengaja dijawab sama supaya halaman detail
+ * user (paket 62) - dua keadaan itu sengaja dijawab sama supaya halaman detail
  * tidak pernah merender dompet yang sudah tidak ada di daftar mana pun.
  */
 export function walletAccountOf(snapshot: MoneySnapshot, walletId: string): WalletAccount | null {
@@ -1529,7 +1529,7 @@ export function walletAccountOf(snapshot: MoneySnapshot, walletId: string): Wall
  * mustahil ada catatan atau koreksi saldo yang mendarat di dompet yang sudah
  * dibuang user dari daftarnya.
  *
- * Butuh dompet apa adanya — termasuk yang sudah dihapus (mis. untuk file
+ * Butuh dompet apa adanya - termasuk yang sudah dihapus (mis. untuk file
  * ekspor)? Pakai `removedWalletSeeds()` + `snapshot.wallets`.
  */
 export function walletSeedOf(snapshot: MoneySnapshot, walletId: string): WalletSeed | null {
@@ -1537,18 +1537,18 @@ export function walletSeedOf(snapshot: MoneySnapshot, walletId: string): WalletS
 }
 
 /**
- * TOTAL SALDO — jumlah saldo **SELURUH dompet**, TIDAK terpengaruh konteks uang.
+ * TOTAL SALDO - jumlah saldo **SELURUH dompet**, TIDAK terpengaruh konteks uang.
  *
  * Ini SATU-SATUNYA definisi "Total Saldo" di app (paket 44). Sebelumnya Home
  * menjumlahkan dompet yang sudah tersaring konteks (`homeWallets(snapshot, ctx)`)
  * sehingga di konteks "pribadi" angkanya Rp 1.800.000 (BCA + GoPay), sementara
- * `/wallet` dan Kekayaan menampilkan Rp 1.850.000 (+ Tunai) — labelnya sama-sama
+ * `/wallet` dan Kekayaan menampilkan Rp 1.850.000 (+ Tunai) - labelnya sama-sama
  * "Total Saldo", jadi user membacanya sebagai salah hitung.
  *
  * Aturan yang sekarang berlaku: **konteks uang menyaring DAFTAR & ARUS, bukan
  * total.** Kalau daftarnya lebih pendek, yang tampil bukan total yang mengecil,
  * melainkan baris keterangan `Dompet {konteks}: Rp X` (`cashTotalByContext`) di
- * bawah total itu — lihat Home (`components/catetind/home-screen.tsx`).
+ * bawah total itu - lihat Home (`components/catetind/home-screen.tsx`).
  */
 export function cashTotal(snapshot: MoneySnapshot): number {
   return walletAccountsTotal(walletAccounts(snapshot))
@@ -1559,7 +1559,7 @@ export function cashTotal(snapshot: MoneySnapshot): number {
  *
  * Dipakai untuk baris keterangan yang menemani `cashTotal`: ia menjawab "kenapa
  * daftar dompetku lebih pendek?" tanpa mengubah arti Total Saldo. Untuk `'all'`
- * hasilnya identik dengan `cashTotal` — dan jumlah seluruh konteks SELALU sama
+ * hasilnya identik dengan `cashTotal` - dan jumlah seluruh konteks SELALU sama
  * dengan total semua dompet (dikunci `lib/money/store.test.ts`).
  */
 export function cashTotalByContext(
@@ -1577,16 +1577,16 @@ export function walletNameKey(name: string): string {
 /**
  * Pilihan dompet untuk sheet yang benar-benar menggerakkan uang (Catat Bayar,
  * Terima piutang, koreksi saldo). Sebelum paket 41 daftarnya adalah konstanta
- * mock `WALLET_SOURCE_OPTIONS` berisi `OVO` yang TIDAK ADA di ledger — memilih
+ * mock `WALLET_SOURCE_OPTIONS` berisi `OVO` yang TIDAK ADA di ledger - memilih
  * dompet itu berarti baris kasnya tidak menyentuh saldo mana pun, dan user
  * mengira hutangnya lunas tanpa uang keluar. Sekarang daftarnya datang dari
  * ledger, termasuk dompet yang baru ditambahkan user.
  *
- * PAKET 102 — SATU BARIS PER DOMPET, BUKAN PER NAMA.
+ * PAKET 102 - SATU BARIS PER DOMPET, BUKAN PER NAMA.
  *
  * Dulu daftar ini menggabungkan dompet bernama sama menjadi satu baris karena
  * nilai yang dikirim balik ke sheet hanya NAMA. Akibatnya user yang punya tiga
- * dompet "BCA" hanya melihat satu pilihan — dan di sheet lain (Catat Bayar,
+ * dompet "BCA" hanya melihat satu pilihan - dan di sheet lain (Catat Bayar,
  * settle patungan, pelunasan hutang) dua dompet sisanya mustahil dipilih.
  *
  * Semua pemanggil fungsi ini sudah menulis lewat ID (`option.id`), jadi
@@ -1596,12 +1596,12 @@ export function walletNameKey(name: string): string {
  */
 export function walletOptionsFor(snapshot: MoneySnapshot): WalletSelectOption[] {
   /* hanya dompet HIDUP (paket 62): dompet yang sudah dihapus user tidak boleh
-     muncul lagi sebagai pilihan di sheet mana pun — memilihnya berarti menulis
+     muncul lagi sebagai pilihan di sheet mana pun - memilihnya berarti menulis
      uang ke dompet yang tidak ada di daftarnya */
   return walletSelectOptionsFor(snapshot)
 }
 /**
- * Pilihan dompet untuk PEMILIH TRANSAKSI (form Catat & sheet Edit) — SEMUA
+ * Pilihan dompet untuk PEMILIH TRANSAKSI (form Catat & sheet Edit) - SEMUA
  * dompet hidup, dikenali lewat **ID**, bukan nama.
  *
  * ── MASALAH YANG DITUTUP (laporan pemilik produk) ────────────────────────────
@@ -1609,7 +1609,7 @@ export function walletOptionsFor(snapshot: MoneySnapshot): WalletSelectOption[] 
  * dompet hanya menampilkan SATU baris. Sebabnya bukan UI-nya: `walletOptionsFor()`
  * menggabungkan dompet bernama sama menjadi satu baris (karena nilai yang
  * dikembalikan ke form dulu hanya NAMA, dan store mencocokkan dompet by-name).
- * Dengan begitu dompet kedua & ketiga mustahil dipilih — dan kalau pun tampil,
+ * Dengan begitu dompet kedua & ketiga mustahil dipilih - dan kalau pun tampil,
  * barisnya tetap mendarat di dompet pertama.
  *
  * Fungsi ini mengembalikan SATU baris per dompet, lengkap dengan `id` yang
@@ -1618,7 +1618,7 @@ export function walletOptionsFor(snapshot: MoneySnapshot): WalletSelectOption[] 
  *   · yang saldonya bergerak benar-benar dompet yang dipilih (bukan yang pertama
  *     kebetulan namanya sama);
  *   · nama di baris kas tetap nama asli user (`label`), karena itulah yang
- *     dibaca Riwayat — bukan label tampilan yang diberi pembeda.
+ *     dibaca Riwayat - bukan label tampilan yang diberi pembeda.
  *
  * `displayLabel` hanya diberi akhiran bila namanya KEMBAR, supaya dua baris bisa
  * dibedakan. Kalau dompetnya punya 4 angka terakhir, akhiran itu yang dipakai
@@ -1629,7 +1629,7 @@ export function walletOptionsFor(snapshot: MoneySnapshot): WalletSelectOption[] 
  */
 export interface WalletSelectOption {
   id: string
-  /** nama dompet APA ADANYA — nilai yang ditulis ke baris kas */
+  /** nama dompet APA ADANYA - nilai yang ditulis ke baris kas */
   label: string
   /** nama untuk dibaca user; beda dari `label` hanya saat namanya kembar */
   displayLabel: string
@@ -1692,7 +1692,7 @@ export function isWalletNameTaken(
 
 
 
-/** nama dompet dari id — dipakai menyimpan riwayat pembayaran (`walletName`) */
+/** nama dompet dari id - dipakai menyimpan riwayat pembayaran (`walletName`) */
 export function walletNameOfId(snapshot: MoneySnapshot, walletId: string): string {
   return walletNameOf(snapshot, walletId)
 }
@@ -1710,7 +1710,7 @@ export function walletIdOfName(snapshot: MoneySnapshot, name: string): string {
 
 /**
  * Cek apakah pengeluaran sebesar `amount` masih tertutup saldo dompet bernama
- * `walletName` — MURNI terhadap snapshot yang diberikan.
+ * `walletName` - MURNI terhadap snapshot yang diberikan.
  *
  * Dipakai DUA tempat sekaligus, dan itu memang tujuannya:
  *   1. PRE-CHECK UI (`useTransactionSubmit` & jalur AI) supaya user menerima toast
@@ -1739,7 +1739,7 @@ export function walletFundsCheck(
  * Ada karena dua dompet boleh bernama sama (`addWalletAccount()` tidak
  * melarangnya), sementara pencocokan by-name selalu memakai yang pertama. Kalau
  * pemeriksaan saldo memakai nama, uang di dompet kedua bisa dinilai dengan saldo
- * dompet pertama — persis yang membuat setoran celengan demo ditolak padahal
+ * dompet pertama - persis yang membuat setoran celengan demo ditolak padahal
  * dompet sumbernya jelas punya uang.
  *
  * `known: false` = bukan dompet HIDUP (belum ada / sudah dihapus): tidak ada
@@ -1757,22 +1757,22 @@ export function walletFundsCheckById(
   return { known: true, sufficient: Math.round(amount) <= balance, balance }
 }
 
-/* ── API TULIS — SATU-SATUNYA JALUR MENULIS UANG ─────────────────────────────
+/* ── API TULIS - SATU-SATUNYA JALUR MENULIS UANG ─────────────────────────────
    Semua pintu di app (panel input manual, Scan struk/Voice, koreksi saldo di
    `/wallet` & `/wallet/[id]`, pindah dana, tambah dompet) lewat fungsi-fungsi
    ini. Tidak ada halaman yang boleh menyentuh `wallets`/`rows` langsung. */
 
-/** nama dompet dari id — untuk menulis/menyimpan nama dompet HIDUP */
+/** nama dompet dari id - untuk menulis/menyimpan nama dompet HIDUP */
 function walletNameOf(snapshot: MoneySnapshot, walletId: string): string {
   return liveWalletSeeds(snapshot).find((wallet) => wallet.id === walletId)?.name ?? ''
 }
 
 /**
- * Nama dompet dari id — TERMASUK dompet yang sudah dihapus user.
+ * Nama dompet dari id - TERMASUK dompet yang sudah dihapus user.
  *
  * Dipakai HANYA untuk memajang rujukan lama (log pindah dana: "Pindah ke GoPay").
  * Baris pindah dana menyimpan `counterWalletId`, dan kalau dompet lawannya sudah
- * dihapus, lookup "dompet hidup" akan mengembalikan string kosong — lognya jadi
+ * dihapus, lookup "dompet hidup" akan mengembalikan string kosong - lognya jadi
  * berbunyi "Pindah ke " (rujukan yatim). Riwayat uang yang sudah terjadi tidak
  * boleh kehilangan namanya hanya karena dompetnya dibuang dari daftar.
  */
@@ -1820,7 +1820,7 @@ export function rowForClientTxId(
 /**
  * Daftar "tersinkron" dipangkas ke kunci yang masih dipakai baris yang ada,
  * supaya state yang ditulis ke IndexedDB tidak tumbuh tanpa batas (barisnya
- * sendiri sudah dibatasi 200 terakhir — lihat `lib/money/idb.ts`).
+ * sendiri sudah dibatasi 200 terakhir - lihat `lib/money/idb.ts`).
  */
 function prunedSyncedIds(rows: readonly MoneyRow[], syncedIds: readonly string[]): string[] {
   const live = new Set(rows.map((row) => row.clientTxId).filter((id): id is string => Boolean(id)))
@@ -1828,7 +1828,7 @@ function prunedSyncedIds(rows: readonly MoneyRow[], syncedIds: readonly string[]
 }
 
 /* ── JEJAK ANALITIK AKSI KRITIKAL (paket 43 · audit Stage 6 #4) ──────────────
-   Event ditembak DARI SINI — satu-satunya pintu tulis uang — bukan dari
+   Event ditembak DARI SINI - satu-satunya pintu tulis uang - bukan dari
    komponen halaman. Alasannya: tiap aksi uang (catat, koreksi saldo, settle,
    hapus) WAJIB meninggalkan jejak, dan satu-satunya cara menjamin itu adalah
    menempelkannya pada fungsi yang benar-benar mengubah state.
@@ -1844,7 +1844,7 @@ function eventKindOf(type: LedgerRowType): string {
  * Tembak `transaction_created` HANYA untuk baris yang benar-benar baru.
  *
  * `appendRow` mengembalikan baris LAMA saat `clientTxId` yang sama datang lagi
- * (double-tap, Enter lalu tap) — kalau kita menembak di situ juga, satu aksi
+ * (double-tap, Enter lalu tap) - kalau kita menembak di situ juga, satu aksi
  * user akan terhitung dua kali dan justru merusak gunanya analitik. Karena itu
  * pembandingnya "baris ini sudah ada sebelum penulisan?".
  */
@@ -1901,7 +1901,7 @@ function appendRow(input: RowInput): MoneyRow {
      Dulu baris dicap "tersinkron" hanya karena `navigator.onLine` benar. Akibat
      dua hal yang saling menguatkan:
        · baris yang DITOLAK server tidak pernah dicoba lagi, dan
-       · baris itu tidak bisa dibedakan dari baris yang sudah ada di server —
+       · baris itu tidak bisa dibedakan dari baris yang sudah ada di server -
          sehingga rekonsiliasi tidak berani membuangnya (hapus di perangkat lain
          tidak pernah sampai).
      Sekarang: `syncedIds` hanya berisi baris yang DIKONFIRMASI server (atau
@@ -1926,7 +1926,7 @@ function appendRow(input: RowInput): MoneyRow {
                       server hilang tanpa jejak;
        · `conflict` → id `session-<seq>` sudah dipakai baris LAIN di server
                       (bisa terjadi setelah cache perangkat dibersihkan). Baris
-                      ini diberi id baru lalu dikirim ulang — bukan dianggap
+                      ini diberi id baru lalu dikirim ulang - bukan dianggap
                       "sudah tersimpan" seperti dulu (23505). */
   /* ── DOMPET DULU, BARU BARISNYA ──────────────────────────────────────────────
      Baris ledger menunjuk dompet lewat `wallet_id`; kalau dompetnya belum ada di
@@ -1943,12 +1943,12 @@ type SendRowOutcome = RowPushResult | 'waiting' | 'skipped'
 /**
  * SATU pintu kirim untuk satu baris, dengan penjaga "sedang dikirim".
  *
- * Kenapa perlu penjaga: transaksi pertama bisa memicu DUA jalur sekaligus —
+ * Kenapa perlu penjaga: transaksi pertama bisa memicu DUA jalur sekaligus -
  * `appendRow()` mengirim tepat setelah menulis, dan `flushPendingSync()` (dari
  * onboarding / Dashboard) melihat baris yang sama di antrean. Tanpa penjaga,
  * dua INSERT dengan `id` yang sama berangkat bersamaan; satu menang (201), satu
  * dijawab 409. Hasil akhirnya memang tetap satu baris (idempoten), tetapi
- * request kedua itu murni pemborosan — dan di log server ia terlihat seperti
+ * request kedua itu murni pemborosan - dan di log server ia terlihat seperti
  * kegagalan padahal bukan. Sekarang baris yang sedang dikirim dilewati.
  */
 async function sendRowToServer(row: MoneyRow): Promise<SendRowOutcome> {
@@ -1956,7 +1956,7 @@ async function sendRowToServer(row: MoneyRow): Promise<SendRowOutcome> {
   if (!clientTxId) return 'skipped'
   /* Percobaan yang SAMA dikembalikan, bukan dilewati: pemanggil kedua
      (`flushPendingSync` tepat setelah `appendRow`) tetap menerima hasil akhir
-     yang sebenarnya — penting untuk jalur "tanpa backend", yang harus tahu
+     yang sebenarnya - penting untuk jalur "tanpa backend", yang harus tahu
      bahwa baris sudah dianggap tersimpan di perangkat. */
   const existing = rowPushInFlight.get(clientTxId)
   if (existing) return existing
@@ -2025,13 +2025,13 @@ function markRowSynced(clientTxId: string): void {
  * setiap kali snapshot perangkat kosong (cache dibersihkan, hidrasi belum
  * selesai). Server memakai `primary key (user_id, id)`, jadi id itu bisa sudah
  * ditempati baris lain. Tanpa langkah ini, INSERT dijawab `23505` dan dulu
- * diterjemahkan "sudah tersimpan" — padahal baris barunya tidak pernah masuk,
+ * diterjemahkan "sudah tersimpan" - padahal baris barunya tidak pernah masuk,
  * dan setelah refresh baris LAMA dengan id itu yang tampil (transaksi "berubah").
  *
  * `seq` sengaja TIDAK diubah: `seq` adalah nomor urut tampilan/`HistoryTransaction.id`,
  * dan mengubahnya bisa menabrak baris lain di perangkat ini. Yang unik hanya `id`.
  *
- * MENGEMBALIKAN baris yang sudah berganti id (atau `null`) — pengiriman ulang
+ * MENGEMBALIKAN baris yang sudah berganti id (atau `null`) - pengiriman ulang
  * dilakukan oleh pemanggil (`sendRowToServer`) DI DALAM percobaan yang sama.
  * Dulu fungsi ini mengirim sendiri, dan itu membuat percobaan kedua menunggu
  * promise dirinya sendiri (deadlock) setelah penjaga "sedang dikirim" ada.
@@ -2054,20 +2054,20 @@ function reassignRowId(localId: string, clientTxId: string): MoneyRow | null {
    di satu state, jadi tidak mungkin ada catatan yang tampil di Riwayat tapi
    tidak dihitung antreannya (atau sebaliknya). */
 
-/** baris yang belum "tersinkron" (offline) — antrean yang ditampilkan banner */
+/** baris yang belum "tersinkron" (offline) - antrean yang ditampilkan banner */
 export function pendingSyncRows(snapshot: MoneySnapshot = live): MoneyRow[] {
   return snapshot.rows.filter(
     (row) => row.clientTxId !== undefined && !snapshot.syncedIds.includes(row.clientTxId),
   )
 }
 
-/** jumlah catatan yang belum tersinkron — angka di banner offline */
+/** jumlah catatan yang belum tersinkron - angka di banner offline */
 export function pendingSyncCount(snapshot: MoneySnapshot = live): number {
   return pendingSyncRows(snapshot).length
 }
 
 /**
- * Proses antrean lokal — DAN (sejak paket 45) benar-benar mengirim ke server.
+ * Proses antrean lokal - DAN (sejak paket 45) benar-benar mengirim ke server.
  *
  * Perilaku:
  *   · ada sesi & jaringan → tiap baris antrean dikirim (`ledger_rows`, idempotent
@@ -2097,7 +2097,7 @@ export async function flushPendingSync(): Promise<number> {
       /* Tanpa backend (build lokal/demo) tidak ada server yang bisa menerima,
          jadi baris ditandai "tersimpan di perangkat ini" supaya banner tidak
          jadi jalan buntu. Kalau backend ADA tetapi sesi tidak terbaca, baris
-         TETAP di antrean — itu jujur, dan akan dicoba lagi setelah login. */
+         TETAP di antrean - itu jujur, dan akan dicoba lagi setelah login. */
       if (!hasSupabaseConfig()) offline = true
       break
     }
@@ -2132,7 +2132,7 @@ export interface ExpenseInput {
    * (`clockLabel()`), dan itu memang benar untuk catatan user.
    *
    * Diisi HANYA oleh seed demo (`lib/money/demo-bootstrap.ts`) supaya riwayat
-   * contoh punya jam yang masuk akal untuk tanggalnya — tanpa ini SEMUA baris
+   * contoh punya jam yang masuk akal untuk tanggalnya - tanpa ini SEMUA baris
    * seed tercatat di menit yang sama (jam seed dijalankan), dan riwayatnya
    * kelihatan jelas karangan.
    */
@@ -2146,11 +2146,11 @@ export function postExpense(input: ExpenseInput): MoneyRow | null {
   if (!amount || amount < 0) return null
   /* dompet harus BENAR-BENAR ada & belum dihapus user (paket 62). Sebelumnya
      fungsi ini tidak memeriksa apa pun, jadi baris bisa ditulis ke dompet yang
-     sudah dibuang dari daftar — uang yang tidak terlihat di halaman mana pun. */
+     sudah dibuang dari daftar - uang yang tidak terlihat di halaman mana pun. */
   const wallet = walletSeedOf(live, input.walletId)
   if (!wallet) return null
   /* SALDO TIDAK BOLEH SUB-NOL (paket 74): pengeluaran lebih besar dari saldo
-     dompet HIDUP ditolak tanpa menulis satu baris pun — jalur tulis yang sama
+     dompet HIDUP ditolak tanpa menulis satu baris pun - jalur tulis yang sama
      dengan `postTransfer`/`postDebtSettlement`. Sebelum ini pintu pengeluaran
      tidak memeriksa saldo sama sekali, jadi saldo dompet bisa jadi minus. */
   if (amount > walletBalance(live, input.walletId)) return null
@@ -2206,7 +2206,7 @@ export function postFundWithdrawal(input: ExpenseInput): MoneyRow | null {
  * UANG KELUAR untuk kewajiban BERSAMA (mis. settle patungan) dari dompet user.
  *
  * Jenisnya `transfer` satu sisi, BUKAN `expense`: uangnya memang keluar dari
- * dompet ini, tapi ia bukan pengeluaran konsumsi — Arus Uang, Budget kategori,
+ * dompet ini, tapi ia bukan pengeluaran konsumsi - Arus Uang, Budget kategori,
  * dan Jatah Hari Ini tidak boleh ikut turun karena berpindah ke pasangan.
  * Barisnya tetap muncul di Riwayat (kategori `Settle`).
  */
@@ -2277,7 +2277,7 @@ export interface TransferInput {
    * Diisi HANYA oleh seed demo (`lib/money/demo-bootstrap.ts`), alasannya sama
    * dengan `ExpenseInput.time`: tanpa ini baris pindah dana contoh berjam "jam
    * seed dijalankan", jadi ia bisa muncul di ATAS catatan yang lebih baru di
-   * kartu "Transaksi Terakhir" — urutan yang tidak masuk akal untuk pembaca.
+   * kartu "Transaksi Terakhir" - urutan yang tidak masuk akal untuk pembaca.
    */
   time?: string
   /**
@@ -2285,7 +2285,7 @@ export interface TransferInput {
    *
    * Dibuat SEKALI saat sheet Pindah Dana dibuka, lalu dipakai untuk satu
    * penulisan. Tanpa ini, double-tap pada tombol "Pindah" bisa menulis DUA baris
-   * transfer (uang keluar dua kali) — jalur catatan biasa sudah terlindungi
+   * transfer (uang keluar dua kali) - jalur catatan biasa sudah terlindungi
    * `clientTxId` sejak paket 42, jalur pindah dana belum.
    */
   clientTxId?: string
@@ -2293,14 +2293,14 @@ export interface TransferInput {
 
 /**
  * Pindah dana. Satu baris ledger menggerakkan DUA dompet sekaligus (keluar dari
- * sumber, masuk ke tujuan) — bukan dua baris yang bisa saling melenceng, dan
+ * sumber, masuk ke tujuan) - bukan dua baris yang bisa saling melenceng, dan
  * bukan perubahan saldo yang tidak meninggalkan catatan.
  */
 export function postTransfer(input: TransferInput): MoneyRow | null {
   const amount = normalizeAmount(input.amount)
   if (!amount || amount < 0) return null
   /* kedua dompet harus HIDUP (paket 62): dompet yang sudah dihapus user tidak
-     boleh jadi sumber atau tujuan pindah dana — uangnya akan mendarat di dompet
+     boleh jadi sumber atau tujuan pindah dana - uangnya akan mendarat di dompet
      yang tidak muncul di halaman mana pun */
   const liveIds = new Set(liveWalletSeeds(live).map((wallet) => wallet.id))
   if (!liveIds.has(input.fromWalletId)) return null
@@ -2316,9 +2316,9 @@ export function postTransfer(input: TransferInput): MoneyRow | null {
     type: 'transfer',
     amount,
     /* catatan user dipakai apa adanya; kalau kosong, namanya sama dengan yang
-       dilihat user di Riwayat ("Pindah ke GoPay") — bukan string kosong */
+       dilihat user di Riwayat ("Pindah ke GoPay") - bukan string kosong */
     note: input.note.trim() || WALLET_TRANSFER_LOG_COPY.transferName(destination),
-    /* Kategori kanon 'Transfer' (paket 55) — sebelumnya 'Pindah Dana', label
+    /* Kategori kanon 'Transfer' (paket 55) - sebelumnya 'Pindah Dana', label
        karangan yang TIDAK ada di `TRANSACTION_CATEGORY_OPTIONS`, sehingga baris
        pindah dana mustahil terjaring filter kategori apa pun di Riwayat. */
     category: WALLET_TRANSFER_LOG_COPY.transferCategory,
@@ -2339,23 +2339,23 @@ export interface BalanceAdjustmentInput {
   /**
    * Nama baris koreksi (opsional). Default-nya copy "tak tercatat" milik Smart
    * Sync; dipakai pembatalan pembayaran tagihan (paket 51) supaya barisnya
-   * menjelaskan dirinya sendiri ("Batal bayar Kredivo") — bukan seolah-olah ada
+   * menjelaskan dirinya sendiri ("Batal bayar Kredivo") - bukan seolah-olah ada
    * pemasukan yang tidak pernah dicatat.
    */
   note?: string
-  /** kategori baris koreksi (opsional) — default kategori Smart Sync */
+  /** kategori baris koreksi (opsional) - default kategori Smart Sync */
   category?: string
 }
 
 /**
- * Koreksi saldo (Smart Sync) — SATU baris `balance_adjustment` bertanda, dengan
+ * Koreksi saldo (Smart Sync) - SATU baris `balance_adjustment` bertanda, dengan
  * nama yang sama seperti yang dijanjikan modal ("Pengeluaran/Pemasukan Tak
  * Tercatat akan ditambahkan otomatis ke catatanmu"). Sengaja SATU baris: kalau
  * ditulis dua baris (koreksi + pengeluaran), saldonya terpotong dua kali dan
  * seluruh ledger tidak lagi seimbang.
  *
  * SATU-SATUNYA jalur mengembalikan uang tanpa menulis ulang riwayat: dipakai
- * juga saat pembatalan pembayaran tagihan (paket 51) — `removeRow()` hanya
+ * juga saat pembatalan pembayaran tagihan (paket 51) - `removeRow()` hanya
  * menyembunyikan barisnya dan TIDAK mengembalikan saldo (kanon paket 46:
  * "yang dihapus barisnya, bukan uangnya"), jadi pengembaliannya ditulis di sini.
  */
@@ -2382,14 +2382,14 @@ export function postBalanceAdjustment(input: BalanceAdjustmentInput): MoneyRow |
     dateISO: input.dateISO,
     aiGenerated: true,
   })
-  /* arah koreksinya saja — selisih rupiahnya TIDAK dikirim (privasi) */
+  /* arah koreksinya saja - selisih rupiahnya TIDAK dikirim (privasi) */
   trackMoneyEvent('balance_adjusted', { direction: diff < 0 ? 'down' : 'up' })
   return row
 }
 
 export interface RecordTransactionInput {
   name: string
-  /** selalu positif — arah uang dibaca dari `type` */
+  /** selalu positif - arah uang dibaca dari `type` */
   amount: number
   type: TransactionType
   category: string
@@ -2427,7 +2427,7 @@ function ledgerTypeOf(type: TransactionType): LedgerRowType {
  * cuma jadi adapter tipis ke sini).
  *
  * Dompet yang namanya belum ada di ledger (mis. `OVO` sebelum dompetnya
- * ditambahkan) tetap DICATAT apa adanya dengan `walletId: ''` — tampil di
+ * ditambahkan) tetap DICATAT apa adanya dengan `walletId: ''` - tampil di
  * Riwayat dengan nama dompet yang dipilih user, tapi tidak menggerakkan saldo
  * dompet mana pun. Menebak dompet terdekat justru memindahkan uang user ke
  * dompet yang salah; itu lebih buruk daripada jujur "belum terhubung".
@@ -2437,11 +2437,11 @@ function ledgerTypeOf(type: TransactionType): LedgerRowType {
  *
  * Alasannya bukan gaya penulisan kode, tapi bug yang benar-benar terjadi: pintu
  * ini tidak punya DOMPET TUJUAN (input-nya cuma nama dompet asal), jadi baris
- * `transfer` yang lahir dari sini selalu SATU SISI — uangnya keluar dari dompet,
+ * `transfer` yang lahir dari sini selalu SATU SISI - uangnya keluar dari dompet,
  * hilang, dan tidak mendarat di mana pun. Ledger memang membolehkan transfer
  * satu sisi untuk setoran celengan (`saving`), tapi bukan untuk pindah dompet.
  *
- * Pindah dana punya SATU pintu yang benar: `postTransfer()` — di sana nomor
+ * Pindah dana punya SATU pintu yang benar: `postTransfer()` - di sana nomor
  * dompet asal & tujuan, saldo sumber, dan nama tujuannya semua diperiksa
  * sekaligus. Karena itu pagar ini hidup di sini (bukan di komponen): apa pun
  * jalur yang mencoba mencatat transfer lewat fungsi umum ini akan ditolak, jadi
@@ -2452,29 +2452,29 @@ function ledgerTypeOf(type: TransactionType): LedgerRowType {
  *
  * Dulu keadaan itu tidak pernah sampai ke sini karena `defaultWalletNameFor()`
  * menambalkan dompet 'Tunai' (konteks Keluarga) pada konteks yang tidak punya
- * dompet — catatan dari konteks "Bersama" memotong saldo Tunai tanpa user
+ * dompet - catatan dari konteks "Bersama" memotong saldo Tunai tanpa user
  * sadari. Pagar ini hidup di store, bukan cuma di komponen, supaya lubang yang
  * sama tidak bisa kembali lewat jalur tulis mana pun (FAB, modal web, kalender,
  * AI capture). Yang dikatakan ke user saat ditolak ada di
  * `TRANSACTION_NO_WALLET_COPY` (`lib/data/history.ts`).
  *
  * ── PAGAR SALDO SUB-NOL (paket 74) ───────────────────────────────────────────
- * Uang yang KELUAR dari dompet HIDUP — `expense` DAN `saving` (setoran celengan
- * ditulis sebagai transfer satu sisi, jadi ia juga memotong saldo) — ditolak di
+ * Uang yang KELUAR dari dompet HIDUP - `expense` DAN `saving` (setoran celengan
+ * ditulis sebagai transfer satu sisi, jadi ia juga memotong saldo) - ditolak di
  * sini kalau nominalnya melebihi saldo: `null`, tanpa satu baris pun. Ini jalur
  * yang dipakai form manual (FAB/modal web/kalender) dan AI capture
- * (struk/ucapan/chat), jadi pagarnya berlaku untuk semuanya — termasuk pelunasan
+ * (struk/ucapan/chat), jadi pagarnya berlaku untuk semuanya - termasuk pelunasan
  * tagihan yang menulis lewat `postExpense` dan setoran celengan yang menulis
  * lewat `contributeToFund()`. Pemeriksaannya MURNI lewat `walletFundsCheckById()`
  * supaya UI bisa menampilkan alasannya lebih dulu; penolakan di sini adalah pagar
  * terakhir.
  *
  * Nama dompet yang TIDAK dikenal ledger tetap dicatat apa adanya dengan
- * `walletId: ''` (tidak menyentuh saldo mana pun, jadi tidak dijepit) —
+ * `walletId: ''` (tidak menyentuh saldo mana pun, jadi tidak dijepit) -
  * penolakan "dompet kosong" di atas tetap KHUSUS dompet kosong.
  */
 export function postTransaction(input: RecordTransactionInput): MoneyRow | null {
-  /* transfer TIDAK bisa ditulis dari sini — lihat penjelasan di atas */
+  /* transfer TIDAK bisa ditulis dari sini - lihat penjelasan di atas */
   if (input.type === 'transfer') return null
   const amount = normalizeAmount(input.amount)
   if (!amount || amount < 0) return null
@@ -2483,7 +2483,7 @@ export function postTransaction(input: RecordTransactionInput): MoneyRow | null 
   /* ── ID EKSPLISIT = WAJIB HIDUP (paket 103) ───────────────────────────────
      Kalau pemanggil sudah menyertakan `walletId`, dompet itu TIDAK boleh
      diganti diam-diam hanya karena namanya kebetulan sama dengan dompet lain.
-     Dulu id basi/terhapus jatuh kembali ke pencocokan nama — dan kalau user
+     Dulu id basi/terhapus jatuh kembali ke pencocokan nama - dan kalau user
      punya beberapa dompet bernama sama, uangnya bisa memotong dompet yang TIDAK
      dipilih. Sekarang id eksplisit yang tidak hidup = transaksi DITOLAK.
      Pencocokan nama HANYA dipakai kalau id memang tidak dikirim (jalur lama). */
@@ -2498,7 +2498,7 @@ export function postTransaction(input: RecordTransactionInput): MoneyRow | null 
   } else {
     walletId = walletIdOfName(live, walletName)
   }
-  /* SALDO TIDAK BOLEH SUB-NOL — hanya untuk uang yang benar-benar KELUAR dari
+  /* SALDO TIDAK BOLEH SUB-NOL - hanya untuk uang yang benar-benar KELUAR dari
      dompet yang dikenal ledger (dompet tak dikenal menulis `walletId: ''` dan
      tidak memotong saldo). `saving` ikut dijaga: setoran celengan ditulis sebagai
      `transfer` satu sisi, jadi nominalnya mengurangi saldo dompet persis seperti
@@ -2554,7 +2554,7 @@ export interface DebtSettlementResult {
   plan: SettlementPlan
   /** baris yang benar-benar ditulis: [pelunasan] atau [pelunasan, kembalian] */
   rows: MoneyRow[]
-  /** nama dompet yang dipakai — disimpan di riwayat pembayaran (bukan cuma id) */
+  /** nama dompet yang dipakai - disimpan di riwayat pembayaran (bukan cuma id) */
   walletName: string
   walletId: string
   /** saldo dompet SETELAH semua baris ditulis (dibaca dari ledger, bukan dihitung di UI) */
@@ -2564,11 +2564,11 @@ export interface DebtSettlementResult {
 /**
  * Satu pintu untuk pelunasan hutang & penerimaan piutang. `null` = ditolak
  * (nominal tidak sah, dompet tidak ada, atau saldo dompet tidak cukup) dan
- * TIDAK ada satu pun baris yang ditulis — UI menampilkan alasannya ke user.
+ * TIDAK ada satu pun baris yang ditulis - UI menampilkan alasannya ke user.
  *
  * Catatan kembalian: selisih lebih-bayar ditulis sebagai baris `change`, dan
  * PEMBALIK kewajibannya hidup di `plan.changeRecord` (dipakai halaman Kekayaan
- * untuk membuat catatan baru) supaya Net Worth tidak melompat — lihat
+ * untuk membuat catatan baru) supaya Net Worth tidak melompat - lihat
  * `lib/data/wealth-cash.ts`.
  */
 export function postDebtSettlement(input: DebtSettlementInput): DebtSettlementResult | null {
@@ -2601,7 +2601,7 @@ export function postDebtSettlement(input: DebtSettlementInput): DebtSettlementRe
     })
   })
 
-  /* JEJAK: pelunasan menyentuh kas — yang dikirim cuma scope/arah/ada kembalian,
+  /* JEJAK: pelunasan menyentuh kas - yang dikirim cuma scope/arah/ada kembalian,
      bukan nominal pelunasannya */
   trackMoneyEvent('settlement_recorded', {
     scope: 'debt',
@@ -2630,7 +2630,7 @@ export function postDebtSettlement(input: DebtSettlementInput): DebtSettlementRe
  *   · `/wallet/[id]`        → `9001` (angka juga)
  * Id baris ledger `9001+` selalu milik catatan user (mock lama berid 1–900),
  * jadi keduanya disamakan jadi `session-9001`. Tanpa penyamaan ini, hapus di
- * Home tidak akan terlihat di Riwayat — persis temuan audit #7.
+ * Home tidak akan terlihat di Riwayat - persis temuan audit #7.
  *
  * Baris MOCK memakai id layarnya masing-masing (`1`…`16` di Riwayat, `101`… di
  * halaman dompet, `seed-1` di Home). Id-id itu hidup di konstanta halaman yang
@@ -2643,10 +2643,10 @@ function tombstoneKey(id: string | number): string {
 }
 
 /**
- * Tandai baris terhapus. Barisnya TIDAK dibuang dari state — tombstone-nya yang
+ * Tandai baris terhapus. Barisnya TIDAK dibuang dari state - tombstone-nya yang
  * membuat ia hilang dari SEMUA halaman, termasuk baris mock yang hidup di
  * konstanta `lib/data/*` (itu sebabnya dulu catatan yang dihapus "lahir lagi"
- * setiap halaman di-mount ulang — temuan audit #7).
+ * setiap halaman di-mount ulang - temuan audit #7).
  */
 export function removeRow(id: string | number): void {
   const key = tombstoneKey(id)
@@ -2659,12 +2659,12 @@ export function removeRow(id: string | number): void {
   if (row) void deleteRemoteRow(row.id)
 
   /* JEJAK: hapus catatan adalah aksi kritikal (uang bisa "hilang" dari laporan);
-     jenisnya diambil dari baris ledger kalau ada — `'unknown'` untuk baris mock
+     jenisnya diambil dari baris ledger kalau ada - `'unknown'` untuk baris mock
      yang hidup di konstanta halaman. Nominal & nama catatan tidak ikut. */
   trackMoneyEvent('transaction_deleted', { kind: row ? eventKindOf(row.type) : 'unknown' })
 }
 
-/** kebalikan `removeRow` — dipakai tombol Undo di Riwayat & Home */
+/** kebalikan `removeRow` - dipakai tombol Undo di Riwayat & Home */
 export function restoreRow(id: string | number): void {
   const key = tombstoneKey(id)
   if (!live.removedIds.includes(key)) return
@@ -2675,10 +2675,10 @@ export function restoreRow(id: string | number): void {
  * Sembunyikan baris HANYA di perangkat (tombstone), TANPA menghapusnya di server.
  *
  * Dipakai pembatalan pembayaran tagihan (`unmarkBillPaid`): pasangan barisnya
- * harus tetap SEIMBANG di server — baris pengeluaran −500.000 dan baris koreksi
- * +500.000 — supaya uangnya kembali tepat SATU kali. `removeRow()` menghapus
+ * harus tetap SEIMBANG di server - baris pengeluaran −500.000 dan baris koreksi
+ * +500.000 - supaya uangnya kembali tepat SATU kali. `removeRow()` menghapus
  * baris pengeluaran di server, sehingga koreksi +500.000 menjadi pengembalian
- * KEDUA (saldo naik Rp 1.000.000 untuk pembayaran Rp 500.000 — ketahuan lewat
+ * KEDUA (saldo naik Rp 1.000.000 untuk pembayaran Rp 500.000 - ketahuan lewat
  * `wallet_balances` pada uji `qa:bills`).
  *
  * Riwayat tetap membaca "baris yang dibatalkan" karena tombstone ini membuat
@@ -2701,12 +2701,12 @@ export function hideRow(id: string | number): void {
        di dialog = jumlah baris yang benar-benar berubah.
 
    Yang dikembalikan adalah jumlah baris yang BARU ditombstone (id yang sudah
-   terhapus tidak dihitung dua kali) — idempoten: memanggilnya dua kali dengan
+   terhapus tidak dihitung dua kali) - idempoten: memanggilnya dua kali dengan
    daftar yang sama tidak menambah tombstone kedua.
 
    Aturan uangnya tidak berubah sedikit pun: tombstone hanya menyembunyikan
    baris, saldo tetap `opening + Σ baris` (kanon §4.5). Pindah dana yang dihapus
-   lewat jalur ini juga TIDAK mengembalikan uangnya — pembatalan pindah dana
+   lewat jalur ini juga TIDAK mengembalikan uangnya - pembatalan pindah dana
    tetap cuma lewat `cancelTransferRow()` satu per satu (paket 55), dan itu
    disebutkan apa adanya di copy konfirmasinya. */
 export function removeRows(ids: readonly (string | number)[]): number {
@@ -2717,7 +2717,7 @@ export function removeRows(ids: readonly (string | number)[]): number {
 
   commit({ ...live, removedIds: [...live.removedIds, ...keys] })
 
-  /* baris yang memang ada di server ikut dihapus di sana — baris MOCK (yang
+  /* baris yang memang ada di server ikut dihapus di sana - baris MOCK (yang
      hidup di konstanta `lib/data/*`) tidak punya baris di server, jadi
      tombstone lokal sudah cukup, persis pola `removeRow()` */
   for (const key of keys) {
@@ -2726,13 +2726,13 @@ export function removeRows(ids: readonly (string | number)[]): number {
   }
 
   /* JEJAK: satu event untuk satu aksi user. `kind: 'batch'` menandai hapus
-     massal — jenis per barisnya sengaja tidak dikirim supaya satu aksi tidak
+     massal - jenis per barisnya sengaja tidak dikirim supaya satu aksi tidak
      jadi N event; nominal & nama catatan tetap tidak pernah ikut. */
   trackMoneyEvent('transaction_deleted', { kind: 'batch' })
   return keys.length
 }
 
-/** kebalikan `removeRows` — satu commit juga, dipakai tombol Undo hapus-semua */
+/** kebalikan `removeRows` - satu commit juga, dipakai tombol Undo hapus-semua */
 export function restoreRows(ids: readonly (string | number)[]): number {
   const keys = new Set(ids.map((id) => tombstoneKey(id)))
   const next = live.removedIds.filter((key) => !keys.has(key))
@@ -2745,7 +2745,7 @@ export function restoreRows(ids: readonly (string | number)[]): number {
 /* ── HAPUS DOMPET (paket 62) ──────────────────────────────────────────────────
    Sebelum paket ini, `DELETE /api/wallets/:id` SUDAH ada di server
    (`app/api/wallets/[id]/route.ts`) tapi tidak punya satu pun pemanggil di UI:
-   user bisa menambah dompet, mengoreksi saldonya, memindahkan dananya — tapi
+   user bisa menambah dompet, mengoreksi saldonya, memindahkan dananya - tapi
    tidak bisa membuangnya. Dompet contoh yang tidak relevan menumpuk selamanya.
 
    Bentuk "hapus"-nya TOMBSTONE, bukan hapus fisik, dan itu bukan pilihan gaya:
@@ -2753,16 +2753,16 @@ export function restoreRows(ids: readonly (string | number)[]): number {
    dari `snapshot.wallets`. Membuang dompet (beserta `opening`-nya) sementara
    barisnya tetap ada membuat penjumlahan itu tidak seimbang, dan penulisannya
    DITOLAK. Jadi dompet tetap ada di state; yang hilang adalah visibilitasnya di
-   daftar kartu, picker dompet, Total Saldo, dan Net Worth — sementara barisnya
+   daftar kartu, picker dompet, Total Saldo, dan Net Worth - sementara barisnya
    TIDAK ikut dibuang supaya saldo dompet lain tidak bergerak dan riwayat uang
    tetap bisa ditelusuri (kanon §4.5: yang dihapus dompetnya, bukan uangnya).
 
    `rowCount` adalah bagian dari janji ke user (dialog menyebut berapa catatan
-   yang menyentuh dompet ini) — angka itu datang dari `walletRecordCount()`, satu
+   yang menyentuh dompet ini) - angka itu datang dari `walletRecordCount()`, satu
    definisi, bukan hitungan kedua di komponen. */
 
 /**
- * Bukti satu aksi hapus dompet — dipakai copy dialog, toast, dan Undo.
+ * Bukti satu aksi hapus dompet - dipakai copy dialog, toast, dan Undo.
  *
  * Sengaja menyimpan `balance` (saldo saat dihapus) dan `rowCount` (jumlah catatan
  * yang menyentuh dompet itu) supaya laporan & toast bisa menyebut ANGKA, bukan
@@ -2771,7 +2771,7 @@ export function restoreRows(ids: readonly (string | number)[]): number {
 export interface WalletRemoval {
   walletId: string
   name: string
-  /** konteks uang dompet — dipakai jejak analitik (bukan nama/nominalnya) */
+  /** konteks uang dompet - dipakai jejak analitik (bukan nama/nominalnya) */
   context: WalletSeed['context']
   /** saldo dompet saat dihapus (`opening + Σ baris`) */
   balance: number
@@ -2780,7 +2780,7 @@ export interface WalletRemoval {
 }
 
 /**
- * Hapus dompet dari daftar user — SATU-SATUNYA pintu hapus dompet di app.
+ * Hapus dompet dari daftar user - SATU-SATUNYA pintu hapus dompet di app.
  *
  * `null` = tidak ada yang dihapus (id kosong, dompet tidak dikenal, atau sudah
  * dihapus sebelumnya). Urutan kerjanya:
@@ -2789,14 +2789,14 @@ export interface WalletRemoval {
  *      picker, Total Saldo, dan Net Worth dalam satu commit;
  *   2. panggil endpoint yang SUDAH ADA di server (`DELETE /api/wallets/:id`,
  *      lewat `deleteRemoteWallet`) supaya store perangkat & database bercerita
- *      sama — `void` (tidak ditunggu) karena hapus lokal sudah sah, dan tanpa
+ *      sama - `void` (tidak ditunggu) karena hapus lokal sudah sah, dan tanpa
  *      sesi/backend panggilan itu mengembalikan `false` tanpa efek apa pun;
- *   3. JEJAK analitik (`wallet_deleted`) — hanya konteks & ada-tidaknya catatan,
+ *   3. JEJAK analitik (`wallet_deleted`) - hanya konteks & ada-tidaknya catatan,
  *      tanpa nama dompet maupun nominal.
  *
  * Yang TIDAK dilakukan: menghapus baris ledger dompet ini. Barisnya tetap
  * dihitung di saldo & tetap tampil di Riwayat (uang yang sudah keluar tidak
- * kembali — kanon §4.5), dan justru itulah yang menjaga invariant ledger tetap
+ * kembali - kanon §4.5), dan justru itulah yang menjaga invariant ledger tetap
  * seimbang.
  */
 export function removeWalletAccount(id: string): WalletRemoval | null {
@@ -2817,7 +2817,7 @@ export function removeWalletAccount(id: string): WalletRemoval | null {
 
   /* hapus di server lewat endpoint yang sudah ada (paket 62 · temuan audit #2).
      Kalau gagal (offline/token basi), id-nya masuk antrean dan dicoba lagi pada
-     hidrasi / realtime / `online` — tanpa itu dompet "hidup lagi" di perangkat
+     hidrasi / realtime / `online` - tanpa itu dompet "hidup lagi" di perangkat
      lain karena barisnya masih ada di database. */
   void deleteRemoteWallet(wallet.id).then((ok) => {
     if (!ok) pendingWalletDeletes.add(wallet.id)
@@ -2835,14 +2835,14 @@ export function removeWalletAccount(id: string): WalletRemoval | null {
 
 /**
  * Undo hapus dompet: cabut tombstone-nya. `false` = tidak ada yang dipulihkan
- * (dompetnya memang tidak sedang dihapus) — pemanggil memakai itu untuk berkata
+ * (dompetnya memang tidak sedang dihapus) - pemanggil memakai itu untuk berkata
  * jujur kalau jendela Undo sudah lewat.
  *
  * Dompet yang dihidupkan kembali dikirim ulang ke server (`pushWalletToServer`)
  * supaya perangkat kedua melihatnya lagi. BATAS JUJUR yang ditulis apa adanya di
  * laporan: baris ledger yang sudah ter-cascade di sisi database TIDAK bisa
  * dihidupkan kembali lewat jalur ini (`ledger_rows` punya FK `on delete cascade`
- * ke `wallets`) — di perangkat ini barisnya tidak pernah dibuang, jadi angka yang
+ * ke `wallets`) - di perangkat ini barisnya tidak pernah dibuang, jadi angka yang
  * dilihat user tetap konsisten.
  */
 export function restoreWalletAccount(removal: WalletRemoval): boolean {
@@ -2862,7 +2862,7 @@ export function restoreWalletAccount(removal: WalletRemoval): boolean {
 /* ── BATALKAN PINDAH DANA (paket 55) ──────────────────────────────────────────
    Pindah dana yang salah dibatalkan dari jalur hapus yang sama dengan catatan
    lain (Riwayat / Home / dompet detail). Satu perbedaan penting: baris
-   `transfer` menggerakkan DUA dompet, jadi “hapus” saja tidak cukup —
+   `transfer` menggerakkan DUA dompet, jadi “hapus” saja tidak cukup -
    tombstone menyembunyikan catatannya, tapi uangnya tetap ada di dompet tujuan
    dan hilang dari dompet asal.
 
@@ -2874,10 +2874,10 @@ export function restoreWalletAccount(removal: WalletRemoval): boolean {
    yang dilakukan di sini adalah gabungan keduanya, KHUSUS untuk pindah dana:
 
      1. baris `transfer`-nya di-THOMBSTONE (hilang dari semua daftar, server
-        ikut menghapusnya) — persis seperti hapus catatan biasa;
+        ikut menghapusnya) - persis seperti hapus catatan biasa;
      2. DUA baris `balance_adjustment` bertanda ditulis oleh store: +nominal ke
         dompet asal, −nominal ke dompet tujuan. Mesin ledger tidak disentuh
-        sama sekali (`walletDelta`/invariant tetap apa adanya) — yang berubah
+        sama sekali (`walletDelta`/invariant tetap apa adanya) - yang berubah
         hanya baris-baris yang ditulis, dan Σ pengaruhnya nol sehingga kas total
         tidak bergerak.
 
@@ -2894,7 +2894,7 @@ export interface TransferCancellation {
   fromName: string
   toWalletId: string
   toName: string
-  /** id dua baris koreksi yang mengembalikan uangnya — dipakai Undo */
+  /** id dua baris koreksi yang mengembalikan uangnya - dipakai Undo */
   reversalIds: string[]
 }
 
@@ -2903,11 +2903,11 @@ export interface TransferCancellation {
  * bisa dibatalkan, ATAU uangnya sudah terpakai di dompet tujuan.
  *
  * Pemanggil yang mendapat `null` tetap menghapus barisnya seperti biasa
- * (`removeRow`) — jadi catatan mock bertipe `transfer` (yang memang tidak
+ * (`removeRow`) - jadi catatan mock bertipe `transfer` (yang memang tidak
  * menggerakkan saldo apa pun) dan baris non-transfer tetap terhapus normal.
  *
  * Penolakan saat saldo tujuan < nominal: membalikkan uang yang sudah dipakai
- * akan membuat saldo dompet itu MINUS, dan dompet Indonesia tidak bisa minus —
+ * akan membuat saldo dompet itu MINUS, dan dompet Indonesia tidak bisa minus -
  * itu klaim palsu tentang uang user. Yang benar: katakan sisa saldonya, minta
  * user merapikan dulu, dan TIDAK menulis apa pun (barisnya belum dihapus).
  */
@@ -2928,7 +2928,7 @@ export function cancelTransferRow(id: string | number): TransferCancellation | n
   const toName = walletNameOf(live, toWalletId)
   const dateISO = row.dateISO
 
-  /* 1) hapus catatannya — jalur tombstone yang sama dengan hapus biasa */
+  /* 1) hapus catatannya - jalur tombstone yang sama dengan hapus biasa */
   removeRow(row.id)
 
   /* 2) kembalikan uangnya ke DUA dompet, lewat dua baris koreksi bertanda yang
@@ -2968,7 +2968,7 @@ export function cancelTransferRow(id: string | number): TransferCancellation | n
  * di DUA dompet dikembalikan ke keadaan sebelum dibatalkan.
  *
  * Kenapa ada baris KOREKSI BARU di sini, bukan sekadar “cabut tombstone-nya”:
- * kanon paket 46/49/51 — *yang dihapus barisnya, bukan uangnya*. Baris yang
+ * kanon paket 46/49/51 - *yang dihapus barisnya, bukan uangnya*. Baris yang
  * di-tombstone TETAP dihitung di saldo, jadi mencabut tombstone dua baris
  * koreksi pembatalan tidak mengembalikan uangnya; yang terjadi justru catatan
  * pindah dananya muncul lagi sementara saldonya masih seperti setelah
@@ -3007,7 +3007,7 @@ export function undoTransferCancellation(cancellation: TransferCancellation): vo
 /* ── EDIT (BENAR-BENAR EDIT) · paket 48 · temuan B laporan 46 ────────────────
    Sebelum paket ini, "Edit" di Riwayat hidup di `useState` halaman
    (`editedTxs`): nilainya terlihat di halaman yang mengeditnya, sementara Home,
-   `/wallet/[id]`, dan grafik arus uang tetap menampilkan angka lama — lalu
+   `/wallet/[id]`, dan grafik arus uang tetap menampilkan angka lama - lalu
    hilang sama sekali setelah refresh. Satu tindakan, dua cerita (PRD 244).
 
    Sekarang edit menempuh jalur yang SAMA dengan hapus (`removeRow`) dan catat
@@ -3025,7 +3025,7 @@ export function undoTransferCancellation(cancellation: TransferCancellation): vo
        yang ditulis, dan halaman pemanggil tidak boleh berbunyi "tersimpan". */
 
 /**
- * Satu baris MOCK yang boleh diedit — tiga konstanta `lib/data/*` yang
+ * Satu baris MOCK yang boleh diedit - tiga konstanta `lib/data/*` yang
  * benar-benar tampil di daftar transaksi. Id-nya hidup di ruang yang
  * berbeda-beda (`2` di Riwayat, `seed-2` di Home, `101` di halaman dompet),
  * jadi pencariannya memakai kunci tombstone yang sama.
@@ -3049,7 +3049,7 @@ function mockRowByKey(key: string): MockTransactionRow | null {
  * Yang DITOLAK (kontrak paket ini): nominal ≤ 0 / bukan angka, tipe asing, id
  * dompet yang tidak dikenal ledger, dan tanggal yang bukan `YYYY-MM-DD`.
  * Field yang dikosongkan (`name: '  '`, `category: ''`) sengaja DILEWATI, bukan
- * ditulis: mengosongkan nama catatan bukan perbaikan data — barisnya akan tampil
+ * ditulis: mengosongkan nama catatan bukan perbaikan data - barisnya akan tampil
  * sebagai catatan tanpa nama di SEMUA daftar.
  */
 function normalizeRowPatch(patch: RowPatch): RowPatch | null {
@@ -3072,7 +3072,7 @@ function normalizeRowPatch(patch: RowPatch): RowPatch | null {
        dompet yang belum ada di ledger). Id ASING ditolak: baris itu tidak akan
        menggerakkan saldo mana pun, dan itu klaim palsu. Dompet yang sudah
        DIHAPUS tetap lolos di sini karena baris lama miliknya masih boleh
-       diperbaiki (nominal/catatan) — larangan MEMINDAHKAN catatan ke dompet
+       diperbaiki (nominal/catatan) - larangan MEMINDAHKAN catatan ke dompet
        terhapus ada di `planLedgerRowEdit()`. */
     if (walletId !== '' && !live.wallets.some((wallet) => wallet.id === walletId)) {
       return null
@@ -3110,7 +3110,7 @@ function normalizeRowPatch(patch: RowPatch): RowPatch | null {
  * Dompet untuk baris store setelah diedit: `{ walletId, walletName }`.
  *
  * Aturannya satu: **nama dompet yang belum ada di ledger membuat barisnya
- * "belum terhubung" (`walletId: ''`), bukan menebak dompet terdekat** — persis
+ * "belum terhubung" (`walletId: ''`), bukan menebak dompet terdekat** - persis
  * yang dilakukan `postTransaction` saat user mencatat catatan baru dengan dompet
  * yang belum ditambahkan (mis. memilih `OVO` padahal OVO belum jadi dompet).
  * Menebak dompet terdekat justru memindahkan uang user ke dompet yang salah;
@@ -3136,7 +3136,7 @@ function walletForRowAfterEdit(
 }
 
 /**
- * Terapkan patch ke baris LEDGER yang ada (bukan baris pajangan) — TANPA menulis.
+ * Terapkan patch ke baris LEDGER yang ada (bukan baris pajangan) - TANPA menulis.
  *
  * Tiga hal yang sengaja dijaga:
  *   1. **Jenis baris tidak ikut berubah kalau user tidak mengubah tipe.**
@@ -3157,7 +3157,7 @@ function planLedgerRowEdit(row: MoneyRow, patch: RowPatch): MoneyRow | null {
   const wallet = walletForRowAfterEdit(row, patch)
   /* MEMINDAHKAN catatan ke dompet yang sudah dihapus DITOLAK (paket 102): baris
      itu tidak muncul di halaman dompet mana pun dan namanya akan kosong. Baris
-     yang SUDAH berada di dompet terhapus tetap boleh diedit (nominal/catatan) —
+     yang SUDAH berada di dompet terhapus tetap boleh diedit (nominal/catatan) -
      uang yang sudah keluar tidak boleh kehilangan riwayatnya hanya karena
      dompetnya dibuang user. */
   if (
@@ -3199,12 +3199,12 @@ function planLedgerRowEdit(row: MoneyRow, patch: RowPatch): MoneyRow | null {
  *
  * Edit dulu sama sekali tidak memeriksa saldo: menaikkan nominal pengeluaran,
  * mengubah pemasukan jadi pengeluaran, atau memindahkan pengeluaran ke dompet
- * yang lebih tipis bisa membuat dompet MINUS — padahal catat dan hapus sudah
+ * yang lebih tipis bisa membuat dompet MINUS - padahal catat dan hapus sudah
  * dijaga. Pagar ini memakai rumus saldo yang sama (`opening + Σ baris`) supaya
  * tidak ada rumus kedua.
  *
  * Yang ditolak hanya PENURUNAN yang melewati nol. Saldo minus yang sudah ada
- * sebelumnya (data lama) tidak memblokir edit yang memperbaikinya — kalau tidak,
+ * sebelumnya (data lama) tidak memblokir edit yang memperbaikinya - kalau tidak,
  * satu-satunya jalan keluarnya justru tertutup.
  */
 function walletDippedBelowZero(
@@ -3231,11 +3231,11 @@ function editLedgerRow(row: MoneyRow, patch: RowPatch): MoneyRow | null {
   if (!nextRow) return null
 
   const rows = live.rows.map((candidate) => (candidate.id === row.id ? nextRow : candidate))
-  /* SALDO TIDAK BOLEH SUB-NOL — pagar yang sama dengan `postExpense`/
+  /* SALDO TIDAK BOLEH SUB-NOL - pagar yang sama dengan `postExpense`/
      `postTransfer`, tapi diukur pada baris HASIL edit (bukan cuma selisihnya). */
   if (walletDippedBelowZero(live.rows, rows)) return null
   commit({ ...live, rows })
-  /* PATCH DI SERVER (paket 48): `pushRowToServerResult` TIDAK bisa dipakai untuk edit —
+  /* PATCH DI SERVER (paket 48): `pushRowToServerResult` TIDAK bisa dipakai untuk edit -
      barisnya sudah ada dan `client_tx_id`-nya unique, jadi jawabannya 23505 yang
      diterjemahkan sebagai "sudah tersimpan" padahal isinya masih lama. */
   void updateRemoteRow(nextRow)
@@ -3243,11 +3243,11 @@ function editLedgerRow(row: MoneyRow, patch: RowPatch): MoneyRow | null {
 }
 
 /**
- * SIMPAN HASIL EDIT — satu-satunya pintu edit di app (dipakai Riwayat &
+ * SIMPAN HASIL EDIT - satu-satunya pintu edit di app (dipakai Riwayat &
  * `/wallet/[id]`; tidak ada lagi `editedTxs` di state halaman).
  *
  * Mengembalikan `null` kalau TIDAK ada yang ditulis (input tidak sah, baris
- * tidak dikenal, barisnya sudah dihapus, atau saldo dompet akan jadi minus) —
+ * tidak dikenal, barisnya sudah dihapus, atau saldo dompet akan jadi minus) -
  * pemanggil memakai itu untuk memutuskan apakah boleh berbunyi "tersimpan".
  * Untuk memisahkan penolakan SALDO dari penolakan lain, pemanggil bisa bertanya
  * lebih dulu lewat `editFundsProblem()`.
@@ -3258,7 +3258,7 @@ export function editRow(
 ): MoneyRow | HistoryTransaction | HomeMoneyRow | null {
   const key = tombstoneKey(id)
   /* HAPUS MENANG ATAS EDIT: baris yang sudah dihapus tidak dihidupkan kembali
-     oleh edit — kalau tidak, tombol Undo kehilangan artinya. */
+     oleh edit - kalau tidak, tombol Undo kehilangan artinya. */
   if (live.removedIds.includes(key)) return null
 
   const normalized = normalizeRowPatch(patch)
@@ -3293,7 +3293,7 @@ export function editRow(
 }
 
 /**
- * Apakah edit ini akan DITOLAK karena saldo dompet bakal minus — dan dompet mana
+ * Apakah edit ini akan DITOLAK karena saldo dompet bakal minus - dan dompet mana
  * yang kehabisan saldo.
  *
  * MURNI terhadap state saat ini (tidak menulis apa pun), dipakai UI Riwayat &
@@ -3301,7 +3301,7 @@ export function editRow(
  * Tanpa ini, penolakan saldo terasa seperti tombol "Simpan" yang tidak bekerja.
  *
  * `null` = tidak ada masalah saldo (bisa jadi patch-nya memang tidak sah atau
- * barisnya bukan baris ledger — dua hal itu ditangani `editRow` sendiri).
+ * barisnya bukan baris ledger - dua hal itu ditangani `editRow` sendiri).
  */
 export function editFundsProblem(
   id: string | number,
@@ -3336,18 +3336,18 @@ export interface NewWalletInput {
   /** saldo pembuka yang diketik user (0 kalau dikosongkan) */
   opening: number
   /**
-   * Konteks uang dompet baru (paket 47) — opsional, default 'pribadi' (perilaku
+   * Konteks uang dompet baru (paket 47) - opsional, default 'pribadi' (perilaku
    * lama). Halaman `/wallet` mengirim konteks yang sedang aktif supaya dompet
    * yang ditambah saat konteks "Keluarga" benar-benar muncul di daftar keluarga;
    * tanpa ini, empty state per konteks jadi jalan buntu (tambah dompet tapi
-   * daftarnya tetap kosong). Dompet tetap satu-satunya pemilik fakta konteksnya —
+   * daftarnya tetap kosong). Dompet tetap satu-satunya pemilik fakta konteksnya -
    * baris catatan TIDAK menyimpan konteks sendiri.
    */
   context?: MoneyContext
 }
 
 /**
- * Resep warna dompet baru — TIDAK PERNAH dari user. Resepnya berputar dari
+ * Resep warna dompet baru - TIDAK PERNAH dari user. Resepnya berputar dari
  * palet kanon (`walletCardRecipe`), jadi mustahil ada kartu dengan gradien di
  * luar sistem warna app. Band/muka versi deck Home diambil dari keluarga
  * Evergreen yang sama (lihat docs/theme/PALETTE.md).
@@ -3372,7 +3372,7 @@ function walletRecipeFor(index: number): Pick<
  *
  * `null` = DITOLAK dan tidak ada yang ditulis: nama kosong/sudah dipakai dompet
  * HIDUP lain (paket 103). Aturan "satu nama = satu dompet" sekarang hidup di
- * store, bukan cuma di form — supaya pemanggil lain (onboarding, demo, API)
+ * store, bukan cuma di form - supaya pemanggil lain (onboarding, demo, API)
  * tidak bisa melahirkan dompet kembar yang tidak bisa dibedakan pemilih dompet.
  *
  * Dompet kembar WARISAN yang sudah terlanjur ada di akun user TIDAK disentuh:
@@ -3389,7 +3389,7 @@ export function addWalletAccount(input: NewWalletInput): WalletSeed | null {
     id: nextWalletId(live.wallets),
     name,
     /* Pemegang dompet: nama dompet pertama yang sudah ada (biasanya milik user
-       sendiri). Sebelumnya di sini ada nama karangan `'Jon Snow'` — identitas
+       sendiri). Sebelumnya di sini ada nama karangan `'Jon Snow'` - identitas
        yang tidak pernah dimiliki siapa pun. Kalau belum ada dompet lain, kolomnya
        dibiarkan KOSONG dan akan terisi dari sesi saat disimpan ke server
        (`POST /api/wallets` menulis `holder: auth.user.name`). */
@@ -3407,7 +3407,7 @@ export function addWalletAccount(input: NewWalletInput): WalletSeed | null {
      sengaja dimatikan: `flushMoneyQueues()`/`flushPendingSync()` langsung
      pulang, dan hidrasi tidak membaca server sama sekali. Akibatnya user yang
      menghapus akun lalu memulai lagi (onboarding ulang / tambah dompet) hanya
-     punya dompet di perangkat ini, tanpa satu pun percobaan kirim — dan
+     punya dompet di perangkat ini, tanpa satu pun percobaan kirim - dan
      perangkat lain melihat akun kosong.
 
      Menambah dompet adalah bukti paling jelas bahwa akunnya dipakai lagi, jadi
@@ -3431,7 +3431,7 @@ export function addWalletAccount(input: NewWalletInput): WalletSeed | null {
 }
 
 /**
- * PASTIKAN dompet dengan nama ini ADA — buat kalau belum, pakai yang sudah ada
+ * PASTIKAN dompet dengan nama ini ADA - buat kalau belum, pakai yang sudah ada
  * kalau sudah. Idempoten.
  *
  * Kenapa perlu, padahal `addWalletAccount()` sudah ada: `addWalletAccount()`
@@ -3442,7 +3442,7 @@ export function addWalletAccount(input: NewWalletInput): WalletSeed | null {
  * walau fungsinya dipanggil dua kali (mis. "Lanjut" lalu "Catat Pertama", atau
  * onboarding diulang lewat `?ulang=1`).
  *
- * ATURAN PENTING: dompet yang SUDAH ada dikembalikan APA ADANYA — `opening`
+ * ATURAN PENTING: dompet yang SUDAH ada dikembalikan APA ADANYA - `opening`
  * tidak pernah ditimpa. Saldo dompet hidup adalah `opening + Σ baris`, jadi
  * menulis ulang `opening` dari formulir akan menggeser saldo user tanpa satu
  * baris pun yang menjelaskannya (dan bisa membuat invariant ledger gagal).
@@ -3457,7 +3457,7 @@ export function ensureWalletAccount(input: NewWalletInput): WalletSeed | null {
   return addWalletAccount({ ...input, name })
 }
 
-/** bentuk perubahan identitas dompet — semuanya opsional */
+/** bentuk perubahan identitas dompet - semuanya opsional */
 export interface WalletIdentityPatch {
   name?: string
   holder?: string
@@ -3473,13 +3473,13 @@ export interface WalletIdentityPatch {
  *
  *   1. NAMA WAJIB & UNIK per akun (tanpa peduli huruf besar/kecil). Ledger
  *      mencocokkan dompet terutama lewat `walletId`, tapi pemilih dompet di app
- *      ini menampilkan nama — dua dompet bernama sama membuat user tidak bisa
+ *      ini menampilkan nama - dua dompet bernama sama membuat user tidak bisa
  *      membedakan baris mana yang akan terpotong.
  *   2. `walletName` di SETIAP baris ledger dompet ini ikut diperbarui, karena
  *      nama itu disimpan denormalisasi di barisnya (dipakai Riwayat, Home,
  *      Budget, dan log pindah dana). Tanpa langkah ini, mengganti nama dompet
  *      meninggalkan baris lama bercerita tentang dompet yang "tidak ada".
- *   3. `walletId` TIDAK PERNAH berubah — rujukan dompet di tagihan, celengan,
+ *   3. `walletId` TIDAK PERNAH berubah - rujukan dompet di tagihan, celengan,
  *      dan pelunasan hutang tetap sah.
  *
  * `null` = ditolak (dompet tidak ada/dihapus, nama kosong, atau nama sudah
@@ -3539,7 +3539,7 @@ export function addPoolWallet(): string | null {
     type: candidate.kind === 'bank' ? 'Bank' : candidate.kind === 'ewallet' ? 'E-Wallet' : 'Cash',
     context: candidate.context,
     /* muka kartu `/wallet` dari resep kanon, sedangkan band + muka versi deck
-       mengikuti kandidatnya — kartunya terasa satu dompet yang sama di dua
+       mengikuti kandidatnya - kartunya terasa satu dompet yang sama di dua
        halaman, dan tetap di dalam palet */
     color: recipe.color,
     face: recipe.face,
@@ -3570,7 +3570,7 @@ export function displayTypeOf(row: LedgerRow): TransactionType {
   return 'transfer'
 }
 
-/** nominal pajangan SELALU positif — arah uang dibaca dari `displayTypeOf` */
+/** nominal pajangan SELALU positif - arah uang dibaca dari `displayTypeOf` */
 export function displayAmountOf(row: LedgerRow): number {
   return Math.abs(row.amount)
 }
@@ -3599,7 +3599,7 @@ export function toHistoryTransaction(row: MoneyRow): HistoryTransaction {
  * URUTANNYA DITULIS DI SINI, SATU KALI (paket 48):
  *   hapus (tombstone) MENANG atas edit (`rowOverrides`), dan edit MENANG atas
  *   baris aslinya. Baris store sendiri sudah diperbarui di barisnya, jadi
- *   override-nya memang tidak ada — tapi penerapannya tetap di sini supaya
+ *   override-nya memang tidak ada - tapi penerapannya tetap di sini supaya
  *   urutan itu hidup di satu tempat, bukan di tiap halaman yang bisa lupa.
  */
 export function recordedTransactions(snapshot: MoneySnapshot): HistoryTransaction[] {
@@ -3609,7 +3609,7 @@ export function recordedTransactions(snapshot: MoneySnapshot): HistoryTransactio
 }
 
 /**
- * Log "Pindah Dana Terakhir" untuk halaman Dompet & Akun — TURUNAN dari baris
+ * Log "Pindah Dana Terakhir" untuk halaman Dompet & Akun - TURUNAN dari baris
  * ledger `transfer` yang punya dompet lawan, bukan daftar kedua yang hidup di
  * state halaman (dulu begitu: `transfers` lokal, jadi log-nya hilang saat
  * refresh dan tidak pernah muncul di Riwayat).
@@ -3626,7 +3626,7 @@ export function transferLogOf(snapshot: MoneySnapshot): WalletTransferRecord[] {
         fromName: row.walletName,
         /* nama dompet lawan dibaca TERMASUK dompet yang sudah dihapus (paket 62):
            kalau lookup "dompet hidup" yang dipakai, log pindah dana ke dompet yang
-           sudah dibuang user akan berbunyi "Pindah ke " — rujukan yatim */
+           sudah dibuang user akan berbunyi "Pindah ke " - rujukan yatim */
         toName: walletNameAnyOf(snapshot, row.counterWalletId ?? ''),
         ...(note ? { note } : {}),
       }
@@ -3641,7 +3641,7 @@ export function transferLogOf(snapshot: MoneySnapshot): WalletTransferRecord[] {
  * menggerakkan DUA dompet: saldo dompet tujuan juga berubah, dan user berhak
  * melihat di halaman dompet itu dari mana uangnya datang.
  *
- * Fungsi ini melengkapinya TANPA tipe data baru — bentuknya tetap
+ * Fungsi ini melengkapinya TANPA tipe data baru - bentuknya tetap
  * `HistoryTransaction` yang sama, cuma dibaca dari sisi penerima, dan
  * `applyRowOverride()` tetap berlaku supaya hasil edit di Riwayat ikut terbaca
  * di sini. Namanya sengaja barisnya sendiri (“Pindah ke GoPay” di halaman GoPay
@@ -3658,18 +3658,18 @@ export function incomingTransfersFor(
 }
 
 /**
- * Catatan yang MENEMPEL di satu dompet — SATU-SATUNYA cara halaman dompet
+ * Catatan yang MENEMPEL di satu dompet - SATU-SATUNYA cara halaman dompet
  * mengumpulkan barisnya (paket 59 · item 59.3).
  *
  * Identitasnya `row.walletId === walletId`, BUKAN nama dompet. Sebelumnya
  * `/wallet/[id]` mencocokkan baris sesi lewat `tx.wallet === wallet.name`;
  * karena nama boleh sama (dan user memang bisa menambah "BCA" kedua), catatan
- * satu dompet bisa muncul di dompet lain — dan `applyRowOverride` di halaman itu
+ * satu dompet bisa muncul di dompet lain - dan `applyRowOverride` di halaman itu
  * membuat hasilnya terlihat seperti data yang sah.
  *
  * Baris lama yang `walletId`-nya kosong (dompetnya belum ada di ledger) SENGAJA
  * tidak masuk ke dompet mana pun: menebak dompet terdekat sama dengan
- * memindahkan uang user ke tempat yang tidak ia pilih — lebih jujur tampil di
+ * memindahkan uang user ke tempat yang tidak ia pilih - lebih jujur tampil di
  * Riwayat dengan penanda "Belum berkonteks".
  */
 export function walletTransactionsOf(
@@ -3689,7 +3689,7 @@ export function walletTransactionsOf(
  *
  * `''` = konteks ini BELUM punya dompetnya sendiri, dan itu jawaban yang sah.
  * Sampai paket 58 fungsi ini jatuh ke `TRANSACTION_FALLBACK_WALLET` ('Tunai')
- * — dompet yang konteksnya **Keluarga**. Akibatnya catatan yang dibuat sambil
+ * - dompet yang konteksnya **Keluarga**. Akibatnya catatan yang dibuat sambil
  * switcher di posisi "Bersama" memotong saldo Tunai tanpa user sadari: dompet
  * yang tidak ia pilih dan tidak ia lihat di konteks itu (temuan audit #1 paket
  * 59). Konteks tanpa dompet TIDAK boleh diam-diam menempel ke dompet lain, jadi
@@ -3701,7 +3701,7 @@ export function defaultWalletNameFor(ctx: MoneyContext): string {
   /* Nama kanon (BCA/GoPay/OVO/Tunai) didahulukan bila ada, TAPI dompet buatan user
      sendiri tidak boleh diabaikan: konteks yang isinya cuma dompet baru (mis.
      "Dompet Keluarga") dulu mengembalikan `''` sehingga form catatan menolak
-     menulis dengan alasan "belum ada dompet" padahal dompetnya jelas ada — itu
+     menulis dengan alasan "belum ada dompet" padahal dompetnya jelas ada - itu
      bug yang membuat catatan kalender konteks Keluarga mustahil dibuat.
      Perbandingan nama memakai `walletNameKey()` (paket 103): "bca " dan "BCA"
      adalah dompet yang sama, jadi keduanya sama-sama diakui sebagai kanon. */
@@ -3711,21 +3711,21 @@ export function defaultWalletNameFor(ctx: MoneyContext): string {
 }
 
 /**
- * Dompet untuk kartu konfirmasi AI (paket 79) — MURNI terhadap snapshot.
+ * Dompet untuk kartu konfirmasi AI (paket 79) - MURNI terhadap snapshot.
  *
  * Akar temuan "Belum berkonteks": kartu konfirmasi AI menawarkan daftar dompet
  * STATIS (`TRANSACTION_WALLET_OPTIONS`: BCA/GoPay/OVO/Tunai) dan menulis nama itu
  * apa adanya. Begitu nama tebakan AI tidak ada di ledger user (`walletIdOfName`
  * → `''`), barisnya lahir tanpa dompet: ia tampil di SEMUA konteks dengan badge
  * **"Belum berkonteks"** dan tidak memotong saldo mana pun. AI yang memilih
- * dompet yang tidak dimiliki user bukan kesalahan user — jadi kartu harus
+ * dompet yang tidak dimiliki user bukan kesalahan user - jadi kartu harus
  * menawarkan DOMPET MILIK USER, bukan daftar kanon.
  *
  * Tiga nilai yang dikembalikan, dan semuanya dipakai UI supaya tidak ada
  * keputusan yang disembunyikan:
  *   · `options`      → nama dompet hidup yang boleh dipilih (konteks aktif dulu)
  *   · `value`        → yang benar-benar dipakai: tebakan AI KALAU dompetnya
- *                      memang dimiliki user (walau konteksnya lain — itu dompet
+ *                      memang dimiliki user (walau konteksnya lain - itu dompet
  *                      MILIKNYA, tampil di kartu, dan memang itu yang ia sebut),
  *                      kalau tidak dompet kanon pertama di konteks aktif;
  *                      `''` = konteks ini belum punya dompet sendiri
@@ -3741,7 +3741,7 @@ export function defaultWalletNameFor(ctx: MoneyContext): string {
  *
  * Nama dompet yang sama dipakai lebih dari satu kali (user boleh punya dua "BCA"):
  * pilihan di daftar di-dedupe, dan karena pencocokan dompet di app ini memang
- * by-name, barisnya mengikuti dompet pertama dengan nama itu — persis seperti
+ * by-name, barisnya mengikuti dompet pertama dengan nama itu - persis seperti
  * perilaku form lain, bukan aturan baru.
  */
 export interface CaptureWalletChoice {
@@ -3751,7 +3751,7 @@ export interface CaptureWalletChoice {
   /**
    * true = dompet yang dipakai ada di konteks LAIN daripada konteks aktif.
    *
-   * Contoh nyata: switcher di "Bersama", user mengetik "airminum 5k" — AI menebak
+   * Contoh nyata: switcher di "Bersama", user mengetik "airminum 5k" - AI menebak
    * `Tunai`, dan dompet itu memang MILIK user (Keluarga). Catatannya sah, tapi
    * konteksnya bukan yang sedang dibuka, jadi kartu konfirmasi mengatakannya
    * (`AI_CAPTURE_COPY.walletOtherContextNote`) alih-alih membiarkan user
@@ -3763,7 +3763,7 @@ export interface CaptureWalletChoice {
    * konteks uang yang sedang aktif (paket 81).
    *
    * Ini jawaban untuk pertanyaan "kalau menambah transaksi, defaultnya pakai
-   * dompet yang mana?" — dan jawabannya dinyatakan di kartu, bukan disimpan di
+   * dompet yang mana?" - dan jawabannya dinyatakan di kartu, bukan disimpan di
    * kepala user: urutannya tebakan user sendiri (kalau dompetnya memang miliknya)
    * → dompet kanon pertama di konteks aktif → dompet pertama di konteks itu.
    * `false` = user menyebut dompetnya sendiri; `true` = app yang mengisi.
@@ -3795,7 +3795,7 @@ export function captureWalletChoice(
     unknownGuess: guess && !match ? guess : '',
     outsideContext: value !== '' && !inContext.includes(value),
     /* dompet diisi APP (bukan user): hanya mungkin kalau tebakannya tidak
-       menemukan dompet milik user — lihat catatan `fromContext` di atas */
+       menemukan dompet milik user - lihat catatan `fromContext` di atas */
     fromContext: value !== '' && !match,
   }
 }
@@ -3803,7 +3803,7 @@ export function captureWalletChoice(
 /**
  * Nama dompet kartu konfirmasi AI, dalam URUTAN yang dipakai kartu itu:
  * konteks uang aktif lebih dulu, baru dompet konteks lain (pindah konteks tetap
- * sah — sama seperti sheet Pindah Dana). Nama kembar dibuang karena pencocokan
+ * sah - sama seperti sheet Pindah Dana). Nama kembar dibuang karena pencocokan
  * dompet di app ini by-name: dua dompet bernama sama = satu tujuan baris.
  *
  * Satu tempat saja, supaya pilihan NAMA (`captureWalletChoice`) dan pilihan
@@ -3819,7 +3819,7 @@ function captureWalletNames(
     .filter((wallet) => wallet.context !== ctx)
     .map((wallet) => wallet.name)
   /* nama kembar dibandingkan dengan kunci trim+lowercase (paket 103), bukan
-     lowercase mentah — "BCA " dan " bca" adalah dompet yang sama */
+     lowercase mentah - "BCA " dan " bca" adalah dompet yang sama */
   const seen = new Set<string>()
   const options = [...inContext, ...otherContexts].filter((name) => {
     const key = walletNameKey(name)
@@ -3835,12 +3835,12 @@ function captureWalletNames(
  * (paket 81): `{ id, label, displayLabel, balance }` dengan `id` yang DIJAMIN
  * unik, urut konteks aktif lebih dulu.
  *
- * PAKET 102 — SATU BARIS PER DOMPET, bukan per nama. Dulu daftar ini di-dedupe
+ * PAKET 102 - SATU BARIS PER DOMPET, bukan per nama. Dulu daftar ini di-dedupe
  * lewat `walletOptionsFor()`; akibatnya kartu konfirmasi AI juga hanya bisa
  * menawarkan satu dari beberapa dompet bernama sama (persis keluhan "dompet
  * kedua tidak ada di pilihan"). Nilai yang dikirim balik sekarang ID
  * (`draft.walletId`), jadi memilih "BCA · ••0849" benar-benar memotong dompet
- * itu — bukan BCA pertama yang kebetulan namanya sama.
+ * itu - bukan BCA pertama yang kebetulan namanya sama.
  *
  * Urutan nama untuk keputusan default TETAP dari `captureWalletChoice()`; fungsi
  * ini hanya bentuk tampilan dari dompet-dompets yang sama.
@@ -3853,7 +3853,7 @@ export function captureWalletOptionsFor(
   const inContextIds = new Set(
     filterWalletsByContext(liveWalletSeeds(snapshot), ctx).map((wallet) => wallet.id),
   )
-  /* konteks aktif dulu, lalu konteks lain — urutan ini sama dengan
+  /* konteks aktif dulu, lalu konteks lain - urutan ini sama dengan
      `captureWalletNames()` sejak paket 81 */
   return [
     ...all.filter((option) => inContextIds.has(option.id)),

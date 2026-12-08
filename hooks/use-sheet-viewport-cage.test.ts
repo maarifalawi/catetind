@@ -5,9 +5,9 @@ import { KEYBOARD_OPEN_THRESHOLD, computeSheetViewport } from './use-sheet-viewp
    Yang dikunci di sini adalah matematika "kandang" yang menyelamatkan sheet dari
    bug keyboard iOS Safari: tinggi = visual viewport (bukan layout viewport),
    `top` = offsetTop (Safari menggeser visual viewport untuk mengejar input), dan
-   deteksi keyboard yang harus benar di DUA mesin — iOS (layout viewport tetap)
+   deteksi keyboard yang harus benar di DUA mesin - iOS (layout viewport tetap)
    maupun Chrome Android `interactive-widget=resizes-content` (layout menyusut).
-   Fungsi murni dipakai apa adanya oleh hook-nya — bukan salinan aturannya. */
+   Fungsi murni dipakai apa adanya oleh hook-nya - bukan salinan aturannya. */
 
 describe('computeSheetViewport', () => {
   it('tanpa keyboard: kandang setinggi layar dan tanpa offset', () => {

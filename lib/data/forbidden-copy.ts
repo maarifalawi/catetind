@@ -11,7 +11,7 @@ export const FORBIDDEN_COPY: readonly string[] = [
   'Seluruh catatan bareng di dalamnya ikut terhapus',
   // 2
   'Kalau kamu cuma mau berhenti ikut, pakai "Keluar"',
-  // 3 — blok skala di halaman Riwayat (label + seluruh variasi angkanya)
+  // 3 - blok skala di halaman Riwayat (label + seluruh variasi angkanya)
   '> Rp 28.520',
   '< Rp 13.800',
   'Rp 13.800–Rp 28.520',

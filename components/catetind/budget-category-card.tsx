@@ -15,7 +15,7 @@ import {
 } from '@/lib/data/budget'
 
 /* ── Satu baris budget kategori (Zona A) ─────────────────────────────────────
-   REDESAIN (paket 100) — bentuknya berubah, bukan cuma warnanya:
+   REDESAIN (paket 100) - bentuknya berubah, bukan cuma warnanya:
 
      ikon 40px · nama + terpakai/limit + status · CINCIN 46px · hapus
 
@@ -25,7 +25,7 @@ import {
        atas bar). Jadi informasi pacing tidak hilang, tapi tidak lagi memakan
        satu baris sendiri.
 
-   Warna status cuma dipakai di busur, titik kecil, dan cincin — teks tetap
+   Warna status cuma dipakai di busur, titik kecil, dan cincin - teks tetap
    forest supaya terbaca. Tombol hapus netral dan (di desktop) baru muncul saat
    baris di-hover, sehingga daftar terlihat tenang.
    ────────────────────────────────────────────────────────────────────────── */
@@ -39,9 +39,9 @@ export function BudgetCategoryCard({
 }: {
   budget: BudgetItem
   masked: boolean
-  /** periode aktif — menentukan posisi garis pacing ideal */
+  /** periode aktif - menentukan posisi garis pacing ideal */
   window: PeriodWindow
-  /** CTA sekunder `Review Pengeluaran →` — aktif saat kategori over budget */
+  /** CTA sekunder `Review Pengeluaran →` - aktif saat kategori over budget */
   onReview?: () => void
   /** hapus kategori ini (buka konfirmasi di halaman pemilik state) */
   onDelete?: (budget: BudgetItem) => void
@@ -67,7 +67,7 @@ export function BudgetCategoryCard({
           </p>
           {/* Baris ini hanya muncul saat kategori lewat limit: satu tombol
               "Review" dengan titik warna status. Label "Masih lega / Mendekati
-              limit / Lewat limit" tidak lagi dicetak di kartu — statusnya
+              limit / Lewat limit" tidak lagi dicetak di kartu - statusnya
               sudah terbaca dari busur cincin (warna + tick pacing). */}
           {over && (
             <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-medium text-forest-muted">

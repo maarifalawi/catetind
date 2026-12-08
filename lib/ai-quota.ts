@@ -1,4 +1,4 @@
-/* ── Kuota AI — SATU-SATUNYA SUMBER ANGKA ("satu sumber kebenaran") ───────────
+/* ── Kuota AI - SATU-SATUNYA SUMBER ANGKA ("satu sumber kebenaran") ───────────
    Semua permukaan yang menampilkan bahan bakar AI membaca dari sini:
 
      • components/catetind/ai-fuel-card.tsx    → kartu sisa kuota di sidebar desktop
@@ -12,18 +12,18 @@
    Kanon angkanya: PRD 4774–4802 (Base Quota · Add-on Paket) dan
    PRD 4892–4933 (AI Usage Meter "Fuel Gauge"). Tabel di bawah adalah SALINAN
    PERSIS tabel PRD; totalnya TIDAK ditulis manual, tapi DITURUNKAN dengan
-   `reduce` — jadi tidak mungkin lagi sidebar bilang "4,99 jt token" sementara
+   `reduce` - jadi tidak mungkin lagi sidebar bilang "4,99 jt token" sementara
    ToS bilang 601.500 (pelanggaran "Harga Konsisten & Transparan", PRD 4594).
 
    Framing selalu SISA ("tanki bensin"), bukan hitungan batas: tidak ada kata
-   habis/limit dan tidak ada warna merah — kanon Domain 2B.2 & 5C.
+   habis/limit dan tidak ada warna merah - kanon Domain 2B.2 & 5C.
    Di produksi cukup ganti isi `lib/ai-usage-store.ts` dengan hasil endpoint usage
    (`ai_usage` di PRD 4806–4886); seluruh komponen cuma membaca turunan dari file
    ini. Satu pengecualian yang DISENGAJA ada kata "habis": keadaan kuota benar-
-   benar habis (`AI_QUOTA_EXHAUSTED_COPY`) — menutupi fakta itu dengan bahasa
+   benar habis (`AI_QUOTA_EXHAUSTED_COPY`) - menutupi fakta itu dengan bahasa
    tanki bensin justru bikin user menekan tombol yang tidak akan bekerja.
 
-   PAKET 84: kuota kini juga bergantung PAKET (`planQuota()` di bagian bawah) —
+   PAKET 84: kuota kini juga bergantung PAKET (`planQuota()` di bagian bawah) -
    paket tanpa AI tidak punya kuota sama sekali, dan paket Sultan tidak dibatasi.
    Aturan kemampuan itu sendiri hidup di `lib/data/pricing.ts`
    (`PLAN_CAPABILITIES`), jadi tidak ada dua daftar kunci. */
@@ -43,7 +43,7 @@ export function compactNumber(value: number): string {
   return `${Math.round(value)}`
 }
 
-/** 200 000 → "200.000" — nominal token mau dibaca PERSIS, bukan disingkat "rb/jt" */
+/** 200 000 → "200.000" - nominal token mau dibaca PERSIS, bukan disingkat "rb/jt" */
 export function formatTokens(tokens: number): string {
   return Math.max(0, Math.round(tokens)).toLocaleString('id-ID')
 }
@@ -54,7 +54,7 @@ export function usedPercent(used: number, limit: number): number {
   return Math.round((used / limit) * 1000) / 10
 }
 
-/** persentase SISA kuota (0–100, satu desimal) — angka yang selalu ditonjolkan */
+/** persentase SISA kuota (0–100, satu desimal) - angka yang selalu ditonjolkan */
 export function remainingPercent(used: number, limit: number): number {
   return Math.round((100 - usedPercent(used, limit)) * 10) / 10
 }
@@ -89,7 +89,7 @@ export function formatDuration(totalSeconds: number): string {
   return `${s} dtk`
 }
 
-/* ── 2. BASE QUOTA (kanon PRD 4778–4786 — termasuk dalam langganan) ───────── */
+/* ── 2. BASE QUOTA (kanon PRD 4778–4786 - termasuk dalam langganan) ───────── */
 
 export type AiQuotaActivityId = 'categorize' | 'chat' | 'ocr' | 'voice' | 'appreciation' | 'recap'
 
@@ -97,9 +97,9 @@ export interface AiQuotaActivity {
   id: AiQuotaActivityId
   /** label baris rincian di fuel gauge */
   label: string
-  /** panggilan per bulan — angka kanon PRD, ubah berarti ubah ToS juga */
+  /** panggilan per bulan - angka kanon PRD, ubah berarti ubah ToS juga */
   calls: number
-  /** estimasi token per panggilan — angka kanon PRD */
+  /** estimasi token per panggilan - angka kanon PRD */
   tokensPerCall: number
 }
 
@@ -112,24 +112,24 @@ export const AI_BASE_QUOTA: AiQuotaActivity[] = [
   { id: 'recap', label: 'Recap mingguan', calls: 5, tokensPerCall: 2_300 },
 ]
 
-/** total panggilan kuota dasar — 800+200+100+150+10+5 = 1.265 (kanon PRD 4786) */
+/** total panggilan kuota dasar - 800+200+100+150+10+5 = 1.265 (kanon PRD 4786) */
 export const AI_BASE_CALLS_TOTAL = AI_BASE_QUOTA.reduce(
   (total, activity) => total + activity.calls,
   0,
 )
 
-/** total token kuota dasar — 224.000+200.000+100.000+60.000+6.000+11.500 = 601.500
+/** total token kuota dasar - 224.000+200.000+100.000+60.000+6.000+11.500 = 601.500
     (harus sama dengan angka yang tertulis di dokumen /terms) */
 export const AI_BASE_TOKENS_TOTAL = AI_BASE_QUOTA.reduce(
   (total, activity) => total + activity.calls * activity.tokensPerCall,
   0,
 )
 
-/* ── 3. PEMAKAIAN — DARI STORE, BUKAN KONSTANTA MATI (paket 42) ──────────────
+/* ── 3. PEMAKAIAN - DARI STORE, BUKAN KONSTANTA MATI (paket 42) ──────────────
    Temuan audit Stage 5 #5: pemakaian dulu konstanta MATI sementara setiap
    panggilan AI/voice/OCR user tidak pernah menambahinya. Akibatnya meter di
    sidebar, Billing, banner Home, dan header AI Coach tidak pernah turun walau
-   kuota benar-benar terpakai — angka pajangan, bukan alat.
+   kuota benar-benar terpakai - angka pajangan, bukan alat.
 
    Sekarang pemakaian hidup di `lib/ai-usage-store.ts` (satu store untuk seluruh
    app, satu langganan). File INI tetap MURNI: ia cuma MENERJEMAHKAN pemakaian
@@ -155,7 +155,7 @@ export interface AiUsageRow extends AiQuotaActivity {
   tokensRemaining: number
 }
 
-/** tabel kanon + pemakaian hidup, siap dirender — komponen tidak hitung apa pun sendiri */
+/** tabel kanon + pemakaian hidup, siap dirender - komponen tidak hitung apa pun sendiri */
 export function aiUsageRows(callsUsed: Record<AiQuotaActivityId, number>): AiUsageRow[] {
   return AI_BASE_QUOTA.map((activity) => {
     /* pemakaian sengaja TIDAK dipotong di batas aktivitas: kelebihannya adalah
@@ -190,7 +190,7 @@ export function aiUsageById(rows: AiUsageRow[]): Record<AiQuotaActivityId, AiUsa
  *   · kuota tidak pernah benar-benar habis, sehingga peringatan "habis" tidak
  *     bisa dipercaya;
  *   · bonus token dari admin (atau top-up yang dibayar) tercampur dengan jatah
- *     karangan itu — user tidak bisa tahu token mana yang nyata.
+ *     karangan itu - user tidak bisa tahu token mana yang nyata.
  * Tangki add-on sekarang HANYA berisi token yang benar-benar tercatat di
  * `ai_addons` (top-up dibayar atau bonus yang diberikan admin).
  */
@@ -203,7 +203,7 @@ export const AI_ADDON_TOKENS_ALLOTMENT = 0
 
    Urutannya mengikuti PRD 4859–4876: kuota dasar dulu, baru add-on. Karena itu
    pemakaian di atas kapasitas dasar disebut `overflowTokens` dan menggerus
-   tangki add-on — bukan hilang tanpa jejak.
+   tangki add-on - bukan hilang tanpa jejak.
 
    Kuota dasar sengaja TIDAK ikut berubah oleh pembelian: persen utama ("X%
    sisa") tetap dihitung dari kuota dasar (PRD 4919–4930), dan token tambahan
@@ -215,7 +215,7 @@ export interface AiAddonTank {
   tokensRemaining: number
   /** token yang sudah dipakai MELEBIHI kuota dasar (dibayar dari tangki ini) */
   overflowTokens: number
-  /** terjemahan ke jumlah catatan AI — satuan yang user rasakan */
+  /** terjemahan ke jumlah catatan AI - satuan yang user rasakan */
   recordsLeft: number
 }
 
@@ -232,11 +232,11 @@ export function aiAddonTank(purchasedTokens: number, overflowTokens = 0): AiAddo
   }
 }
 
-/* ── 4b. SNAPSHOT KUOTA — satu bentuk yang dibaca SEMUA gauge (paket 42) ─────
+/* ── 4b. SNAPSHOT KUOTA - satu bentuk yang dibaca SEMUA gauge (paket 42) ─────
    Sebelumnya tiap gauge membaca konstanta berbeda (`AI_REMAINING_PCT`,
    `AI_RECORDS_LEFT`, `AI_VOICE_*`, `aiAddonTank`) sehingga "kuota habis" tidak
    punya satu definisi pun. Sekarang semuanya lahir dari fungsi ini, dan
-   `exhausted` dihitung dari dua kolam sekaligus — itulah yang dipakai engine
+   `exhausted` dihitung dari dua kolam sekaligus - itulah yang dipakai engine
    input & widget AI untuk mematikan voice/OCR sambil menjelaskan alasannya.
 
    Pemakaian TIDAK di-clamp di batas kuota dasar: kelebihannya masuk tangki
@@ -249,9 +249,9 @@ export interface AiQuotaSnapshot {
   baseTokensUsed: number
   /** sisa kuota dasar (0 = kolam dasar habis) */
   baseTokensRemaining: number
-  /** persen kuota dasar terpakai (bulat) — pemicu soft-nudge Home (>70%) */
+  /** persen kuota dasar terpakai (bulat) - pemicu soft-nudge Home (>70%) */
   usedPct: number
-  /** persen sisa kuota dasar (bulat) — angka yang selalu ditonjolkan */
+  /** persen sisa kuota dasar (bulat) - angka yang selalu ditonjolkan */
   remainingPct: number
   /** sisa kuota dasar diterjemahkan ke jumlah catatan AI */
   recordsLeft: number
@@ -303,14 +303,14 @@ export function aiQuotaSnapshot(
 
 /* Voice: PRD menghitung PANGGILAN (150/bulan), bukan jam. Kalau UI masih ingin
    menampilkan satuan waktu, waktunya DITURUNKAN dari sisa panggilan dengan asumsi
-   rata-rata satu catatan suara ≈ 30 detik — angka panggilan kanon tetap utuh.
+   rata-rata satu catatan suara ≈ 30 detik - angka panggilan kanon tetap utuh.
    Sisa panggilannya sendiri hidup di `AiQuotaSnapshot.voiceCallsRemaining`
    (paket 42), bukan konstanta. */
 export const AI_VOICE_SECONDS_PER_CALL = 30
 
 /* ── 5. ADD-ON PAKET (revisi 17 Nov 2026) ───────────────────────────────────
-   Tiga pilihan kasual "Santai / Reguler / Full Tank" — bukan
-   "Basic/Pro/Enterprise" — sesuai tone Gen-Z. `best` = paket yang di-highlight
+   Tiga pilihan kasual "Santai / Reguler / Full Tank" - bukan
+   "Basic/Pro/Enterprise" - sesuai tone Gen-Z. `best` = paket yang di-highlight
    penuh di modal top-up (Full Tank) dan dipilih otomatis saat modal dibuka. */
 
 export type AiAddonPackageId = 'receh' | 'sedang' | 'gede'
@@ -319,9 +319,9 @@ export interface AiAddonPackage {
   id: AiAddonPackageId
   name: string
   price: number
-  /** token tambahan yang masuk ke tangki — TIDAK hangus walau bulan berganti */
+  /** token tambahan yang masuk ke tangki - TIDAK hangus walau bulan berganti */
   tokens: number
-  /** satu baris manfaat yang tampil di kartu — tanpa angka token teknis */
+  /** satu baris manfaat yang tampil di kartu - tanpa angka token teknis */
   description: string
   best?: boolean
 }
@@ -333,6 +333,11 @@ export interface AiAddonPackage {
  *
  * Token di balik layar tetap diberikan sesuai tingkatan (200rb/400rb/800rb)
  * saat pembayaran lunas; kartu di layar hanya menampilkan manfaat satu baris.
+ *
+ * DURASI = ESTIMASI PEMAKAIAN, BUKAN MASA BERLAKU. Kuota top up TIDAK hangus
+ * setelah periode estimasi lewat: sisa tokennya tetap di akun sampai dipakai.
+ * Karena itu setiap deskripsi menutup dengan "Gak hangus" - kalimat yang
+ * dulunya hilang sehingga user mengira tokennya kedaluwarsa.
  */
 export const AI_ADDON_PACKAGES: AiAddonPackage[] = [
   {
@@ -340,21 +345,23 @@ export const AI_ADDON_PACKAGES: AiAddonPackage[] = [
     name: 'Santai',
     price: 19_000,
     tokens: 200_000,
-    description: '~150x pakai · Cukup 1 bulan',
+    description: '~150x pakai · Estimasi ~1 bulan · Gak hangus',
   },
   {
     id: 'sedang',
     name: 'Reguler',
     price: 34_000,
     tokens: 400_000,
-    description: '~350x pakai · Aman 3 bulan',
+    description: '~350x pakai · Estimasi ~3 bulan · Gak hangus',
   },
   {
     id: 'gede',
     name: 'Full Tank',
     price: 39_000,
     tokens: 800_000,
-    description: '~800x pakai · Puas 6 bulan (cuma Rp 6rb/bln)',
+    /* Rp 39.000 / 6 bulan = Rp 6.500 → "~Rp 6,5rb/bln" (dulu tertulis
+       "cuma Rp 6rb/bln", pembulatan ke bawah yang tidak akurat). */
+    description: '~800x pakai · Estimasi ~6 bulan (~Rp 6,5rb/bln) · Gak hangus',
     best: true,
   },
 ]
@@ -368,10 +375,10 @@ export const AI_ADDON_DEFAULT_PACKAGE_ID: AiAddonPackageId = 'gede'
    token AI tambahan (yang tidak hangus) untuk melanjutkan.
 
    TEKSNYA TIDAK LAGI DI UI (revisi pemilik repo): kalimat panjang ini dulu
-   dicetak dua kali — di modal Top Up dan di kartu Bahan Bakar AI. Keduanya
+   dicetak dua kali - di modal Top Up dan di kartu Bahan Bakar AI. Keduanya
    dicabut supaya layar jual tidak terbaca seperti dokumen. Aturannya TIDAK
    hilang: ia tinggal di `lib/legal/privacy.ts` §6b ("Kuota AI & cara
-   mematikannya") dan `lib/legal/terms.ts` §7 ("Kuota & Token AI") — tempat user
+   mematikannya") dan `lib/legal/terms.ts` §7 ("Kuota & Token AI") - tempat user
    memang mencarinya, dan `lib/ai-quota.test.ts` sekarang menjaga KEDUA dokumen
    itu supaya tidak pernah menjanjikan reset otomatis. */
 
@@ -382,7 +389,7 @@ function localISODateOnly(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`
 }
 
-/** `Date` → `YYYY-MM` (kunci baris `ai_usage`). SATU definisi — dipakai juga
+/** `Date` → `YYYY-MM` (kunci baris `ai_usage`). SATU definisi - dipakai juga
  *  oleh `lib/supabase/ai-usage-remote.ts` supaya kuncinya tidak pernah beda. */
 export function monthKeyOf(date: Date): string {
   return localISODateOnly(date).slice(0, 7)
@@ -394,17 +401,17 @@ export function monthKeyOf(date: Date): string {
 
 export const AI_FUEL_COPY = {
   cardTitle: 'Bahan Bakar AI',
-  /** label pendamping angka besar — selalu "sisa", tidak pernah "terpakai" */
+  /** label pendamping angka besar - selalu "sisa", tidak pernah "terpakai" */
   remainingLabel: 'sisa',
   /* ── NAMA PAKET: TIGA KEADAAN, TIGA KALIMAT (paket 104) ───────────────────
      Dulu satu kalimat cadangan ('Belum ada paket') dipakai untuk dua keadaan
      yang berbeda: "backend belum menjawab" dan "user memang belum beli".
      Akibatnya kartu sempat menuduh user belum punya paket selagi
      `/api/subscription` masih terbang, lalu berubah sendiri setelah jawabannya
-     datang — kartu yang berubah cerita tanpa sebab. */
+     datang - kartu yang berubah cerita tanpa sebab. */
   planUnknown: 'Paket belum terbaca',
   planMissing: 'Belum ada paket',
-  /** keadaan SEBELUM paket selesai dibaca — kartu menunggu, bukan menebak */
+  /** keadaan SEBELUM paket selesai dibaca - kartu menunggu, bukan menebak */
   readingPlan: 'Membaca paket…',
   /**
    * EKOR KARTU UNTUK PAKET TANPA BATAS. Menggantikan "N panggilan · sisa hari":
@@ -438,11 +445,17 @@ export const AI_TOPUP_COPY = {
   /** dipakai modal saat /api/payment/charge belum tersedia / menolak */
   notConfigured: 'Top up belum bisa diproses sekarang. Coba lagi sebentar ya.',
   /* Konfirmasi sesudah bayar (mock). Nominal RUPIAH sengaja tidak diulang di
-     sini: yang user butuh tahu cuma "token-ku nambah berapa" — dan angka token
+     sini: yang user butuh tahu cuma "token-ku nambah berapa" - dan angka token
      itu dibaca dari paket yang sama, bukan disalin manual. */
   successTitle: (packageName: string) => `${packageName} masuk! ⚡`,
   successDescription: (tokens: number) =>
     `+${formatTokens(tokens)} token siap dipakai. Gak ada perpanjangan otomatis.`,
+  /* ── KARTU PEMBAYARAN TOP UP (setelah lunas) ────────────────────────────────
+     Jalur top up TIDAK mengubah paket, jadi halaman `/checkout/selesai`
+     ("Aksesmu aktif") bukan tujuan yang benar: yang bertambah hanya saldo token.
+     Kartu pembayaran karena itu menutup di tempat dengan kalimat ini, lalu
+     membaca ulang meter kuota supaya angka di Pengaturan/AI Coach ikut naik. */
+  settledBody: 'Token AI-mu lagi ditambahkan ke akun. Sisa kuota ikut ter-update sebentar lagi.',
 } as const
 
 /* ── 8. COPY BANNER SOFT-NUDGE DI HOME (kuota AI >70%) ──────────────────────
@@ -465,7 +478,7 @@ export const AI_GAUGE_BANNER_COPY = {
    voice/scan tetap hijau dan user cuma melihat "0% sisa" tanpa tahu apa yang
    masih bisa ia lakukan.
 
-   Aturan degrade-nya sengaja dipilih supaya pencatatan TIDAK pernah berhenti —
+   Aturan degrade-nya sengaja dipilih supaya pencatatan TIDAK pernah berhenti -
    mencatat adalah alasan app ini ada:
      · kategorisasi MANUAL tetap jalan penuh (engine input tidak dikunci);
      · voice & OCR dimatikan, dan dikatakan kenapa + apa penggantinya;

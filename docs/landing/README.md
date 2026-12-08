@@ -1,4 +1,4 @@
-# Landing `/` — Design System CatetInd
+# Landing `/` - Design System CatetInd
 
 Landing publik sekarang hidup di **`/`**. Isinya komponen React + Tailwind di
 `components/landing/lp/*`; `components/landing/*` lama sudah dihapus. Folder ini
@@ -70,7 +70,7 @@ menyimpan keputusan produk, cara kerja alat screenshot/audit, dan sisa risiko.
 - Expired:
   - data tetap bisa dibaca dan **diekspor**;
   - tidak bisa menambah/mengubah data, AI/OCR/voice, atau fitur berbayar;
-  - banner ramah “Masa aktif habis — perpanjang 30 hari”;
+  - banner ramah “Masa aktif habis - perpanjang 30 hari”;
   - `inputLocked = true`, `canUse() = false`.
 - Repo belum punya free tier. **Tidak ada angka limit gratis yang dikarang.**
   Kalau nanti ingin Basic Tier dengan jatah transaksi, itu keputusan produk baru.
@@ -111,7 +111,7 @@ Screenshot rilis ada di `docs/landing/shots/release-*.png`.
 
 ## Sisa risiko / belum selesai
 
-1. **Midtrans recurring tidak dipakai** — ini memang prepaid; tidak ada auto-debit.
+1. **Midtrans recurring tidak dipakai** - ini memang prepaid; tidak ada auto-debit.
 2. **Migrasi SQL sudah diterapkan** ke project Supabase aktif
    (`20261014120000_catetind_prepaid_30_hari`). `pnpm supabase:migrate` juga
    menerapkan migrasi pending `20261013130000_catetind_token_kelas_kartu_dompet`.
@@ -123,8 +123,8 @@ Screenshot rilis ada di `docs/landing/shots/release-*.png`.
    export; elemen DOM mockup Framer belum diport.
 4. **Label “Chat Minca di WhatsApp”** mengandaikan nomor itu dibalas manusia/tim.
    Repo belum punya bot WhatsApp; jangan mengklaim AI chat di WhatsApp.
-5. **Contact form bukan backend** — hanya membuka WhatsApp/email app.
-6. **Free tier belum ada** — expired = read-only penuh.
+5. **Contact form bukan backend** - hanya membuka WhatsApp/email app.
+6. **Free tier belum ada** - expired = read-only penuh.
 7. Data lama tanpa `billing_period` diperlakukan lifetime; pembeli lama tetap
    dipertahankan lewat backfill migrasi.
 8. Perubahan landing sudah di-commit; screenshot QA tetap lokal (di-ignore).

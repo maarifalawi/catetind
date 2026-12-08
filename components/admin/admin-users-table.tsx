@@ -27,13 +27,13 @@ import {
 /* ── TAB USER: CARI → SARING → KELOLA ────────────────────────────────────────
    Satu baris kontrol (pencarian + saringan), satu angka "ditampilkan / cocok",
    lalu tabel 5 kolom. Setiap baris hanya memuat identitas + HITUNGAN aktivitas +
-   keadaan paket — tidak ada isi catatan uang user.
+   keadaan paket - tidak ada isi catatan uang user.
 
    Yang dipadatkan dari versi lama: kolom "Terdaftar", "Terakhir aktif", dan
    "Onboarding" tidak lagi jadi kolom sendiri (tiga kolom sempit yang membuat
    tabel melebar 860px). Terakhir aktif pindah ke baris identitas sebagai
    "· aktif 3 hr lalu", dan onboarding hanya muncul sebagai pill saat BELUM
-   selesai — keadaan yang memang perlu ditindak.
+   selesai - keadaan yang memang perlu ditindak.
    ────────────────────────────────────────────────────────────────────────── */
 
 const FILTERS: { id: AdminUserFilterId; label: string }[] = [
@@ -74,21 +74,21 @@ function PlanCell({ user, nowMs }: { user: AdminUserRow; nowMs: number }) {
   )
 }
 
-/* ── SEL "SISA AI" — berapa persen kuota AI akun ini yang masih tersisa ───────
+/* ── SEL "SISA AI" - berapa persen kuota AI akun ini yang masih tersisa ───────
    Permintaan pemilik repo: di dashboard admin bisa terlihat sisa kuota AI tiap
    user, dalam bentuk PERSEN saja.
 
    Tiga bentuk, tiga arti (lihat `aiQuotaOf` di `lib/admin/filters.ts`):
-     ·  —  → paket tanpa AI (angka apa pun akan menyesatkan)
+     ·  -  → paket tanpa AI (angka apa pun akan menyesatkan)
      ·  ∞  → paket tanpa batas
      · 78% → sisa kuota dasar paket berkuota
    Warnanya memakai palet status kanon yang sama dengan Daily HUD (mint aman,
-   hud-amber mendekati batas, plum lewat batas) — tidak ada warna baru. */
+   hud-amber mendekati batas, plum lewat batas) - tidak ada warna baru. */
 function AiQuotaCell({ user }: { user: AdminUserRow }) {
   const quota = aiQuotaOf(user)
 
   if (quota.kind === 'none') {
-    return <span className="text-[13.5px] text-forest-muted">—</span>
+    return <span className="text-[13.5px] text-forest-muted">-</span>
   }
   if (quota.kind === 'unlimited') {
     return <span className="text-[13.5px] font-medium text-forest">∞</span>
@@ -107,7 +107,7 @@ export function AdminUsersTable({
   nowMs,
 }: {
   users: AdminUserRow[]
-  /** jam yang sama dengan snapshot server — supaya hitungan chip tidak berbeda antar render */
+  /** jam yang sama dengan snapshot server - supaya hitungan chip tidak berbeda antar render */
   nowMs: number
 }) {
   const [query, setQuery] = useState('')
@@ -207,7 +207,7 @@ export function AdminUsersTable({
                 </th>
                 {/* Kolom baru: sisa kuota AI dalam persen. Angkanya turunan dari
                     `aiCallsThisMonth` vs kuota dasar kanon (`aiQuotaOf`), bukan
-                    kolom server baru — pagar privasi `lib/admin/columns.ts` tetap. */}
+                    kolom server baru - pagar privasi `lib/admin/columns.ts` tetap. */}
                 <th
                   className="px-2.5 pb-1.5 text-right font-medium"
                   title="sisa kuota dasar AI bulan berjalan"

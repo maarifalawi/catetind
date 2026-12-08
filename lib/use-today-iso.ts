@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { todayISO } from './time'
 
-/* ── HOOK "HARI INI" — DIPISAH DARI lib/time.ts (paket 57) ───────────────────
+/* ── HOOK "HARI INI" - DIPISAH DARI lib/time.ts (paket 57) ───────────────────
    Kenapa file sendiri, bukan di dalam `lib/time.ts` seperti rencana awal prompt:
    `lib/time.ts` juga mengimpor `localISODate`/`todayISO` ke `lib/data/history.ts`
    dan `lib/data/joint.ts`, yang dibaca SERVER COMPONENT (`app/history/page.tsx`)
@@ -14,12 +14,12 @@ import { todayISO } from './time'
       Component module."
 
    Jadi pembagiannya: fungsi murni tetap di `lib/time.ts` (boleh diimpor siapa
-   saja), hook-nya di sini dengan directive `'use client'` — pola yang sama dengan
+   saja), hook-nya di sini dengan directive `'use client'` - pola yang sama dengan
    `lib/use-push-notifications.ts`. Satu "hari ini", dua pintu masuk sesuai
    lingkungan pemakainya. */
 
 /**
- * "Hari ini" untuk komponen klien — `''` sampai komponen selesai mount.
+ * "Hari ini" untuk komponen klien - `''` sampai komponen selesai mount.
  *
  * Render pertama sengaja string KOSONG (bukan `todayISO()` langsung): HTML server
  * & hasil hidrasi tetap identik, lalu nilainya diisi sekali sesudah mount.

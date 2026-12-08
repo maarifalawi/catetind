@@ -7,7 +7,7 @@ import type { NextRequest } from 'next/server'
    handler + opsi segmen. Pindah ke modul ini membuat route bersih dan tetap
    bisa di-reset oleh tes. */
 
-/** 10 percobaan per 10 menit per alamat IP — kode owner hanya 6 angka */
+/** 10 percobaan per 10 menit per alamat IP - kode owner hanya 6 angka */
 const ATTEMPT_LIMIT = 10
 const ATTEMPT_WINDOW_MS = 10 * 60 * 1000
 /** batas kasar supaya Map tidak tumbuh tanpa henti di proses yang hidup lama */

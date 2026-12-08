@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react'
 import type { ReferralFriend } from '@/lib/data/referral'
 
-/* ── STORE REFERRAL — ANGKA NYATA, MULAI DARI KOSONG ─────────────────────────
+/* ── STORE REFERRAL - ANGKA NYATA, MULAI DARI KOSONG ─────────────────────────
    Sebelum ini `/referral` membaca `referralState` dari `lib/data/referral.ts`:
    kode contoh, jumlah klik karangan, dan lima teman fiktif. Konstanta itu sudah
    DIHAPUS; satu-satunya sumber sekarang `GET /api/referral/me`
@@ -11,16 +11,16 @@ import type { ReferralFriend } from '@/lib/data/referral'
 
    Bentuk state sengaja polos dan SELALU KOSONG sebelum hidrasi:
 
-     · `status`      — `idle`/`loading`/`ready`/`error`; `ready` berarti server
+     · `status`      - `idle`/`loading`/`ready`/`error`; `ready` berarti server
                        benar-benar menjawab, jadi angka nol pun bermakna nol.
-     · `configured`  — `false` = build tanpa backend Supabase. UI mengatakan
+     · `configured`  - `false` = build tanpa backend Supabase. UI mengatakan
                        "belum tersambung", bukan menampilkan angka contoh.
-     · `code`        — `null` = belum ada kode yang bisa dibagikan. Tombol
+     · `code`        - `null` = belum ada kode yang bisa dibagikan. Tombol
                        Bagikan/Copy dimatikan, bukan mengirim link karangan.
 
    Tidak ada persistensi perangkat dengan sengaja: ini data AKUN, bukan data
    perangkat. Kalau dibaca dari IndexedDB, angka lama bisa tampil sebagai milik
-   user setelah pindah akun di perangkat yang sama — persis kelas bug yang
+   user setelah pindah akun di perangkat yang sama - persis kelas bug yang
    ditutup paket 100 untuk store uang. */
 
 export interface ReferralSnapshot {
@@ -33,11 +33,11 @@ export interface ReferralSnapshot {
   /** total token AI yang sudah cair (dari `referral_rewards`) */
   rewardTokens: number
   friends: ReferralFriend[]
-  /** false sampai server menjawab — batas render server ↔ client */
+  /** false sampai server menjawab - batas render server ↔ client */
   hydrated: boolean
 }
 
-/** snapshot untuk render server & render pertama client — SELALU KOSONG */
+/** snapshot untuk render server & render pertama client - SELALU KOSONG */
 const SERVER_SNAPSHOT: ReferralSnapshot = Object.freeze({
   status: 'idle',
   configured: true,
@@ -73,7 +73,7 @@ function commit(next: ReferralSnapshot): void {
 
 /**
  * Berlangganan + hidrasi sekali. Dipanggil `useReferral()`, jadi pembacaan
- * jaringan baru terjadi SETELAH hidrasi React — HTML server dan render pertama
+ * jaringan baru terjadi SETELAH hidrasi React - HTML server dan render pertama
  * client tetap identik (keduanya kosong).
  */
 export function subscribeReferralStore(listener: () => void): () => void {

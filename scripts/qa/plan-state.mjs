@@ -1,12 +1,12 @@
 /**
- * scripts/qa/plan-state.mjs — P6 · keadaan paket di checkout (qa:plan).
+ * scripts/qa/plan-state.mjs - P6 · keadaan paket di checkout (qa:plan).
  *
  * Mengunci bug yang dilaporkan pemilik produk: "user mau mesen, tab webnya
  * bolak-balik doang, nggak masuk ke payment gate."
  *
  * Yang diuji (dengan akun uji sungguhan + cookie sesi nyata):
  *   1. akun yang SUDAH punya paket melihat keadaan "Ini paketmu sekarang.", dan
- *      CTA-nya menuju Dashboard — bukan "Daftar & mulai";
+ *      CTA-nya menuju Dashboard - bukan "Daftar & mulai";
  *   2. membuka `/checkout/bayar?plan=<paket yang dimiliki>` TETAP di halaman itu
  *      (tidak redirect balik ke `/checkout`, tidak ada navigasi berulang);
  *   3. akun tier lebih rendah melihat SELISIH upgrade (Rp30.000) dan tetap bisa
@@ -57,7 +57,7 @@ async function signIn(user, tier) {
   return context
 }
 
-/** selisih lebar dokumen vs viewport — > 0 berarti ada gulir horizontal */
+/** selisih lebar dokumen vs viewport - > 0 berarti ada gulir horizontal */
 async function horizontalOverflow(page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 }
@@ -74,7 +74,7 @@ try {
      (keluhan pemilik produk: posisinya sudah login, tombol Masuk masih di kanan
      atas). Halaman checkout membaca sesi di server dan mengoper `signedIn`.
      Konteks QA ini selebar 390px (mode ponsel), jadi tombolnya ada di dalam
-     menu — diuji lewat panel menu, bukan teks header yang memang kosong. */
+     menu - diuji lewat panel menu, bukan teks header yang memang kosong. */
   await warasPage.locator('[data-landing-menu]').click()
   await warasPage.waitForTimeout(400)
   const menuText = (await warasPage.locator('#landing-nav-menu').innerText()).replace(/\s+/g, ' ')
@@ -148,7 +148,7 @@ try {
   record(
     'checkout',
     'CTA upgrade menyebut nominal selisih',
-    (await lowerPage.getByRole('button', { name: 'Upgrade — bayar Rp 30.000' }).count()) > 0,
+    (await lowerPage.getByRole('button', { name: 'Upgrade - bayar Rp 30.000' }).count()) > 0,
   )
 
   await lowerPage.goto(`${BASE}/checkout/bayar?plan=waras&period=lifetime`, { waitUntil: 'networkidle' })
@@ -167,7 +167,7 @@ try {
 
   /* ── 3 · PENGUNJUNG ANONIM: CTA MEMBUKA SHEET REGISTRASI ────────────────
      Regresi yang dikunci (dilaporkan pemilik produk): `/checkout` adalah
-     halaman PUBLIK — `app/(public)/layout.tsx` sengaja TIDAK memasang provider
+     halaman PUBLIK - `app/(public)/layout.tsx` sengaja TIDAK memasang provider
      app. Dulu `SheetSubmit` memanggil `useSubscriptionGate()` tanpa syarat,
      sehingga begitu sheet registrasi dibuka, React melempar
      "useSubscriptionGate harus dipakai di dalam <SubscriptionGateProvider>"
@@ -219,7 +219,7 @@ log(`\nRingkasan plan-state: ${results.length - failed.length}/${results.length}
 fs.writeFileSync('qa-plan-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }
 

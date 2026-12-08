@@ -184,7 +184,7 @@ export function SecuritySettingsPanel() {
   }
 
   /**
-   * Unduh salinan dari dalam dialog hapus akun — jalur yang sama dengan panel
+   * Unduh salinan dari dalam dialog hapus akun - jalur yang sama dengan panel
    * Export Data (`lib/money/export.ts`), sengaja disediakan DI SINI supaya user
    * tidak perlu menutup dialog, mencari menu lain, lalu mengulang dari awal.
    */
@@ -246,7 +246,7 @@ export function SecuritySettingsPanel() {
      *
      * Alasannya bukan estetika: state di MEMORY app ini juga harus ikut bersih.
      * Kunci app (PIN) menyimpan `enabled`/`locked` di state provider yang hidup
-     * sampai reload — kalau kita cuma berpindah secara client-side, PIN yang baru
+     * sampai reload - kalau kita cuma berpindah secara client-side, PIN yang baru
      * saja dihapus masih "aktif" di memory, dan user bisa terjebak di layar kunci
      * yang PIN-nya sudah tidak ada. Reload juga memastikan tidak ada satu pun
      * store (uang, undangan, pemakaian AI) yang masih memegang data lama.
@@ -267,7 +267,7 @@ export function SecuritySettingsPanel() {
           />
 
           {/* Baris biometrik hanya muncul kalau perangkat BENAR-BENAR punya
-              platform authenticator — user tidak pernah menjumpai switch yang
+              platform authenticator - user tidak pernah menjumpai switch yang
               pasti gagal. Saat PIN belum dibuat, barisnya jadi keterangan (bukan
               toggle) karena sensornya adalah jalan cepat, bukan kunci tunggal. */}
           {biometricAvailable ? (
@@ -320,12 +320,12 @@ export function SecuritySettingsPanel() {
 
       {/* ── ZONA BERBAHAYA ───────────────────────────────────────────────── */}
       <SettingsCard tone="danger" title="Zona Berbahaya">
-        {/* KEBIJAKAN RETENSI — ditulis di UI, bukan disembunyikan di komentar kode.
+        {/* KEBIJAKAN RETENSI - ditulis di UI, bukan disembunyikan di komentar kode.
             User yang mau menghapus akun berhak tahu apa yang hilang, apa yang
             tersisa, dan apakah masih ada salinannya. Empat poin ini menyebut
             keadaan yang benar-benar terjadi (perangkat + database). */}
         {/* AUDIT "CLEAN UI" (paket 63): empat poin retensi dulu membuka masing-masing
-            dua baris penjelasan — Zona Berbahaya jadi terasa seperti dokumen
+            dua baris penjelasan - Zona Berbahaya jadi terasa seperti dokumen
             hukum. Sekarang yang tampil cuma judulnya; detailnya di balik tap. */}
         <ul className="mt-3 flex flex-col gap-1.5">
           {RETENTION_POLICY.points.map((point) => {
@@ -360,7 +360,7 @@ export function SecuritySettingsPanel() {
       </SettingsCard>
 
       {/* ── DOKUMEN LEGAL ─────────────────────────────────────────────────
-          Janji privasi di panel ini punya versi tertulis — dan orang yang ragu
+          Janji privasi di panel ini punya versi tertulis - dan orang yang ragu
           justru mencari buktinya, bukan janji di kartu pengaturan. Kedua
           dokumen (privasi + syarat) sekarang punya route-nya sendiri, jadi
           keduanya ditautkan di sini; catatan "sedang disiapkan" yang dulu ada
@@ -368,7 +368,7 @@ export function SecuritySettingsPanel() {
           supaya satu dokumen tidak pernah disebut dengan dua nama berbeda
           (dipakai juga di kaki Pusat Bantuan). */}
       <SettingsCard title={PRIVACY_LINK_COPY.cardTitle}>
-        {/* dua dokumen, dua tombol — dibungkus flex supaya tetap satu baris di
+        {/* dua dokumen, dua tombol - dibungkus flex supaya tetap satu baris di
             desktop dan bertumpuk dengan rapi di 375 px */}
         <div className="mt-4 flex flex-wrap gap-2">
           <Link
@@ -508,7 +508,7 @@ export function SecuritySettingsPanel() {
               ))}
             </ul>
 
-            {/* Unduh dulu — jalan keluar yang jujur: keputusan destruktif tidak
+            {/* Unduh dulu - jalan keluar yang jujur: keputusan destruktif tidak
                 boleh memaksa user kehilangan salinan datanya. */}
             <div className="rounded-2xl bg-sage/60 px-4 py-3">
               <p className="text-[13.5px] font-medium text-forest">
@@ -558,7 +558,7 @@ export function SecuritySettingsPanel() {
         }
       />
 
-      {/* LAPIS 2 — konfirmasi terakhir, tanpa input apa pun. Ini yang membuat
+      {/* LAPIS 2 - konfirmasi terakhir, tanpa input apa pun. Ini yang membuat
           alur hapus akun tidak pernah selesai dalam SATU klik. */}
       <ConfirmDialog
         id="delete-account-final"
@@ -585,7 +585,7 @@ export function SecuritySettingsPanel() {
 
 /* ── Panel: Export Data Saya (inventaris #24, Domain 4C) ───────────────────────
    Satu tombol, satu janji, dan janji itu BENAR-BENAR ditepati: file `.json`-nya
-   terunduh di perangkat user sendiri. Tidak ada jalur email — tombol yang tidak
+   terunduh di perangkat user sendiri. Tidak ada jalur email - tombol yang tidak
    bisa mengirim apa pun cuma menambah kebisingan. */
 export function DataExportSettingsPanel() {
   const [busy, setBusy] = useState(false)

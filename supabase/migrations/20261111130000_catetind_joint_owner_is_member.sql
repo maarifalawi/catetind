@@ -8,13 +8,13 @@
 -- `public.catetind_is_joint_member(joint_wallet_id)`, dan fungsi itu hanya
 -- memeriksa baris di `joint_members`. Pemilik dompet disimpan di
 -- `joint_wallets.owner_id`; baris keanggotaannya hanya lahir kalau
--- `catetind_ensure_joint_pocket` dipanggil (migrasi join_claim) — dan dompet
+-- `catetind_ensure_joint_pocket` dipanggil (migrasi join_claim) - dan dompet
 -- yang dibuat lewat jalur lama / sebelum migrasi itu TIDAK punya baris tersebut.
 --
 -- Akibatnya, untuk dompet seperti itu:
 --   · anggota undangan (punya baris `joint_members`) BISA membaca catatan;
 --   · PEMILIK (hanya `owner_id`) TIDAK bisa membaca catatan mana pun.
--- RLS tidak melempar error — hasilnya himpunan kosong. Klien lalu menampilkan
+-- RLS tidak melempar error - hasilnya himpunan kosong. Klien lalu menampilkan
 -- "0 catatan" padahal barisnya ada di server dan pasangannya melihatnya. Persis
 -- gejala dua screenshot: satu akun penuh, satu akun kosong.
 --
@@ -57,7 +57,7 @@ revoke all on function public.catetind_is_joint_member(uuid, uuid) from public, 
 grant execute on function public.catetind_is_joint_member(uuid, uuid) to authenticated;
 
 -- ── 2. Backfill baris keanggotaan pemilik ──────────────────────────────────
-/* Tanpa baris ini, roster (`catetind_joint_roster`) tidak memuat pemilik —
+/* Tanpa baris ini, roster (`catetind_joint_roster`) tidak memuat pemilik -
    layar akan menyebut dompet berisi 1 orang padahal pemiliknya ada. `on
    conflict do nothing` menjaga baris yang sudah ada (dan role lamanya) utuh. */
 insert into public.joint_members (joint_wallet_id, user_id, role)
@@ -66,6 +66,6 @@ from public.joint_wallets w
 where w.owner_id is not null
 on conflict (joint_wallet_id, user_id) do nothing;
 
--- ── 3. Hitung ulang nama anggota (roster) — tidak perlu, RPC membaca tabel ──
+-- ── 3. Hitung ulang nama anggota (roster) - tidak perlu, RPC membaca tabel ──
 /* `catetind_joint_roster` sudah membaca `joint_members` + `profiles`, jadi
    baris hasil backfill langsung muncul tanpa definisi ulang fungsi. */

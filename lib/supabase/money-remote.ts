@@ -21,21 +21,21 @@ import {
        dari Supabase (fungsi `readRemoteMoney`);
      · setiap baris baru DIKIRIM ke `ledger_rows` dengan `client_tx_id` sebagai
        kunci idempotensi (`pushRowToServerResult`), jadi double-tap / retry / dua
-       perangkat tidak bisa menggandakan catatan — penjaganya constraint
+       perangkat tidak bisa menggandakan catatan - penjaganya constraint
        `unique (user_id, client_tx_id)` di database, bukan cuma di memory;
      · baris yang lahir offline tetap tinggal di antrean lokal (`lib/money/idb.ts`
        sebagai cache) dan dikirim saat `flushPendingSync()` di store;
-     · pembacaan menarik SELURUH baris (bertahap), bukan 200 terbaru — angka
+     · pembacaan menarik SELURUH baris (bertahap), bukan 200 terbaru - angka
        bulan berjalan tidak boleh bergantung pada jendela baca.
 
    Semua fungsi di sini mengembalikan `null`/hasil kosong KALAU tidak ada sesi
-   atau backend belum dipasangkan — pemanggil (store) lalu tetap jalan lokal.
+   atau backend belum dipasangkan - pemanggil (store) lalu tetap jalan lokal.
    Tidak ada `throw` ke UI: gagal kirim bukan alasan menghentikan user mencatat.
 
    Saldo TIDAK PERNAH ditulis dari sini. Yang dikirim hanya baris ledger; angka
    saldo datang dari view `wallet_balances` (turunan `opening + Σ baris`), dan
    `balances` dipakai untuk MEMBANDINGKAN hasil hitung server dengan hasil hitung
-   klien — dua angka untuk satu dompet adalah alarm, bukan sesuatu yang dibiarkan. */
+   klien - dua angka untuk satu dompet adalah alarm, bukan sesuatu yang dibiarkan. */
 
 export interface RemoteMoney {
   wallets: WalletSeed[]
@@ -49,14 +49,14 @@ export interface RemoteMoney {
    Dulu bacaan dibatasi `limit(200)`. Akibatnya angka bulan berjalan bergantung
    pada CARA pandang: cache perangkat bisa memuat baris lama yang tidak lagi
    masuk jendela 200, sementara login baru / klien bersih hanya melihat 200 baris
-   terbaru — dua total untuk data yang sama. Sekarang seluruh baris dibaca
+   terbaru - dua total untuk data yang sama. Sekarang seluruh baris dibaca
    bertahap (`range`), dengan batas keras supaya tab tidak pernah menggantung
    pada akun yang sudah bertahun-tahun mencatat. */
 const REMOTE_PAGE_SIZE = 500
 /** batas keras: 5000 baris ≈ beberapa tahun pencatatan harian */
 const REMOTE_ROW_MAX = 5_000
 /**
- * Kolom yang BENAR-BENAR dibaca `toMoneyRow()` — bukan `select('*')`.
+ * Kolom yang BENAR-BENAR dibaca `toMoneyRow()` - bukan `select('*')`.
  *
  * `ledger_rows` menyimpan kolom milik akun (`user_id`) dan kolom audit lain
  * yang tidak dipakai layar. Mengirimnya hanya menambah byte & waktu parse di
@@ -64,7 +64,7 @@ const REMOTE_ROW_MAX = 5_000
  */
 const LEDGER_COLUMNS =
   'id,wallet_id,type,amount,date,note,category,counter_wallet_id,client_tx_id,ai_generated,time_label,seq'
-/** berapa halaman diunduh bersamaan — cukup untuk memangkas RTT, tidak membanjiri Supabase */
+/** berapa halaman diunduh bersamaan - cukup untuk memangkas RTT, tidak membanjiri Supabase */
 const REMOTE_PAGE_CONCURRENCY = 4
 
 function toMoneyRow(db: LedgerDbRow, walletNames: Map<string, string>): MoneyRow {
@@ -84,7 +84,7 @@ function toMoneyRow(db: LedgerDbRow, walletNames: Map<string, string>): MoneyRow
  * `null` = salah satu halaman gagal dibaca → pemanggil jatuh ke jalur lokal
  * (lebih baik data cache yang tampil daripada saldo yang bolong).
  *
- * Urutannya (`date` lalu `seq`, dua-duanya menurun) SAMA untuk setiap halaman —
+ * Urutannya (`date` lalu `seq`, dua-duanya menurun) SAMA untuk setiap halaman -
  * tanpa urutan yang stabil, `range` bisa mengembalikan baris yang sama dua kali
  * dan melewatkan baris lain.
  *
@@ -113,7 +113,7 @@ async function readAllLedgerRows(
 
   /* `count` = jumlah baris SETELAH RLS, jadi aman dipakai untuk menentukan sisa
      halaman. Kalau backend tidak mengirimnya, jalur cadangannya berurutan
-     sampai satu halaman pendek — perilaku lama, hanya untuk keadaan itu. */
+     sampai satu halaman pendek - perilaku lama, hanya untuk keadaan itu. */
   if (firstPage.length < REMOTE_PAGE_SIZE) return all
   if (first.count === null) {
     for (let from = REMOTE_PAGE_SIZE; from < REMOTE_ROW_MAX; from += REMOTE_PAGE_SIZE) {
@@ -222,7 +222,7 @@ async function readRemoteMoneyViaBrowser(): Promise<RemoteMoney | null> {
 }
 
 /**
- * Hasil kirim SATU baris — lebih rinci daripada boolean, karena tiga keadaan itu
+ * Hasil kirim SATU baris - lebih rinci daripada boolean, karena tiga keadaan itu
  * punya tindakan yang BERBEDA di store:
  *
  *   · `synced`   → baris sah ada di server (baru masuk, atau sudah ada = retry
@@ -231,7 +231,7 @@ async function readRemoteMoneyViaBrowser(): Promise<RemoteMoney | null> {
  *                  mempertahankan perilaku lama ("tersimpan di perangkat ini").
  *   · `failed`   → ada sesi & percobaan benar-benar dilakukan, tapi server
  *                  menolak/gagal. Baris WAJIB kembali ke antrean supaya dicoba
- *                  lagi — jangan dicap tersinkron hanya karena perangkat online.
+ *                  lagi - jangan dicap tersinkron hanya karena perangkat online.
  *   · `conflict` → `23505` tetapi bukan baris ini: `id`-nya sudah dipakai baris
  *                  LAIN (id lokal `session-9001` bisa lahir ulang di perangkat
  *                  yang cache-nya baru dibersihkan). Store memberi id baru lalu
@@ -264,7 +264,7 @@ export function classifyInsertOutcome(
 /**
  * Kirim SATU baris ledger ke server, dengan hasil yang bisa dibedakan.
  *
- * `23505` (duplicate key) TIDAK otomatis dianggap sukses lagi — lihat
+ * `23505` (duplicate key) TIDAK otomatis dianggap sukses lagi - lihat
  * `classifyInsertOutcome`: idempotensi (`client_tx_id` sudah ada) = sukses,
  * tabrakan `id` = `conflict` (baris belum tersimpan).
  */
@@ -314,7 +314,7 @@ async function pushRowViaServer(row: MoneyRow): Promise<RowPushResult> {
   if (inserted) return 'synced'
 
   /* INSERT gagal: bisa karena duplikat (retry) atau karena jalur server memang
-     tidak tersedia. Dua-duanya dibedakan — jangan sampai baris hilang. */
+     tidak tersedia. Dua-duanya dibedakan - jangan sampai baris hilang. */
   const expected = row.clientTxId ?? row.id
   const sameKey = await dataApi<{ client_tx_id?: string | null }>({
     table: 'ledger_rows',
@@ -336,22 +336,22 @@ async function pushRowViaServer(row: MoneyRow): Promise<RowPushResult> {
 /*
  * CATATAN: dulu ada `pushRowToServer()` (boolean) yang menganggap `23505`
  * sebagai sukses. Pembungkus itu dihapus supaya tidak ada jalur kedua yang
- * kehilangan informasi "id bentrok" — semua pemanggil memakai
+ * kehilangan informasi "id bentrok" - semua pemanggil memakai
  * `pushRowToServerResult()`.
  */
 
 /**
- * Perbarui SATU baris ledger yang sudah ada di server (paket 48 — "edit"
+ * Perbarui SATU baris ledger yang sudah ada di server (paket 48 - "edit"
  * benar-benar sampai ke database, bukan cuma di perangkat).
  *
  * Kenapa bukan `pushRowToServer`: fungsi itu INSERT, dan `ledger_rows` punya
  * `unique (user_id, client_tx_id)`. Baris yang diedit sudah ada di sana, jadi
- * insert-nya dijawab `23505` — kode yang justru diterjemahkan sebagai "sudah
+ * insert-nya dijawab `23505` - kode yang justru diterjemahkan sebagai "sudah
  * tersimpan", padahal isinya masih versi lama. Karena itu edit memakai `update`
  * pada `id` barisnya (primary key `(user_id, id)`); policy RLS
  * `ledger_rows_owner_update` yang menjaga agar hanya pemiliknya yang bisa.
  *
- * `false` = tidak ada sesi/backend atau gagal — pemanggil sudah menulis
+ * `false` = tidak ada sesi/backend atau gagal - pemanggil sudah menulis
  * perubahannya secara lokal, dan saldo tetap dibaca dari rumus yang sama.
  * BATAS JUJUR: kalau gagal saat sedang online pun, versi server tetap yang
  * menang pada pembacaan berikutnya.
@@ -378,7 +378,7 @@ export async function updateRemoteRow(row: MoneyRow): Promise<boolean> {
  * ANTREAN OFFLINE hidup di `lib/money/store.ts` (`flushPendingSync`), bukan di
  * sini: ia perlu hasil PER BARIS (`RowPushResult`) supaya bisa membedakan
  * "gagal → coba lagi" dari "id bentrok → beri id baru". Versi lama file ini
- * punya `flushRemoteQueue()` yang hanya menghitung synced/failed — tidak cukup
+ * punya `flushRemoteQueue()` yang hanya menghitung synced/failed - tidak cukup
  * untuk keputusan itu, jadi ia dihapus, bukan dibiarkan sebagai jalur kedua.
  */
 
@@ -423,14 +423,14 @@ export async function pushWalletToServer(wallet: WalletSeed, sortIndex = 0): Pro
  * Sampai paket 61 route `DELETE /api/wallets/:id` (`app/api/wallets/[id]/route.ts`
  * → `removeWallet()`) tidak punya satu pun pemanggil: user bisa menambah dompet
  * tapi tidak bisa membuangnya. Fungsi ini menutup lubang itu TANPA jalur server
- * kedua — ia memanggil route yang sama dengan yang diuji `app/api/wallets/route.test.ts`
+ * kedua - ia memanggil route yang sama dengan yang diuji `app/api/wallets/route.test.ts`
  * (401 tanpa sesi, 404 untuk dompet bukan miliknya), jadi "store perangkat" dan
  * "database" bercerita sama.
  *
  * Kenapa `fetch` ke route sendiri, bukan langsung ke PostgREST seperti fungsi
  * lain di file ini: yang diminta paket 62 adalah memanggil endpoint yang sudah
  * ditulis & diuji itu, dan endpoint-nya sudah melakukan dua hal yang tidak perlu
- * diulang di klien — `requireUser()` (identitas dari cookie, bukan body) dan RLS
+ * diulang di klien - `requireUser()` (identitas dari cookie, bukan body) dan RLS
  * `user_id = auth.uid()` di database.
  *
  * `false` = di luar browser, tidak ada sesi, atau gagal. Hapus LOKAL sudah sah

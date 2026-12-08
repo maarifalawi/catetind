@@ -1,4 +1,4 @@
-# 52 — `/joint` (Kantong Bersama) Punya Satu Sumber + Realtime yang Nyata
+# 52 - `/joint` (Kantong Bersama) Punya Satu Sumber + Realtime yang Nyata
 
 **Paket:** temuan F dari laporan 46 · **Fase 13** · **Depends on:** 47 (konteks "bersama")
 
@@ -9,10 +9,10 @@
 
 | Bukti | Isi |
 |---|---|
-| `components/catetind/joint-screen.tsx:100-106` | `useState(INITIAL_JOINT_WALLET)` + `useState(INITIAL_JOINT_TRANSACTIONS)` — kantong & buku besar bersama hidup di HALAMAN |
+| `components/catetind/joint-screen.tsx:100-106` | `useState(INITIAL_JOINT_WALLET)` + `useState(INITIAL_JOINT_TRANSACTIONS)` - kantong & buku besar bersama hidup di HALAMAN |
 | `joint-screen.tsx:93-99, 419` | "realtime" di demo hanya timer mock; penanda `settled`/carry-over ditulis ke localStorage |
 | laporan 45 ("masih mock") | *"/joint masih memakai id dompet kanon (`joint-1`) sehingga realtime belum menerima baris sampai `/joint` membaca `joint_wallets`"* |
-| `lib/data/joint-ledger.ts` + `joint.test.ts` + `joint-settlement.test.ts` | mesin bersama (SplitSpec, sharesOf, ledgerTotals, computeSettlement) sudah benar & teruji — yang salah cuma PEMILIK state-nya |
+| `lib/data/joint-ledger.ts` + `joint.test.ts` + `joint-settlement.test.ts` | mesin bersama (SplitSpec, sharesOf, ledgerTotals, computeSettlement) sudah benar & teruji - yang salah cuma PEMILIK state-nya |
 | `components/catetind/joint-timeline.tsx`, `joint-balance-scale.tsx`, `joint-stats-row.tsx`, `joint-recap-banners.tsx`, `joint-settlement-modal.tsx`, `joint-add-sheet.tsx`, `joint-split-sheet.tsx` | semuanya menerima props dari halaman → begitu halaman punya salinan kedua, seluruh layar ikut salah |
 
 Akibat yang bisa dibuktikan: menambah transaksi bersama, mengubah pembagian, atau menyelesaikan
@@ -31,27 +31,27 @@ yang berbeda tidak melihat keadaan yang sama.
 - `lib/data/joint-settlement.ts` → `buildCarryOverEntry`, penanda settle per bulan.
 - `lib/supabase/realtime.ts` + `supabase/migrations/*` → tabel `joint_wallets`/`joint_transactions`
   (+ RLS) yang sudah ada; `lib/demo.ts` → `DEMO_REALTIME_MOCK`, `DEMO_PARTNER_JOINED`.
-- laporan 44 §9 & laporan 46 §2 — gaya keputusan yang ditulis apa adanya (termasuk batas jujur).
+- laporan 44 §9 & laporan 46 §2 - gaya keputusan yang ditulis apa adanya (termasuk batas jujur).
 
 ## Aturan kanon
 
 - **Kantong bersama BUKAN bagian Total Saldo.** `cashTotal()` tetap hanya dompet pribadi user
   (`lib/money/store.ts`). Jangan mencampur buku besar bersama ke ledger pribadi.
-- Mesin bersama yang sudah ada (`joint-ledger.ts`, `joint.ts`) **tidak boleh ditulis ulang** —
+- Mesin bersama yang sudah ada (`joint-ledger.ts`, `joint.ts`) **tidak boleh ditulis ulang** -
   paket ini memindahkan PEMILIK state, bukan rumusnya.
 - Semua angka yang tampil (timbangan, net, transfer yang harus dilakukan, breakdown) tetap turunan
   dari fungsi murni yang sudah ada; komponen tidak boleh menghitung ulang.
 
 ## Yang dikerjakan (urutan)
 
-1. **Store baru `lib/money/joint-store.ts`** — state
+1. **Store baru `lib/money/joint-store.ts`** - state
    `{ wallet: JointWallet, transactions: JointTransaction[], settlements: JointSettlementRecord | null, carryOver, members, hydrated }`.
    API tulis: `addJointTransaction(input)`, `updateSplit(id, split: SplitSpec)`, `setPaidBy(id, userId)`,
    `renameJointWallet(name)`, `recordSettlement(record)` (+ `buildCarryOverEntry` untuk bulan berikutnya),
    `resetJointStore()` (khusus test) & `purgeJointStore()` (Hapus Akun).
    Persist lewat `saveDeviceState('joint', …)`; hidrasi ditunda sampai pelanggan pertama (anti
    hydration mismatch, pola funds-store).
-2. **`/joint` berhenti memegang salinan** — `joint-screen.tsx` membaca `useJointStore()`; hapus
+2. **`/joint` berhenti memegang salinan** - `joint-screen.tsx` membaca `useJointStore()`; hapus
    `useState(INITIAL_JOINT_*)` dan semua `setTransactions`/`setWallet` lokal. Sub-komponen tetap
    menerima props dari halaman (tidak perlu dirombak), tapi sumbernya satu store.
 3. **Penanda settle & carry-over pindah ke store** (bukan localStorage lagi). Kalau ada nilai lama
@@ -64,9 +64,9 @@ yang berbeda tidak melihat keadaan yang sama.
    - Kalau Supabase tidak ada (demo): pertahankan timer mock, TAPI (a) hanya hidup saat
      `DEMO_REALTIME_MOCK` menyala, (b) label "demo" tidak boleh dihilangkan dari komentar & laporan,
      (c) transaksi mock tidak boleh menimpa baris yang sudah ada (dedupe).
-5. **Konteks "bersama"** — halaman ini selalu konteks `bersama`; kalau konteks aktif ≠ bersama,
+5. **Konteks "bersama"** - halaman ini selalu konteks `bersama`; kalau konteks aktif ≠ bersama,
    tampilkan catatan + tombol pindah konteks (paket 47 poin 4) alih-alih daftar kosong.
-6. **Hapus Akun** — `purgeJointStore()` dipanggil `lib/account.ts` + jumlahnya di `PurgeReport`.
+6. **Hapus Akun** - `purgeJointStore()` dipanggil `lib/account.ts` + jumlahnya di `PurgeReport`.
 7. **Test murni** (`lib/money/joint-store.test.ts`):
    - tambah transaksi & ubah pembagian bertahan setelah `mergeJointState()` (simulasi refresh);
    - `recordSettlement` mengunci timbangan (net = 0) dan menyisakan `carryOver` untuk bulan depan;

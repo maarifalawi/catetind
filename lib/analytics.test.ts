@@ -16,7 +16,7 @@ import {
 
      1. kunci payload yang menyentuh uang/catatan tidak pernah lolos;
      2. nilai string panjang (calon catatan user) ikut dibuang;
-     3. katalog eventnya sendiri bersih — jadi event baru yang ditambahkan tanpa
+     3. katalog eventnya sendiri bersih - jadi event baru yang ditambahkan tanpa
         melewati aturan ini akan GAGAL di sini, bukan lolos ke produksi. */
 
 /** kunci yang haram muncul di payload mana pun (cerminan `FORBIDDEN_KEY_PATTERN`) */
@@ -103,7 +103,7 @@ describe('trackMoneyEvent', () => {
 
     expect(seen).toHaveLength(1)
     expect(seen[0].name).toBe('transaction_created')
-    /* `amount` DIBUANG sebelum sampai ke sink — inilah buktinya, bukan cuma niat */
+    /* `amount` DIBUANG sebelum sampai ke sink - inilah buktinya, bukan cuma niat */
     expect(seen[0].payload).toEqual({ kind: 'expense', offline: false })
   })
 

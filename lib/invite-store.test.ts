@@ -13,7 +13,7 @@ import {
 /* ── Test store undangan (paket 39) ──────────────────────────────────────────
    `lib/data/joint-invite.test.ts` menguji LOGIKA murninya; file ini menguji
    STORE-nya: aturan "satu kode aktif per dompet", kemungkinan membuka kode yang
-   baru dibuat lewat /join, dan sekali pakai yang BERTAHAN — termasuk untuk kode
+   baru dibuat lewat /join, dan sekali pakai yang BERTAHAN - termasuk untuk kode
    seed demo, karena tautan review di kaki /join pun harus jujur.
 
    Catatan lingkungan: di Vitest tidak ada `window`, jadi `lib/invite-store.ts`
@@ -22,7 +22,7 @@ import {
 
 const WALLET_A = INITIAL_JOINT_WALLET.id
 const WALLET_B = 'joint_2'
-/* Waktu ikut jam mesin — bukan konstanta — karena SEED demo di
+/* Waktu ikut jam mesin - bukan konstanta - karena SEED demo di
    `lib/data/joint-invite.ts` juga dibuat relatif terhadap `Date.now()`. Test yang
    butuh "lewat 24 jam" cukup menambah `INVITE_TTL_MS` ke nilai ini. */
 const NOW = Date.now()

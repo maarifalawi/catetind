@@ -24,7 +24,7 @@ export function OnboardingWelcomeToast() {
     try {
       pending = sessionStorage.getItem(WELCOME_TOAST_KEY)
     } catch {
-      /* private mode: tidak ada yang bisa dibaca — cukup diam */
+      /* private mode: tidak ada yang bisa dibaca - cukup diam */
     }
     if (!pending) return
 

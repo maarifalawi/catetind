@@ -1,5 +1,5 @@
 /**
- * scripts/qa/navigation.mjs — uji navigasi & integritas tautan (paket 108).
+ * scripts/qa/navigation.mjs - uji navigasi & integritas tautan (paket 108).
  *
  * Latar belakang: pemisahan cangkang app ke `app/(app)` memindahkan belasan
  * folder rute. Yang paling mudah rusak akibat pemindahan itu BUKAN kompilasi,
@@ -10,11 +10,11 @@
  * Yang diperiksa:
  *   1. Setiap tautan internal pada halaman publik (landing, login, kontak,
  *      bantuan, changelog, legal, welcome, checkout, daftar, 404) dijawab
- *      < 400 — tidak ada rute mati.
+ *      < 400 - tidak ada rute mati.
  *   2. Alur nyata tanpa sesi: landing → "Pilih Paket" → /checkout, landing →
  *      Masuk → /login, dan rute app tanpa sesi dialihkan ke /login?next=…
  *   3. Halaman depan anonim: 0 permintaan /api/session & /api/data (tidak ada
- *      401 di jaringan) — bukti cangkang app tidak lagi ikut.
+ *      401 di jaringan) - bukti cangkang app tidak lagi ikut.
  *   4. Dengan sesi berbayar: Dashboard, Dompet, Tagihan, Dompet Bersama,
  *      Pengaturan, dan Admin terbuka + memakai cangkang app.
  *
@@ -132,7 +132,7 @@ try {
   /* ── 2. Tautan internal dijawab < 400 ────────────────────────────────────── */
   const broken = []
   for (const href of [...internal].sort()) {
-    /* tautan yang butuh sesi menjawab 307 ke /login — itu BUKAN rusak */
+    /* tautan yang butuh sesi menjawab 307 ke /login - itu BUKAN rusak */
     const response = await page.request.get(`${BASE}${href}`, { maxRedirects: 0 })
     if (response.status() >= 400) broken.push(`${response.status()} ${href}`)
   }
@@ -222,7 +222,7 @@ try {
     if (route !== '/admin') record('app', `${route} memakai cangkang app`, shell)
   }
 
-  /* 404 untuk pengguna bersesi: status 404 dan TIDAK memakai cangkang app —
+  /* 404 untuk pengguna bersesi: status 404 dan TIDAK memakai cangkang app -
      bukti `withShell={false}` di app/not-found.tsx (halaman publik tetap ringan). */
   const notFoundResponse = await app.goto(`${BASE}/halaman-yang-tidak-ada`, {
     waitUntil: 'domcontentloaded',

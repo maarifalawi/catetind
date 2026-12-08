@@ -7,13 +7,13 @@ import { cn } from '@/lib/utils'
 /* ── PANEL DAFTAR BERSAMA (paket 95 · permintaan pemilik produk) ──────────────
    Semua tombol yang "mengeluarkan list" di app ini (pemilih konteks uang, menu
    kartu dompet, menu "…" hutang/piutang, dst.) memakai SATU panel ini supaya
-   wajahnya konsisten — bukan lagi deretan teks polos:
+   wajahnya konsisten - bukan lagi deretan teks polos:
 
      · permukaan kaca: `bg-cream/95` + `backdrop-blur-xl` + ring halus + bayangan
        lembut (terang, lega, dan tetap terbaca di atas kartu di belakangnya);
      · tiap opsi = IKON di tile + JUDUL + SUB-BARISAN pembantu, jadi user tahu
        apa yang ia pilih tanpa menebak dari satu kata;
-     · target sentuh `min-h-12` (48px) — aman di mobile;
+     · target sentuh `min-h-12` (48px) - aman di mobile;
      · opsi aktif ditandai latar sage + centang (bukan cuma warna teks).
 
    Komponen ini murni presentasional (tanpa state) supaya tiap pemakainya tetap
@@ -30,7 +30,7 @@ export function MenuPanel({
 }: {
   /** judul kecil di kepala panel (mis. "Pilih konteks"); `undefined` = tanpa kepala */
   label?: string
-  /** `listbox` (pilih-satu) atau `menu` (daftar aksi) — a11y */
+  /** `listbox` (pilih-satu) atau `menu` (daftar aksi) - a11y */
   role?: 'listbox' | 'menu'
   className?: string
   children: React.ReactNode

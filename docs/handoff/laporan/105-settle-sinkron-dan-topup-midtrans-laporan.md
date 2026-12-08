@@ -1,17 +1,17 @@
-# Laporan 105 — Settle bersama benar-benar sinkron & top-up token AI sampai ke Midtrans
+# Laporan 105 - Settle bersama benar-benar sinkron & top-up token AI sampai ke Midtrans
 
 Tanggal: 11 November 2026 · Mode: perbaikan produksi (bukan paket fitur baru)
 
 ## 1. Keluhan yang masuk
 
-1. Modal "Rekap settlement" terlalu ramai — delapan baris penjelasan untuk satu
+1. Modal "Rekap settlement" terlalu ramai - delapan baris penjelasan untuk satu
    angka yang dicari user.
 2. Settle **tidak tersinkron antar akun**: akun yang menekan "Tandai Sudah
    Settle" melihat "Semua Impas", akun pasangan tetap "Belum Impas / Settle
    Sekarang". Baris timeline settle juga bertanggal **1 <bulan> · 20:30** dan
    menulis nama contoh ("Jon") padahal settle baru saja dilakukan.
 3. Top-up token AI gagal dengan pesan
-   **"Tagihan tidak bisa dicatat, jadi pembayaran belum dibuat."** — user
+   **"Tagihan tidak bisa dicatat, jadi pembayaran belum dibuat."** - user
    menduga Midtrans belum tersambung.
 
 ## 2. Akar masalah (dibuktikan di kode & database)
@@ -20,7 +20,7 @@ Tanggal: 11 November 2026 · Mode: perbaikan produksi (bukan paket fitur baru)
 |---|---|---|
 | 1 | Settle 2 orang hanya ditulis ke IndexedDB perangkat penekan tombol | `recordSettlement()` tidak pernah menyentuh server; `RemoteJointWallet` tidak punya `settlements`. Laporan 52 §6 sudah mencatat batas ini |
 | 2 | Tanggal & jam settle dikarang | `buildSettlementEntry()` memakai `record.month === JOINT_MONTH_KEY ? JOINT_TODAY_ISO : '<bulan>-01'` + `SETTLE_ENTRY_TIME = '20:30'` |
-| 3 | Nama contoh bocor ke produksi | deskripsi memakai `jointNameOf()` (Jon/Dany) — melanggar CONTEXT-WAJIB §10.2 |
+| 3 | Nama contoh bocor ke produksi | deskripsi memakai `jointNameOf()` (Jon/Dany) - melanggar CONTEXT-WAJIB §10.2 |
 | 4 | Top-up gagal SEBELUM Midtrans dipanggil | `purchases.tier_name` = `not null`, route menulis `null` untuk `purpose:'topup'` → PostgREST 400 → route 502 dengan pesan di atas. Kolom `purpose/addon_*` sudah ada di DB (dicek lewat REST, HTTP 200) |
 | 5 | Kartu pembayaran top-up tidak punya isi | `top-up-modal` tidak meneruskan `redirectUrl`/`token`/`snap`, jadi halaman Snap tidak pernah di-embed walau tagihan berhasil dibuat |
 
@@ -65,7 +65,7 @@ dengan tanggal & jam yang sama.
 
 `components/catetind/joint-settlement-modal.tsx` kini hanya berisi: judul bulan,
 nominal transfer besar, arah `Kamu → Alawi`, satu baris ringkasan "siapa bayar
-berapa", chip metode, CTA, dan "Nanti aja" — tanpa paragraf penjelasan apa pun.
+berapa", chip metode, CTA, dan "Nanti aja" - tanpa paragraf penjelasan apa pun.
 Dihapus: dua blok rekap, "posisi bersih", "yang ditimbang/traktiran", jargon
 panci, paragraf disclaimer, dan baris "Transfer manual". Konstanta copy yang
 jadi mati ikut dihapus dari `lib/data/joint.ts`.
@@ -95,7 +95,7 @@ data lama, nama roster, settle lintas bulan) dan `lib/money/joint-store.test.ts`
 langsung berlaku, aturan merge). Regresi top-up dikunci di
 `app/api/payment/charge/route.test.ts` (`tier_name` **bukan** null).
 
-## 5. Migrasi database — SUDAH DITERAPKAN (11 Nov 2026)
+## 5. Migrasi database - SUDAH DITERAPKAN (11 Nov 2026)
 
 Kedua migrasi dijalankan ke project `wmswtoyikvgzcvbgdceo` lewat Management API
 (token akses Supabase), lalu `notify pgrst, 'reload schema'`. Bukti dari database:
@@ -138,10 +138,10 @@ Perbaikan:
 1. `computeSettlement()`: `level`/`tiltDeg` HANYA dari `difference` (net yang
    sudah memperhitungkan transfer settle). `settled` tinggal metadata.
 2. Kartu & modal: `needsTransfer = level === 'settle'`; badge "Belum Impas",
-   nominal berlabel **"Sisa transfer"**, catatan "Sudah settle bulan ini —
+   nominal berlabel **"Sisa transfer"**, catatan "Sudah settle bulan ini -
    selisih ini dari catatan setelahnya", CTA **"Settle sisa"**.
 3. `handleSettle` (2 orang): kalau bulan itu SUDAH punya penanda, sisa dicatat
-   sebagai BARIS pelunasan tersendiri (`settleJointTransfer`) — bukan menimpa
+   sebagai BARIS pelunasan tersendiri (`settleJointTransfer`) - bukan menimpa
    penanda. Menimpa penanda akan menghapus efek transfer pertama dari hitungan
    sehingga net tidak pernah kembali nol. Kedua transfer tetap terlihat di
    timeline.
@@ -157,13 +157,13 @@ Bukti uji (baru, `pnpm test` 1980 lulus):
   `'equal'`, dan feed berisi **2** baris settle (awal + sisa).
 
 Batas yang disengaja: catatan di bulan yang sudah settle tetap tidak bisa
-DIHAPUS (aturan paket 61.3). Untuk mengoreksi, batalkan settle dulu — tombolnya
+DIHAPUS (aturan paket 61.3). Untuk mengoreksi, batalkan settle dulu - tombolnya
 ada di modal bulan itu.
 
 ### 6.1 Susulan: modal menampilkan angka TANPA tombol
 
 Screenshot berikutnya menunjukkan modal "Rp 52.560.000 · Kamu → Shimaify" tanpa
-chip metode dan tanpa CTA — hanya "Nanti aja". Penyebabnya `shouldPromptSettlement()`:
+chip metode dan tanpa CTA - hanya "Nanti aja". Penyebabnya `shouldPromptSettlement()`:
 
 ```ts
 // SEBELUM: penanda settle ikut mematikan tombol
@@ -182,7 +182,7 @@ settle + sisa 2,5 jt, dan `false` saat selisihnya nol. `pnpm test` 1981 lulus.
 
 ### 6.2 Permintaan akhir: buang dua baris teks & label bar persentase
 
-- Modal: baris **"Sudah settle bulan ini — selisih ini dari catatan setelahnya
+- Modal: baris **"Sudah settle bulan ini - selisih ini dari catatan setelahnya
   (sudah settle Rp …)"** dan **"Transfer manual, CatetInd cuma mencatat."**
   DIHAPUS (konstanta `JOINT_SETTLE_REMAINDER_HINT` & `SETTLEMENT_MANUAL_NOTE`
   ikut dibuang supaya tidak ada copy hantu). Angka sisa + tombol "Settle sisa"

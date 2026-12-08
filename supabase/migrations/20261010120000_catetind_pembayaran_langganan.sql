@@ -3,11 +3,11 @@
 --
 -- Selama ini rail pembayaran (`lib/payments/*`, `/api/payment/*`) jujur bilang
 -- "belum aktif": tidak ada tabel langganan, jadi webhook pun tidak punya tempat
--- menulis. Migrasi ini menambahkannya — SATU produk (Founding Member, sekali
+-- menulis. Migrasi ini menambahkannya - SATU produk (Founding Member, sekali
 -- bayar seumur hidup) dengan harga TETAP.
 --
 -- Kenapa harga TETAP, bukan naik per slot seperti sketsa PRD 4114–4288:
--- janji produk di `lib/data/pricing.ts` adalah "1 harga transparan — tidak ada
+-- janji produk di `lib/data/pricing.ts` adalah "1 harga transparan - tidak ada
 -- promo yang bikin bingung". `current_price` ada supaya `/api/price` bisa
 -- membacanya real-time, tapi TIDAK pernah bergerak karena penjualan (nilainya
 -- ditulis hanya dari sini, 129000).
@@ -19,7 +19,7 @@
 -- kunci peran server.
 --
 -- Fungsi pemenuhan (`catetind_fulfill_purchase`) adalah `security definer` dan
--- HANYA `service_role` yang boleh memanggilnya — klien tidak punya jalur untuk
+-- HANYA `service_role` yang boleh memanggilnya - klien tidak punya jalur untuk
 -- mengaktifkan langganan sendiri. Pemenuhan idempoten by `order_id`.
 --
 -- Idempotent: aman dijalankan berkali-kali.
@@ -45,7 +45,7 @@ on conflict (id) do nothing;
 create table if not exists public.purchases (
   id                      uuid primary key default gen_random_uuid(),
   user_id                 uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  -- `order_id` Midtrans — kunci idempotensi pemenuhan
+  -- `order_id` Midtrans - kunci idempotensi pemenuhan
   order_id                text unique not null,
   tier_name               text not null default 'founding_member',
   slot_number             integer,
@@ -90,7 +90,7 @@ create policy pricing_state_public_read on public.pricing_state
   for select to anon, authenticated using (true);
 
 /* Pembelian: user hanya melihat miliknya, dan hanya boleh MENYISIPKAN baris
-   `pending` atas namanya sendiri. Tidak ada policy UPDATE/DELETE — status &
+   `pending` atas namanya sendiri. Tidak ada policy UPDATE/DELETE - status &
    nominal ditentukan webhook, bukan klien. */
 drop policy if exists purchases_owner_select on public.purchases;
 create policy purchases_owner_select on public.purchases
@@ -102,7 +102,7 @@ create policy purchases_owner_insert_pending on public.purchases
   with check (user_id = auth.uid() and status = 'pending');
 
 /* Langganan: user hanya bisa MEMBACA miliknya. Yang menulis hanya fungsi
-   pemenuhan (kunci peran server) — klien tidak bisa mengaktifkan dirinya. */
+   pemenuhan (kunci peran server) - klien tidak bisa mengaktifkan dirinya. */
 drop policy if exists user_subscriptions_owner_select on public.user_subscriptions;
 create policy user_subscriptions_owner_select on public.user_subscriptions
   for select to authenticated using (user_id = auth.uid());

@@ -11,7 +11,7 @@ import {
 
 /* ── "MULAI LAGI DARI ONBOARDING" ────────────────────────────────────────────
    Keluhan nyata: tombol di kartu akun kosong cuma terasa me-refresh. Sebabnya
-   bukan tautannya rusak — `/app/onboarding` memang tujuan yang benar — melainkan
+   bukan tautannya rusak - `/app/onboarding` memang tujuan yang benar - melainkan
    gerbang onboarding memantulkan user yang SUDAH selesai kembali ke `/app`
    (`router.replace(POST_ONBOARDING_ROUTE)`).
 
@@ -49,7 +49,7 @@ describe('isOnboardingRestart', () => {
    `OnboardingResult.wallet` (satu sumber untuk jalur selesai-onboarding &
    pemulihan akun), jadi bentuk drafnya dikunci di sini: nama di-trim, tipe
    mengikuti kartu quick-pick (bukan 'Cash' untuk BCA), dan nominal tidak sah
-   jatuh ke 0 — bukan NaN yang akan ditolak store. */
+   jatuh ke 0 - bukan NaN yang akan ditolak store. */
 
 function resultWithWallet(wallet: { name: string; balance: number }): OnboardingResult {
   return {

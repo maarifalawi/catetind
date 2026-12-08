@@ -1,12 +1,12 @@
 ﻿/**
  * scripts/landing/make-og-image.mjs
  * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
- * Menghasilkan `public/og-image.png` â€” gambar pratinjau tautan 1200Ã—630 yang
+ * Menghasilkan `public/og-image.png` â€” gambar pratinjau tautan 1200Ã-630 yang
  * dipakai `og:image` & `twitter:image` (lihat `LANDING_META` di
  * `lib/data/landing.ts`).
  *
  * KENAPA DIGENERATE, BUKAN GAMBAR TANGAN:
- *   Â· ukurannya HARUS tepat 1200Ã—630 â€” itu rasio kartu besar WhatsApp/X/Facebook.
+ *   Â· ukurannya HARUS tepat 1200Ã-630 â€” itu rasio kartu besar WhatsApp/X/Facebook.
  *     Gambar "kira-kira" bikin pratinjau terpotong atau berbingkai putih;
  *   Â· teksnya memakai Inter (font yang SAMA dengan app, `next/font/local`), jadi
  *     kartu pratinjau tidak terlihat seperti produk lain;
@@ -150,7 +150,7 @@ try {
   await page.screenshot({ path: OUT, type: 'png' })
 
   const kb = Math.round(fs.statSync(OUT).size / 1024)
-  console.log(`âœ“ public/og-image.png (${SIZE.width}Ã—${SIZE.height}, ${kb} KB)`)
+  console.log(`âœ“ public/og-image.png (${SIZE.width}Ã-${SIZE.height}, ${kb} KB)`)
 } finally {
   await browser.close()
 }

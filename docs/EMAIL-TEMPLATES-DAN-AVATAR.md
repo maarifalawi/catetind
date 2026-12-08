@@ -1,4 +1,4 @@
-# Email CatetInd — template OTP & avatar pengirim
+# Email CatetInd - template OTP & avatar pengirim
 
 Dokumen ini menjelaskan dua hal yang sering tertukar:
 
@@ -41,17 +41,17 @@ field: subjek + isi Magic Link, subjek + isi Confirmation, dan `mailer_otp_exp`
 |---|---|
 | Latar halaman | `#f8faf8` |
 | Card | `#ffffff`, border `1px solid #e5e7eb`, radius 24px |
-| Wordmark | teks `cətet.` — `#28382c`, titik `#65a30d` |
+| Wordmark | teks `cətet.` - `#28382c`, titik `#65a30d` |
 | Judul | `Yuk masuk ke akun lo ✨` |
 | Kotak OTP | `#f3f6f3`, border aksen `#cfe3bd`, monospace, letter-spacing 14px |
 | Tombol | pill `#28382c`, teks putih, `Atau Langsung Masuk ke CatetInd ➔` |
 | Catatan keamanan | kartu `#f8faf8` + border `#e5e7eb` |
 | Footer | `© 2026 CatetInd. Asisten keuangan pribadi lo.` |
-| Subjek | `{{ .Token }} — Kode masuk CatetInd lo 🌿` |
+| Subjek | `{{ .Token }} - Kode masuk CatetInd lo 🌿` |
 
 ### Kompatibilitas email client
 
-- **Tabel** (`role="presentation"`), bukan flex/grid — Outlook desktop tidak
+- **Tabel** (`role="presentation"`), bukan flex/grid - Outlook desktop tidak
   mendukung layout modern.
 - **Semua CSS inline**; blok `<style>` hanya penyempurna (media query mobile).
 - **Tanpa gambar** di header → tidak ada logo rusak saat gambar diblokir Gmail.
@@ -100,7 +100,7 @@ hPanel → Domain → DNS Zone. Langkahnya:
 > **Biaya (bukan gratis).** Contoh harga SSL.com per Oktober 2026:
 > **CMC US$1.150/tahun** (komitmen 1 tahun; turun jadi US$1.035/tahun untuk 3
 > tahun), **VMC lebih mahal** karena butuh merek terdaftar. Harga berbeda antar
-> CA, tetapi ini biaya tahunan — bukan sekali bayar.
+> CA, tetapi ini biaya tahunan - bukan sekali bayar.
 3. Ketatkan DMARC menjadi enforcing **setelah** DKIM/SPF Hostinger terbukti
    align. Cek di Gmail: buka emailnya → menu ⋮ → **Show original** → pastikan
    `SPF: PASS` dan `DKIM: PASS` dengan domain `catetind.com`. Baru setelah itu:
@@ -127,7 +127,7 @@ pnpm brand:bimi
 
 Validator lokal akan menolak file yang masih mengandung `<text>`, rasio bukan
 1:1, referensi eksternal/raster, atau ukuran > 32 KB. Catatan penting: wordmark
-`cətet` rasionya ±3.63:1 — di avatar Gmail 40px masih terbaca sebagai wordmark,
+`cətet` rasionya ±3.63:1 - di avatar Gmail 40px masih terbaca sebagai wordmark,
 tetapi kecil. Kalau ingin lebih kuat di inbox, siapkan **mark/ikon persegi**
 (mis. huruf `c` atau `cə`) dan simpan sebagai `bimi-logo.svg`. Validasi akhir
 tetap di [BIMI Group SVG Validator](https://bimigroup.org/bimi-svg-assistant-tool/).
@@ -162,10 +162,10 @@ lolos validator tetap disimpan; kalau nanti kebutuhan brand di inbox naik,
 tinggal beli sertifikat + tambah DNS.
 
 **Status Gravatar: SUDAH BENAR.** Profil `CatetInd` untuk `halo@catetind.com`
-sudah aktif — diverifikasi lewat Gravatar API (avatar 256×256 tersedia di
+sudah aktif - diverifikasi lewat Gravatar API (avatar 256×256 tersedia di
 `https://0.gravatar.com/avatar/4c201ff1f5e6a6ede258bc89e7be1f37dfcb958ecef2106f3e3bcb0e693ca731?s=512`).
 Gravatar akan tampil di **Apple Mail / iOS Mail** dan klien lain yang membaca
-Gravatar, tetapi **tidak akan pernah tampil di Gmail** — Gmail tidak memakai
+Gravatar, tetapi **tidak akan pernah tampil di Gmail** - Gmail tidak memakai
 Gravatar sama sekali, berapa pun lengkapnya profil di sana.
 
 | Client | Sumber avatar | Gravatar dipakai? |

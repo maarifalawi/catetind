@@ -6,7 +6,7 @@ import { shiftISODate } from './data/history'
    Yang diuji di sini bukan cuma format tanggal, tapi JANJI-nya: nilai yang
    dipakai sebagai jangkar UI harus (a) formatnya `YYYY-MM-DD`, (b) mengikuti jam
    perangkat, (c) tidak meleset di pergantian bulan/tahun/akhir bulan, dan
-   (d) STABIL dalam satu render — pemanggil tidak boleh menerima dua nilai
+   (d) STABIL dalam satu render - pemanggil tidak boleh menerima dua nilai
    berbeda saat yang sama (itu yang bikin "hari ini" vs "kemarin" bertabrakan di
    daftar transaksi).
 
@@ -15,7 +15,7 @@ import { shiftISODate } from './data/history'
    diverifikasi lewat `pnpm build` + pola yang sudah dipakai halaman lain
    (`localISODate()` setelah mount). */
 
-/** bikin Date di zona waktu LOKAL mesin test (bukan UTC) — sama dengan produksi */
+/** bikin Date di zona waktu LOKAL mesin test (bukan UTC) - sama dengan produksi */
 function local(y: number, m: number, d: number, h = 12, min = 0) {
   return new Date(y, m - 1, d, h, min, 0, 0)
 }

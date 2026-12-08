@@ -1,5 +1,5 @@
 /**
- * scripts/qa/money-flow.mjs — uji tempur tiga lapis (layar · tabel server ·
+ * scripts/qa/money-flow.mjs - uji tempur tiga lapis (layar · tabel server ·
  * tahan refresh) untuk alur uang inti yang diminta Bagian 5:
  *
  *   1. tambah dompet kedua (GoPay Rp 500.000)
@@ -67,7 +67,7 @@ const rows = async () => {
 const balanceOf = async (name) => {
   const wallet = (await wallets()).find((w) => w.name === name)
   if (!wallet) return null
-  /* Sumber angka: VIEW `wallet_balances` di server — view yang SAMA dengan yang
+  /* Sumber angka: VIEW `wallet_balances` di server - view yang SAMA dengan yang
      dipakai aplikasi. Menghitung sendiri dari baris berarti transfer (satu baris
      dua sisi lewat `counter_wallet_id`) tidak ikut terhitung. */
   const res = await rest(token, 'wallet_balances?select=wallet_id,balance')
@@ -84,7 +84,7 @@ const wait = (ms) => page.waitForTimeout(ms)
  * Kenapa perlu: di DOM ada DUA shell form transaksi (sheet mobile + modal web
  * desktop). Keduanya berukuran penuh dan "terlihat" bagi CSS, tetapi hanya satu
  * yang ada di layar 390px. Tanpa penanda ini, skrip bisa mengetik ke form
- * bayangan yang berada ribuan piksel di bawah layar — hasilnya nol baris, dan
+ * bayangan yang berada ribuan piksel di bawah layar - hasilnya nol baris, dan
  * itu terlihat seperti bug aplikasi padahal bug alat uji.
  */
 async function activeDialog() {
@@ -131,7 +131,7 @@ async function activeDialog() {
 async function openTransactionSheet() {
   /* Tutup dulu modal otomatis yang mungkin muncul setelah Dashboard dimuat
      (mis. penawaran Top Up). Kalau tidak, sheet transaksi bisa tertutup lagi
-     oleh modal yang datang belakangan — dan itu bukan bug form transaksi. */
+     oleh modal yang datang belakangan - dan itu bukan bug form transaksi. */
   for (let i = 0; i < 3; i += 1) {
     await page.keyboard.press('Escape').catch(() => {})
     await wait(250)
@@ -311,7 +311,7 @@ try {
   record('pindah', 'sheet Pindah Dana terbuka dari drawer', (await fromGroup.count()) > 0)
   await fromGroup.getByRole('radio').filter({ hasText: 'BCA' }).first().click()
   await wait(500)
-  /* Setelah asal dipilih, pemilih asal DIGANTI kartu terkunci (desain) — bukti
+  /* Setelah asal dipilih, pemilih asal DIGANTI kartu terkunci (desain) - bukti
      sheet masih hidup adalah langkah tujuan yang muncul di bawahnya. */
   const toGroup = page.getByRole('radiogroup', { name: 'Ke dompet mana?' })
   const stillOpen1 = (await toGroup.count()) > 0
@@ -366,7 +366,7 @@ log(`\nRingkasan alur uang: ${results.length - failed.length}/${results.length} 
 fs.writeFileSync('qa-money-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} — ${f.detail}`)
+  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} - ${f.detail}`)
   process.exit(1)
 }
 

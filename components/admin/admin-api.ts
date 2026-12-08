@@ -53,7 +53,7 @@ export async function postAdminSync(orderId: string): Promise<AdminApiResult> {
 /* ── KONTROL PENGINGAT PUSH (CRON) ─────────────────────────────────────────
    `POST /api/admin/push-cron` menjalankan satu siklus pengingat sekarang juga
    (atau mode simulasi), `GET` mengembalikan eksekusi terakhir. Semua angka yang
-   ditampilkan kartu berasal dari sini — tidak ada yang dihitung ulang di
+   ditampilkan kartu berasal dari sini - tidak ada yang dihitung ulang di
    browser, supaya layar dan riwayat database tidak bisa berbeda. */
 
 export interface PushCronTriggerResult {

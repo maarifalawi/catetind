@@ -1,8 +1,8 @@
-# Laporan 46 — Sinkronisasi Celengan, Konteks Uang di Desktop, & Layout `/install`
+# Laporan 46 - Sinkronisasi Celengan, Konteks Uang di Desktop, & Layout `/install`
 
 **Status:** selesai diimplementasikan & divalidasi · **Paket:** lanjutan audit sinkronisasi antar-halaman (temuan pemilik produk, 28 Sep 2026)
 
-> Ringkas: **celengan impian sekarang punya SATU store** (`lib/money/funds-store.ts`) — kartu
+> Ringkas: **celengan impian sekarang punya SATU store** (`lib/money/funds-store.ts`) - kartu
 > "Tabungan Impian" di Dashboard, halaman `/budget`, halaman detail `/budget/<id>`, widget
 > Tanamanmu, Jatah Hari Ini, modal Target Bulanan, dan file ekspor membaca daftar yang sama,
 > jadi satu celengan tidak bisa lagi punya dua progres. **Konteks uang Pribadi/Keluarga/Bersama
@@ -16,13 +16,13 @@
 
 | # | Gejala | Status | Bukti |
 |---|---|---|---|
-| 1 | "Tabungan Impian di dashboard belum sync ke menu lain" | ✅ **FIXED** | §2 — 3 sumber angka → 1 store; 13 test baru di `lib/money/funds-store.test.ts` |
-| 2 | "Dashboard seharusnya ada 3 kategori (Pribadi/Keluarga/Bersama), sekarang cuma Pribadi" | ✅ **FIXED** | §3 — switcher konteks muncul di desktop; HTML Home & `/budget` memuat 2 switcher (mobile + desktop) |
-| 3 | "Halaman install layoutnya jangan seperti mobile, kiri-kanan terlalu jauh" | ✅ **FIXED** | §4 — `mx-auto max-w-2xl` dicabut → `lg:grid-cols-12`; HTML `/install` memuat `lg:col-span-5` & `lg:col-span-7`, **0** sisa `max-w-2xl` |
+| 1 | "Tabungan Impian di dashboard belum sync ke menu lain" | ✅ **FIXED** | §2 - 3 sumber angka → 1 store; 13 test baru di `lib/money/funds-store.test.ts` |
+| 2 | "Dashboard seharusnya ada 3 kategori (Pribadi/Keluarga/Bersama), sekarang cuma Pribadi" | ✅ **FIXED** | §3 - switcher konteks muncul di desktop; HTML Home & `/budget` memuat 2 switcher (mobile + desktop) |
+| 3 | "Halaman install layoutnya jangan seperti mobile, kiri-kanan terlalu jauh" | ✅ **FIXED** | §4 - `mx-auto max-w-2xl` dicabut → `lg:grid-cols-12`; HTML `/install` memuat `lg:col-span-5` & `lg:col-span-7`, **0** sisa `max-w-2xl` |
 
 ---
 
-## 2. Temuan #1 — Tabungan Impian belum sinkron
+## 2. Temuan #1 - Tabungan Impian belum sinkron
 
 ### Gejala teknis (3 sumber untuk satu celengan)
 
@@ -33,12 +33,12 @@
 | `useState` fund + riwayat di `GoalDetailScreen` | `/budget/<id>` | setoran tidak sampai ke `/budget` maupun Home |
 
 Bukti gap yang ikut ditutup: `handleOpenFund()` di `/budget` menolak membuka celengan baru
-dengan toast "Celengan barumu cuma ada di halaman ini 🌱" — jalan buntu di tautan yang app-nya
+dengan toast "Celengan barumu cuma ada di halaman ini 🌱" - jalan buntu di tautan yang app-nya
 sendiri buat (dilarang kanon "jujur di setiap klaim", PRD 244).
 
 ### Solusi: satu store, pola yang sama dengan store uang
 
-`lib/money/funds-store.ts` (baru) — `funds` + `contributions` + `hydrated`, API tulis
+`lib/money/funds-store.ts` (baru) - `funds` + `contributions` + `hydrated`, API tulis
 (`addFund`, `contributeToFund`, `sweepIntoFund`), persist IndexedDB key **`funds`** di database
 `catetind-money` yang sama, hidrasi ditunda sampai pelanggan pertama (anti hydration mismatch),
 `purgeFundsStore()` untuk "Hapus Akun". Selector: `fundById`, `contributionsOf`,
@@ -67,42 +67,42 @@ sendiri buat (dilarang kanon "jujur di setiap klaim", PRD 244).
 2. **Id sebelum hidrasi memakai ruang tinggi (≥ 1.000.000)** supaya celengan yang ditanam
    sebelum IndexedDB selesai dibaca tidak pernah menimpa id data tersimpan (test khusus).
 3. **Sapu Bersih mencatat baris riwayat bersumber `'sweep'`** (`CONTRIBUTION_SOURCES` baru di
-   `lib/data/budget.ts`) — uangnya dari sisa limit kategori, bukan dari dompet, jadi riwayatnya
+   `lib/data/budget.ts`) - uangnya dari sisa limit kategori, bukan dari dompet, jadi riwayatnya
    tidak boleh menyebut BCA/GoPay. `CONTRIBUTION_SOURCES` sengaja tidak ikut jadi pilihan di
    sheet setor.
 4. **Id URL yang belum dikenal tidak lagi 404** kalau berupa angka: 404 server mustahil
    mengetahui celengan lokal user. Keadaan "belum ada" + CTA kembali ditampilkan oleh screen
    (`FUND_DETAIL_COPY.notFoundBody/notFoundCta`); `/budget/abc` tetap 404.
-5. **Copy baru masuk `lib/data`** (`FUND_CREATE_TOAST`, `FUND_SWEEP_TOAST`, notFound/loading) —
+5. **Copy baru masuk `lib/data`** (`FUND_CREATE_TOAST`, `FUND_SWEEP_TOAST`, notFound/loading) -
    tidak ada kalimat baru di JSX.
 6. **Angka demo tidak bergeser:** daftar awal tetap `INITIAL_SINKING_FUNDS`, jadi
    `DAILY_HUD` (jatah Rp 200.000) tetap sama di Home & tab Bulanan (diverifikasi runtime).
 
 ---
 
-## 3. Temuan #2 — konteks uang tidak bisa dipilih di desktop
+## 3. Temuan #2 - konteks uang tidak bisa dipilih di desktop
 
 **Gejala:** `ContextSwitcher` hanya dirender di header **mobile** (`lg:hidden`) di Home &
 Budget, sementara blok "Konteks Uang" sudah dihapus dari Sidebar (keputusan task 06). Artinya
-di layar ≥ 1024 px satu-satunya jejak konteks adalah chip bacaan "Pribadi" — user desktop tidak
+di layar ≥ 1024 px satu-satunya jejak konteks adalah chip bacaan "Pribadi" - user desktop tidak
 punya cara pindah ke Keluarga/Bersama.
 
 **Perbaikan:**
 
-- `components/catetind/home-screen.tsx` — chip scope `MetaChip` (bacaan) **diganti** switcher
+- `components/catetind/home-screen.tsx` - chip scope `MetaChip` (bacaan) **diganti** switcher
   sungguhan (`hidden w-[262px] lg:flex`) di baris chip; versi mobile tetap.
-- `components/catetind/budget-screen.tsx` — switcher desktop ditambahkan di cluster aksi baris
+- `components/catetind/budget-screen.tsx` - switcher desktop ditambahkan di cluster aksi baris
   judul (`w-[280px]`), berdampingan dengan tombol mata.
 - Komentar lama yang menyebut "switcher desktop ada di Sidebar" diperbarui (itu sudah tidak
   benar dan justru penyebab bug ini).
 
 Alasan tidak sekalian menyaring semua halaman: **konteks tetap menyaring DAFTAR & ARUS, bukan
 Total Saldo** (paket 44), dan deck dompet Home sengaja global. Penyaring konteks di
-`/wallet`, `/history`, `/calendar`, `/bills`, `/wealth`, `/joint` belum ada — lihat §6.
+`/wallet`, `/history`, `/calendar`, `/bills`, `/wealth`, `/joint` belum ada - lihat §6.
 
 ---
 
-## 4. Temuan #3 — layout `/install`
+## 4. Temuan #3 - layout `/install`
 
 Sebelum: `<div className="mx-auto w-full max-w-2xl">` → di 1440 px hanya ±672 px terpakai, sisa
 lebar kosong di kiri-kanan, jadi terasa seperti halaman ponsel (dan berbeda dari halaman app lain
@@ -114,7 +114,7 @@ Sesudah (`components/catetind/install-guide-screen.tsx`):
 - `<header className="lg:col-span-5">` = badge + judul + 3 alasan install (kartu alasan jadi
   satu kolom di desktop: `sm:grid-cols-3 lg:grid-cols-1`);
 - kartu serah-terima link ("Lanjutkan di HP") naik ke kolom kiri (`isReady && device === 'desktop'`)
-  — mengisi kolom kiri, tidak lagi menumpuk di kolom panduan;
+  - mengisi kolom kiri, tidak lagi menumpuk di kolom panduan;
 - kolom kanan (`lg:col-span-7`) = CTA install, langkah tutorial, panduan perangkat lain,
   batasan PWA, footer bantuan/checkout, banner reward;
 - mobile tetap SATU kolom dengan urutan lama (kenapa install → panduan → kaki).
@@ -123,7 +123,7 @@ Sesudah (`components/catetind/install-guide-screen.tsx`):
 
 ## 5. Perbaikan lain dalam paket ini
 
-1. **`fundNameOf(fundId, funds)`** — boleh menerima daftar dari store; komentar menjelaskan
+1. **`fundNameOf(fundId, funds)`** - boleh menerima daftar dari store; komentar menjelaskan
    bahwa default seed hanya untuk pemanggil tanpa akses store.
 2. **`lib/data/budget.ts`**: `CONTRIBUTION_SOURCES` + `SWEEP_SOURCE_ID`,
    `walletSourceById()` mengenali sumber non-dompet, copy `FUND_CREATE_TOAST` / `FUND_SWEEP_TOAST`,
@@ -131,7 +131,7 @@ Sesudah (`components/catetind/install-guide-screen.tsx`):
    `demoOnlyTitle/demoOnlyHint` dihapus.
 3. **Test yang bergantung kalender mesin diperbaiki**: `lib/money/smoke-money-flow.test.ts`
    membandingkan tanggal baris baru dengan `HISTORY_TODAY_ISO` (dipatok `'2026-09-27'`), sehingga
-   GAGAL di mesin yang tanggalnya beda (28 Sep 2026) — bukan karena uangnya salah. Sekarang
+   GAGAL di mesin yang tanggalnya beda (28 Sep 2026) - bukan karena uangnya salah. Sekarang
    pembandingnya `localISODate()` (tanggal yang dipakai store saat menulis baris). Bukti empiris:
    dengan `TZ` yang membuat tanggal lokal = 27 Sep, test yang sama hijau.
 
@@ -140,13 +140,13 @@ Sesudah (`components/catetind/install-guide-screen.tsx`):
 ## 6. Audit sisa: bagian yang BELUM sinkron (dilaporkan, belum dikerjakan)
 
 Ditemukan saat memeriksa keseluruhan sistem, dengan bukti kode. **Tidak** diubah di paket ini
-karena masing-masing butuh keputusan produk dan/atau store baru — bukan perbaikan satu baris.
+karena masing-masing butuh keputusan produk dan/atau store baru - bukan perbaikan satu baris.
 
 | # | Temuan | Bukti | Dampak ke user |
 |---|---|---|---|
 | A | **Konteks uang hanya dihormati Home, `/budget`, & sheet input transaksi** | `useMoneyContext()` hanya muncul di `home-screen`, `budget-screen`, `transaction-bottom-sheet`, `transaction-web-modal` | Pilih "Keluarga" lalu buka `/wallet`, `/history`, `/calendar`, `/bills`, `/wealth`, `/joint`, `/insight` → semuanya tetap menampilkan data semua konteks |
 | B | **Edit di `/history` hidup di state halaman** | `history-screen.tsx:216-222` → `setEditedTxs(...)`; tidak ada tulisan ke store | Nilai hasil edit terlihat di Riwayat, tapi Home & `/wallet/<id>` tetap menampilkan nilai lama |
-| C | **Catatan `/calendar` tidak pernah masuk jalur catatan** | `cashflow-calendar-screen.tsx:175-210` → `setNoteEntries` + toast "tersimpan" | Pengeluaran yang dicatat dari kalender tidak muncul di Riwayat/Home — sudah tercatat sebagai **#37 di ROADMAP-HALAMAN.md** |
+| C | **Catatan `/calendar` tidak pernah masuk jalur catatan** | `cashflow-calendar-screen.tsx:175-210` → `setNoteEntries` + toast "tersimpan" | Pengeluaran yang dicatat dari kalender tidak muncul di Riwayat/Home - sudah tercatat sebagai **#37 di ROADMAP-HALAMAN.md** |
 | D | **Utang/investasi/aset `/wealth` hidup di state halaman** | `wealth-screen.tsx:95-98` (`useState(INITIAL_DEBTS/INITIAL_INVESTMENTS/INITIAL_DEBT_PAYMENTS)`) | Tambah utang / "tandai lunas" / update harga tidak terlihat di halaman lain **dan** tidak ikut file ekspor (`lib/money/export.ts` masih membaca `INITIAL_DEBTS`) |
 | E | **Tagihan `/bills` hidup di state halaman** | `bills-screen.tsx:71` (`useState(INITIAL_BILLS)`) | Perubahan tagihan tidak ikut ekspor (`lib/data/help.ts` memakai `INITIAL_BILLS`) maupun pengingat lain |
 | F | **Kantong bersama `/joint` masih keadaan halaman** | `joint-screen.tsx:100-106` + penanda settle di localStorage | Sudah tercatat di laporan 45 (realtime belum menerima baris sampai `/joint` membaca `joint_wallets`) |
@@ -163,7 +163,7 @@ utang/investasi/aset/tagihan adalah kandidat berikutnya dengan resep yang sama (
 ```bash
 npx tsc --noEmit        # 0 error
 npx vitest run          # 25 file · 335 test hijau (termasuk 14 test baru funds-store)
-node scripts/theme/audit-palette.mjs   # "palet bersih — 317 file diperiksa"
+node scripts/theme/audit-palette.mjs   # "palet bersih - 317 file diperiksa"
 npx next build          # ✓ Compiled successfully
 ```
 

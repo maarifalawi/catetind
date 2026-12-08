@@ -5,10 +5,10 @@ import { adminDeniedPath } from '@/lib/admin/access'
 import { readAdminIdentity } from '@/lib/admin/guard'
 import { loadAdminSnapshot } from '@/lib/admin/server'
 
-/* ── /admin — FOUNDER COMMAND CENTER (SERVER COMPONENT) ──────────────────────
+/* ── /admin - FOUNDER COMMAND CENTER (SERVER COMPONENT) ──────────────────────
    Urutan yang TIDAK boleh dibalik:
 
-     1. verifikasi sesi ke Supabase Auth (`readAdminIdentity`) — cookie saja
+     1. verifikasi sesi ke Supabase Auth (`readAdminIdentity`) - cookie saja
         tidak cukup;
      2. cocokkan email dengan daftar admin (`shiimaify@gmail.com` + env);
      3. kalau bukan admin: `redirect()` SEBELUM data apa pun dibaca, jadi tidak

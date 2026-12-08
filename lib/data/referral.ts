@@ -1,23 +1,23 @@
-/* ── Ajak Teman — Referral Dashboard (/referral) · Domain 7D ─────────────────
+/* ── Ajak Teman - Referral Dashboard (/referral) · Domain 7D ─────────────────
    Satu sumber data + logika MURNI (tanpa React) untuk halaman referral:
 
    1. TIPE state yang dibaca dari server (`GET /api/referral/me` → RPC
       `catetind_referral_overview()`). Semua angka milik pemanggil sendiri;
       tidak ada konstanta contoh di file ini lagi.
-   2. COPY REWARD — SATU bentuk untuk semua paket: Token AI.
-   3. Teks share kanon — dipakai `navigator.share()` dengan fallback clipboard.
+   2. COPY REWARD - SATU bentuk untuk semua paket: Token AI.
+   3. Teks share kanon - dipakai `navigator.share()` dengan fallback clipboard.
 
    Yang DIHAPUS dari file ini (dan tidak boleh kembali):
-     · `referralState` — kode contoh, jumlah klik, persen token, jumlah teman;
-     · `REFERRAL_HISTORY` — lima teman karangan beserta tanggal & rewardnya;
-     · `REFERRAL_IS_SAMPLE` / `REFERRAL_SAMPLE_NOTICE` — "tanda jujur" yang
+     · `referralState` - kode contoh, jumlah klik, persen token, jumlah teman;
+     · `REFERRAL_HISTORY` - lima teman karangan beserta tanggal & rewardnya;
+     · `REFERRAL_IS_SAMPLE` / `REFERRAL_SAMPLE_NOTICE` - "tanda jujur" yang
        dipakai untuk membenarkan data karangan. Data nyata tidak butuh tanda;
      · `PLAN_LABEL` / `planLabel` / `PLAN_TIER_EXPLAIN` / `friendStatusLabel` /
-       `tokenRemainingPct` — turunan `referralState` yang sudah tidak punya
+       `tokenRemainingPct` - turunan `referralState` yang sudah tidak punya
        pemanggil.
 
    Kalau suatu saat butuh data contoh untuk review desain, tempatnya adalah
-   `DEMO_MODE` (`lib/demo.ts`) di layar — BUKAN konstanta di file domain ini.
+   `DEMO_MODE` (`lib/demo.ts`) di layar - BUKAN konstanta di file domain ini.
    ────────────────────────────────────────────────────────────────────────── */
 
 import { AI_BASE_TOKENS_TOTAL } from '../ai-quota'
@@ -32,7 +32,7 @@ import { SITE_DOMAIN, SITE_ORIGIN } from '../site'
  */
 export interface ReferralState {
   userSubscription: string | null
-  /** kode unik user — `null` = belum ada kode yang bisa dibagikan */
+  /** kode unik user - `null` = belum ada kode yang bisa dibagikan */
   referralCode: string | null
   referralLink: string | null
   totalClicks: number
@@ -44,14 +44,14 @@ export interface ReferralState {
   rewardTokens: number
 }
 
-/** satu baris "Riwayat Teman" — `id` = uuid relasi, bukan uuid akun teman */
+/** satu baris "Riwayat Teman" - `id` = uuid relasi, bukan uuid akun teman */
 export interface ReferralFriend {
   id: string
   /** nama yang diturunkan server dari email yang diundang (bukan karangan) */
   name: string
   /** sudah bayar = reward cair */
   converted: boolean
-  /** tanggal daftar `YYYY-MM-DD` — diformat di layar, bukan di sini */
+  /** tanggal daftar `YYYY-MM-DD` - diformat di layar, bukan di sini */
   joinedAt: string
 }
 
@@ -72,13 +72,13 @@ export const REFERRAL_DEMO_NOTICE = {
   body: 'Build ini berjalan tanpa data akun. Angka referral asli muncul setelah kamu masuk dengan akun sungguhan.',
 } as const
 
-/* ── REWARD (3B) — SATU bentuk untuk semua paket ───────────────────────────── */
+/* ── REWARD (3B) - SATU bentuk untuk semua paket ───────────────────────────── */
 
-/** yang didapat TEMAN saat checkout — sisi lain dari program dua arah */
+/** yang didapat TEMAN saat checkout - sisi lain dari program dua arah */
 export const REFERRED_FRIEND_BENEFIT = 'Temanmu dapat diskon 10% saat checkout'
 
 /**
- * Pesan validasi kode teman (paket 64) — dipakai endpoint `/api/referral/validate`
+ * Pesan validasi kode teman (paket 64) - dipakai endpoint `/api/referral/validate`
  * SEBELUM registrasi difinalkan. Kalimatnya sengaja tidak menyalahkan: kode yang
  * salah ketik itu biasa, dan jalan keluarnya selalu disebut ("lanjut tanpa kode").
  */
@@ -88,16 +88,16 @@ export const REFERRAL_VALIDATE_COPY = {
   /** kode ada, tetapi tidak boleh dipakai oleh email/akun ini */
   conflict:
     'Kode ini nggak bisa dipakai untuk akunmu. Kalau kamu sudah pernah pakai kode lain, kode pertama yang berlaku.',
-  /** backend tidak bisa dihubungi saat memeriksa — beda dari "kode salah" */
+  /** backend tidak bisa dihubungi saat memeriksa - beda dari "kode salah" */
   unavailable: 'Lagi nggak bisa memeriksa kode teman. Coba lagi sebentar ya.',
 } as const
 
-/** janji privasi (3E) — kalimat ini yang membunuh keberatan "data keuanganku aman?" */
+/** janji privasi (3E) - kalimat ini yang membunuh keberatan "data keuanganku aman?" */
 export const REFERRAL_PRIVACY_PLEDGE =
   '100% Privat. Teman yang kamu undang tidak akan pernah bisa melihat data keuanganmu, dan sebaliknya.'
 
 export interface RewardCopy {
-  /** kalimat lengkap (lead + highlight) — dipakai untuk aria-label & alat uji */
+  /** kalimat lengkap (lead + highlight) - dipakai untuk aria-label & alat uji */
   headline: string
   /** bagian awal kalimat, mis. "Ajak teman, kamu dapat" */
   lead: string
@@ -105,7 +105,7 @@ export interface RewardCopy {
   highlight: string
 }
 
-/** Reward untuk PENGUNDANG — sama untuk paket apa pun yang ia miliki. */
+/** Reward untuk PENGUNDANG - sama untuk paket apa pun yang ia miliki. */
 export function getReferrerReward(): RewardCopy {
   const lead = 'Ajak teman, kamu dapat'
   const highlight = '1 bulan Token AI GRATIS'
@@ -116,7 +116,7 @@ export function getReferrerReward(): RewardCopy {
    Bentuknya SATU: "1 bulan Token AI". Angka tokennya = kuota dasar bulanan
    kanon (`AI_BASE_TOKENS_TOTAL` di `lib/ai-quota.ts`), jadi tidak lahir tabel
    token kedua. Diberikan untuk pembelian paket APA PUN (bukan top-up token),
-   dan idempoten per `order_id` — lihat webhook pembayaran + tabel
+   dan idempoten per `order_id` - lihat webhook pembayaran + tabel
    `referral_rewards`. */
 export const REFERRAL_REWARD_TOKENS = AI_BASE_TOKENS_TOTAL
 
@@ -161,7 +161,7 @@ export const REFERRAL_STEPS: string[] = [
 export const REFERRAL_EMPTY_COPY = {
   /** belum ada kode yang bisa dibagikan */
   noCode: 'Link referral belum siap. Coba muat ulang sebentar lagi.',
-  /** jaringan/server gagal — bukan "kamu belum punya teman" */
+  /** jaringan/server gagal - bukan "kamu belum punya teman" */
   loadFailed: 'Angka referral belum bisa dimuat.',
   retry: 'Coba lagi',
   /** belum ada teman sama sekali */
@@ -176,7 +176,7 @@ export const SHARE_TITLE = 'CatetInd - Track Keuangan Tanpa Ribet'
 export const SHARE_TEXT =
   'Aku lagi pakai CatetInd buat catat keuangan. Cuma 4 tap buat nyatet pengeluaran, ada AI yang bantu tanpa nyalahin. Kalau mau coba, pakai link aku, kamu dapat diskon 10%:'
 
-/** basis URL referral — selalu https + domain, satu sumber dengan `lib/site.ts` */
+/** basis URL referral - selalu https + domain, satu sumber dengan `lib/site.ts` */
 export const REFERRAL_URL_BASE = `${SITE_ORIGIN}/r/`
 
 export function buildReferralShareUrl(code: string): string {

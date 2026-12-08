@@ -15,7 +15,7 @@ import { homeWallets, useMoneyStore } from '@/lib/money/store'
 import { enabledContextsOf, useUserMoneySettings } from '@/lib/user-money-settings'
 
 /* ── Konteks Uang Global (Pribadi / Keluarga / Bersama) ──────────────────────
-   Audit UX #6: mengubah konteks bukan filter lokal — ia mengubah SELURUH isi
+   Audit UX #6: mengubah konteks bukan filter lokal - ia mengubah SELURUH isi
    app (dompet, riwayat, budget, kalender). Karena itu ia disimpan di satu
    provider global dan dipasang di Global Header / Sidebar, bukan di dalam body
    halaman.
@@ -25,11 +25,11 @@ import { enabledContextsOf, useUserMoneySettings } from '@/lib/user-money-settin
    localStorage (hidrasi SETELAH mount) supaya server & client render identik
    dulu → tidak ada hydration mismatch.
 
-   PAKET 87 — KONTEKS MANA YANG MUNCUL: tidak semua user butuh "Keluarga" &
+   PAKET 87 - KONTEKS MANA YANG MUNCUL: tidak semua user butuh "Keluarga" &
    "Bersama". Provider ini menyatukan DUA sumber yang sudah ada (pilihan user di
    Pengaturan `lib/user-money-settings.ts` + dompet yang benar-benar ada di
    ledger) jadi satu daftar `availableContexts`. Pemilih konteks (pill mobile /
-   dropdown desktop) membaca daftar itu dan menyembunyikan diri saat isinya < 2 —
+   dropdown desktop) membaca daftar itu dan menyembunyikan diri saat isinya < 2 -
    user dengan satu konteks tidak melihat kontrol yang tidak mengontrol apa pun. */
 
 const STORAGE_KEY = 'catet-ind-money-context'
@@ -37,7 +37,7 @@ const STORAGE_KEY = 'catet-ind-money-context'
 const VALID_CONTEXTS: MoneyContext[] = ['pribadi', 'keluarga', 'bersama']
 
 type MoneyContextValue = {
-  /** konteks aktif — sumber tunggal untuk seluruh app */
+  /** konteks aktif - sumber tunggal untuk seluruh app */
   context: MoneyContext
   /** ganti konteks aktif (otomatis tersimpan) */
   setContext: (value: MoneyContext) => void
@@ -57,7 +57,7 @@ export function MoneyContextProvider({ children }: { children: ReactNode }) {
 
   /* Dua sumber yang sama dengan seluruh app: preferensi user (Pengaturan) dan
      ledger kas (dompet mana yang benar-benar ada). Provider ini MENYATUKAN
-     jawabannya — ia tidak menyimpan salinan yang bisa basi. */
+     jawabannya - ia tidak menyimpan salinan yang bisa basi. */
   const settings = useUserMoneySettings()
   const snapshot = useMoneyStore()
   const available = useMemo(() => {
@@ -82,13 +82,13 @@ export function MoneyContextProvider({ children }: { children: ReactNode }) {
       const stored = localStorage.getItem(STORAGE_KEY) as MoneyContext | null
       if (stored && VALID_CONTEXTS.includes(stored)) setContextState(stored)
     } catch {
-      /* localStorage bisa diblokir (mode privat) — default: pribadi */
+      /* localStorage bisa diblokir (mode privat) - default: pribadi */
     }
   }, [])
 
   /* Konteks aktif yang ternyata sudah tidak tersedia (user mematikannya di
      Pengaturan) → kembali ke konteks pertama yang tersedia. Ditulis lewat
-     `setContext` supaya pilihan barunya IKUT tersimpan — kalau hanya state
+     `setContext` supaya pilihan barunya IKUT tersimpan - kalau hanya state
      memori yang diubah, reload berikutnya akan berkedip ke nilai lama dulu. */
   useEffect(() => {
     if (!available.includes(context)) setContext(available[0] ?? 'pribadi')

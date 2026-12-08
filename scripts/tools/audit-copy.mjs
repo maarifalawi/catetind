@@ -55,7 +55,7 @@ for (const file of files) {
 }
 
 if (hits.length === 0) {
-  console.log(`✓ teks bersih — ${files.length} berkas diperiksa, ${FORBIDDEN.length} kalimat terlarang: 0 kemunculan.`)
+  console.log(`✓ teks bersih - ${files.length} berkas diperiksa, ${FORBIDDEN.length} kalimat terlarang: 0 kemunculan.`)
   process.exit(0)
 }
 console.log(`✗ ${hits.length} kemunculan teks terlarang di ${files.length} berkas:\n`)

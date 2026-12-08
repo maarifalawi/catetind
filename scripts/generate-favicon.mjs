@@ -5,7 +5,7 @@
    `/LOGO.png` (wordmark 1080×1080 dengan latar putih), sehingga hasil
    pencarian menampilkan ikon globe tanpa logo.
 
-   Sumber artwork: `public/faviconn.png` — wordmark "catet" hijau tua di kanvas
+   Sumber artwork: `public/faviconn.png` - wordmark "catet" hijau tua di kanvas
    putih 1080×1080 (artwork dari pemilik produk). Skrip ini menulis:
      • app/favicon.ico       → disajikan Next.js di `/favicon.ico` (16/32/48 px)
      • app/icon.png          → disajikan Next.js di `/icon.png` (512×512)

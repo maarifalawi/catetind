@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 vi.mock('@/lib/session', () => ({ requireUser: vi.fn() }))
 /* `isPaymentMethodActive` di-mock `true` supaya test di bawah menguji MEKANIKA
-   tagihan (nominal, urutan tulis DB, idempotensi) — bukan status aktivasi
+   tagihan (nominal, urutan tulis DB, idempotensi) - bukan status aktivasi
    merchant, yang diuji terpisah di `lib/payments/methods.test.ts` dan di satu
    kasus khusus di bawah. */
 vi.mock('@/lib/payments/methods', async (importOriginal) => {
@@ -11,7 +11,7 @@ vi.mock('@/lib/payments/methods', async (importOriginal) => {
   return { ...actual, isPaymentMethodActive: vi.fn(() => true) }
 })
 /* Modul provider di-mock, tetapi `isDuplicateOrderIdError` memakai
-   implementasi ASLI (predikat murni atas pesan provider) — supaya test di bawah
+   implementasi ASLI (predikat murni atas pesan provider) - supaya test di bawah
    benar-benar menguji keputusan "pesan ini berarti order_id sudah terpakai". */
 vi.mock('@/lib/payments/midtrans', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/lib/payments/midtrans')>()
@@ -21,7 +21,7 @@ vi.mock('@/lib/payments/midtrans', async (importOriginal) => {
     createSnapCharge: vi.fn(),
     fetchTransactionStatus: vi.fn(),
     cancelTransaction: vi.fn(),
-    /* konfigurasi `snap.js` untuk EMBED halaman pembayaran di kartu checkout —
+    /* konfigurasi `snap.js` untuk EMBED halaman pembayaran di kartu checkout -
        route menyertakannya di setiap balasan yang membawa token Snap. */
     snapClientConfig: vi.fn(() => ({
       clientKey: 'client-key-palsu',
@@ -49,7 +49,7 @@ import { AI_ADDON_PACKAGES } from '@/lib/ai-quota'
 /* ── POST /api/payment/charge (paket 83) ─────────────────────────────────────
    Yang dikunci bukan "route membalas 200", melainkan URUTAN & BATASnya:
      · identitas dari sesi (401 tanpa sesi), nominal dari harga kanon (422);
-     · baris `purchases` pending DITULIS DULU atas nama user — kalau gagal,
+     · baris `purchases` pending DITULIS DULU atas nama user - kalau gagal,
        provider TIDAK dipanggil (jangan menagih yang tak bisa dicatat);
      · order pending yang cocok DIPAKAI ULANG, bukan ditagih dua kali;
      · order yang sudah dibayar tidak pernah memicu tagihan kedua. */
@@ -91,7 +91,7 @@ const PENDING_STATUS = {
 }
 
 /**
- * Paket yang SUDAH dimiliki user — dibaca server dari `user_subscriptions`
+ * Paket yang SUDAH dimiliki user - dibaca server dari `user_subscriptions`
  * (`readCallerPlan`). Di test, sumbernya di-mock supaya test bisa menentukan
  * "user ini sudah di tier apa" tanpa menyalin logika pembacaan DB.
  */
@@ -130,7 +130,7 @@ beforeEach(() => {
   /* default test: kanal dianggap sudah aktif di merchant produksi; kasus
      "belum aktif" diuji eksplisit di bawah. */
   activeMethod.mockReturnValue(true)
-  /* default: user BELUM punya paket — kondisi pembelian pertama */
+  /* default: user BELUM punya paket - kondisi pembelian pertama */
   owned(null, false)
   charge.mockResolvedValue({
     ok: true,
@@ -166,7 +166,7 @@ describe('POST /api/payment/charge', () => {
     expect((await POST(request(OFFER))).status).toBe(401)
   })
 
-  it('503 jujur saat Midtrans belum aktif — tanpa menyentuh DB', async () => {
+  it('503 jujur saat Midtrans belum aktif - tanpa menyentuh DB', async () => {
     configured.mockReturnValue(false)
     const res = await POST(request(OFFER))
     expect(res.status).toBe(503)
@@ -217,7 +217,7 @@ describe('POST /api/payment/charge', () => {
   })
 
   it('menulis baris pending ATAS NAMA user, lalu membuat token Snap', async () => {
-    const res = await POST(request({ ...OFFER, itemName: 'CatetInd Waras — Tahunan' }, 'http://localhost:3000'))
+    const res = await POST(request({ ...OFFER, itemName: 'CatetInd Waras - Tahunan' }, 'http://localhost:3000'))
     expect(res.status).toBe(200)
     const body = await res.json()
     expect(body.ok).toBe(true)
@@ -251,11 +251,11 @@ describe('POST /api/payment/charge', () => {
     expect(intent.finishUrl).toContain('http://localhost:3000/checkout/selesai?order_id=')
   })
 
-  /* Diskon teman = 10%, dibulatkan ke rupiah utuh. Pada harga uji Rp3, diskon
-     10% = Rp3 (SAMA dengan harga penuh) — tidak ada nominal berbeda yang bisa
-     dipakai untuk membuktikan "kode wajib". Yang tetap dikunci di blok ini:
-     kode yang bentuknya tidak wajar / tidak ada / milik sendiri tetap 422,
-     kode sah tetap dicatat, dan nominal yang ditagih = nominal yang diterima. */
+  /* Diskon teman = 10%, dibulatkan ke rupiah utuh. Harga katalog sekarang
+     nominal nyata (99k/199k), jadi diskon 10% benar-benar BERBEDA dari harga
+     penuh - inilah yang membuat aturan "kode wajib" bisa dibuktikan: nominal
+     diskon tanpa kode harus ditolak, dan kode yang bentuknya tidak wajar /
+     tidak ada / milik sendiri juga 422. */
   const DISCOUNT_PLAN = PLANS[2]
   const DISCOUNTED = applyReferralDiscount(DISCOUNT_PLAN.lifetime)
   const DISCOUNT_OFFER = {
@@ -267,11 +267,11 @@ describe('POST /api/payment/charge', () => {
   } as const
   const REFERRAL = 'RINA-X7K'
 
-  it('nominal diskon = harga penuh pada harga uji → 200 tanpa kode', async () => {
-    /* 10% dari Rp3 dibulatkan menjadi Rp3, jadi nominal ini sah tanpa kode. */
-    expect(DISCOUNTED).toBe(DISCOUNT_PLAN.lifetime)
+  it('nominal diskon TANPA kode → 422 (nominal lebih murah tidak dipercaya)', async () => {
+    expect(DISCOUNTED).toBeLessThan(DISCOUNT_PLAN.lifetime)
     const res = await POST(request(DISCOUNT_OFFER))
-    expect(res.status).toBe(200)
+    expect(res.status).toBe(422)
+    expect(charge).not.toHaveBeenCalled()
   })
 
   it('kode yang bentuknya tidak wajar → 422 tanpa menyentuh database', async () => {

@@ -26,7 +26,7 @@ import {
 /* ── Test bahasa NET + settle sebagai entri ledger (audit fintech Stage 2) ────
    Fokus empat hal yang dulu tidak nyambung antara mesin & layar:
 
-   1. NET adalah satu-satunya angka yang menentukan arah transfer — dan layar
+   1. NET adalah satu-satunya angka yang menentukan arah transfer - dan layar
       harus memberinya label (`+Rp X · berhak menerima` / `-Rp X · harus
       transfer`), tidak pernah nominal negatif telanjang.
    2. Label pembagian dibaca dari `SplitSpec`, jadi persen & rupiah tidak bisa
@@ -36,7 +36,7 @@ import {
    4. Sisa bulan lalu menyeberang sebagai baris PEMBUKA bulan berikutnya.
 
    File ini terpisah supaya 23 test Stage 1 (`joint.test.ts` +
-   `joint-ledger.test.ts`) tetap utuh — angka yang sah sekarang tidak diubah. */
+   `joint-ledger.test.ts`) tetap utuh - angka yang sah sekarang tidak diubah. */
 
 /** penanda settle contoh: Jon transfer Rp 25.000 ke Dany (angka seed repo) */
 function settleRecord(partial: Partial<JointSettlementRecord> = {}): JointSettlementRecord {
@@ -91,7 +91,7 @@ describe('bahasa net di layar', () => {
 })
 
 describe('splitSpecOf · bentuk kanonik vs migrasi data lama', () => {
-  it('memakai `split` (SplitSpec) kalau ada — inilah yang ditulis UI', () => {
+  it('memakai `split` (SplitSpec) kalau ada - inilah yang ditulis UI', () => {
     const spec = {
       type: 'percentage' as const,
       percents: { [JOINT_ME.id]: 60, [JOINT_PARTNER.id]: 40 },
@@ -142,14 +142,14 @@ describe('label SplitSpec di kartu timeline & form', () => {
 })
 
 describe('split 60/40 dari UI benar-benar mengubah angka timbangan', () => {
-  it('sebelum — bagi rata: Jon berhak menerima Rp 175.000', () => {
+  it('sebelum - bagi rata: Jon berhak menerima Rp 175.000', () => {
     const s = computeSettlement([wifiTx({ type: 'equal' })])
     expect(s.myNet).toBe(175_000)
     expect(s.partnerNet).toBe(-175_000)
     expect(netPhrase(s.myNet, false)).toBe('+Rp 175.000 · berhak menerima')
   })
 
-  it('sesudah — 60/40: angkanya berubah jadi Rp 140.000', () => {
+  it('sesudah - 60/40: angkanya berubah jadi Rp 140.000', () => {
     const s = computeSettlement([
       wifiTx({ type: 'percentage', percents: { [JOINT_ME.id]: 60, [JOINT_PARTNER.id]: 40 } }),
     ])
@@ -225,7 +225,7 @@ describe('settle dibaca dari waktu & nama SUNGGUHAN (bukan konstanta mock)', () 
   it('settle yang ditekan bulan berikutnya tetap menutup bulan yang disettle', () => {
     /* wifi 350rb dibayar Jon, bagi rata → DANY yang harus transfer 175rb.
        Settle-nya baru ditekan 11 Nov (bulan berikutnya), tapi penandanya untuk
-       September — dan tetap harus menutup September. */
+       September - dan tetap harus menutup September. */
     const settledLater = buildSettlementEntry(
       settleRecord({
         from: JOINT_PARTNER.id,
@@ -361,7 +361,7 @@ describe('mengubah split di UI mengubah angka & arah timbangan (data seed)', () 
     expect(netPhrase(asSeed.myNet, false)).toBe('-Rp 25.000 · harus transfer')
 
     /* id '5' = WiFi IndiHome Rp 350.000 (seed 60/40). Diubah jadi bagi rata
-       lewat `split` kanonik — jalur yang sama dipakai Split Bill Sheet. */
+       lewat `split` kanonik - jalur yang sama dipakai Split Bill Sheet. */
     const wifiEqual = INITIAL_JOINT_TRANSACTIONS.map((tx) =>
       tx.id === '5' ? { ...tx, split: { type: 'equal' as const } } : tx,
     )

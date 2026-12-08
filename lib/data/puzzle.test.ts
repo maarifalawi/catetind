@@ -12,7 +12,7 @@ import {
 
 /* Penjaga "papan puzzle benar-benar ada".
    Komponen `PlantIllustration` pernah dikembalikan sebagai stub `return null`
-   dan tidak ada satu test pun yang gagal — keluhan "puzzle ngga berfungsi" baru
+   dan tidak ada satu test pun yang gagal - keluhan "puzzle ngga berfungsi" baru
    ketahuan dari layar. Test ini mengunci bentuk datanya: 12 kepingan, path
    tertutup, dan semuanya berbeda. */
 

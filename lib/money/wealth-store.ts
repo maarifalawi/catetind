@@ -59,17 +59,17 @@ import { getMoneySnapshot, postDebtSettlement, rowForClientTxId, type DebtSettle
 
    Akibat yang bisa dibuktikan user: hutang yang ditambahkan, pelunasan, dan
    harga aset yang diperbarui **hilang total setelah refresh** dan **tidak
-   pernah muncul di file ekspor** — padahal ekspor itu janji portabilitas data
+   pernah muncul di file ekspor** - padahal ekspor itu janji portabilitas data
    (PRD 244 "jujur di setiap klaim").
 
    Sekarang seluruh kekayaan dibaca dari SATU state modul ini (pola yang sama
    dengan `lib/money/store.ts` untuk uang & `lib/money/funds-store.ts` untuk
    celengan):
 
-     · `investments` — portofolio aset (saham/reksadana/emas/crypto);
-     · `debts`       — hutang & piutang, termasuk catatan kembalian;
-     · `payments`    — riwayat `debt_payments` (sumber "Sudah dibayar" di kartu);
-     · `hydrated`    — false sampai IndexedDB selesai dibaca, supaya HTML server
+     · `investments` - portofolio aset (saham/reksadana/emas/crypto);
+     · `debts`       - hutang & piutang, termasuk catatan kembalian;
+     · `payments`    - riwayat `debt_payments` (sumber "Sudah dibayar" di kartu);
+     · `hydrated`    - false sampai IndexedDB selesai dibaca, supaya HTML server
                        & render pertama client identik (tanpa hydration mismatch).
 
    SALDO DOMPET SENGAJA **TIDAK** ADA DI SINI: kas tetap milik
@@ -84,10 +84,10 @@ import { getMoneySnapshot, postDebtSettlement, rowForClientTxId, type DebtSettle
    `catetind-money` yang sama) supaya bertahan saat refresh. TIDAK ada
    sinkronisasi antar-perangkat. Di produksi tiap penulisan jadi `insert`/
    `update` ke tabel `investments`/`debts`/`debt_payments` (tabelnya sudah ada +
-   RLS), lalu halaman membacanya dari server — karena itu bentuk state di sini
+   RLS), lalu halaman membacanya dari server - karena itu bentuk state di sini
    sengaja JSON polos yang siap dikirim HTTP. */
 
-/** bentuk yang ditulis ke IndexedDB — JSON polos, siap HTTP */
+/** bentuk yang ditulis ke IndexedDB - JSON polos, siap HTTP */
 export interface PersistedWealth {
   /** versi bentuk data; bentuk lama/asing diperlakukan sebagai "belum ada" */
   version?: number
@@ -101,10 +101,10 @@ export interface PersistedWealth {
    */
   assetTransactions?: AssetTransaction[]
   /**
-   * TOMBSTONE baris yang dihapus user (paket 61) — bentuknya SAMA dengan
+   * TOMBSTONE baris yang dihapus user (paket 61) - bentuknya SAMA dengan
    * `removedIds` di `lib/money/store.ts` & `lib/money/bills-store.ts`, dengan
    * satu tambahan penting: kuncinya WAJIB ber-prefix jenis (`debt:1` / `inv:1`)
-   * karena id di dua daftar kekayaan bisa berimpit — lihat `keyOf()` di
+   * karena id di dua daftar kekayaan bisa berimpit - lihat `keyOf()` di
    * `wealth-store.ts`.
    */
   removedIds?: string[]
@@ -116,9 +116,9 @@ export interface WealthState {
   investments: Investment[]
   debts: Debt[]
   payments: DebtPayment[]
-  /** ledger beli/jual aset (riwayat per aset) — data nyata, bukan seed */
+  /** ledger beli/jual aset (riwayat per aset) - data nyata, bukan seed */
   assetTransactions: AssetTransaction[]
-  /** id yang dihapus user (tombstone) — lihat `PersistedWealth.removedIds` */
+  /** id yang dihapus user (tombstone) - lihat `PersistedWealth.removedIds` */
   removedIds: string[]
 }
 
@@ -127,12 +127,12 @@ export interface WealthSnapshot extends WealthState {
   hydrated: boolean
 }
 
-/** versi bentuk state di perangkat — naikkan kalau bentuknya berubah */
+/** versi bentuk state di perangkat - naikkan kalau bentuknya berubah */
 const WEALTH_STATE_VERSION = 1
 
 /* ── STATE AWAL SELALU KOSONG (paket 65 · Tugas A) ────────────────────────────
    Data CONTOH (INITIAL_INVESTMENTS / INITIAL_DEBTS / INITIAL_DEBT_PAYMENTS)
-   TIDAK LAGI di-inject sebagai state awal — di produksi MAUPUN saat demo. Akun
+   TIDAK LAGI di-inject sebagai state awal - di produksi MAUPUN saat demo. Akun
    demo diisi lewat `seedDemoDataOnce()` yang menulis baris sungguhan (persisten,
    bisa diedit/dihapus). Konstanta `SEED_*` di bawah tinggal jadi BAHAN test
    (`resetWealthStore()`) & bahan bootstrap demo, bukan "milik user". */
@@ -141,7 +141,7 @@ const SEED_DEBTS: Debt[] = INITIAL_DEBTS
 const SEED_PAYMENTS: DebtPayment[] = INITIAL_DEBT_PAYMENTS
 const SEED_ASSET_TRANSACTIONS: AssetTransaction[] = INITIAL_ASSET_TRANSACTIONS
 
-/** snapshot untuk render server & hidrasi — SELALU KOSONG sampai user mengisi */
+/** snapshot untuk render server & hidrasi - SELALU KOSONG sampai user mengisi */
 const SERVER_SNAPSHOT: WealthSnapshot = Object.freeze({
   investments: [] as Investment[],
   debts: [] as Debt[],
@@ -151,7 +151,7 @@ const SERVER_SNAPSHOT: WealthSnapshot = Object.freeze({
   hydrated: false,
 })
 
-/** snapshot seed — BAHAN test (`resetWealthStore()`), bukan state awal runtime */
+/** snapshot seed - BAHAN test (`resetWealthStore()`), bukan state awal runtime */
 const SEED_SNAPSHOT: WealthSnapshot = Object.freeze({
   investments: SEED_INVESTMENTS,
   debts: SEED_DEBTS,
@@ -161,7 +161,7 @@ const SEED_SNAPSHOT: WealthSnapshot = Object.freeze({
   hydrated: false,
 })
 
-/** snapshot kosong — keadaan setelah user MENGHAPUS AKUN-nya (pola store uang) */
+/** snapshot kosong - keadaan setelah user MENGHAPUS AKUN-nya (pola store uang) */
 const EMPTY_SNAPSHOT: WealthSnapshot = Object.freeze({
   investments: [],
   debts: [],
@@ -174,7 +174,7 @@ const EMPTY_SNAPSHOT: WealthSnapshot = Object.freeze({
 let live: WealthSnapshot = SERVER_SNAPSHOT
 let accountPurged = false
 let hydrateStarted = false
-/** akun pemilik cache perangkat ini — cache kekayaan DIPISAH per akun */
+/** akun pemilik cache perangkat ini - cache kekayaan DIPISAH per akun */
 let deviceOwnerUserId: string | null | undefined = undefined
 let hydratedOnce = false
 const listeners = new Set<() => void>()
@@ -191,7 +191,7 @@ export function getServerWealthSnapshot(): WealthSnapshot {
 /**
  * Berlangganan perubahan state kekayaan. Hidrasi IndexedDB ditunda sampai ada
  * pelanggan PERTAMA (yaitu setelah hidrasi React) supaya HTML server tidak
- * pernah berbeda dari render pertama client — pola yang sama dengan
+ * pernah berbeda dari render pertama client - pola yang sama dengan
  * `subscribeMoneyStore`/`subscribeFundsStore`.
  */
 export function subscribeWealthStore(listener: () => void): () => void {
@@ -228,15 +228,15 @@ function commit(next: WealthSnapshot): void {
    Satu tempat yang tahu arti "baris ini dihapus user", dipakai dua sisi:
    pintu tulis (menolak mengedit/melunasi baris yang sudah dihapus) dan
    selector (menyembunyikannya dari layar). Tanpa ini, "terhapus" akan punya
-   dua definisi — dan yang kedua selalu lebih longgar dari yang pertama. */
+   dua definisi - dan yang kedua selalu lebih longgar dari yang pertama. */
 
 /**
- * Kunci tombstone satu baris — WAJIB ber-prefix jenis.
+ * Kunci tombstone satu baris - WAJIB ber-prefix jenis.
  *
  * Alasannya bukan kerapian: id di dua daftar kekayaan BISA BERIMPIT. Data seed
  * memakai id '1'…'5' untuk investasi DAN hutang sekaligus, jadi tombstone
  * ber-id telanjang menyembunyikan baris yang salah: menghapus hutang '1' ikut
- * menghilangkan saham '1' dari portofolio — dan angka Net Worth langsung
+ * menghilangkan saham '1' dari portofolio - dan angka Net Worth langsung
  * berbeda dari kenyataan (tertangkap test paket 61 sebelum dirilis).
  */
 function keyOf(kind: 'debt' | 'inv', id: string): string {
@@ -266,8 +266,8 @@ function untombstone(key: string): boolean {
 
 /* ── ID SEBELUM HIDRASI (anti tabrakan) ──────────────────────────────────────
    Penulisan bisa terjadi SEBELUM IndexedDB selesai dibaca (store ini hidup di
-   memory sejak render pertama). Kalau id-nya dihitung dari daftar seed — yang
-   saat itu masih `INITIAL_DEBTS`/`INITIAL_INVESTMENTS` (id '1'…'5') — catatan
+   memory sejak render pertama). Kalau id-nya dihitung dari daftar seed - yang
+   saat itu masih `INITIAL_DEBTS`/`INITIAL_INVESTMENTS` (id '1'…'5') - catatan
    baru bisa dapat id yang SUDAH dipakai data tersimpan user, dan saat hidrasi
    `mergeWealthState` harus memilih salah satu: data user hilang.
 
@@ -275,7 +275,7 @@ function untombstone(key: string): boolean {
    (≥ 1.000.000) dengan awalan yang sudah dipakai halaman ini
    (`inv-`/`debt-`/`pay-`). Nomor data tersimpan selalu kecil & berurutan, jadi
    tabrakan menjadi mustahil tanpa perlu menebak isi IndexedDB. Setelah hidrasi,
-   nomor kembali berurutan dari SELURUH daftar yang sudah tergabung — satu
+   nomor kembali berurutan dari SELURUH daftar yang sudah tergabung - satu
    penomoran bersama untuk tiga daftar, supaya nomor yang sama tidak lahir dua
    kali di daftar berbeda. */
 const PRE_HYDRATION_ID_BASE = 1_000_000
@@ -305,11 +305,11 @@ function idOf(prefix: 'inv' | 'debt' | 'pay' | 'tx', seq: number): string {
 /**
  * Gabungkan state tersimpan dengan yang sudah ada di memory. Fungsi murni
  * (`current` bisa dioper dari test) supaya jalur hidrasi bisa diuji tanpa
- * browser/IndexedDB — persis pola `mergeFundsState`/`mergeMoneySnapshot`.
+ * browser/IndexedDB - persis pola `mergeFundsState`/`mergeMoneySnapshot`.
  *
  * Aturan: daftar tersimpan jadi DASAR (itu yang benar-benar dimiliki user),
  * catatan yang dibuat SEBELUM hidrasi selesai tetap ikut (dedupe per id), dan
- * riwayat pembayaran digabung per id juga — sekali tercatat, tetap tercatat.
+ * riwayat pembayaran digabung per id juga - sekali tercatat, tetap tercatat.
  */
 export function mergeWealthState(
   persisted: PersistedWealth | null,
@@ -321,7 +321,7 @@ export function mergeWealthState(
   /** daftar dasar = HANYA yang tersimpan (kunjungan pertama = KOSONG, paket 65) */
   const baseOf = <T extends { id: string }>(stored: T[] | undefined): T[] => stored ?? []
 
-  /** Yang ikut dari MEMORY hanyalah catatan yang lahir di sesi ini — yaitu yang
+  /** Yang ikut dari MEMORY hanyalah catatan yang lahir di sesi ini - yaitu yang
    *  BUKAN data seed (kecuali kunjungan pertama: state hidup test berisi seed)
    *  dan belum ada di daftar dasar. Tanpa penyaring "bukan seed", data contoh akan
    *  muncul kembali di akun yang sudah dihapus. */
@@ -539,7 +539,7 @@ async function ensurePaymentOnServer(paymentId: string): Promise<boolean> {
   /* `debt_payments.debt_id` menunjuk uuid baris `debts`, sedangkan id domain
      hutang buatan perangkat berbentuk `debt-…`. Tanpa penerjemahan lewat
      `remoteId`, INSERT ditolak foreign key (HTTP 400) dan pembayaran hanya
-     hidup di perangkat — sementara ledger & saldo dompet sudah bergerak. */
+     hidup di perangkat - sementara ledger & saldo dompet sudah bergerak. */
   const debt = live.debts.find((row) => row.id === payment.debtId)
   if (!debt) return false
   if (!debt.remoteId && !(await ensureDebtOnServer(debt.id))) return false
@@ -580,7 +580,7 @@ async function ensureAssetTxOnServer(txId: string): Promise<boolean> {
   return true
 }
 
-/* ── REALTIME (paket 84) — perubahan dari perangkat/tab lain ──────────────────
+/* ── REALTIME (paket 84) - perubahan dari perangkat/tab lain ──────────────────
    Satu langganan Postgres Changes; tiap sinyal hanya MEMBACA ULANG server lalu
    digabung lewat `mergeWithRemoteWealth()` (jalur yang sama dengan hidrasi).
    `readRemoteWealth()` mengembalikan `null` tanpa sesi/backend, jadi di jalur
@@ -638,7 +638,7 @@ async function hydrateWealthStore(): Promise<void> {
   startWealthRealtime()
 }
 
-/* ── API TULIS — SATU-SATUNYA JALUR MENULIS KEKAYAAN ─────────────────────────
+/* ── API TULIS - SATU-SATUNYA JALUR MENULIS KEKAYAAN ─────────────────────────
    Komponen tidak boleh menyentuh `investments`/`debts`/`payments` langsung:
    `/wealth`, ekspor data, Pusat Bantuan, dan Tug-of-War Net Worth membaca state
    yang sama, jadi setiap perubahan harus lewat pintu yang juga menyimpan ke
@@ -650,13 +650,13 @@ export interface NewInvestmentInput {
   quantity: number
   /** harga per unit saat transaksi ini terjadi (bukan harga hari ini) */
   price: number
-  /** biaya transaksi — ikut jadi modal (`totalInvested`), default 0 */
+  /** biaya transaksi - ikut jadi modal (`totalInvested`), default 0 */
   fees?: number
   /** konteks uang yang sedang aktif (paket 47) */
   scope: BudgetScope
   /** stempel "Terakhir diperbarui"; default WAKTU PERANGKAT sekarang */
   stampISO?: string
-  /** arah transaksi — ikut tercatat di ledger riwayat aset; default 'buy' */
+  /** arah transaksi - ikut tercatat di ledger riwayat aset; default 'buy' */
   side?: 'buy' | 'sell'
   /** tanggal transaksi `YYYY-MM-DD`; default HARI INI menurut perangkat */
   dateISO?: string
@@ -746,13 +746,13 @@ export interface InvestmentEdit {
   /** kode pasar/ticker: BBCA, BTC, RDPU, GOLD */
   symbol: string
   quantity: number
-  /** harga rata-rata beli per unit — penentu modal (`totalInvested`) */
+  /** harga rata-rata beli per unit - penentu modal (`totalInvested`) */
   avgBuyPrice: number
 }
 
 /**
  * Betulkan identitas, jumlah, dan harga rata-rata beli sebuah aset.
- * Harga PASAR tidak disentuh di sini — jalurnya `updateInvestmentPrice`
+ * Harga PASAR tidak disentuh di sini - jalurnya `updateInvestmentPrice`
  * ("Update Manual"), supaya satu stempel waktu hanya punya satu pemilik.
  */
 export function editInvestment(id: string, patch: InvestmentEdit): Investment | null {
@@ -791,7 +791,7 @@ export function editInvestment(id: string, patch: InvestmentEdit): Investment | 
  *
  * Sejak paket 61 ini TOMBSTONE, bukan `filter()`: barisnya tetap disimpan di
  * state perangkat (dan di IndexedDB) selama jendela Undo hidup, sehingga
- * "Hapus" di halaman Kekayaan bisa benar-benar dibatalkan — bukan cuma
+ * "Hapus" di halaman Kekayaan bisa benar-benar dibatalkan - bukan cuma
  * dijanjikan. Efek yang sama seperti `deleteBill()` di
  * `lib/money/bills-store.ts`.
  *
@@ -808,7 +808,7 @@ export function deleteInvestment(id: string): boolean {
 /**
  * Cabut tombstone satu aset (jalur Undo). `null` = tidak ada yang dikembalikan:
  * asetnya memang tidak ada, atau tidak sedang dalam keadaan terhapus (mis. Undo
- * yang datang setelah jendelanya tutup) — dua-duanya harus gagal dengan jujur,
+ * yang datang setelah jendelanya tutup) - dua-duanya harus gagal dengan jujur,
  * bukan diam-diam "berhasil".
  */
 export function restoreInvestment(id: string): Investment | null {
@@ -822,7 +822,7 @@ export function restoreInvestment(id: string): Investment | null {
 /* ── HUTANG & PIUTANG ────────────────────────────────────────────────────────
    Satu catatan untuk dua arah: `owed_by_me` (hutangku) & `owed_to_me`
    (piutangku). Yang membedakan hanya arah uangnya, dan itu ditentukan
-   `cashDirectionOf()` — bukan ditulis ulang di sini. */
+   `cashDirectionOf()` - bukan ditulis ulang di sini. */
 
 /** bentuk yang dikirim sheet Tambah Utang/Piutang (sama dengan `NewDebtInput`
  *  di `add-debt-sheet.tsx`, ditambah konteks uang yang sedang aktif) */
@@ -835,7 +835,7 @@ export interface NewDebtRecord {
   /** sisa awal; default = pokok (catatan baru belum pernah dibayar) */
   remaining?: number
   notes?: string
-  /* — khusus platform — */
+  /* - khusus platform - */
   tenor?: number
   currentMonth?: number
   monthlyInstallment?: number
@@ -881,7 +881,7 @@ export type DebtPatch = Partial<Omit<Debt, 'id'>>
  * Betulkan satu catatan hutang/piutang (nama, pokok, catatan, tenor, konteks…).
  *
  * `remaining` ikut boleh dibetulkan karena catatan ini diisi MANUAL: kalau user
- * salah mengetik sisa hutangnya, cara yang jujur adalah membetulkannya — bukan
+ * salah mengetik sisa hutangnya, cara yang jujur adalah membetulkannya - bukan
  * menyuruhnya membuat catatan baru. Pelunasan tetap lewat `settleDebt()` supaya
  * selalu ada baris kasnya. `null` = id tidak ada atau nilainya tidak sah.
  */
@@ -901,7 +901,7 @@ export function editDebt(id: string, patch: DebtPatch): Debt | null {
     id: target.id,
     principal,
     remaining,
-    /* status diturunkan dari sisa — satu tempat, bukan diketik dua kali */
+    /* status diturunkan dari sisa - satu tempat, bukan diketik dua kali */
     status:
       patch.status ?? (remaining === 0 ? 'settled' : target.status === 'settled' ? 'active' : target.status),
   }
@@ -917,11 +917,11 @@ export function editDebt(id: string, patch: DebtPatch): Debt | null {
 /**
  * Hapus satu catatan hutang/piutang (paket 61: TOMBSTONE + Undo).
  *
- * Baris kasnya (`/history`) SENGAJA tidak dihapus — dan sejak paket 61 itu
+ * Baris kasnya (`/history`) SENGAJA tidak dihapus - dan sejak paket 61 itu
  * berlaku dua kali lipat: uang yang sudah berpindah tangan itu fakta, jadi
  * baris `debt_payment`/`receivable_payment`-nya tidak ikut hilang walau
  * catatannya dihapus. Yang disembunyikan hanyalah catatannya sendiri (dan
- * riwayat pembayaran yang menempel padanya, lewat `paymentsOf()`) — supaya
+ * riwayat pembayaran yang menempel padanya, lewat `paymentsOf()`) - supaya
  * Undo bisa mengembalikan keduanya utuh.
  *
  * `false` = id tidak ada atau sudah terhapus (tidak ada yang ditulis).
@@ -947,7 +947,7 @@ export function restoreDebt(id: string): Debt | null {
    Sejak paket 41 "Catat Bayar" MENGGERAKKAN KAS. Fungsi di bawah adalah
    penggabungan lengkapnya: baris kas (`postDebtSettlement`), sisa & status
    catatan (`applySettlement`), riwayat `debt_payments`, dan catatan kembalian.
-   Sebelum paket 50 rangkaian itu hidup di dalam halaman `/wealth` — artinya
+   Sebelum paket 50 rangkaian itu hidup di dalam halaman `/wealth` - artinya
    pelunasan tidak pernah tersimpan di luar halaman itu. */
 
 export interface SettleDebtInput {
@@ -957,7 +957,7 @@ export interface SettleDebtInput {
   walletId: string
   /** nominal yang benar-benar diserahkan/diterima user (boleh lebih → kembalian) */
   paidAmount: number
-  /** tanggal lokal `YYYY-MM-DD` — form hanya bertanya tanggal, bukan jam */
+  /** tanggal lokal `YYYY-MM-DD` - form hanya bertanya tanggal, bukan jam */
   dateISO?: string
   /** kunci idempotensi dari pemanggil (opsional; default dihitung dari aksinya) */
   clientTxId?: string
@@ -1012,11 +1012,11 @@ export function settleDebt(input: SettleDebtInput): SettleDebtResult | null {
     return null
   }
 
-  /* KUNCI IDEMPOTENSI — dibentuk dari AKSINYA (catatan, arah, tanggal, dan
+  /* KUNCI IDEMPOTENSI - dibentuk dari AKSINYA (catatan, arah, tanggal, dan
      nominal yang diserahkan), bukan dari keadaan yang sedang berubah. Tanpa ini,
      submit ulang / double-tap menulis pembayaran kedua: sisi kasnya idempoten
      (baris lama yang dikembalikan) sementara catatan hutangnya berkurang DUA
-     KALI untuk satu pembayaran — klaim palsu yang dilarang kanon "jujur di
+     KALI untuk satu pembayaran - klaim palsu yang dilarang kanon "jujur di
      setiap klaim" (PRD 244). Pembayaran lain (nominal/tanggal berbeda) tetap
      bisa dicatat: kuncinya berbeda. */
   const clientTxId =
@@ -1041,7 +1041,7 @@ export function settleDebt(input: SettleDebtInput): SettleDebtResult | null {
   const seq = nextSeq()
 
   /* Catatan kembalian (lebih bayar) lahir sebagai catatan personal baru dengan
-     arah DIBALIK dan konteks yang diwarisi dari hutangnya — lihat
+     arah DIBALIK dan konteks yang diwarisi dari hutangnya - lihat
      `lib/data/wealth-cash.ts`. Tanpa catatan ini, kelebihan bayar menaikkan
      Net Worth tanpa dasar. */
   const changeDebt = changeDebtFrom(settlement.plan, idOf('debt', seq), debt.scope)
@@ -1103,7 +1103,7 @@ export function useWealthStore(): WealthSnapshot {
   return useSyncExternalStore(subscribeWealthStore, getWealthSnapshot, getServerWealthSnapshot)
 }
 
-/* ── SELECTOR — SEMUA PEMBACA LEWAT SINI (paket 61) ──────────────────────────
+/* ── SELECTOR - SEMUA PEMBACA LEWAT SINI (paket 61) ──────────────────────────
    Empat pembaca daftar kekayaan (`/wealth`, ekspor `/settings/data`, Pusat
    Bantuan, dan Net Worth) tidak boleh menyaring tombstone sendiri-sendiri: satu
    tempat lupa menyaring = satu angka yang berbeda dari tempat lain. Karena itu
@@ -1125,7 +1125,7 @@ export function liveDebts(snapshot: WealthSnapshot): Debt[] {
 /**
  * Ledger beli/jual yang layak tampil: baris yang asetnya masih hidup.
  * Riwayat aset yang dihapus tidak ditampilkan (dan tidak dikirim balik ke
- * server) — cerminan aturan yang sama dengan `liveInvestments()`.
+ * server) - cerminan aturan yang sama dengan `liveInvestments()`.
  */
 export function liveAssetTransactions(snapshot: WealthSnapshot): AssetTransaction[] {
   const hiddenAssets = new Set(
@@ -1136,13 +1136,13 @@ export function liveAssetTransactions(snapshot: WealthSnapshot): AssetTransactio
   return snapshot.assetTransactions.filter((tx) => !hiddenAssets.has(tx.assetId))
 }
 
-/** satu aset dari id — `null` = belum ada ATAU sudah dihapus user */
+/** satu aset dari id - `null` = belum ada ATAU sudah dihapus user */
 export function investmentById(snapshot: WealthSnapshot, id: string): Investment | null {
   if (snapshot.removedIds.includes(keyOf('inv', id))) return null
   return snapshot.investments.find((asset) => asset.id === id) ?? null
 }
 
-/** satu catatan hutang/piutang dari id — `null` = belum ada ATAU sudah dihapus user */
+/** satu catatan hutang/piutang dari id - `null` = belum ada ATAU sudah dihapus user */
 export function debtById(snapshot: WealthSnapshot, id: string): Debt | null {
   if (snapshot.removedIds.includes(keyOf('debt', id))) return null
   return snapshot.debts.find((debt) => debt.id === id) ?? null
@@ -1151,7 +1151,7 @@ export function debtById(snapshot: WealthSnapshot, id: string): Debt | null {
 /** riwayat pembayaran satu hutang, terbaru dulu (aturan urut di `lib/data/wealth.ts`) */
 export function paymentsOf(snapshot: WealthSnapshot, debtId: string): DebtPayment[] {
   /* catatan yang dihapus tidak punya riwayat di layar (kontrak lama paket 50:
-     riwayat ikut hilang bersama catatannya) — tapi barisnya tetap DISIMPAN,
+     riwayat ikut hilang bersama catatannya) - tapi barisnya tetap DISIMPAN,
      jadi Undo mengembalikan catatan + riwayatnya utuh. */
   if (snapshot.removedIds.includes(keyOf('debt', debtId))) return []
   return paymentsOfDebt([...snapshot.payments], debtId)
@@ -1159,7 +1159,7 @@ export function paymentsOf(snapshot: WealthSnapshot, debtId: string): DebtPaymen
 
 /**
  * Kosongkan store ke kondisi seed (dipakai test supaya tiap kasus mulai bersih).
- * Tidak pernah dipanggil UI: di produksi "reset" tidak punya arti — yang ada
+ * Tidak pernah dipanggil UI: di produksi "reset" tidak punya arti - yang ada
  * cuma `purgeWealthStore()` saat user menghapus akunnya.
  */
 export function resetWealthStore(): void {

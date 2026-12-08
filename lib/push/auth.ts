@@ -12,7 +12,7 @@ import { timingSafeEqual } from 'node:crypto'
         penting: repo ini publik, jadi kalau tidak di-set, siapa pun yang tahu
         URL-nya bisa memicu kiriman massal.
      2. Token hanya diterima dari header `Authorization: Bearer …` atau
-        `x-cron-secret`. Header `x-vercel-cron` TIDAK dipakai sebagai bukti —
+        `x-cron-secret`. Header `x-vercel-cron` TIDAK dipakai sebagai bukti -
         header biasa bisa ditempel siapa saja, jadi nilainya tidak mengikat.
      3. Perbandingan dilakukan constant-time (`timingSafeEqual`) supaya panjang
         token tidak bisa ditebak lewat perbedaan waktu balasan.

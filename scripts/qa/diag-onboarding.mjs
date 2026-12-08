@@ -1,5 +1,5 @@
 /**
- * scripts/qa/diag-onboarding.mjs — DIAGNOSA BUG-1 (transaksi pertama onboarding).
+ * scripts/qa/diag-onboarding.mjs - DIAGNOSA BUG-1 (transaksi pertama onboarding).
  * Mencatat console browser + setiap request/response yang gagal + isi tabel
  * `wallets`/`ledger_rows` dari waktu ke waktu.
  *

@@ -26,7 +26,7 @@ import { TransferFlow } from '@/components/catetind/transfer-flow'
 import { NavLockBadge } from '@/components/catetind/nav-lock-badge'
 
 /* Navigasi (tab bawah + laci "Lainnya") = SATU sumber di `lib/navigation.ts`,
-   dibagi dengan sidebar desktop — dulu daftar ini ditulis dua kali dan label
+   dibagi dengan sidebar desktop - dulu daftar ini ditulis dua kali dan label
    grupnya sudah melenceng antar platform (audit "Navigation Clunkiness"). */
 
 /**
@@ -39,8 +39,8 @@ import { NavLockBadge } from '@/components/catetind/nav-lock-badge'
  *
  * REVISI TERBARU (keluhan "/wallet: nav bawah hilang kalau di-scroll"): perilaku
  * MENYUSUT saat menggulir (paket 75: h-16 → h-14, ikon 22px → 18px) DICABUT.
- * Nav sekarang satu tinggi dan satu bentuk di SEMUA halaman — persis yang tampil
- * di Dashboard — jadi gulir sejauh apa pun tidak mengubah apa pun.
+ * Nav sekarang satu tinggi dan satu bentuk di SEMUA halaman - persis yang tampil
+ * di Dashboard - jadi gulir sejauh apa pun tidak mengubah apa pun.
  *
  * Perulangan auto-hide-nya TIDAK dibuang: hook murninya (`useNavAutoHide`)
  * sekarang dipakai HEADER Dashboard mobile (lihat `MobileStickyHeader`), karena
@@ -49,38 +49,38 @@ import { NavLockBadge } from '@/components/catetind/nav-lock-badge'
 
 /**
  * Halaman yang tampil TANPA navigasi app sama sekali (bottom nav + FAB):
- *   1. `/app/onboarding` — flow full-screen 3 langkah: user fokus menyelesaikan
+ *   1. `/app/onboarding` - flow full-screen 3 langkah: user fokus menyelesaikan
  *      setup dan tidak bisa "kabur" sebelum data wajib terisi (inventaris #10).
- *   2. `/checkout` — halaman PUBLIK pembelian (inventaris #3): tanpa bottom nav
+ *   2. `/checkout` - halaman PUBLIK pembelian (inventaris #3): tanpa bottom nav
  *      & FAB, supaya tidak ada jalan bercabang di tengah alur membayar.
- *   3. `/login` (+ `/login/verify`) — pintu masuk PUBLIK (inventaris #8/#9):
+ *   3. `/login` (+ `/login/verify`) - pintu masuk PUBLIK (inventaris #8/#9):
  *      user belum tentu punya akun, jadi tidak ada gunanya menawari navigasi app
  *      yang isinya data keuangan. Tautan keluar sudah tersedia di halamannya.
- *   4. `/join/[code]` — undangan dompet bersama (inventaris #7): yang membuka
+ *   4. `/join/[code]` - undangan dompet bersama (inventaris #7): yang membuka
  *      biasanya BELUM punya akun (pasangan/teman), jadi navigasi app di sini
  *      cuma bikin bingung. CTA-nya sendiri sudah sticky di zona ibu jari.
- *   5. `/share/[id]` — kartu pencapaian yang dibuka dari tautan share
+ *   5. `/share/[id]` - kartu pencapaian yang dibuka dari tautan share
  *      (inventaris #16): pengunjungnya bisa siapa saja dan belum tentu punya
- *      akun. Navigasi app di atas kartu orang lain malah mengganggu — halaman
+ *      akun. Navigasi app di atas kartu orang lain malah mengganggu - halaman
  *      ini harus terasa seperti satu kartu, bukan seperti dashboard.
- *   6. `/privacy` & `/terms` — dokumen legal PUBLIK (inventaris #4/#5): dibaca
+ *   6. `/privacy` & `/terms` - dokumen legal PUBLIK (inventaris #4/#5): dibaca
  *      orang yang ingin tahu datanya aman sebelum daftar. Bottom nav + FAB di
  *      sini bukan cuma mengganggu bacaan panjang, tapi juga menyiratkan user
  *      sudah punya data di dalam app.
- *   7. `/` — LANDING PAGE publik (inventaris #1–#2): sejak dashboard pindah ke
+ *   7. `/` - LANDING PAGE publik (inventaris #1–#2): sejak dashboard pindah ke
  *      `/app`, root adalah halaman pemasaran. Pengunjung di sini belum punya
  *      akun, jadi navigasi app di sini salah tempat. Pencocokannya EXACT `/`
  *      (lihat `isFocusRoute` di bawah) supaya tidak menyerap `/app`, `/wallet`.
- *   8. `/registered` — halaman "Terima kasih" setelah registrasi dari landing:
+ *   8. `/registered` - halaman "Terima kasih" setelah registrasi dari landing:
  *      satu layar penutup alur, tanpa navigasi app.
- *   9. `/changelog` — riwayat rilis produk publik: dibaca seperti dokumen,
+ *   9. `/changelog` - riwayat rilis produk publik: dibaca seperti dokumen,
  *      bukan layar app.
  */
 const FOCUS_ROUTES = [
   '/',
-  /* /contact — halaman kontak publik: form WhatsApp/email, bukan app. */
+  /* /contact - halaman kontak publik: form WhatsApp/email, bukan app. */
   '/contact',
-  /* /bantuan — Pusat Bantuan publik: artikel + kontak, tanpa sidebar app.
+  /* /bantuan - Pusat Bantuan publik: artikel + kontak, tanpa sidebar app.
      Tautan "Emailmu nggak ketemu?" di /login mendarat di sini. */
   '/bantuan',
   '/registered',
@@ -88,7 +88,7 @@ const FOCUS_ROUTES = [
   '/checkout',
   '/login',
   /* `/join/[code]` = halaman undangan PUBLIK. PENTING: pencocokannya memakai
-     BATAS SEGMEN (`lib/route-match.ts`), bukan `startsWith('/join')` mentah —
+     BATAS SEGMEN (`lib/route-match.ts`), bukan `startsWith('/join')` mentah -
      dulu `/joint` (Dompet Bersama) ikut cocok dan bottom nav-nya hilang. */
   '/join',
   '/share',
@@ -139,11 +139,11 @@ export function MobileBottomNav() {
   /**
    * Alur “Pindah Dana” (paket 55). Sebelum paket ini bottom nav tidak punya
    * pintu pindah dana sama sekali: satu-satunya jalan adalah popover di kartu
-   * dompet /wallet — dan aksi yang hanya hidup di menu tersembunyi adalah aksi
+   * dompet /wallet - dan aksi yang hanya hidup di menu tersembunyi adalah aksi
    * yang tidak terlihat sebagai fitur (temuan uji pemakaian 28 Sep 2026).
    * Sheet-nya SATU komponen dengan pintu lain (`TransferFlow`), jadi tidak ada
    * alur transfer kedua; `source` sengaja `null` karena dari menu ini user belum
-   * memilih dompet asalnya — langkah pertamanya memilih, bukan menebak.
+   * memilih dompet asalnya - langkah pertamanya memilih, bukan menebak.
    */
   const [transferOpen, setTransferOpen] = useState(false)
   /* paket belum aktif → FAB ini satu-satunya pintu input dari bottom nav, jadi
@@ -152,14 +152,14 @@ export function MobileBottomNav() {
   /* ── PAYWALL TERBUKA = NAV TIDAK AKTIF (keluhan pemilik produk) ────────────
      Nav ini `fixed` di atas SEMUA halaman, jadi tanpa penjaga ia tetap terlihat
      di bawah panel upgrade (dan, karena backdrop panel adalah tombol tutup,
-     menyentuhnya justru menutup paywall — terbaca sebagai "nav masih aktif").
+     menyentuhnya justru menutup paywall - terbaca sebagai "nav masih aktif").
      Selama popup upgrade terbuka, nav (termasuk FAB) tidak dirender sama sekali:
      satu-satunya hal yang bisa ditekan di layar itu adalah isi panel. */
   const { isOpen: upgradeOpen } = useUpgradeGate()
   /* NAV SATU TINGGI, SATU BENTUK, DI SEMUA HALAMAN (revisi pemilik produk).
      Sebelumnya (paket 75) nav ini MENYUSUT saat digulir ke bawah (h-16 → h-14,
      ikon 22px → 18px). Di halaman panjang seperti `/wallet` efeknya terasa
-     seperti nav "hilang" — padahal cuma memadat. Permintaan terbaru: nav bawah
+     seperti nav "hilang" - padahal cuma memadat. Permintaan terbaru: nav bawah
      harus SAMA PERSIS dengan yang ada di Dashboard di SEMUA halaman, jadi
      penyusutan itu dicabut dan ukurannya dipaku. `hooks/use-nav-compact.ts`
      (beserta test fungsi murninya) tetap disimpan sebagai utilitas, tetapi
@@ -168,7 +168,7 @@ export function MobileBottomNav() {
 
   const menuActive = NAV_HREFS.some((href) => matchesRoute(pathname, href))
   /* Kalau ada satu saja menu di laci yang terkunci, tombol “Lainnya” diberi
-     titik emas — supaya batasannya terlihat SEBELUM laci dibuka. */
+     titik emas - supaya batasannya terlihat SEBELUM laci dibuka. */
   const menuHasLock = MOBILE_MENU_GROUPS.some((group) =>
     group.items.some((item) => lockedPageCapability(item.href) !== null),
   )
@@ -182,12 +182,12 @@ export function MobileBottomNav() {
 
   /* Flow fokus (landing, onboarding & checkout) = tanpa navigasi bawah sama
      sekali: lihat catatan FOCUS_ROUTES di atas. Pencocokan WAJIB per batas
-     segmen (`lib/route-match.ts`) — `/` exact supaya tidak menyerap semua
+     segmen (`lib/route-match.ts`) - `/` exact supaya tidak menyerap semua
      route, dan `/join` tidak boleh menyerap `/joint`. */
   const isFocusRoute = matchesAnyRoute(pathname, FOCUS_ROUTES)
 
   /* Nav SELALU tampil (paket 70) dengan UKURAN TETAP (revisi terbaru):
-     tidak ada auto-hide dan tidak ada penyusutan — lihat catatan di atas
+     tidak ada auto-hide dan tidak ada penyusutan - lihat catatan di atas
      komponen. */
 
   if (isFocusRoute) return null
@@ -198,7 +198,7 @@ export function MobileBottomNav() {
     <>
       {/* PERFORMA (paket 86): nav ini `fixed` dan selalu terlihat saat halaman
           digulir. `backdrop-blur-xl`-nya dilepas karena blur seluas bar dihitung
-          ulang tiap frame di atas konten yang bergerak — salah satu sumber frame
+          ulang tiap frame di atas konten yang bergerak - salah satu sumber frame
           drop di iOS Safari. Latar `bg-cream/95` sudah cukup pekat, jadi
           tampilannya tidak berubah berarti. (Kelas `lg:hidden` berarti blur ini
           memang selalu terbayar di HP tanpa pernah dipakai di desktop.) */}
@@ -210,7 +210,7 @@ export function MobileBottomNav() {
         <NavLink item={MOBILE_PRIMARY_ITEMS[0]} pathname={pathname} />
         <NavLink item={MOBILE_PRIMARY_ITEMS[1]} pathname={pathname} />
 
-        {/* FAB (+) Catat — langsung membuka Transaction Input Engine.
+        {/* FAB (+) Catat - langsung membuka Transaction Input Engine.
             Di /joint slot ini dikosongkan: halaman Joint punya FAB sendiri. */}
         <div className="flex flex-1 items-center justify-center">
           {isJointPage ? (
@@ -231,7 +231,7 @@ export function MobileBottomNav() {
             </button>
           ) : (
             /* FAB "Catat" memakai WARNA BRAND (keluarga forest/sage), bukan lagi
-               gradien pelangi — paket 75, permintaan pemilik produk. Aksennya
+               gradien pelangi - paket 75, permintaan pemilik produk. Aksennya
                dibuat lewat inset shadow (highlight atas + bayangan dalam bawah =
                tombol terasa timbul) plus glow luar; tap-nya memakai pegas framer
                `whileTap` supaya terasa kenyal. Saat `prefers-reduced-motion`,
@@ -258,7 +258,7 @@ export function MobileBottomNav() {
 
         <NavLink item={MOBILE_PRIMARY_ITEMS[2]} pathname={pathname} />
 
-        {/* Lainnya — buka vaul bottom sheet menu sekunder */}
+        {/* Lainnya - buka vaul bottom sheet menu sekunder */}
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
@@ -278,7 +278,7 @@ export function MobileBottomNav() {
         </button>
       </nav>
 
-      {/* Laci menu sekunder — struktur sama dengan sidebar desktop */}
+      {/* Laci menu sekunder - struktur sama dengan sidebar desktop */}
       <Drawer.Root open={menuOpen} onOpenChange={setMenuOpen}>
         <Drawer.Portal>
           <Drawer.Overlay className="fixed inset-0 z-[70] bg-soil/40" />
@@ -299,7 +299,7 @@ export function MobileBottomNav() {
 
               {/* ── AKSI CEPAT: PINDAH DANA (paket 55) ──────────────────────
                   Bukan Link, karena ia membuka alur (sheet), bukan pindah
-                  halaman — dan menutup laci ini lebih dulu supaya dua lapisan
+                  halaman - dan menutup laci ini lebih dulu supaya dua lapisan
                   sheet tidak bertumpuk di layar kecil. */}
               <section className="mt-6">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-forest-muted">
@@ -350,7 +350,7 @@ export function MobileBottomNav() {
                           onClick={() => setMenuOpen(false)}
                           /* `title` hanya membawa ALASAN TERKUNCI. Deskripsi
                              tujuan ("Saldo semua dompet", "Jatah harian &
-                             celengan", …) tidak lagi dipakai di mana pun —
+                             celengan", …) tidak lagi dipakai di mana pun -
                              lihat catatan di bawah. */
                           title={lockText ?? undefined}
                           aria-label={lockText ? `${label} (${lockText})` : undefined}
@@ -382,7 +382,7 @@ export function MobileBottomNav() {
 
                               SATU baris tetap ada: keterangan paket pembuka saat
                               menunya TERKUNCI ("Buka di Sultan"). Itu status, bukan
-                              caption — tanpa baris itu gemboknya jadi misteri. */}
+                              caption - tanpa baris itu gemboknya jadi misteri. */}
                           {locked && (
                             <span className="text-[10px] font-semibold leading-snug text-daisy-deep">
                               {`Buka di ${unlockName}`}
@@ -399,7 +399,7 @@ export function MobileBottomNav() {
         </Drawer.Portal>
       </Drawer.Root>
 
-      {/* alur pindah dana dari menu “Lainnya” — asal BELUM dipilih, jadi sheet
+      {/* alur pindah dana dari menu “Lainnya” - asal BELUM dipilih, jadi sheet
           membuka langkah 1 (pemilih dompet asal) lebih dulu (paket 55) */}
       <TransferFlow open={transferOpen} onOpenChange={setTransferOpen} />
     </>

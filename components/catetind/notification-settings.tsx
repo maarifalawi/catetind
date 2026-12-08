@@ -78,7 +78,7 @@ export function NotificationSettings() {
   const [prefs, setPrefs] = useState<Record<PrefId, boolean>>(DEFAULT_PREFS)
   const [busy, setBusy] = useState(false)
   const [sentMsg, setSentMsg] = useState<string | null>(null)
-  /** pesan saat aktivasi push GAGAL — dulu kegagalan hanya berhenti di spinner */
+  /** pesan saat aktivasi push GAGAL - dulu kegagalan hanya berhenti di spinner */
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
   useEffect(() => {
@@ -161,7 +161,7 @@ export function NotificationSettings() {
           <div className="min-w-0 flex-1">
             <h2 className="text-base font-medium text-forest">Notifikasi Push HP</h2>
             {/* Dulu di sini ada kalimat "Daftarkan perangkat ini biar siap
-                nerima push." — DIMINTA DIHAPUS. Yang tersisa hanya keterangan
+                nerima push." - DIMINTA DIHAPUS. Yang tersisa hanya keterangan
                 saat perangkat memang SUDAH terdaftar (informasi, bukan ajakan
                 yang mengulang tombol di bawah). */}
             {subscribed && (
@@ -265,7 +265,7 @@ export function NotificationSettings() {
         )}
 
         {/* 401 dari server (paket 39): tanpa sesi, subscription tidak punya
-            pemilik — jadi bukan "berhasil", dan user diberi jalan keluarnya. */}
+            pemilik - jadi bukan "berhasil", dan user diberi jalan keluarnya. */}
         {sessionMissing && (
           <div className="mt-3 rounded-2xl bg-hud-amber/20 px-4 py-3 ring-1 ring-hud-amber/50">
             <p className="flex items-center gap-2 text-[13.5px] font-medium text-forest">

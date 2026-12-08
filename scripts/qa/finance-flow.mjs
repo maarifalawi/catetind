@@ -1,5 +1,5 @@
 /**
- * scripts/qa/finance-flow.mjs — P2 · alur keuangan inti (tiga lapis).
+ * scripts/qa/finance-flow.mjs - P2 · alur keuangan inti (tiga lapis).
  *
  *   1. Riwayat: cari, filter dompet/kategori/tipe, tab Insight.
  *   2. Budget 200.000 → 170.000 (85% + lonceng) → 220.000 (110% + lonceng).
@@ -341,7 +341,7 @@ log(`\nRingkasan finance-flow: ${results.length - failed.length}/${results.lengt
 fs.writeFileSync('qa-finance-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} — ${f.detail}`)
+  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} - ${f.detail}`)
   process.exit(1)
 }
 

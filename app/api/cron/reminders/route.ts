@@ -3,7 +3,7 @@ import { cronSecretFromEnv, isAuthorizedCron } from '@/lib/push/auth'
 import { runReminderCron } from '@/lib/push/cron'
 import { resolveCronMode } from '@/lib/push/plan'
 
-/* ── GET/POST /api/cron/reminders — PENGINGAT OTOMATIS TERJADWAL ─────────────
+/* ── GET/POST /api/cron/reminders - PENGINGAT OTOMATIS TERJADWAL ─────────────
    Dipanggil Vercel Cron (`vercel.json`) pada 01:00 UTC (08:00 WIB) setiap hari
    dan 13:00 UTC (20:00 WIB) setiap Minggu. Bisa juga dipanggil manual:
 
@@ -14,12 +14,12 @@ import { resolveCronMode } from '@/lib/push/plan'
 
      1. OTORISASI DULUAN. Tanpa `CRON_SECRET` yang sah → 401, sebelum satu baris
         database disentuh. Kalau env-nya kosong, jalur ini MATI (fail-closed),
-        bukan terbuka — repo ini publik.
+        bukan terbuka - repo ini publik.
      2. `?mode=morning|weekly` memilih jadwal secara eksplisit. Tanpa parameter,
         mode ditentukan jam WIB saat ini (`resolveCronMode`), jadi jadwal Vercel
         yang terkirim tanpa query pun tetap masuk ke pesan yang benar.
      3. `?dryRun=1` = mode simulasi: menghitung target tanpa menembakkan push dan
-        tanpa menulis stempel harian — dipakai untuk memeriksa jadwal di produksi.
+        tanpa menulis stempel harian - dipakai untuk memeriksa jadwal di produksi.
      4. Status balasan jujur: 200 saat eksekusi berjalan, 503 saat backend/VAPID
         belum siap (bukan 200 dengan angka nol), 500 saat ada galat tak terduga.
 
@@ -41,7 +41,7 @@ async function handle(req: NextRequest): Promise<NextResponse> {
         ok: false,
         error: secret
           ? 'Token cron tidak sah.'
-          : 'CRON_SECRET belum di-set di server — jalur cron dimatikan.',
+          : 'CRON_SECRET belum di-set di server - jalur cron dimatikan.',
       },
       { status: 401 },
     )

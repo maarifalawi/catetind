@@ -8,7 +8,7 @@ import { isAmountMismatch } from './fulfillment'
    SATU masalah yang diperbaiki file ini:
 
      user sudah membayar (Midtrans: `settlement`), tetapi `purchases.status`
-     masih `pending` karena webhook tidak sampai — di localhost Midtrans memang
+     masih `pending` karena webhook tidak sampai - di localhost Midtrans memang
      tidak bisa menghubungi `http://localhost:3000/api/payment/webhook`, dan di
      produksi pun satu notifikasi bisa gagal terkirim. Akibatnya middleware
      menganggap user belum punya paket dan melemparnya ke `/checkout`, padahal
@@ -16,8 +16,8 @@ import { isAmountMismatch } from './fulfillment'
      menolong karena ia hanya membaca ulang DATABASE yang sama.
 
    Yang dilakukan sekarang: server bertanya ke MIDTRANS (`GET /v2/{order}/status`)
-   untuk order milik pemanggil yang masih `pending`, lalu — kalau provider bilang
-   lunas dan nominalnya cocok — memenuhi order itu lewat RPC yang SAMA dengan
+   untuk order milik pemanggil yang masih `pending`, lalu - kalau provider bilang
+   lunas dan nominalnya cocok - memenuhi order itu lewat RPC yang SAMA dengan
    webhook (`catetind_fulfill_purchase`, kunci peran server). Jadi:
 
      · tidak ada jalur aktivasi kedua: RPC-nya idempoten & sudah dipakai webhook;
@@ -25,7 +25,7 @@ import { isAmountMismatch } from './fulfillment'
        untuk MEMBACA order (RLS), lalu kunci server hanya untuk memenuhi order
        yang benar-benar sudah dibayar di provider;
      · nominal tetap dicocokkan (`expected_amount` vs `gross_amount`), sama
-       seperti webhook — pembayaran yang nominalnya beda TIDAK dipenuhi;
+       seperti webhook - pembayaran yang nominalnya beda TIDAK dipenuhi;
      · kegagalan provider tidak pernah dianggap “belum bayar”; hasilnya
        dilaporkan apa adanya supaya UI bisa berkata jujur.
 
@@ -52,7 +52,7 @@ export interface PendingPurchaseRow {
   created_at?: string | null
 }
 
-/** alasan satu order tidak/belum dipenuhi — dibaca UI & log, bukan ditebak */
+/** alasan satu order tidak/belum dipenuhi - dibaca UI & log, bukan ditebak */
 export type ReconcileReason =
   | 'fulfilled'
   | 'already-settled'
@@ -134,7 +134,7 @@ export async function reconcileOrder({
   if (!detail) {
     const result = await fetchTransactionStatus(orderId)
     /* Snap: transaksi baru lahir saat halaman pembayaran DIBUKA. `404` karena
-       itu berarti "belum ada yang perlu dicocokkan" — order tetap `pending`,
+       itu berarti "belum ada yang perlu dicocokkan" - order tetap `pending`,
        bukan error provider (kalau dianggap error, setiap order baru akan
        dilaporkan gagal dan user diberi tahu hal yang salah). */
     if (!result.ok) {
@@ -149,7 +149,7 @@ export async function reconcileOrder({
       detail.state === 'expired' ? 'expired' : detail.state === 'failed' ? 'failed' : 'pending'
 
     /* Status TERMINAL (kedaluwarsa/ditolak/dibatalkan) dicatat lewat RPC yang
-       sama dengan webhook — cabang non-settlement-nya hanya memperbarui status
+       sama dengan webhook - cabang non-settlement-nya hanya memperbarui status
        baris. Tanpa ini, baris `pending` yang sudah mati akan diperiksa ke
        Midtrans lagi pada setiap kunjungan/polling, selamanya. */
     if (
@@ -213,7 +213,7 @@ export async function reconcileOrder({
  * terbaru) ke Midtrans.
  *
  * `orderId` dioper kalau UI tahu order mana yang sedang ditunggu (halaman
- * `/checkout/selesai?order_id=…`); tanpa itu, semua pending terbaru diperiksa —
+ * `/checkout/selesai?order_id=…`); tanpa itu, semua pending terbaru diperiksa -
  * itulah yang dibutuhkan user yang membayar lalu langsung login lagi.
  *
  * Membaca `purchases` memakai TOKEN PEMANGGIL, jadi RLS `user_id = auth.uid()`

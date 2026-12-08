@@ -19,11 +19,11 @@ import {
      4. tanggal 29–31 tetap dihitung benar di bulan yang lebih pendek;
      5. jadwal Minggu pagi menyisakan slot untuk rekap Minggu malam. */
 
-/** Jumat 6 Nov 2026, 08:00 WIB (= 01:00 UTC) — jadwal pagi */
+/** Jumat 6 Nov 2026, 08:00 WIB (= 01:00 UTC) - jadwal pagi */
 const FRI_MORNING = new Date('2026-11-06T01:00:00.000Z')
-/** Minggu 8 Nov 2026, 08:00 WIB — jadwal pagi di hari Minggu */
+/** Minggu 8 Nov 2026, 08:00 WIB - jadwal pagi di hari Minggu */
 const SUN_MORNING = new Date('2026-11-08T01:00:00.000Z')
-/** Minggu 8 Nov 2026, 20:00 WIB (= 13:00 UTC) — jadwal rekap pekan */
+/** Minggu 8 Nov 2026, 20:00 WIB (= 13:00 UTC) - jadwal rekap pekan */
 const SUN_EVENING = new Date('2026-11-08T13:00:00.000Z')
 
 function user(over: Partial<ReminderUser> = {}): ReminderUser {

@@ -15,7 +15,7 @@ import { useAppLock } from './app-lock-provider'
    (`AppLockProvider`), jadi tidak ada nominal yang bisa dilihat lewat app
    switcher, refresh, atau HP yang dipinjam orang lain.
 
-   Urutan visualnya sengaja: judul di atas, keypad di BAWAH (zona ibu jari —
+   Urutan visualnya sengaja: judul di atas, keypad di BAWAH (zona ibu jari -
    CONTEXT-WAJIB §5.5). Verifikasi berjalan otomatis begitu 6 angka masuk, jadi
    total aksi = 6 tap.
 
@@ -48,7 +48,7 @@ export function AppLockScreen() {
 
   const locked = lockoutCountdown !== null
 
-  /* verifikasi otomatis saat angka terakhir masuk — tanpa tombol "Masuk" */
+  /* verifikasi otomatis saat angka terakhir masuk - tanpa tombol "Masuk" */
   useEffect(() => {
     if (pin.length !== PIN_LENGTH || locked) return
     let alive = true
@@ -87,11 +87,11 @@ export function AppLockScreen() {
   }
 
   /**
-   * "Lupa PIN" — akhiri sesi & buang PIN perangkat.
+   * "Lupa PIN" - akhiri sesi & buang PIN perangkat.
    *
    * Urutan yang dipakai: `router.replace('/login')` DULU, baru sesi & PIN-nya
    * dibuang. Alasannya (`/login` termasuk route publik): begitu gerbangnya
-   * dilepas, yang langsung terlihat adalah halaman masuk — bukan dashboard yang
+   * dilepas, yang langsung terlihat adalah halaman masuk - bukan dashboard yang
    * sempat berkedip. Verifikasi email ulang jadi syarat masuk lagi, jadi ini
    * bukan pintu belakang: yang lupa PIN tetap harus membuktikan dirinya.
    */

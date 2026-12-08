@@ -44,7 +44,7 @@ Penanda resmi: `data-catetind-batik` pada setiap SVG motif, dan
   fallback motif, `<WalletArtDefs />` di semua pemakai `<WalletFace/>`,
   pengecualian audit, dan larangan mencetak `wallet.number`/`preview.number`.
 
-## 4. Harga 99K / 129K — tampilan DAN pembayaran
+## 4. Harga 99K / 129K - tampilan DAN pembayaran
 
 - `lib/data/pricing.ts`: `catet-aja.lifetime = 99_000`, `waras.lifetime = 129_000`
   (dari harga uji Rp1/Rp2). Karena `priceFor()`/`isValidOfferAmount()` di file

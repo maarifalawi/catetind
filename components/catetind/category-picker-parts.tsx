@@ -35,7 +35,7 @@ export const CATEGORY_TONE: Record<CategoryTone, { card: string; chip: string; d
  *  Status terpilih memakai bahasa bersama `PICKER_OPTION_ACTIVE` (paket 78):
  *  isian mint lembut + garis tipis leaf, BUKAN `ring-2 ring-forest` yang dulu
  *  membuat satu kartu terlihat "dibingkai tebal" di tengah grid. Warnanya
- *  menggantikan tone keluarga kartu itu hanya saat terpilih — supaya "terpilih"
+ *  menggantikan tone keluarga kartu itu hanya saat terpilih - supaya "terpilih"
  *  terbaca sama di SEMUA pemilih (dompet & kategori). */
 export function QuickCard({
   item,
@@ -56,7 +56,7 @@ export function QuickCard({
         'flex h-[84px] flex-col items-center justify-center gap-1.5 rounded-2xl px-2 text-center ring-1 transition-transform active:scale-[0.97]',
         /* dua cabang yang SALING MENIADAKAN (masing-masing membawa `ring-1`-nya):
            kelas bg/ring yang bertabrakan diselesaikan urutan CSS Tailwind, bukan
-           urutan atribut `class` — lihat catatan di picker-sheet.tsx */
+           urutan atribut `class` - lihat catatan di picker-sheet.tsx */
         active ? PICKER_OPTION_ACTIVE : CATEGORY_TONE[item.tone].card,
       )}
     >

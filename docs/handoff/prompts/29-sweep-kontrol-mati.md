@@ -1,4 +1,4 @@
-# 29 — Sweep Kontrol Mati (tombol & input tanpa aksi)
+# 29 - Sweep Kontrol Mati (tombol & input tanpa aksi)
 
 **Paket:** perbaikan lintas halaman · **Fase 9** · **Depends on:** #24 (pola `?add=` sudah ada)
 
@@ -11,47 +11,47 @@ kamu cek dulu (mungkin false positive karena dibungkus `trigger=`).
 
 | # | Lokasi | Status |
 |---|---|---|
-| 1 | `components/catetind/home-screen.tsx:108` — tombol **Menu** (header mobile) | **MATI** |
-| 2 | `components/catetind/home-screen.tsx:148` — tombol **Notifications** (ada dot notif) | **MATI** |
-| 3 | `components/catetind/home-screen.tsx:142-145` — input **"Cari transaksi..."** (desktop), tanpa `value`/`onChange` | **MATI** |
-| 4 | `components/catetind/my-goals-card.tsx:106` — tombol **"+ Tambah goal baru"** | **MATI** |
-| 5 | `components/catetind/my-goals-card.tsx:128` — tombol **"Lihat detail goal"** | **MATI** |
-| 6 | `components/catetind/my-goals-card.tsx:207` — chevron **detail per goal** (ChevronDown) | **MATI** |
-| 7 | `components/catetind/recent-transactions-card.tsx:308` — CTA **"+ Catat Transaksi"** (empty state) | **MATI** |
-| 8 | `components/catetind/balance-ring.tsx:165` — tombol **Insights** & `:184` `OrbitButton` (aria "Quick action") | **MATI** |
-| 9 | `components/catetind/income-card.tsx:33` — dropdown bulan **"February"** (ChevronDown, tak bisa diklik) | **MATI** |
-| 10 | `components/catetind/weekly-recap-modal.tsx:639` — **"Set target minggu depan"** | **MATI** |
-| 11 | `components/catetind/weekly-recap-modal.tsx:647` — **"Lihat rencana tabungan cerdas"** | **MATI** |
+| 1 | `components/catetind/home-screen.tsx:108` - tombol **Menu** (header mobile) | **MATI** |
+| 2 | `components/catetind/home-screen.tsx:148` - tombol **Notifications** (ada dot notif) | **MATI** |
+| 3 | `components/catetind/home-screen.tsx:142-145` - input **"Cari transaksi..."** (desktop), tanpa `value`/`onChange` | **MATI** |
+| 4 | `components/catetind/my-goals-card.tsx:106` - tombol **"+ Tambah goal baru"** | **MATI** |
+| 5 | `components/catetind/my-goals-card.tsx:128` - tombol **"Lihat detail goal"** | **MATI** |
+| 6 | `components/catetind/my-goals-card.tsx:207` - chevron **detail per goal** (ChevronDown) | **MATI** |
+| 7 | `components/catetind/recent-transactions-card.tsx:308` - CTA **"+ Catat Transaksi"** (empty state) | **MATI** |
+| 8 | `components/catetind/balance-ring.tsx:165` - tombol **Insights** & `:184` `OrbitButton` (aria "Quick action") | **MATI** |
+| 9 | `components/catetind/income-card.tsx:33` - dropdown bulan **"February"** (ChevronDown, tak bisa diklik) | **MATI** |
+| 10 | `components/catetind/weekly-recap-modal.tsx:639` - **"Set target minggu depan"** | **MATI** |
+| 11 | `components/catetind/weekly-recap-modal.tsx:647` - **"Lihat rencana tabungan cerdas"** | **MATI** |
 | 12 | `billing-panel.tsx:501` · `budget-screen.tsx:336` · `daily-hud-card.tsx:93` | **VERIFIKASI** |
 
-Catatan penting: `daily-hud-summary.tsx:80` & `wallet-detail-screen.tsx:623` **bukan** mati —
+Catatan penting: `daily-hud-summary.tsx:80` & `wallet-detail-screen.tsx:623` **bukan** mati -
 keduanya dibungkus `<TransactionBottomSheet trigger={…}>`. Itu pola yang BENAR untuk tombol
 yang membuka sheet; tiru pola itu.
 
 **Kenapa penting:** Home adalah layar pertama. Tiga kontrol mati di sana (Menu, Notifications,
 pencarian) bikin aplikasi terasa belum jadi. Dan `weekly-recap-modal` mematikan CTA yang
-PRD **2141–2145** minta ditaruh di zona ibu jari — CTA-nya sudah ada, aksinya yang belum.
+PRD **2141–2145** minta ditaruh di zona ibu jari - CTA-nya sudah ada, aksinya yang belum.
 
 ## Peta baca
 
-- **2141–2145** — CTA recap ditaruh di BAWAH slide (zona ibu jari)
-- **594–639** — 2A.6 "**SATU** sumber kebenaran untuk navigasi sekunder" (dasar keputusan tombol `Menu`)
-- **1827–1877** — Habit Loop 2 (Review Mingguan): apa yang seharusnya terjadi setelah recap dibaca
-- **178–191** — Home: nudge kontekstual, bukan pajangan
+- **2141–2145** - CTA recap ditaruh di BAWAH slide (zona ibu jari)
+- **594–639** - 2A.6 "**SATU** sumber kebenaran untuk navigasi sekunder" (dasar keputusan tombol `Menu`)
+- **1827–1877** - Habit Loop 2 (Review Mingguan): apa yang seharusnya terjadi setelah recap dibaca
+- **178–191** - Home: nudge kontekstual, bukan pajangan
 
 **Kode acuan:**
 
-- `components/dashboard/transaction-bottom-sheet.tsx` — pembungkus engine (pola `trigger=`)
-- `components/catetind/add-goal-sheet.tsx` — sheet tambah celengan (sudah ada)
-- `lib/data/budget.ts` — `budgetAddHref()` / `BUDGET_ADD_PARAM` (dibuat task 24) → pakai pola ini
-- `app/budget/page.tsx` — preseden `searchParams` memberi tahu sheet apa yang harus terbuka
-- `components/MobileBottomNav.tsx` — pemilik menu "Lainnya" (satu-satunya navigasi sekunder)
-- `components/catetind/monthly-target-card.tsx` + `monthly-review-modal.tsx` — tujuan nyata "set target"
-- `lib/data/budget.ts` → `INITIAL_SINKING_FUNDS` — sumber id untuk rute `/budget/<id>`
+- `components/dashboard/transaction-bottom-sheet.tsx` - pembungkus engine (pola `trigger=`)
+- `components/catetind/add-goal-sheet.tsx` - sheet tambah celengan (sudah ada)
+- `lib/data/budget.ts` - `budgetAddHref()` / `BUDGET_ADD_PARAM` (dibuat task 24) → pakai pola ini
+- `app/budget/page.tsx` - preseden `searchParams` memberi tahu sheet apa yang harus terbuka
+- `components/MobileBottomNav.tsx` - pemilik menu "Lainnya" (satu-satunya navigasi sekunder)
+- `components/catetind/monthly-target-card.tsx` + `monthly-review-modal.tsx` - tujuan nyata "set target"
+- `lib/data/budget.ts` → `INITIAL_SINKING_FUNDS` - sumber id untuk rute `/budget/<id>`
 
 ## Yang harus dibangun
 
-Untuk **setiap** item di tabel: pilih **satu** dari dua jalan yang jujur — **beri aksi nyata**
+Untuk **setiap** item di tabel: pilih **satu** dari dua jalan yang jujur - **beri aksi nyata**
 atau **hapus kontrolnya**. Tidak ada opsi "biarkan, nanti saja".
 
 1. **Menu (mobile)** → **hapus**. Navigasi sekunder sudah 100% ditangani bottom-nav "Lainnya"

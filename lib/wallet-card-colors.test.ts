@@ -10,14 +10,14 @@ import { WALLET_SEED, toHomeWallet, toWalletAccount, type WalletSeed } from './w
    Kenapa diuji: warna muka kartu dompet disimpan di DATABASE (`wallets.face`,
    `.color`, `.band_class`, `.face_class`), sementara Tailwind hanya meng-generate
    kelas yang literalnya muncul di source. Baris dompet yang lahir sebelum palet
-   dipindah ke token karena itu tersimpan sebagai `from-[#52685c]` — kelas yang
+   dipindah ke token karena itu tersimpan sebagai `from-[#52685c]` - kelas yang
    tidak pernah digenerate lagi, sehingga gradien muka kartunya hilang dan
    nominal putih tampil di atas kartu terang.
 
    Dua janji yang dikunci di sini:
      1. kelas hex lama DIPETAKAN ke token kanon (hasilnya identik dengan resep
         `WALLET_SEED`, jadi kartu lama & kartu baru tidak bisa beda warna);
-     2. tidak ada satu pun jalur yang mengembalikan warna tak-terpakai — kolom
+     2. tidak ada satu pun jalur yang mengembalikan warna tak-terpakai - kolom
         kosong atau hex di luar tabel jatuh ke resep kanon, bukan ke kartu tanpa
         gradien.
    ────────────────────────────────────────────────────────────────────────── */
@@ -51,7 +51,7 @@ const BLANK_ROW: WalletSeed = {
   face: '',
 }
 
-/** hasil tokenisasi baris lama — nilai yang SAMA dengan resep kanon dompetnya */
+/** hasil tokenisasi baris lama - nilai yang SAMA dengan resep kanon dompetnya */
 const LEGACY_TOKEN_BAND = 'from-olive-light via-cream to-olive-light'
 
 /** dua kelas arbitrer yang tidak punya token: tetap tak bisa dirender */
@@ -81,7 +81,7 @@ describe('tokenizeCardClasses · kelas hex lama → token palet', () => {
     expect(tokenizeCardClasses('')).toBe('')
   })
 
-  it('idempotent — kelas yang sudah bertoken tidak diubah lagi', () => {
+  it('idempotent - kelas yang sudah bertoken tidak diubah lagi', () => {
     expect(tokenizeCardClasses(CANON.face)).toBe(CANON.face)
   })
 })

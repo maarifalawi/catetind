@@ -16,7 +16,7 @@ import {
   type ShareCard,
 } from '@/lib/data/share'
 
-/* ── Panel "Bagikan kartu pencapaian" — trigger dari Rekap Mingguan ──────────
+/* ── Panel "Bagikan kartu pencapaian" - trigger dari Rekap Mingguan ──────────
    PRD 6614–6617 minta tombol Share di dalam rekap. Di app, tombol itu harus
    MENGHASILKAN sesuatu DAN menuju sesuatu, jadi panel ini memberi dua aksi yang
    benar-benar jalan tanpa dependency baru (pola `install-qr-handoff.tsx`):
@@ -24,13 +24,13 @@ import {
      • `Bagikan`   → Web Share API (WhatsApp/IG/DM) bila browsernya punya,
                      kalau tidak jatuh otomatis ke salin link.
      • `Salin link` → clipboard: pintu darurat universal semua browser.
-     • tautan pratinjau → `/share/<id>`, halaman yang dilihat penerimanya —
+     • tautan pratinjau → `/share/<id>`, halaman yang dilihat penerimanya -
        pola `JOIN_PREVIEW_COPY` di `/joint` supaya user bisa memeriksa hasilnya
        SEBELUM membagikan.
 
    Panel SENGAJA tidak menggambar ulang kartunya: yang harus dilihat user adalah
    HALAMAN yang dibuka orang lain, bukan tiruannya di dalam sheet. Satu kartu,
-   satu gambar (`share-achievement-card.tsx`) — tidak ada dua versi yang bisa
+   satu gambar (`share-achievement-card.tsx`) - tidak ada dua versi yang bisa
    berbeda isi. Semua copy dari `lib/data/share.ts`.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -45,7 +45,7 @@ export function ShareProgressPanel({
 }) {
   const [status, setStatus] = useState<PanelStatus>('idle')
 
-  /** micro-feedback 2,5 detik lalu balik netral — pola tombol Copy di /install */
+  /** micro-feedback 2,5 detik lalu balik netral - pola tombol Copy di /install */
   function flash(next: Exclude<PanelStatus, 'idle'>) {
     setStatus(next)
     window.setTimeout(() => setStatus('idle'), 2500)
@@ -57,7 +57,7 @@ export function ShareProgressPanel({
       flash('copied')
       toast.success(SHARE_PANEL_COPY.status.copied)
     } catch {
-      /* clipboard diblokir browser (mis. bukan https) — tautannya tetap ada di kartu */
+      /* clipboard diblokir browser (mis. bukan https) - tautannya tetap ada di kartu */
       flash('failed')
       toast.error(SHARE_PANEL_COPY.status.failed)
     }
@@ -65,7 +65,7 @@ export function ShareProgressPanel({
 
   /**
    * `typeof` check (bukan `'share' in navigator`) supaya TypeScript tidak
-   * menyempitkan `navigator` jadi `never` di cabang fallback — sama seperti
+   * menyempitkan `navigator` jadi `never` di cabang fallback - sama seperti
    * `referral-screen.tsx`.
    */
   async function shareLink() {
@@ -84,7 +84,7 @@ export function ShareProgressPanel({
       flash('shared')
       toast.success(SHARE_PANEL_COPY.status.shared)
     } catch {
-      /* user menutup dialog share — bukan error, jangan bikin toast ganggu */
+      /* user menutup dialog share - bukan error, jangan bikin toast ganggu */
     }
   }
 
@@ -92,7 +92,7 @@ export function ShareProgressPanel({
    * "Share Report" (paket 63): ekspor kartu sebagai GAMBAR (Story 1080×1920) dari
    * `GET /api/share/<id>/image`, lalu bagikan lewat Web Share API (files) bila
    * browsernya mendukung; kalau tidak, unduh. Isi gambarnya SAMA dengan yang
-   * dilihat penerima — nol angka rupiah (PRD 6572–6576).
+   * dilihat penerima - nol angka rupiah (PRD 6572–6576).
    */
   async function shareImage() {
     try {
@@ -176,7 +176,7 @@ export function ShareProgressPanel({
         </button>
       </div>
 
-      {/* "Share Report" — kartu sebagai GAMBAR (paket 63), bukan cuma tautan */}
+      {/* "Share Report" - kartu sebagai GAMBAR (paket 63), bukan cuma tautan */}
       <button
         type="button"
         onClick={shareImage}
@@ -186,7 +186,7 @@ export function ShareProgressPanel({
         {SHARE_PANEL_COPY.shareImageLabel}
       </button>
 
-      {/* status aksi — aria-live supaya screen reader ikut tahu, bukan cuma mata */}
+      {/* status aksi - aria-live supaya screen reader ikut tahu, bukan cuma mata */}
       <p aria-live="polite" className="mt-1.5 min-h-4 text-center text-[12px] font-medium text-forest">
         {statusText}
       </p>

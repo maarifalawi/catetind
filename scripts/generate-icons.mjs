@@ -4,7 +4,7 @@
 
    Sebelumnya skrip ini menyusun LATAR GRADEN FOREST (`#52685c` → `#1f2823`)
    dengan wordmark krem di tengah. Ikon kotak penuh berwarna gelap itulah yang
-   muncul di dialog "Instal aplikasi" Chrome dan di splash PWA saat app dibuka —
+   muncul di dialog "Instal aplikasi" Chrome dan di splash PWA saat app dibuka -
    jadi terlihat seperti "APK hijau".
 
    Sekarang: kanvas PUTIH POLOS + wordmark resmi apa adanya (hijau tua, artwork
@@ -43,7 +43,7 @@ function loadSharp() {
   }
   const store = path.join(root, 'node_modules', '.pnpm')
   const dir = readdirSync(store).find((name) => name.startsWith('sharp@'))
-  if (!dir) throw new Error('sharp tidak ditemukan di node_modules — jalankan pnpm install dulu.')
+  if (!dir) throw new Error('sharp tidak ditemukan di node_modules - jalankan pnpm install dulu.')
   return require(path.join(store, dir, 'node_modules', 'sharp'))
 }
 
@@ -53,7 +53,7 @@ const sharp = loadSharp()
 const SOURCE = path.join(root, 'public', 'faviconn.png')
 const OUT_DIR = path.join(root, 'public', 'icons')
 
-/** lebar wordmark terhadap sisi ikon — aman di dalam safe zone maskable */
+/** lebar wordmark terhadap sisi ikon - aman di dalam safe zone maskable */
 const LOGO_RATIO = 0.64
 /** warna kanvas ikon: putih kanon (`--color-canvas`) */
 const CANVAS = '#ffffff'
@@ -66,7 +66,7 @@ const INK_THRESHOLD = 200
  * `trim()` milik sharp TIDAK bisa dipakai di sini: artwork `faviconn.png`
  * punya latar putih bertekstur tipis sampai ke tepi kanvas, jadi tidak ada satu
  * baris/kolom pun yang seragam dan trim tidak memotong apa pun. Karena itu
- * kotaknya dicari dengan memindai piksel GELAP (tinta wordmark) — hasilnya
+ * kotaknya dicari dengan memindai piksel GELAP (tinta wordmark) - hasilnya
  * deterministik dan tidak bergantung pada versi sharp.
  */
 async function inkBox() {
@@ -145,10 +145,10 @@ const targets = [
 
 for (const { file, size } of targets) {
   await sharp(await build(size)).toFile(path.join(OUT_DIR, file))
-  console.log(`✓ public/icons/${file} (${size}×${size}) — putih + wordmark`)
+  console.log(`✓ public/icons/${file} (${size}×${size}) - putih + wordmark`)
 }
 
 /* iOS juga mengecek /apple-icon.png di root sebagai cadangan kalau tag
-   apple-touch-icon hilang — jadi file lama (ikon v0 polos) ditimpa di sini. */
+   apple-touch-icon hilang - jadi file lama (ikon v0 polos) ditimpa di sini. */
 await sharp(await build(180)).toFile(path.join(root, 'public', 'apple-icon.png'))
-console.log('✓ public/apple-icon.png (180×180) — putih + wordmark')
+console.log('✓ public/apple-icon.png (180×180) - putih + wordmark')

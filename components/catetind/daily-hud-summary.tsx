@@ -16,7 +16,7 @@ import {
 import { TransactionBottomSheet } from '@/components/dashboard/transaction-bottom-sheet'
 import { BatikCloth } from './batik-cloth'
 
-/* ── Jatah Hari Ini — KARTU SUPER-HERO (full-width, di atas dua kolom) ───────
+/* ── Jatah Hari Ini - KARTU SUPER-HERO (full-width, di atas dua kolom) ───────
    Audit UX #3: Jatah Harian adalah metrik GLOBAL (pemasukan − cicilan −
    celengan − pengeluaran), jadi tidak boleh dikurung di dalam kolom "Budget
    Kategori". Kartu ini membentang penuh SEBELUM halaman terbelah dua.
@@ -25,10 +25,10 @@ import { BatikCloth } from './batik-cloth'
    belum cukup memenuhi kewajiban celengan (ditambah cicilan & pengeluaran),
    kartunya pindah ke nada terracotta dan jatah harian DITAHAN (bukan ditampilkan
    seolah aman dibelanjakan). Sejak 6 Des 2026 kartu itu juga MERINCI bahan
-   hitungannya + menyebut celengan mana yang menagih — lihat blok shortfall di
+   hitungannya + menyebut celengan mana yang menagih - lihat blok shortfall di
    bawah dan catatan `HUD_COPY.shortfallBody`.
 
-   Audit UX #5: tombol "Sinkron Dashboard" dihapus — app punya satu sumber
+   Audit UX #5: tombol "Sinkron Dashboard" dihapus - app punya satu sumber
    kebenaran. Penggantinya dulu tombol "Pin ke Dashboard"; PAKET 60.3 menghapus
    juga tombol itu, karena ia hanya membalik state halaman /budget sementara
    `DailyHudCard` di Home tidak menerima prop apa pun (lihat `HUD_COPY`).
@@ -39,10 +39,10 @@ import { BatikCloth } from './batik-cloth'
    cincin persen, caption "HARI INI", chip periode, dan ikon di samping judul
    dicabut karena semuanya mengulang informasi yang sudah ada di Dashboard atau
    di tab periode tepat di bawah kartu. Pacing tetap memakai jendela yang sama
-   dengan daftar budget di bawahnya — tab Mingguan membagi sisa uang dengan
+   dengan daftar budget di bawahnya - tab Mingguan membagi sisa uang dengan
    sisa hari MINGGU itu. */
 
-/** chip periode aktif — dipakai varian "belum diatur" & "jatah ditahan" supaya
+/** chip periode aktif - dipakai varian "belum diatur" & "jatah ditahan" supaya
  *  user tahu angka itu dihitung untuk jendela yang mana. */
 function PeriodChip({ window: period }: { window: PeriodWindow }) {
   return (
@@ -63,26 +63,26 @@ export function DailyHudSummary({
 }: {
   hud: BudgetHud
   masked: boolean
-  /** periode aktif — sumber label, rentang tanggal, & panjang pembagi pacing */
+  /** periode aktif - sumber label, rentang tanggal, & panjang pembagi pacing */
   window: PeriodWindow
   /** pemasukan di jendela periode (dry spell & catatan pemasukan tengah periode) */
   income: PeriodIncome
   /**
    * Celengan yang dipakai menghitung kewajiban (`hud.sinkingObligation`).
    * Dipakai HANYA untuk merinci "celengan mana yang menagih" di state jatah
-   * ditahan — angka kewajibannya sendiri tetap milik `hud`.
+   * ditahan - angka kewajibannya sendiri tetap milik `hud`.
    */
   funds?: SinkingFundItem[]
   /** pindah ke zona Celengan Impian di halaman yang sama (state tab milik /budget) */
   onManageFunds?: () => void
 }) {
-  /* rincian penyebab jatah ditahan — daftar ini turunan rumus yang SAMA dengan
+  /* rincian penyebab jatah ditahan - daftar ini turunan rumus yang SAMA dengan
      `hud.sinkingObligation` (`sinkingFundBreakdown`), jadi tidak mungkin beda angka */
   const fundRows = sinkingFundBreakdown(funds)
   return (
     <section aria-label={HUD_COPY.title} data-catetind-jatah="hari-ini" className="w-full">
       {!income.configured ? (
-        /* ── BELUM DIATUR (paket 57) — bukan Dry Spell ───────────────────────
+        /* ── BELUM DIATUR (paket 57) - bukan Dry Spell ───────────────────────
             Pemasukan bulanan belum pernah diisi → jatah harian memang tidak bisa
             dihitung dari apa pun. Kartu ini jujur menyebut kenapa kosong dan
             menunjuk satu pintu masuk: field PEMASUKAN BULANAN + TOTAL CICILAN
@@ -122,7 +122,7 @@ export function DailyHudSummary({
           </div>
         </div>
       ) : !income.hasIncome ? (
-        /* ── 3B. DRY SPELL — menggantikan SELURUH HUD (tanpa Rp 0/hari) ──── */
+        /* ── 3B. DRY SPELL - menggantikan SELURUH HUD (tanpa Rp 0/hari) ──── */
         <div className="relative overflow-hidden rounded-[1.75rem] bg-cream p-5 ring-1 ring-soil/12 shadow-[0_20px_44px_-36px_rgba(0,0,0,0.5)]">
           <span
             aria-hidden
@@ -157,7 +157,7 @@ export function DailyHudSummary({
           </div>
         </div>
       ) : hud.shortfall ? (
-        /* ── SHORTFALL — pemasukan periode ini belum menutup kewajiban ───────
+        /* ── SHORTFALL - pemasukan periode ini belum menutup kewajiban ───────
            Sejak 6 Des 2026 kartu ini TIDAK LAGI menulis "saldo tidak cukup":
            `computeDailyHud()` tidak pernah membaca saldo dompet (lihat catatan
            di `HUD_COPY.shortfallBody`). Isinya sekarang: angka 0, sebabnya,
@@ -181,7 +181,7 @@ export function DailyHudSummary({
             {HUD_COPY.shortfallCaption}
           </p>
 
-          {/* pesan AI — menahan tanpa menuduh (nada PRD) */}
+          {/* pesan AI - menahan tanpa menuduh (nada PRD) */}
           <div className="mt-3 flex items-start gap-2.5 rounded-2xl bg-cream/70 px-3.5 py-3 ring-1 ring-hud-terracotta/15">
             <p className="text-[13px] font-medium leading-relaxed text-forest-soft">
               {HUD_COPY.shortfallBody}
@@ -192,7 +192,7 @@ export function DailyHudSummary({
               Satu angka gabungan tidak menjawab pertanyaan user: "kok ditahan,
               padahal dompetku ada isinya?". Baris di bawah menunjukkan bahan yang
               BENAR-BENAR dipakai rumus (pemasukan periode ini, cicilan, celengan,
-              pengeluaran) — bukan saldo dompet, karena saldo memang tidak pernah
+              pengeluaran) - bukan saldo dompet, karena saldo memang tidak pernah
               dibaca `computeDailyHud()`. Hasil akhirnya tetap `hud.remaining`. */}
           <dl className="mt-3 space-y-1.5 rounded-2xl bg-soil/[0.03] px-3.5 py-3 text-[12.5px]">
             <div className="flex items-baseline justify-between gap-3">
@@ -231,9 +231,9 @@ export function DailyHudSummary({
             </div>
           </dl>
 
-          {/* ── CELENGAN PENYEBAB (baru) — maks 3 yang paling menagih ────────
+          {/* ── CELENGAN PENYEBAB (baru) - maks 3 yang paling menagih ────────
               Tanpa ini user hanya tahu "kurang 4,1 juta", bukan celengan mana yang
-              membuatnya kurang — dan tidak punya satu pun tombol untuk memperbaiki. */}
+              membuatnya kurang - dan tidak punya satu pun tombol untuk memperbaiki. */}
           {fundRows.length > 0 && (
             <div className="mt-3 rounded-2xl bg-cream/70 px-3.5 py-3 ring-1 ring-hud-terracotta/15">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-forest-muted">
@@ -280,35 +280,35 @@ export function DailyHudSummary({
           </div>
         </div>
       ) : (
-        /* ── 3A. DAILY HUD NORMAL — HERO GELAP + KAIN BATIK ──────────────────
+        /* ── 3A. DAILY HUD NORMAL - HERO GELAP + KAIN BATIK ──────────────────
             Revisi 11 Nov 2026 (permintaan pemilik produk): kartu ini terlalu
-            banyak teks — "Sisa periode: Rp …", penjelasan asal angkanya, "1%
+            banyak teks - "Sisa periode: Rp …", penjelasan asal angkanya, "1%
             terpakai periode ini", dan tautan Pengaturan semuanya menumpuk di
             dalam kartu sampai angka utamanya tenggelam. Coraknya juga belum
             terasa batik. Sekarang:
 
-              · latar = KAIN BATIK sungguhan (`BatikCloth` — kawung di seluruh
+              · latar = KAIN BATIK sungguhan (`BatikCloth` - kawung di seluruh
                 bidang + sabuk parang di kaki kartu + tepi kain), jadi coraknya
                 benar-benar terbaca sebagai batik, bukan sekadar gradasi hijau;
               · isi kartu tinggal DUA hal: label "Jatah Hari Ini" (medium, bukan
                 bold) dan nominal jatah harian di bawahnya. Cincin persen, chip
                 periode, ikon, dan caption "HARI INI" DICABUT;
               · angka pendukung ("Sisa periode") + pintu ke Pengaturan pindah
-                ke BARIS DI BAWAH kartu — informasi tetap ada, tetapi tidak
+                ke BARIS DI BAWAH kartu - informasi tetap ada, tetapi tidak
                 lagi menenggelamkan angka utama.
 
             Angka & warna tetap dari `computeDailyHud()`: tidak ada nilai baru
             yang dikarang di sini. */
         <>
           <div className="relative overflow-hidden rounded-[2rem] bg-forest text-cream shadow-[0_34px_70px_-38px_rgba(0,0,0,0.9)] ring-1 ring-forest/40">
-            {/* corak batik — murni dekorasi, tidak menangkap klik */}
+            {/* corak batik - murni dekorasi, tidak menangkap klik */}
             <BatikCloth id="budget-hud-batik" />
             {/* Dua scrim LOKAL (kelasnya di app/globals.css): hanya area judul &
-                nominal yang digelapkan — sisi kanan (cincin) dan sabuk parang di
+                nominal yang digelapkan - sisi kanan (cincin) dan sabuk parang di
                 tepi bawah tetap terbuka, jadi batiknya tetap kelihatan. */}
             <span aria-hidden className="batik-scrim-title pointer-events-none absolute inset-0" />
             <span aria-hidden className="batik-scrim-amount pointer-events-none absolute inset-0" />
-            {/* dua glow lembut — mint di kanan atas, sage di kiri bawah. Cuma
+            {/* dua glow lembut - mint di kanan atas, sage di kiri bawah. Cuma
                 cahaya, bukan informasi: `aria-hidden` + pointer-events-none. */}
             <span
               aria-hidden
@@ -322,7 +322,7 @@ export function DailyHudSummary({
             <div className="relative px-5 py-6 sm:px-7 sm:py-7">
               {/* HANYA judul + nominal (permintaan pemilik produk, 11 Nov 2026):
                   cincin persen, caption "HARI INI", chip periode, dan ikon di
-                  samping judul DICABUT. Alasannya sederhana — di hero /budget
+                  samping judul DICABUT. Alasannya sederhana - di hero /budget
                   user cuma mencari satu angka: berapa uang yang boleh dipakai
                   hari ini. Persentase sudah dibaca di kartu Dashboard, dan chip
                   periode cuma mengulang tab "Bulanan" tepat di bawah kartu.
@@ -336,7 +336,7 @@ export function DailyHudSummary({
               </p>
             </div>
 
-            {/* benang emas di tepi bawah kain — penutup visual, bukan informasi */}
+            {/* benang emas di tepi bawah kain - penutup visual, bukan informasi */}
             <span
               aria-hidden
               className="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-gradient-to-r from-transparent via-daisy/45 to-transparent"
@@ -347,7 +347,7 @@ export function DailyHudSummary({
               Dulu dua baris ini hidup DI DALAM kartu. Sekarang cukup satu baris
               tenang di bawahnya. Penjelasan panjang "Sisa dari pemasukan …
               dikurangi cicilan & tagihan rutin" tetap tersedia sebagai tooltip
-              (`title`), jadi informasinya tidak hilang — hanya tidak lagi
+              (`title`), jadi informasinya tidak hilang - hanya tidak lagi
               memakan ruang kartu. */}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1">
             <p

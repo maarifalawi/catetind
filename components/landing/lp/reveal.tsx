@@ -23,7 +23,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
    Sekarang animasi yang sama dikerjakan CSS (app/globals.css →
    `landing-reveal-in`): mulai dari frame pertama, tidak menunggu JS, dan tetap
-   berjalan kalau JS gagal dimuat. Komponen ini jadi server component biasa —
+   berjalan kalau JS gagal dimuat. Komponen ini jadi server component biasa -
    framer-motion tidak lagi ikut ke bundle hero/nav.
 
    TRADE-OFF yang disengaja: dulu section di bawah lipatan baru beranimasi saat
@@ -36,7 +36,7 @@ import type { CSSProperties, ReactNode } from 'react'
 export type LandingRevealProps = {
   children: ReactNode
   className?: string
-  /** jarak geser vertikal awal (px) — samakan dengan nilai Framer */
+  /** jarak geser vertikal awal (px) - samakan dengan nilai Framer */
   y?: number
   /** jeda mulai (detik) */
   delay?: number
@@ -76,7 +76,7 @@ export function LandingReveal({
      Alasannya bukan selera: Chrome TIDAK menghitung elemen ber-opacity 0 sebagai
      kandidat Largest Contentful Paint. Selama hero memudar dari 0, LCP halaman
      ini jatuh ke elemen kecil yang kebetulan mengecat terakhir (sebelumnya logo
-     navbar, lalu avatar 36 px) — LCP jadi 5–6 detik padahal teks + gambar hero
+     navbar, lalu avatar 36 px) - LCP jadi 5–6 detik padahal teks + gambar hero
      sudah terlihat ±1 detik. Dengan `data-lr-fade="false"` hero dicat OPAQUE
      sejak frame pertama; animasi geser tetap ada dan LCP mengikuti elemen yang
      benar. Section di bawah lipatan tetap memudar seperti sebelumnya. */

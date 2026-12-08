@@ -11,7 +11,7 @@ import type { TransactionDraftForm } from './transaction-ai'
 /* ── Test SAKLAR AI YANG BENAR-BENAR DIBACA (paket 54) ───────────────────────
    Yang dikunci di sini: saklar "Kategorisasi Otomatis oleh AI" & "Penamaan
    Otomatis Transaksi" dulu tersimpan rapi di localStorage tapi TIDAK dibaca
-   siapa pun (grep berhenti di `settings-panel-preferences.tsx`) — kontrol yang
+   siapa pun (grep berhenti di `settings-panel-preferences.tsx`) - kontrol yang
    tidak mengontrol apa pun. Paket 54 memilih jalan (b) FUNGSIKAN, dan
    pembacanya cuma satu jalur: AI capture (struk & ucapan).
 
@@ -19,7 +19,7 @@ import type { TransactionDraftForm } from './transaction-ai'
    memanggilnya ada di `hooks/use-transaction-capture.ts`, dan langkah
    verifikasi manualnya ditulis di laporan paket 54. */
 
-/** draft khas hasil "AI baca struk" — nilai AI sudah terisi */
+/** draft khas hasil "AI baca struk" - nilai AI sudah terisi */
 const capturedDraft: TransactionDraftForm = {
   source: 'receipt',
   type: 'expense',
@@ -87,7 +87,7 @@ describe('readAiPrefs', () => {
   })
 })
 
-describe('writeAiPrefs — satu pintu tulis untuk kunci yang sama', () => {
+describe('writeAiPrefs - satu pintu tulis untuk kunci yang sama', () => {
   it('menulis JSON ke kunci lama dan mengembalikan nilai yang berlaku', () => {
     let written = ''
     const next = { autoCategory: false, autoNaming: true, mincaMode: 'savage' } as const
@@ -133,7 +133,7 @@ describe('writeAiPrefs — satu pintu tulis untuk kunci yang sama', () => {
   })
 })
 
-describe('withCapturePrefs — dua saklar benar-benar bekerja di jalur AI capture', () => {
+describe('withCapturePrefs - dua saklar benar-benar bekerja di jalur AI capture', () => {
   it('saklar ON (default): hasil bacaan AI dipakai apa adanya', () => {
     const draft = withCapturePrefs(capturedDraft, AI_PREFS_DEFAULT)
     expect(draft.category).toBe('Belanja')
@@ -143,7 +143,7 @@ describe('withCapturePrefs — dua saklar benar-benar bekerja di jalur AI captur
   it('autoCategory OFF → kategori dikosongkan supaya user yang memilih', () => {
     const draft = withCapturePrefs(capturedDraft, { ...AI_PREFS_DEFAULT, autoCategory: false })
     expect(draft.category).toBe('')
-    /* dan field kosong itu TIDAK ditandai "AI belum yakin" — tidak ada tebakan
+    /* dan field kosong itu TIDAK ditandai "AI belum yakin" - tidak ada tebakan
        yang perlu diragukan, user memang diminta memilih (lihat doc modul) */
     expect(draft.lowFields).toEqual([])
     expect(draft.name).toBe('Belanja Indomaret Cilandak')

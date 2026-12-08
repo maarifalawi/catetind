@@ -47,7 +47,7 @@ export function WalletArtDefs() {
   return (
     <svg aria-hidden data-catetind-batik className="pointer-events-none absolute size-0">
       <defs>
-        {/* KAWUNG — empat kelopak kolang-kaling + inti mlinjon emas.
+        {/* KAWUNG - empat kelopak kolang-kaling + inti mlinjon emas.
             Motif ini yang membuat muka kartu benar-benar terbaca sebagai batik
             (bukan cincin/gelembung seperti versi lama). */}
         <g id="wallet-art-kawung-unit">
@@ -75,7 +75,7 @@ export function WalletArtDefs() {
           </g>
         </pattern>
 
-        {/* MEGA MENDUNG — awan Cirebon berlapis dengan curl di ujung */}
+        {/* MEGA MENDUNG - awan Cirebon berlapis dengan curl di ujung */}
         <pattern id="wallet-art-mendung" width="96" height="48" patternUnits="userSpaceOnUse">
           <g fill="none" stroke="white" strokeLinecap="round">
             <path d="M0 40 Q12 12 24 40 Q36 12 48 40 Q60 12 72 40 Q84 12 96 40" strokeOpacity="0.18" strokeWidth="1.8" />
@@ -89,7 +89,7 @@ export function WalletArtDefs() {
           </g>
         </pattern>
 
-        {/* PARANG — pita S diagonal + mlinjon emas (aksen `daisy`) */}
+        {/* PARANG - pita S diagonal + mlinjon emas (aksen `daisy`) */}
         <pattern
           id="wallet-art-parang"
           width="52"
@@ -107,7 +107,7 @@ export function WalletArtDefs() {
           </g>
         </pattern>
 
-        {/* RINGS — kontur konsentris + cecek, motif "topografi" */}
+        {/* RINGS - kontur konsentris + cecek, motif "topografi" */}
         <pattern id="wallet-art-rings" width="150" height="150" patternUnits="userSpaceOnUse">
           <g fill="none" stroke="white" strokeWidth="1.6">
             <circle cx="150" cy="0" r="34" strokeOpacity="0.17" />
@@ -122,7 +122,7 @@ export function WalletArtDefs() {
           </g>
         </pattern>
 
-        {/* GEOMETRI — tekstur cetak dasar (bukan motif tema), dipasang tipis */}
+        {/* GEOMETRI - tekstur cetak dasar (bukan motif tema), dipasang tipis */}
         <pattern id="wallet-art-geo" width="36" height="36" patternUnits="userSpaceOnUse">
           <g fill="none" stroke="white" strokeWidth="1">
             <path d="M18 1 35 18 18 35 1 18Z" strokeOpacity="0.9" />
@@ -143,7 +143,7 @@ const KNOWN_ART: readonly WalletArt[] = ['kawung', 'mendung', 'parang', 'rings']
  * motif aman untuk muka kartu.
  *
  * Data dompet lama / tema tak dikenal bisa membawa nilai di luar daftar. Tanpa
- * penjaga ini `url(#wallet-art-undefined)` menghasilkan lapisan KOSONG — persis
+ * penjaga ini `url(#wallet-art-undefined)` menghasilkan lapisan KOSONG - persis
  * gejala "batik cuma muncul di 1–2 kartu". Kartu seperti itu sekarang jatuh ke
  * kawung, jadi SEMUA kartu tetap bercorak.
  */
@@ -220,7 +220,7 @@ export function WalletFace({
           aria-hidden
           className="absolute inset-0 opacity-[0.16] [background-image:radial-gradient(rgba(255,255,255,0.99)_1px,transparent_1.2px)] [background-size:9px_9px]"
         />
-        {/* TEKSTUR GEOMETRIS — lapisan dasar low-opacity supaya muka kartu terasa
+        {/* TEKSTUR GEOMETRIS - lapisan dasar low-opacity supaya muka kartu terasa
             benda fisik tercetak, bukan gradien datar. Duduk di PALING BAWAH
             teks (sebelum motif tema & seluruh skrim/kilau), jadi kontras nama
             + saldo di atasnya tidak berubah sedikit pun. */}
@@ -234,7 +234,7 @@ export function WalletFace({
         {/* CORAK BATIK UTAMA (kawung/mendung/parang/rings sesuai tema dompet).
             Memudar dari kanan atas supaya nama + saldo tetap tajam, tetapi
             bidangnya sengaja lebih LUAS dari versi lama (74% → 86% radius)
-            supaya motif benar-benar terbaca di kartu yang kecil — termasuk
+            supaya motif benar-benar terbaca di kartu yang kecil - termasuk
             kartu ke-3, ke-4, dan seterusnya di deck Dashboard. */}
         <svg
           aria-hidden
@@ -243,7 +243,7 @@ export function WalletFace({
         >
           <rect width="100%" height="100%" fill={`url(#wallet-art-${art})`} />
         </svg>
-        {/* SABUK PARANG di kaki kartu — motif yang SAMA untuk semua dompet
+        {/* SABUK PARANG di kaki kartu - motif yang SAMA untuk semua dompet
             (bank, e-wallet, tunai). Ini jaminan bahwa tiap muka kartu punya
             corak batik, bahkan bila tema dompet memakai motif lain. */}
         <svg

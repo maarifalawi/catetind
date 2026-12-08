@@ -1,4 +1,4 @@
-/* ── COPY: KEPATUHAN DATA — Export & Hapus Akun ──────────────────────────────
+/* ── COPY: KEPATUHAN DATA - Export & Hapus Akun ──────────────────────────────
    Dua fitur yang paling banyak "dijanjikan" aplikasi keuangan dan paling sering
    bohong: (1) "unduh datamu" yang tidak pernah menghasilkan file, dan (2) "hapus
    akun" yang cuma menyembunyikan menu. Semua kalimatnya ditinggal di sini (aturan
@@ -12,7 +12,7 @@
 
    Gaya: santai, satu kalimat, tanpa basa-basi dan tanpa hiasan. */
 
-/** kata kunci konfirmasi hapus akun — huruf besar, mudah diketik ulang, tidak ambigu */
+/** kata kunci konfirmasi hapus akun - huruf besar, mudah diketik ulang, tidak ambigu */
 export const DELETE_ACCOUNT_KEYWORD = 'HAPUS AKUN'
 
 /**
@@ -59,10 +59,10 @@ export const RETENTION_POLICY = {
 export const DELETE_ACCOUNT_COPY = {
   /* kartu di panel Keamanan & Privasi: judul + tombol saja. Akibatnya disebut
      oleh daftar retensi tepat di atasnya dan oleh dua lapis dialog di bawah
-     (tulis `HAPUS AKUN`, lalu konfirmasi terakhir) — tidak diulang di sini. */
+     (tulis `HAPUS AKUN`, lalu konfirmasi terakhir) - tidak diulang di sini. */
   cardTitle: 'Hapus Akun',
   cardCta: 'Hapus Akun Saya',
-  /* lapis 1 — apa yang terjadi + tulis kata kunci */
+  /* lapis 1 - apa yang terjadi + tulis kata kunci */
   dialogOneTitle: 'Hapus akun dan semua datanya?',
   dialogOneLead: 'Ketiga hal ini terjadi bersamaan dan tidak bisa dibatalkan:',
   dialogOneSteps: [
@@ -78,7 +78,7 @@ export const DELETE_ACCOUNT_COPY = {
     'File JSON-nya berisi dompet, seluruh baris ledger, hutang/piutang, celengan, dan pengaturan privasimu.',
   continueCta: 'Lanjut Hapus',
   cancelCta: 'Batal',
-  /* lapis 2 — konfirmasi terakhir, setelah kata kuncinya benar */
+  /* lapis 2 - konfirmasi terakhir, setelah kata kuncinya benar */
   dialogTwoTitle: 'Konfirmasi terakhir',
   dialogTwoBody: 'Kesempatan terakhir. Setelah ini datanya nggak bisa dikembalikan.',
   dialogTwoCta: 'Ya, Hapus Permanen',
@@ -135,7 +135,7 @@ export const EMPTY_ACCOUNT_COPY = {
 /* ── 4. KEADAAN KOSONG AKUN BARU (BUKAN "sudah dihapus") ─────────────────────
    Ditemukan dari uji pakai nyata: user baru menyelesaikan onboarding (mengisi
    dompet + saldo awal), lalu Home menampilkan "Akun ini kosong, datanya sudah
-   dihapus". Kalimat itu milik alur Hapus Akun — untuk akun baru ia klaim palsu,
+   dihapus". Kalimat itu milik alur Hapus Akun - untuk akun baru ia klaim palsu,
    dan efeknya bukan cuma salah teks: user mengira datanya hilang.
 
    Karena itu keadaan kosong dibedakan lewat penanda `purged` di snapshot uang:

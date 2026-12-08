@@ -28,7 +28,7 @@ export function LockedFeatureNote({
 }: {
   capability: Capability
   className?: string
-  /** versi ringkas: satu baris, tanpa kartu — untuk dipasang di dalam panel */
+  /** versi ringkas: satu baris, tanpa kartu - untuk dipasang di dalam panel */
   compact?: boolean
 }) {
   const { planId, planKnown, isLifetime } = useSubscriptionGate()

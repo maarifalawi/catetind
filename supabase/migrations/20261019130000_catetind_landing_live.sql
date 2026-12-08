@@ -2,7 +2,7 @@
 -- CatetInd · 17 · PENGHITUNG PENGGUNA LIVE (landing)
 --
 -- Satu baris statistik publik untuk landing: berapa orang yang sudah bergabung.
--- Nilainya BUKAN angka karangan di komponen — ia hidup di database dan naik
+-- Nilainya BUKAN angka karangan di komponen - ia hidup di database dan naik
 -- SENDIRI setiap ada langganan baru tercatat.
 --
 -- KEPUTUSAN YANG MENJADI TANGGUNG JAWAB FILE INI:

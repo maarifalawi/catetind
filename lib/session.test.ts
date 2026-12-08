@@ -12,7 +12,7 @@ import {
 
 /* ── Test penjaga sesi (paket 45: SESI SUPABASE, BUKAN MOCK) ─────────────────
    Paket 39 mengunci dua janji: tanpa cookie → 401, dan identitas selalu dari
-   sesi (tidak pernah dari body request). Dua janji itu MASIH yang diuji di sini —
+   sesi (tidak pernah dari body request). Dua janji itu MASIH yang diuji di sini -
    yang berubah cuma dari mana sesinya datang: cookie `catet-ind-session` yang
    bisa dipalsukan (id user apa adanya) → cookie Supabase
    (`sb-<ref>-auth-token`, `base64-` + base64url(JSON) + token).
@@ -20,10 +20,10 @@ import {
    Yang ditambahkan paket ini:
      · bentuk cookie yang diterima PERSIS yang ditulis `@supabase/ssr`
        (uji round-trip lewat `encodeSessionCookieValue`);
-     · cookie ber-chunk (`.0`, `.1`) ikut terbaca — sesi panjang memang dipecah;
+     · cookie ber-chunk (`.0`, `.1`) ikut terbaca - sesi panjang memang dipecah;
      · token yang sudah kedaluwarsa ditolak SEBELUM route mengirim query;
      · token yang dibaca diteruskan ke route (`auth.token`), karena itulah yang
-       membuat RLS di database bekerja atas nama user — bukan `user.id` di sini. */
+       membuat RLS di database bekerja atas nama user - bukan `user.id` di sini. */
 
 function requestWith(cookie?: string) {
   return new NextRequest(
@@ -51,7 +51,7 @@ describe('requireUser · penjaga endpoint API', () => {
         requestWith(`${SESSION_COOKIE}=base64-${Buffer.from('bukan json').toString('base64url')}`),
       ).ok,
     ).toBe(false)
-    /* cookie versi lama (mock paket 39) TIDAK lagi diterima — jalur itu ditutup */
+    /* cookie versi lama (mock paket 39) TIDAK lagi diterima - jalur itu ditutup */
     expect(requireUser(requestWith(`${SESSION_COOKIE}=v1.bmFtYQ`)).ok).toBe(false)
   })
 
@@ -73,7 +73,7 @@ describe('requireUser · penjaga endpoint API', () => {
     expect(requireUser(requestWith(cookieHeader)).ok).toBe(false)
   })
 
-  it('dua akun punya id berbeda — bahan uji isolasi antar-user', () => {
+  it('dua akun punya id berbeda - bahan uji isolasi antar-user', () => {
     const a = sessionFixture({ id: 'aaaaaaaa-1111-4111-8111-aaaaaaaaaaaa' })
     const b = sessionFixture({ id: 'bbbbbbbb-2222-4222-8222-bbbbbbbbbbbb' })
     expect(a.session.userId).not.toBe(b.session.userId)

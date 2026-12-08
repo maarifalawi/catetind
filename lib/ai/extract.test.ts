@@ -50,7 +50,7 @@ describe('normalizeExtraction', () => {
   it('nama kosong → fallback sesuai sumber', () => {
     expect(normalizeExtraction('receipt', { amount: 5000 }).name).toContain('struk')
     expect(normalizeExtraction('voice', { amount: 5000 }).name).toContain('suara')
-    /* PAKET 79: ketikan di chat punya kata jatuhnya sendiri — user yang mengetik
+    /* PAKET 79: ketikan di chat punya kata jatuhnya sendiri - user yang mengetik
        tidak boleh diberi catatan bernama "Catatan dari suara" */
     expect(normalizeExtraction('chat', { amount: 5000 }).name).toContain('chat')
   })
@@ -70,7 +70,7 @@ describe('normalizeExtraction', () => {
     expect(result.lowFields).toEqual([])
   })
 
-  /* ── PAKET 101 — nominal berformat struk tidak lagi hilang jadi 0 ───────────
+  /* ── PAKET 101 - nominal berformat struk tidak lagi hilang jadi 0 ───────────
      Temuan uji pakai: struk "TOKO ABANG" bertotal Rp 200.000.000 keluar sebagai
      angka lain / kosong, dan kategori model berhuruf kecil dibuang ke "Lainnya".
      Test di bawah mengunci dua perbaikan itu. */
@@ -113,7 +113,7 @@ describe('normalizeExtraction', () => {
 /* ── TANGGAL KARANGAN MODEL (temuan pemilik produk) ──────────────────────────
    "Warteg 20k, catet" di AI Coach menghasilkan catatan bertanggal 29 Juni 2026:
    tanggal yang tidak disebut siapa pun. Catatan itu masuk Riwayat tapi TIDAK
-   pernah muncul di Dashboard — dua cerita untuk uang yang sama. Aturan yang
+   pernah muncul di Dashboard - dua cerita untuk uang yang sama. Aturan yang
    dikunci di sini: tanggal model hanya dipakai kalau MASUK AKAL dan (untuk
    chat/voice) benar-benar disebut user. */
 describe('normalizeExtraction · tanggal yang boleh dipercaya', () => {

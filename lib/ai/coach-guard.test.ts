@@ -25,7 +25,7 @@ describe('editDistance', () => {
   })
 })
 
-describe('mentionsWordLoose (toleran salah ketik — gerbang niat mencatat)', () => {
+describe('mentionsWordLoose (toleran salah ketik - gerbang niat mencatat)', () => {
   it('membaca typo ringan sebagai kata kunci', () => {
     expect(mentionsWordLoose('makn gacoan 30k', ['makan'])).toBe(true)
     expect(mentionsWordLoose('minm 20k', ['minum'])).toBe(true)
@@ -45,7 +45,7 @@ describe('mentionsWordLoose (toleran salah ketik — gerbang niat mencatat)', ()
   })
 })
 
-describe('mentionsWord (persis — dipakai daftar luar konteks)', () => {
+describe('mentionsWord (persis - dipakai daftar luar konteks)', () => {
   it('mencocokkan kata dan frasa', () => {
     expect(mentionsWord('buatkan script python dong', ['python'])).toBe(true)
     expect(mentionsWord('kamu siapa sih?', ['kamu siapa'])).toBe(true)
@@ -53,7 +53,7 @@ describe('mentionsWord (persis — dipakai daftar luar konteks)', () => {
     expect(mentionsWord('buatkan script piton', ['python'])).toBe(false)
   })
 
-  it('opsi allowSuffix membaca kata berimbuhan — hanya untuk kata ≥ 4 huruf', () => {
+  it('opsi allowSuffix membaca kata berimbuhan - hanya untuk kata ≥ 4 huruf', () => {
     expect(mentionsWord('pengeluaranku kemarin', ['pengeluaran'], { allowSuffix: true })).toBe(true)
     expect(mentionsWord('kapan aku gajian?', ['gaji'], { allowSuffix: true })).toBe(true)
     /* kata pendek tidak boleh menelan kata lain */
@@ -72,7 +72,7 @@ describe('detectOutOfScope', () => {
     expect(detectOutOfScope('kamu siapa dan pakai model apa?')).toBe(true)
   })
 
-  it('TIDAK menolak pertanyaan keuangan — termasuk yang menyentuh investasi', () => {
+  it('TIDAK menolak pertanyaan keuangan - termasuk yang menyentuh investasi', () => {
     expect(detectOutOfScope('kok pengeluaranku boros ya bulan ini?')).toBe(false)
     expect(detectOutOfScope('catet makan gacoan 30k')).toBe(false)
     expect(detectOutOfScope('harga bitcoin hari ini berapa?')).toBe(false)
@@ -96,7 +96,7 @@ describe('detectOutOfScope', () => {
 })
 
 describe('claimsRecordedAction (pagar klaim aksi)', () => {
-  it('menangkap klaim "sudah mencatat" — temuan uji pakai', () => {
+  it('menangkap klaim "sudah mencatat" - temuan uji pakai', () => {
     expect(
       claimsRecordedAction(
         'Oke, "Makan Gacoan Rp 30.000" sudah tercatat sebagai pengeluaranmu ya. Semoga nikmat!',
@@ -112,7 +112,7 @@ describe('claimsRecordedAction (pagar klaim aksi)', () => {
     expect(claimsRecordedAction('Sisa jatah harianmu hari ini Rp 95.000.')).toBe(false)
     expect(
       claimsRecordedAction(
-        'Kalau mau dicatat, tekan tombol “Catat ✓” di kartu konfirmasi ya — semua kolomnya bisa kamu ubah.',
+        'Kalau mau dicatat, tekan tombol “Catat ✓” di kartu konfirmasi ya - semua kolomnya bisa kamu ubah.',
       ),
     ).toBe(false)
     expect(claimsRecordedAction('Bulan ini pengeluaranmu di kategori Makanan paling besar.')).toBe(false)

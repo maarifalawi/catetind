@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireUser } from '@/lib/session'
 import { readCallerPlan, subscriptionPayload } from '@/lib/subscription/plan'
 
-/* ── GET /api/subscription — PAKET YANG DIMILIKI PEMANGGIL ────────────────────
+/* ── GET /api/subscription - PAKET YANG DIMILIKI PEMANGGIL ────────────────────
    Dipakai halaman /checkout/selesai untuk membuktikan (bukan mengarang) bahwa
    pembelian benar-benar tercatat, dan dipakai
    `components/catetind/subscription-gate-provider.tsx` sebagai sumber paket
@@ -30,6 +30,6 @@ export async function GET(req: NextRequest) {
 
   /* `active` sengaja hanya true kalau barisnya ADA, ditandai aktif, DAN masa
      aktifnya belum lewat. Bentuk balasannya satu sumber dengan route
-     rekonsiliasi pembayaran — lihat `subscriptionPayload()`. */
+     rekonsiliasi pembayaran - lihat `subscriptionPayload()`. */
   return NextResponse.json(subscriptionPayload(caller))
 }

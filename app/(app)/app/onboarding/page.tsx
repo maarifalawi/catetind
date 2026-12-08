@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 
 /**
- * Onboarding (/app/onboarding) — layar pertama setelah user bayar.
+ * Onboarding (/app/onboarding) - layar pertama setelah user bayar.
  *
  * SENGAJA tidak memakai ScreenShell: flow ini full-screen tanpa sidebar & tanpa
  * bottom navigation (keduanya di-hide dari komponen globalnya), dengan konten

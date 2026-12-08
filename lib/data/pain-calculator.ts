@@ -1,8 +1,8 @@
-/* ── KALKULATOR UANG GAIB (PAIN CALCULATOR) — copy + logika MURNI ─────────────
+/* ── KALKULATOR UANG GAIB (PAIN CALCULATOR) - copy + logika MURNI ─────────────
    Satu sumber untuk seluruh isi Section "Kalkulator Uang Gaib" di landing:
    batas slider, daftar tab hasil, tier roast, padanan dunia nyata, dan teks
    CTA. Komponen `components/landing/pain-calculator.tsx` sengaja NOL string
-   user-facing — persis pola section landing lain (`lib/data/landing.ts`).
+   user-facing - persis pola section landing lain (`lib/data/landing.ts`).
 
    Semua hitungan berjalan di klien: fungsi di file ini murni (tanpa React,
    tanpa DOM, tanpa fetch), jadi bisa diuji langsung di Vitest dan hasilnya
@@ -25,12 +25,12 @@ export { formatIDR }
 /* ── BATAS & NILAI AWAL ─────────────────────────────────────────────────────
    Slider gaji sudah DIHAPUS dari section ini: satu-satunya yang digeser user
    adalah "Uang Gaib / Bulan". Slider itu berhenti di Rp 5 juta karena bocor
-   5 juta sebulan sudah ekstrem — angka lebih besar tidak menambah kesadaran,
+   5 juta sebulan sudah ekstrem - angka lebih besar tidak menambah kesadaran,
    cuma bikin hasil terasa mengarang.
 
    Tapi slider bukan penjara: siapa pun yang kebocorannya di atas Rp 5 juta
    bisa MENGETIK nominalnya sendiri (input manual) sampai `leakManualMax`.
-   Saat nilai manual lebih besar, slider cukup mentok di batas atasnya —
+   Saat nilai manual lebih besar, slider cukup mentok di batas atasnya -
    lihat `clampLeakSlider()`. */
 export const PAIN_CALCULATOR_DEFAULTS = {
   leakMin: 0,
@@ -40,7 +40,7 @@ export const PAIN_CALCULATOR_DEFAULTS = {
   leakManualMax: 100_000_000,
 } as const
 
-/* ── COPY — SEMUA TEKS YANG DILIHAT USER ────────────────────────────────────
+/* ── COPY - SEMUA TEKS YANG DILIHAT USER ────────────────────────────────────
    Nada bicara: Gen-Z / first-jobber Indonesia, jujur, sedikit menyindir tapi
    tidak menghakimi. Angka rupiah di dalam copy DITURUNKAN dari konstanta di
    atas supaya tidak lahir dua versi nominal. */
@@ -63,7 +63,7 @@ export const PAIN_CALCULATOR_COPY = {
    Satu angka besar yang bisa ditukar tanpa memuat ulang: 1 tahun, 5 tahun,
    atau nilai investasinya. Urutan & label di sini adalah SATU-SATUNYA sumber
    untuk tombol tab; komponen tinggal memetakan `id` ke angka lewat
-   `resultAmountForTab()`. Default 5 tahun — rentang yang paling terasa
+   `resultAmountForTab()`. Default 5 tahun - rentang yang paling terasa
    "besar" tanpa terdengar tidak masuk akal. */
 export const PAIN_RESULT_TABS = [
   { id: 'yearly', label: '1 Tahun' },
@@ -110,7 +110,7 @@ export function clampLeak(value: number): number {
   )
 }
 
-/** nilai untuk SLIDER — mentok di 5jt walau nominal manualnya lebih besar */
+/** nilai untuk SLIDER - mentok di 5jt walau nominal manualnya lebih besar */
 export function clampLeakSlider(value: number): number {
   return Math.min(PAIN_CALCULATOR_DEFAULTS.leakMax, clampLeak(value))
 }
@@ -189,7 +189,7 @@ export function formatCompactIDR(value: number): string {
   return `Rp ${amount}`
 }
 
-/** persentase kebocoran terhadap gaji (BELUM dibulatkan — ambang roast butuh presisi) */
+/** persentase kebocoran terhadap gaji (BELUM dibulatkan - ambang roast butuh presisi) */
 export function painPercentage(monthlyIncome: number, monthlyLeak: number): number {
   const income = Math.max(0, monthlyIncome)
   if (income === 0) return 0
@@ -211,7 +211,7 @@ export function roastFor(percentageOfIncome: number): PainRoast {
    angka pemasukan; 5jt adalah gaji awal yang dulu dipakai section ini. */
 const REFERENCE_SALARY = 5_000_000
 
-/** tiga angka utama kalkulator — satu pintu ke rumus kanon landing */
+/** tiga angka utama kalkulator - satu pintu ke rumus kanon landing */
 export function computeGaibResult(monthlyLeak: number): PainResult {
   return computePain(REFERENCE_SALARY, monthlyLeak)
 }
@@ -253,7 +253,7 @@ function unitsFor(amount: number, price: number): number {
   return Math.floor(amount / price)
 }
 
-/** `${n} unit ${label}` hanya kalau n ≥ 1 — menghindari "0 unit motor" */
+/** `${n} unit ${label}` hanya kalau n ≥ 1 - menghindari "0 unit motor" */
 function unitLabel(count: number, label: string): string | null {
   return count >= 1 ? `${count} unit ${label}` : null
 }
@@ -295,7 +295,7 @@ export function yearlyEquivalent(amount: number): string {
   ])}`
 }
 
-/** padanan dunia nyata untuk bencana 5 tahun — dari jutaan sampai miliaran.
+/** padanan dunia nyata untuk bencana 5 tahun - dari jutaan sampai miliaran.
  *  Gaya bahasa: satu tarikan napas, istilah yang dipakai anak muda, bukan
  *  bahasa brosur properti. Ambang nominalnya TIDAK berubah. */
 export function fiveYearEquivalent(amount: number): string {
@@ -343,7 +343,7 @@ export function fiveYearEquivalent(amount: number): string {
 /* ── LENCANA BUNGA MAJEMUK ──────────────────────────────────────────────────
    Bunga majemuk adalah "uang gratis" di atas modal pokok: setoran bulanannya
    tetap sama, tapi hasil akhirnya lebih besar. Karena itu padanannya dipilih
-   dari barang yang bisa didapat TANPA menyentuh modal — dan turun satu tingkat
+   dari barang yang bisa didapat TANPA menyentuh modal - dan turun satu tingkat
    kalau keuntungannya belum mencapai harga barang tersebut. */
 
 /** padanan nyata dari keuntungan compounding (tanpa awalan "Setara") */
@@ -393,7 +393,7 @@ export function resultAmountForTab(tab: PainResultTabId, result: PainResult): nu
   }
 }
 
-/** kalimat di bawah angka besar — padanan dunia nyata atau catatan asumsi */
+/** kalimat di bawah angka besar - padanan dunia nyata atau catatan asumsi */
 export function resultCaptionForTab(tab: PainResultTabId, result: PainResult): string {
   switch (tab) {
     case 'yearly':

@@ -1,7 +1,7 @@
 /**
  * scripts/landing/audit-probe.mjs
  * ─────────────────────────────────────────────────────────────────────────────
- * Probe QA audit landing: mengukur yang TIDAK kelihatan di screenshot —
+ * Probe QA audit landing: mengukur yang TIDAK kelihatan di screenshot -
  * overflow horizontal, tap target < 44px, kontras teks (WCAG AA), font < 12px,
  * jumlah baris h1, dan pelanggaran tone copy (em-dash / "lu" / "kamu").
  *
@@ -254,7 +254,7 @@ for (const width of widths) {
     /* ── tone copy ───────────────────────────────────────────────────────── */
     const text = document.body.innerText
     const tone = {
-      emDash: (text.match(/—/g) ?? []).length,
+      emDash: (text.match(/\u2014/g) ?? []).length,
       lu: (text.match(/\blu\b/gi) ?? []).length,
       kamu: (text.match(/\bkamu\b/gi) ?? []).length,
       lo: (text.match(/\blo\b/gi) ?? []).length,

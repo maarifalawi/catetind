@@ -22,11 +22,11 @@ import type { CronMode, CronReport, CronRunRow, CronSkipped, ReminderKind } from
 
    Batas ukuran sengaja dipasang: satu eksekusi membaca maksimal
    `MAX_SUBSCRIPTIONS` langganan dan mengirim maksimal `MAX_DELIVERIES` push.
-   Kalau jumlahnya menyentuh batas, laporan menyebutkannya (`note`) — bukan
+   Kalau jumlahnya menyentuh batas, laporan menyebutkannya (`note`) - bukan
    diam-diam mengirim sebagian lalu terlihat "sukses".
    ────────────────────────────────────────────────────────────────────────── */
 
-/** kelompok paralel per gelombang — lihat alasan di `deliver.ts` */
+/** kelompok paralel per gelombang - lihat alasan di `deliver.ts` */
 export const PUSH_BATCH_SIZE = 10
 
 /** batas baca per eksekusi (perangkat & tagihan) */
@@ -36,10 +36,10 @@ const MAX_BILLS = 5000
 /** jumlah `user_id` per query preferensi (URL PostgREST tidak boleh kepanjangan) */
 const SETTINGS_CHUNK = 200
 
-/** batas kirim per eksekusi — menjaga fungsi serverless di bawah batas waktunya */
+/** batas kirim per eksekusi - menjaga fungsi serverless di bawah batas waktunya */
 const MAX_DELIVERIES = 500
 
-/** TTL push: 6 jam — pengingat pagi tidak berguna kalau baru muncul malam */
+/** TTL push: 6 jam - pengingat pagi tidak berguna kalau baru muncul malam */
 const PUSH_TTL_SECONDS = 6 * 60 * 60
 
 /** berapa rencana pesan yang ikut dikembalikan (untuk laporan & mode simulasi) */
@@ -68,7 +68,7 @@ let vapidFingerprint = ''
 function ensureVapid(): string | null {
   const keys = vapidEnv()
   if (!keys.publicKey || !keys.privateKey) {
-    return 'Kunci VAPID belum di-set di server (NEXT_PUBLIC_VAPID_PUBLIC_KEY & VAPID_PRIVATE_KEY) — push tidak bisa dikirim.'
+    return 'Kunci VAPID belum di-set di server (NEXT_PUBLIC_VAPID_PUBLIC_KEY & VAPID_PRIVATE_KEY) - push tidak bisa dikirim.'
   }
   const fingerprint = `${keys.subject}|${keys.publicKey}`
   if (fingerprint !== vapidFingerprint) {
@@ -137,7 +137,7 @@ function readLastSentAt(state: unknown): string | null {
  * Dibaca per potongan `SETTINGS_CHUNK` (bukan satu query raksasa: URL PostgREST
  * dengan ribuan `in` nilai bisa ditolak) dan bukan `limit` global (lihat
  * penjelasan di `loadCronData`). Kegagalan satu potongan tidak menghentikan yang
- * lain — user yang barisnya tidak terbaca memakai default "semua menyala",
+ * lain - user yang barisnya tidak terbaca memakai default "semua menyala",
  * sama seperti perangkat baru.
  */
 async function loadSettings(
@@ -166,7 +166,7 @@ async function loadSettings(
  * `user_settings` sengaja dibaca SETELAH langganan diketahui, dengan
  * `user_id in (…)` per potongan `SETTINGS_CHUNK`. Kalau dibaca dengan `limit`
  * global, akun yang barisnya jatuh di luar batas akan memakai nilai default
- * (semua menyala) — artinya user yang MEMATIKAN pengingat bisa tetap dikirimi.
+ * (semua menyala) - artinya user yang MEMATIKAN pengingat bisa tetap dikirimi.
  * Preferensi yang memang tidak terbaca tetap jatuh ke default, dan itu
  * disebutkan sebagai batas di laporan (bukan diam-diam).
  */
@@ -314,7 +314,7 @@ export interface RunReminderOptions {
   dryRun?: boolean
   /** untuk pengujian & pemutaran ulang: waktu acuan */
   now?: Date
-  /** siapa yang memicu — `cron` (Vercel) atau `admin` (tombol dashboard) */
+  /** siapa yang memicu - `cron` (Vercel) atau `admin` (tombol dashboard) */
   actor?: string
 }
 
@@ -354,7 +354,7 @@ export async function runReminderCron(options: RunReminderOptions = {}): Promise
     return {
       ...report,
       error:
-        'Kunci peran server (SUPABASE_SERVICE_ROLE_KEY) belum dikonfigurasi — cron tidak bisa membaca langganan lintas user.',
+        'Kunci peran server (SUPABASE_SERVICE_ROLE_KEY) belum dikonfigurasi - cron tidak bisa membaca langganan lintas user.',
     }
   }
 
@@ -439,7 +439,7 @@ export async function runReminderCron(options: RunReminderOptions = {}): Promise
 
   const notes: string[] = []
   if (data.truncated) {
-    notes.push('Data menyentuh batas baca — sebagian user mungkin belum ikut diproses.')
+    notes.push('Data menyentuh batas baca - sebagian user mungkin belum ikut diproses.')
   }
   if (deliveries.length > MAX_DELIVERIES) {
     notes.push(
@@ -516,7 +516,7 @@ function toRunRow(row: Record<string, unknown>): CronRunRow {
 }
 
 /**
- * Eksekusi terakhir dari tabel `push_cron_runs` — bahan "Ringkasan Hasil
+ * Eksekusi terakhir dari tabel `push_cron_runs` - bahan "Ringkasan Hasil
  * Terakhir" di Dashboard Admin.
  *
  * `ok:false` dipakai saat backend/kolomnya belum siap (migrasi belum dijalankan),
@@ -529,7 +529,7 @@ export async function readLastCronRun(): Promise<LastRunResult> {
     return {
       ok: false,
       last: null,
-      error: 'Kunci peran server belum dikonfigurasi — riwayat cron tidak bisa dibaca.',
+      error: 'Kunci peran server belum dikonfigurasi - riwayat cron tidak bisa dibaca.',
     }
   }
 

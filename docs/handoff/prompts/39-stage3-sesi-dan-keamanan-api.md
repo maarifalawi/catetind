@@ -1,4 +1,4 @@
-# 39 — Stage 3 · Sesi, Otorisasi API, Push per-User, PIN Gate
+# 39 - Stage 3 · Sesi, Otorisasi API, Push per-User, PIN Gate
 
 **Paket:** audit fintech lanjutan · **Depends on:** #38 (UI sudah jujur) · **Keputusan default:** **tanpa backend** (in-memory + satu adapter), Supabase ditunda
 
@@ -8,7 +8,7 @@
 
 | # | Lokasi | Temuan |
 |---|---|---|
-| 1 | `app/api/**` (grep `cookies\|auth\|session\|Authorization`) | **nol hasil** — semua endpoint terbuka. `PUT`/`DELETE /api/wallets/[id]` memutasi array modul bersama: satu request anonim bisa menghapus dompet untuk semua orang |
+| 1 | `app/api/**` (grep `cookies\|auth\|session\|Authorization`) | **nol hasil** - semua endpoint terbuka. `PUT`/`DELETE /api/wallets/[id]` memutasi array modul bersama: satu request anonim bisa menghapus dompet untuk semua orang |
 | 2 | `app/api/push/send/route.ts:21-56` | menyiarkan notifikasi ke **semua** subscription dengan `title`/`body`/`url` dari body request siapa pun = vektor phishing massal |
 | 3 | `app/api/push/store.ts:8-10` | `Map` global tanpa identitas user; hilang saat redeploy; tidak ada unsubscribe per user |
 | 4 | `lib/data/joint.ts:613-616` | `INVITE_CODE = 'A7K2M9'` konstanta global yang ikut ter-bundle; copy-nya menjanjikan "berlaku 24 jam, cuma bisa dipakai 1x" sementara `lib/data/joint-invite.ts:19` mengakui validasi itu belum ada |
@@ -17,12 +17,12 @@
 
 ## Yang harus dibangun
 
-1. **`lib/session.ts`** — satu sumber sesi (mock, pola `lib/data/renewal.ts`: baca setelah mount, tulis penanda). Ekspor `requireUser()` untuk route handler → `401 { error }` bila tidak ada. Semua file di `app/api/**` memakainya; **semua mutasi ter-scope `userId`**.
-2. **Store per-user di API** — `Map<userId, T>` (bukan array modul bersama) untuk dompet & push. Tulis di komentar: penggantian ke Supabase = mengganti isi file ini saja.
-3. **Push per-user** — `subscribe` menyimpan `{ userId, subscription }`; `send` **hanya** boleh ke subscription milik pemanggil (atau butuh `INTERNAL_PUSH_TOKEN`), plus rate limit sederhana (mis. maks N/menit per user) dan pembersihan 404/410 yang sudah ada tetap jalan.
-4. **Kode undangan per wallet** — generate `nanoid`-style 6 karakter (tanpa dependency: pakai `crypto.getRandomValues`), simpan `{ code, walletId, createdAt, expiresAt, usedBy }`; `lib/data/joint-invite.ts` memvalidasi **single-use + kedaluwarsa 24 jam** dari state itu. Hapus `INVITE_CODE` konstanta; copy "berlaku 24 jam, 1x pakai" baru boleh tampil kalau benar-benar divalidasi.
+1. **`lib/session.ts`** - satu sumber sesi (mock, pola `lib/data/renewal.ts`: baca setelah mount, tulis penanda). Ekspor `requireUser()` untuk route handler → `401 { error }` bila tidak ada. Semua file di `app/api/**` memakainya; **semua mutasi ter-scope `userId`**.
+2. **Store per-user di API** - `Map<userId, T>` (bukan array modul bersama) untuk dompet & push. Tulis di komentar: penggantian ke Supabase = mengganti isi file ini saja.
+3. **Push per-user** - `subscribe` menyimpan `{ userId, subscription }`; `send` **hanya** boleh ke subscription milik pemanggil (atau butuh `INTERNAL_PUSH_TOKEN`), plus rate limit sederhana (mis. maks N/menit per user) dan pembersihan 404/410 yang sudah ada tetap jalan.
+4. **Kode undangan per wallet** - generate `nanoid`-style 6 karakter (tanpa dependency: pakai `crypto.getRandomValues`), simpan `{ code, walletId, createdAt, expiresAt, usedBy }`; `lib/data/joint-invite.ts` memvalidasi **single-use + kedaluwarsa 24 jam** dari state itu. Hapus `INVITE_CODE` konstanta; copy "berlaku 24 jam, 1x pakai" baru boleh tampil kalau benar-benar divalidasi.
 5. **PIN = gate nyata** (`components/catetind/*lock*`): lock screen di root layout yang memblokir render app saat `pinEnabled`; hash PIN (PBKDF2 via `crypto.subtle`) disimpan di IndexedDB/localStorage; auto-lock saat `visibilitychange` → hidden atau idle 60 detik; **flow "Lupa PIN"** = logout + verifikasi email ulang; anti brute-force (5 salah → tunggu 5 menit). Kalau memilih **tidak** membangun gate, maka cabut toggle + klaim copy-nya.
-6. **Masking ikut `visibilitychange`** (auto-mask saat app ditinggalkan) — pakai `PrivacyProvider` yang sudah ada.
+6. **Masking ikut `visibilitychange`** (auto-mask saat app ditinggalkan) - pakai `PrivacyProvider` yang sudah ada.
 7. **VAPID**: pastikan private key hanya dari `process.env` server (bukan `NEXT_PUBLIC_*`) dan tulis di laporan bahwa pasangan kunci ini perlu dirotasi sebelum produksi.
 
 ## Acceptance criteria
@@ -36,7 +36,7 @@
 
 ## Dilarang
 
-- Mengklaim ada autentikasi nyata/sesi produksi kalau yang dibangun masih mock — nyatakan batasnya di laporan & komentar.
+- Mengklaim ada autentikasi nyata/sesi produksi kalau yang dibangun masih mock - nyatakan batasnya di laporan & komentar.
 - Menambah dependency baru (nanoid, bcrypt, next-auth, Supabase client) tanpa izin eksplisit.
 - Menyentuh angka patokan demo atau rumus di `lib/data/joint-ledger.ts`.
 

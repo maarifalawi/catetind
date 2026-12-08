@@ -8,14 +8,14 @@
    Karena itu daftar id, nilai default, dan cara membacanya dipisah ke file ini
    yang TIDAK ber-`'use client'` dan tidak menyentuh DOM. Kalau nilai default
    ditulis dua kali (client & server), satu perubahan di UI bisa membuat cron
-   mengirim notifikasi yang sudah dimatikan user — jadi cukup satu sumber.
+   mengirim notifikasi yang sudah dimatikan user - jadi cukup satu sumber.
 
    `notif_prefs` disimpan sebagai jsonb ber-`updatedAt` (`user_settings`), dan
    payload-nya bisa berisi id lama/asing. `normalizeNotifPrefs()` adalah satu-
    satunya tempat aturan "id asing diabaikan, nilai hilang = default menyala".
    ────────────────────────────────────────────────────────────────────────── */
 
-/** id kanon — HARUS sama dengan daftar `PREFS` di `notification-settings.tsx` */
+/** id kanon - HARUS sama dengan daftar `PREFS` di `notification-settings.tsx` */
 export const NOTIF_PREF_IDS = [
   'reminder-harian',
   'laporan-mingguan',
@@ -40,7 +40,7 @@ export const DEFAULT_NOTIF_PREFS: Record<NotifPrefId, boolean> = {
 /**
  * Normalisasi payload preferensi (jsonb server ATAU localStorage) menjadi enam
  * saklar boolean. Nilai yang bukan boolean diabaikan (bukan "dimatikan"), dan
- * payload yang bukan objek menghasilkan default — sama seperti perilaku layar
+ * payload yang bukan objek menghasilkan default - sama seperti perilaku layar
  * pengaturan, jadi cron & UI tidak pernah berbeda pendapat.
  */
 export function normalizeNotifPrefs(saved: unknown): Record<NotifPrefId, boolean> {

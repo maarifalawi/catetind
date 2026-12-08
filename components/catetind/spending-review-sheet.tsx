@@ -19,15 +19,15 @@ import type { HistoryTransaction } from '@/lib/data/history'
 
 /* ── Panel "Review Pengeluaran Hari Ini" (prompt 19) ─────────────────────────
    Satu-satunya jalur pemulihan yang dirancang PRD untuk momen over budget:
-   bukan menegur, tapi MENEMANI (PRD 649 — "kompromi untuk DIAN"). Dulu CTA-nya
+   bukan menegur, tapi MENEMANI (PRD 649 - "kompromi untuk DIAN"). Dulu CTA-nya
    cuma toast "panel segera hadir", padahal justru di momen itu user paling
    rawan berhenti mencatat.
 
    Isi panel sengaja HANYA hari ini (bukan skor, bukan tren):
      1. satu kalimat dari tabel PRD 2B.4 / 2B.3 sesuai kondisi,
      2. uang keluar hari ini vs jatah harian periode aktif + pace (sage/amber/
-        terracotta — warna kanon yang sama dengan kartu kategori),
-     3. kategori terbesar hari ini — HANYA kalau catatannya sudah cukup
+        terracotta - warna kanon yang sama dengan kartu kategori),
+     3. kategori terbesar hari ini - HANYA kalau catatannya sudah cukup
         (`SPENDING_REVIEW_MIN_NOTES`); kalau tipis, ganti kartu sabar PRD 2A.5,
      4. daftar catatan hari ini sebagai bukti angka di atas,
      5. kaki: "Lanjut ngobrol sama Minca" → AI Coach dengan pertanyaan terisi.
@@ -39,7 +39,7 @@ import type { HistoryTransaction } from '@/lib/data/history'
 /** berapa catatan ditampilkan sebagai bukti sebelum diringkas "+N lainnya" */
 const NOTES_SHOWN = 4
 
-/** nuansa kalimat kondisi — terracotta hanya untuk state over (BUKAN merah),
+/** nuansa kalimat kondisi - terracotta hanya untuk state over (BUKAN merah),
  *  mengikuti kanon PRD 2B.2: warna status tidak pernah memakai merah. */
 const CONDITION_SKIN: Record<SpendingReviewCondition, string> = {
   drySpell: 'bg-sage/45 ring-soil/8',
@@ -49,7 +49,7 @@ const CONDITION_SKIN: Record<SpendingReviewCondition, string> = {
   shortfall: 'bg-hud-amber/12 ring-hud-amber/20',
 }
 
-/** warna teks status pace — hex kanon yang sama dengan kartu kategori */
+/** warna teks status pace - hex kanon yang sama dengan kartu kategori */
 const TONE_TEXT: Record<PacingTone, string> = {
   sage: 'text-hud-sage',
   amber: 'text-hud-terracotta',
@@ -69,13 +69,13 @@ export function SpendingReviewSheet({
 }: {
   open: boolean
   onClose: () => void
-  /** HUD periode AKTIF dari halaman — satu angka dengan kartu Jatah Hari Ini */
+  /** HUD periode AKTIF dari halaman - satu angka dengan kartu Jatah Hari Ini */
   hud: BudgetHud
   /** periode aktif (chip label + panjang pacing) */
   window: PeriodWindow
   /** dry spell & "pemasukan cair hari ini" (PRD 2B.3) */
   income: PeriodIncome
-  /** sensor layar global (PrivacyProvider) — nominal ikut mode privasi */
+  /** sensor layar global (PrivacyProvider) - nominal ikut mode privasi */
   masked: boolean
   /**
    * Catatan yang dihitung panel (paket 57): baris LEDGER NYATA dari halaman
@@ -109,7 +109,7 @@ export function SpendingReviewSheet({
         </div>
       }
     >
-      {/* 1. Kalimat kondisi — apa adanya dari tabel PRD (2B.4 / 2B.3) */}
+      {/* 1. Kalimat kondisi - apa adanya dari tabel PRD (2B.4 / 2B.3) */}
       <p
         className={cn(
           'rounded-2xl px-4 py-3.5 text-[14px] leading-relaxed text-forest ring-1',
@@ -177,7 +177,7 @@ export function SpendingReviewSheet({
           </p>
         )}
 
-        {/* meta — sisa jatah hari ini, sisa hari periode, jumlah catatan */}
+        {/* meta - sisa jatah hari ini, sisa hari periode, jumlah catatan */}
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-soil/12 pt-2.5 text-[12px] text-forest-muted">
           <span>
             {SPENDING_REVIEW_COPY.remainingLead}{' '}
@@ -230,7 +230,7 @@ export function SpendingReviewSheet({
           <p className="mt-1 text-[13px] leading-relaxed text-forest-muted">
             {SPENDING_REVIEW_COPY.thinBody}
           </p>
-          {/* progres menuju ambang — engagement tanpa klaim palsu (PRD 2A.5) */}
+          {/* progres menuju ambang - engagement tanpa klaim palsu (PRD 2A.5) */}
           <div className="mt-3 flex items-center gap-2">
             <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-sage">
               <div
@@ -248,7 +248,7 @@ export function SpendingReviewSheet({
         </section>
       )}
 
-      {/* 4. Catatan hari ini — bukti angka di atas, bukan opini */}
+      {/* 4. Catatan hari ini - bukti angka di atas, bukan opini */}
       {shownNotes.length > 0 && (
         <section aria-label={SPENDING_REVIEW_COPY.notesTitle} className="mt-4">
           <p className="text-[11.5px] font-medium uppercase tracking-wider text-forest-muted">

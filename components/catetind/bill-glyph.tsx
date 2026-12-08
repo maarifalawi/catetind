@@ -4,15 +4,15 @@ import { Baby, BookOpen, BrushCleaning, Bus, Car, Cat, Church, Clapperboard, Cof
 import { cn } from '@/lib/utils'
 import type { Bill } from '@/lib/data/bills'
 
-/* ── GLIF TAGIHAN — SATU GAYA IKON UNTUK SELURUH DAFTAR ─────────────────────
+/* ── GLIF TAGIHAN - SATU GAYA IKON UNTUK SELURUH DAFTAR ─────────────────────
    Dulu tiap kartu menampilkan emoji bawaan sistem: 🏠 realistis, 🎵 flat,
    🔌 bergaya lain lagi. Di satu daftar campuran itu terbaca seperti tempelan,
    bukan satu set ikon. Sekarang SEMUA tagihan memakai ikon garis Lucide
-   (stroke 1.9) di dalam lingkaran Oat — bahasa visual yang sama dengan ikon
+   (stroke 1.9) di dalam lingkaran Oat - bahasa visual yang sama dengan ikon
    dompet, kategori, dan navigasi di halaman lain.
 
    Emoji TETAP disimpan di data (nilainya dipakai sebagai kunci), tetapi
-   picker di sheet tambah kini menampilkan ikon garis yang sama — bukan huruf
+   picker di sheet tambah kini menampilkan ikon garis yang sama - bukan huruf
    emoji yang dirender berbeda-beda di tiap perangkat. Urutan resolusi:
    nama tagihan → emoji → kategori. */
 
@@ -99,7 +99,7 @@ export function billEmojiIcon(emoji: string): LucideIcon | null {
   return EMOJI_ICONS[normalizeEmoji(emoji)] ?? null
 }
 
-/** ikon yang dipakai satu tagihan — ekspor supaya bisa dipakai ulang.
+/** ikon yang dipakai satu tagihan - ekspor supaya bisa dipakai ulang.
  *  Nama tagihan didahulukan: user yang menambah "Listrik" dengan ikon default
  *  🏠 tetap melihat ikon petir, bukan rumah. Emoji hanya dipakai saat nama
  *  tidak dikenali (mis. tagihan custom), dan kategori jadi jaring terakhir. */
@@ -116,7 +116,7 @@ export function billGlyphIcon(bill: Pick<Bill, 'emoji' | 'name' | 'category'>): 
 /**
  * Lingkaran ikon tagihan. `size="sm"` dipakai di baris ringkas (timeline,
  * chip bulan depan), `size="md"` di kartu tagihan. Status lunas hanya
- * menurunkan kontras — bentuk & gaya garisnya tetap sama.
+ * menurunkan kontras - bentuk & gaya garisnya tetap sama.
  */
 export function BillGlyph({
   bill,

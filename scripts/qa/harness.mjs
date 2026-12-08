@@ -1,5 +1,5 @@
 /**
- * scripts/qa/harness.mjs — perkakas uji tempur nyata (Chromium × Supabase × reload).
+ * scripts/qa/harness.mjs - perkakas uji tempur nyata (Chromium × Supabase × reload).
  *
  * Semua akun yang dipakai adalah AKUN UJI SEMENTARA lewat Admin API, dan dihapus
  * lagi lewat `deleteUserByEmail` (cascade menghapus seluruh baris domain).
@@ -28,7 +28,7 @@ export const results = []
 export const log = (...args) => console.log(...args)
 export function record(area, name, ok, detail = '') {
   results.push({ area, name, ok, detail })
-  log(`${ok ? 'PASS' : 'FAIL'}  [${area}] ${name}${detail ? ` — ${detail}` : ''}`)
+  log(`${ok ? 'PASS' : 'FAIL'}  [${area}] ${name}${detail ? ` - ${detail}` : ''}`)
 }
 
 const adminHeaders = {
@@ -120,7 +120,7 @@ export function sessionCookieValue(session) {
   return `base64-${b64url(json)}`
 }
 
-/** PostgREST dengan token MILIK user (RLS aktif — bukan kunci server) */
+/** PostgREST dengan token MILIK user (RLS aktif - bukan kunci server) */
 export async function rest(token, query, init = {}) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${query}`, {
     ...init,
@@ -140,7 +140,7 @@ export async function rest(token, query, init = {}) {
   }
   /* Kegagalan REST TIDAK BOLEH tampil sebagai "0 baris". Sesi 1 sempat
      melaporkan transaksi pertama "tidak masuk database" hanya karena query uji
-     meminta kolom yang tidak ada (`kind`) dan PostgREST menjawab 400 — data
+     meminta kolom yang tidak ada (`kind`) dan PostgREST menjawab 400 - data
      yang dibaca `null` diterjemahkan pemanggil sebagai daftar kosong. Sekarang
      kegagalannya kelihatan di log, dengan query-nya sekali. */
   if (!res.ok) {
@@ -149,7 +149,7 @@ export async function rest(token, query, init = {}) {
   return { ok: res.ok, status: res.status, data: json }
 }
 
-/** PostgREST dengan kunci PERAN SERVER — HANYA untuk bersih-bersih data uji. */
+/** PostgREST dengan kunci PERAN SERVER - HANYA untuk bersih-bersih data uji. */
 export async function restService(query, init = {}) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${query}`, {
     ...init,
@@ -209,7 +209,7 @@ export function chromiumPath() {
   throw new Error('Chromium Playwright tidak ditemukan di ms-playwright')
 }
 
-/** daftar kalimat terlarang — satu sumber: lib/data/forbidden-copy.ts */
+/** daftar kalimat terlarang - satu sumber: lib/data/forbidden-copy.ts */
 export async function forbiddenPhrases() {
   const text = await readFile('lib/data/forbidden-copy.ts', 'utf8')
   return [...text.matchAll(/^\s*'((?:[^'\\]|\\.)*)',\s*$/gm)].map((m) => m[1].replace(/\\'/g, "'"))

@@ -5,9 +5,9 @@
  *
  * Tabel di bawah adalah DOKUMENTASI RESMI pemetaan warna lama → baru. Warna di
  * komponen dikumpulkan menjadi tiga jenis penggantian:
- *   1. HEX  — `#rrggbb` literal di props/className/SVG
- *   2. RGB  — `rgb()/rgba()` literal (kebanyakan bayangan & glow)
- *   3. CLS  — kelas warna bawaan Tailwind (`text-slate-500`, `bg-blue-600`, …)
+ *   1. HEX  - `#rrggbb` literal di props/className/SVG
+ *   2. RGB  - `rgb()/rgba()` literal (kebanyakan bayangan & glow)
+ *   3. CLS  - kelas warna bawaan Tailwind (`text-slate-500`, `bg-blue-600`, …)
  *
  * Pakai:
  *   node scripts/theme/apply-palette.mjs --dry-run   # lihat rencana saja
@@ -32,14 +32,14 @@ import path from 'node:path'
 
 /* ═══ LAPIS 1 · PALET KANON (10 warna) ═══════════════════════════════════════ */
 const PALETTE = {
-  soil: '#000000', // 15% — REVISI: hitam (awalnya #503a3a)
+  soil: '#000000', // 15% - REVISI: hitam (awalnya #503a3a)
   evergreen: '#45594e', // 15%
   ivory: '#fbf6d9', // 15%
   oat: '#ebe4de', // 15%
   plum: '#b89191', // 7.5%
   olive: '#b5b987', // 7.5%
   thistle: '#91a0b8', // 7.5%
-  leaf: '#91bb9e', // 7.5% — palet "Sage"
+  leaf: '#91bb9e', // 7.5% - palet "Sage"
   cantelope: '#ffb885', // 5%
   daisy: '#ecd768', // 5%
 }
@@ -50,8 +50,8 @@ const T = {
   evergreenLight: '#c4c7af', // Evergreen + Ivory 70%
   evergreenDeep: '#1f2823', // Evergreen ×0.45
   evergreenDeeper: '#161c19', // Evergreen ×0.32
-  soilDeep: '#000000', // Soil ×0.45 — hitam sudah paling gelap
-  soilDeepest: '#000000', // Soil ×0.32 — idem
+  soilDeep: '#000000', // Soil ×0.45 - hitam sudah paling gelap
+  soilDeepest: '#000000', // Soil ×0.32 - idem
   soilMuted: '#767676', // netral: hitam + putih
   leafLight: '#dbe4c7', // Sage + Ivory 70%
   oliveLight: '#e6e4c0', // Olive + Ivory 70%
@@ -69,7 +69,7 @@ const T = {
 
 /* ═══ TABEL 1 · HEX  (warna lama → warna baru, case-insensitive) ════════════ */
 const HEX = {
-  /* — permukaan & netral → Ivory / Oat — */
+  /* - permukaan & netral → Ivory / Oat - */
   '#fffdf7': PALETTE.ivory,
   '#fffdf9': PALETTE.ivory,
   '#ffffff': PALETTE.ivory,
@@ -83,7 +83,7 @@ const HEX = {
   '#e8f1de': PALETTE.oat,
   '#efe6d6': PALETTE.oat,
   '#f4e3c2': PALETTE.oat,
-  /* — hijau mint/sage → Leaf (uang & positif) — */
+  /* - hijau mint/sage → Leaf (uang & positif) - */
   '#b7e04b': PALETTE.leaf,
   '#d6ef8e': T.leafLight,
   '#e6f4ea': T.leafLight,
@@ -125,7 +125,7 @@ const HEX = {
   '#17543c': T.evergreenSoft,
   '#12281f': PALETTE.soil,
   '#0f3d34': PALETTE.soil,
-  /* — zaitun / hud-sage (status aman) — */
+  /* - zaitun / hud-sage (status aman) - */
   '#a3b18a': PALETTE.olive,
   '#7d8b65': PALETTE.olive,
   '#6f8059': PALETTE.olive,
@@ -140,7 +140,7 @@ const HEX = {
   '#6b7a55': PALETTE.soil,
   '#2f3a22': PALETTE.soil,
   '#2f3d24': PALETTE.soil,
-  /* — amber/terracotta → Cantelope & Plum — */
+  /* - amber/terracotta → Cantelope & Plum - */
   '#dda15e': PALETTE.cantelope,
   '#a86b32': PALETTE.cantelope,
   '#c97f3e': PALETTE.cantelope,
@@ -169,7 +169,7 @@ const HEX = {
   '#5a3208': PALETTE.soil,
   '#4a2a08': PALETTE.soil,
   '#4a2f10': PALETTE.soil,
-  /* — kuning → Daisy — */
+  /* - kuning → Daisy - */
   '#f6dd85': PALETTE.daisy,
   '#f4d47c': PALETTE.daisy,
   '#e3b752': PALETTE.daisy,
@@ -180,14 +180,14 @@ const HEX = {
   '#fef3c7': T.daisyLight,
   '#b98a2e': T.daisyDeep,
   '#451a03': T.daisyDeep,
-  /* — ungu → Plum — */
+  /* - ungu → Plum - */
   '#e4d8f8': T.plumLight,
   '#f0e9fc': T.plumLight,
   '#d5c3f3': T.plumLight,
   '#a78bfa': PALETTE.plum,
   '#7c3aed': PALETTE.plum,
   '#2e1065': T.plumDeep,
-  /* — biru → Thistle — */
+  /* - biru → Thistle - */
   '#bfe3f7': T.thistleLight,
   '#dcf0fc': T.thistleLight,
   '#a8d5f2': T.thistleLight,
@@ -201,9 +201,9 @@ const HEX = {
   '#172554': T.thistleDeep,
   '#082f49': T.thistleDeep,
   '#7c8ba1': PALETTE.thistle,
-  /* — rose/merah → Plum — */
+  /* - rose/merah → Plum - */
   '#fb7185': PALETTE.plum,
-  /* — hampir hitam → Soil — */
+  /* - hampir hitam → Soil - */
   '#0d0d0d': T.soilDeepest,
   '#1b1b1b': T.soilDeep,
 }
@@ -240,7 +240,7 @@ const RGB = {
    Diterapkan pada fragmen kelas (aman terhadap prefix varian: `hover:`,
    `md:`, `group-hover:`, …) dan aman terhadap modifier opasitas `/{n}`. */
 const CLS = {
-  /* — netral (slate/gray/zinc) → soil & oat — */
+  /* - netral (slate/gray/zinc) → soil & oat - */
   'text-slate-300': 'text-ink/25',
   'text-slate-400': 'text-ink/35',
   'text-slate-500': 'text-ink/45',
@@ -260,7 +260,7 @@ const CLS = {
   'from-slate-100': 'from-oat',
   'via-slate-100': 'via-oat',
   'to-slate-200': 'to-oat',
-  /* — biru / sky / cyan → Thistle — */
+  /* - biru / sky / cyan → Thistle - */
   'text-blue-600': 'text-thistle',
   'text-blue-900': 'text-soil',
   'bg-blue-50': 'bg-thistle/15',
@@ -286,7 +286,7 @@ const CLS = {
   'ring-cyan-300': 'ring-thistle/40',
   'text-cyan-700': 'text-evergreen',
   'bg-cyan-300': 'bg-thistle/30',
-  /* — hijau / emerald / teal / lime → Leaf & Olive — */
+  /* - hijau / emerald / teal / lime → Leaf & Olive - */
   'text-green-600': 'text-leaf',
   'bg-green-600': 'bg-leaf',
   'text-emerald-700': 'text-evergreen',
@@ -300,7 +300,7 @@ const CLS = {
   'text-teal-600': 'text-evergreen',
   'ring-teal-500': 'ring-leaf',
   'bg-lime-300': 'bg-olive/40',
-  /* — amber / kuning / oranye → Cantelope & Daisy — */
+  /* - amber / kuning / oranye → Cantelope & Daisy - */
   'text-amber-600': 'text-cantelope',
   'bg-amber-400': 'bg-cantelope',
   'bg-amber-500': 'bg-cantelope',
@@ -313,7 +313,7 @@ const CLS = {
   'to-yellow-50': 'to-daisy/10',
   'bg-yellow-200': 'bg-daisy/30',
   'bg-orange-200': 'bg-cantelope/25',
-  /* — rose / merah / pink → Plum — */
+  /* - rose / merah / pink → Plum - */
   'bg-rose-50': 'bg-plum/15',
   'bg-rose-100': 'bg-plum/20',
   'bg-rose-400': 'bg-plum',
@@ -328,14 +328,14 @@ const CLS = {
   'text-red-500': 'text-plum',
   'text-red-600': 'text-plum',
   'bg-red-500': 'bg-plum',
-  /* — ungu / violet / fuchsia → Plum — */
+  /* - ungu / violet / fuchsia → Plum - */
   'text-violet-600': 'text-plum',
   'from-violet-100': 'from-plum/20',
   'via-purple-100': 'via-plum/20',
   'to-fuchsia-200': 'to-plum/30',
   'ring-violet-300': 'ring-plum/40',
   'bg-fuchsia-300': 'bg-plum/30',
-  /* — putih & hitam → Ivory & Soil — */
+  /* - putih & hitam → Ivory & Soil - */
   'bg-white': 'bg-cream',
   'text-white': 'text-cream',
   'ring-white': 'ring-cream',
@@ -395,7 +395,7 @@ const stats = { hex: 0, rgb: 0, cls: 0 }
 const perFile = []
 
 for (const file of files) {
-  /* jangan sentuh skrip ini sendiri — tabel pemetaannya memang memuat warna lama */
+  /* jangan sentuh skrip ini sendiri - tabel pemetaannya memang memuat warna lama */
   if (path.basename(file) === 'apply-palette.mjs') continue
   const original = fs.readFileSync(file, 'utf8')
   let out = original

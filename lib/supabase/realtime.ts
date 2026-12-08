@@ -7,24 +7,24 @@ import { browserSupabase } from './client'
 /* ── REALTIME TRANSAKSI DOMPET BERSAMA (paket 45) ────────────────────────────
    Sebelum paket ini "transaksi partner masuk sendiri" adalah TIMER: setelah
    5 detik, `REALTIME_ARRIVAL` (konstanta mock di `lib/data/joint.ts`) muncul
-   sebagai catatan baru. Itu demo yang jujur disebut demo, tapi bukan realtime —
+   sebagai catatan baru. Itu demo yang jujur disebut demo, tapi bukan realtime -
    tidak ada satu baris pun datang dari perangkat orang lain.
 
    Sekarang langganannya nyata: channel Postgres Changes pada
    `joint_transactions` yang difilter `joint_wallet_id`. Database yang mengirim
    barisnya (publication `supabase_realtime` + `replica identity full` diatur
-   migrasi 04), dan RLS tetap berlaku — akun yang bukan anggota dompet itu TIDAK
+   migrasi 04), dan RLS tetap berlaku - akun yang bukan anggota dompet itu TIDAK
    menerima apa pun, sekalipun mencoba berlangganan ke wallet id yang sama.
 
    Dua hal kecil yang membuat ini tidak bocor sumber daya:
-     · channel dibuang saat tab disembunyikan (`visibilitychange`) — tab yang
+     · channel dibuang saat tab disembunyikan (`visibilitychange`) - tab yang
        ditinggal berjam-jam tidak perlu menahan koneksi websocket;
      · `stop()` selalu aman dipanggil berkali-kali (dipakai cleanup React).
 
    `null` = backend belum dipasangkan → pemanggil memakai perilaku demo
    (`DEMO_REALTIME_MOCK`) seperti sebelumnya.
 
-   PAKET 52 — siapa yang berlangganan: `lib/money/joint-store.ts`, bukan lagi
+   PAKET 52 - siapa yang berlangganan: `lib/money/joint-store.ts`, bukan lagi
    halaman `/joint`. Alasannya: id dompetnya kini dibaca dari tabel
    `joint_wallets` (bukan id kanon yang tidak ada di sana), dan kalau halaman
    yang berlangganan maka dua tab bisa membuka dua channel untuk satu kantong
@@ -41,7 +41,7 @@ export interface JointRealtimeHandle {
 /**
  * Baris yang datang lewat Postgres Changes = baris `joint_transactions` UTUH
  * (migrasi 04 memasang `replica identity full`), jadi bentuknya sama dengan
- * baris yang dibaca lewat REST — termasuk kolom split & `is_settlement`.
+ * baris yang dibaca lewat REST - termasuk kolom split & `is_settlement`.
  *
  * Paket 52: dulu tipe ini hanya memuat kolom pajangan, sehingga baris partner
  * SELALU dianggap "bagi rata" dan baris settle dari server bisa terhitung
@@ -60,7 +60,7 @@ export type JointTransactionPayload = JointTransactionDbRow
    tiap sinyal hanya memicu BACA ULANG server (`readRemoteWealth()` /
    `readRemotePhysicalAssets()`) lalu digabung lewat jalur yang SAMA dengan
    hidrasi. Jadi tidak ada pemetaan baris per baris yang bisa berbeda dari jalur
-   REST — dan RLS tetap yang menentukan baris mana yang sampai ke klien.
+   REST - dan RLS tetap yang menentukan baris mana yang sampai ke klien.
 
    Dua hal kecil yang sama dengan channel joint: channel dibuang saat tab
    disembunyikan, dan `stop()` aman dipanggil berkali-kali. */
@@ -87,7 +87,7 @@ export function subscribeTables(
   let stopped = false
   let timer: ReturnType<typeof setTimeout> | null = null
 
-  /* debounce 250 ms — satu tindakan user bisa menulis beberapa baris (mis.
+  /* debounce 250 ms - satu tindakan user bisa menulis beberapa baris (mis.
      pelunasan = 1 debt + 1 payment + 1 baris kas), dan kita tidak perlu
      membaca ulang server tiga kali */
   const fire = () => {
@@ -137,7 +137,7 @@ export function subscribeTables(
   }
 }
 
-/** langganan perubahan kekayaan — `onChange` dipanggil (debounced) saat ada baris baru */
+/** langganan perubahan kekayaan - `onChange` dipanggil (debounced) saat ada baris baru */
 export function subscribeWealthChanges(onChange: () => void): WealthRealtimeHandle | null {
   return subscribeTables('wealth-changes', WEALTH_TABLES, onChange)
 }
@@ -151,7 +151,7 @@ export function subscribePhysicalChanges(onChange: () => void): WealthRealtimeHa
    Sebelum ini kuota AI hanya dibaca sekali per pemuatan halaman, jadi user yang
    memakai AI di perangkat lain baru melihat angkanya bergerak setelah refresh.
    Sekarang `ai_usage` (pemakaian) & `ai_addons` (saldo token yang dibeli) ikut
-   berlangganan Postgres Changes — ditambahkan ke publication oleh migrasi
+   berlangganan Postgres Changes - ditambahkan ke publication oleh migrasi
    20261013120000. Sinyalnya cuma memicu BACA ULANG lewat jalur REST yang sama
    dengan hidrasi (`lib/ai-usage-store.ts` → `refreshAiUsage()`), jadi tidak ada
    perhitungan yang berbeda dari jalur normal dan RLS tetap menyaring user. */
@@ -166,7 +166,7 @@ export function subscribeAiUsageChanges(onChange: () => void): WealthRealtimeHan
    jadi helper ini tidak dipanggil dari hero; tetap tersedia untuk pemakaian
    lain yang membutuhkan angka realtime (mis. halaman internal/eksperimen).
 
-   Yang dikirim ke pemanggil hanya ANGKA — bukan baris mentah — karena itu
+   Yang dikirim ke pemanggil hanya ANGKA - bukan baris mentah - karena itu
    satu-satunya kolom yang boleh tampil di landing. Seperti channel lain di
    file ini: RLS tetap berlaku, channel ditutup saat tab disembunyikan, dan
    `stop()` aman dipanggil berkali-kali. */

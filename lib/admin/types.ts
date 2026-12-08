@@ -5,14 +5,14 @@ import type { PlanId } from '@/lib/data/pricing'
    sengaja hanya berisi:
 
      · identitas akun (email, nama, tanggal daftar, terakhir aktif),
-     · HITUNGAN aktivitas (berapa dompet, berapa transaksi) — bukan isinya,
+     · HITUNGAN aktivitas (berapa dompet, berapa transaksi) - bukan isinya,
      · keadaan paket & pemakaian kuota AI,
      · baris pembelian/pembayaran (uang yang masuk ke CatetInd, bukan nominal
        saldo pribadi user).
 
    ⚠️ PRINSIP PRIVASI CATETIND: TIDAK ADA tipe di file ini yang boleh memuat
    deskripsi transaksi, catatan, nama dompet, atau saldo user. Kalau nanti ada
-   yang butuh, jangan tambahkan di sini — dashboard ini bukan alat mengintip
+   yang butuh, jangan tambahkan di sini - dashboard ini bukan alat mengintip
    catatan pribadi orang.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -49,7 +49,7 @@ export const FREE_PLAN_STATE: AdminPlanState = Object.freeze({
   expiresAt: null,
 })
 
-/** satu baris Direktori User — HANYA identitas + hitungan (tanpa isi catatan) */
+/** satu baris Direktori User - HANYA identitas + hitungan (tanpa isi catatan) */
 export interface AdminUserRow {
   id: string
   email: string
@@ -196,13 +196,13 @@ export interface AdminPlanTierBreakdown {
 }
 
 export interface AdminPlanBreakdown {
-  /** HANYA tiga paket berbayar — sistem ini tidak punya paket "Gratis" */
+  /** HANYA tiga paket berbayar - sistem ini tidak punya paket "Gratis" */
   tiers: AdminPlanTierBreakdown[]
   /** akun tanpa baris langganan sama sekali (belum pernah membeli) */
   withoutPlan: number
   /** baris langganan ada tetapi tidak memberi akses lagi (habis / tak dikenali) */
   expired: number
-  /** jumlah akun terdaftar — penyebut persentase di layar */
+  /** jumlah akun terdaftar - penyebut persentase di layar */
   totalAccounts: number
 }
 

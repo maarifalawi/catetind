@@ -24,7 +24,7 @@ import {
   type BudgetScope,
 } from '@/lib/data/budget'
 
-/* ── 3F. Tambah Budget Baru — progressive disclosure 3 langkah ───────────────
+/* ── 3F. Tambah Budget Baru - progressive disclosure 3 langkah ───────────────
    Step 1 kategori (langsung terlihat) → Step 2 nominal (auto-reveal setelah
    kategori dipilih) → Step 3 periode (auto-reveal setelah nominal terisi).
    Tombol simpan baru aktif kalau langkah wajib sudah lengkap, jadi tidak ada
@@ -32,9 +32,9 @@ import {
 
    Periode TIDAK dimulai dari nol: sheet mewarisi tab yang sedang aktif
    (`initialPeriod`), jadi user yang sedang melihat tab Mingguan/Siklus Gajian
-   tidak perlu memilih ulang — dan tidak diam-diam dibuatkan budget bulanan.
+   tidak perlu memilih ulang - dan tidak diam-diam dibuatkan budget bulanan.
 
-   PAKET 28 — satu kategori satu limit. Mode sheet TIDAK dipilih user, tapi
+   PAKET 28 - satu kategori satu limit. Mode sheet TIDAK dipilih user, tapi
    DISIMPULKAN dari kategori yang sedang terpilih (`budgetSheetMode`):
      • kategori belum punya limit → "Tambah Budget Baru" (baris baru),
      • kategori sudah punya limit → "Atur Ulang Limit" (angka lama terisi,
@@ -44,7 +44,7 @@ import {
    dua-duanya aman: tidak ada lagi jalan yang bisa membuat baris kategori ganda.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** angka limit yang SUDAH ada untuk kategori ini (`''` kalau belum ada) — dipakai
+/** angka limit yang SUDAH ada untuk kategori ini (`''` kalau belum ada) - dipakai
  *  untuk mengisi field di render pertama, sebelum effect apa pun jalan */
 function presetDigits(rawCategory: string | undefined | null, budgets: BudgetItem[]): string {
   const option = categoryOptionOf(rawCategory)
@@ -52,7 +52,7 @@ function presetDigits(rawCategory: string | undefined | null, budgets: BudgetIte
   return existing ? String(existing.limit) : ''
 }
 
-/** periode baris yang sudah ada (kalau ada) — form tidak menebak periode baru */
+/** periode baris yang sudah ada (kalau ada) - form tidak menebak periode baru */
 function presetPeriod(
   rawCategory: string | undefined | null,
   budgets: BudgetItem[],
@@ -74,14 +74,14 @@ export function AddBudgetSheet({
 }: {
   open: boolean
   onClose: () => void
-  /** konteks aktif halaman — budget baru otomatis masuk konteks ini */
+  /** konteks aktif halaman - budget baru otomatis masuk konteks ini */
   scope: BudgetScope
-  /** periode tab yang sedang aktif di halaman — jadi nilai awal form */
+  /** periode tab yang sedang aktif di halaman - jadi nilai awal form */
   initialPeriod: BudgetPeriod
   /** label kategori yang sudah terpilih saat sheet dibuka (mis. dari insight
    *  "Atur Limit Kopi" di /history). Opsional: /budget sendiri tetap membuka
    *  sheet tanpa pilihan, jadi alurnya tidak berubah. Label yang tidak ada di
-   *  `BUDGET_CATEGORY_OPTIONS` diabaikan — bukan dilempar sebagai error. */
+   *  `BUDGET_CATEGORY_OPTIONS` diabaikan - bukan dilempar sebagai error. */
   initialCategory?: string
   /** limit yang sudah ada di konteks ini (di /budget: `visibleBudgets`). Dari
    *  daftar inilah sheet tahu kategori mana yang harus di-UBAH, bukan ditambah */
@@ -105,7 +105,7 @@ export function AddBudgetSheet({
 
   /* form selalu mulai bersih tiap kali dibuka, tapi periode ikut tab aktif.
      `initialCategory` (kalau ada) memangkas Step 1: user langsung di Step 2
-     (nominal) — jalur pintas dari insight "kamu boros di Kopi, atur limitnya".
+     (nominal) - jalur pintas dari insight "kamu boros di Kopi, atur limitnya".
      Kalau kategorinya SUDAH punya limit, angka lamanya ikut terisi: form kosong
      untuk kategori yang sudah ada = user mengisi ulang dari nol tanpa tahu
      berapa limit lamanya. */
@@ -118,14 +118,14 @@ export function AddBudgetSheet({
 
   useFocusOnOpen(open && category !== null, amountRef)
 
-  /* Mode disimpulkan di sini — satu-satunya tempat keputusan itu diambil, dan
+  /* Mode disimpulkan di sini - satu-satunya tempat keputusan itu diambil, dan
      sumbernya daftar yang sama dengan yang dibaca kartu kategori. */
   const { existing } = budgetSheetMode(existingBudgets, category?.label)
   const amount = Number(digits || '0')
   const ready = category !== null && amount > 0
   const periodWord = periodLimitWord(period)
 
-  /** ganti kategori: mode ikut kategori baru, dan angkanya menyesuaikan —
+  /** ganti kategori: mode ikut kategori baru, dan angkanya menyesuaikan -
    *  kategori yang sudah punya limit → isi limit lamanya; kategori baru →
    *  field dikosongkan (angka milik kategori lain di form ini = jebakan). */
   function pickCategory(option: { label: string; icon: string }) {
@@ -140,7 +140,7 @@ export function AddBudgetSheet({
     /* Satu jalur saja: halaman yang memutuskan baris ini ditambah atau diubah
        (`applyBudgetSave` di lib/data/budget.ts memakai kategori + konteks
        sebagai kuncinya). Sheet cukup memastikan mode yang DITAMPILKAN sesuai
-       dengan kategori yang dipilih — itulah yang bikin jalur pintas dari
+       dengan kategori yang dipilih - itulah yang bikin jalur pintas dari
        insight tidak bisa melahirkan baris kategori kedua. */
     onSave({ category: category.label, icon: category.icon, limit: amount, period, scope })
   }
@@ -156,7 +156,7 @@ export function AddBudgetSheet({
         </SheetSubmit>
       }
     >
-      {/* ── STEP 1 — kategori ──────────────────────────────────────────── */}
+      {/* ── STEP 1 - kategori ──────────────────────────────────────────── */}
       <div
         role="radiogroup"
         aria-label={BUDGET_ADD_COPY.categoryLabel}
@@ -185,7 +185,7 @@ export function AddBudgetSheet({
         })}
       </div>
 
-      {/* ── STEP 2 — nominal (auto-reveal) ─────────────────────────────── */}
+      {/* ── STEP 2 - nominal (auto-reveal) ─────────────────────────────── */}
       <RevealStep show={category !== null}>
         <div className="mt-5">
           <RupiahField
@@ -198,7 +198,7 @@ export function AddBudgetSheet({
         </div>
       </RevealStep>
 
-      {/* ── STEP 3 — periode (auto-reveal) ─────────────────────────────── */}
+      {/* ── STEP 3 - periode (auto-reveal) ─────────────────────────────── */}
       <RevealStep show={amount > 0}>
         <div className="mt-5 pb-1">
           <p className="text-[14px] font-medium text-forest">{BUDGET_ADD_COPY.periodTitle}</p>

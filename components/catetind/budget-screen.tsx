@@ -82,11 +82,11 @@ import { useTodayISO } from '@/lib/use-today-iso'
 /* ── Budget & Target (/app/budget) ───────────────────────────────────────────
    Satu halaman, dua zona:
 
-   Zona A — Budget Kategori : batas pengeluaran per kategori (Daily HUD,
+   Zona A - Budget Kategori : batas pengeluaran per kategori (Daily HUD,
             pacing, sapu bersih, AI Coach)
-   Zona B — Celengan Impian : sinking fund dengan metafora tanaman
+   Zona B - Celengan Impian : sinking fund dengan metafora tanaman
 
-   Prinsip utamanya PROGRESSIVE DISCLOSURE — layar utama sengaja cuma memuat
+   Prinsip utamanya PROGRESSIVE DISCLOSURE - layar utama sengaja cuma memuat
    hal yang sedang relevan. Sisanya muncul lewat kondisi (dry spell, sapu
    bersih, nudge, over budget), mikro-UI (ghost pacing line), atau bottom sheet
    (tambah budget, buat celengan, setor, sapu bersih).
@@ -98,7 +98,7 @@ import { useTodayISO } from '@/lib/use-today-iso'
 type ZoneTab = 'budget' | 'goals'
 
 /** jeda sebelum AI Coach dibuka = sepanjang animasi tutup bottom sheet
- *  (`SHEET_EASE` di budget-sheet.tsx, ±0,3 detik) — lihat handleContinueToCoach */
+ *  (`SHEET_EASE` di budget-sheet.tsx, ±0,3 detik) - lihat handleContinueToCoach */
 const COACH_HANDOFF_MS = 320
 
 /* ── SHEET DIMUAT SAAT DIBUTUHKAN (paket 110) ────────────────────────────────
@@ -168,25 +168,25 @@ export function BudgetScreen({
   initialPlantGoal?: boolean
 }) {
   /* ── STATE ──────────────────────────────────────────────────────────── */
-  /* privasi nominal: state GLOBAL (PrivacyProvider) — tombol mata di header
+  /* privasi nominal: state GLOBAL (PrivacyProvider) - tombol mata di header
      halaman ini kini komponen baku <GlobalPrivacyToggle /> (audit UX #7). */
   const { masked, money } = usePrivacy()
   /* catatan: semua `money(...)` di bawah = nominal + sensor dalam satu langkah,
-     diambil dari PrivacyProvider (definisi aturan sensor cuma di satu tempat) —
+     diambil dari PrivacyProvider (definisi aturan sensor cuma di satu tempat) -
      toast ikut disensor karena ia pajangan yang tinggal di layar (§5.7). */
   /* konteks Pribadi/Keluarga/Bersama: state GLOBAL (MoneyContextProvider).
      Sejak blok "Konteks Uang" dihapus dari Sidebar, pill-nya hanya tampil di
-     header mobile halaman ini — nilainya tetap satu sumber dengan halaman lain. */
+     header mobile halaman ini - nilainya tetap satu sumber dengan halaman lain. */
   const { context, setContext } = useMoneyContext()
   const [activeTab, setActiveTab] = useState<ZoneTab>(initialPlantGoal ? 'goals' : 'budget')
   const [periodTab, setPeriodTab] = useState<PeriodTab>('monthly')
-  /* audit #5 — tombol "Pin ke Dashboard" DIHAPUS di paket 60.3: ia hanya
+  /* audit #5 - tombol "Pin ke Dashboard" DIHAPUS di paket 60.3: ia hanya
      membalik state halaman ini sementara `DailyHudCard` di Home tidak menerima
      prop apa pun. Tidak ada lagi `hudPinned`/`handlePinHud` di sini. */
   const [showAddBudget, setShowAddBudget] = useState(initialAddCategory !== undefined)
   /* Jalur pintas dari insight /history (`/budget?add=Kopi`): sheet tambah budget
      TERBUKA SEJAK RENDER PERTAMA dengan kategori itu terpilih, jadi user cuma
-     perlu isi nominalnya. Kategorinya dipakai SEKALI — begitu sheet ditutup, ia
+     perlu isi nominalnya. Kategorinya dipakai SEKALI - begitu sheet ditutup, ia
      dilepas supaya tombol "+ Tambah Budget Baru" kembali membuka form dari Step 1.
      URL-nya sendiri dibiarkan apa adanya: refresh = niat yang sama, dan tidak ada
      navigasi router yang bisa mem-mount ulang komponen ini tepat saat sheet-nya
@@ -194,11 +194,11 @@ export function BudgetScreen({
   const [prefilledCategory, setPrefilledCategory] = useState<string | undefined>(initialAddCategory)
   const [showAddGoal, setShowAddGoal] = useState(initialPlantGoal)
   const [showSweepModal, setShowSweepModal] = useState(false)
-  /** panel "Review Pengeluaran Hari Ini" — dibuka CTA over-budget & tombol Review */
+  /** panel "Review Pengeluaran Hari Ini" - dibuka CTA over-budget & tombol Review */
   const [showReview, setShowReview] = useState(false)
   /** celengan yang sedang menerima setoran (null = sheet tertutup) */
   const [contributeTarget, setContributeTarget] = useState<SinkingFundItem | null>(null)
-  /* Mount-tertunda untuk sheet berat — lihat `useLatch` di atas. */
+  /* Mount-tertunda untuk sheet berat - lihat `useLatch` di atas. */
   const addBudgetMounted = useLatch(showAddBudget)
   const addGoalMounted = useLatch(showAddGoal)
   const contributeMounted = useLatch(contributeTarget !== null)
@@ -207,7 +207,7 @@ export function BudgetScreen({
   /* ── HAPUS = KONFIRMASI + UNDO (paket 60) ────────────────────────────────
      Dua aksi merusak yang baru punya pintu di paket ini: mencabut budget
      kategori (60.1) dan mencabut celengan (60.2). Keduanya tidak langsung
-     jalan — `pending*` menahan niatnya sampai user menekan Hapus di dialog,
+     jalan - `pending*` menahan niatnya sampai user menekan Hapus di dialog,
      dan sesudahnya masih ada jendela Undo (`UNDO_WINDOW_MS`) seperti hapus
      tagihan (pola `bills-screen.tsx`).
 
@@ -217,10 +217,10 @@ export function BudgetScreen({
   const [pendingFundDelete, setPendingFundDelete] = useState<SinkingFundItem | null>(null)
   const budgetUndoRef = useRef<{ item: BudgetItem; index: number } | null>(null)
   const fundUndoRef = useRef<number | null>(null)
-  /** id budget yang sudah "dipensiunkan" — supaya `applyBudgetSave()` tidak
+  /** id budget yang sudah "dipensiunkan" - supaya `applyBudgetSave()` tidak
    *  memakai ulang id baris yang baru dicabut (paket 60.1) */
   const retiredBudgetIds = useRef<number[]>([])
-  /** semua timer halaman — dibersihkan saat unmount supaya tidak ada set state
+  /** semua timer halaman - dibersihkan saat unmount supaya tidak ada set state
    *  pada komponen yang sudah hilang (pola `bills-screen.tsx`) */
   const timers = useRef<number[]>([])
   useEffect(() => {
@@ -234,10 +234,10 @@ export function BudgetScreen({
   const router = useRouter()
 
 
-  /* ── BUDGET KATEGORI — DATA USER, BUKAN SEED (revisi "tanpa seed") ───────
+  /* ── BUDGET KATEGORI - DATA USER, BUKAN SEED (revisi "tanpa seed") ───────
      Limit kategori disimpan di perangkat (`lib/budget-storage.ts`). Keadaan awal
      KOSONG; dibaca SETELAH mount supaya HTML server & render pertama client
-     identik (tidak ada hydration mismatch). `spent` di kartu TIDAK disimpan —
+     identik (tidak ada hydration mismatch). `spent` di kartu TIDAK disimpan -
      ia dihitung dari baris ledger nyata (lihat `periodBudgets` di bawah). */
   const [budgets, setBudgets] = useState<BudgetItem[]>([])
   const [budgetsHydrated, setBudgetsHydrated] = useState(false)
@@ -268,7 +268,7 @@ export function BudgetScreen({
   /* pemasukan bulanan + total cicilan = milik USER (diisi di onboarding atau
      Pengaturan → Profil & Akun), bukan konstanta demo. */
   const settings = useUserMoneySettings()
-  /* baris ledger NYATA — satu-satunya sumber uang keluar periode ini */
+  /* baris ledger NYATA - satu-satunya sumber uang keluar periode ini */
   const snapshot = useMoneyStore()
   /* true = snapshot uang masih dibaca. Isi halaman diganti kerangka supaya
      user tidak melihat angka nol sesaat lalu berubah (paket 110). */
@@ -277,7 +277,7 @@ export function BudgetScreen({
   useEffect(() => warmLazySheets(), [])
   /**
    * ── LEDGER HANYA KONTEKS AKTIF (perbaikan 6 Des 2026) ──────────────────────
-   * Dulu halaman ini memakai `recordedTransactions(snapshot)` — SELURUH konteks —
+   * Dulu halaman ini memakai `recordedTransactions(snapshot)` - SELURUH konteks -
    * sementara daftar budget & celengan di layar yang sama disaring konteks. Dua
    * akibat nyata:
    *   · pilihan "Pribadi/Keluarga" tidak mengubah angka Jatah Hari Ini, padahal
@@ -295,12 +295,12 @@ export function BudgetScreen({
   /** hari ke berapa hari ini (status "telat" celengan & sapu bersih) */
   const currentDay = today ? dayOfMonth(today, CURRENT_DAY) : CURRENT_DAY
 
-  /** caption di bawah judul — posisinya sama dengan baris tanggal Dashboard,
+  /** caption di bawah judul - posisinya sama dengan baris tanggal Dashboard,
    *  jadi user membaca "konteks + isi halaman" dari titik yang sama.
    *
    *  PAKET 78: konteks `pribadi` TIDAK punya caption sama sekali (permintaan
    *  pemilik produk: hapus "Rencana uangmu sendiri."). Bukan cuma teksnya yang
-   *  hilang — paragrafnya juga tidak dirender, jadi tidak ada ruang kosong yang
+   *  hilang - paragrafnya juga tidak dirender, jadi tidak ada ruang kosong yang
    *  tersisa di atas judul. Dua konteks lain tetap punya kalimatnya, dan
    *  kalimatnya tinggal di `lib/data/budget.ts` (`BUDGET_PAGE_COPY`), bukan di
    *  JSX seperti sebelumnya. */
@@ -308,11 +308,11 @@ export function BudgetScreen({
 
   /* ── PERIODE AKTIF ─────────────────────────────────────────────────────
      Satu `window` dipakai bareng oleh kartu Jatah Hari Ini, daftar kategori,
-     dan garis pacing — jadi tidak mungkin ada dua angka periode berbeda di
+     dan garis pacing - jadi tidak mungkin ada dua angka periode berbeda di
      layar yang sama. `payday` cuma nama tampil untuk model 'custom'. */
   const period = useMemo(() => periodWindowForTab(periodTab, todayIso), [periodTab, todayIso])
 
-  /* ── DATA TURUNAN — semua ikut konteks (Pribadi / Keluarga) ───────────── */
+  /* ── DATA TURUNAN - semua ikut konteks (Pribadi / Keluarga) ───────────── */
   const visibleBudgets = useMemo(
     () => budgets.filter((budget) => budget.scope === context),
     [budgets, context],
@@ -324,7 +324,7 @@ export function BudgetScreen({
   /**
    * SATU daftar budget, disaring periode aktif (bukan daftar terpisah).
    *
-   * `spent` DIHITUNG dari baris ledger NYATA kategori ini di periode aktif —
+   * `spent` DIHITUNG dari baris ledger NYATA kategori ini di periode aktif -
    * bukan angka simpanan. Jadi kartu kategori selalu mencerminkan catatan user,
    * dan "sisa yang bisa disapu" pun tidak pernah mengarang.
    */
@@ -337,7 +337,7 @@ export function BudgetScreen({
     [visibleBudgets, period, ledger],
   )
 
-  /* H5-2 (audit UI/UX) — saran kategori budget dari RIWAYAT nyata: kategori
+  /* H5-2 (audit UI/UX) - saran kategori budget dari RIWAYAT nyata: kategori
      pengeluaran tersering yang belum punya limit di konteks ini. Turunan murni
      (`suggestedBudgetCategory`), jadi tidak ada angka contoh yang dikarang. */
   const budgetSuggestion = useMemo(
@@ -349,7 +349,7 @@ export function BudgetScreen({
     [ledger, visibleBudgets],
   )
 
-  /* ── JATAH HARIAN — dihitung SETELAH cicilan & celengan (audit UX #2) ──
+  /* ── JATAH HARIAN - dihitung SETELAH cicilan & celengan (audit UX #2) ──
      Kalau kewajiban celengan periode ini melebihi uang yang masuk, `hud.shortfall`
      bernilai true → kartu Jatah Hari Ini pindah ke nada terracotta dan jatah
      harian DITAHAN, bukan ditampilkan seolah aman dibelanjakan.
@@ -374,7 +374,7 @@ export function BudgetScreen({
      (lihat `spendingReview()`), jadi satu layar tidak mungkin punya dua cerita. */
   const spent = useMemo(() => spentInWindow(ledger, period), [ledger, period])
   const earned = useMemo(() => earnedInWindow(ledger, period), [ledger, period])
-  /* Uang keluar HARI INI — dipakai METER Jatah Hari Ini (`hud.todayUsedPct`,
+  /* Uang keluar HARI INI - dipakai METER Jatah Hari Ini (`hud.todayUsedPct`,
      paket 76). Tanpa ini `spentToday` default 0, jadi meternya selalu kosong
      padahal kartu Dashboard di halaman lain mengisinya. Sumbernya SAMA dengan
      kartu Home: baris ledger NYATA pada tanggal ini. */
@@ -416,12 +416,12 @@ export function BudgetScreen({
   /* ── AKSI ────────────────────────────────────────────────────────────── */
 
   /**
-   * Hapus budget kategori (paket 60.1) — tiga langkah, urutannya disengaja:
+   * Hapus budget kategori (paket 60.1) - tiga langkah, urutannya disengaja:
    *   1. `handleDeleteBudget` hanya MENAHAN niatnya (dialog konfirmasi);
    *   2. `confirmBudgetDelete` mencabut barisnya lewat `removeBudget()` dan
    *      mencatat posisi aslinya untuk Undo, lalu memberi tahu dengan jujur bahwa
    *      saldo & Jatah Harian TIDAK berubah;
-   *   3. `undoBudgetDelete` mengembalikannya ke posisi semula — kalau jendelanya
+   *   3. `undoBudgetDelete` mengembalikannya ke posisi semula - kalau jendelanya
    *      sudah lewat, user diberi tahu apa adanya (bukan diam-diam gagal).
    */
   function handleDeleteBudget(budget: BudgetItem) {
@@ -471,7 +471,7 @@ export function BudgetScreen({
   }
 
   /**
-   * Hapus celengan (paket 60.2) — pola yang sama dengan hapus budget, tapi
+   * Hapus celengan (paket 60.2) - pola yang sama dengan hapus budget, tapi
    * konsekuensinya menyentuh UANG: kewajiban bulanannya berhenti dipotong dari
    * kolam, jadi Jatah Harian naik. Karena itu dialognya memakai kalimat dari
    * `FUND_DELETE_COPY` (yang menyebut nominal kewajiban yang dilepas) dan
@@ -514,10 +514,10 @@ export function BudgetScreen({
     })
   }
 
-  /** 3F — simpan budget. Satu jalur untuk tambah & atur ulang limit: keputusan
+  /** 3F - simpan budget. Satu jalur untuk tambah & atur ulang limit: keputusan
    *  "baris baru atau baris yang sama" ada di `applyBudgetSave()` (paket 28),
    *  yang memakai kategori + konteks uang sebagai kunci. Jadi mustahil ada dua
-   *  baris untuk satu kategori, dari jalan mana pun — dan toast-nya mengikuti
+   *  baris untuk satu kategori, dari jalan mana pun - dan toast-nya mengikuti
    *  mode yang BENAR-BENAR terjadi, bukan yang ditebak komponen. */
   function handleSaveBudget(data: Omit<BudgetItem, 'id' | 'spent'>) {
     /* id baris yang sudah dipensiunkan ikut dikirim: tanpa itu, budget baru bisa
@@ -537,21 +537,21 @@ export function BudgetScreen({
     })
   }
 
-  /** tutup sheet tambah budget — sekaligus melepas kategori yang datang dari URL
+  /** tutup sheet tambah budget - sekaligus melepas kategori yang datang dari URL
    *  (dipakai sekali), jadi form berikutnya kembali mulai dari Step 1 */
   function handleCloseAddBudget() {
     setShowAddBudget(false)
     setPrefilledCategory(undefined)
   }
 
-  /** H5-2 (audit UI/UX) — buka sheet tambah budget dengan kategori saran
+  /** H5-2 (audit UI/UX) - buka sheet tambah budget dengan kategori saran
    *  dari riwayat sudah terpilih. */
   function handleAddSuggested(category: string) {
     setPrefilledCategory(category)
     setShowAddBudget(true)
   }
 
-  /** 4C — celengan baru selalu mulai dari benih 🧩 (ditulis lewat store, jadi
+  /** 4C - celengan baru selalu mulai dari benih 🧩 (ditulis lewat store, jadi
    *  ia langsung muncul juga di Home & bisa dibuka halaman detailnya) */
   function handleSaveGoal(
     data: Omit<SinkingFundItem, 'id' | 'current' | 'stage' | 'contributedThisMonth'>,
@@ -567,7 +567,7 @@ export function BudgetScreen({
     toast.success(FUND_CREATE_TOAST.title, { description: FUND_CREATE_TOAST.body(data.name) })
   }
 
-  /** 4B — setoran: saldo celengan naik, tanaman tumbuh, & riwayat setoran
+  /** 4B - setoran: saldo celengan naik, tanaman tumbuh, & riwayat setoran
    *  bertambah SEKALIGUS (satu tulisan di store, jadi halaman detail yang
    *  membaca setoran yang sama tidak mungkin bercerita beda) */
   function handleContribute(fundId: number, amount: number, walletId: string) {
@@ -592,7 +592,7 @@ export function BudgetScreen({
        menebak kenapa tidak terjadi apa-apa. DUA sebab diucapkan dengan DUA
        kalimat: celengannya memang sudah hilang, atau DOMPET yang dipilih sudah
        tidak ada. Dulu semuanya jatuh ke "celengan sudah tidak ada", padahal
-       celengannya jelas ada di layar — dan itu yang membuat pemilik produk
+       celengannya jelas ada di layar - dan itu yang membuat pemilik produk
        mengira app-nya rusak. */
     if (!result) {
       setContributeTarget(null)
@@ -617,7 +617,7 @@ export function BudgetScreen({
     })
   }
 
-  /** 3G — sapu sisa budget ke celengan pilihan */
+  /** 3G - sapu sisa budget ke celengan pilihan */
   function handleSweep(fundId: number) {
     const target = funds.find((fund) => fund.id === fundId)
     /* yang disapu = sisa budget PERIODE yang sedang dilihat (persis yang
@@ -628,7 +628,7 @@ export function BudgetScreen({
     )
 
     /* satu tulisan ke store: progres + baris riwayat "Sisa budget" (Sapu Bersih
-       bukan dompet, jadi sumbernya punya nama sendiri — lihat CONTRIBUTION_SOURCES) */
+       bukan dompet, jadi sumbernya punya nama sendiri - lihat CONTRIBUTION_SOURCES) */
     const sweptRow = sweepIntoFund(fundId, swept)
     /* celengan tujuannya keburu dihapus → TIDAK ada yang berpindah, jadi limit
        kategori juga tidak boleh dianggap terpakai (dulu baris di bawah tetap
@@ -651,19 +651,19 @@ export function BudgetScreen({
   }
 
   /** Detail celengan: progres besar + riwayat setoran + tanaman yang tumbuh.
-   *  Kartu Celengan Impian (badan kartu) BENAR-BENAR membuka halaman detail —
+   *  Kartu Celengan Impian (badan kartu) BENAR-BENAR membuka halaman detail -
    *  route `app/budget/[id]/page.tsx`. Sebelumnya aksi ini cuma memunculkan
    *  toast "belum tersedia" (jalan buntu di dalam app, Fase 1 ROADMAP).
    *
    *  Penjaga "celengan baru cuma ada di halaman ini" DIHAPUS di paket 46:
    *  celengan sekarang hidup di store yang sama dengan halaman detailnya
-   *  (`lib/money/funds-store.ts`), jadi SEMUA celengan di daftar ini — termasuk
-   *  yang baru ditanam — punya halaman yang benar-benar bisa dibuka. */
+   *  (`lib/money/funds-store.ts`), jadi SEMUA celengan di daftar ini - termasuk
+   *  yang baru ditanam - punya halaman yang benar-benar bisa dibuka. */
   function handleOpenFund(fund: SinkingFundItem) {
     router.push(`/budget/${fund.id}`)
   }
 
-  /** CTA "Review Pengeluaran Hari Ini" — dari banner over-budget (Zona A) maupun
+  /** CTA "Review Pengeluaran Hari Ini" - dari banner over-budget (Zona A) maupun
    *  tombol `Review Pengeluaran →` di kartu kategori. Sejak prompt 19 keduanya
    *  membuka PANEL ringkasan hari ini, bukan toast "panel segera hadir". */
   function handleReviewCoach() {
@@ -674,7 +674,7 @@ export function BudgetScreen({
    *  Panel ditutup DULU, baru AI Coach dibuka: dua overlay yang hidup bersamaan
    *  bikin glitch di mobile (bottom sheet z-[70] menutupi panel chat z-[60]
    *  selama animasi tutupnya), jadi kita beri jeda sepanjang animasi itu.
-   *  Pertanyaannya dikirim lewat bus event — state percakapan tetap SATU, milik
+   *  Pertanyaannya dikirim lewat bus event - state percakapan tetap SATU, milik
    *  `ai-chat-widget.tsx` (lihat lib/ai-chat-bus.ts untuk alasannya). */
   function handleContinueToCoach() {
     setShowReview(false)
@@ -701,14 +701,14 @@ export function BudgetScreen({
           sendiri, mengikuti pola Dashboard.
 
           Pemilih konteksnya kini DROPDOWN label-penuh (`ContextMenu`), sama
-          persis dengan semua halaman lain — segmented control lama dicabut
+          persis dengan semua halaman lain - segmented control lama dicabut
           karena label panjang ("Keluarga"/"Bersama") terpotong di lebar sempit.
           Di desktop tab zona disembunyikan (kedua zona sudah berdampingan) dan
           pemilih konteksnya PINDAH ke baris judul di bawah. */}
-      {/* ── baris judul — struktur & spasi identik dengan header Dashboard ─── */}
+      {/* ── baris judul - struktur & spasi identik dengan header Dashboard ─── */}
       <div className="mt-4 lg:mt-0 lg:flex lg:items-center lg:justify-between lg:gap-8">
         <div className="min-w-0">
-          {/* caption konteks: HANYA keluarga & bersama (paket 78) — konteks pribadi
+          {/* caption konteks: HANYA keluarga & bersama (paket 78) - konteks pribadi
               tidak merender paragraf apa pun, jadi judulnya langsung di atas */}
           {scopeCaption ? (
             <p className="text-[14px] font-medium text-forest-muted">{scopeCaption}</p>
@@ -735,7 +735,7 @@ export function BudgetScreen({
         </div>
       </div>
 
-      {/* Konteks + tab zona (MOBILE) — diletakkan SETELAH judul supaya hierarki
+      {/* Konteks + tab zona (MOBILE) - diletakkan SETELAH judul supaya hierarki
           halaman terbaca: judul dulu, baru cara berpindah zona. Di desktop tab
           disembunyikan karena kedua zona sudah tampil berdampingan. */}
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 lg:hidden">
@@ -755,7 +755,7 @@ export function BudgetScreen({
         </div>
       ) : (
         <>
-      {/* ── JATAH HARI INI — kartu super-hero full-width (audit #3) ──────────
+      {/* ── JATAH HARI INI - kartu super-hero full-width (audit #3) ──────────
           Membentang SEBELUM halaman terbelah dua kolom: metrik global tidak
           boleh dikurung di dalam kolom "Budget Kategori". */}
       <div className="mt-6 lg:mt-8">
@@ -781,7 +781,7 @@ export function BudgetScreen({
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="mt-5 grid grid-cols-1 gap-5 pb-2 lg:mt-6 lg:grid-cols-12 lg:gap-6"
         >
-          {/* ZONA A — Budget Kategori */}
+          {/* ZONA A - Budget Kategori */}
           <section
             id="zone-budget"
             aria-label={BUDGET_PAGE_COPY.zoneBudget}
@@ -816,7 +816,7 @@ export function BudgetScreen({
             />
           </section>
 
-          {/* ZONA B — Celengan Impian */}
+          {/* ZONA B - Celengan Impian */}
           <section
             id="zone-goals"
             aria-label={BUDGET_PAGE_COPY.zoneGoals}
@@ -890,7 +890,7 @@ export function BudgetScreen({
           onConfirm={handleSweep}
         />
       )}
-      {/* Panel review hari ini — dibuka dua CTA over-budget (prompt 19).
+      {/* Panel review hari ini - dibuka dua CTA over-budget (prompt 19).
           Menerima `hud`/`period`/`income` yang SAMA dengan kartu di atasnya,
           jadi angka panel tidak mungkin beda dari layar ini. */}
       {reviewMounted && (
@@ -908,7 +908,7 @@ export function BudgetScreen({
       )}
 
       {/* ── KONFIRMASI HAPUS (paket 60) ──────────────────────────────────────
-          Dua dialog, dua kalimat jujur yang berbeda — dan keduanya memakai
+          Dua dialog, dua kalimat jujur yang berbeda - dan keduanya memakai
           `<ConfirmDialog/>` yang sama dengan hapus tagihan/transaksi (satu
           wujud dialog untuk semua aksi merusak, `CONTEXT-WAJIB` §2). */}
 
@@ -953,8 +953,8 @@ export function BudgetScreen({
 /**
  * Kalimat efek uang untuk dialog hapus celengan.
  *
- * Nominalnya dihitung dengan `sinkingObligationOf([fund])` — rumus yang SAMA
- * dengan yang memotong kolam Jatah Hari Ini — jadi angka yang dijanjikan dialog
+ * Nominalnya dihitung dengan `sinkingObligationOf([fund])` - rumus yang SAMA
+ * dengan yang memotong kolam Jatah Hari Ini - jadi angka yang dijanjikan dialog
  * tidak mungkin berbeda dari yang benar-benar terjadi. Kalau kewajibannya nol
  * (sudah disetor bulan ini / target penuh), dialog TIDAK menjanjikan kenaikan;
  * ia memakai `noObligationNote` yang mengatakan jatah hariannya tetap.
@@ -973,7 +973,7 @@ function fundDeleteNote(fund: SinkingFundItem, masked: boolean): string {
    Toggle privasi & pemilih konteks TIDAK didefinisikan lokal di halaman ini.
    Keduanya kini komponen baku yang dipakai semua halaman:
    • privasi → <GlobalPrivacyToggle /> (audit UX #7)
-   • konteks → <ContextMenu />  — dropdown label-penuh (paket 65/75), dipakai di
+   • konteks → <ContextMenu />  - dropdown label-penuh (paket 65/75), dipakai di
      baris konteks MOBILE halaman ini dan cluster aksi DESKTOP (baris judul).
      State-nya dari <MoneyContextProvider> (root layout), jadi SATU konteks
      global yang sama untuk seluruh app.
@@ -984,9 +984,9 @@ const ZONE_TABS: { id: ZoneTab; label: string }[] = [
   { id: 'goals', label: BUDGET_PAGE_COPY.zoneGoals },
 ]
 
-/** Tab zona — HANYA dirender di mobile. Audit UX #4: di desktop tab DIHAPUS
+/** Tab zona - HANYA dirender di mobile. Audit UX #4: di desktop tab DIHAPUS
  *  karena kedua zona sudah tampil berdampingan (tab = redundansi UX).
- *  PAKET 78: label & aria-label-nya dari `BUDGET_PAGE_COPY` — judul zona yang
+ *  PAKET 78: label & aria-label-nya dari `BUDGET_PAGE_COPY` - judul zona yang
  *  sama dengan <h2> desktop, jadi tab & judul mustahil berbeda kata. */
 function ZoneTabs({ value, onChange }: { value: ZoneTab; onChange: (value: ZoneTab) => void }) {
   return (

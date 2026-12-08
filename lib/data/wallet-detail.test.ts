@@ -31,13 +31,13 @@ import type { TransactionType } from '../types'
    Keluhan audit 28 Sep 2026: halaman `/wallet/[id]` menggabungkan tiga sumber
    dan baris sesi dicocokkan **lewat NAMA dompet** (`tx.wallet === wallet.name`).
    Karena user bisa punya dua dompet bernama sama, catatan dompet A bisa muncul di
-   dompet B — dan karena hasil editnya diterapkan `applyRowOverride`, tampilannya
+   dompet B - dan karena hasil editnya diterapkan `applyRowOverride`, tampilannya
    terlihat seperti data yang sah.
 
    Aturan baru: identitas baris = `row.walletId` (plus `counterWalletId` untuk
    sisi masuk pindah dana). Baris tanpa `walletId` tidak dipaksa masuk ke dompet
    mana pun. Test di bawah mengunci aturan itu, plus kejujuran judul periode:
-   jendela 30 hari dihitung dari HARI INI — bukan dari catatan terbaru, yang dulu
+   jendela 30 hari dihitung dari HARI INI - bukan dari catatan terbaru, yang dulu
    membuat rentang "27 Sep – 28 Sep" tetap berjudul "Ringkas 30 Hari". */
 
 const TODAY = '2026-09-30'
@@ -78,7 +78,7 @@ describe('dompet yang baru dibuat tidak mewarisi catatan siapa pun (59.3)', () =
 
   it('catatan contoh TIDAK PERNAH muncul di build produksi (DEMO_MODE mati)', () => {
     /* di test `DEMO_MODE` mati (NODE_ENV=test, NEXT_PUBLIC_DEMO tidak diisi),
-       jadi seluruh id kanon harus kosong — termasuk `bca` yang dulu punya 9
+       jadi seluruh id kanon harus kosong - termasuk `bca` yang dulu punya 9
        baris contoh dan bisa menempel ke dompet user bernama sama. */
     expect(walletTransactions('bca')).toHaveLength(0)
     expect(walletTransactions('gopay')).toHaveLength(0)
@@ -98,7 +98,7 @@ describe('identitas baris = id dompet, bukan nama (59.3)', () => {
     const snapshot = { ...getMoneySnapshot(), wallets: [...getMoneySnapshot().wallets, second] }
     expect(walletTransactionsOf(snapshot, first.id)).toHaveLength(1)
     expect(walletTransactionsOf(snapshot, second.id)).toHaveLength(0)
-    /* nama dompet di barisnya tetap "BCA" — inilah yang dulu bikin bocor */
+    /* nama dompet di barisnya tetap "BCA" - inilah yang dulu bikin bocor */
     expect(recordedTransactions(snapshot)[0]?.wallet).toBe('BCA')
   })
 
@@ -161,7 +161,7 @@ describe('jendela 30 hari: dari HARI INI, bukan dari catatan terbaru (59.3)', ()
     expect(walletWindow([tx(9, '2026-12-31')], TODAY)).toEqual([])
   })
 
-  it('tanpa hari ini yang diketahui, jendelanya kosong — bukan ditebak dari data', () => {
+  it('tanpa hari ini yang diketahui, jendelanya kosong - bukan ditebak dari data', () => {
     const txs = [tx(1, TODAY)]
     expect(walletWindow(txs, '')).toEqual([])
     expect(walletSummary30d(txs, '')).toBeNull()

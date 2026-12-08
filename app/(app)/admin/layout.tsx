@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
    ────────────────────────────────────────────────────────────────────────── */
 
 export const metadata: Metadata = {
-  title: 'Dashboard Admin — CatetInd',
+  title: 'Dashboard Admin - CatetInd',
   description: 'Pemantauan bisnis CatetInd. Hanya untuk pemilik/admin.',
   robots: { index: false, follow: false, nocache: true },
 }

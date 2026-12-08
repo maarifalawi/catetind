@@ -5,7 +5,7 @@
 
    Kenapa lewat Admin API dan bukan PostgREST biasa: `auth.users` tidak bisa
    dibaca/ditulis dengan kunci publishable (RLS-nya milik GoTrue). Yang boleh
-   hanya kunci peran server (`SUPABASE_SERVICE_ROLE_KEY`) — kunci yang sama yang
+   hanya kunci peran server (`SUPABASE_SERVICE_ROLE_KEY`) - kunci yang sama yang
    dipakai dashboard /admin untuk membaca snapshot bisnis.
 
    Yang ikut terhapus: SELURUH data milik user itu. Semua tabel domain memakai
@@ -17,7 +17,7 @@
    Perlindungan berlapis:
      · email pemilik selalu dilindungi (`shiimaify@gmail.com` + `OWNER_TEST_EMAIL`
        dari `.env.local` + `--keep=<email>` tambahan);
-     · DRY-RUN adalah perilaku default — daftar akun dicetak lebih dulu;
+     · DRY-RUN adalah perilaku default - daftar akun dicetak lebih dulu;
      · penghapusan sungguhan hanya jalan kalau `--confirm` disebut;
      · ada jeda konfirmasi ketik nama project (mode `--confirm`).
 
@@ -115,7 +115,7 @@ console.log(`Total akun: ${users.length} · akan dihapus: ${targets.length} · d
 for (const user of users) {
   const email = (user.email ?? '(tanpa email)').toLowerCase()
   const state = keep.has(email) ? 'SIMPAN' : 'HAPUS '
-  console.log(`  ${state} ${email} · dibuat ${user.created_at ?? '—'} · login terakhir ${user.last_sign_in_at ?? '—'}`)
+  console.log(`  ${state} ${email} · dibuat ${user.created_at ?? '-'} · login terakhir ${user.last_sign_in_at ?? '-'}`)
 }
 
 if (!confirm) {

@@ -56,10 +56,10 @@ import { usePrivacy } from '@/components/catetind/privacy-provider'
 import { defaultWalletNameFor, captureWalletChoice, useMoneyStore, walletFundsCheck, walletFundsCheckById, walletIdOfName, walletSelectOptionsFor } from '@/lib/money/store'
 /* ── Transaction Input Engine (inventaris 97a/b/c) ────────────────────────────
    Falsafah "Zero Cognitive Load & 4-Tap Strict Rule": tidak ada menu "mau input
-   bagaimana?". Panel langsung membuka form manual — OCR & Voice cuma
+   bagaimana?". Panel langsung membuka form manual - OCR & Voice cuma
    quick-action sekunder di dalam panel yang sama.
 
-   PAKET 101 — DUA QUICK-ACTION ITU SEKARANG BENAR-BENAR AI.
+   PAKET 101 - DUA QUICK-ACTION ITU SEKARANG BENAR-BENAR AI.
    Sebelumnya keduanya MOCK: 📸 selalu mengisi "Rp 87.500" + nama dari nama
    berkas setelah 2,2 detik, dan 🎤 selalu mengisi "Beli kopi / Rp 25.000"
    setelah 3 detik. Itu sebabnya struk nyata (mis. total Rp 200.000.000) tetap
@@ -76,7 +76,7 @@ import { defaultWalletNameFor, captureWalletChoice, useMoneyStore, walletFundsCh
 
    Sejak paket 03 engine juga melayani MODE EDIT lewat prop `initial`: formnya
    terbuka sudah terisi (pre-filled) sehingga user cuma perlu membetulkan yang
-   salah — bukan mengisi ulang dari nol. Mode tambah tidak berubah sama sekali.
+   salah - bukan mengisi ulang dari nol. Mode tambah tidak berubah sama sekali.
 
    PAKET 42 (audit Stage 5) menambahkan empat hal yang semuanya di file ini:
      1. KUNCI SUBMIT + `clientTxId` → double-tap / Enter-lalu-tap tidak pernah
@@ -92,27 +92,27 @@ import { defaultWalletNameFor, captureWalletChoice, useMoneyStore, walletFundsCh
    supaya user tidak dimarahi di tengah ketikan.
 
    PAKET 53 mengubah DUA hal di field nominal:
-     1. TITIK RIBUAN DIRAPIKAN SAAT MENGETIK — field menampilkan `display` dari
+     1. TITIK RIBUAN DIRAPIKAN SAAT MENGETIK - field menampilkan `display` dari
         `parseAmountInput()` (bukan teks mentah), jadi "2000000" langsung terbaca
         "2.000.000" dan "2.000000" ikut dirapikan. Aman karena field ini
         `inputMode="numeric"`, ter-center, dan kursor selalu di ujung (lihat
         komentar kebijakan di `lib/money/amount-input.ts`);
-     2. TIPOGRAFI — bobot turun dari `font-black` ke resep kanon angka app
+     2. TIPOGRAFI - bobot turun dari `font-black` ke resep kanon angka app
         (`AMOUNT_INPUT*` di `lib/typography.ts`), dengan tiga tingkat ukuran yang
         mengecil saat angka makin panjang supaya 13 digit tetap muat di 375 px.
    Blur/submit menormalkan field ke bentuk kanon (`formatAmountDigits`) supaya
-   satu nominal hanya punya SATU bentuk di layar — termasuk input singkatan.
+   satu nominal hanya punya SATU bentuk di layar - termasuk input singkatan.
 
    PAKET 54 (uji pemakaian 28 Sep 2026) mencabut TEBAKAN KATEGORI dari jalur
    manual, karena kategori disimpan sebagai fakta tanpa pernah dipilih user dan
    Riwayat jadi penuh kategori karangan:
-     1. form TAMBAH punya PEMILIH KATEGORI sendiri — sejak paket 69 katalog
+     1. form TAMBAH punya PEMILIH KATEGORI sendiri - sejak paket 69 katalog
         9-grup (`lib/data/categories.ts`) lewat `CategoryPicker`; yang dianggap
         sah tetap satu daftar (`isCanonicalCategory` di `lib/data/history.ts`);
      2. badge "AI Suggested" + field `suggested` per tipe DIHAPUS: tidak ada lagi
         kategori yang tampil mengaku hasil AI lalu tersimpan tanpa persetujuan;
      3. form TERTAHAN tanpa pilihan user (tombol Catat nonaktif + petunjuk dari
-        `lib/data/history.ts`); `'Lainnya'` tidak pernah dikirim diam-diam —
+        `lib/data/history.ts`); `'Lainnya'` tidak pernah dikirim diam-diam -
         kecuali Tabungan/Transfer, yang kategorinya memang aturan dan alasannya
         ditulis di layar (bukan tebakan, bukan pilihan).
    Aturan nilainya tinggal di `manualCategoryChoice()` (`lib/data/history.ts`),
@@ -123,12 +123,12 @@ import { defaultWalletNameFor, captureWalletChoice, useMoneyStore, walletFundsCh
    tertinggal di belakang keyboard (iOS) atau terpotong tepi layar (Android).
    Karena itu engine sekarang punya dua kepadatan, dan aturannya MURNI di
    `lib/data/transaction-form-density.ts` (+ test-nya):
-     · `compact` — hanya di layout sheet, layar sempit, mode tambah, tanpa
+     · `compact` - hanya di layout sheet, layar sempit, mode tambah, tanpa
        `extraFields`, dan selama field nominal DIFOKUS: label pemilih
        disembunyikan, kategori & dompet duduk sebaris (`compact` di kedua
        pemilih), kolom catatan ditutup, tinggi kosong stage dihapus, dan tombol
        chevron "buka detail" tersedia. Blur = form penuh kembali.
-     · `pinActions` — di layout sheet, baris 📸/Catat/🎤 + semua penjelasan
+     · `pinActions` - di layout sheet, baris 📸/Catat/🎤 + semua penjelasan
        paket/kuota dibungkus wadah `sticky bottom-0`, jadi TIDAK PERNAH ikut
        tergulir keluar layar. Area gulir tinggal badan form-nya saja.
    Layout dialog (modal web, sheet kalender, sheet edit) tidak berubah sama
@@ -156,7 +156,7 @@ export interface TransactionDraft {
    *
    * Wajib dikirim bersama `wallet` sejak user boleh punya beberapa dompet
    * bernama sama: `postTransaction` memakai ID ini kalau ada, sehingga saldo
-   * yang bergerak adalah dompet yang benar-benar dipilih — bukan dompet pertama
+   * yang bergerak adalah dompet yang benar-benar dipilih - bukan dompet pertama
    * yang namanya kebetulan sama.
    */
   walletId?: string
@@ -165,7 +165,7 @@ export interface TransactionDraft {
   /**
    * Kunci idempotensi aksi tulis (paket 42). Diisi engine untuk mode TAMBAH;
    * shell meneruskannya ke store, dan store menolak baris kedua dengan kunci
-   * yang sama — jadi double-tap/Enter-lalu-tap tidak pernah jadi dua catatan.
+   * yang sama - jadi double-tap/Enter-lalu-tap tidak pernah jadi dua catatan.
    * Mode edit sengaja tidak mengirimnya (edit tidak menulis baris baru).
    */
   clientTxId?: string
@@ -178,7 +178,7 @@ type TransactionType = {
   id: TransactionTypeId
   label: string
   icon: LucideIcon
-  /** kelas pil saat aktif — accent per tipe (plum/olive/cantelope) */
+  /** kelas pil saat aktif - accent per tipe (plum/olive/cantelope) */
   active: string
 }
 
@@ -189,14 +189,14 @@ type TransactionType = {
  * "tebakan AI" (Pengeluaran→Makanan, Pemasukan→Gaji Utama, Tabungan→Dana
  * Darurat) yang ikut TERSIMPAN tanpa user pernah memilihnya. Sekarang kategori
  * datang dari pilihan user (form tambah) atau dari aturan tipe
- * (`TRANSACTION_FIXED_CATEGORY` di `lib/data/history.ts`) — tidak ada tebakan.
+ * (`TRANSACTION_FIXED_CATEGORY` di `lib/data/history.ts`) - tidak ada tebakan.
  *
- * Chip `transfer` DIHAPUS di paket 55 — keputusannya sengaja (opsi b), bukan
+ * Chip `transfer` DIHAPUS di paket 55 - keputusannya sengaja (opsi b), bukan
  * lupa:
  *
  *   Engine ini TIDAK PUNYA dompet tujuan (formnya cuma membawa satu nama dompet
  *   dari konteks aktif), jadi chip Transfer di sini menulis baris `transfer` SATU
- *   SISI: uangnya keluar dari dompet dan tidak mendarat di mana pun — persis
+ *   SISI: uangnya keluar dari dompet dan tidak mendarat di mana pun - persis
  *   keluhan "fitur transfer masih ngambang". Sejak paket 55 store MENOLAK
  *   tulisan seperti itu (`postTransaction` mengembalikan `null` untuk
  *   `type: 'transfer'`), dan chip yang selalu gagal lebih buruk daripada chip
@@ -231,12 +231,12 @@ const TYPES: TransactionType[] = [
 /**
  * Meta tipe yang TIDAK ditawarkan lagi sebagai pilihan BARU, tapi tetap harus
  * bisa ditampilkan kalau baris yang sedang dibuka MEMANG sudah bertipe itu
- * (mode edit) — paket 55.
+ * (mode edit) - paket 55.
  *
  * Alasannya: baris `transfer` yang dibuat lewat alur Pindah Dana tetap bisa
  * dibuka di sheet Edit dari Riwayat. Kalau chipnya hilang sama sekali dari
  * daftar, header tipe di sheet itu tidak menunjukkan apa-apa padahal barisnya
- * jelas-jelas pindah dana — dan menekan chip mana pun di situ berarti mengubah
+ * jelas-jelas pindah dana - dan menekan chip mana pun di situ berarti mengubah
  * baris pindah dana menjadi catatan belanja (yang melepas dompet lawannya).
  * Karena itu tipenya ditampilkan apa adanya, tapi tidak pernah jadi tawaran.
  */
@@ -260,7 +260,7 @@ const ALL_TYPE_IDS: readonly TransactionTypeId[] = TYPES.map((item) => item.id)
  *
  * Sengaja peta kelas literal (bukan `grid-cols-${n}` atau `style`): kelas yang
  * dirakit dinamis tidak terlihat oleh pemindai Tailwind, dan nilai yang tidak
- * ada di peta jatuh ke 4 kolom — grid tetap rapi walau daftarnya keliru.
+ * ada di peta jatuh ke 4 kolom - grid tetap rapi walau daftarnya keliru.
  */
 const TYPE_COLUMNS: Record<number, string> = {
   2: 'grid-cols-2',
@@ -268,7 +268,7 @@ const TYPE_COLUMNS: Record<number, string> = {
   4: 'grid-cols-4',
 }
 
-/** tinggi tiap bar gelombang suara (px) — mode voice */
+/** tinggi tiap bar gelombang suara (px) - mode voice */
 const WAVE = [10, 20, 32, 18, 26, 14, 22]
 /**
  * Lama kunci submit (paket 42). Cukup lama untuk menelan double-tap & Enter-tap,
@@ -291,16 +291,16 @@ function amountProblemCopy(problem: AmountInputProblem): string {
   }
 }
 
-/** getar fisik sukses — browser tanpa Vibration API (iOS Safari) cukup diabaikan */
+/** getar fisik sukses - browser tanpa Vibration API (iOS Safari) cukup diabaikan */
 function haptic(pattern: number[]) {
   try {
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) navigator.vibrate(pattern)
   } catch {
-    /* haptic itu bonus, bukan syarat sukses — jangan sampai blokir submit */
+    /* haptic itu bonus, bukan syarat sukses - jangan sampai blokir submit */
   }
 }
 
-/** gaya kontrol kecil mode edit — senada dengan field catatan di atasnya */
+/** gaya kontrol kecil mode edit - senada dengan field catatan di atasnya */
 const EDIT_CONTROL_CLASS =
   'w-full rounded-xl bg-soil/[0.09] px-3 py-2.5 text-[13.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all focus:bg-cream focus:ring-forest/15'
 
@@ -319,7 +319,7 @@ export function TransactionInputEngine({
   types = ALL_TYPE_IDS,
   bypassPlanGate = false,
 }: {
-  /** panel sedang terbuka — pemicu reset form + auto-focus (bekerja baik saat
+  /** panel sedang terbuka - pemicu reset form + auto-focus (bekerja baik saat
       engine di-unmount maupun dibiarkan ter-mount oleh shell yang inert) */
   active: boolean
   /** tipe terpilih saat panel dibuka */
@@ -332,7 +332,7 @@ export function TransactionInputEngine({
    * lamanya. `null` (default) = perilaku lama persis (mode tambah).
    */
   initial?: HistoryTransaction | null
-  /** dipanggil setelah submit valid — shell yang menutup panelnya. Payload
+  /** dipanggil setelah submit valid - shell yang menutup panelnya. Payload
       dikirim supaya shell bisa menyisipkan transaksi ke daftar (halaman Joint
       Wallet memakainya untuk memperbarui timeline tanpa memuat ulang halaman) */
   onSubmitted: (payload: TransactionDraft) => void
@@ -348,13 +348,13 @@ export function TransactionInputEngine({
    */
   sourceId?: string
   /** opsional: field tambahan khusus konteks (dipakai halaman Joint Wallet
-      untuk pemilih split & toggle privasi) — dirender di bawah tombol Catat */
+      untuk pemilih split & toggle privasi) - dirender di bawah tombol Catat */
   extraFields?: ReactNode
   /**
    * opsional: isian yang DIPULIHKAN saat panel dibuka (bukan form kosong).
    *
-   * Dipakai halaman Dompet Bersama: user membuka "Atur Pembagian" — yang
-   * menutup sheet ini sebentar karena dua Drawer tidak boleh hidup bersamaan —
+   * Dipakai halaman Dompet Bersama: user membuka "Atur Pembagian" - yang
+   * menutup sheet ini sebentar karena dua Drawer tidak boleh hidup bersamaan -
    * lalu kembali. Tanpa draft ini, effect reset mengosongkan nominal, catatan,
    * dan kategori yang barusan diketik. Shell lain tidak mengirimnya, jadi
    * perilakunya persis seperti sebelumnya.
@@ -363,7 +363,7 @@ export function TransactionInputEngine({
   /**
    * opsional: kabari shell setiap isian berubah (nominal, catatan, kategori,
    * tipe). Shell yang menyimpannya bisa memulangkan isian itu lewat
-   * `resumeDraft` — jadi yang diketik user tidak hilang saat ia mampir ke
+   * `resumeDraft` - jadi yang diketik user tidak hilang saat ia mampir ke
    * langkah lain di alur yang sama.
    */
   onDraftChange?: (draft: {
@@ -374,18 +374,18 @@ export function TransactionInputEngine({
   }) => void
   /**
    * Pintu "Pindah Dana" (paket 70). Dikirim = pill Pindah Dana ikut tampil di
-   * baris tipe, dan menekannya HANYA memanggil callback ini — shell yang menutup
+   * baris tipe, dan menekannya HANYA memanggil callback ini - shell yang menutup
    * panelnya lalu membuka alur pindah dana yang sebenarnya (`TransferFlow` →
    * `postTransfer`, satu baris dua sisi).
    *
    * Kenapa bukan "tipe keempat" di engine: form ini cuma punya SATU dompet
    * (sumber), sedangkan pindah dana wajib punya dompet TUJUAN. Kalau engine
-   * menulis tipe `transfer` sendiri, uangnya keluar tanpa mendarat di mana pun —
+   * menulis tipe `transfer` sendiri, uangnya keluar tanpa mendarat di mana pun -
    * persis bug "transfer ngambang" yang ditutup paket 55. Jadi pintunya
    * diarahkan, bukan diduplikasi: satu aksi, satu alur tulis.
    *
    * Shell yang tidak mengirim prop ini (kalender, joint, edit) berperilaku persis
-   * seperti sebelumnya — tidak ada pill baru.
+   * seperti sebelumnya - tidak ada pill baru.
    */
   onTransferRequest?: () => void
   /**
@@ -393,14 +393,14 @@ export function TransactionInputEngine({
    * memang bisa dicatat dari form ini (Pengeluaran/Pemasukan/Tabungan), jadi
    * shell lama tetap berperilaku sama.
    *
-   * PAKET 55: `transfer` TIDAK PERNAH ditawarkan — form ini tidak punya dompet
+   * PAKET 55: `transfer` TIDAK PERNAH ditawarkan - form ini tidak punya dompet
    * tujuan, jadi catatan transfer dari sini selalu sepihak (uang keluar tanpa
    * mendarat di dompet mana pun). Pindah dana punya alurnya sendiri
    * (`TransferFlow`) yang menanyakan dompet asal DAN tujuan. Halaman Kalender
    * memakai prop ini untuk membatasi catatannya ke pemasukan & pengeluaran.
    *
    * Dikirim sebagai array KONSTAN (bukan literal di dalam render) supaya
-   * identitasnya stabil — engine memakai nilai ini sebagai dependensi effect
+   * identitasnya stabil - engine memakai nilai ini sebagai dependensi effect
    * reset form.
    */
   types?: readonly TransactionTypeId[]
@@ -408,31 +408,31 @@ export function TransactionInputEngine({
    * true = jangan tahan tombol simpan karena paket.
    *
    * Dipakai Dompet Bersama: anggota yang DIUNDANG (akun gratis) wajib bisa
-   * mencatat selama dompetnya aktif — yang berlangganan cukup pembuat dompet.
+   * mencatat selama dompetnya aktif - yang berlangganan cukup pembuat dompet.
    * Fitur AI (scan/voice) TETAP mengikuti paket karena itu bukan fitur dompet.
    */
   bypassPlanGate?: boolean
 }) {
   const isDialog = layout === 'dialog'
   const isEdit = initial !== null
-  /* layar SEMPIT (< lg) — penanda yang sama dengan `useIsBottomSheet` di shell.
+  /* layar SEMPIT (< lg) - penanda yang sama dengan `useIsBottomSheet` di shell.
      Mode rapat hanya untuk HP: di desktop bottom sheet ini tidak pernah tertutup
      keyboard, jadi form penuh tetap bentuk yang benar. */
   const narrowViewport = useIsBottomSheet()
   /* Paket belum aktif → engine ini pintu input uang, jadi tombol "Catat" mati.
      Ditempel DI ENGINE, bukan di tiap shell (bottom sheet, modal web, joint,
      kalender, edit transaksi), supaya nol titik yang bisa terlewat. Form-nya
-     tetap bisa dibuka & dibaca — yang berhenti hanya penyimpanannya. */
+     tetap bisa dibuka & dibaca - yang berhenti hanya penyimpanannya. */
   const { inputLocked, planKnown, canUse } = useSubscriptionGate()
   /**
    * Kunci input yang BERLAKU di form ini. `bypassPlanGate` dipakai Dompet
    * Bersama: anggota gratis yang diundang tetap bisa mencatat (pembuat dompet
-   * yang berlangganan). Fitur AI tidak ikut dibuka — lihat `captureLocked`.
+   * yang berlangganan). Fitur AI tidak ikut dibuka - lihat `captureLocked`.
    */
   const planLocked = inputLocked && !bypassPlanGate
   /* PINTU OCR & VOICE ADALAH FITUR BERBAYAR (paket 84, diperketat di paket
      100): dulu keduanya cuma membaca `inputLocked` + kuota, sehingga paket
-     Catet Aja tetap bisa "scan struk" dan "input suara" — dulu bahkan lewat
+     Catet Aja tetap bisa "scan struk" dan "input suara" - dulu bahkan lewat
      timer mock. Sekarang kemampuan paket diperiksa DI SINI, sebelum file picker
      atau mikrofon disentuh. Saat paket belum diketahui (`planKnown` false),
      tidak ada yang dikunci: mengunci berdasarkan ketidaktahuan akan
@@ -443,7 +443,7 @@ export function TransactionInputEngine({
   const { openUpgrade } = useUpgradeGate()
   /* Kuota AI yang BENAR-BENAR terpakai (paket 42): dua quick-action di stage ini
      (scan struk & input suara) memang memanggil AI, jadi keduanya mati saat kuota
-     habis — dengan penjelasan, dan TANPA mengunci pencatatan manual. */
+     habis - dengan penjelasan, dan TANPA mengunci pencatatan manual. */
   const quota = useAiQuota()
   const quotaExhausted = quota.exhausted
   /* PAKET 69 - SUMBER DOMPET: daftar dompet datang dari LEDGER nyata
@@ -459,7 +459,7 @@ export function TransactionInputEngine({
     () => walletSelectOptionsFor(walletSnapshot),
     [walletSnapshot],
   )
-  /* PAKET 86 — dompet default ikut SNAPSHOT, bukan cuma `context`.
+  /* PAKET 86 - dompet default ikut SNAPSHOT, bukan cuma `context`.
      `defaultWalletNameFor()` membaca state modul `live`; sebelum hidrasi selesai
      isinya masih kosong, sehingga memo ber-dependensi `[context]` bisa "mengunci"
      nilai '' (form mulai tanpa dompet walau konteks ini punya dompet, dan user
@@ -469,7 +469,7 @@ export function TransactionInputEngine({
     () => defaultWalletNameFor(context),
     [context, walletSnapshot],
   )
-  /* ID dompet default — dihitung dari nama yang SAMA, jadi dua nilai ini tidak
+  /* ID dompet default - dihitung dari nama yang SAMA, jadi dua nilai ini tidak
      mungkin menunjuk dompet berbeda. */
   const contextDefaultWalletId = useMemo(
     () => walletIdOfName(walletSnapshot, contextDefaultWallet),
@@ -478,7 +478,7 @@ export function TransactionInputEngine({
 
   const [typeId, setTypeId] = useState<TransactionTypeId>(defaultType)
   /**
-   * Apa yang benar-benar diketik user — digit, titik ribuan, atau singkatan.
+   * Apa yang benar-benar diketik user - digit, titik ribuan, atau singkatan.
    *
    * PAKET 53: isi state ini adalah `display` dari parser (bukan teks mentah
    * DOM), jadi titik ribuan sudah rapi di sini: "2000000" → "2.000.000".
@@ -489,12 +489,12 @@ export function TransactionInputEngine({
   /**
    * Field nominal sudah DITINGGALKAN (blur) atau submit sudah dicoba?
    *
-   * PAKET 44 — "jangan marah saat user masih mengetik". Sebelumnya pesan masalah
+   * PAKET 44 - "jangan marah saat user masih mengetik". Sebelumnya pesan masalah
    * muncul di setiap ketikan, sehingga mengetik "25.000" berhenti di "25." atau
    * "2,5" dan langsung teriak "Nominalnya belum kebaca" padahal user baru setengah
    * jalan. Sekarang `problem` hanya DIKATAKAN setelah:
-   *   · user meninggalkan field (blur) — di situ ia memang sudah selesai mengetik, atau
-   *   · user menekan Catat/Enter (submit) — di situ ia perlu tahu kenapa tertahan.
+   *   · user meninggalkan field (blur) - di situ ia memang sudah selesai mengetik, atau
+   *   · user menekan Catat/Enter (submit) - di situ ia perlu tahu kenapa tertahan.
    * Ketikan berikutnya melepas penanda ini lagi (`handleAmountChange`), jadi begitu
    * user membetulkan angkanya, pesan lama tidak menempel di layar.
    */
@@ -505,12 +505,12 @@ export function TransactionInputEngine({
    * Penanda ini yang menyalakan "mode rapat" di bottom sheet mobile
    * (`lib/data/transaction-form-density.ts`): label pemilih disembunyikan,
    * kategori & dompet duduk sebaris, catatan ditutup, dan baris tombol
-   * menempel di dasar — supaya TIDAK ADA tombol yang kepotong keyboard.
+   * menempel di dasar - supaya TIDAK ADA tombol yang kepotong keyboard.
    * Begitu field ditinggalkan (blur / tombol "Detail"), form penuh kembali.
    */
   const [amountFocused, setAmountFocused] = useState(false)
   /**
-   * MODE RAPAT — satu layar penuh tanpa gulir saat user mengetik nominal.
+   * MODE RAPAT - satu layar penuh tanpa gulir saat user mengetik nominal.
    * Aturannya murni & diuji di `lib/data/transaction-form-density.ts`; di sini
    * kita hanya memakainya. `pinActions` menempelkan baris 📸/Catat/🎤 di dasar
    * area gulir, jadi tombol tidak pernah ikut tergulir keluar layar.
@@ -524,11 +524,11 @@ export function TransactionInputEngine({
   })
   const pinActions = shouldPinTransactionActions(layout)
   const [note, setNote] = useState('')
-  /* tiga field yang HANYA hidup di mode edit — nilainya dari transaksi aslinya */
+  /* tiga field yang HANYA hidup di mode edit - nilainya dari transaksi aslinya */
   const [category, setCategory] = useState('')
   const [wallet, setWallet] = useState('')
   /**
-   * ID dompet dari pilihan user (paket 102) — dikirim ke store bersama `wallet`.
+   * ID dompet dari pilihan user (paket 102) - dikirim ke store bersama `wallet`.
    *
    * `wallet` sendiri tetap disimpan karena ia yang dibaca layar & ditulis ke
    * baris kas, sementara `walletId` yang memastikan dompet KEMBAR bernama sama
@@ -548,12 +548,12 @@ export function TransactionInputEngine({
 
   const amountRef = useRef<HTMLInputElement>(null)
   const fileRef = useRef<HTMLInputElement>(null)
-  /* fokus pemilih kategori — dipakai saat Enter ditekan tanpa kategori dipilih */
+  /* fokus pemilih kategori - dipakai saat Enter ditekan tanpa kategori dipilih */
   const categoryRef = useRef<HTMLSelectElement>(null)
   /** pembatalan permintaan AI yang sedang jalan (scan struk / rapikan ucapan) */
   const aiAbort = useRef<AbortController | null>(null)
   /**
-   * KUNCI SUBMIT (paket 42) — sengaja `ref`, bukan state: dua pemanggilan
+   * KUNCI SUBMIT (paket 42) - sengaja `ref`, bukan state: dua pemanggilan
    * SINKRON dalam satu tick (Enter di keyboard numerik lalu tap tombol, atau
    * double-tap cepat) membaca state yang BELUM di-render ulang, jadi `useState`
    * saja tidak cukup menutup lubang itu.
@@ -561,7 +561,7 @@ export function TransactionInputEngine({
   const submitLock = useRef(false)
   const unlockTimer = useRef<number | null>(null)
   /**
-   * KUNCI IDEMPOTENSI aksi tulis — dibuat sekali per PEMBUKAAN panel dan
+   * KUNCI IDEMPOTENSI aksi tulis - dibuat sekali per PEMBUKAAN panel dan
    * diteruskan ke store lewat draft. Jadi tap kedua (walau lolos kunci) tetap
    * ditolak sebagai pengulangan, bukan jadi catatan kedua.
    */
@@ -577,7 +577,7 @@ export function TransactionInputEngine({
   const offeredTypes = typeOptions.length > 0 ? typeOptions : TYPES
   /**
    * Yang benar-benar DIRENDER: tawaran shell, ditambah tipe baris yang sedang
-   * diedit kalau tipe itu sudah tidak ditawarkan lagi (`RETIRED_TYPES` — paket
+   * diedit kalau tipe itu sudah tidak ditawarkan lagi (`RETIRED_TYPES` - paket
    * 55). Tanpa ini, membuka baris pindah dana di sheet Edit akan menampilkan
    * pemilih tipe tanpa satu pun chip aktif.
    */
@@ -590,7 +590,7 @@ export function TransactionInputEngine({
 
   /* Pintu Pindah Dana ikut SATU BARIS dengan tipe (paket 70): shell yang
      mengirim `onTransferRequest` mendapat pill tambahan. Di MODE EDIT pill ini
-     sengaja tidak tampil — yang diurus di situ justru koreksi baris lama. */
+     sengaja tidak tampil - yang diurus di situ justru koreksi baris lama. */
   const showTransferDoor = !isEdit && Boolean(onTransferRequest)
   const typeColumnCount = visibleTypes.length + (showTransferDoor ? 1 : 0)
 
@@ -612,7 +612,7 @@ export function TransactionInputEngine({
       if (!onDraftChange) return
       const current = draftStateRef.current
       onDraftChange({
-        /* field yang tidak disebut di `patch` dibaca dari isian terakhir —
+        /* field yang tidak disebut di `patch` dibaca dari isian terakhir -
            pemanggil yang cuma mengubah satu field tidak perlu mengirim semua */
         amount: patch.amount ?? parseAmountInput(current.amountText).amount ?? 0,
         note: patch.note ?? current.note,
@@ -629,7 +629,7 @@ export function TransactionInputEngine({
 
        · TIPE      → hanya kalau tipe itu memang ditawarkan shell ini;
        · NOMINAL   → hanya angka yang benar-benar dibaca AI; 0 = field DIBIARKAN
-                     kosong (tidak ada angka karangan — PRD A11);
+                     kosong (tidak ada angka karangan - PRD A11);
        · NAMA & KATEGORI → mengikuti dua saklar di Pengaturan (`lib/ai-prefs.ts`),
                      sama seperti kartu konfirmasi AI Coach;
        · DOMPET    → hanya untuk UCAPAN, mis. "makan 25rb pakai gopay".
@@ -703,7 +703,7 @@ export function TransactionInputEngine({
   /**
    * Transkrip ucapan → draft. Model di server dulu (`POST /api/parse-voice`);
    * kalau provider tak bisa dipakai, parser aturan LOKAL merapikan teks yang
-   * SAMA — persis seperti jalur ucapan di AI Coach.
+   * SAMA - persis seperti jalur ucapan di AI Coach.
    */
   const runVoiceParse = useCallback(
     async (transcript: string) => {
@@ -742,9 +742,9 @@ export function TransactionInputEngine({
 
   /* `type` (objek tipe terpilih) TIDAK LAGI dihitung di sini (paket 54): satu-
      satunya yang pernah dibacanya adalah `type.suggested` (kategori tebakan),
-     dan itu sudah dihapus. Yang dibutuhkan sekarang `typeId` — kategori tetapnya
+     dan itu sudah dihapus. Yang dibutuhkan sekarang `typeId` - kategori tetapnya
      datang dari `TRANSACTION_FIXED_CATEGORY`. */
-  /* NOMINAL: parsing manusiawi (paket 42) — "1,5jt" = 1.500.000, bukan Rp 15.
+  /* NOMINAL: parsing manusiawi (paket 42) - "1,5jt" = 1.500.000, bukan Rp 15.
      Sejak paket 53 yang DIHITUNG dan yang DITAMPILKAN sama-sama dari hasil
      parsing ini: `display`-nya yang dipasang ke field, jadi titik ribuan rapi
      saat mengetik. */
@@ -752,17 +752,17 @@ export function TransactionInputEngine({
   const amount = amountInput.amount ?? 0
   const amountProblem = amountInput.problem
   /**
-   * Masalah nominal baru "bicara" setelah blur/submit (paket 44) — bukan di tiap
+   * Masalah nominal baru "bicara" setelah blur/submit (paket 44) - bukan di tiap
    * ketikan. Ketikan berikutnya menutupnya lagi (`setAmountSettled(false)` di
    * `handleAmountChange`), karena saat itu user sedang membetulkan, bukan butuh
    * diingatkan ulang.
    */
   const showAmountProblem = amountProblem !== null && amountSettled
   /**
-   * CHIP KONFIRMASI ("Rp 1.500.000?") — muncul saat `shorthand` (rb/jt, user harus
+   * CHIP KONFIRMASI ("Rp 1.500.000?") - muncul saat `shorthand` (rb/jt, user harus
    * melihat angka penuhnya) ATAU saat field sudah ditinggalkan dengan angka yang
    * sah. Jadi nominal apa pun yang baru di-blur selalu bisa dicek sekali lagi
-   * sebelum disimpan — termasuk angka biasa yang tidak lewat singkatan.
+   * sebelum disimpan - termasuk angka biasa yang tidak lewat singkatan.
    */
   const showAmountConfirm =
     amountInput.amount !== null &&
@@ -770,7 +770,7 @@ export function TransactionInputEngine({
     (amountInput.shorthand || (amountSettled && amountProblem === null))
   const display = amountInput.display
   /* KATEGORI (paket 54): form TAMBAH tidak menebak. Nilainya = pilihan user,
-     kecuali tipe yang kategorinya memang aturan (Tabungan/Transfer) — lihat
+     kecuali tipe yang kategorinya memang aturan (Tabungan/Transfer) - lihat
      `TRANSACTION_FIXED_CATEGORY`. Aturan "apa yang boleh tersimpan" tinggal di
      `manualCategoryChoice()` (`lib/data/history.ts`) dan diuji murni di sana. */
   const fixedCategory = TRANSACTION_FIXED_CATEGORY[typeId]
@@ -781,7 +781,7 @@ export function TransactionInputEngine({
     currentCategory: initial?.category,
   })
   /**
-   * Petunjuk "pilih kategori dulu" — baru muncul saat form selebihnya sudah
+   * Petunjuk "pilih kategori dulu" - baru muncul saat form selebihnya sudah
    * siap (nominal sudah diketik/ditinggalkan). Sebelum itu user belum selesai
    * dengan langkah pertamanya, jadi tidak ada yang perlu dimarahi (sama seperti
    * kebijakan pesan nominal di paket 44).
@@ -797,12 +797,12 @@ export function TransactionInputEngine({
   const walletIsFixed = !isEdit && Boolean(sourceLabel)
   const decidedWallet = walletIsFixed ? (sourceLabel ?? '') : wallet
   /**
-   * ID dompet yang benar-benar dipakai (paket 102) — pasangan `decidedWallet`.
+   * ID dompet yang benar-benar dipakai (paket 102) - pasangan `decidedWallet`.
    *
    * Tiga sumber, berurutan: (1) ID yang dikirim halaman pemanggil (dompet tetap),
    * (2) pilihan user di pemilih, (3) nama yang sudah ada di ledger (dompet
    * default / data lama). Kalau semuanya kosong, store jatuh ke jalur lama
-   * by-name — persis perilaku sebelum paket ini.
+   * by-name - persis perilaku sebelum paket ini.
    */
   const decidedWalletId = walletIsFixed
     ? (sourceId || walletIdOfName(walletSnapshot, sourceLabel ?? ''))
@@ -811,16 +811,16 @@ export function TransactionInputEngine({
   const showWalletNeeded = walletNeeded && (amountSettled || amount > 0)
 
   /**
-   * SALDO TIDAK CUKUP — alasannya berdiri DI DALAM FORM (paket 86).
+   * SALDO TIDAK CUKUP - alasannya berdiri DI DALAM FORM (paket 86).
    *
    * Pagar "saldo tidak boleh sub-nol" (paket 74) memang MENOLAK uang yang keluar
-   * melebihi saldo dompet — `expense` DAN `saving` (setoran celengan ikut
+   * melebihi saldo dompet - `expense` DAN `saving` (setoran celengan ikut
    * memotong saldo karena ditulis sebagai transfer satu sisi); lihat
    * `useTransactionSubmit` & `postTransaction`.
    * Masalahnya, penolakan itu cuma berbunyi sebagai toast sesaat: dompet BARU
    * dibuat dengan saldo Rp 0 (form Tambah Dompet men-default "Rp 0"), jadi user
    * yang mencatat pengeluaran pertama dari dompet itu melihat panel yang seolah
-   * tidak melakukan apa-apa — catatannya memang tidak pernah lahir, di halaman
+   * tidak melakukan apa-apa - catatannya memang tidak pernah lahir, di halaman
    * mana pun. Sekarang sebabnya terbaca di bawah pemilih dompet begitu
    * nominalnya terisi, SEBELUM user menekan Catat.
    */
@@ -839,13 +839,13 @@ export function TransactionInputEngine({
     !fundsCheck.sufficient
   const showFundsShort = fundsShort && (amountSettled || amount > 0)
   /*
-   * PAKET 81 — daftar pilihan DOMPET mode EDIT dalam bentuk yang dimakan
+   * PAKET 81 - daftar pilihan DOMPET mode EDIT dalam bentuk yang dimakan
    * `WalletPicker` (`{ id, label, balance, hint? }`), sumbernya dompet hidup yang
    * sama dengan mode TAMBAH (`pickerWalletOptions`).
    *
    * Nama dompet data lama yang tidak ada di daftar hidup tetap DITAMBAHKAN:
    * tanpa itu, sekadar membuka sheet edit akan diam-diam memindahkan catatan
-   * user ke dompet lain. Baris itu tidak mengaku punya saldo — yang diketahui
+   * user ke dompet lain. Baris itu tidak mengaku punya saldo - yang diketahui
    * cuma "belum ada di daftarmu" (`walletNotOwned`), bukan "Saldo Rp 0".
    *
    * Kenapa dulu pemilihnya `<select>` nama-nama: kuncinya NAMA, jadi dua dompet
@@ -871,7 +871,7 @@ export function TransactionInputEngine({
       ...pickerWalletOptions,
     ]
   }, [pickerWalletOptions, initial?.wallet, initial?.walletId])
-  /* font menyesuaikan panjang angka — memakai banyak DIGIT (bukan panjang string:
+  /* font menyesuaikan panjang angka - memakai banyak DIGIT (bukan panjang string:
      titik ribuan ikut terhitung di `display`) dan token dari `lib/typography.ts`,
      jadi tidak ada lagi ukuran/bobot karangan di file ini (paket 53). */
   const amountFont = amountInputFont(amountText.replace(/\D/g, '').length)
@@ -879,7 +879,7 @@ export function TransactionInputEngine({
   /**
    * Batalkan pekerjaan AI yang sedang jalan (baca struk / rapikan ucapan).
    * Dipakai saat panel ditutup, saat user menekan X, dan saat panel dibuka lagi
-   * — tanpa satu pun tulisan ke state: hasil yang datang setelahnya diabaikan.
+   * - tanpa satu pun tulisan ke state: hasil yang datang setelahnya diabaikan.
    */
   const cancelAiWork = useCallback(() => {
     aiAbort.current?.abort()
@@ -905,12 +905,12 @@ export function TransactionInputEngine({
   /* Reset form tiap kali panel dibuka: mode tambah = form KOSONG + auto-focus
      nominal (user langsung bisa mengetik tanpa tap tambahan); mode edit = form
      TERISI dari data lamanya dan TANPA auto-focus, karena yang perlu dibetulkan
-     belum tentu nominalnya — memaksa keyboard numerik terbuka di mode edit
+     belum tentu nominalnya - memaksa keyboard numerik terbuka di mode edit
      justru menambah langkah (harus ditutup dulu sebelum mengubah kategori).
 
      KAPAN TIDAK RESET (temuan pemilik produk, 11 Nov 2026): render ulang biasa
      BUKAN pembukaan baru. Dulu effect ini mengosongkan nominal & catatan setiap
-     kali salah satu dependensinya berganti IDENTITAS — dan di halaman Dompet
+     kali salah satu dependensinya berganti IDENTITAS - dan di halaman Dompet
      Bersama itu terjadi di setiap digit: `onDraftChange` memperbarui state
      induk → induk render ulang → `types={['expense','income']}` (array literal)
      dianggap array baru → reset → isian user terhapus sendiri.
@@ -925,7 +925,7 @@ export function TransactionInputEngine({
    *
    * Disimpan di ref, bukan jadi dependensi effect: nilai ini berubah di setiap
    * ketikan (shell menyimpannya), dan kalau ia masuk daftar dependensi, effect
-   * reset akan jalan terus — persis bug yang ditutup paket 103.
+   * reset akan jalan terus - persis bug yang ditutup paket 103.
    */
   const resumeRef = useRef(resumeDraft)
   resumeRef.current = resumeDraft
@@ -935,7 +935,7 @@ export function TransactionInputEngine({
       cancelAiWork()
       /* panel ditutup: mode rapat dimatikan di sini (bukan di badan reset).
          Kalau ia di-reset SETELAH commit pembukaan, ia menimpa status fokus yang
-         baru saja dilaporkan `onFocus`/autoFocus — dan mode rapat tidak pernah
+         baru saja dilaporkan `onFocus`/autoFocus - dan mode rapat tidak pernah
          menyala sama sekali. */
       setAmountFocused(false)
       return
@@ -944,7 +944,7 @@ export function TransactionInputEngine({
     lastOpenKey.current = openKey
     /* tipe awal: tipe data lama (mode edit) atau default shell. Kalau default
        shell tidak ditawarkan di panel ini (mis. kalender yang cuma punya
-       pemasukan & pengeluaran), pakai tipe pertama yang memang ada — panel
+       pemasukan & pengeluaran), pakai tipe pertama yang memang ada - panel
        tidak pernah terbuka dalam keadaan tanpa tipe terpilih (paket 49). */
     const starterType = offeredTypes.some((item) => item.id === defaultType)
       ? defaultType
@@ -1015,7 +1015,7 @@ export function TransactionInputEngine({
    *
    * Yang dipasang ke field adalah `display` hasil parser, bukan teks mentah DOM:
    * "2000000" → "2.000.000", "2.000000" → "2.000.000" (titik lama dibuang lalu
-   * dikelompokkan ulang). Singkatan & input bermasalah tetap apa adanya — lihat
+   * dikelompokkan ulang). Singkatan & input bermasalah tetap apa adanya - lihat
    * kebijakan panjang di `lib/money/amount-input.ts` (termasuk syarat "kursor
    * selalu di ujung" yang membuat ini aman).
    *
@@ -1029,7 +1029,7 @@ export function TransactionInputEngine({
     setAmountSettled(false)
     /* user mulai membetulkan angkanya = peringatan AI yang lama sudah tidak perlu */
     setAiNotice(null)
-    /* laporan ke shell luar (opsional) — dipakai halaman Joint Wallet: total
+    /* laporan ke shell luar (opsional) - dipakai halaman Joint Wallet: total
        yang sedang dibagi DAN draft yang harus dipulihkan saat form dibuka lagi */
     reportDraft({ amount: next.amount ?? 0 })
   }
@@ -1037,7 +1037,7 @@ export function TransactionInputEngine({
   /**
    * Field ditinggalkan = momen MENORMALKAN + momen JUJUR (paket 44 & 53):
    *   · nominal yang sah dirapikan ke BENTUK KANON (`formatAmountDigits`), jadi
-   *     singkatan pun berubah jadi digit bergrup — "2jt" → "2.000.000" — dan
+   *     singkatan pun berubah jadi digit bergrup - "2jt" → "2.000.000" - dan
    *     satu angka hanya punya satu bentuk di layar;
    *   · masalah input (kalau ada) baru dikatakan di sini, bersamaan dengan chip
    *     konfirmasi yang menampilkan angka yang akan disimpan.
@@ -1061,11 +1061,11 @@ export function TransactionInputEngine({
   }
 
   /**
-   * 📸 SCAN STRUK (paket 101) — pilih foto lewat kamera native, lalu model
+   * 📸 SCAN STRUK (paket 101) - pilih foto lewat kamera native, lalu model
    * vision di server yang membacanya (`requestReceiptTransaction`).
    *
    * Sebelum paket ini fungsi ini memakai timer 2,2 detik lalu menulis "Rp 87.500"
-   * dan nama berkas — hasil struk nyata tidak pernah dibaca sama sekali.
+   * dan nama berkas - hasil struk nyata tidak pernah dibaca sama sekali.
    */
   function handlePickPhoto() {
     /* Kunci paket diperiksa SEBELUM apa pun: tombol yang terlihat terkunci
@@ -1132,7 +1132,7 @@ export function TransactionInputEngine({
     })()
   }
 
-  /** 🎤 VOICE — gelombang suara hangat saat mendengar, transkrip NYATA. */
+  /** 🎤 VOICE - gelombang suara hangat saat mendengar, transkrip NYATA. */
   function handleVoiceToggle() {
     if (voiceLocked) {
       openUpgrade(
@@ -1175,14 +1175,14 @@ export function TransactionInputEngine({
    * `await`, tidak ada spinner.
    *
    * PAKET 33: engine BERHENTI di menyerahkan payload. Toast sukses TIDAK lagi
-   * ditembak dari sini — engine tidak tahu apakah catatannya tersimpan, dan dulu
+   * ditembak dari sini - engine tidak tahu apakah catatannya tersimpan, dan dulu
    * itulah sumber klaim "kecatat" yang tidak benar. Shell yang menyimpannya
    * (`useTransactionSubmit` → `recordDraftTransaction`) yang menembak toast,
    * memakai copy dari `lib/data/history.ts`. Kalau ada shell baru: pakai hook
    * yang sama, jangan menembak sukses sendiri.
    */
   function handleSubmit() {
-    /* TIGA lapis penjaga (paket 42 — audit #1):
+    /* TIGA lapis penjaga (paket 42 - audit #1):
          1. kunci SUBMIT sinkron di sini (Enter di keyboard numerik memanggil
             fungsi ini langsung, jadi guard-nya tidak boleh hanya di markup);
          2. `clientTxId` yang sama untuk satu pembukaan panel → store menolak
@@ -1207,7 +1207,7 @@ export function TransactionInputEngine({
     }
 
     if (amount <= 0) {
-      // guard lembut — tetap non-blocking, panel sengaja TIDAK ditutup
+      // guard lembut - tetap non-blocking, panel sengaja TIDAK ditutup
       toast(TRANSACTION_INPUT_COPY.amountNeeded)
       amountRef.current?.focus()
       return
@@ -1215,7 +1215,7 @@ export function TransactionInputEngine({
 
     /* FORM TAMBAH: kategori = PILIHAN USER (paket 54). Tombolnya memang sudah
        nonaktif selama belum ada pilihan, tapi Enter di keyboard numerik memanggil
-       fungsi ini langsung — jadi penjaganya harus hidup di sini juga. Panelnya
+       fungsi ini langsung - jadi penjaganya harus hidup di sini juga. Panelnya
        TIDAK ditutup dan formnya tidak dikosongkan: user tinggal memilih.
        (Mode edit tidak pernah sampai ke sini: kategorinya sudah ada di data.) */
     const chosenCategory = categoryChoice.category
@@ -1239,14 +1239,14 @@ export function TransactionInputEngine({
        Enter di keyboard) tetap menampilkan satu bentuk angka saja. */
     setAmountText(formatAmountDigits(amount))
 
-    /* kunci dipasang SEBELUM `onSubmitted` — di sinilah double-tap dulu lolos */
+    /* kunci dipasang SEBELUM `onSubmitted` - di sinilah double-tap dulu lolos */
     submitLock.current = true
     setSubmitting(true)
     unlockTimer.current = window.setTimeout(releaseSubmitLock, SUBMIT_LOCK_MS)
 
     /* MODE EDIT: engine berhenti di menyampaikan hasil. Toast "Sip, udah dicatet!"
        justru salah di sini (catatannya lama, bukan baru) dan pujian yang tidak
-       nyambung bikin app terasa tidak mendengarkan — jadi yang tampil adalah
+       nyambung bikin app terasa tidak mendengarkan - jadi yang tampil adalah
        toast "diperbarui" dari halaman pemanggil. Haptiknya tetap sama. */
     if (initial) {
       onSubmitted({
@@ -1265,7 +1265,7 @@ export function TransactionInputEngine({
     }
 
     /* Kategori yang dikirim = pilihan user (form TAMBAH) atau kategori tetap
-       tipe (Tabungan/Transfer) — tidak pernah tebakan lagi (paket 54). Nilainya
+       tipe (Tabungan/Transfer) - tidak pernah tebakan lagi (paket 54). Nilainya
        dijamin salah satu kategori kanon oleh `manualCategoryChoice()`, jadi
        barisnya pasti terjaring filter kategori di Riwayat.
        `clientTxId` = kunci idempotensi aksi tulis ini (paket 42). */
@@ -1276,16 +1276,16 @@ export function TransactionInputEngine({
       category: chosenCategory,
       /* dompet PILIHAN USER (paket 69): dikirim eksplisit supaya dompet yang
          terlihat di form = dompet yang saldonya bergerak. `walletId` (paket 102)
-         menutup kasus nama kembar — dua dompet "BCA" bukan satu tujuan. */
+         menutup kasus nama kembar - dua dompet "BCA" bukan satu tujuan. */
       wallet: decidedWallet,
       walletId: decidedWalletId || undefined,
       clientTxId: clientTxId.current,
     })
-    haptic([30, 50, 30]) // getar fisik sukses — bonus, bukan syarat (lihat `haptic`)
+    haptic([30, 50, 30]) // getar fisik sukses - bonus, bukan syarat (lihat `haptic`)
 
     /* Catatan: form TIDAK dikosongkan di sini. Reset dilakukan di effect saat
        panel dibuka lagi, supaya animasi tutup tetap menampilkan nominal yang
-       barusan dicatat — kalau dibersihkan sekarang, angkanya berkedip.
+       barusan dicatat - kalau dibersihkan sekarang, angkanya berkedip.
 
        Toast & penutupan panel dipegang shell (lihat doc di atas fungsi ini). */
   }
@@ -1295,11 +1295,11 @@ export function TransactionInputEngine({
       className="flex flex-col"
       /* PENANDA KEPADATAN (dibaca QA otomatis `scripts/qa/tx-sheet-fit.mjs`):
          membuktikan dari DOM apakah engine benar-benar memakai mode rapat dan
-         apakah field nominal memang sedang fokus — tanpa menebak dari ukuran. */
+         apakah field nominal memang sedang fokus - tanpa menebak dari ukuran. */
       data-tx-density={compact ? 'compact' : 'full'}
       data-tx-amount-focused={amountFocused ? 'true' : 'false'}
     >
-      {/* sumber dana terpilih (opsional) — halaman Joint Wallet memakai ini untuk
+      {/* sumber dana terpilih (opsional) - halaman Joint Wallet memakai ini untuk
           menegaskan dompet bersama sudah otomatis jadi sumber transaksi */}
       {sourceLabel && (
         <div className="mb-3 flex items-center justify-center gap-2 rounded-2xl bg-hud-sage/15 px-3.5 py-2.5 text-[13px] font-medium text-forest ring-1 ring-hud-sage/30">
@@ -1308,10 +1308,10 @@ export function TransactionInputEngine({
         </div>
       )}
 
-      {/* ── 1. TYPE SELECTOR — satu baris horizontal ────────────────────────
+      {/* ── 1. TYPE SELECTOR - satu baris horizontal ────────────────────────
           Pengeluaran DEFAULT (accent terracotta). Tap langsung, tanpa menu
           "mau input bagaimana". Jumlah pilnya mengikuti tipe yang ditawarkan
-          shell (default 3; kalender cuma 2 — paket 49). */}
+          shell (default 3; kalender cuma 2 - paket 49). */}
       <div
         className={cn(
           'grid',
@@ -1364,7 +1364,7 @@ export function TransactionInputEngine({
         {/* ── PINTU PINDAH DANA (paket 70) ───────────────────────────────────
             Pill ini BUKAN tipe transaksi: ia tidak mengubah form, ia memindahkan
             user ke alur yang memang punya DUA ujung (dompet asal → dompet tujuan).
-            Jadi tidak ada satu pun jalur tulis transfer yang lahir di sini — dan
+            Jadi tidak ada satu pun jalur tulis transfer yang lahir di sini - dan
             karena alur itu menulis lewat `postTransfer()`, saldo dua dompet +
             Riwayat + kartu Home bergerak bersamaan. */}
         {showTransferDoor && (
@@ -1393,7 +1393,7 @@ export function TransactionInputEngine({
         )}
       </div>
 
-      {/* ── 2. STAGE — manual ⇄ OCR loading ⇄ voice listening ─────────── */}
+      {/* ── 2. STAGE - manual ⇄ OCR loading ⇄ voice listening ─────────── */}
       <div
         data-tx-stage="true"
         className={cn(
@@ -1428,7 +1428,7 @@ export function TransactionInputEngine({
               transition={{ duration: 0.16, ease: [0.32, 0.72, 0, 1] }}
               className="flex flex-col items-center"
             >
-              {/* nominal RAKSASA — prefix "Rp" + spacer kembar supaya angkanya
+              {/* nominal RAKSASA - prefix "Rp" + spacer kembar supaya angkanya
                   benar-benar center panel, bukan center area sisa.
                   Tinggi baris DIPAKU (`min-h`) dan isinya di-center: ukuran font
                   mengecil saat angka makin panjang (paket 53), jadi tanpa paku ini
@@ -1436,7 +1436,7 @@ export function TransactionInputEngine({
               <div
                 className={cn(
                   /* CANGKANG FIELD (keluhan "placeholder terbaca seperti teks
-                     biasa"): field ini dulu benar-benar telanjang — hanya angka
+                     biasa"): field ini dulu benar-benar telanjang - hanya angka
                      melayang tanpa batas, jadi tidak terlihat sebagai tempat
                      mengisi. Garis putus-putus adalah idiom "isi di sini" yang
                      sudah dipakai `sync-balance-modal`, dan berubah jadi mint
@@ -1461,7 +1461,7 @@ export function TransactionInputEngine({
                   ref={amountRef}
                   /* autoFocus={active}: di bottom sheet engine di-mount saat
                      dibuka (fokus seketika), sedangkan modal web di-mount sejak
-                     awal dengan active=false — supaya field tersembunyi ini
+                     awal dengan active=false - supaya field tersembunyi ini
                      tidak mencuri fokus saat halaman baru dimuat. Di mode edit
                      fokus sengaja TIDAK diambil: yang perlu dibetulkan belum
                      tentu nominalnya, dan keyboard yang muncul sendiri justru
@@ -1483,7 +1483,7 @@ export function TransactionInputEngine({
                   className={cn(
                     /* TIPOGRAFI NOMINAL (paket 53): kelas datang dari token
                        `lib/typography.ts` (`AMOUNT_INPUT*` lewat `amountInputFont`)
-                       — bukan `font-black tracking-tighter` seperti dulu, karena
+                       - bukan `font-black tracking-tighter` seperti dulu, karena
                        input yang sedang diketik harus terasa ringan sementara
                        identitas angka app ini semibold. */
                     'min-w-0 flex-1 bg-transparent text-center text-forest outline-none',
@@ -1570,7 +1570,7 @@ export function TransactionInputEngine({
                     'w-full text-left',
                     /* MODE RAPAT: kategori & sumber dompet duduk SEBARIS, jadi
                        keduanya tetap terlihat tanpa menggulir. Di form penuh,
-                       pembungkus ini cuma blok biasa — dua anaknya tetap
+                       pembungkus ini cuma blok biasa - dua anaknya tetap
                        bertumpuk persis seperti sebelum mode rapat ada, sehingga
                        pemilih yang sedang terbuka tidak pernah ter-unmount saat
                        mode berganti (turunnya keyboard). */
@@ -1620,7 +1620,7 @@ export function TransactionInputEngine({
                             compact={compact}
                           />
                         </EditField>
-                        {/* Petunjuk "Kategorinya belum dipilih." — dulu teksnya
+                        {/* Petunjuk "Kategorinya belum dipilih." - dulu teksnya
                             ada di `TRANSACTION_INPUT_COPY` tapi TIDAK PERNAH
                             dirender, padahal tombol Catat menunjuk ke id ini lewat
                             `aria-describedby`. Sekarang benar-benar tampil tepat
@@ -1718,7 +1718,7 @@ export function TransactionInputEngine({
 
                   {/* PINTU KE FORM PENUH (khusus mode rapat): menutup keyboard
                       dengan meng-blur nominal, sehingga label, kolom catatan, dan
-                      pemilih lebar muncul lagi — tanpa user harus menebak "sentuh
+                      pemilih lebar muncul lagi - tanpa user harus menebak "sentuh
                       area kosong untuk menutup keyboard". */}
                   {compact && (
                     <button
@@ -1734,7 +1734,7 @@ export function TransactionInputEngine({
                 </div>
               )}
 
-              {/* catatan opsional — satu baris, tidak wajib diisi.
+              {/* catatan opsional - satu baris, tidak wajib diisi.
                   MODE RAPAT menutupnya sementara: kolom ini opsional, sedangkan
                   ruang di atas keyboard tidak cukup untuk menampung semuanya
                   sekaligus. Nilainya tetap hidup di state engine, dan user bisa
@@ -1764,13 +1764,13 @@ export function TransactionInputEngine({
                   kategori dipilih user (blok di atas), dompet & tanggal dari
                   konteks. Di mode edit ketiganya sudah punya nilai dan justru
                   bagian yang paling sering salah (kasus paling umum: Minca salah
-                  nebak kategori) — karena itu bisa dikoreksi di sini.
+                  nebak kategori) - karena itu bisa dikoreksi di sini.
 
-                  PAKET 81 — kategori & dompet bukan lagi `<select>` bawaan. Di HP
+                  PAKET 81 - kategori & dompet bukan lagi `<select>` bawaan. Di HP
                   roda pilihan sistem operasi tidak bisa menampilkan emoji
                   kategori, pencarian, atau saldo dompet; dan kuncinya NAMA,
                   sehingga dua dompet bernama sama melahirkan galat React. Sekarang
-                  keduanya memakai pemilih kustom yang SAMA dengan form TAMBAH —
+                  keduanya memakai pemilih kustom yang SAMA dengan form TAMBAH -
                   satu bahasa di seluruh app. Nilai lama yang tidak ada di katalog
                   tetap aman: pemilih kategori menampilkan namanya apa adanya, dan
                   pemilih dompet menambahkan dompet itu sebagai baris ber-keterangan
@@ -1851,7 +1851,7 @@ export function TransactionInputEngine({
                 <span className="absolute inset-0 animate-ping rounded-full bg-hud-amber/30" />
               </span>
 
-              {/* gelombang suara — tiap bar delay-nya digeser inline */}
+              {/* gelombang suara - tiap bar delay-nya digeser inline */}
               <div
                 className="mt-4 flex h-9 items-center justify-center gap-1.5"
                 aria-hidden
@@ -1867,7 +1867,7 @@ export function TransactionInputEngine({
 
               <p className="mt-4 text-sm font-medium text-forest">{AI_CAPTURE_COPY.listeningTitle}</p>
               {/* Transkrip interim ditampilkan SEBELUM diproses (PRD 516). Kalau
-                  belum ada suara, yang tampil contoh ucapan — bukan kalimat palsu
+                  belum ada suara, yang tampil contoh ucapan - bukan kalimat palsu
                   seolah AI sudah mendengar sesuatu. */}
               <p className="mt-1 text-xs text-forest-muted" aria-live="polite">
                 {voice.transcript.trim() || AI_CAPTURE_COPY.voiceExample}
@@ -1878,7 +1878,7 @@ export function TransactionInputEngine({
             </motion.div>
           )}
 
-          {/* Parafrase ucapan sedang dirapikan model — fase yang sama dengan
+          {/* Parafrase ucapan sedang dirapikan model - fase yang sama dengan
               kartu AI Coach, supaya user tahu bedanya "mendengar" dan "mengolah". */}
           {mode === 'parsing' && (
             <motion.div
@@ -1900,26 +1900,26 @@ export function TransactionInputEngine({
           )}
         </AnimatePresence>
       </div>
-      {/* ── 3. AKSI — 📸 & 🎤 mengapit CTA "Catat" ─────────────────────
+      {/* ── 3. AKSI - 📸 & 🎤 mengapit CTA "Catat" ─────────────────────
           layout dialog (web): tombol sekunder jadi pil berlabel karena
           ruangnya lega; layout sheet (mobile): tetap ikon bulat 56px.
 
           Catatan urutan (Stage 2): baris aksinya sengaja berada SETELAH field
-          tambahan di bawah ini — opsi pembagian dulu, baru tombol simpan.
+          tambahan di bawah ini - opsi pembagian dulu, baru tombol simpan.
 
           BARIS AKSI MENEMPEL (paket keyboard, 4 Des 2026). Di layout sheet
-          seluruh baris ini — termasuk penjelasan kenapa Catat mati — dibungkus
+          seluruh baris ini - termasuk penjelasan kenapa Catat mati - dibungkus
           satu wadah `position: sticky; bottom: 0`: ia selalu berada di dasar
           area gulir, jadi TIDAK PERNAH ikut tergulir keluar layar dan tidak
           pernah "kepotong setengah" seperti di screenshot pemilik produk.
           Latarnya `bg-cream` supaya field yang lewat di belakangnya tidak
           tembus pandang; `-mx-5 px-5` melebarkan pita ke tepi sheet (badan
-          sheet memakai `px-5` — kontrak yang sama dengan kedua shell-nya).
+          sheet memakai `px-5` - kontrak yang sama dengan kedua shell-nya).
           Di dialog web tidak ada sticky: panelnya sudah punya tinggi sendiri. */}
       {/* ── 3a. FIELD TAMBAHAN KONTEKS (opsional) ──────────────────────
           Halaman Joint Wallet memakai slot ini untuk pemilih split, pemilih
           "Siapa yang nalangin?", & toggle privasi. Stage 2: posisinya DI ATAS
-          tombol Catat supaya opsi pembagian terlihat SEBELUM user menyimpan —
+          tombol Catat supaya opsi pembagian terlihat SEBELUM user menyimpan -
           dulu user bisa mencatat tanpa pernah melihat opsinya sama sekali. */}
       {extraFields && (
         <div className="mt-4">{extraFields}</div>
@@ -2093,7 +2093,7 @@ export function TransactionInputEngine({
         </button>
       </div>
 
-      {/* penjelasan kenapa tombol Catat mati — hanya saat paket belum aktif */}
+      {/* penjelasan kenapa tombol Catat mati - hanya saat paket belum aktif */}
       {planLocked && (
         <SubscriptionLockNote className={isDialog ? 'mt-3' : 'mt-2.5'} />
       )}
@@ -2129,7 +2129,7 @@ export function TransactionInputEngine({
 
       {/* penjelasan kenapa scan struk & input suara mati (paket 42): kuota AI
           habis. Dua tombol itu memang dimatikan, tapi yang TIDAK ikut mati
-          disebutkan juga — user butuh tahu ia masih bisa mencatat. */}
+          disebutkan juga - user butuh tahu ia masih bisa mencatat. */}
       {quotaExhausted && !captureLocked && (
         <p
           id="tx-ai-off"
@@ -2156,7 +2156,7 @@ export function TransactionInputEngine({
 
 /**
  * NILAI TETAP versi RAPAT (mode rapat): kategori aturan (Tabungan) dan dompet
- * yang sudah ditetapkan shell ditampilkan sebagai chip kecil — bukan kartu
+ * yang sudah ditetapkan shell ditampilkan sebagai chip kecil - bukan kartu
  * penjelasan setinggi ±70px yang di layar sempit justru mendorong tombol keluar.
  * Kartu panjangnya tetap dipakai di form penuh; yang diringkas di sini hanya
  * bentuknya, nilainya sama. Labelnya tetap dibaca screen reader (sr-only) supaya

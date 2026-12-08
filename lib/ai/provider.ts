@@ -1,11 +1,11 @@
-/* ── PROVIDER AI (DeepSeek) — SERVER-ONLY ────────────────────────────────────
+/* ── PROVIDER AI (DeepSeek) - SERVER-ONLY ────────────────────────────────────
    Satu-satunya tempat app berbicara dengan model AI. Route di baliknya
    (`/api/ai/text`, `/api/ai/ocr`, `/api/ai/categorize`) memakai wrapper ini
    supaya timeout, retry, dan normalisasi error hanya ditulis SEKALI.
 
    Kenapa `fetch` REST, bukan SDK: DeepSeek menyediakan endpoint yang KOMPATIBEL
    OPENAI (`POST /chat/completions`), dan kebutuhan kita cuma tiga bentuk
-   panggilan (teks, gambar, JSON). REST cukup — jadi tidak ada dependency baru
+   panggilan (teks, gambar, JSON). REST cukup - jadi tidak ada dependency baru
    yang harus dirawat. Pola ini sama dengan implementasi Gemini sebelumnya;
    providernya saja yang berganti (permintaan pemilik produk).
 
@@ -14,12 +14,12 @@
        `input_modalities: ["text","image"]` ⇒ SATU model bisa teks + vision;
        `deepseek-v4-pro` teks saja;
      · balasan berbentuk `choices[0].message.content` (ada juga `reasoning_content`
-       — jejak berpikir model yang kita ABAIKAN, bukan jawaban);
+       - jejak berpikir model yang kita ABAIKAN, bukan jawaban);
      · `response_format: { type: "json_object" }` dan `reasoning_effort` diterima.
 
    Kunci `DEEPSEEK_API_KEY` adalah rahasia server: ia TIDAK PERNAH dibaca di kode
    klien dan tidak pernah muncul di variabel `NEXT_PUBLIC_*`. Semua panggilan
-   keluar dari route handler (server), jadi browser tidak melihat kunci — dan
+   keluar dari route handler (server), jadi browser tidak melihat kunci - dan
    tidak ada data user yang dikirim ke selain provider ini (PRD 2111). */
 
 /**
@@ -87,7 +87,7 @@ interface OpenAiMessage {
 /**
  * Seberapa keras model "berpikir" sebelum menulis jawaban.
  *
- * PAKET 101 — ini bukan setelan kosmetik: `deepseek-flash` berpikir dulu, dan
+ * PAKET 101 - ini bukan setelan kosmetik: `deepseek-flash` berpikir dulu, dan
  * token berpikir IKUT dihitung ke `max_tokens`. Uji nyata pada repo ini
  * (struk TOKO ABANG, `max_tokens: 700`, `reasoning_effort: 'low'`):
  *
@@ -124,7 +124,7 @@ function extractText(payload: unknown): string {
 }
 
 /**
- * Kenapa jawabannya kosong — untuk LOG SERVER, bukan untuk user (paket 101).
+ * Kenapa jawabannya kosong - untuk LOG SERVER, bukan untuk user (paket 101).
  *
  * Kegagalan "Model AI belum mengirim jawaban" yang dikeluhkan pemilik produk
  * ternyata bukan gangguan jaringan: `deepseek-flash` menghabiskan seluruh
@@ -177,7 +177,7 @@ function normalizeHttpError(status: number, payload: unknown): AiError {
      1. Pesan penyedia itu sidik jari. Kalimat seperti "Insufficient Balance" atau
         "Rate limit reached" khas endpoint bergaya OpenAI, jadi ia bisa dipakai
         orang luar untuk menebak siapa penyedia di balik app.
-     2. Isinya istilah internal berbahasa Inggris — tidak berguna bagi user.
+     2. Isinya istilah internal berbahasa Inggris - tidak berguna bagi user.
    Karena itu balasan ke klien memakai pesan KANON di bawah (Bahasa Indonesia,
    tanpa nama penyedia), sementara kenyataan aslinya tetap dicatat di log SERVER
    lewat `logAiFailure()`. Operator tetap bisa mendiagnosis; user tetap dapat
@@ -200,7 +200,7 @@ export function aiUserMessage(kind: AiErrorKind): string {
 }
 
 /**
- * Catat kegagalan penyedia di log server — SATU-SATUNYA tempat pesan aslinya
+ * Catat kegagalan penyedia di log server - SATU-SATUNYA tempat pesan aslinya
  * boleh muncul. Tanpa ini, penutupan kebocoran di atas berubah jadi kehilangan
  * informasi: operator tidak akan pernah tahu penyebab aslinya.
  */
@@ -306,13 +306,13 @@ export async function generateText(input: {
     model: textModel(),
     maxOutputTokens: input.maxOutputTokens ?? 800,
     temperature: input.temperature ?? 0.7,
-    /* coach tetap boleh berpikir — jawabannya kalimat panjang, jadi jatah token
+    /* coach tetap boleh berpikir - jawabannya kalimat panjang, jadi jatah token
        berpikir tidak memakan tempat jawaban (paket 101 menaikkan jatahnya) */
     reasoningEffort: 'low',
   })
 }
 
-/** balasan dari GAMBAR (vision) — dipakai OCR struk */
+/** balasan dari GAMBAR (vision) - dipakai OCR struk */
 export async function generateFromImage(input: {
   system: string
   prompt: string
@@ -345,7 +345,7 @@ export async function generateJSON<T>(input: {
   temperature?: number
   /**
    * Default 'none' (tugas deterministik: ekstraksi & saran kategori). Pemanggil
-   * yang butuh penalaran — mis. coach yang menjawab lewat envelope JSON — boleh
+   * yang butuh penalaran - mis. coach yang menjawab lewat envelope JSON - boleh
    * meminta 'low' DAN memberi jatah token yang cukup (paket 101).
    */
   reasoningEffort?: ReasoningEffort

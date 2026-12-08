@@ -4,7 +4,7 @@
    `catet-ind-budgets`, `catet-ai-prefs`, `catet-onboarding`, …). Akibatnya akun B
    yang masuk setelah akun A langsung mewarisi pemasukan, cicilan, limit budget,
    kategori kustom, target bulanan, preferensi AI/notifikasi, dan penanda
-   onboarding milik A — lalu `SettingsSync` MENGIRIM warisan itu ke server B
+   onboarding milik A - lalu `SettingsSync` MENGIRIM warisan itu ke server B
    (last-write-wins), sehingga data akun A mencemari akun B secara permanen.
 
    Solusi: "parkir & pulihkan" pada SATU titik pergantian akun.
@@ -12,15 +12,15 @@
      · Saat akun aktif berganti A → B, seluruh kunci berawalan `catet` (kecuali
        penanda akun aktif) dipindahkan ke `catet-…#A`, lalu versi milik B
        (`catet-…#B`) dipulihkan ke kunci aslinya. Modul-modul lama yang membaca
-       kunci global TIDAK perlu diubah satu per satu — dan tidak ada satu pun
+       kunci global TIDAK perlu diubah satu per satu - dan tidak ada satu pun
        nilai A yang terbaca oleh B.
      · Pemilik yang TIDAK DIKETAHUI (penanda kosong tapi kunci `catet*` sudah
-       ada — mis. upgrade dari versi lama) TIDAK PERNAH diadopsi. Nilainya
+       ada - mis. upgrade dari versi lama) TIDAK PERNAH diadopsi. Nilainya
        diparkir ke bucket `#orphan`, bukan diserahkan ke akun berikutnya yang
        kebetulan login. Data yang terlanjur tidak bertuan lebih baik tidak
        dipakai daripada tercampur.
      · `sessionStorage` (penanda SESI: onboarding selesai/dilewati, toast
-       sambutan) selalu DIKOSONGKAN saat akun berganti — penanda itu bercerita
+       sambutan) selalu DIKOSONGKAN saat akun berganti - penanda itu bercerita
        tentang alur akun sebelumnya di tab ini, bukan tentang akun baru.
      · Ingatan modul (cache & store yang hidup di memory) dikosongkan dengan
        RELOAD PENUH setelah parkir/pulih. Itulah sebabnya `needsReload` benar
@@ -28,7 +28,7 @@
        satu frame angka akun lain muncul di layar.
 
    Batas jujur: satu browser = satu akun aktif pada satu waktu (localStorage
-   memang dibagi semua tab). Dua tab dengan dua akun berbeda tidak didukung —
+   memang dibagi semua tab). Dua tab dengan dua akun berbeda tidak didukung -
    ditulis di sini supaya tidak ada yang mengira sebaliknya.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -43,7 +43,7 @@ export const ACTIVE_ACCOUNT_KEY = 'catet-active-account'
  * dengan `headers()` dan meneruskannya ke `<AccountScope>`.
  *
  * KENAPA: sebelumnya `AccountScope` menahan SELURUH app sampai `/api/session`
- * (satu request jaringan dari browser) selesai — di HP itu terasa sebagai
+ * (satu request jaringan dari browser) selesai - di HP itu terasa sebagai
  * "loading selesai tapi layar masih kosong". Dengan header ini, cakupan akun
  * sudah pasti sejak render pertama, jadi tidak ada round-trip tambahan sebelum
  * dashboard boleh tampil. Tidak ada otorisasi baru di sini: middleware tetap
@@ -54,7 +54,7 @@ export const ACTIVE_ACCOUNT_HEADER = 'x-catet-user-id'
 
 /**
  * Awalan SEMUA kunci milik app ini. Sama dengan `APP_STORAGE_PREFIX` di
- * `lib/account.ts` (dijaga `lib/account-scope.test.ts`) — didefinisikan ulang di
+ * `lib/account.ts` (dijaga `lib/account-scope.test.ts`) - didefinisikan ulang di
  * sini supaya modul ini tetap ringan (tanpa menarik store uang & Supabase).
  */
 export const SCOPE_STORAGE_PREFIX = 'catet'
@@ -68,7 +68,7 @@ export const ORPHAN_OWNER = 'orphan'
 /**
  * Pembersih CACHE di memori (bukan penyimpanan). Modul yang menyimpan nilai
  * akun di variabel modul mendaftarkan dirinya di sini, sehingga cakupan akun
- * yang berganti langsung membuang nilai lama — bahkan sebelum reload yang
+ * yang berganti langsung membuang nilai lama - bahkan sebelum reload yang
  * dijadwalkan. Tidak ada satu pun pembersih yang boleh menyentuh localStorage:
  * parkir/pulih penyimpanan adalah tugas `planAccountSwitch`.
  */
@@ -167,7 +167,7 @@ export function globalAccountKeys(storage: AccountStorage): string[] {
 
 /**
  * PARKIR seluruh kunci global ke bawah satu pemilik (`kunci#owner`).
- * Tidak pernah memulihkan apa pun — pemulihan hanya terjadi saat akun masuk.
+ * Tidak pernah memulihkan apa pun - pemulihan hanya terjadi saat akun masuk.
  */
 export function parkGlobalKeys(storage: AccountStorage, owner: string): string[] {
   const parked: string[] = []
@@ -187,7 +187,7 @@ export function parkGlobalKeys(storage: AccountStorage, owner: string): string[]
  * `from` & `to` ditulis eksplisit supaya bisa diuji tanpa browser).
  *
  * Urutannya penting dan sengaja:
- *   1. PARKIR dulu — nilai global yang ada sekarang milik `from` (atau tanpa
+ *   1. PARKIR dulu - nilai global yang ada sekarang milik `from` (atau tanpa
  *      pemilik). Tidak ada satu pun yang dibiarkan menempel untuk `to`;
  *   2. PULIHKAN versi `to` kalau pernah diparkir sebelumnya;
  *   3. `to` menjadi pemilik penanda akun aktif (ditulis oleh `activateAccount`).
@@ -261,7 +261,7 @@ function writeActiveAccount(storage: AccountStorage | null, userId: string | nul
     if (userId) storage.setItem(ACTIVE_ACCOUNT_KEY, userId)
     else storage.removeItem(ACTIVE_ACCOUNT_KEY)
   } catch {
-    /* storage penuh / diblokir — penanda hilang berarti akun berikutnya
+    /* storage penuh / diblokir - penanda hilang berarti akun berikutnya
        diperlakukan "tanpa pemilik" (data lama diparkir, tidak diadopsi) */
   }
 }
@@ -287,7 +287,7 @@ export function clearSessionScope(storage: AccountStorage | null = session()): s
  * `needsReload: true` = penyimpanan berpindah tangan SEMENTARA app di dokumen
  * ini sudah pernah memakai data akun sebelumnya; pemanggil WAJIB memuat ulang
  * halaman sebelum merender app. Pada dokumen yang baru dimuat (mis. tepat
- * setelah login — semua modul masih lahir baru), parkir/pulih aman dilakukan
+ * setelah login - semua modul masih lahir baru), parkir/pulih aman dilakukan
  * tanpa reload tambahan.
  */
 export function activateAccount(
@@ -317,7 +317,7 @@ export function activateAccount(
   /* cache modul dibuang SEKARANG: nilai akun lama tidak boleh hidup di memori
      walau halaman belum sempat dimuat ulang */
   resetAccountCaches()
-  /* penanda sesi tab ini bercerita tentang akun LAMA — jangan diwariskan */
+  /* penanda sesi tab ini bercerita tentang akun LAMA - jangan diwariskan */
   clearSessionScope()
   scopeActivatedInDocument = true
   return {

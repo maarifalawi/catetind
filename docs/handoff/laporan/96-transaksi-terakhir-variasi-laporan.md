@@ -1,16 +1,16 @@
-# Laporan Paket 96 — Kartu "Transaksi Terakhir" Berisi Variasi (bukan cuma Pengeluaran)
+# Laporan Paket 96 - Kartu "Transaksi Terakhir" Berisi Variasi (bukan cuma Pengeluaran)
 
 > **Tanggal:** 15 Okt 2026
 > **Kanon kerja:** `docs/handoff/CONTEXT-WAJIB.md` (§2 struktur, §7 no dead affordance, §9 DoD)
 > **Permintaan pemilik produk:** “transaksi terakhir coba bikin variasi jangan
-> semuanya pengeluaran. di bagian yang ini aja: `/app` — pure untuk demo aja itu.”
+> semuanya pengeluaran. di bagian yang ini aja: `/app` - pure untuk demo aja itu.”
 
-## Akar masalah — jendela 7 hari berisi PENGELUARAN saja
+## Akar masalah - jendela 7 hari berisi PENGELUARAN saja
 
 Kartu "Transaksi Terakhir" di `/app` membaca baris ledger NYATA
 (`recordedTransactions()` → `homeMoneyRowFrom()`), menyaring 7 hari kalender
 terakhir, lalu memotongnya ke 5 baris (`HOME_RECENT_MAX_ROWS`). Seluruh isi seed
-demo — kecuali satu baris gaji bertanggal **tanggal 1** — adalah pengeluaran yang
+demo - kecuali satu baris gaji bertanggal **tanggal 1** - adalah pengeluaran yang
 disebar dari tanggal 1 sampai HARI INI. Akibatnya, di hari biasa (mis. hari ke-15)
 lima baris yang terlihat semuanya dari hari yang sama dan semuanya `-Rp`:
 
@@ -23,7 +23,7 @@ lima baris yang terlihat semuanya dari hari yang sama dan semuanya `-Rp`:
 | 5 | 07:20 · expense · Gojek ke Stasiun (hujan deras) |
 
 Kartu yang seharusnya meringkas "bagaimana uangku bergerak" jadi terbaca seperti
-riwayat belanja sehari — padahal uang masuk & pindah dana sama normalnya.
+riwayat belanja sehari - padahal uang masuk & pindah dana sama normalnya.
 
 ## Yang diperbaiki (3 berkas)
 
@@ -48,25 +48,25 @@ riwayat belanja sehari — padahal uang masuk & pindah dana sama normalnya.
 1. **Angka cerita TIDAK bergeser.** Tunjangan bukan uang baru: ia bagian dari
    `DEMO_INCOME` (gaji pokok diturunkan sebesar itu), dan pindah dana netral untuk
    total uang. Karena itu Σ pemasukan 7.300.000, Σ pengeluaran 5.180.000, dan
-   total dompet 2.120.000 tetap sama — seluruh test persona & `monthlyIncome`
+   total dompet 2.120.000 tetap sama - seluruh test persona & `monthlyIncome`
    tidak perlu diubah.
 2. **Ditulis PALING AKHIR, jam paling malam.** Baris ledger disisipkan di DEPAN
-   (`appendRow`), jadi yang terakhir ditulis = yang teratas di kartu — dan
+   (`appendRow`), jadi yang terakhir ditulis = yang teratas di kartu - dan
    ketentuan "input sudah urut terbaru dulu" di `capHomeRecentRows()` tetap
    jujur. Jam 22:15/22:30 dipilih karena itu LEBIH LAMBAT dari jam seed termalam
    yang mungkin jatuh di hari ini (`Gojek ke stasiun (malam)` 22:10, self-reward
-   Shopee 21:30) — termasuk saat seed dijalankan tanggal 1, ketika semua jangkar
+   Shopee 21:30) - termasuk saat seed dijalankan tanggal 1, ketika semua jangkar
    tanggal terjepit ke hari ini.
 3. **Bukan gesture/data baru di UI.** Tidak ada satu komponen pun disentuh:
    kartu Home sudah bisa menggambar `income`/`transfer` (`MONEY_ROW_VISUAL` +
    `amountSign`), jadi yang kurang memang hanya datanya.
 4. **Halaman Riwayat ikut kaya secara gratis.** Karena barisnya baris ledger
    sungguhan (bukan hiasan khusus kartu Home), ia juga muncul di `/history`,
-   `/wallet/[id]`, dan grafik/ringkasan periode — tanpa perubahan khusus.
+   `/wallet/[id]`, dan grafik/ringkasan periode - tanpa perubahan khusus.
 5. **Cakupan SENGAJA hanya demo.** Replika layar di landing
    (`HERO_DEVICE_TXN_ROWS`) tidak diubah: komponennya menggambar semua baris
    sebagai pengeluaran (tile plum + panah `ArrowUpRight`), jadi menambahkan baris
-   masuk/pindah dana di sana berarti mengubah komponen landing — di luar
+   masuk/pindah dana di sana berarti mengubah komponen landing - di luar
    permintaan "di bagian ini aja".
 
 ## Validasi (output apa adanya)

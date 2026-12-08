@@ -13,7 +13,7 @@ import { applyRemotePrefs, notifyPrefsChanged, withUpdatedAt, writePrefsRaw } fr
    user yang mematikan "Reminder Harian" di HP tetap menerimanya di laptop.
 
    Sekarang nilai yang sama disimpan di `user_settings.notif_prefs` (kolom jsonb
-   sendiri, bukan di dalam `privacy` — supaya tidak bertabrakan dengan penulis
+   sendiri, bukan di dalam `privacy` - supaya tidak bertabrakan dengan penulis
    `privacy` lain) beserta `updatedAt`, dan diadopsi perangkat lain lewat
    `settings-sync` (boot + realtime).
 
@@ -23,7 +23,7 @@ import { applyRemotePrefs, notifyPrefsChanged, withUpdatedAt, writePrefsRaw } fr
    benar-benar mematikan pesan yang dikirim cron, bukan hanya tampilan.
 
    Yang TETAP per perangkat: izin notifikasi browser & langganan push. Itu
-   keputusan OS/browser, bukan preferensi akun — `push_subscriptions` sudah
+   keputusan OS/browser, bukan preferensi akun - `push_subscriptions` sudah
    menyimpannya per perangkat. */
 
 export { DEFAULT_NOTIF_PREFS, NOTIF_PREF_IDS, type NotifPrefId }
@@ -45,7 +45,7 @@ export function readNotifPrefs(): Record<NotifPrefId, boolean> {
 
 /**
  * Simpan preferensi: perangkat ini (dengan `updatedAt`) + akun (jsonb
- * `notif_prefs`). Penulisan server best-effort — nilai lokal sudah sah dan akan
+ * `notif_prefs`). Penulisan server best-effort - nilai lokal sudah sah dan akan
  * dikirim lagi pada perubahan berikutnya.
  */
 export function writeNotifPrefs(next: Record<NotifPrefId, boolean>): void {
@@ -63,12 +63,12 @@ export function applyRemoteNotifPrefs(remote: unknown): boolean {
 }
 
 /**
- * PESAN STATUS PUSH — dipakai layar Pengaturan → Notifikasi.
+ * PESAN STATUS PUSH - dipakai layar Pengaturan → Notifikasi.
  *
  * Dulu blok ini bernama `NOTIF_SCHEDULE_NOTE`: satu paragraf panjang yang
  * menjelaskan jadwal pengingat otomatis. Paragraf itu DIMINTA DIHAPUS dari
  * layar (terlalu panjang & mengulang isi saklar di bawahnya), jadi yang tinggal
- * hanya kalimat status yang muncul SAAT ADA YANG PERLU DIJELASKAN — bukan
+ * hanya kalimat status yang muncul SAAT ADA YANG PERLU DIJELASKAN - bukan
  * paragraf tetap yang selalu tampil.
  *
  * Alasan tiap kalimat ada di sini, bukan di komponen: repo ini menyimpan semua
@@ -84,7 +84,7 @@ export const PUSH_STATUS_COPY = {
   /** izin notifikasi ditolak user/browser */
   denied:
     'Izin notifikasi ditolak browser. Buka ikon 🔒 di address bar → Izin Situs → Notifikasi, lalu coba lagi.',
-  /** service worker belum/tidak siap — penyebab klasik di mode dev */
+  /** service worker belum/tidak siap - penyebab klasik di mode dev */
   noWorker:
     'Service worker belum siap, jadi push belum bisa didaftarkan. Muat ulang halaman sekali; kalau masih sama, aktifkan lewat build produksi (`pnpm build && pnpm start`) atau pastikan situs dibuka via localhost/HTTPS.',
   /** endpoint menolak karena belum ada sesi (401) */

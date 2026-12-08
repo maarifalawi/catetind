@@ -11,16 +11,16 @@ import { hasSupabaseConfig, supabaseAnonKey, supabaseUrl } from './config'
 
    `flowType: 'pkce'` dipilih eksplisit: tautan masuk dari email dikembalikan ke
    `/login/verify?code=…`, dan kode itu ditukar jadi sesi DI BROWSER
-   (`exchangeCodeForSession`) — jalur yang sama yang dipakai halaman itu untuk
+   (`exchangeCodeForSession`) - jalur yang sama yang dipakai halaman itu untuk
    kode OTP 6 angka. Tanpa PKCE, tautan email hanya bisa ditukar di server dan
    halaman /login/verify tidak bisa menyelesaikannya sendiri.
 
-   ⚠️ Cookie sesi TIDAK httpOnly — dan itu disengaja: klien inilah yang me-refresh
+   ⚠️ Cookie sesi TIDAK httpOnly - dan itu disengaja: klien inilah yang me-refresh
    token di latar belakang supaya tab yang lama terbuka tidak tiba-tiba jadi
    anonim. Yang melindungi data bukan httpOnly, melainkan RLS di database:
    tanpa baris `user_id = auth.uid()` yang cocok, cookie sebagus apa pun tidak
    membuka satu baris. (Kalau nanti app memilih "semua tulis lewat server",
-   cookie httpOnly baru mungkin — dan file ini jadi tidak dibutuhkan lagi.) */
+   cookie httpOnly baru mungkin - dan file ini jadi tidak dibutuhkan lagi.) */
 
 let cached: SupabaseClient | null = null
 

@@ -1,12 +1,12 @@
 /* ── Mesin akuntansi dompet bersama (satu sumber kebenaran) ──────────────────
-   Modul ini MURNI angka — tanpa React, tanpa mock, tanpa tanggal global —
+   Modul ini MURNI angka - tanpa React, tanpa mock, tanpa tanggal global -
    supaya bisa diuji langsung (`lib/data/joint-ledger.test.ts`).
 
    KENAPA DIPISAH DARI `joint.ts`
    `joint.ts` dulu menyimpulkan utang dari "berapa uang yang keluar dari tiap
    kantong" (`paidBy`) saja, sehingga rasio pembagian (`splits`) hanya hidup di
    label: split 60/40 tercatat, tapi timbangan tetap menganggap 50/50. Akibatnya
-   arah & nominal transfer bisa salah — pada data seed repo ini, sistem lama
+   arah & nominal transfer bisa salah - pada data seed repo ini, sistem lama
    bilang "Dany transfer Rp 10.000 ke Jon", padahal Jon yang seharusnya
    transfer Rp 25.000 ke Dany.
 
@@ -24,11 +24,11 @@
    Ini sekaligus menutup lubang lama "traktiran yang ditulis lewat mode Nominal
    Custom tetap ikut ditimbang". */
 
-/** id anggota dompet bersama — urutan array TIDAK memengaruhi hasil */
+/** id anggota dompet bersama - urutan array TIDAK memengaruhi hasil */
 export type LedgerMemberId = string
 
 /**
- * Spesifikasi pembagian — DISCRIMINATED UNION.
+ * Spesifikasi pembagian - DISCRIMINATED UNION.
  *
  * Inilah perbaikan penting dibanding `splits: Record<string, number>` milik UI
  * lama: di sana persen (60) dan rupiah (60_000) menempati field yang SAMA dan
@@ -53,13 +53,13 @@ export type SplitSpec =
 /**
  * Jenis baris buku besar bersama.
  *
- *   · `expense` (default) — uang KELUAR untuk belanja bersama → menimbulkan
+ *   · `expense` (default) - uang KELUAR untuk belanja bersama → menimbulkan
  *     kewajiban sesuai `split`;
- *   · `income` — uang MASUK ke kas bersama (setoran/talangan, mis. kembalian
+ *   · `income` - uang MASUK ke kas bersama (setoran/talangan, mis. kembalian
  *     patungan atau titipan). Ia TIDAK menimbulkan kewajiban siapa pun: porsi
  *     semua anggota nol, jadi orang yang menyetorkannya otomatis "menalangi"
  *     sebesar nominal itu (`net` bertambah). Tanpa jenis ini, pemasukan yang
- *     diinput user selalu tercatat sebagai pengeluaran — bug yang dilaporkan
+ *     diinput user selalu tercatat sebagai pengeluaran - bug yang dilaporkan
  *     pemilik produk.
  */
 export type LedgerKind = 'expense' | 'income'
@@ -69,7 +69,7 @@ export interface LedgerTx {
   id: string
   /** jenis baris; kosong = `expense` (data lama) */
   kind?: LedgerKind
-  /** kantong yang KELUAR uang — bukan "siapa yang mengetik catatannya" */
+  /** kantong yang KELUAR uang - bukan "siapa yang mengetik catatannya" */
   payerId: LedgerMemberId
   /** siapa yang mengetik catatan (dipakai untuk izin/privasi, bukan uang) */
   createdByUserId: LedgerMemberId
@@ -83,32 +83,32 @@ export interface LedgerTx {
   /**
    * Pemilik transaksi privat. Kalau kosong, pemiliknya = `createdByUserId`
    * (data lama/seed). Dipakai untuk menentukan apakah seorang anggota boleh
-   * melihat isi catatannya — lihat `isHiddenFrom()`.
+   * melihat isi catatannya - lihat `isHiddenFrom()`.
    */
   privateForUser?: LedgerMemberId
 }
 
-/** toleransi pembulatan rupiah — uang terkecil yang bisa berpindah */
+/** toleransi pembulatan rupiah - uang terkecil yang bisa berpindah */
 export const RUPIAH_EPSILON = 1
 
 /* ── KEBIJAKAN TRANSAKSI PRIVAT (paket 41) ───────────────────────────────────
    Keputusan produk yang dulu diambil DIAM-DIAM dan sekarang jadi satu konstanta
    supaya bisa dibalik satu baris + diuji dua-duanya:
 
-     'shared'   (DEFAULT) — nominal transaksi privat TETAP ikut kewajiban bersama.
+     'shared'   (DEFAULT) - nominal transaksi privat TETAP ikut kewajiban bersama.
                  Pasangan memang menanggung sebagiannya, jadi angkanya tidak
                  disembunyikan; yang disembunyikan hanya ISI catatannya. Karena
                  itu UI WAJIB menampilkan pengungkapan ("kamu menanggung Rp X dari
                  N catatan yang tidak bisa kamu lihat") supaya tidak ada tagihan
                  diam-diam.
 
-     'excluded' — transaksi privat keluar dari buku besar bersama: tidak dihitung
+     'excluded' - transaksi privat keluar dari buku besar bersama: tidak dihitung
                  di `paid` maupun `owed`, jadi tidak menimbulkan utang sama sekali
                  (dan tidak perlu pengungkapan).
 
    Kenapa default-nya 'shared': mengeluarkan belanja privat dari kewajiban berarti
    pasangan bisa memindahkan pengeluaran pribadinya ke kantong bersama tanpa
-   konsekuensi apa pun — dan itu justru sumber sengketa yang sama-sama tidak
+   konsekuensi apa pun - dan itu justru sumber sengketa yang sama-sama tidak
    diinginkan kedua pihak. Disclosure + breakdown tanpa nominal privat adalah
    jalan tengah yang jujur: tanggung jawabnya jelas, isinya tetap rahasia. */
 export type PrivateExpensePolicy = 'shared' | 'excluded'
@@ -173,7 +173,7 @@ export function allocateMoney(
  * Porsi tiap anggota atas SATU transaksi. `Σ hasil === tx.amount` selalu.
  *
  * Aturan sisa pembulatan pada mode `equal`: rupiah ekor jadi beban PIHAK YANG
- * MENALANGI. Alasannya bukan estetika — dia yang sudah mengeluarkan uang di
+ * MENALANGI. Alasannya bukan estetika - dia yang sudah mengeluarkan uang di
  * depan, jadi sisa pembulatan tidak boleh berubah menjadi tagihan tambahan
  * untuk pasangannya.
  */
@@ -280,7 +280,7 @@ export function isValidSplit(
 }
 
 /**
- * Anggota yang benar-benar menanggung satu split — dipakai UI untuk menulis
+ * Anggota yang benar-benar menanggung satu split - dipakai UI untuk menulis
  * "3 dari 4 orang ikut" tanpa menyalin aturan yang sama di komponen.
  * Mode selain `equal` dianggap seluruh roster (porsi 0 tetap ditampilkan oleh
  * label persen/nominal).
@@ -314,7 +314,7 @@ export interface LedgerTotals {
  * `privatePolicy` diteruskan ke sini, bukan dibaca langsung dari konstanta,
  * supaya dua pilihan produk itu bisa diuji berdampingan (`PRIVATE_EXPENSE_POLICY`
  * dipakai sebagai default). Dengan `'excluded'`, baris privat tidak masuk `paid`
- * MAUPUN `owed` — jadi ia tidak menimbulkan utang ke siapa pun.
+ * MAUPUN `owed` - jadi ia tidak menimbulkan utang ke siapa pun.
  */
 export function ledgerTotals(
   transactions: LedgerTx[],
@@ -349,7 +349,7 @@ export function ledgerTotals(
  *
  * Angka ini yang membuat "privat tapi tetap ditagih" berhenti jadi rahasia:
  * nominalnya (dan bukan isi catatannya) diumumkan di kartu rincian bersama.
- * Dengan kebijakan `'excluded'` hasilnya selalu nol — tidak ada yang ditanggung,
+ * Dengan kebijakan `'excluded'` hasilnya selalu nol - tidak ada yang ditanggung,
  * jadi tidak ada yang perlu diungkapkan.
  */
 export interface HiddenPrivateBurden {

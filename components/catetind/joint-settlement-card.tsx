@@ -38,9 +38,9 @@ export function JointSettlementCard({
   onSettleTransfer,
 }: {
   settlement: SettlementState
-  /** ikut toggle privasi halaman — nominal jadi Rp ••••••• */
+  /** ikut toggle privasi halaman - nominal jadi Rp ••••••• */
   masked: boolean
-  /** seluruh anggota kantong (2 orang atau lebih) — dipakai di rencana transfer */
+  /** seluruh anggota kantong (2 orang atau lebih) - dipakai di rencana transfer */
   people: JointPerson[]
   /** label bulan yang sedang dilihat ("November 2026") */
   monthLabel: string
@@ -56,13 +56,13 @@ export function JointSettlementCard({
   const { settled, level, whoOwes, whoIsOwed, settlementAmount, difference } = settlement
   /**
    * `level` (bukan penanda settle) yang menentukan tampilan: bulan yang sudah
-   * settle lalu ditambah catatan baru kembali "Belum Impas" — dengan nominal
+   * settle lalu ditambah catatan baru kembali "Belum Impas" - dengan nominal
    * sisa yang harus ditransfer.
    */
   const needsTransfer = level === 'settle'
   const allEven = level === 'equal'
   /* Kantong 3+ orang: satu transfer tidak lagi cukup untuk semua orang, jadi
-     kartu menampilkan RENCANA TRANSFER (maksimal n−1 baris) — bukan memaksa
+     kartu menampilkan RENCANA TRANSFER (maksimal n−1 baris) - bukan memaksa
      cerita dua orang pada angka tiga orang. */
   const multi = people.length > 2
   const transfers = settlement.transfers
@@ -129,7 +129,7 @@ export function JointSettlementCard({
             </>
           )}
 
-          {/* nominal yang perlu dipindahkan — angka paling penting di kartu ini */}
+          {/* nominal yang perlu dipindahkan - angka paling penting di kartu ini */}
           <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-sage/60 px-4 py-3.5">
             <span className="text-[12px] font-medium uppercase tracking-[0.12em] text-forest-muted">
               {multi ? 'Bagianmu' : settled ? 'Sisa transfer' : 'Nominal transfer'}
@@ -175,7 +175,7 @@ export function JointSettlementCard({
   )
 }
 
-/** Badge hasil settlement — hijau untuk impas, amber untuk yang masih perlu transfer */
+/** Badge hasil settlement - hijau untuk impas, amber untuk yang masih perlu transfer */
 function StatusBadge({ even, needsTransfer }: { even: boolean; needsTransfer: boolean }) {
   return (
     <span
@@ -194,7 +194,7 @@ function StatusBadge({ even, needsTransfer }: { even: boolean; needsTransfer: bo
   )
 }
 
-/** Satu ujung alur transfer — avatar, nama, dan makna posisinya */
+/** Satu ujung alur transfer - avatar, nama, dan makna posisinya */
 function PersonPill({
   person,
   caption,

@@ -21,7 +21,7 @@ import {
 /* ── LAYAR ERROR PER SEGMEN (paket 43 · audit Stage 6 #3) ────────────────────
    Satu komponen, dipakai lima `error.tsx` (`app/`, `/wallet`, `/wealth`,
    `/history`, `/joint`). Alasan satu komponen: copy & tombolnya harus SAMA di
-   semua segmen — kalau tiap segmen menulis layarnya sendiri, salah satu pasti
+   semua segmen - kalau tiap segmen menulis layarnya sendiri, salah satu pasti
    ketinggalan saat ditambal, dan justru segmen uang yang paling penting.
 
    Dua hal yang membuat layar ini BERGUNA, bukan sekadar sopan:
@@ -30,10 +30,10 @@ import {
         terjebak: ia masih bisa pindah ke halaman lain yang sehat.
      2. Tombol "Unduh Data Saya" memakai jalur ekspor yang SAMA dengan
         `/settings/data` (`lib/money/export.ts`) dan membacanya dari store, bukan
-        dari komponen yang error — jadi kegagalan render tidak menghalangi user
+        dari komponen yang error - jadi kegagalan render tidak menghalangi user
         mengambil catatannya.
      3. Kalau yang gagal adalah MEMUAT BERKAS (chunk), layar ini reload dokumen
-        sekali secara otomatis — `reset()` tidak akan pernah berhasil untuk kasus
+        sekali secara otomatis - `reset()` tidak akan pernah berhasil untuk kasus
         itu. Lihat `isStaleAssetError()` di `lib/data/segment-error.ts`.
 
    `error.digest` sengaja TIDAK ditampilkan di layar (bahasa mesin bukan bahasa
@@ -96,7 +96,7 @@ export function SegmentErrorScreen({
   /**
    * Unduh ekspor dari layar error. `fetchSessionUser()` dibungkus try/catch lewat
    * nilainya sendiri (fungsi itu sudah aman), dan ekspornya TIDAK boleh ikut
-   * gagal hanya karena sesi tidak terbaca — file tetap dibuat dengan `user: null`.
+   * gagal hanya karena sesi tidak terbaca - file tetap dibuat dengan `user: null`.
    */
   async function handleExport() {
     const user = await fetchSessionUser()

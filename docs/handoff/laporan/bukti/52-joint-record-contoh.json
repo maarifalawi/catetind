@@ -1,5 +1,5 @@
 {
-  "diambilDengan": "probe `lib/money/joint-store.probe.test.ts` (jalur memory `lib/money/idb.ts` — sama dengan app saat IndexedDB diblokir)",
+  "diambilDengan": "probe `lib/money/joint-store.probe.test.ts` (jalur memory `lib/money/idb.ts` - sama dengan app saat IndexedDB diblokir)",
   "skenario": [
     "pasangan (user_b) dicatat sebagai anggota",
     "nama kantong diubah jadi \"Dompet Kita 💚\"",

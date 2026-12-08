@@ -9,7 +9,7 @@
  *     sebagai file terpisah dengan suffix `-512`, `-1024`, `-2048` supaya
  *     perilaku responsifnya sama),
  *   • URL gambar di inline style `background-image`,
- *   • ikon/OG (favicon tidak dipakai — favicon situs tetap `/LOGO.png`).
+ *   • ikon/OG (favicon tidak dipakai - favicon situs tetap `/LOGO.png`).
  *
  * Nama file = hash asli dari Framer, jadi `docs/landing/assets.json` bisa
  * dipakai untuk menelusuri balik aset mana yang dipakai section mana.
@@ -52,9 +52,9 @@ for (const m of html.matchAll(/https:\/\/framerusercontent\.com\/images\/[^"'\s)
   add(url)
 }
 
-/* Tambahan: `srcset` berisi `url 512w, url 1024w, …` — sudah tertangkap regex
+/* Tambahan: `srcset` berisi `url 512w, url 1024w, …` - sudah tertangkap regex
    di atas, tapi varian dengan query `&width=`/`&height=` saja belum punya nama
-   unik. Varian seperti itu memakai file dasar (kualitas penuh) — tetap sama
+   unik. Varian seperti itu memakai file dasar (kualitas penuh) - tetap sama
    secara visual, hanya lebih besar. */
 
 console.log(`Ditemukan ${wanted.size} URL gambar.`)

@@ -7,11 +7,11 @@ import { categoryGroupIdOf, isKnownCategoryName } from './categories'
    Satu sumber data untuk halaman Riwayat & Insight:
 
    1. Mock transaksi (dikelompokkan dalam 3 tanggal) + jumlah total transaksi
-      milik user — dipakai untuk gate Skor Kewarasan Finansial (PRD 2A.5).
+      milik user - dipakai untuk gate Skor Kewarasan Finansial (PRD 2A.5).
    2. Definisi filter (Waktu / Wallet / Tipe / Kategori) + fungsi filter murni,
       jadi logika penyaringan bisa dipakai ulang & diuji tanpa React.
    3. Data heatmap 30 hari yang DETERMINISTIK (seeded PRNG) supaya HTML server
-      dan client identik — tidak ada hydration mismatch seperti `Math.random()`.
+      dan client identik - tidak ada hydration mismatch seperti `Math.random()`.
 
    Tanggal disimpan sebagai string `YYYY-MM-DD` (waktu lokal) supaya
    perbandingan hari tidak pernah bergeser karena timezone. */
@@ -19,18 +19,18 @@ import { categoryGroupIdOf, isKnownCategoryName } from './categories'
 export interface HistoryTransaction {
   id: number
   name: string
-  /** selalu angka positif — arah uang ditentukan oleh `type` */
+  /** selalu angka positif - arah uang ditentukan oleh `type` */
   amount: number
   type: TransactionType
   category: string
   wallet: string
   /**
-   * ID dompet baris ini di ledger — opsional karena baris lama/mock hanya
+   * ID dompet baris ini di ledger - opsional karena baris lama/mock hanya
    * menyimpan NAMA.
    *
    * Kenapa perlu: nama dompet tidak unik (user boleh punya beberapa kartu BCA).
    * Tanpa id, sheet Edit hanya bisa mencocokkan dompet lewat nama, dan perubahan
-   * dompet pada catatan akan mendarat di dompet PERTAMA yang namanya sama —
+   * dompet pada catatan akan mendarat di dompet PERTAMA yang namanya sama -
    * bukan dompet yang dipilih user. Nilainya kosong = baris belum terhubung ke
    * dompet hidup (lihat `walletId` di `RowPatch`, `lib/money/store.ts`).
    */
@@ -56,11 +56,11 @@ export const TRANSACTION_TYPE_LABEL: Record<TransactionType, string> = {
    kalender: hijau = uang MASUK, terracotta = uang KELUAR. Dua warna itu
    satu-satunya warna yang punya arti uang.
 
-     • `rose` dipakai HANYA untuk aksi merusak (Hapus) — bukan nominal. Jadi
+     • `rose` dipakai HANYA untuk aksi merusak (Hapus) - bukan nominal. Jadi
        pengeluaran biasa tidak lagi "diteriakkan" merah; yang menandai uang
        keluar cukup warnanya, bukan alarmnya. (Sejalan dengan kanon PRD Domain
        2B.2: warna status tidak memakai merah.)
-     • pindah dana (tabungan/transfer) = NETRAL, tinta redup + glyph ⇄ —
+     • pindah dana (tabungan/transfer) = NETRAL, tinta redup + glyph ⇄ -
        net worth tidak berubah, jadi tidak perlu warna sama sekali. Biru tidak
        lagi dipakai sebagai makna uang karena dulu dobel fungsi: sekaligus
        warna tombol Edit, sehingga "pindah dana" terbaca seperti aksi.
@@ -129,28 +129,28 @@ export function isMoneyMovement(tx: HistoryTransaction): boolean {
   return tx.type === 'transfer' || tx.type === 'saving'
 }
 
-/** Ambang unlock widget Skor Kewarasan Finansial — kanon PRD Domain 2A.5 */
+/** Ambang unlock widget Skor Kewarasan Finansial - kanon PRD Domain 2A.5 */
 export const HEALTH_SCORE_THRESHOLD = 30
 
 /* ── SKOR KEWARASAN: DIHITUNG, BUKAN DIPATOK (paket 59 · temuan audit #9) ──────
    Sampai paket 58 kartu hero Riwayat membawa `HEALTH_SCORE = 72` dan
    `TOTAL_TRANSACTIONS = 24`: dua konstanta yang tidak berasal dari satu pun
    catatan user. Setelah seluruh data dikosongkan, "skor 72" dan "24 transaksi"
-   itu TETAP tampil — klaim paling telanjang yang bisa dibuat app keuangan.
+   itu TETAP tampil - klaim paling telanjang yang bisa dibuat app keuangan.
 
    Yang dipakai sekarang HANYA catatan user:
        rate = (pemasukan − pengeluaran) / pemasukan
    Definisi masuk/keluar-nya sama dengan `summarizeTransactions()` di file ini
-   (pindah dana antar dompet tidak dihitung — net worth tidak berubah), jadi
+   (pindah dana antar dompet tidak dihitung - net worth tidak berubah), jadi
    kartu ini mustahil bercerita beda dengan angka di kepala daftar.
 
    `null` BUKAN kegagalan; itu jawaban sah untuk dua keadaan:
      1. catatan belum mencapai `HEALTH_SCORE_THRESHOLD` (gerbang PRD 2A.5), atau
-     2. belum ada satu pun pemasukan — tanpa pembagi, rasio itu tidak punya arti.
+     2. belum ada satu pun pemasukan - tanpa pembagi, rasio itu tidak punya arti.
    Di keadaan itu kartu menampilkan kalibrasi/penjelasan (`HEALTH_CARD_COPY`),
    bukan angka karangan. */
 
-/** rasio sisih (persen) yang membuat skor menyentuh 100 — menyisihkan separuh */
+/** rasio sisih (persen) yang membuat skor menyentuh 100 - menyisihkan separuh */
 export const HEALTH_RATE_FOR_FULL_SCORE = 50
 
 export interface HistoryDataCount {
@@ -163,7 +163,7 @@ export interface HistoryDataCount {
 /**
  * Jumlah transaksi NYATA milik user = baris sesi + baris seed yang masih hidup.
  * Dua sumbernya disebut terpisah supaya tidak ada halaman yang lupa salah
- * satunya — dulu angka 24 di sini cuma konstanta yang tidak membaca apa pun.
+ * satunya - dulu angka 24 di sini cuma konstanta yang tidak membaca apa pun.
  */
 export function countHistoryTransactions(count: HistoryDataCount): number {
   const safe = (value: number) => (Number.isFinite(value) && value > 0 ? Math.floor(value) : 0)
@@ -185,7 +185,7 @@ export function financialHealthScore(txs: readonly HistoryTransaction[]): number
   const ratio = rate / HEALTH_RATE_FOR_FULL_SCORE
   return Math.max(0, Math.min(100, Math.round(ratio * 100)))
 }
-/** empat keadaan kartu hero — SATU definisi supaya kartu & halaman tidak beda */
+/** empat keadaan kartu hero - SATU definisi supaya kartu & halaman tidak beda */
 export type HealthCardState = 'empty' | 'calibrating' | 'no-income' | 'ready'
 
 export function healthCardState(input: {
@@ -201,7 +201,7 @@ export function healthCardState(input: {
 
 /**
  * Band status skor. Labelnya tinggal di sini (bukan di JSX) dan warnanya memakai
- * token palet status Daily HUD — bukan merah (kanon PRD 2B.2).
+ * token palet status Daily HUD - bukan merah (kanon PRD 2B.2).
  */
 export const HEALTH_SCORE_BANDS: { min: number; label: string; chip: string }[] = [
   { min: 80, label: 'Sangat Sehat', chip: 'bg-mint text-forest' },
@@ -228,11 +228,11 @@ export const HEALTH_CARD_COPY = {
   progressPercent: (pct: number) => `Kalibrasi ${pct}%`,
   progressA11y: (done: number, goal: number) =>
     `Kalibrasi profil AI: ${done} dari ${goal} transaksi terkumpul`,
-  /** cukup catatan TAPI belum ada pemasukan — jelaskan kenapa skornya belum ada */
+  /** cukup catatan TAPI belum ada pemasukan - jelaskan kenapa skornya belum ada */
   noIncomeTitle: 'Skor belum bisa dihitung',
   noIncomeBody:
     'Belum ada satu pun pemasukan di catatanmu, jadi rasio pemasukan vs pengeluaran belum punya pembagi. Catat pemasukan pertamamu, skornya langsung muncul di sini.',
-  /** CTA di kartu "belum ada pemasukan" — satu-satunya hal yang membuka skornya */
+  /** CTA di kartu "belum ada pemasukan" - satu-satunya hal yang membuka skornya */
   noIncomeCta: 'Catat pemasukan',
   /** label di bawah angka skor */
   outOf: 'dari 100',
@@ -249,20 +249,20 @@ export const HEALTH_CARD_COPY = {
 /** copy blok pengganti saat BELUM ADA satu catatan pun (kartu hero & insight) */
 export const HISTORY_NO_DATA_COPY = {
   /* NADA (revisi ToV): keadaan kosong bukan kesalahan user, jadi kalimatnya
-     berupa AJAKAN ramah yang dibuka dengan kemungkinan paling manusiawi —
-     "beneran nggak jajan apa-apa, atau lupa nyatet?" — bukan perintah
+     berupa AJAKAN ramah yang dibuka dengan kemungkinan paling manusiawi -
+     "beneran nggak jajan apa-apa, atau lupa nyatet?" - bukan perintah
      "Tidak ada data".
 
      Sisa kalimatnya tetap jujur dan penting: skor contoh TIDAK dipajang, karena
      angka karangan di halaman analitik adalah jenis kebohongan yang paling
      merusak kepercayaan. */
   title: 'Belum ada catatan nih',
-  body: 'Seharian ini beneran belum jajan apa-apa, atau lupa nyatet? Catat satu aja dulu — skor kewarasan, insight, dan pola pengeluaran langsung bisa dihitung. Nggak ada skor contoh di sini, semua angka datang dari catatanmu.',
+  body: 'Seharian ini beneran belum jajan apa-apa, atau lupa nyatet? Catat satu aja dulu - skor kewarasan, insight, dan pola pengeluaran langsung bisa dihitung. Nggak ada skor contoh di sini, semua angka datang dari catatanmu.',
   cta: 'Catat Sekarang',
 } as const
 
 /* ── DAFTAR CATATAN: 10 BARIS DULU, SISANYA LEWAT TOMBOL ──────────────────────
-   Permintaan pemilik produk: daftar riwayat jangan langsung tampil semua —
+   Permintaan pemilik produk: daftar riwayat jangan langsung tampil semua -
    halaman jadi kepanjangan. Sepuluh catatan terbaru cukup untuk konteks;
    sisanya dibuka lewat satu tombol yang menyebut jumlah totalnya apa adanya,
    dan bisa ditutup lagi tanpa kehilangan posisi filter/pencarian. */
@@ -274,7 +274,7 @@ export const HISTORY_LIST_COPY = {
 } as const
 
 /**
- * Jangkar tanggal DATA SEED Riwayat — DIPATOK sebagai konstanta (bukan
+ * Jangkar tanggal DATA SEED Riwayat - DIPATOK sebagai konstanta (bukan
  * `new Date()`), seperti seluruh tanggal mock lain di repo. Dua hal memakainya:
  *
  *   1. empat catatan paling baru di `HISTORY_TRANSACTIONS` (data demo), dan
@@ -283,7 +283,7 @@ export const HISTORY_LIST_COPY = {
  *
  * Sejak paket 57 konstanta ini BUKAN lagi "hari ini" milik user: seluruh jangkar
  * UI ("hari ini", "kemarin", strip 7 hari, jendela periode) datang dari
- * `todayISO()`/`useTodayISO()` di `lib/time.ts` — satu definisi, dan layar
+ * `todayISO()`/`useTodayISO()` di `lib/time.ts` - satu definisi, dan layar
  * mengisinya setelah mount supaya render server & client tetap identik. Data
  * seed-nya sendiri sengaja TIDAK digeser (demo harus stabil dan bebas hydration
  * mismatch).
@@ -304,15 +304,15 @@ export const HISTORY_TRANSACTIONS: HistoryTransaction[] = [
   { id: 10, name: 'Setor Tabungan Darurat', amount: 500000, type: 'saving', category: 'Dana Darurat', wallet: 'BCA', date: '2026-09-24', time: '10:30', aiGenerated: false },
   { id: 11, name: 'Boba Janji Jiwa', amount: 24000, type: 'expense', category: 'Makanan', wallet: 'OVO', date: '2026-09-23', time: '16:40', aiGenerated: true },
   { id: 12, name: 'Spotify Premium', amount: 59900, type: 'expense', category: 'Hiburan', wallet: 'OVO', date: '2026-09-23', time: '20:05', aiGenerated: true },
-  /* ── HARI INI (`HISTORY_TODAY_ISO`) — empat catatan berjalan ──────────────
+  /* ── HARI INI (`HISTORY_TODAY_ISO`) - empat catatan berjalan ──────────────
      Ditambahkan bersama prompt 19 supaya panel "Review Pengeluaran Hari Ini"
      membaca catatan HARI INI yang benar-benar ada, bukan hari yang kosong.
      Empat catatan ini disetel supaya:
-       • totalnya Rp 85.000 — angka yang sama dengan ring "terpakai" di kartu
+       • totalnya Rp 85.000 - angka yang sama dengan ring "terpakai" di kartu
          Jatah Hari Ini (Home) dan panel review di /budget (`SPENT_TODAY`),
        • jumlahnya 4, jadi LEBIH dari ambang 3 catatan → panel boleh menyebut
          kategori terbesar (kalau dikurangi jadi 2, panel otomatis berpindah ke
-         kartu sabar "aku lagi belajar pola keuanganmu" — PRD 2A.5).
+         kartu sabar "aku lagi belajar pola keuanganmu" - PRD 2A.5).
      Catatan pertama sengaja sama dengan entri 27 Sep di dompet GoPay
      (`lib/data/wallet-detail.ts` id 201) supaya dua halaman tidak beda cerita. */
   { id: 13, name: 'Kopi Kenangan Oat Latte', amount: 32000, type: 'expense', category: 'Makanan', wallet: 'GoPay', date: HISTORY_TODAY_ISO, time: '08:10', aiGenerated: true },
@@ -329,7 +329,7 @@ export type TimeFilter = 'all' | 'today' | 'week' | 'month'
  *
  * Dulu tipenya union empat nama kanon (`'bca' | 'gopay' | 'tunai' | 'ovo'`),
  * sehingga dompet buatan user (ShopeePay, Mandiri, dompet bersama, …) TIDAK
- * PERNAH bisa difilter — dan tiga dompet bernama "BCA" selalu tercampur jadi
+ * PERNAH bisa difilter - dan tiga dompet bernama "BCA" selalu tercampur jadi
  * satu pill. Sekarang nilainya ID dompet dari ledger; nama masih diterima
  * sebagai fallback untuk baris lama/mock yang tidak punya `walletId`.
  */
@@ -363,7 +363,7 @@ export const TIME_FILTERS: FilterOption<TimeFilter>[] = [
   { id: 'month', label: 'Bulan ini' },
 ]
 
-/** label default pill dompet — halaman Riwayat membangun daftar NYATA dari
+/** label default pill dompet - halaman Riwayat membangun daftar NYATA dari
  *  ledger (paket 102); konstanta ini tinggal jangkar untuk render server/test. */
 export const WALLET_FILTERS: FilterOption<WalletFilter>[] = [
   { id: 'all', label: 'Semua dompet' },
@@ -390,7 +390,7 @@ export const CATEGORY_FILTERS: FilterOption<CategoryFilter>[] = [
   { id: 'lainnya', label: 'Lainnya' },
 ]
 
-/** kategori dengan pill sendiri — sisanya (Pemasukan/Transfer/Tabungan) masuk
+/** kategori dengan pill sendiri - sisanya (Pemasukan/Transfer/Tabungan) masuk
  *  bucket "Lainnya" supaya tidak ada transaksi yang mustahil difilter */
 const NAMED_CATEGORIES = ['makanan', 'transportasi', 'tagihan', 'hiburan']
 
@@ -398,7 +398,7 @@ const NAMED_CATEGORIES = ['makanan', 'transportasi', 'tagihan', 'hiburan']
  * Bucket filter kategori dari nama kategori APA ADANYA (paket 69).
  *
  * Empat pill bernama tetap yang lama; subkategori taksonomi baru
- * (`lib/data/categories.ts`) dipetakan ke pill GRUP-nya — mis. 'Kopi & Minuman'
+ * (`lib/data/categories.ts`) dipetakan ke pill GRUP-nya - mis. 'Kopi & Minuman'
  * dan 'Belanja Dapur' dua-duanya masuk pill 'Makanan'. Tanpa ini, menambah 40+
  * kategori hanya akan membuat pill "Lainnya" membengkak, dan itu bukan filter.
  * Kategori yang memang tidak berkelompok (Tabungan, Transfer, Gaji Utama, atau
@@ -427,14 +427,14 @@ function categoryFilterBucketOf(category: string): CategoryFilter {
  * Tanggal lokal (bukan UTC) dalam format `YYYY-MM-DD`.
  *
  * PAKET 57: definisinya PINDAH ke `lib/time.ts` (satu "hari ini" untuk seluruh
- * app) dan di sini hanya diteruskan apa adanya — puluhan modul & komponen sudah
+ * app) dan di sini hanya diteruskan apa adanya - puluhan modul & komponen sudah
  * mengimpor `localISODate` dari file ini, dan memutus nama lama itu berarti
  * memaksa setiap pemanggil ikut berubah tanpa satu pun perubahan perilaku.
  */
 export { localISODate } from '../time'
 
 /** disingkat & diekspor supaya label rentang periode (lib/data/budget.ts) memakai
- *  satu sumber yang sama — tanpa Intl, jadi bebas pergeseran timezone */
+ *  satu sumber yang sama - tanpa Intl, jadi bebas pergeseran timezone */
 export const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
 const MONTHS_LONG = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
 
@@ -452,7 +452,7 @@ export function formatDayLong(iso: string): string {
   return `${d} ${MONTHS_LONG[m - 1]} ${y}`
 }
 
-/** nilai yang tampil saat mode privasi aktif — dipakai di SEMUA nominal halaman */
+/** nilai yang tampil saat mode privasi aktif - dipakai di SEMUA nominal halaman */
 export const MASKED_AMOUNT = 'Rp •••••••'
 
 /* ── FILTER, PENGELOMPOKAN, DAN RINGKASAN ────────────────────────────────── */
@@ -512,17 +512,17 @@ export function filterHistoryTransactions<T extends HistoryTransaction>(
 
 export interface HistoryDayGroup<T extends HistoryTransaction = HistoryTransaction> {
   date: string
-  /** `Hari Ini — 25 Sep 2026` / `Kemarin — 24 Sep 2026` / `23 Sep 2026` */
+  /** `Hari Ini - 25 Sep 2026` / `Kemarin - 24 Sep 2026` / `23 Sep 2026` */
   label: string
   /** income − (expense + saving); transfer tidak dihitung (uang pindah dompet) */
   net: number
-  /** total uang yang cuma DIPINDAH (setoran tabungan + transfer) — net worth tetap,
+  /** total uang yang cuma DIPINDAH (setoran tabungan + transfer) - net worth tetap,
    *  jadi pill harian perlu menjelaskan angkanya secara terpisah */
   moved: number
   /**
    * Baris grup. Generik (paket 47) supaya pemanggil yang memakai bentuk
-   * turunan — mis. `ContextTransaction` dari `lib/money/context-filter.ts`
-   * (baris + penanda konteks) — tidak kehilangan field tambahannya saat
+   * turunan - mis. `ContextTransaction` dari `lib/money/context-filter.ts`
+   * (baris + penanda konteks) - tidak kehilangan field tambahannya saat
    * dikelompokkan. Default-nya tetap `HistoryTransaction`, jadi pemanggil lama
    * tidak berubah.
    */
@@ -568,11 +568,11 @@ export function groupTransactionsByDate<T extends HistoryTransaction>(
 }
 
 /* ── DAFTAR CATATAN: 10 TERBARU DALAM URUTAN TAMPIL ──────────────────────────
-   Permintaan pemilik produk: daftar riwayat jangan langsung tampil semua —
+   Permintaan pemilik produk: daftar riwayat jangan langsung tampil semua -
    halaman jadi kepanjangan. Potongannya TIDAK boleh memakai urutan array mentah
    (`filtered`), karena yang digambar layar adalah urutan hasil pengelompokan
    (hari terbaru dulu, lalu jam terbaru). Karena itu ratakan dulu lewat
-   `groupTransactionsByDate()`, baru ambil `limit` pertama — hasilnya selalu
+   `groupTransactionsByDate()`, baru ambil `limit` pertama - hasilnya selalu
    "10 catatan terbaru yang benar-benar terlihat di atas".
 
    `limit <= 0` berarti tidak ada baris yang ditampilkan (bukan "semua"). */
@@ -633,8 +633,8 @@ export function topExpenseCategory(txs: HistoryTransaction[]): CategorySlice | n
    berasal dari catatannya.
 
    Sekarang setiap kartu LAHIR dari hitungan atas catatan user. Kalau angkanya
-   belum bisa dihitung — data terlalu tipis, atau belum ada pembanding minggu
-   sebelumnya — kartunya TIDAK muncul sama sekali (bukan muncul dengan angka
+   belum bisa dihitung - data terlalu tipis, atau belum ada pembanding minggu
+   sebelumnya - kartunya TIDAK muncul sama sekali (bukan muncul dengan angka
    contoh). Ambangnya tetap seperti semula (5 / 10 / 7 transaksi), tapi kini
    dihitung dari catatan NYATA lewat `countHistoryTransactions` di halaman. */
 
@@ -644,7 +644,7 @@ export const INSIGHT_MIN_CATEGORY_TX = 7
 
 /**
  * Tujuan aksi tiap insight. Href-nya tinggal di sini supaya komponen kartu tidak
- * menulis rute apa pun; keduanya halaman yang MEMILIKI data yang dirujuk —
+ * menulis rute apa pun; keduanya halaman yang MEMILIKI data yang dirujuk -
  * `/budget` (limit & celengan) dan `/wealth` (aset).
  */
 export const HISTORY_INSIGHT_HREF = {
@@ -657,7 +657,7 @@ export interface HistoryInsight {
   eyebrow: string
   copy: string
   tone: 'alert' | 'good' | 'neutral'
-  /** aksi keluar — SELALU ada: insight tanpa jalan keluar = dead-end (PRD 2A.5) */
+  /** aksi keluar - SELALU ada: insight tanpa jalan keluar = dead-end (PRD 2A.5) */
   actions: { label: string; href: string }[]
 }
 
@@ -685,7 +685,7 @@ function expenseByCategory(
 /**
  * Kategori yang pengeluarannya paling naik pada 7 hari terakhir dibanding 7 hari
  * sebelumnya. `null` = tidak ada yang naik, atau jendela sebelumnya belum punya
- * data — tanpa pembanding tidak ada persen yang jujur untuk diucapkan.
+ * data - tanpa pembanding tidak ada persen yang jujur untuk diucapkan.
  */
 export function spendingSpike7d(
   txs: readonly HistoryTransaction[],
@@ -718,7 +718,7 @@ function monthTransactions(
 /**
  * Deret insight untuk halaman Riwayat. `txs` yang dikirim halaman adalah catatan
  * KONTEKS AKTIF (paket 47) tanpa tombstone, jadi tiap kalimat di kartu ini selalu
- * soal konteks yang sedang dibaca — bukan soal seluruh data di belakang layar.
+ * soal konteks yang sedang dibaca - bukan soal seluruh data di belakang layar.
  */
 export function buildHistoryInsights(
   txs: readonly HistoryTransaction[],
@@ -727,7 +727,7 @@ export function buildHistoryInsights(
   const insights: HistoryInsight[] = []
   const month = monthTransactions(txs, todayIso)
 
-  /* 1. SPENDING SPIKE — butuh dua jendela seminggu (ambang 5 catatan) */
+  /* 1. SPENDING SPIKE - butuh dua jendela seminggu (ambang 5 catatan) */
   if (txs.length >= INSIGHT_MIN_SPIKE_TX) {
     const spike = spendingSpike7d(txs, todayIso)
     if (spike) {
@@ -741,9 +741,9 @@ export function buildHistoryInsights(
     }
   }
 
-  /* 2. SAVINGS RATE — 10 catatan bulan ini + minimal satu pemasukan. Angkanya
+  /* 2. SAVINGS RATE - 10 catatan bulan ini + minimal satu pemasukan. Angkanya
      rasio nyata; kalau pengeluaran lebih besar, kalimatnya berbalik jadi
-     peringatan — bukan pujian yang tidak berdasar. */
+     peringatan - bukan pujian yang tidak berdasar. */
   if (month.length >= INSIGHT_MIN_SAVINGS_TX) {
     const rate = savingsRatePct(month)
     if (rate !== null) {
@@ -763,7 +763,7 @@ export function buildHistoryInsights(
     }
   }
 
-  /* 3. CATEGORY TREND — kategori pengeluaran terbesar bulan ini + pangsa nyata */
+  /* 3. CATEGORY TREND - kategori pengeluaran terbesar bulan ini + pangsa nyata */
   if (month.length >= INSIGHT_MIN_CATEGORY_TX) {
     const top = topExpenseCategory(month)
     if (top) {
@@ -785,7 +785,7 @@ export const INSIGHT_CARD_COPY = {
   title: 'Insight AI',
   found: (count: number) => `${count} temuan`,
   waiting: 'Menunggu data',
-  /** belum ada satu pun insight yang lolos ambang — kartu cukup diam */
+  /** belum ada satu pun insight yang lolos ambang - kartu cukup diam */
 } as const
 
 /** nominal rupiah dengan privasi: `Rp 25.000` atau `Rp •••••••` */
@@ -793,7 +793,7 @@ export function maskMoney(value: number, masked: boolean): string {
   return masked ? MASKED_AMOUNT : formatIDR(value)
 }
 
-/** label net (pill total harian & ringkasan): `- Rp 85.000` — ikut privasi */
+/** label net (pill total harian & ringkasan): `- Rp 85.000` - ikut privasi */
 export function netLabel(net: number, masked: boolean): string {
   if (masked) return MASKED_AMOUNT
   if (net === 0) return formatIDR(0)
@@ -809,7 +809,7 @@ export interface HeatmapDay {
   level: 0 | 1 | 2 | 3
 }
 
-/** PRNG deterministik (mulberry32) — nilai sama di server & client */
+/** PRNG deterministik (mulberry32) - nilai sama di server & client */
 export function mulberry32(seed: number) {
   let t = seed >>> 0
   return () => {
@@ -829,7 +829,7 @@ export function mulberry32(seed: number) {
  * paket 47: seed-nya DISUNTIKKAN dari konteks aktif, jadi tiap konteks punya
  * polanya sendiri (deterministik, aman SSR) dan labelnya menyebut konteks yang
  * sedang dibaca. Di produksi angkanya datang dari
- * `SELECT occurred_at, SUM(amount) … WHERE context = $1 GROUP BY 1` — kolom
+ * `SELECT occurred_at, SUM(amount) … WHERE context = $1 GROUP BY 1` - kolom
  * `context` memang sudah ada di tabel transaksi.
  */
 export const CONTEXT_HEATMAP_SEED: Record<MoneyContext, number> = {
@@ -841,9 +841,9 @@ export const CONTEXT_HEATMAP_SEED: Record<MoneyContext, number> = {
 /**
  * Data mock pengeluaran harian `days` hari terakhir (termasuk hari ini).
  * Akhir pekan dibuat lebih boros dan ada beberapa hari tanpa pengeluaran, jadi
- * pola "kapan sering boros" terlihat hidup — bukan deret angka rata.
+ * pola "kapan sering boros" terlihat hidup - bukan deret angka rata.
  *
- * `seed` opsional (paket 47) — halaman Riwayat mengirim
+ * `seed` opsional (paket 47) - halaman Riwayat mengirim
  * `CONTEXT_HEATMAP_SEED[konteks]` supaya pola tiap konteks berbeda & tetap
  * deterministik (server = client, tidak ada hydration mismatch).
  */
@@ -881,7 +881,7 @@ export function buildSpendingHeatmap(
 /**
  * Heatmap pengeluaran DARI CATATAN NYATA (revisi "tanpa seed").
  *
- * `buildSpendingHeatmap()` di atas membangkitkan angka dengan PRNG — itu data
+ * `buildSpendingHeatmap()` di atas membangkitkan angka dengan PRNG - itu data
  * DEMO (dipakai mode `NEXT_PUBLIC_DEMO` & test). Untuk user sungguhan, pola
  * "kapan kamu sering boros" WAJIB lahir dari baris yang benar-benar ia catat.
  * Fungsi ini melakukan itu: menjumlahkan pengeluaran per tanggal lalu menyusun
@@ -892,7 +892,7 @@ export function buildSpendingHeatmap(
  * Bersama dengan aturan yang sama seperti daftar.
  *
  * Tingkat warna (`level`) memakai ambang yang sama dengan `buildSpendingHeatmap`
- * supaya bahasa visualnya tidak berubah — hanya sumbernya yang kini nyata.
+ * supaya bahasa visualnya tidak berubah - hanya sumbernya yang kini nyata.
  */
 export function buildSpendingHeatmapFromTransactions(
   transactions: readonly Pick<HistoryTransaction, 'amount' | 'type' | 'date'>[],
@@ -901,7 +901,7 @@ export function buildSpendingHeatmapFromTransactions(
 ): HeatmapDay[] {
   const totals = new Map<string, number>()
   for (const tx of transactions) {
-    /* hanya uang KELUAR yang membentuk pola "boros" — pindah dana & pemasukan
+    /* hanya uang KELUAR yang membentuk pola "boros" - pindah dana & pemasukan
        tidak pernah dihitung (aturan yang sama dengan `summarizeTransactions`) */
     if (tx.type !== 'expense') continue
     const amount = Math.abs(tx.amount)
@@ -932,7 +932,7 @@ export function buildSpendingHeatmapFromTransactions(
    jadi matriks kalender dengan 7 kolom (Senin–Minggu) supaya pola mingguan
    langsung terbaca, ala contribution graph GitHub. */
 
-/** kepala kolom matriks — Senin lebih dulu supaya "grup akhir pekan" (Sab+Min)
+/** kepala kolom matriks - Senin lebih dulu supaya "grup akhir pekan" (Sab+Min)
  *  selalu berdampingan di dua kolom terakhir */
 export const HEATMAP_WEEKDAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'] as const
 
@@ -985,13 +985,13 @@ export const TRANSACTION_ACTIONS_COPY = {
 export const CONFIRM_DELETE_COPY = {
   /** overlay = tombol "batal" tak terlihat di belakang dialog */
   overlay: 'Batal hapus',
-  /** netral — tidak ada "kok mau kamu hapus?", cuma pertanyaan biasa */
+  /** netral - tidak ada "kok mau kamu hapus?", cuma pertanyaan biasa */
   title: 'Hapus catatan ini?',
   /** dipotong dua supaya nominalnya bisa ditebalkan di tengah kalimat */
   bodyLead: (name: string) => `\u201C${name}\u201D sebesar `,
   bodyTail: 'bakal keluar dari riwayat.',
   /** pengaman psikologis: user tahu ADA jalan balik sebelum menekan Hapus.
-   *  Ini juga yang bikin bodyTail tidak lagi bilang "nggak bisa dibatalin" —
+   *  Ini juga yang bikin bodyTail tidak lagi bilang "nggak bisa dibatalin" -
    *  kalimat itu sudah tidak benar sejak Undo ada. */
   safety: `Tenang, masih bisa kamu balikin lewat tombol Undo selama ${
     UNDO_WINDOW_MS / 1000
@@ -1003,7 +1003,7 @@ export const CONFIRM_DELETE_COPY = {
 export const DELETE_TRANSACTION_TOAST = {
   title: 'Catatan dihapus',
   description: 'Transaksi sudah keluar dari riwayat.',
-  /** label aksi di toast (Sonner) — jaring pengaman 5 detik (PRD 2251) */
+  /** label aksi di toast (Sonner) - jaring pengaman 5 detik (PRD 2251) */
   undo: 'Undo',
   undoneTitle: 'Catatan dikembalikan 🧩',
   undoneDescription: 'Catatan itu balik ke tempatnya semula.',
@@ -1013,19 +1013,19 @@ export const DELETE_TRANSACTION_TOAST = {
 
 /* ── HAPUS SEMUA RIWAYAT (paket 59 · item 59.2) ───────────────────────────────
    Section "Catatan" dulu hanya bisa menghapus satu catatan (swipe / menu titik
-   tiga). Membersihkan riwayat berarti mengulanginya puluhan kali — dan itu jadi
+   tiga). Membersihkan riwayat berarti mengulanginya puluhan kali - dan itu jadi
    alasan orang menyerah pada catatan lama yang tidak relevan lagi.
 
    Aturan copy-nya satu dan tidak bisa ditawar: MENGHAPUS CATATAN TIDAK
    MENGEMBALIKAN SALDO. Uang yang sudah keluar tetap keluar (kanon paket 46/49,
-   terkunci test di `lib/money/store.test.ts`) — kalau kalimat konfirmasinya
+   terkunci test di `lib/money/store.test.ts`) - kalau kalimat konfirmasinya
    menyiratkan "saldo kembali", user akan menyesal setelah menekannya. Karena itu
    `balanceNote` ada di dialog SEBELUM tombol Hapus ditekan, bukan cuma di toast
    setelahnya. */
 export const HISTORY_CLEAR_ALL_COPY = {
   /** label aksi di kepala section "Catatan" */
   action: 'Hapus semua',
-  /** aria-label tombol — menyebut jumlahnya supaya pembaca layar tahu dampaknya */
+  /** aria-label tombol - menyebut jumlahnya supaya pembaca layar tahu dampaknya */
   actionA11y: (count: number) => `Hapus semua riwayat: ${count} catatan`,
   title: 'Hapus semua riwayat?',
   /** kalimat yang MENYEBUT jumlah catatan yang akan hilang + cakupannya */
@@ -1051,7 +1051,7 @@ export const HISTORY_CLEAR_ALL_TOAST = {
 
 /* ── COPY INPUT & EDIT TRANSAKSI (engine + sheet edit) ─────────────────────── */
 
-/** label tombol simpan engine — beda satu kata untuk mode edit */
+/** label tombol simpan engine - beda satu kata untuk mode edit */
 export const TRANSACTION_INPUT_COPY = {
   submit: 'Catat',
   submitEdit: 'Simpan',
@@ -1060,14 +1060,14 @@ export const TRANSACTION_INPUT_COPY = {
      Dulu field ini membuang semua non-digit (`"1,5jt"` → Rp 15) dan memotong
      input panjang tanpa pesan. Sekarang: singkatan dihormati, nilai yang tidak
      terbaca DIKATAKAN, dan hasil parsing singkatan dikonfirmasi lewat chip
-     sebelum disimpan — copy-nya tinggal di sini supaya engine tidak menyimpan
+     sebelum disimpan - copy-nya tinggal di sini supaya engine tidak menyimpan
      satu pun string user-facing (aturan repo). */
-  /** petunjuk format — singkatan yang benar-benar dipakai orang, bukan teori */
+  /** petunjuk format - singkatan yang benar-benar dipakai orang, bukan teori */
   amountHint: 'Bisa tulis singkat: 50rb, 2,5jt',
   /** chip konfirmasi untuk nilai hasil parsing, mis. "Rp 2.500.000?" */
   amountConfirm: (amount: number) => `Rp ${amount.toLocaleString('id-ID')}?`,
   amountConfirmHint: 'Nilai ini yang bakal disimpan.',
-  /** pesan per jenis masalah — input tidak valid TIDAK boleh gagal diam-diam */
+  /** pesan per jenis masalah - input tidak valid TIDAK boleh gagal diam-diam */
   amountUnsupported: 'Nominalnya belum kebaca. Coba tulis angka aja, misal 50000 atau 50rb.',
   amountTooBig: (maxDigits: number) =>
     `Nominalnya kelebihan: maksimal ${maxDigits} digit (Rp 9.999.999.999.999).`,
@@ -1079,22 +1079,22 @@ export const TRANSACTION_INPUT_COPY = {
   amountNeeded: 'Isi nominalnya dulu ya 🧩',
 
   /* ── ANTI DOUBLE-TAP (paket 42 · audit Stage 5 #1) ──────────────────────────
-     Kunci submit membuat tombolnya benar-benar mati selama satu siklus simpan —
+     Kunci submit membuat tombolnya benar-benar mati selama satu siklus simpan -
      labelnya ikut berubah supaya user tahu app sedang bekerja, bukan diam. */
   submitting: 'Menyimpan…',
 
   /* ── KATEGORI DIPILIH USER (paket 54 · uji pemakaian 28 Sep 2026) ────────────
      Dulu form TAMBAH tidak punya kontrol kategori sama sekali: yang tersimpan
      adalah tebakan per tipe (`suggested` → 'Makanan'/'Gaji Utama'/…), padahal
-     badge di panel menampilkannya seolah-olah keputusan AI atas catatan user —
+     badge di panel menampilkannya seolah-olah keputusan AI atas catatan user -
      jadi Riwayat penuh kategori yang tidak pernah dipilih siapa pun. Sekarang
      kategori di form tambah HANYA datang dari pilihan user
      (`TRANSACTION_CATEGORY_OPTIONS`), dan formnya tertahan sampai pilihan itu
-     ada. Nama field di bawah tetap satu sumber copy — bukan JSX (aturan repo). */
+     ada. Nama field di bawah tetap satu sumber copy - bukan JSX (aturan repo). */
   /** label pemilih kategori di form TAMBAH (mode edit pakai `EDIT_TRANSACTION_COPY`) */
   categoryLabel: 'Kategori',
   /*
-   * PAKET 81 — `categoryPlaceholder` DIHAPUS dari sini (dulu teks opsi kosong
+   * PAKET 81 - `categoryPlaceholder` DIHAPUS dari sini (dulu teks opsi kosong
    * `<select>`: "Pilih kategori…"). Sejak kategori dipilih lewat pemilih kustom
    * di SEMUA pintu (form Catat, sheet Edit, kartu konfirmasi AI), teks placeholder
    * hidup di tempat pemilihnya: `CATEGORY_PICKER_COPY.placeholder`
@@ -1103,7 +1103,7 @@ export const TRANSACTION_INPUT_COPY = {
    */
   /** toast pengaman saat Enter ditekan padahal kategori belum dipilih.
    *  Kalimat panjang "Pilih kategori dulu ya 🧩 Cuma kategori yang kamu pilih
-   *  yang disimpan." DIHAPUS atas permintaan pemilik produk — guard-nya tetap
+   *  yang disimpan." DIHAPUS atas permintaan pemilik produk - guard-nya tetap
    *  ada, tapi cukup satu kalimat pendek tanpa mengulang aturan. */
   categoryNeeded: 'Kategorinya belum dipilih.',
 
@@ -1115,20 +1115,20 @@ export const TRANSACTION_INPUT_COPY = {
   /** label field dompet di form TAMBAH (mode edit pakai `EDIT_TRANSACTION_COPY`) */
   walletLabel: 'Sumber Dompet',
   /**
-   * Placeholder kolom catatan. Dulu "Catatan (Opsional)" — benar, tapi tidak
+   * Placeholder kolom catatan. Dulu "Catatan (Opsional)" - benar, tapi tidak
    * membantu: user harus mengarang sendiri bentuk catatan yang berguna. Sekarang
    * placeholder-nya memberi CONTOH NYATA yang bikin senyum, jadi orang langsung
    * paham bahwa kolom ini tempat menulis apa yang sebenarnya terjadi
    * ("kopi susu gula aren", bukan "pengeluaran konsumsi").
    *
    * Sengaja pendek (≤ 30 karakter): di layar 375 px kolomnya hanya selebar
-   * setengah kartu, dan placeholder panjang akan terpotong ellipsis — teks yang
+   * setengah kartu, dan placeholder panjang akan terpotong ellipsis - teks yang
    * hilang di tengah lebih buruk daripada tidak ada contoh sama sekali.
    */
   notePlaceholder: 'Misal: kopi susu gula aren',
   /** a11y label kolom catatan (placeholder tidak dibacakan dua kali) */
   noteLabel: 'Catatan transaksi (opsional)',
-  /** opsi kosong di pemilih — bukan dompet, jadi tidak boleh jadi nilai tersimpan */
+  /** opsi kosong di pemilih - bukan dompet, jadi tidak boleh jadi nilai tersimpan */
   walletPlaceholder: 'Pilih dompet…',
   /* `walletHint` ("Saldo dompet inilah yang bergerak…") DIHAPUS atas permintaan
      pemilik produk. Petunjuk hanya muncul saat memang ada yang perlu dikatakan:
@@ -1148,11 +1148,11 @@ export const TRANSACTION_INPUT_COPY = {
    * baru saja dihapus user.
    *
    * Tanpa kalimat ini, pemilih akan menulis "Saldo Rp 0" untuk dompet yang
-   * sebenarnya tidak diketahui — dan itu klaim angka yang tidak benar. Yang
+   * sebenarnya tidak diketahui - dan itu klaim angka yang tidak benar. Yang
    * dikatakan hanya keadaan yang bisa dipastikan: tidak ada di daftar dompetmu.
    */
   walletNotOwned: 'Belum ada di daftarmu',
-  /** keadaan kosong pemilih — jujur: tanpa dompet, catatan tak punya tempat uang.
+  /** keadaan kosong pemilih - jujur: tanpa dompet, catatan tak punya tempat uang.
    *  Sejak paket 102 daftar ini memuat SEMUA dompet hidup (bukan hanya konteks
    *  aktif), jadi kalimatnya tidak lagi menyebut konteks: kosong di sini berarti
    *  user memang belum punya dompet sama sekali. */
@@ -1164,7 +1164,7 @@ export const TRANSACTION_INPUT_COPY = {
      Pindah dana bukan tipe catatan keempat di form ini: catatan biasa cuma punya
      SATU dompet, sedangkan pindah dana wajib punya dompet TUJUAN (paket 55).
      Jadi label di sini bukan nama tipe transaksi, melainkan nama PINTU menuju
-     alur `TransferFlow` — dan hint-nya menyebut kenapa ia perlu satu alur sendiri,
+     alur `TransferFlow` - dan hint-nya menyebut kenapa ia perlu satu alur sendiri,
      supaya user tidak merasa dilempar dari form. */
   transferDoorLabel: 'Pindah Dana',
   transferDoorHint:
@@ -1174,7 +1174,7 @@ export const TRANSACTION_INPUT_COPY = {
      Sebelum paket ini, dua tombol AI di form Catat sebenarnya MOCK: hasilnya
      selalu "Rp 87.500 / Struk <nama berkas>" dan "Beli kopi / Rp 25.000".
      Sekarang hasilnya datang dari model, jadi form perlu kalimat yang menyebut
-     (a) apa yang baru saja dibaca AI, dan (b) apa yang harus user cek — termasuk
+     (a) apa yang baru saja dibaca AI, dan (b) apa yang harus user cek - termasuk
      saat totalnya benar-benar tidak terbaca. Nominalnya sendiri tetap
      dikonfirmasi lewat chip `amountConfirm` yang sudah ada. */
   aiScanFilled: 'Struknya kebaca. Cek nominal & kategorinya sebelum simpan ya 🧩',
@@ -1188,7 +1188,7 @@ export const TRANSACTION_INPUT_COPY = {
 
 /* ── OPSI FIELD DI MODE EDIT ─────────────────────────────────────────────────
    Isinya LABEL yang benar-benar tampil & tersimpan di transaksi ("Makanan",
-   "GoPay") — BUKAN id filter (`makanan`, `gopay`). Dua daftar terpisah itu
+   "GoPay") - BUKAN id filter (`makanan`, `gopay`). Dua daftar terpisah itu
    disengaja: filter mengelompokkan, edit harus menulis nilai aslinya. */
 export const TRANSACTION_CATEGORY_OPTIONS = [
   'Makanan',
@@ -1208,7 +1208,7 @@ export const TRANSACTION_CATEGORY_OPTIONS = [
 /**
  * Kategori TETAP untuk tipe yang kategorinya memang ATURAN (paket 54).
  *
- * Tabungan & Transfer tidak meminta user memilih kategori — dan itu bukan
+ * Tabungan & Transfer tidak meminta user memilih kategori - dan itu bukan
  * tebakan yang disembunyikan: uangnya pindah, bukan dibelanjakan, jadi labelnya
  * memang begitu. `reason`-nya ditampilkan apa adanya di form TAMBAH supaya user
  * tahu kenapa di tipe itu tidak ada pemilih kategori (larangan "jangan ada
@@ -1249,7 +1249,7 @@ export interface ManualCategoryChoice {
 
 /**
  * SATU-SATUNYA aturan "kategori apa yang boleh tersimpan dari jalur MANUAL"
- * (paket 54) — fungsi murni, dipakai langsung oleh engine, dikunci
+ * (paket 54) - fungsi murni, dipakai langsung oleh engine, dikunci
  * `lib/data/history.test.ts`. Empat tipe uang melewatinya semua:
  *
  *   • TAMBAH + tipe ber-kategori-tetap (Tabungan/Transfer) → kategori tetap itu,
@@ -1258,7 +1258,7 @@ export interface ManualCategoryChoice {
  *     `category: null` + `needsChoice: true`: formnya tertahan, dan `'Lainnya'`
  *     tidak pernah dikirim diam-diam sebagai default (kalau user memilih
  *     "Lainnya", itu pilihan sadar);
- *   • nilai di luar `TRANSACTION_CATEGORY_OPTIONS` DITOLAK (`null`) — supaya
+ *   • nilai di luar `TRANSACTION_CATEGORY_OPTIONS` DITOLAK (`null`) - supaya
  *     tidak ada baris yang mustahil dijaring filter kategori di Riwayat;
  *   • EDIT → koreksi user, atau nilai lama apa adanya: sekadar membuka form edit
  *     tidak pernah mengubah data user diam-diam.
@@ -1269,7 +1269,7 @@ export function manualCategoryChoice(input: {
   type: TransactionType
   /** kategori yang dipilih user di form ('' = belum memilih) */
   picked: string
-  /** kategori catatan lama — dipakai HANYA saat `editing` */
+  /** kategori catatan lama - dipakai HANYA saat `editing` */
   currentCategory?: string
 }): ManualCategoryChoice {
   if (input.editing) {
@@ -1289,14 +1289,14 @@ export function manualCategoryChoice(input: {
 /**
  * Dompet default untuk catatan baru TIDAK LAGI dihitung dari konstanta dompet di
  * sini (paket 40): daftar dompet hidup di store (`lib/money/store.ts`), karena
- * hanya store yang tahu dompet mana yang benar-benar ada — termasuk dompet yang
+ * hanya store yang tahu dompet mana yang benar-benar ada - termasuk dompet yang
  * baru ditambahkan user. Fungsinya sekarang `defaultWalletNameFor(ctx)`.
  */
 export const TRANSACTION_WALLET_OPTIONS = ['BCA', 'GoPay', 'OVO', 'Tunai'] as const
 
 /* ── COPY EDIT TRANSAKSI (paket 03) ──────────────────────────────────────────
    Edit adalah jalur UTAMA perbaikan data (kasus paling umum: Minca salah nebak
-   kategori), jadi kalimatnya netral & menenangkan — tidak ada "kok salah
+   kategori), jadi kalimatnya netral & menenangkan - tidak ada "kok salah
    input?". Sheet-nya sudah terisi (pre-filled); copy-nya cukup menegaskan itu. */
 export const EDIT_TRANSACTION_COPY = {
   title: (name: string) => `Edit ${name}`,
@@ -1317,17 +1317,17 @@ export const UPDATE_TRANSACTION_TOAST = {
    payload engine dibuang di shell, sementara toast "kecatat" sudah keburu
    berbunyi. Sekarang shell-nya MENULIS lebih dulu lewat
    `recordDraftTransaction()` (`lib/transaction-bus.ts`), dan tiga hal di bawah
-   ini yang menentukan isi catatannya — semuanya tinggal di sini supaya tidak ada
+   ini yang menentukan isi catatannya - semuanya tinggal di sini supaya tidak ada
    string tersembunyi di komponen.
 
    Catatan asumsi (dan arah produksinya): kategori & dompet TIDAK ditebak di
    klien. PAKET 54: form TAMBAH meminta USER memilih kategorinya
    (`manualCategoryChoice()` di atas), dan payload submit membawa pilihan itu apa
-   adanya — jalur manual tidak punya tebakan lagi. Dompetnya tetap dari konteks
+   adanya - jalur manual tidak punya tebakan lagi. Dompetnya tetap dari konteks
    uang aktif (produksi: `POST /api/transactions` menerima `category` + dompet). */
 
 /** jaring pengaman TERAKHIR kalau pemanggil tidak membawa kategori sama sekali
- *  (bukan default form: form tambah tertahan sampai user memilih — paket 54) */
+ *  (bukan default form: form tambah tertahan sampai user memilih - paket 54) */
 export const TRANSACTION_FALLBACK_CATEGORY = 'Lainnya'
 
 /**
@@ -1337,7 +1337,7 @@ export const TRANSACTION_FALLBACK_CATEGORY = 'Lainnya'
  *
  * Sejak paket 59 konstanta ini BUKAN lagi "dompet terakhir" untuk catatan baru:
  * konteks uang yang belum punya dompet tidak boleh menempel ke dompet lain
- * (temuan audit #1) — lihat `defaultWalletNameFor()` di `lib/money/store.ts`.
+ * (temuan audit #1) - lihat `defaultWalletNameFor()` di `lib/money/store.ts`.
  */
 export const TRANSACTION_FALLBACK_WALLET = 'Tunai'
 
@@ -1346,7 +1346,7 @@ export const TRANSACTION_FALLBACK_WALLET = 'Tunai'
  * pun tidak diketahui (jalur onboarding). Sejak PAKET 86 ini BUKAN lagi nama
  * default jalur manual: `recordDraftTransaction()` memakai KATEGORI pilihan user
  * ("Makanan", "Gaji", "Bonus") supaya Riwayat langsung terbaca. Kata "cepat"
- * dibuang dari sini atas permintaan pemilik produk — baris Riwayat yang berbunyi
+ * dibuang dari sini atas permintaan pemilik produk - baris Riwayat yang berbunyi
  * "Pengeluaran cepat"/"Pemasukan cepat" tidak memberi tahu apa pun.
  */
 export const TRANSACTION_DEFAULT_NAME: Record<TransactionType, string> = {
@@ -1356,30 +1356,30 @@ export const TRANSACTION_DEFAULT_NAME: Record<TransactionType, string> = {
   transfer: 'Pindah dana',
 }
 
-/* ── H3-4 (audit UI/UX) — ajakan mengisi deskripsi singkat ──────────────────
+/* ── H3-4 (audit UI/UX) - ajakan mengisi deskripsi singkat ──────────────────
    Konstanta `TRANSACTION_NOTE_HINT` ("Tambah 1 kata aja…") DIHAPUS atas
    permintaan pemilik produk: form catat transaksi cukup memakai placeholder
    "Catatan (Opsional)". Audit H3-4 tetap terpenuhi lewat nama baris yang kini
    memakai kategori pilihan user (paket 86). */
 
 /**
- * ATURAN DOMPET CATATAN BARU (paket 59 · temuan audit #1) — pengganti catatan
+ * ATURAN DOMPET CATATAN BARU (paket 59 · temuan audit #1) - pengganti catatan
  * lama yang berbunyi "konteks `bersama` jatuh ke Tunai".
  *
  * Dompet catatan baru = dompet PERTAMA di konteks uang aktif yang namanya memang
  * bisa dipilih user (`TRANSACTION_WALLET_OPTIONS`). Kalau konteks itu BELUM punya
- * dompet sendiri, jawabannya `''` — BUKAN "Tunai".
+ * dompet sendiri, jawabannya `''` - BUKAN "Tunai".
  *
  * Alasannya bisa dibuktikan: dompet `Tunai` itu milik konteks **Keluarga**,
  * sehingga catatan yang dibuat sambil switcher di posisi "Bersama" memotong
- * saldo Tunai — dompet yang tidak dipilih siapa pun dan tidak terlihat di konteks
+ * saldo Tunai - dompet yang tidak dipilih siapa pun dan tidak terlihat di konteks
  * yang sedang dibuka. Konteks tanpa dompet sekarang ditolak dengan pesan jujur +
  * arahan (`TRANSACTION_NO_WALLET_COPY`), lihat `defaultWalletNameFor()` di
  * `lib/money/store.ts` dan pagarnya di `postTransaction()`.
  */
 
 /**
- * Copy penolakan "belum ada dompetnya" — dipakai jalur tulis (`postTransaction`)
+ * Copy penolakan "belum ada dompetnya" - dipakai jalur tulis (`postTransaction`)
  * DAN toast di `hooks/use-transaction-submit.ts`. Satu kalimat untuk satu
  * kebenaran, supaya form kalender, FAB, dan modal web tidak bercerita beda.
  */
@@ -1403,7 +1403,7 @@ export const TRANSACTION_WALLET_GONE_COPY = {
 } as const
 
 /**
- * Copy penolakan "saldo tidak cukup" (paket 74) — dipakai jalur tulis
+ * Copy penolakan "saldo tidak cukup" (paket 74) - dipakai jalur tulis
  * (`postTransaction`/`postExpense`) DAN toast di shell input (`useTransactionSubmit`,
  * AI chat). Dompetnya disebut supaya user tahu dompet MANA yang kehabisan saldo.
  *
@@ -1416,13 +1416,13 @@ export const TRANSACTION_INSUFFICIENT_FUNDS_COPY = {
   title: 'Saldo tidak mencukupi',
   body: (walletName: string) =>
     `Saldo ${walletName} tidak cukup untuk pengeluaran ini. Kurangi nominalnya, atau pilih dompet lain.`,
-  /** versi untuk tipe `saving` (setoran celengan) — uangnya juga keluar dompet */
+  /** versi untuk tipe `saving` (setoran celengan) - uangnya juga keluar dompet */
   savingBody: (walletName: string) =>
     `Saldo ${walletName} tidak cukup untuk setoran ini. Kurangi nominalnya, atau pilih dompet lain.`,
 } as const
 
 /* ── TOAST SUKSES INPUT TRANSAKSI ────────────────────────────────────────────
-   Toast ini dulu ditembak dari DALAM engine — pihak yang tidak tahu apakah
+   Toast ini dulu ditembak dari DALAM engine - pihak yang tidak tahu apakah
    catatannya benar-benar tersimpan (paket 33). Sekarang copy-nya tinggal di
    sini, dan yang menembakkannya adalah SHELL, setelah `recordDraftTransaction()`
    benar-benar menulis. Dengan begitu "kecatat" mustahil diucapkan untuk catatan
@@ -1464,18 +1464,18 @@ export function successCheerFor(type: TransactionType, amountLabel: string): str
 
 /* ── PENCARIAN DARI LUAR HALAMAN (paket 29) ─────────────────────────────────
    Kolom "Cari transaksi..." di header Home dulu input MATI (tanpa value &
-   onChange) — user bisa mengetik, tapi tidak ada yang terjadi. Pencarian
+   onChange) - user bisa mengetik, tapi tidak ada yang terjadi. Pencarian
    sungguhan memang sudah ada di halaman Riwayat, jadi yang dibutuhkan cuma
    jembatan: Home mengirim kata kuncinya lewat URL, `/history` membacanya dan
    mengisi kolom di sana (pola yang sama dengan `?add=` → sheet budget).
 
    Kenapa lewat URL, bukan state global/localStorage: pencarian itu milik
    halaman Riwayat (satu sumber kebenaran). Kalau kata kuncinya dikirim di luar
-   URL, halaman itu tidak akan tahu apa yang harus disaring — dan user melihat
+   URL, halaman itu tidak akan tahu apa yang harus disaring - dan user melihat
    kolom kosong padahal ia baru saja mengetik. */
 export const HISTORY_SEARCH_PARAM = 'q'
 
-/** tautan pencarian riwayat — dipakai kolom cari di header Home */
+/** tautan pencarian riwayat - dipakai kolom cari di header Home */
 export function historySearchHref(query: string): string {
   return `/history?${HISTORY_SEARCH_PARAM}=${encodeURIComponent(query.trim())}`
 }
@@ -1483,7 +1483,7 @@ export function historySearchHref(query: string): string {
 
 /* ── TAB HALAMAN RIWAYAT & INSIGHT (H3-1 · audit UI/UX) ──────────────────────
    Audit: halaman terlalu panjang/padat. Solusi paling konservatif dari yang
-   ditawarkan audit ("pisah jadi 2 tab") — teks tab tinggal di sini supaya tidak
+   ditawarkan audit ("pisah jadi 2 tab") - teks tab tinggal di sini supaya tidak
    ada string user-facing di JSX. */
 export type HistoryTab = 'riwayat' | 'insight'
 

@@ -43,12 +43,12 @@ create trigger catetind_on_auth_user_created
   after insert on auth.users
   for each row execute function public.catetind_handle_new_user();
 
-/* Fungsi trigger SENGAJA dibiarkan punya hak default (PUBLIC) — dan itu aman,
+/* Fungsi trigger SENGAJA dibiarkan punya hak default (PUBLIC) - dan itu aman,
    bukan kelalaian:
      · isinya hanya berjalan sebagai TRIGGER `after insert on auth.users`;
      · dipanggil langsung lewat REST ia SELALU gagal (tipe kembaliannya
        `trigger`, dan Postgres menolak `trigger functions can only be called as
-       triggers` — dibuktikan `curl` di laporan paket 45);
+       triggers` - dibuktikan `curl` di laporan paket 45);
      · mencabut haknya berisiko MEMATIKAN pendaftaran user, karena trigger
        dijalankan dengan hak role yang mem-INSERT ke `auth.users` (GoTrue), bukan
        selalu `postgres`.
@@ -57,7 +57,7 @@ create trigger catetind_on_auth_user_created
 
 -- ── 2. Hapus akun (Stage 6 → nyata) ────────────────────────────────────────
 -- Mengembalikan jumlah baris yang dihapus per tabel, supaya UI/laporan bisa
--- menyebut angka yang benar-benar terjadi — bukan "berhasil" tanpa bukti.
+-- menyebut angka yang benar-benar terjadi - bukan "berhasil" tanpa bukti.
 drop function if exists public.catetind_delete_account_data();
 create or replace function public.catetind_delete_account_data()
 returns jsonb
@@ -91,7 +91,7 @@ begin
 
   -- Dompet bersama yang DIMILIKI user ini ikut dihapus (anggota & transaksinya
   -- lewat cascade). Keanggotaan di dompet milik orang lain dicabut, tapi dompet
-  -- & data pasangannya TIDAK ikut terhapus — menghapus akun sendiri tidak boleh
+  -- & data pasangannya TIDAK ikut terhapus - menghapus akun sendiri tidak boleh
   -- menghapus data orang lain.
   delete from public.joint_members where user_id = uid;
   delete from public.joint_wallets where owner_id = uid;
@@ -169,7 +169,7 @@ begin
   return query select normalized, expires;
 end $$;
 
--- Status undangan — hanya field yang AMAN (tanpa daftar anggota/kode lain).
+-- Status undangan - hanya field yang AMAN (tanpa daftar anggota/kode lain).
 -- Nama kolom keluaran ber-prefiks `invite_*` dengan alasan yang sama seperti
 -- `catetind_create_invite` (menghindari `42702` karena bertabrakan dengan nama
 -- kolom tabel di dalam badan fungsi).
@@ -250,12 +250,12 @@ begin
 end $$;
 
 -- SECURITY DEFINER + hak eksekusi: Postgres memberi EXECUTE ke PUBLIC secara
--- default, jadi `revoke ... from anon` SAJA tidak cukup — PUBLIC tetap membuat
+-- default, jadi `revoke ... from anon` SAJA tidak cukup - PUBLIC tetap membuat
 -- fungsi ini bisa dipanggil tanpa sesi. Karena itu dicabut dari KEDUANYA, lalu
 -- diberikan hanya ke `authenticated`. `catetind_resolve_invite` sengaja tetap
 -- bisa dipanggil `anon`: halaman /join/[code] menampilkan status undangan
 -- SEBELUM user masuk (kodenya sendiri yang jadi otorisasinya), dan fungsinya
--- hanya mengembalikan status + nama dompet — bukan isi dompetnya.
+-- hanya mengembalikan status + nama dompet - bukan isi dompetnya.
 revoke all on function public.catetind_delete_account_data() from public, anon;
 revoke all on function public.catetind_create_invite(uuid, text, integer) from public, anon;
 revoke all on function public.catetind_accept_invite(text) from public, anon;
@@ -270,7 +270,7 @@ grant execute on function public.catetind_resolve_invite(text) to authenticated,
 -- Broadcast lintas-user TIDAK boleh lewat sesi user (itu vektor phishing massal
 -- yang ditutup paket 39). Token internalnya hidup sebagai SETTING DATABASE
 -- (`alter database postgres set app.catetind_internal_push_token = '…'`), bukan
--- di repo — jadi tidak ada rahasia yang bisa ikut ter-commit.
+-- di repo - jadi tidak ada rahasia yang bisa ikut ter-commit.
 -- Kosong / tidak di-set = jalur ini MATI (fail-closed), bukan terbuka.
 drop function if exists public.catetind_push_targets(text);
 create or replace function public.catetind_push_targets(p_token text)
@@ -299,7 +299,7 @@ grant execute on function public.catetind_push_targets(text) to authenticated;
    `create or replace` MENGEMBALIKAN hak akses ke default Postgres (EXECUTE untuk
    PUBLIC), jadi revoke/grant WAJIB berada SETELAH definisi fungsinya. Kalau
    diletakkan sebelum (seperti versi pertama migrasi ini), haknya hidup lagi saat
-   fungsi dibuat ulang — hasilnya RPC yang seharusnya tertutup bisa dipanggil
+   fungsi dibuat ulang - hasilnya RPC yang seharusnya tertutup bisa dipanggil
    tanpa sesi. Ketahuan lewat `scripts/supabase/verify-rls.mjs`. */
 
 -- ── 4b. Meter pemakaian AI (naik-tambah atomik) ────────────────────────────
@@ -333,7 +333,7 @@ begin
        · pemakaian aktivitas (p_calls)
        · pembelian token add-on (p_addon_tokens, aktivitas `addon`)
      Keduanya naik-tambah di database, jadi dua tab yang bersamaan tidak saling
-     menimpa — dan pembelian add-on tidak perlu baris terpisah di klien. */
+     menimpa - dan pembelian add-on tidak perlu baris terpisah di klien. */
   insert into public.ai_usage as usage (user_id, month_key, activity, calls_used, addon_tokens_remaining, purchased_tokens)
   values (uid, p_month_key, p_activity, steps, addon, addon)
   on conflict (user_id, month_key, activity) do update

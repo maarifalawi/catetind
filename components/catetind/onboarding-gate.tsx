@@ -27,7 +27,7 @@ import {
      · backend belum dikonfigurasi (demo/test) → jangan redirect;
      · penanda SESI `catet-onboarding-selesai` (bukan localStorage) dianggap
        selesai, supaya POST yang telat tidak membuat user memantul balik ke
-       setup — tanpa membuat akun lain di browser yang sama ikut lolos.
+       setup - tanpa membuat akun lain di browser yang sama ikut lolos.
 
    Halaman publik (landing, login, checkout, …) tidak pernah diperiksa. Dua
    halaman pengaturan dikecualikan supaya user baru tetap bisa keluar atau
@@ -41,7 +41,7 @@ import {
    bersama boleh akun gratis, dan akun gratis tidak bisa membuka
    `/app/onboarding` (gerbang paket mengalihkannya ke `/checkout`). Tanpa
    pengecualian ini, gerbang memantulkan mereka dari `/joint` ke halaman setup,
-   lalu halaman setup memantulkan lagi ke `/checkout` — anggota yang sudah punya
+   lalu halaman setup memantulkan lagi ke `/checkout` - anggota yang sudah punya
    kode undangan jadi tidak pernah bisa memasukkan kodenya. */
 const ESCAPE_ROUTES = ['/settings/logout', '/settings/data', '/joint']
 
@@ -75,12 +75,12 @@ function localOnboardingSkipped(): boolean {
 /* ── MULAI LAGI DARI ONBOARDING (kartu akun kosong) ──────────────────────────
    Tombol itu dulu `Link` polos ke `/app/onboarding`. Gerbang ini melihat
    penanda sesi "selesai" (atau jawaban server `onboarded: true`) lalu langsung
-   `router.replace('/app')` — di mata user tombolnya cuma me-refresh.
+   `router.replace('/app')` - di mata user tombolnya cuma me-refresh.
 
    Sekarang niat user dihormati: URL `?ulang=1` membuang penanda sesi lama dan
    memaksa status `needed`. Dibaca dari `location.search` (bukan `useSearchParams`)
    karena komponen ini hidup di root layout; `useSearchParams` di sana memaksa
-   seluruh app masuk Suspense/prerender dinamis. Aman saat SSR — `window` tidak
+   seluruh app masuk Suspense/prerender dinamis. Aman saat SSR - `window` tidak
    ada → false. */
 function localOnboardingRestart(): boolean {
   if (typeof window === 'undefined') return false
@@ -93,7 +93,7 @@ function clearLocalOnboardingMarkers(): void {
     window.sessionStorage.removeItem(ONBOARDING_SESSION_KEY)
     window.sessionStorage.removeItem(ONBOARDING_SKIP_KEY)
   } catch {
-    /* private mode — status tetap dipaksa `needed` lewat state */
+    /* private mode - status tetap dipaksa `needed` lewat state */
   }
 }
 
@@ -102,7 +102,7 @@ function clearLocalOnboardingMarkers(): void {
    (tidak ada layar kosong baru), tetapi justru karena itu halaman sempat hidup
    sebelum status diketahui: pada tanggal 1–3, `useMonthlyReview()` di Dashboard
    langsung memunculkan popup "Bulan baru, lembaran baru", lalu gerbang
-   memindahkan user ke onboarding — popup itu berkedip ~1 detik dan terasa
+   memindahkan user ke onboarding - popup itu berkedip ~1 detik dan terasa
    seperti bug (keluhan pemilik produk setelah membayar).
 
    Perbaikannya BUKAN menahan render (itu menambah satu roundtrip kosong di
@@ -132,7 +132,7 @@ export function OnboardingGate({ children }: { children: ReactNode }) {
   const checked = useRef(false)
 
   /* Halaman publik adalah titik keluar/masuk akun (login, logout, checkout).
-     Saat itu terjadi, status milik akun sebelumnya HARUS dibuang — kalau tidak,
+     Saat itu terjadi, status milik akun sebelumnya HARUS dibuang - kalau tidak,
      akun berikutnya di tab yang sama bisa dianggap sudah onboarding. */
   useEffect(() => {
     if (!publicRoute) return
@@ -143,7 +143,7 @@ export function OnboardingGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (publicRoute) return
     /* Niat "mulai lagi" MENANG atas penanda selesai/lewati maupun jawaban server
-       — tanpa ini tombolnya terasa cuma me-refresh (lihat komentar helper).
+       - tanpa ini tombolnya terasa cuma me-refresh (lihat komentar helper).
        Dibaca LANGSUNG dari URL di dalam effect (bukan nilai hasil render) supaya
        tidak bergantung pada urutan kapan `location.search` diperbarui router. */
     if (onboardingRoute && localOnboardingRestart()) {
@@ -192,7 +192,7 @@ export function OnboardingGate({ children }: { children: ReactNode }) {
        tepat setelah flow selesai, penanda sesi sudah ditulis SEBELUM navigasi ke
        `/app`, sementara `status` di render ini masih `needed` (state baru
        diterapkan setelah effect). Tanpa penjaga itu user sempat dilempar balik ke
-       layar setup lalu dikembalikan lagi — terasa seperti refresh dua kali. */
+       layar setup lalu dikembalikan lagi - terasa seperti refresh dua kali. */
     if (
       status === 'needed' &&
       !onboardingRoute &&

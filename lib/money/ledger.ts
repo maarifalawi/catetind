@@ -1,4 +1,4 @@
-/* ── LEDGER KAS — SATU-SATUNYA SUMBER SALDO DOMPET (paket 40) ────────────────
+/* ── LEDGER KAS - SATU-SATUNYA SUMBER SALDO DOMPET (paket 40) ────────────────
    Sebelum paket 40 ada DUA daftar dompet dengan saldo berbeda di `lib/wallets.ts`
    (satu berbunyi Rp 1.850.000 untuk halaman Dompet & Kekayaan, satu lagi
    Rp 4.309.573 untuk Home & API), dan setiap halaman membaca yang berbeda-beda.
@@ -12,7 +12,7 @@
 
    Aturan yang membuat turunan ini bisa dipercaya:
      1. Uang selalu INTEGER rupiah (tidak ada pembulatan tersembunyi).
-     2. Arah uang dibaca dari `type`, bukan dari tanda angka — kecuali
+     2. Arah uang dibaca dari `type`, bukan dari tanda angka - kecuali
         `balance_adjustment`, yang memang selisih (bisa negatif).
      3. Baris `transfer`/`settlement` yang menyebut `counterWalletId` WAJIB
         naik-turun seimbang: keluar dari dompet sumber = masuk ke dompet lawan,
@@ -21,12 +21,12 @@
         idempotensi klien (produksi: `POST /api/transactions`), supaya double-tap
         tidak jadi dua catatan.
 
-   🚧 Di produksi file ini tetap murni — yang berubah cuma dari mana barisnya
+   🚧 Di produksi file ini tetap murni - yang berubah cuma dari mana barisnya
    datang: `SELECT * FROM ledger_rows WHERE user_id = auth.uid()` (Supabase),
    lalu `balanceOf()` dipakai view `user_net_worth`.
 
    Batas yang jujur: baris mock lama (transaksi Riwayat & Home) TIDAK punya baris
-   ledger — angkanya hidup di `lib/data/*` sebagai pajangan. Karena itu `opening`
+   ledger - angkanya hidup di `lib/data/*` sebagai pajangan. Karena itu `opening`
    dompet = saldo yang selama ini tertera, dan hanya catatan SESI (yang user catat
    sendiri di app) yang benar-benar menggerakkan saldo. */
 
@@ -42,14 +42,14 @@ export type LedgerRowType =
    * hutang/platform. Arah selalu keluar, jadi nominalnya selalu > 0.
    *
    * Sebelum paket ini, "Catat Bayar" cuma mengurangi `debt.remaining` tanpa
-   * menyentuh kas — akibatnya setiap pelunasan Rp 500.000 menaikkan Net Worth
+   * menyentuh kas - akibatnya setiap pelunasan Rp 500.000 menaikkan Net Worth
    * Rp 500.000 tanpa ada uang yang keluar (temuan audit #1).
    */
   | 'debt_payment'
   /** Terima pelunasan piutang: uang MASUK ke dompet (kebalikan `debt_payment`) */
   | 'receivable_payment'
   /**
-   * KEMBALIAN — satu-satunya baris kas yang BERTANDA, karena kembalian bisa
+   * KEMBALIAN - satu-satunya baris kas yang BERTANDA, karena kembalian bisa
    * mengalir dua arah dan arahnya tidak bisa dibaca dari jenisnya:
    *   `+` = kas MASUK (kita menerima uang lebih → harus kita kembalikan),
    *   `−` = kas KELUAR (kita menyerahkan uang lebih → harus kita terima lagi).
@@ -77,7 +77,7 @@ export interface LedgerRow {
    * Selalu integer rupiah.
    * `expense`/`income` selalu > 0 (arah dibaca dari `type`);
    * `transfer`/`settlement` > 0 (arah dibaca dari dompet sumber → lawan);
-   * `balance_adjustment` BERTANDA — selisih saldo asli vs saldo sistem.
+   * `balance_adjustment` BERTANDA - selisih saldo asli vs saldo sistem.
    */
   amount: number
   /** tanggal lokal `YYYY-MM-DD` (pola `lib/data/history.ts`) */
@@ -97,12 +97,12 @@ export function movesBetweenWallets(type: LedgerRowType): boolean {
 }
 
 /**
- * Efek satu baris terhadap SATU dompet — inti seluruh perhitungan saldo.
+ * Efek satu baris terhadap SATU dompet - inti seluruh perhitungan saldo.
  * `0` berarti baris ini tidak menyentuh dompet tersebut.
  *
  * `transfer`/`settlement` tanpa `counterWalletId` sengaja satu sisi: uangnya
  * keluar dari kas (mis. setoran ke celengan/tabungan yang belum jadi dompet di
- * ledger). Kalau nanti celengan jadi dompet sungguhan, tinggal isi lawannya —
+ * ledger). Kalau nanti celengan jadi dompet sungguhan, tinggal isi lawannya -
  * rumus di sini tidak perlu berubah.
  */
 export function walletDelta(row: LedgerRow, walletId: string): number {
@@ -141,7 +141,7 @@ export function balanceOf(
 
 /**
  * Perubahan bersih SATU baris terhadap seluruh kas user. Untuk transfer yang
- * punya lawan nilainya 0 (pindah dompet bukan pengeluaran) — inilah dasar
+ * punya lawan nilainya 0 (pindah dompet bukan pengeluaran) - inilah dasar
  * pemeriksaan "Σ transfer bersih 0".
  */
 export function netEffect(row: LedgerRow): number {
@@ -172,10 +172,10 @@ export function isSignedRow(type: LedgerRowType): boolean {
  * pernah sempat dibaca halaman.
  *
  * Dua lapis:
- *   1. bentuk baris — id unik, uang integer, nominal > 0 untuk baris berarah
+ *   1. bentuk baris - id unik, uang integer, nominal > 0 untuk baris berarah
  *      (kecuali `balance_adjustment` & `change` yang memang bertanda),
  *      transfer/settlement wajib punya lawan yang bukan dompetnya sendiri;
- *   2. kesamaan total — kalau `snapshot` diberikan:
+ *   2. kesamaan total - kalau `snapshot` diberikan:
  *        · Σ efek semua baris === Σ saldo − Σ opening (rupiah tidak hilang
  *          atau lahir dari mana pun), dan
  *        · saldo tiap dompet === opening + Σ barisnya (dua cara hitung yang
@@ -191,7 +191,7 @@ export function assertLedgerInvariant(
   const seen = new Set<string>()
   /* kunci idempotensi juga dijaga di lapis paling dasar (paket 42): kalau ada
      dua baris dengan `clientTxId` yang sama, itu artinya satu aksi tulis masuk
-     dua kali — persis "dua catatan identik" yang dilaporkan audit. Store sudah
+     dua kali - persis "dua catatan identik" yang dilaporkan audit. Store sudah
      menolaknya; penjaga ini memastikan jalur mana pun (termasuk state yang
      dihidrasi dari IndexedDB) tidak bisa lolos. */
   const seenClientTx = new Set<string>()

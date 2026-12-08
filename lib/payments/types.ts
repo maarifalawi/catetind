@@ -1,10 +1,10 @@
-/* ── TIPE PEMBAYARAN (paket 83) — CORE API, BUKAN HALAMAN SNAP ────────────────
+/* ── TIPE PEMBAYARAN (paket 83) - CORE API, BUKAN HALAMAN SNAP ────────────────
    Sejak paket 83 pembayaran ditagih dari halaman MILIK SENDIRI
    (`/checkout/bayar`) lewat Midtrans Core API, jadi bentuk datanya berubah dari
    "token Snap" menjadi "instruksi bayar" yang bisa digambar di dalam app:
    QRIS, nomor Virtual Account, tautan e-wallet, atau kode Mandiri Bill.
 
-   Yang tetap sama seperti paket 63: tidak ada satu pun angka uang di file ini —
+   Yang tetap sama seperti paket 63: tidak ada satu pun angka uang di file ini -
    nominal ditentukan route dari satu sumber harga (`lib/data/pricing.ts`), dan
    yang masuk ke sini hanya hasil yang sudah diputuskan server. */
 
@@ -15,7 +15,7 @@ export type PaymentPurpose = 'subscribe' | 'topup' | 'upgrade' | 'renew'
 /** niat pembayaran yang dikirim route ke provider */
 export interface PaymentIntent {
   purpose: PaymentPurpose
-  /** id pesanan unik (`order_id` Midtrans) — dipakai webhook untuk rekonsiliasi */
+  /** id pesanan unik (`order_id` Midtrans) - dipakai webhook untuk rekonsiliasi */
   orderId: string
   /** total dalam rupiah utuh (integer) */
   amount: number
@@ -23,7 +23,7 @@ export interface PaymentIntent {
   itemName: string
   planId?: string
   /**
-   * paket yang SUDAH dimiliki user saat `purpose: 'upgrade'` — hanya untuk
+   * paket yang SUDAH dimiliki user saat `purpose: 'upgrade'` - hanya untuk
    * jejak audit di provider; nominalnya tetap dihitung server dari
    * `lib/data/pricing.ts`. Sebelum paket 84 kolom ini bernama `period`.
    */
@@ -41,7 +41,7 @@ export interface PaymentIntent {
 }
 
 /**
- * Status pembayaran versi app — satu bahasa untuk DB, Midtrans, dan UI.
+ * Status pembayaran versi app - satu bahasa untuk DB, Midtrans, dan UI.
  * Diturunkan dari `transaction_status` + `fraud_status` Midtrans
  * (`paymentStateFromTransaction()` di `lib/payments/midtrans.ts`).
  */
@@ -62,13 +62,13 @@ export interface PaymentInstructionsVa {
   vaNumber: string
 }
 
-/** e-wallet (GoPay/ShopeePay) — tautan yang membuka aplikasinya */
+/** e-wallet (GoPay/ShopeePay) - tautan yang membuka aplikasinya */
 export interface PaymentInstructionsEwallet {
   channel: 'ewallet'
   deeplinkUrl: string
 }
 
-/** Mandiri Bill Payment — `biller_code` + `bill_key` */
+/** Mandiri Bill Payment - `biller_code` + `bill_key` */
 export interface PaymentInstructionsBill {
   channel: 'bill'
   billerCode: string
@@ -111,7 +111,7 @@ export interface TransactionDetails {
   instructions: PaymentInstructions | null
 }
 
-/** alasan pembayaran tidak tersedia — dipakai route untuk memilih status HTTP */
+/** alasan pembayaran tidak tersedia - dipakai route untuk memilih status HTTP */
 export type PaymentUnavailableReason = 'not-configured' | 'invalid' | 'provider' | 'not-found'
 
 /** hasil panggilan provider: sukses membawa nilai, gagal membawa status HTTP + pesan jujur */

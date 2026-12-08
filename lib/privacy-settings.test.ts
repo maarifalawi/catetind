@@ -61,7 +61,7 @@ describe('sensor sementara: pindah tab vs tombol mata (paket 44)', () => {
     expect(maskedForVisibility(true, autoMaskedForHidden(true))).toBe(true)
   })
 
-  it('yang DIPERSIST cuma pilihan user — sensor sementara tidak pernah disimpan', () => {
+  it('yang DIPERSIST cuma pilihan user - sensor sementara tidak pernah disimpan', () => {
     /* kalau sensor sementara ikut dipersist, `readMaskedSetting()` akan membaca
        sensor itu sebagai preferensi user dan mengurungnya di mode sensor. */
     expect(maskedSettingValue(false)).toBe('0')

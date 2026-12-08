@@ -2,7 +2,7 @@
 --
 -- Kenapa: store uang/tagihan/celengan/pengaturan hanya membaca server SEKALI per
 -- pemuatan halaman. Baris yang ditulis di perangkat/tab LAIN karena itu tidak
--- muncul sampai halaman dimuat ulang — terbaca user sebagai "transaksinya tidak
+-- muncul sampai halaman dimuat ulang - terbaca user sebagai "transaksinya tidak
 -- ada di perangkat saya", padahal barisnya ada di database.
 --
 -- Kode klien (`lib/money/store.ts`, `lib/money/bills-store.ts`,

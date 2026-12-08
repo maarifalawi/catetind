@@ -1,20 +1,20 @@
 import { MONTHLY_DAYS, rankOf, type BillingPeriod, type PlanId } from '@/lib/data/pricing'
 import { normalizeTier } from './plan'
 
-/* ── ATURAN PEMENUHAN — CERMIN TYPE-SCRIPT DARI RPC SQL (paket 85) ───────────
+/* ── ATURAN PEMENUHAN - CERMIN TYPE-SCRIPT DARI RPC SQL (paket 85) ───────────
    Sumber kebenarannya adalah `public.catetind_fulfill_purchase` di
    `supabase/migrations/20261014120000_catetind_prepaid_30_hari.sql`. Karena SQL
    tidak punya test di repo ini, aturan yang paling mahal-kalau-salah ditulis
    ulang di sini sebagai fungsi MURNI supaya bisa dikunci test:
 
-     1. pemenuhan selalu menghasilkan AKSES SELAMANYA — tidak ada masa aktif,
+     1. pemenuhan selalu menghasilkan AKSES SELAMANYA - tidak ada masa aktif,
         tidak ada penambahan hari (bug "+30 hari" hanya hidup di SQL lama);
      2. upgrade NAIK tier, tapi TIDAK PERNAH menurunkan (downgrade diabaikan);
      3. cabang top-up TIDAK menyentuh langganan sama sekali;
      4. nominal notifikasi yang beda dari yang seharusnya TIDAK dipenuhi.
 
    ⚠️ ATURAN INI HARUS SINKRON dengan SQL. Mengubah salah satu WAJIB mengubah
-   yang lain — sama seperti `LEGACY_TIER_MAP` (`lib/subscription/plan.ts`) yang
+   yang lain - sama seperti `LEGACY_TIER_MAP` (`lib/subscription/plan.ts`) yang
    harus sama dengan `catetind_normalize_tier` (SQL). */
 
 /** rank tier apa pun (lama ATAU baru); `0` = tak dikenal. Cermin `catetind_plan_rank`. */
@@ -116,4 +116,38 @@ export function resolveSubscriptionAfterPurchase(input: {
       ? existingTier
       : purchased
   return { tier, isLifetime: true, billingPeriod: 'lifetime', expiresAt: null }
+}
+
+/* ── TOP UP TOKEN AI: BERAPA TOKEN YANG BENAR-BENAR DIKREDITKAN ───────────────
+   Cermin TypeScript dari cabang `purpose = 'topup'` di
+   `public.catetind_fulfill_purchase` (migrasi 20261014120000). Fungsi SQL-nya
+   TIDAK punya test di repo ini, jadi aturan yang paling mahal-kalau-salah
+   ditulis ulang sebagai fungsi MURNI supaya bisa dikunci test:
+
+     1. notifikasi yang BELUM lunas (`pending`/`expire`/`deny`/…) tidak
+        mengkreditkan token apa pun;
+     2. notifikasi yang sama dikirim Midtrans DUA KALI tidak menambah dua kali
+        (`ai_addons.order_id` unik + `on conflict (order_id) do nothing`);
+     3. token yang dikreditkan = `addon_tokens` yang dicatat saat charge
+        (200.000 / 400.000 / 800.000), bukan nominal uangnya.
+
+   Webhook memakai fungsi ini untuk MELAPORKAN jumlah token yang dikreditkan
+   (`tokensCredited`) - angka audit yang bisa dicocokkan dengan `ai_addons`,
+   bukan klaim karangan. */
+export interface TopupCreditInput {
+  purpose?: string | null
+  /** token yang tercatat di baris `purchases.addon_tokens` */
+  addonTokens?: number | string | null
+  /** notifikasi menyatakan uang sudah diterima (`settlement`/`capture+accept`) */
+  settled: boolean
+  /** baris `purchases` sudah pernah dipenuhi sebelum notifikasi ini */
+  alreadyProcessed: boolean
+}
+
+export function topupTokensCredited(input: TopupCreditInput): number {
+  if (input.purpose !== 'topup') return 0
+  if (!input.settled) return 0
+  if (input.alreadyProcessed) return 0
+  const tokens = Number(input.addonTokens)
+  return Number.isFinite(tokens) ? Math.max(0, Math.round(tokens)) : 0
 }

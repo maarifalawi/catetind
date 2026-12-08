@@ -21,7 +21,7 @@ import { WALLET_SEED } from './wallets'
 
 /* ── Test alur HAPUS AKUN (paket 43 · audit Stage 6 #2) ───────────────────────
    Aturan yang dijaga di sini: setelah alur hapus akun, TIDAK ada penanda lokal
-   yang tertinggal, dan store uang benar-benar kosong — termasuk setelah state
+   yang tertinggal, dan store uang benar-benar kosong - termasuk setelah state
    itu dibaca ulang (`mergeMoneySnapshot`), karena di situlah dulu data bisa
    "lahir lagi". */
 
@@ -115,7 +115,7 @@ describe('purgeDeviceData', () => {
     expect(report.jointRowsCleared).toBe(INITIAL_JOINT_TRANSACTIONS.length)
     expect(getJointSnapshot().transactions).toHaveLength(0)
     expect(getJointSnapshot().members).toHaveLength(0)
-    /* tanpa `window` (lingkungan test) tidak ada penyimpanan untuk dibersihkan —
+    /* tanpa `window` (lingkungan test) tidak ada penyimpanan untuk dibersihkan -
        dan itu dikatakan apa adanya, bukan diklaim berhasil */
     expect(report.localStorageKeys).toEqual([])
     expect(report.sessionStorageKeys).toEqual([])
@@ -139,7 +139,7 @@ describe('purgeDeviceData', () => {
   })
 
   it('Hapus Akun juga membuang tombstone DOMPET yang dihapus user (paket 62)', async () => {
-    /* user menghapus satu dompet lebih dulu — tombstone-nya hidup di state & IndexedDB */
+    /* user menghapus satu dompet lebih dulu - tombstone-nya hidup di state & IndexedDB */
     const removal = removeWalletAccount('tunai')
     expect(removal).not.toBeNull()
     expect(getMoneySnapshot().removedWalletIds).toEqual(['tunai'])
@@ -224,7 +224,7 @@ describe('purgeDeviceData', () => {
 
     /* `loadMoneyState()` mengembalikan state terakhir yang ditulis ke penyimpanan
        (di browser: record IndexedDB). Di lingkungan test, jalur itu memakai
-       jaring memory — jalur yang SAMA yang dipakai app saat IndexedDB diblokir. */
+       jaring memory - jalur yang SAMA yang dipakai app saat IndexedDB diblokir. */
     const persisted = await loadMoneyState<PersistedMoney>()
 
     expect(persisted).toEqual({
@@ -232,9 +232,9 @@ describe('purgeDeviceData', () => {
       rows: [],
       removedIds: [],
       /* tombstone dompet juga kosong (paket 62): hapus akun berarti tidak ada satu
-         pun jejak dompet di perangkat ini — termasuk dompet yang dihapus user */
+         pun jejak dompet di perangkat ini - termasuk dompet yang dihapus user */
       removedWalletIds: [],
-      /* hasil edit baris mock ikut kosong (paket 48) — hapus akun berarti tidak
+      /* hasil edit baris mock ikut kosong (paket 48) - hapus akun berarti tidak
          ada satu pun jejak data di perangkat ini */
       rowOverrides: {},
       syncedIds: [],

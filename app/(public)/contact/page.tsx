@@ -9,7 +9,7 @@ import { SITE_ORIGIN } from '@/lib/site'
    Halaman publik (daftar di `PUBLIC_ROUTES` + `FOCUS_ROUTES`). Navbar dan
    footer memakai `basePath="/"`: anchor section (#mission, #pricing, #faq,
    #card-1..4) dibuka di landing utama, bukan menunjuk anchor mati di halaman
-   ini. Route ini sengaja tipis — isi & copy ada di
+   ini. Route ini sengaja tipis - isi & copy ada di
    `components/landing/lp/contact*.tsx` dan `LP_CONTACT`. */
 
 export const metadata: Metadata = {

@@ -1,5 +1,5 @@
 /**
- * scripts/qa/probe.mjs — probe HTTP cepat (tanpa browser) untuk memeriksa
+ * scripts/qa/probe.mjs - probe HTTP cepat (tanpa browser) untuk memeriksa
  * keputusan middleware terhadap satu akun uji.
  *
  * Pakai: node scripts/qa/probe.mjs --route=/joint --plan=free

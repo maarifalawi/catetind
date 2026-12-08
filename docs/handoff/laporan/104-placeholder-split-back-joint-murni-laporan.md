@@ -1,8 +1,8 @@
-# Laporan 104 — Placeholder terbaca sebagai tempat isi · kembali dari Atur Pembagian · Joint murni buku besar
+# Laporan 104 - Placeholder terbaca sebagai tempat isi · kembali dari Atur Pembagian · Joint murni buku besar
 
 Tanggal: 11 Nov 2026 · Permintaan pemilik produk (satu paket, empat bagian):
 
-1. **Semua placeholder** harus terlihat sebagai *tempat mengisi*, bukan seperti teks biasa —
+1. **Semua placeholder** harus terlihat sebagai *tempat mengisi*, bukan seperti teks biasa -
    user tidak tahu kolomnya bisa diketik.
 2. Dari form **Catat Bareng** → **Atur Pembagian** → sheet baru itu jangan cuma punya tombol
    tutup; harus ada **kembali**, dan **nominal yang sudah diisi tidak boleh hilang** (kecuali
@@ -18,7 +18,7 @@ Tanggal: 11 Nov 2026 · Permintaan pemilik produk (satu paket, empat bagian):
 ### Akar masalah
 - Resep "placeholder = miring + lebih lembut + bobot normal" sebenarnya **sudah ada** di repo,
   tapi hanya di SATU field (`onboarding-step-first-transaction.tsx`, lengkap dengan komentarnya).
-  Field lain memakai `placeholder:text-forest-muted` — warna & bobot yang SAMA dengan teks yang
+  Field lain memakai `placeholder:text-forest-muted` - warna & bobot yang SAMA dengan teks yang
   diketik, jadi terbaca sebagai isi.
 - Tiga field nominal besar justru memakai `placeholder:text-forest/[0.14]` / `/15` → praktis
   tak terlihat.
@@ -26,7 +26,7 @@ Tanggal: 11 Nov 2026 · Permintaan pemilik produk (satu paket, empat bagian):
   nominal engine, nominal onboarding (2 layar), saldo onboarding.
 
 ### Perbaikan
-- **`app/globals.css`** — aturan global (di luar `@layer`, pola yang sama dengan aturan global
+- **`app/globals.css`** - aturan global (di luar `@layer`, pola yang sama dengan aturan global
   lain supaya menang dari utility Tailwind tanpa `!important`):
   ```css
   input::placeholder,
@@ -37,7 +37,7 @@ Tanggal: 11 Nov 2026 · Permintaan pemilik produk (satu paket, empat bagian):
     opacity: 1;
   }
   ```
-  Efek: **semua** placeholder (47 atribut di ~35 file) kini miring & terbaca — pembeda jelas dari
+  Efek: **semua** placeholder (47 atribut di ~35 file) kini miring & terbaca - pembeda jelas dari
   teks tegak yang diketik. Tidak perlu menyentuh satu per satu.
 - **Cangkang field** untuk input yang telanjang, memakai idiom yang sudah ada di
   `sync-balance-modal.tsx` (`border-2 border-dashed border-oat` + `focus-within:border-mint`):
@@ -45,7 +45,7 @@ Tanggal: 11 Nov 2026 · Permintaan pemilik produk (satu paket, empat bagian):
   `onboarding-step-income.tsx` (pemasukan bulanan + saldo dompet).
 - Utility `placeholder:text-forest/[0.14]` di tiga field itu **dihapus** supaya tidak ada lagi
   niat "sembunyikan placeholder" yang bertabrakan dengan aturan global.
-- Teks placeholder **tidak** diubah — yang diperbaiki cara tampilnya.
+- Teks placeholder **tidak** diubah - yang diperbaiki cara tampilnya.
 
 ---
 
@@ -62,7 +62,7 @@ state internal engine. Sheet pembagian juga hanya punya tombol X.
 ### Perbaikan
 | File | Perubahan |
 |---|---|
-| `components/dashboard/transaction-input-engine.tsx` | prop baru `resumeDraft` (isian awal saat panel dibuka) + `onDraftChange` (laporan isian ke shell). `onAmountChange` **dihapus** — satu pintu laporan saja. Auto-focus tidak diambil kalau isinya dipulihkan. |
+| `components/dashboard/transaction-input-engine.tsx` | prop baru `resumeDraft` (isian awal saat panel dibuka) + `onDraftChange` (laporan isian ke shell). `onAmountChange` **dihapus** - satu pintu laporan saja. Auto-focus tidak diambil kalau isinya dipulihkan. |
 | `lib/data/transaction-form-reset.ts` | fungsi murni `transactionFormResume()` (nominal → bentuk kanon ribuan, tipe pilihan user menang atas tipe bawaan). |
 | `lib/data/transaction-form-reset.test.ts` | 4 test baru (1966 test total). |
 | `components/catetind/budget-sheet.tsx` | prop opsional `onBack` → tombol **←** di kiri judul. Sheet lain tidak berubah. |
@@ -86,7 +86,7 @@ catatannya, sedangkan **X** hanya menutup sheet.
 
 ---
 
-## 3. "Sumber Dana" dihapus — Joint kembali murni buku besar
+## 3. "Sumber Dana" dihapus - Joint kembali murni buku besar
 
 ### Aturan yang berlaku (dan aturan awalnya)
 `lib/data/joint.ts` (header) menulis model akuntansinya: Dompet Bersama adalah **shared ledger**,
@@ -98,18 +98,18 @@ Jadi **aturan awalnya memang joint tidak menyentuh dompet**. "Sumber Dana" (dan 
 modal Lunasi) adalah pengecualian yang ditambahkan belakangan.
 
 ### Perbaikan (pilihan pemilik produk: hapus dua-duanya, store tetap)
-- `components/catetind/joint-add-sheet.tsx` — blok **Sumber Dana** + prop
+- `components/catetind/joint-add-sheet.tsx` - blok **Sumber Dana** + prop
   `walletOptions`/`cashWalletId`/`onCashWalletChange` dihapus; submit tidak lagi mengirim
   `cashWalletId`.
-- `components/catetind/joint-settlement-modal.tsx` — blok **"Dompet untuk transfer (opsional)"**
+- `components/catetind/joint-settlement-modal.tsx` - blok **"Dompet untuk transfer (opsional)"**
   dihapus; `onSettle` sekarang `(method) => void`.
-- `components/catetind/joint-screen.tsx` — state `cashWalletId`, `settleWalletId`,
+- `components/catetind/joint-screen.tsx` - state `cashWalletId`, `settleWalletId`,
   `moneySnapshot`/`cashWalletOptions` (+ import store uang) dihapus; `handleSettle` tidak lagi
   menerima/meneruskan `cashWalletId`, dan toast "dompetnya belum bergerak" ikut hilang.
 - **`lib/money/joint-store.ts` & test-nya TIDAK diubah.** Dukungan `cashWalletId`/`cashRowId`
   tetap dipertahankan supaya catatan/settle **data lama** masih bisa mencabut/mengembalikan baris
   kasnya saat dihapus (dan supaya test yang mengunci jalur itu tetap hijau).
-- Banner "Dompet: <nama dompet bersama>" tetap ada — itu label dompet bersama, read-only, tidak
+- Banner "Dompet: <nama dompet bersama>" tetap ada - itu label dompet bersama, read-only, tidak
   menggeser saldo.
 
 Dampak: mencatat pengeluaran bareng **tidak lagi** mengubah saldo dompet pribadi mana pun dan

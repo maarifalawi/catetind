@@ -4,18 +4,18 @@ import { restConfigured, restRpc } from './rest'
 
 /* ── STATUS UNDANGAN DI SERVER (paket 100) ───────────────────────────────────
    `/join/[code]` adalah halaman PUBLIK yang dibuka dari chat. Sebelum ini status
-   undangannya dihitung `lib/invite-store.ts` — yaitu `localStorage` PERANGKAT
+   undangannya dihitung `lib/invite-store.ts` - yaitu `localStorage` PERANGKAT
    PENGUNDANG. Di perangkat orang yang diundang store itu kosong, jadi kode yang
    benar-benar ada di tabel `invite_codes` tetap ditampilkan "Kodenya nggak
    ketemu" pada render pertama (dan judul/metadata-nya ikut salah).
 
    Fungsi ini memanggil RPC `catetind_resolve_invite` dari SERVER memakai kunci
-   anon — bukan kebocoran: RPC itu `security definer`, sengaja dibuka untuk `anon`
+   anon - bukan kebocoran: RPC itu `security definer`, sengaja dibuka untuk `anon`
    (halaman ini harus bisa dibaca sebelum user masuk), dan hanya mengembalikan
    status + nama dompet + nama panggilan pengundang. Isi dompet tidak pernah ikut.
 
    `null` = RPC/backend belum tersedia (migrasi belum jalan, env kosong, jaringan
-   mati). Pemanggil lalu memakai jalur lokal seperti sebelumnya — bukan halaman
+   mati). Pemanggil lalu memakai jalur lokal seperti sebelumnya - bukan halaman
    kosong. */
 
 interface ResolveInviteRow {
@@ -35,7 +35,7 @@ export async function resolveInviteStatusOnServer(
 
   try {
     /* kunci anon dipakai sebagai token DAN apikey: perannya `anon`, persis
-       pemanggil yang belum masuk — bukan kunci rahasia mana pun. */
+       pemanggil yang belum masuk - bukan kunci rahasia mana pun. */
     const anon = supabaseAnonKey()
     const result = await restRpc<ResolveInviteRow[]>(
       'catetind_resolve_invite',

@@ -1,5 +1,5 @@
 /* Alat sekali pakai: outline section About/Pricing/FAQ dari situs live Framer.
-   Dihapus setelah pemakaian — bukan bagian dari repo. */
+   Dihapus setelah pemakaian - bukan bagian dari repo. */
 import { chromium } from 'playwright-core'
 
 const browser = await chromium.launch({ channel: 'msedge', headless: true })

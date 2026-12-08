@@ -35,12 +35,12 @@ import { HISTORY_TODAY_ISO, localISODate } from '@/lib/data/history'
    Empat skenario yang diminta audit, dijalankan pada LAPIS YANG BENAR-BENAR
    MEMUTUSKAN hasilnya: store uang (`lib/money/*`) dan mesin ledger bersama
    (`lib/data/joint-ledger.ts`). Di repo ini tidak ada DOM/Playwright, dan
-   menambah dependency butuh izin eksplisit — jadi yang diperkuat adalah test
+   menambah dependency butuh izin eksplisit - jadi yang diperkuat adalah test
    unit di titik keputusan uang, bukan test yang mengklik tombol lalu berharap.
 
    Kenapa ini bukan "test palsu": setiap skenario menegaskan angka yang MUNCUL di
    halaman (saldo dompet, Net Worth, daftar catatan, HUD) lewat fungsi yang sama
-   dengan yang dibaca halaman-halaman itu — bukan lewat salinan rumus.
+   dengan yang dibaca halaman-halaman itu - bukan lewat salinan rumus.
    Langkah manual yang tidak bisa dijalankan lingkungan ini (browser 375/1440 px)
    tertulis sebagai checklist di laporan paket ini. */
 
@@ -73,7 +73,7 @@ beforeEach(() => {
   resetMoneyStore()
 })
 
-describe('Skenario A — catat pengeluaran: saldo & HUD ikut berubah', () => {
+describe('Skenario A - catat pengeluaran: saldo & HUD ikut berubah', () => {
   it('saldo dompet, total kas, daftar catatan, dan jatah harian bergerak bersama', () => {
     const bcaBefore = walletBalance(getMoneySnapshot(), 'bca')
     const cashBefore = cashTotal(getMoneySnapshot())
@@ -90,13 +90,13 @@ describe('Skenario A — catat pengeluaran: saldo & HUD ikut berubah', () => {
     expect(listed.map((tx) => tx.name)).toContain('Makan siang')
 
     /* HUD: kartu di Home memakai `DAILY_HUD` (konstanta pacing mock), jadi yang
-       dibuktikan di sini adalah INPUT-nya — `computeDailyHud` benar-benar turun
+       dibuktikan di sini adalah INPUT-nya - `computeDailyHud` benar-benar turun
        ketika pengeluaran hari ini dibaca dari store, bukan dari konstanta.
 
        Tanggal pembanding = `localISODate()` (tanggal yang dipakai store saat
        menulis baris), BUKAN `HISTORY_TODAY_ISO`. Sejak audit 46: konstanta demo
        itu dipatok '2026-09-27', sedangkan mesin yang menjalankan test bisa
-       berada di tanggal lain — membandingkan dengan konstanta membuat test ini
+       berada di tanggal lain - membandingkan dengan konstanta membuat test ini
        gagal bukan karena uangnya salah, tapi karena kalender mesinnya beda
        (terbukti: dengan TZ yang membuat tanggal lokal = 27 Sep, test-nya hijau).
        Yang ingin dijaga test ini adalah "baris yang baru dicatat muncul di daftar
@@ -114,7 +114,7 @@ describe('Skenario A — catat pengeluaran: saldo & HUD ikut berubah', () => {
   })
 })
 
-describe('Skenario B — split joint 60/40: nominal transfer benar', () => {
+describe('Skenario B - split joint 60/40: nominal transfer benar', () => {
   it('membebankan 60% ke aku & 40% ke pasangan, tanpa rupiah hilang', () => {
     const shares = sharesOf(
       jointTx({
@@ -149,7 +149,7 @@ describe('Skenario B — split joint 60/40: nominal transfer benar', () => {
   })
 })
 
-describe('Skenario C — koreksi saldo: Net Worth ikut', () => {
+describe('Skenario C - koreksi saldo: Net Worth ikut', () => {
   it('menaikkan saldo dompet & Net Worth dengan selisih yang sama', () => {
     const before = netWorthNow()
 
@@ -171,7 +171,7 @@ describe('Skenario C — koreksi saldo: Net Worth ikut', () => {
   })
 })
 
-describe('Skenario D — hapus catatan: bertahan lintas halaman & lintas refresh', () => {
+describe('Skenario D - hapus catatan: bertahan lintas halaman & lintas refresh', () => {
   it('baris hilang dari SEMUA daftar halaman dan tetap hilang setelah state dibaca ulang', () => {
     const row = postExpense({ walletId: 'bca', amount: 30_000, note: 'Kopi' }) as MoneyRow
     expect(recordedTransactions(getMoneySnapshot())).toHaveLength(1)
@@ -183,7 +183,7 @@ describe('Skenario D — hapus catatan: bertahan lintas halaman & lintas refresh
     expect(isRowRemoved(getMoneySnapshot(), row.id)).toBe(true)
 
     /* SIMULASI REFRESH/PINDAH HALAMAN: state dibaca ulang dari penyimpanan yang
-       sama seperti saat hidrasi IndexedDB — tombstone-nya bertahan, jadi barisnya
+       sama seperti saat hidrasi IndexedDB - tombstone-nya bertahan, jadi barisnya
        tidak "lahir lagi" (temuan audit #7 versi lama). */
     const snapshot = getMoneySnapshot()
     const afterReload = mergeMoneySnapshot({
@@ -198,8 +198,8 @@ describe('Skenario D — hapus catatan: bertahan lintas halaman & lintas refresh
   })
 })
 
-/* ── Skenario E — KATEGORI CATATAN MANUAL = PILIHAN USER (paket 54) ───────────
-   Keluhannya: "Kategori di form tambah transaksi jangan otomatis — diinput
+/* ── Skenario E - KATEGORI CATATAN MANUAL = PILIHAN USER (paket 54) ───────────
+   Keluhannya: "Kategori di form tambah transaksi jangan otomatis - diinput
    manual saja oleh user." Dulu engine mengirim `type.suggested` (Pengeluaran →
    Makanan, Pemasukan → Gaji Utama, Tabungan → Dana Darurat, Transfer →
    Transfer), jadi Riwayat penuh kategori yang tidak pernah dipilih siapa pun.
@@ -210,7 +210,7 @@ describe('Skenario D — hapus catatan: bertahan lintas halaman & lintas refresh
    engine saat user menekan "Catat", dan baris hasilnya dibaca dengan fungsi yang
    sama dengan halaman Riwayat (`recordedTransactions`, `filterHistoryTransactions`). */
 
-describe('Skenario E — kategori manual = pilihan user, bukan tebakan tipe', () => {
+describe('Skenario E - kategori manual = pilihan user, bukan tebakan tipe', () => {
   /** jalur tulis engine saat "Catat": putuskan kategori → tulis draft */
   function recordManual(type: TransactionType, picked: string) {
     const decision = manualCategoryChoice({ editing: false, type, picked })
@@ -242,7 +242,7 @@ describe('Skenario E — kategori manual = pilihan user, bukan tebakan tipe', ()
   })
 
   it('tabungan pakai kategori TETAP tipenya; transfer DITOLAK dari jalur ini (paket 55)', () => {
-    /* form tidak menanyakan kategori di tipe ini — dan yang tersimpan bukan
+    /* form tidak menanyakan kategori di tipe ini - dan yang tersimpan bukan
        kategori karangan, tapi label aturannya */
     expect(recordManual('saving', '')?.category).toBe('Tabungan')
 
@@ -250,7 +250,7 @@ describe('Skenario E — kategori manual = pilihan user, bukan tebakan tipe', ()
        sudah tidak ditawarkan form (butuh dompet tujuan), dan store menolaknya
        sebagai pagar terakhir (`postTransaction` → `null`, tanpa satu baris pun).
        Dulu barisnya lahir SATU SISI: uangnya keluar dari dompet dan tidak
-       mendarat di mana pun — bug "transfer ngambang" yang ditutup paket ini. */
+       mendarat di mana pun - bug "transfer ngambang" yang ditutup paket ini. */
     expect(() => recordManual('transfer', '')).toThrow()
     expect(recordedTransactions(getMoneySnapshot()).map((tx) => tx.category)).toEqual(['Tabungan'])
   })
@@ -261,7 +261,7 @@ describe('Skenario E — kategori manual = pilihan user, bukan tebakan tipe', ()
   })
 
   it('kategori di luar daftar kanon tidak bisa tersimpan dari jalur manual', () => {
-    /* 'Proyek' / 'Antar Dompet': semuanya berhenti di keputusan — tidak ada baris
+    /* 'Proyek' / 'Antar Dompet': semuanya berhenti di keputusan - tidak ada baris
        yang mustahil difilter di Riwayat */
     expect(recordManual('expense', 'Proyek')).toBeNull()
     /* dan `transfer` (paket 55) berhenti lebih awal lagi: store menolak tipenya,

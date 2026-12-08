@@ -1,4 +1,4 @@
-# Laporan 111 — Dashboard Mobile, "Jatah Ditahan", dan Stempel Harga
+# Laporan 111 - Dashboard Mobile, "Jatah Ditahan", dan Stempel Harga
 
 > **Tanggal:** 6 Des 2026
 > **Pemicu (kutipan pemilik produk):** *"pas buka website selalu kaya gini kalo di mobile, padahal loadingnya udah selesai, tapi gambarnya dan elemennya belum muncul semua"*, *"dashboard juga seperti ini, ngelag"*, *"hilangin captionnya, jadi pure Dompet & Akun aja"*, *"maksud jatah ditahan tuh kaya gimana? coba jelasin dengan jelas dan alurnya gimana? apakah ada kesalahan disini?"*, *"baru aja gua update, tapi terakhir di perbaruinya itu ngga real time"*.
@@ -31,7 +31,7 @@
 ### 2.4 Laci "Lainnya" (`components/MobileBottomNav.tsx`)
 - Caption per tile dihapus → tile = ikon + nama. Satu-satunya baris yang tersisa: `"Buka di {paket}"` saat menu terkunci (status, bukan caption). Kartu "Pindah Dana" tidak diubah.
 
-### 2.5 "Jatah ditahan" — angka yang bisa dijelaskan (`lib/data/budget.ts`, `daily-hud-summary.tsx`, `budget-screen.tsx`, `daily-hud-card.tsx`)
+### 2.5 "Jatah ditahan" - angka yang bisa dijelaskan (`lib/data/budget.ts`, `daily-hud-summary.tsx`, `budget-screen.tsx`, `daily-hud-card.tsx`)
 - Copy lama *"Saldo tidak cukup untuk penuhi target celengan bulan ini"* **salah menyebut sebab** (rumus tidak pernah membaca saldo dompet). Diganti kalimat yang menyebut bahan hitungan sebenarnya.
 - Kartu `/budget` kini MERINCI: `Pemasukan periode ini − Cicilan − Celengan periode ini − Pengeluaran = Kurang`, lalu daftar "Celengan yang paling menagih" (maks 3, dari `sinkingFundBreakdown()`), plus dua CTA: "Kelola celengan" (pindah zona di halaman yang sama) dan "Atur pemasukan & cicilan".
 - Kartu ringkas Home menambah pintu "Lihat rinciannya" → `/budget`.
@@ -48,8 +48,8 @@
 | `pnpm exec tsc --noEmit` | bersih |
 | `pnpm test` | **2221/2221 lulus** (163 berkas) |
 | `pnpm build` | lolos (Next 16.3.3) |
-| `node scripts/qa/mobile-paint.mjs` (baru, `qa:paint`) | **10/10 lulus** — kartu dompet opak 1.745 ms · 4 kartu `opacity=1` (sebelum: tembus pandang) · tetap opak setelah animasi · recharts dinamis tetap ter-render · dashboard TETAP tampil walau `/api/session` diblokir |
-| `node scripts/qa/wealth-flow.mjs` | **41/41 lulus** — termasuk cek baru: stempel `Terakhir diperbarui 6 Des 2026, 16:02` = jam update (dulu selalu 07:00) |
+| `node scripts/qa/mobile-paint.mjs` (baru, `qa:paint`) | **10/10 lulus** - kartu dompet opak 1.745 ms · 4 kartu `opacity=1` (sebelum: tembus pandang) · tetap opak setelah animasi · recharts dinamis tetap ter-render · dashboard TETAP tampil walau `/api/session` diblokir |
+| `node scripts/qa/wealth-flow.mjs` | **41/41 lulus** - termasuk cek baru: stempel `Terakhir diperbarui 6 Des 2026, 16:02` = jam update (dulu selalu 07:00) |
 | `node scripts/qa/navigation.mjs` | 29/29 lulus |
 | `node scripts/qa/perf-tabs.mjs` | 14/14 lulus (Riwayat 913 ms · Budget 850 ms) |
 | `qa-shots/mobile-dashboard.png` | kartu depan opak penuh, kartu belakang hanya tepi atas yang mengintip |

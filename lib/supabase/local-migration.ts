@@ -21,7 +21,7 @@ import { patchUserSettings } from './user-settings-remote'
    Karena itu migrasi ini: (1) hanya jalan SEKALI per akun (penanda
    `catet-ind-migrated-v1:<userId>`), (2) idempotent di sisi server lewat
    `client_tx_id` + `on conflict`, jadi menekan refresh di tengah proses pun
-   tidak menggandakan baris, dan (3) tidak menghapus apa pun di perangkat —
+   tidak menggandakan baris, dan (3) tidak menghapus apa pun di perangkat -
    IndexedDB tetap jadi cache offline (Stage 5 tidak diturunkan). */
 
 const FLAG_PREFIX = 'catet-ind-migrated-v1'
@@ -177,7 +177,7 @@ export async function migrateLocalDataToServer(
   })
 
   /* Penanda dipasang HANYA kalau semua baris benar-benar sampai. Kalau tidak,
-     percobaan berikutnya mengirim ulang — dan itu aman (idempotent). */
+     percobaan berikutnya mengirim ulang - dan itu aman (idempotent). */
   if (wallets === walletsToImport.length && rows === rowsToImport.length) {
     markMigrated(input.userId)
     return { ran: true, alreadyDone: false, needsConsent: false, wallets, rows, settings }

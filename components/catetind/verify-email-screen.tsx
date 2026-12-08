@@ -27,15 +27,15 @@ import {
 } from '@/lib/data/auth'
 import { completeMagicLink, sendLoginLink, verifyEmailOtp, navigateAfterSignIn } from '@/lib/session-client'
 
-/* ── Cek Email / Callback (/login/verify) — inventaris #9 · PRD 5931–5933 ─────
+/* ── Cek Email / Callback (/login/verify) - inventaris #9 · PRD 5931–5933 ─────
    Halaman ini adalah tempat user MENUNGGU, dan menunggu yang hampa adalah
    tempat orang menutup app. Tapi "jangan hampa" TIDAK berarti "tulis sebanyak
-   mungkin" — revisi desain memangkas dinding teksnya (eyebrow, paragraf netra-
+   mungkin" - revisi desain memangkas dinding teksnya (eyebrow, paragraf netra-
    litas, daftar 3 langkah, catatan umur tautan) sampai yang tersisa cuma yang
    benar-benar dipakai:
 
      • TATA LETAK: kepala halaman gaya landing (pill eyebrow + H1 display +
-       subjudul) dan satu kartu putih ber-hairline — bukan lagi panel batik
+       subjudul) dan satu kartu putih ber-hairline - bukan lagi panel batik
        dua kolom;
      • alamat emailnya DITAMPILKAN (dari `?email=`) → user yakin tautannya ke
        alamat yang benar;
@@ -58,15 +58,15 @@ export function VerifyEmailScreen({
 }: {
   email: string
   expired: boolean
-  /** `?code=` dari tautan email (PKCE) — ditukar jadi sesi saat halaman dibuka */
+  /** `?code=` dari tautan email (PKCE) - ditukar jadi sesi saat halaman dibuka */
   code?: string
-  /** `?next=` yang sudah disaring server — halaman tujuan setelah sesi jadi */
+  /** `?next=` yang sudah disaring server - halaman tujuan setelah sesi jadi */
   next?: string | null
 }) {
   const reduceMotion = useReducedMotion()
 
   /**
-   * Permintaan sesi sedang berjalan — baik menukar `?code=` dari tautan email
+   * Permintaan sesi sedang berjalan - baik menukar `?code=` dari tautan email
    * maupun memverifikasi kode 6 angka yang diketik user.
    */
   const [signingIn, setSigningIn] = useState(false)
@@ -75,11 +75,11 @@ export function VerifyEmailScreen({
   /** true = tautan/kode sudah terbukti tidak berlaku lagi (state kedaluwarsa) */
   const [linkExpired, setLinkExpired] = useState(expired)
 
-  /** hitung mundur kirim ulang — mulai dari penuh karena email barusan dikirim */
+  /** hitung mundur kirim ulang - mulai dari penuh karena email barusan dikirim */
   const [secondsLeft, setSecondsLeft] = useState(RESEND_SECONDS)
   /** umpan balik setelah kirim ulang (di samping toast, biar terbaca screen reader) */
   const [resent, setResent] = useState(false)
-  /** pengingat konfirmasi di atas harus hilang sendiri — bukan menumpuk selamanya */
+  /** pengingat konfirmasi di atas harus hilang sendiri - bukan menumpuk selamanya */
   const resentTimerRef = useRef<number | null>(null)
 
   const trimmedEmail = email.trim()
@@ -119,7 +119,7 @@ export function VerifyEmailScreen({
       }
       toast.success(SESSION_COPY.signInToast)
       /* reload penuh: store domain hidup di memory modul (lihat
-         `navigateAfterSignIn`) — jangan biarkan tab ini memakai state lama */
+         `navigateAfterSignIn`) - jangan biarkan tab ini memakai state lama */
       navigateAfterSignIn(landing)
     })()
     return () => {
@@ -127,7 +127,7 @@ export function VerifyEmailScreen({
     }
   }, [code, landing])
 
-  /** masuk dengan kode 6 angka dari email — jalur kedua, untuk kode yang diketik */
+  /** masuk dengan kode 6 angka dari email - jalur kedua, untuk kode yang diketik */
   async function handleVerifyOtp() {
     if (signingIn) return
     setSigningIn(true)
@@ -152,7 +152,7 @@ export function VerifyEmailScreen({
         toast.error(VERIFY_COPY.resendFailed, { description: result.error })
         return
       }
-      /* jalur pemilik tidak mengirim email — jangan mengaku "tautan baru dikirim" */
+      /* jalur pemilik tidak mengirim email - jangan mengaku "tautan baru dikirim" */
       if (result.emailSent === false) {
         toast.success(LOGIN_COPY.ownerCodeToast, { description: LOGIN_COPY.ownerCodeToastDescription })
         return
@@ -176,7 +176,7 @@ export function VerifyEmailScreen({
   return (
     <section className="w-full bg-canvas px-5 pt-[120px] pb-20 landing-tab:px-10 landing-tab:pt-[160px] landing:pt-[180px] landing:pb-[120px]">
       <div className="mx-auto flex w-full max-w-[560px] flex-col items-center gap-8">
-        {/* kepala halaman — resep yang sama dengan hero landing */}
+        {/* kepala halaman - resep yang sama dengan hero landing */}
         <header className="flex w-full flex-col items-center gap-4 text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-canvas py-0.5 pr-4 pl-0.5 ring-1 ring-soil/10">
             <span className="flex size-6 items-center justify-center rounded-full bg-sage">
@@ -189,7 +189,7 @@ export function VerifyEmailScreen({
           </h1>
         </header>
 
-        {/* kartu status + kode masuk — satu permukaan putih ber-hairline */}
+        {/* kartu status + kode masuk - satu permukaan putih ber-hairline */}
         <div className="w-full rounded-[28px] bg-cream p-6 ring-1 ring-soil/10 shadow-landing-soft landing:p-8">
           <div className="flex w-full flex-col">
 
@@ -215,7 +215,7 @@ export function VerifyEmailScreen({
               )}
             </AnimatePresence>
 
-            {/* konfirmasi kirim ulang: teks di halaman, bukan toast saja — user yang
+            {/* konfirmasi kirim ulang: teks di halaman, bukan toast saja - user yang
                 menatap layar & screen reader sama-sama tahu apa yang baru terjadi */}
             <AnimatePresence initial={false}>
               {resent && (
@@ -293,7 +293,7 @@ export function VerifyEmailScreen({
 /**
  * Tombol "Kirim ulang" ber-hitung-mundur. Sengaja MENAMPILKAN sisa waktunya
  * (bukan tombol mati tanpa keterangan): rate-limit itu aturan kami, jadi kami
- * yang menjelaskannya — user tidak boleh menebak kenapa tombolnya diam.
+ * yang menjelaskannya - user tidak boleh menebak kenapa tombolnya diam.
  *
  * `expiredTone` = varian di atas kartu Cantelope; kontras dibalik (hitam solid
  * dengan teks cream) supaya tetap terbaca ≥ 4.5:1 di permukaan terang.
@@ -335,7 +335,7 @@ function ResendButton({
 
 /**
  * Varian "tautan terkirim". Tujuan utamanya bukan memberi tahu ada email, tapi
- * memberi KEYAKINAN: alamatnya benar, pengirimnya jelas — lalu menyediakan dua
+ * memberi KEYAKINAN: alamatnya benar, pengirimnya jelas - lalu menyediakan dua
  * aksi nyata (buka email / kirim ulang). Catatan panjang soal "tautan sekali
  * pakai" sudah dipangkas (revisi desain): ia tidak dipakai untuk apa pun.
  */
@@ -400,7 +400,7 @@ function SentCard({
 
 /**
  * Varian "tautan kedaluwarsa / sudah dipakai". Nada kartunya sengaja
- * menenangkan (Cantelope, bukan merah — CONTEXT-WAJIB §5.3): yang dibutuhkan
+ * menenangkan (Cantelope, bukan merah - CONTEXT-WAJIB §5.3): yang dibutuhkan
  * user bukan teguran, tapi satu langkah pemulihan yang jelas.
  */
 function ExpiredCard({

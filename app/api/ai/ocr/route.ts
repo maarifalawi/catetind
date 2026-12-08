@@ -13,7 +13,7 @@ import { normalizeExtraction, type RawExtraction } from '@/lib/ai/extract'
 import { allowAiCall } from '@/lib/ai/rate-limit'
 import { requireCapability } from '@/lib/subscription/capability'
 
-/* ── POST /api/ai/ocr — baca STRUK via vision (Domain 2A.2 Mode 2) ───────────
+/* ── POST /api/ai/ocr - baca STRUK via vision (Domain 2A.2 Mode 2) ───────────
    Body: `{ image: string, mimeType?: string }` di mana `image` adalah base64
    (boleh berupa data URL `data:image/png;base64,…`). Sejak paket 87 `mimeType`
    hanya diterima demi kompatibilitas klien lama dan TIDAK dipakai: format
@@ -28,22 +28,22 @@ import { requireCapability } from '@/lib/subscription/capability'
      { ok:false, reason, error }                                 → 400/413/422/429/503
 
    `model` = nama mesin versi PUBLIK (`AI_ENGINE_ID`, lihat `lib/ai/engine.ts`),
-   dan `error` = pesan kanon app (`aiUserMessage()`) — bukan nama/pesan mentah
+   dan `error` = pesan kanon app (`aiUserMessage()`) - bukan nama/pesan mentah
    penyedia, supaya balasan tidak jadi tempat menebak vendor di balik app.
 
    Privasi (PRD 2111): gambar dikirim ke provider DARI SERVER (kunci tidak bocor
    ke browser), dan identitasnya dibaca `aiCallerId()` (sesi bila ada, kalau tidak
-   identitas anonim per-jaringan) — lihat `lib/ai/caller.ts`. */
+   identitas anonim per-jaringan) - lihat `lib/ai/caller.ts`. */
 
 export const dynamic = 'force-dynamic'
 
-/** batas ukuran base64 (≈5 MB gambar) — menahan body raksasa sebelum ke provider */
+/** batas ukuran base64 (≈5 MB gambar) - menahan body raksasa sebelum ke provider */
 const MAX_IMAGE_BASE64 = 7_000_000
 
 /* ── FORMAT GAMBAR YANG BENAR-BENAR DIDUKUNG PENYEDIA (paket 87) ────────────
    Penyedia vision hanya menerima webp/png/jpeg/gif. Daftar lama ikut memuat
    `image/heic`/`image/heif`, dan format tak dikenal “ditebak” jadi
-   `image/jpeg` — akibatnya foto iPhone (HEIC) dikirim dengan label palsu dan
+   `image/jpeg` - akibatnya foto iPhone (HEIC) dikirim dengan label palsu dan
    penyedia menolak dengan “You have uploaded an unsupported image”.
 
    Karena itu label dari klien TIDAK lagi dipercaya: format dibaca dari isi
@@ -75,7 +75,7 @@ const MIME_LABEL: Record<string, string> = {
 function sniffImageMime(data: string): string | null {
   let head = ''
   try {
-    /* `atob` ada di Node maupun Edge runtime — tidak perlu `Buffer` */
+    /* `atob` ada di Node maupun Edge runtime - tidak perlu `Buffer` */
     head = atob(data.slice(0, 64))
   } catch {
     return null
@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { data } = splitDataUrl(body.image)
-  /* salinan manual kadang membawa spasi/baris baru — jangan diteruskan ke provider */
+  /* salinan manual kadang membawa spasi/baris baru - jangan diteruskan ke provider */
   const base64 = data.replace(/\s+/g, '')
   if (base64.length > MAX_IMAGE_BASE64) {
     return NextResponse.json(
@@ -167,7 +167,7 @@ export async function POST(req: NextRequest) {
   /* Format ditentukan dari ISI berkas, bukan dari `mimeType` kiriman klien:
      label bisa salah (HEIC yang sudah dikonversi browser, JPEG yang di-rename,
      dsb.) dan penyedia menilai isinya. Format yang tidak didukung ditolak DI
-     SINI dengan pesan yang bisa ditindaklanjuti — tidak lagi diam-diam dikirim
+     SINI dengan pesan yang bisa ditindaklanjuti - tidak lagi diam-diam dikirim
      sebagai `image/jpeg` sampai provider membalas "unsupported image". */
   const mimeType = sniffImageMime(base64)
   if (!mimeType || !ALLOWED_MIME.includes(mimeType)) {
@@ -179,7 +179,7 @@ export async function POST(req: NextRequest) {
 
   const prompt = [
     /* paket 101: instruksi "pilih total, bukan harga item" tinggal di
-       `lib/ai/prompts.ts` — route hanya merangkai. */
+       `lib/ai/prompts.ts` - route hanya merangkai. */
     RECEIPT_EXTRACTION_PROMPT,
     'Contoh yang benar:',
     ...EXTRACTION_EXAMPLES.map((line) => `- ${line}`),
@@ -189,7 +189,7 @@ export async function POST(req: NextRequest) {
   const result = await generateFromImage({
     system: EXTRACTION_SYSTEM_PROMPT,
     prompt,
-    /* pakai base64 yang sudah dibersihkan — bukan `data` mentah yang mungkin
+    /* pakai base64 yang sudah dibersihkan - bukan `data` mentah yang mungkin
        masih membawa spasi/baris baru */
     image: { mimeType, data: base64 },
   })

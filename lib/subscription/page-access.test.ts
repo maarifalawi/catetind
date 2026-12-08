@@ -12,10 +12,10 @@ import {
 
 /* ── MATRIKS AKSES HALAMAN PER PAKET ────────────────────────────────────────
    Test ini adalah kontrak produk: halaman mana yang boleh dibuka tiap paket.
-   Kalau aturan berubah, ubah `PAGE_ACCESS` DAN test ini bersama-sama — jangan
+   Kalau aturan berubah, ubah `PAGE_ACCESS` DAN test ini bersama-sama - jangan
    diam-diam membuat satu paket kehilangan halaman yang dijanjikan di checkout. */
 
-describe('pageAccessRule() — pencocokan rute', () => {
+describe('pageAccessRule() - pencocokan rute', () => {
   it('rute paling spesifik menang: /settings/ai bukan /settings', () => {
     expect(pageAccessRule('/settings/ai')?.path).toBe('/settings/ai')
     expect(pageAccessRule('/settings/ai/')?.path).toBe('/settings/ai')
@@ -40,7 +40,7 @@ describe('pageAccessRule() — pencocokan rute', () => {
   })
 })
 
-describe('canAccessPage() — matriks tiga paket', () => {
+describe('canAccessPage() - matriks tiga paket', () => {
   const manualPages = [
     '/app',
     '/app/onboarding',
@@ -66,7 +66,7 @@ describe('canAccessPage() — matriks tiga paket', () => {
     }
   })
 
-  it('Paket Catet Aja: Kalender, Kekayaan & AI Preferences terkunci — /joint TERBUKA', () => {
+  it('Paket Catet Aja: Kalender, Kekayaan & AI Preferences terkunci - /joint TERBUKA', () => {
     /* /joint sengaja TIDAK dikunci di lapis halaman: anggota gratis yang
        diundang harus bisa memasukkan kode undangan. Gerbang paketnya ada di
        dalam halaman (aksi "Buat Dompet"), bukan di routing. */

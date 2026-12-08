@@ -3,7 +3,7 @@ import { readOnboardingResult, type DashboardPeriod } from './onboarding'
 import { registerAccountCacheReset } from './account-scope'
 import type { MoneyContext } from './types'
 
-/* ── KONFIGURASI UANG USER — SATU SUMBER (paket 57 · audit AKAR D) ───────────
+/* ── KONFIGURASI UANG USER - SATU SUMBER (paket 57 · audit AKAR D) ───────────
    Temuan audit uji-pakai: onboarding MENGUMPULKAN pemasukan bulanan user
    (`onboarding-step-income.tsx` → `saveOnboardingResult({ monthlyIncome })`),
    lalu nilai itu **tidak dipakai siapa pun**. Grep `readOnboardingResult()` di
@@ -12,22 +12,22 @@ import type { MoneyContext } from './types'
 
    Akibatnya kartu "Jatah Hari Ini" dihitung dari konstanta demo
    (`lib/data/budget.ts`: pemasukan 7.500.000, cicilan 800.000, pengeluaran
-   2.300.000) — angka yang TIDAK berasal dari user. Setelah user mengosongkan
+   2.300.000) - angka yang TIDAK berasal dari user. Setelah user mengosongkan
    seluruh datanya, kartunya masih menampilkan nominal contoh.
 
    File ini menutupnya dengan satu konfigurasi yang eksplisit:
 
-     monthlyIncome      — pemasukan bulanan user (Rp; 0 = belum diatur)
-     totalInstallments  — total cicilan platform per bulan (Rp)
-     paydayDate         — tanggal gajian 1–31 (null = tidak diatur)
-     dashboardPeriod    — siklus dashboard: bulan kalender / siklus gajian
+     monthlyIncome      - pemasukan bulanan user (Rp; 0 = belum diatur)
+     totalInstallments  - total cicilan platform per bulan (Rp)
+     paydayDate         - tanggal gajian 1–31 (null = tidak diatur)
+     dashboardPeriod    - siklus dashboard: bulan kalender / siklus gajian
 
    Dua janji yang mengikat (bukan sekadar bentuk data):
 
      1. BENTUK JSON POLOS siap HTTP. Sama seperti `lib/money/idb.ts` dan
         store-store perangkat lain: di produksi nilai ini hidup di tabel
         `user_settings` (satu baris per `auth.uid()`) dan dibaca/ditulis lewat
-        `GET/PATCH /api/settings`. Karena itu bentuknya primitif — tanpa kelas,
+        `GET/PATCH /api/settings`. Karena itu bentuknya primitif - tanpa kelas,
         tanpa fungsi tersimpan.
      2. PENANDA `purged`. "Hapus Akun" (`lib/account.ts` → `purgeDeviceData()`)
         wajib benar-benar membersihkannya, dan penanda itu yang mencegah nilai
@@ -35,7 +35,7 @@ import type { MoneyContext } from './types'
         dengan `purged` di `lib/money/{idb,store,funds-store}.ts`).
 
    Sumber awal nilainya = hasil onboarding (`readOnboardingResult().monthlyIncome`)
-   — supaya pemasukan yang sudah user isi saat onboarding tidak diminta dua kali.
+   - supaya pemasukan yang sudah user isi saat onboarding tidak diminta dua kali.
    Yang BELUM ada di sana tetap "belum diatur" (0), dan kartu Jatah Hari Ini
    menampilkan CTA jujur, bukan angka contoh: itu inti paket 57.
 
@@ -44,7 +44,7 @@ import type { MoneyContext } from './types'
    Pengaturan tidak mengubah hasil onboarding yang sudah tersimpan (dibaca sekali
    sebagai sumber awal). */
 
-/** kunci localStorage — berawalan `catet` supaya ikut tersapu "Hapus Akun" */
+/** kunci localStorage - berawalan `catet` supaya ikut tersapu "Hapus Akun" */
 export const USER_MONEY_SETTINGS_KEY = 'catet-ind-money-settings'
 
 /** versi bentuk data; bentuk asing/versi lain diperlakukan sebagai "belum ada" */
@@ -53,15 +53,15 @@ const SETTINGS_VERSION = 1
 export interface UserMoneySettings {
   /** versi bentuk data (JSON polos, siap dikirim HTTP) */
   version?: number
-  /** pemasukan bulanan user dalam Rupiah — `0` = belum diatur */
+  /** pemasukan bulanan user dalam Rupiah - `0` = belum diatur */
   monthlyIncome: number
-  /** total cicilan platform per bulan dalam Rupiah — `0` = belum/tidak ada */
+  /** total cicilan platform per bulan dalam Rupiah - `0` = belum/tidak ada */
   totalInstallments: number
   /** tanggal gajian 1–31; `null` = periode mengikuti bulan kalender */
   paydayDate: number | null
   dashboardPeriod: DashboardPeriod
   /**
-   * Konteks uang yang dipakai user (paket 87) — `pribadi` SELALU ikut.
+   * Konteks uang yang dipakai user (paket 87) - `pribadi` SELALU ikut.
    *
    * `undefined` = belum pernah dipilih user, jadi nilainya diwarisi dari hasil
    * onboarding (pasangan → `bersama`, tanggungan → `keluarga`) oleh `resolve()`.
@@ -72,7 +72,7 @@ export interface UserMoneySettings {
   enabledContexts?: MoneyContext[]
   /** true = akun ini sudah dihapus user → jangan ambil nilai dari onboarding */
   purged?: boolean
-  /** kapan user terakhir mengubahnya sendiri (epoch ms) — 0 = warisan onboarding */
+  /** kapan user terakhir mengubahnya sendiri (epoch ms) - 0 = warisan onboarding */
   updatedAt?: number
 }
 
@@ -85,10 +85,10 @@ export const DEFAULT_USER_MONEY_SETTINGS: UserMoneySettings = {
   enabledContexts: ['pribadi'],
 }
 
-/** konteks minimal yang selalu ada — titik berangkat seluruh app */
+/** konteks minimal yang selalu ada - titik berangkat seluruh app */
 export const DEFAULT_ENABLED_CONTEXTS: MoneyContext[] = ['pribadi']
 
-/** urutan & nilai sah konteks — satu-satunya daftar di file ini */
+/** urutan & nilai sah konteks - satu-satunya daftar di file ini */
 const VALID_CONTEXTS: MoneyContext[] = ['pribadi', 'keluarga', 'bersama']
 
 /**
@@ -96,7 +96,7 @@ const VALID_CONTEXTS: MoneyContext[] = ['pribadi', 'keluarga', 'bersama']
  *
  * Dipakai kartu Jatah Hari Ini untuk memilih antara ANGKA (dihitung dari
  * konfigurasi user) dan CTA ("Atur pemasukanmu dulu"). Ambangnya `> 0` karena
- * pemasukan nol bukan angka yang bisa dibagi — dan menampilkan "Rp 0/hari"
+ * pemasukan nol bukan angka yang bisa dibagi - dan menampilkan "Rp 0/hari"
  * seolah itu jatahnya adalah klaim palsu.
  */
 export function hasConfiguredIncome(settings: UserMoneySettings): boolean {
@@ -104,7 +104,7 @@ export function hasConfiguredIncome(settings: UserMoneySettings): boolean {
 }
 
 /**
- * Konteks yang dipakai user — `pribadi` selalu ada, bahkan untuk file lama yang
+ * Konteks yang dipakai user - `pribadi` selalu ada, bahkan untuk file lama yang
  * belum punya field `enabledContexts`. Karena itu bentuknya fungsi, bukan
  * property langsung: pemanggil tidak perlu menambal default sendiri-sendiri.
  */
@@ -115,7 +115,7 @@ export function enabledContextsOf(settings: UserMoneySettings): MoneyContext[] {
 /* ── COPY FORM "KONFIGURASI UANG" (dipakai settings-panel-account.tsx) ───────
    Label & catatan field ditulis di sini, bukan di JSX: aturan repo ini
    melarang string copy user-facing yang tersebar di komponen (`CONTEXT-WAJIB`
-   §2), dan pemilik copy-nya jelas — file yang memegang datanya. Nada kalimatnya
+   §2), dan pemilik copy-nya jelas - file yang memegang datanya. Nada kalimatnya
    mengikuti §5: menjelaskan, tidak menyalahkan. */
 export const MONEY_SETTINGS_COPY = {
   incomeLabel: 'Pemasukan Bulanan',
@@ -185,7 +185,7 @@ export function parseUserMoneySettings(raw: string | null): UserMoneySettings | 
   if (value.version !== undefined && value.version !== SETTINGS_VERSION) return null
 
   /* Field yang TIDAK ADA di file diperlakukan sebagai "tidak diketahui", bukan
-     sebagai 0 — kalau default 0 ikut dihitung sebagai nilai sah, setiap objek
+     sebagai 0 - kalau default 0 ikut dihitung sebagai nilai sah, setiap objek
      JSON asing akan lolos dan berubah jadi konfigurasi uang palsu. */
   const has = (key: string) => Object.prototype.hasOwnProperty.call(value, key)
   const income = has('monthlyIncome') ? money(value.monthlyIncome) : null
@@ -231,14 +231,14 @@ function storage(): Storage | null {
   }
 }
 
-/** state terakhir yang dibaca/ditulis — jaring pengaman kalau storage diblokir */
+/** state terakhir yang dibaca/ditulis - jaring pengaman kalau storage diblokir */
 let cache: UserMoneySettings | null = null
 
 /* ── LANGGANAN (paket 87) ────────────────────────────────────────────────────
    Sebelum paket ini nilai di file ini cuma dibaca SEKALI saat komponen mount,
    jadi mengubah "Konteks Uang" di Pengaturan tidak pernah menyegarkan pemilih
    konteks di halaman lain. Sekarang tiap penulisan memberi tahu pelanggannya,
-   dan `useUserMoneySettings()` membacanya lewat `useSyncExternalStore` — satu
+   dan `useUserMoneySettings()` membacanya lewat `useSyncExternalStore` - satu
    jalur berlangganan, tanpa event global atau store kedua. */
 const listeners = new Set<() => void>()
 
@@ -260,7 +260,7 @@ export function subscribeUserMoneySettings(listener: () => void): () => void {
  * Onboarding sudah menanyakan hal ini tanpa menyebut kata "konteks": "Pasangan
  * Serius / Menikah" menyalakan modul `joint_wallet`, "Ada Tanggungan Keluarga"
  * menyalakan `sandwich_generation` (lihat `LIFE_SITUATIONS`). Jadi user TIDAK
- * ditanya dua kali — pilihan di langkah 1 langsung menentukan konteks mana yang
+ * ditanya dua kali - pilihan di langkah 1 langsung menentukan konteks mana yang
  * tampil di pemilih.
  */
 function contextsFromOnboarding(): MoneyContext[] {
@@ -271,7 +271,7 @@ function contextsFromOnboarding(): MoneyContext[] {
   return VALID_CONTEXTS.filter((ctx) => picked.has(ctx))
 }
 
-/** nilai awal dari hasil onboarding — sumber pertama sebelum user mengubahnya */
+/** nilai awal dari hasil onboarding - sumber pertama sebelum user mengubahnya */
 function fromOnboarding(): UserMoneySettings | null {
   const onboarded = readOnboardingResult()
   if (!onboarded) return null
@@ -325,7 +325,7 @@ function resolve(): UserMoneySettings {
  * Konfigurasi uang user untuk hari ini.
  *
  * Aman dipanggil di server/test (`window` tidak ada) dan saat localStorage
- * diblokir: selalu mengembalikan bentuk yang sah — TIDAK PERNAH melempar.
+ * diblokir: selalu mengembalikan bentuk yang sah - TIDAK PERNAH melempar.
  */
 export function readUserMoneySettings(): UserMoneySettings {
   cache ??= resolve()
@@ -338,12 +338,12 @@ function persist(settings: UserMoneySettings): void {
   try {
     store.setItem(USER_MONEY_SETTINGS_KEY, JSON.stringify(settings))
   } catch {
-    /* kuota penuh / mode privat — nilai tetap hidup di memori sampai tab ditutup */
+    /* kuota penuh / mode privat - nilai tetap hidup di memori sampai tab ditutup */
   }
 }
 
 /**
- * Simpan sebagian perubahan (patch) — satu-satunya jalur tulis.
+ * Simpan sebagian perubahan (patch) - satu-satunya jalur tulis.
  *
  * Field yang tidak disebut TIDAK berubah; nilai yang tidak sah diabaikan
  * (bukan ditulis sebagai angka tebakan). `updatedAt` dicap waktu perangkat
@@ -394,8 +394,8 @@ export function saveUserMoneySettings(patch: Partial<UserMoneySettings>): UserMo
    Konfigurasi ini dipakai menghitung Jatah Hari Ini, jadi ia data AKUN, bukan
    data perangkat. Dua fungsi di bawah menutup dua arahnya:
 
-     · `pushMoneySettingsToServer()` — dipanggil setiap penulisan;
-     · `hydrateMoneySettingsFromServer()` — dipanggil sekali saat app dibuka.
+     · `pushMoneySettingsToServer()` - dipanggil setiap penulisan;
+     · `hydrateMoneySettingsFromServer()` - dipanggil sekali saat app dibuka.
 
    Aturan penggabungan: LAST-WRITE-WINS lewat `updatedAt`. Nilai server hanya
    dipakai kalau lebih baru daripada nilai perangkat; sebaliknya nilai perangkat
@@ -426,7 +426,7 @@ export async function pushMoneySettingsToServer(
  * `applied` = nilai server benar-benar dipakai (perangkat ini berubah);
  * `pushed`  = nilai perangkat yang lebih baru dikirim naik.
  *
- * `remote` boleh dioper oleh pemanggil yang SUDAH membaca `user_settings` —
+ * `remote` boleh dioper oleh pemanggil yang SUDAH membaca `user_settings` -
  * itulah yang membuat boot cukup SATU panggilan untuk uang, budget, onboarding,
  * sensor, dan target bulanan (lihat `components/catetind/settings-sync.tsx`).
  */
@@ -484,7 +484,7 @@ export function parseRemoteMoney(value: unknown): UserMoneySettings | null {
 /**
  * Buang konfigurasi uang perangkat (dipakai "Hapus Akun").
  *
- * Menulis PENANDA `purged` — pola yang sama dengan store uang: tanpa penanda ini,
+ * Menulis PENANDA `purged` - pola yang sama dengan store uang: tanpa penanda ini,
  * `readUserMoneySettings()` akan mengambil ulang nilai dari hasil onboarding
  * (kalau kuncinya belum sempat tersapu) dan konfigurasi yang baru dihapus muncul
  * lagi. Penanda ini juga alasan `purgeDeviceData()` memanggil fungsi ini SETELAH
@@ -499,17 +499,17 @@ export function purgeUserMoneySettings(): void {
     store.removeItem(USER_MONEY_SETTINGS_KEY)
     store.setItem(USER_MONEY_SETTINGS_KEY, JSON.stringify(cache))
   } catch {
-    /* storage diblokir — cache di memori tetap membuat sesi ini jujur */
+    /* storage diblokir - cache di memori tetap membuat sesi ini jujur */
   }
 }
 
 /**
- * Lupakan nilai yang dipegang MEMORY saja — penyimpanan tidak disentuh.
+ * Lupakan nilai yang dipegang MEMORY saja - penyimpanan tidak disentuh.
  *
  * Dipakai saat cakupan akun berganti (`lib/account-scope.ts`): nilai akun lama
  * tidak boleh tetap hidup di `cache` modul ini walau penyimpanannya sudah
  * diparkir. Berbeda dari `resetUserMoneySettings()` yang JUGA menghapus kunci
- * localStorage — fungsi itu khusus "Hapus Akun"/test.
+ * localStorage - fungsi itu khusus "Hapus Akun"/test.
  */
 export function clearUserMoneySettingsCache(): void {
   cache = null
@@ -536,10 +536,10 @@ export function resetUserMoneySettings(): void {
  * Konfigurasi uang untuk komponen.
  *
  * `getServerSnapshot` = `DEFAULT_USER_MONEY_SETTINGS` (konstanta, stabil) supaya
- * render server & render pertama client identik — tidak ada hydration mismatch
+ * render server & render pertama client identik - tidak ada hydration mismatch
  * (`CONTEXT-WAJIB` §8). `getSnapshot`-nya `readUserMoneySettings()` yang
  * mengembalikan objek TER-CACHE (identitasnya stabil antar render), dan setiap
- * penulisan memberi tahu pelanggannya lewat `subscribeUserMoneySettings` — jadi
+ * penulisan memberi tahu pelanggannya lewat `subscribeUserMoneySettings` - jadi
  * saklar "Konteks Uang" di Pengaturan langsung menyegarkan pemilih konteks di
  * halaman lain (paket 87).
  */

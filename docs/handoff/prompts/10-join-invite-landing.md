@@ -1,4 +1,4 @@
-# 10 — Joint Wallet Invite Landing (`/join/[code]`)
+# 10 - Joint Wallet Invite Landing (`/join/[code]`)
 
 **Route:** `app/join/[code]/page.tsx` · **Inventaris:** #7 · **Fase 4** · **Depends on:** #09 (`/login` sudah ada)
 
@@ -8,27 +8,27 @@
 
 **PRD:**
 
-- **900–932** — 2D.2 Joint Wallet Onboarding: flow lengkap + Acceptance Criteria.
+- **900–932** - 2D.2 Joint Wallet Onboarding: flow lengkap + Acceptance Criteria.
   Titik kuncinya ada di sini: *"User B → klik link → landing page invite:
   'Halo! [Nama A] mengajakmu kelola uang bareng di CatetInd 💚' → jika sudah punya akun
   login → auto-join wallet / jika belum signup dulu → auto-join → joint wallet aktif
   dengan saldo Rp0 → data historis masing-masing user TIDAK terganggu."*
-- **888–899** — 2D.1 Privacy-Layered Architecture (apa yang boleh/boleh tidak dilihat pasangan)
-- **968–984** — 2D.5/2D.6 notifikasi & referral joint (nada copy)
-- **196–200** — yang patut ditiru: nudge kontekstual di momen momentum
+- **888–899** - 2D.1 Privacy-Layered Architecture (apa yang boleh/boleh tidak dilihat pasangan)
+- **968–984** - 2D.5/2D.6 notifikasi & referral joint (nada copy)
+- **196–200** - yang patut ditiru: nudge kontekstual di momen momentum
 
-**Inventaris:** baris 18 (#7) dan baris 156 (Flow #2) — *"User A buat wallet →
+**Inventaris:** baris 18 (#7) dan baris 156 (Flow #2) - *"User A buat wallet →
 generate 6-char invite link → User B klik `/join/[code]` → login/signup → auto-join wallet"*.
 
 **Kode acuan:**
 
-- `lib/data/joint.ts` — `INVITE_CODE = 'A7K2M9'`, `INVITE_LINK`,
+- `lib/data/joint.ts` - `INVITE_CODE = 'A7K2M9'`, `INVITE_LINK`,
   `INVITE_VALIDITY_COPY`, `buildInviteShareText()`, nama user/pasangan, helper copy privat
-- `components/catetind/joint-invite-flow.tsx` — UI **pembuat** invite di `/joint`
+- `components/catetind/joint-invite-flow.tsx` - UI **pembuat** invite di `/joint`
   (sisi A); halaman ini adalah **sisi B**
-- `components/catetind/joint-screen.tsx` — tampilan joint wallet setelah aktif
-- `components/catetind/plant-illustration.tsx` — visual ringan yang boleh dipakai ulang
-- `components/catetind/login-screen.tsx` (dari prompt 09) — gaya halaman publik
+- `components/catetind/joint-screen.tsx` - tampilan joint wallet setelah aktif
+- `components/catetind/plant-illustration.tsx` - visual ringan yang boleh dipakai ulang
+- `components/catetind/login-screen.tsx` (dari prompt 09) - gaya halaman publik
 
 ## Kenapa halaman ini ada
 
@@ -36,24 +36,24 @@ Ini halaman dengan **tekanan sosial paling tinggi** di seluruh produk: orang yan
 membukanya bukan user kita, tapi pasangan/teman yang diminta mengelola uang bersama.
 Menolak terasa seperti menolak orangnya. Karena itu halaman ini harus:
 
-- **Hangat dan personal** — nama pengundang tampil besar, bukan "Anda diundang ke wallet".
+- **Hangat dan personal** - nama pengundang tampil besar, bukan "Anda diundang ke wallet".
 - **Menjelaskan manfaat dalam 1 kalimat**, bukan mendaftar fitur.
 - **Menegaskan privasi lebih dulu daripada tombol** (2D.1): *"Data pribadimu tetap
   pribadi. Yang dibagi hanya dompet bersama ini."*
 - **Tidak memaksa**: selalu ada "Nanti aja" yang sopan, dan tidak ada hitungan mundur.
   (Bandingkan PRD 4507: urgensi buatan = pemicu kecemasan.)
 
-Konteks psikologis tambahan: PRD 877 (BIMA) — *"onboarding gabung wallet harus terasa
+Konteks psikologis tambahan: PRD 877 (BIMA) - *"onboarding gabung wallet harus terasa
 seperti momen milestone hubungan"*. Jadi nada halamannya: merayakan, bukan administratif.
 
 ## Yang harus dibangun
 
-1. **`lib/data/joint-invite.ts`** (atau perluas bagian invite di `lib/data/joint.ts`) —
+1. **`lib/data/joint-invite.ts`** (atau perluas bagian invite di `lib/data/joint.ts`) -
    data & logika murni: `resolveInvite(code)` yang mengembalikan
    `{ inviterName, walletName, validUntilLabel, status: 'valid' | 'expired' | 'used' | 'unknown' }`,
    plus konstanta copy (judul, subjudul, 3 manfaat, jaminan privasi, CTA).
-2. **`app/join/[code]/page.tsx`** — `params: Promise<{ code: string }>`,
-   `metadata` dinamis (mis. `"Undangan dompet bersama — CatetInd"`). Halaman **publik**:
+2. **`app/join/[code]/page.tsx`** - `params: Promise<{ code: string }>`,
+   `metadata` dinamis (mis. `"Undangan dompet bersama - CatetInd"`). Halaman **publik**:
    `PhoneStage` saja, tanpa sidebar/FAB/chat.
 3. **`components/catetind/join-invite-screen.tsx`**:
    - **Hero**: avatar/nama pengundang + kalimat persis pola PRD 915:
@@ -91,4 +91,4 @@ seperti momen milestone hubungan"*. Jadi nada halamannya: merayakan, bukan admin
 - Menampilkan angka/transaksi milik pengundang (melanggar 2D.1 & PRD 921: data historis tidak terganggu).
 - Membuat halaman ini menghalangi dengan syarat membayar/verifikasi (orang yang diundang
   tidak boleh ditahan sebelum bisa bergabung).
-- Copy bergaya "jangan sampai kamu mengecewakan pasanganmu" — apa pun bentuknya.
+- Copy bergaya "jangan sampai kamu mengecewakan pasanganmu" - apa pun bentuknya.

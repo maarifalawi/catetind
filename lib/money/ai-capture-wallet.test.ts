@@ -16,7 +16,7 @@ import type { MoneyContext } from '@/lib/types'
    dompet mana pun tidak bergerak.
 
    Test ini menjalankan URUTAN YANG SAMA dengan `useTransactionCapture`
-   (`parseTypedTransaction` → `captureWalletChoice` → `recordTransaction`) —
+   (`parseTypedTransaction` → `captureWalletChoice` → `recordTransaction`) -
    tanpa React, karena keputusannya memang murni. Dua kasus pertama sengaja
    berdampingan: yang pertama membuktikan akarnya (tanpa perbaikan), yang kedua
    membuktikan hasil sesudahnya (dengan perbaikan). */
@@ -58,7 +58,7 @@ describe('catatan dari AI tidak lagi lahir "Belum berkonteks"', () => {
 
   it('SESUDAH perbaikan: barisnya masuk konteks yang benar & saldonya bergerak', () => {
     const draft = parseTypedTransaction('makan pakai ovo 27rb', '2026-10-08')
-    /* AI tetap menebak "OVO" — yang berubah: kartu memakai dompet MILIK user */
+    /* AI tetap menebak "OVO" - yang berubah: kartu memakai dompet MILIK user */
     expect(draft.wallet).toBe('OVO')
 
     submitLikeAiCapture('makan pakai ovo 27rb', 'pribadi')
@@ -87,7 +87,7 @@ describe('catatan dari AI tidak lagi lahir "Belum berkonteks"', () => {
     expect(hasUnknownContext(snapshot)).toBe(false)
   })
 
-  it('tebakan AI yang DIMILIKI user di konteks lain tetap dipakai — dan disebutkan', () => {
+  it('tebakan AI yang DIMILIKI user di konteks lain tetap dipakai - dan disebutkan', () => {
     /* switcher di "Bersama", user mengetik "airminum 5k": AI menebak `Tunai`,
        dompet Keluarga yang memang milik user. Catatannya sah (dompetnya nyata,
        tampil di kartu), dan `outsideContext` yang membuat kartu mengatakannya. */

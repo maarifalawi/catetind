@@ -43,7 +43,7 @@ describe('robots()', () => {
     expect(disallow).toEqual(['/api/'])
   })
 
-  it('/login TIDAK dilarang — tag noindex-nya harus bisa dibaca Google', () => {
+  it('/login TIDAK dilarang - tag noindex-nya harus bisa dibaca Google', () => {
     expect(disallow.some((path) => path.startsWith('/login'))).toBe(false)
   })
 
@@ -94,7 +94,7 @@ describe('sitemap()', () => {
     }
   })
 
-  it('/welcome TIDAK didaftar — halaman itu sudah 301 ke beranda', () => {
+  it('/welcome TIDAK didaftar - halaman itu sudah 301 ke beranda', () => {
     /* Selama `/welcome` ada di sitemap (dulu priority 0.9), Google mengindeks
        DUA halaman merek sekaligus dan yang tampil di hasil pencarian
        "catetind" justru halaman yang tidak dipakai. */
@@ -138,7 +138,7 @@ describe('sitemap()', () => {
 /* ── REDIRECT HALAMAN YANG DIHAPUS ───────────────────────────────────────────
    `/welcome` bukan lagi halaman: berkas rutenya dihapus dan `next.config.mjs`
    memasang 301 ke beranda. Aturan ini dibaca langsung dari sumber konfigurasi
-   (bukan dari hasil build) supaya tes ini juga menjaga `next.config.mjs` —
+   (bukan dari hasil build) supaya tes ini juga menjaga `next.config.mjs` -
    file yang tidak pernah dieksekusi oleh tes unit lain. */
 describe('redirect halaman lama', () => {
   const config = fs.readFileSync(path.join(process.cwd(), 'next.config.mjs'), 'utf8')
@@ -158,7 +158,7 @@ describe('redirect halaman lama', () => {
 /* ── VERIFIKASI KEPEMILIKAN GOOGLE SEARCH CONSOLE ────────────────────────────
    Token ini satu-satunya bukti kepemilikan situs di Search Console. Salah satu
    karakter saja membuat verifikasi gagal, dan gejalanya tidak terlihat di mana
-   pun — Google hanya menjawab "tidak dapat memverifikasi". Karena itu bentuknya
+   pun - Google hanya menjawab "tidak dapat memverifikasi". Karena itu bentuknya
    dikunci di sini, dan root layout wajib memakainya (bukan menulis token
    ulang). */
 describe('verifikasi Google Search Console', () => {

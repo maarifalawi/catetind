@@ -1,15 +1,15 @@
-# 63 — TUTUP SEMUA CELAH `docs/STATUS-HALAMAN.md` (kecuali Midtrans & Waitlist)
+# 63 - TUTUP SEMUA CELAH `docs/STATUS-HALAMAN.md` (kecuali Midtrans & Waitlist)
 
 **Jenis tugas:** multi-paket (bukan satu halaman). **WAJIB DISKUSI DULU** (Fase 0).
 **Sumber kebenaran pekerjaan:** `docs/STATUS-HALAMAN.md` (§9 = daftar celah).
 
-**SASARAN PRODUK (dari pemilik produk — ini yang mengalahkan PRD bila bertabrakan):**
+**SASARAN PRODUK (dari pemilik produk - ini yang mengalahkan PRD bila bertabrakan):**
 1. **Tutup SEMUA celah** di `docs/STATUS-HALAMAN.md`.
-2. **DATA REAL — TANPA seed/dummy.** Semua data uang user hidup di **Supabase**
+2. **DATA REAL - TANPA seed/dummy.** Semua data uang user hidup di **Supabase**
    sebagai **satu-satunya sumber**. Data contoh di `lib/data/*` / `lib/wallets.ts`
    **tidak boleh lagi tampil sebagai milik user**. `lib/data/*` hanya boleh berisi
    **copy & konfigurasi statis** (warna, label, kategori, teks).
-3. **Semua alur NYAMBUNG** — satu ledger & satu kebenaran lintas halaman. Catat
+3. **Semua alur NYAMBUNG** - satu ledger & satu kebenaran lintas halaman. Catat
    sekali → tampil di semua tempat yang relevan.
 4. **Tab Properti `/wealth` WAJIB** dibangun (keluar dari PRD A12).
 
@@ -17,18 +17,18 @@
 berhubungan dengan **Waitlist**.
 
 **Batas jujur:** apa pun yang **tidak punya sumber nyata** (pembayaran/purchases/
-reward referral) **tidak boleh dipalsukan** — tampilkan keadaan kosong / `belum aktif`
+reward referral) **tidak boleh dipalsukan** - tampilkan keadaan kosong / `belum aktif`
 apa adanya, dan tandai jelas sebagai "menunggu Midtrans".
 
 ---
 
 ## 0. WAJIB DIBACA DULU (jangan lewati satu pun)
-1. `docs/handoff/CONTEXT-WAJIB.md` — sampai habis (konvensi file, aturan warna,
+1. `docs/handoff/CONTEXT-WAJIB.md` - sampai habis (konvensi file, aturan warna,
    bahasa & copy, ergonomi mobile, peta PRD, Definition of Done).
-2. `docs/STATUS-HALAMAN.md` — peta celah (§9) & deviasi yang disengaja (§10).
-3. `docs/handoff/ROADMAP-HALAMAN.md` §3 — daftar yang SENGAJA tidak dikerjakan
+2. `docs/STATUS-HALAMAN.md` - peta celah (§9) & deviasi yang disengaja (§10).
+3. `docs/handoff/ROADMAP-HALAMAN.md` §3 - daftar yang SENGAJA tidak dikerjakan
    (jangan dianggap utang).
-4. `inventaris_ui_definitif.md` — kanon 32 halaman / 22 modal / 15 state / 8 flow.
+4. `inventaris_ui_definitif.md` - kanon 32 halaman / 22 modal / 15 state / 8 flow.
 5. PRD `CatetInd_Master_PRD_Lengkap.md`, section: **266–470** (input & mode AI),
    **594–639** (navigasi), **2363–2780** (offline/optimistic), **2761–2967**
    (routing AI + system prompt), **4503–4607** (renewal/trust badge),
@@ -48,7 +48,7 @@ apa adanya, dan tandai jelas sebagai "menunggu Midtrans".
 
 ---
 
-## FASE 0 — DISKUSI DULU (WAJIB; JANGAN TULIS KODE DULU)
+## FASE 0 - DISKUSI DULU (WAJIB; JANGAN TULIS KODE DULU)
 
 Setelah membaca, keluarkan **lalu BERHENTI**:
 - (a) **Rencana** tiap paket (3–8 baris) + **urutan pengerjaan** + dependensi.
@@ -85,9 +85,9 @@ Pertanyaan minimum yang WAJIB kamu ajukan di Fase 0:
 | **C** | `GET /api/price` + checkout dinamis | §9.4 · halaman #3 |
 | **D** | **DATA REAL: Supabase satu-satunya sumber + wiring SEMUA modul + semua alur nyambung + HAPUS seed/dummy** | §9.8 + permintaan pemilik produk |
 | **E** | Rail pembayaran/reward/live-feed + update status | §9.3/9.7/9.9 |
-| **F** | **Tab Properti `/wealth` — WAJIB** | modal u · halaman #29 |
+| **F** | **Tab Properti `/wealth` - WAJIB** | modal u · halaman #29 |
 
-### 🛠️ RAIL SAJA (siap disambung saat Midtrans tiba — JANGAN pura-pura aktif)
+### 🛠️ RAIL SAJA (siap disambung saat Midtrans tiba - JANGAN pura-pura aktif)
 - Pembayaran (checkout/top-up/upgrade/renew/cancel) → §9.3
 - Reward referral otomatis → §9.7
 - Live Purchase Feed real → §9.9
@@ -103,14 +103,14 @@ Pertanyaan minimum yang WAJIB kamu ajukan di Fase 0:
 
 **Fakta audit (`docs/STATUS-HALAMAN.md` Tabel A):** SELURUH **32 route inventaris
 sudah ada** di `app/**`, **kecuali** tiga hal di bawah. Jadi task ini **TIDAK
-membuat halaman/route baru apa pun** — semua pekerjaan menyentuh **bagian dalam
+membuat halaman/route baru apa pun** - semua pekerjaan menyentuh **bagian dalam
 halaman yang sudah ada** (section, modal/sheet, state, flow, & backend di baliknya).
 
 | Halaman | Status | Keputusan untuk task ini |
 |---|---|---|
-| **#1 Pre-Launch Waitlist** (+ posisi antrian, State XIV, Key Flow #7) | ❌ belum ada | **JANGAN dibuat** — dikecualikan oleh pemilik produk. |
+| **#1 Pre-Launch Waitlist** (+ posisi antrian, State XIV, Key Flow #7) | ❌ belum ada | **JANGAN dibuat** - dikecualikan oleh pemilik produk. |
 | **Tab 2 Properti `/wealth`** (bagian dari #29, modal `u`) | ❌ masih teaser | **WAJIB dibangun** → **Paket F** (keluar dari PRD A12 atas permintaan pemilik produk). |
-| **Admin Dashboard** (PRD Domain 4C, di luar inventaris 32) | ❌ tidak ada | **DI LUAR SCOPE** — jangan dibuat (back-office "ZERO Individual Access"). |
+| **Admin Dashboard** (PRD Domain 4C, di luar inventaris 32) | ❌ tidak ada | **DI LUAR SCOPE** - jangan dibuat (back-office "ZERO Individual Access"). |
 
 **Contoh yang SUDAH ada (jangan dibangun ulang):** `/`, `/welcome`, `/checkout`,
 `/registered`, `/login`(+`/verify`), `/app`, `/app/onboarding`, `/wallet`(+`[id]`),
@@ -119,13 +119,13 @@ halaman yang sudah ada** (section, modal/sheet, state, flow, & backend di balikn
 `/install`, `/privacy`, `/terms`, seluruh `/settings/*`, dan `not-found`.
 
 **Aturan:** kalau kamu merasa "perlu" membuat route halaman baru, **BERHENTI dan
-tanyakan dulu di Fase 0** — jangan langsung bikin. Halaman yang **sudah ada** tapi
+tanyakan dulu di Fase 0** - jangan langsung bikin. Halaman yang **sudah ada** tapi
 belum sempurna (checkout, share, billing, wealth, referral) diperbaiki **di tempat**,
 bukan diganti halaman baru.
 
 ---
 
-## 2. PAKET A — Mesin AI nyata (Gemini)  · tutup §9.5
+## 2. PAKET A - Mesin AI nyata (Gemini)  · tutup §9.5
 
 **Tujuan:** menggantikan SEMUA mock AI dengan panggilan **Gemini** nyata, **tanpa
 mengubah UI** (seam sudah disiapkan di `hooks/use-ai-chat.ts` & `lib/transaction-ai.ts`).
@@ -138,7 +138,7 @@ mengubah UI** (seam sudah disiapkan di `hooks/use-ai-chat.ts` & `lib/transaction
   1 panggilan kecil dari server. Kalau key tidak valid / formatnya aneh
   (format standar biasanya `AIza…`) → **laporkan apa adanya dan tahan Paket A**;
   jangan mengarang integrasi yang tidak bisa jalan.
-- **`lib/ai/provider.ts` (server-only):** wrapper Gemini — `generateText()`,
+- **`lib/ai/provider.ts` (server-only):** wrapper Gemini - `generateText()`,
   `generateFromImage()`, `generateJSON<T>()`. Ada timeout, 1× retry, normalisasi
   error → hasil bertipe (ok/err). Nol string user-facing di file ini.
 - **`app/api/ai/text/route.ts`** (POST): `requireUser()` di baris pertama; rate
@@ -166,12 +166,12 @@ mengubah UI** (seam sudah disiapkan di `hooks/use-ai-chat.ts` & `lib/transaction
 
 ---
 
-## 3. PAKET B — Generator gambar Share (privacy-safe)  · tutup §9.6
+## 3. PAKET B - Generator gambar Share (privacy-safe)  · tutup §9.6
 
 **Tujuan:** menghidupkan Key Flow #5 & modal h: kartu bisa dijadikan gambar untuk
 dibagikan, **tanpa satu pun angka keuangan**.
 
-- Pakai `next/og` (`ImageResponse`) — **tanpa layanan luar**.
+- Pakai `next/og` (`ImageResponse`) - **tanpa layanan luar**.
 - Isi **privacy-safe**: hanya bagian aman sesuai `lib/data/share.ts`
   (PRD 6572–6576, 6547–6620). Nama boleh, **nominal dilarang**.
 - Rute gambar: `app/share/[id]/opengraph-image.tsx` **dan** `twitter-image.tsx`
@@ -185,7 +185,7 @@ dibagikan, **tanpa satu pun angka keuangan**.
 
 ---
 
-## 4. PAKET C — `GET /api/price` + checkout dinamis  · tutup §9.4
+## 4. PAKET C - `GET /api/price` + checkout dinamis  · tutup §9.4
 
 - `app/api/price/route.ts` → `{ tier, priceLabel, priceNumber, slotSold,
   slotsLeft, isDynamic }`.
@@ -198,15 +198,15 @@ dibagikan, **tanpa satu pun angka keuangan**.
 
 ---
 
-## 5. PAKET D — DATA REAL (Supabase satu-satunya sumber) + semua alur nyambung
+## 5. PAKET D - DATA REAL (Supabase satu-satunya sumber) + semua alur nyambung
 
 **Sasaran:** aplikasi **tidak lagi menampilkan data contoh sebagai milik user**.
 `lib/data/*` & `lib/wallets.ts` hanya boleh berisi **copy/konfigurasi statis**
-(warna, label, daftar kategori, teks) — **bukan** saldo/transaksi/dompet/celengan/
+(warna, label, daftar kategori, teks) - **bukan** saldo/transaksi/dompet/celengan/
 tagihan/hutang/investasi. Semua data uang user hidup di **Supabase**.
 
 Langkah:
-1. **Probe & siapkan Supabase (KRITIS — lakukan paling dulu):**
+1. **Probe & siapkan Supabase (KRITIS - lakukan paling dulu):**
    - Verifikasi `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY` benar.
    - Jalankan/verifikasi migrasi: `pnpm supabase:migrate` lalu `pnpm supabase:verify`.
    - Kalau **belum live / migrasi gagal** → **BERHENTI & laporkan**. Paket ini
@@ -223,7 +223,7 @@ Langkah:
 4. **Hapus/gate seed di runtime:** `WALLET_SEED`, `INITIAL_SINKING_FUNDS`,
    `HISTORY_TRANSACTIONS`, seed joint/wealth/bills/budget, `INITIAL_*`, dsb.
    **Tidak boleh** dirender sebagai milik user. Kalau perlu untuk test, pindahkan ke
-   **fixture test** (`*.test.ts` / `lib/data/fixtures/*`) — **tidak** ikut ke UI.
+   **fixture test** (`*.test.ts` / `lib/data/fixtures/*`) - **tidak** ikut ke UI.
 5. **Empty state = keadaan NORMAL** untuk user baru (mereka mengisi sendiri lewat
    `/app/onboarding`). Pastikan empty state tiap halaman rapi + ada CTA.
 6. **Fail-loud & jujur:** kalau koneksi/Supabase gagal → tampilkan error state yang
@@ -233,7 +233,7 @@ Langkah:
 
 ---
 
-## 6. PAKET E — Rail pembayaran/reward/live-feed (seam) + verifikasi
+## 6. PAKET E - Rail pembayaran/reward/live-feed (seam) + verifikasi
 
 **Rail (JANGAN pura-pura aktif; semua fail-closed & berbalas 503 jujur):**
 - `lib/payments/types.ts` + `lib/payments/midtrans.ts`; env `MIDTRANS_SERVER_KEY`
@@ -247,7 +247,7 @@ Langkah:
   tidak balas `{ items: [], firstHere: true }` (PRD A10: **jangan fabrikasi**).
 
 > Karena data sekarang **REAL**, tabel `user_subscriptions` / `purchases` /
-> `referrals` dibaca **apa adanya**. Tanpa Midtrans isinya **kosong** — dan itu
+> `referrals` dibaca **apa adanya**. Tanpa Midtrans isinya **kosong** - dan itu
 > keadaan yang **BENAR** (tidak dipalsukan). Jangan menambal dengan data contoh.
 
 **Verifikasi + status:**
@@ -257,16 +257,16 @@ Langkah:
 
 ---
 
-## 7. PAKET F — Tab Properti `/wealth` (WAJIB)  · tutup modal u & halaman #29
+## 7. PAKET F - Tab Properti `/wealth` (WAJIB)  · tutup modal u & halaman #29
 
 Tab 2 "Properti & Aset Fisik" **WAJIB dibangun** (keluar dari PRD A12 atas permintaan
 pemilik produk). Ganti teaser `PROPERTY_V1_COPY` dengan fitur nyata:
 
-- **Tab 1 Investasi** — sudah ada; pastikan baca **data real** (Paket D).
-- **Tab 2 Properti & Aset Fisik** (baru) — list aset (Nama, Kategori, Harga beli,
+- **Tab 1 Investasi** - sudah ada; pastikan baca **data real** (Paket D).
+- **Tab 2 Properti & Aset Fisik** (baru) - list aset (Nama, Kategori, Harga beli,
   Nilai sekarang, selisih ±) + **modal Tambah** (inventaris modal `u`) + edit +
   hapus. Kategori: Rumah, Tanah, Kendaraan, Logam mulia, Perhiasan, Lainnya.
-- **Tab 3 Hutang/Piutang** — sudah ada; pastikan data real.
+- **Tab 3 Hutang/Piutang** - sudah ada; pastikan data real.
 - Aset fisik **ikut dihitung ke Total Kekayaan / Net Worth** (rumus satukan dengan
   tab investasi & hutang).
 - Simpan ke tabel Supabase (mis. `physical_assets`) + migrasi + RLS bila belum ada.
@@ -275,7 +275,7 @@ pemilik produk). Ganti teaser `PROPERTY_V1_COPY` dengan fitur nyata:
 
 ---
 
-## 8. ATURAN TEKNIS (konvensi repo — WAJIB)
+## 8. ATURAN TEKNIS (konvensi repo - WAJIB)
 - Route tipis + screen + sub-komponen + data (pola §2 `CONTEXT-WAJIB`).
 - **DILARANG menampilkan seed/dummy sebagai milik user** (lihat Paket D). `lib/data/*`
   untuk **copy & konfigurasi statis SAJA**; data uang user hidup di Supabase.
@@ -295,7 +295,7 @@ pemilik produk). Ganti teaser `PROPERTY_V1_COPY` dengan fitur nyata:
 
 ---
 
-## 10. VALIDASI (wajib — tempel hasilnya apa adanya)
+## 10. VALIDASI (wajib - tempel hasilnya apa adanya)
 ```
 pnpm theme:audit
 pnpm exec tsc --noEmit

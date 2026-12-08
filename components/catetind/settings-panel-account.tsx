@@ -50,11 +50,11 @@ import { cn } from '@/lib/utils'
 
 /* ── Panel: Profil & Akun (inventaris #15, #23) ──────────────────────────────
    Isi panel ini mengikuti tiga urutan yang paling sering dibutuhkan user:
-     1. IDENTITAS  — avatar (bisa diganti), nama, email (terkunci), badge member.
-     2. SIKLUS KEUANGAN — satu penentu kapan Dashboard & Kalender di-reset.
+     1. IDENTITAS  - avatar (bisa diganti), nama, email (terkunci), badge member.
+     2. SIKLUS KEUANGAN - satu penentu kapan Dashboard & Kalender di-reset.
         Nilainya memakai tipe `DashboardPeriod` + `clampPayday()` yang SAMA dengan
         onboarding (lib/onboarding.ts) supaya aturannya tidak pernah bercabang.
-     3. DOMPET BERSAMA — putus koneksi pasangan dengan dua pilihan yang jujur
+     3. DOMPET BERSAMA - putus koneksi pasangan dengan dua pilihan yang jujur
         (simpan riwayat sendiri / hapus semua), bukan satu tombol ambigu. */
 
 /** avatar netral selama user belum mengunggah fotonya sendiri */
@@ -62,7 +62,7 @@ const FALLBACK_AVATAR_URL = '/placeholder-user.jpg'
 
 /**
  * Badge paket di kartu identitas (paket 84). Dulu ini konstanta demo
- * `'🏆 Founding Member #47'` yang MENGARANG nomor member — tidak ada satu pun
+ * `'🏆 Founding Member #47'` yang MENGARANG nomor member - tidak ada satu pun
  * angka member di sistem. Sekarang badge-nya TURUNAN dari paket yang benar-benar
  * tersimpan (`/api/subscription` lewat gerbang global):
  *
@@ -75,7 +75,7 @@ const FALLBACK_AVATAR_URL = '/placeholder-user.jpg'
  * menampilkan NAMA paketnya saja.
  */
 
-/** "2026-07-15" → "15 Juli 2026" — timeZone UTC supaya tanggalnya tidak
+/** "2026-07-15" → "15 Juli 2026" - timeZone UTC supaya tanggalnya tidak
  *  bergeser satu hari antara server & client (SSR-safe). */
 const POCKET_DATE = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -85,7 +85,7 @@ const POCKET_DATE = new Intl.DateTimeFormat('id-ID', {
 })
 
 /**
- * Tanggal dibuatnya kantong bersama — DARI DATA KANTONG (`wallet.createdAt`),
+ * Tanggal dibuatnya kantong bersama - DARI DATA KANTONG (`wallet.createdAt`),
  * bukan konstanta. Tanggal kosong/asing → `null`, dan barisnya tidak dirender
  * sama sekali (dulu yang tampil selalu "15 Juli 2026" milik data contoh).
  */
@@ -114,7 +114,7 @@ export function ProfileSettingsPanel() {
   const { user } = useSessionUser()
   const EMAIL = user?.email ?? ''
 
-  /* Paket yang dimiliki (paket 84) — dasar badge identitas. Kalau paketnya belum
+  /* Paket yang dimiliki (paket 84) - dasar badge identitas. Kalau paketnya belum
      diketahui, badge-nya tidak dirender sama sekali (lihat komentar di atas). */
   const { plan } = useSubscriptionGate()
   useEffect(() => {
@@ -126,7 +126,7 @@ export function ProfileSettingsPanel() {
 
   /* ── KONFIGURASI UANG USER (paket 57) ────────────────────────────────────
      Pemasukan bulanan & total cicilan adalah PEMBAGI jatah harian, jadi
-     nilainya wajib bisa diubah user — bukan cuma disimpan diam-diam. Sebelum
+     nilainya wajib bisa diubah user - bukan cuma disimpan diam-diam. Sebelum
      paket ini panel ini cuma punya "Tanggal Gajian", sementara kartu Jatah Hari
      Ini dihitung dari konstanta contoh.
 
@@ -144,7 +144,7 @@ export function ProfileSettingsPanel() {
    * Kode undangan yang benar-benar AKTIF untuk dompet bersama (paket 39).
    *
    * Dibaca setelah mount karena hidupnya di localStorage (`lib/invite-store.ts`).
-   * Kalau belum ada kode, panel ini TIDAK menampilkan tautan pratinjau palsu —
+   * Kalau belum ada kode, panel ini TIDAK menampilkan tautan pratinjau palsu -
    * kode undangan umurnya 24 jam, jadi tautan ke kode yang sudah mati justru
    * menyesatkan. Nilainya diisi jalur nyata ke /joint tempat kodenya dibuat.
    */
@@ -168,7 +168,7 @@ export function ProfileSettingsPanel() {
   /* ── KONTEKS UANG (paket 87) ─────────────────────────────────────────────
      Konteks mana yang ditampilkan di pemilih konteks (Dashboard & header
      halaman). Disimpan lewat store yang sama dengan pemasukan/payday, dan
-     `useUserMoneySettings()` sekarang reaktif — jadi perubahan di sini langsung
+     `useUserMoneySettings()` sekarang reaktif - jadi perubahan di sini langsung
      terlihat di halaman lain tanpa reload. */
   const moneySnapshot = useMoneyStore()
   const walletCounts = useMemo(() => {
@@ -183,7 +183,7 @@ export function ProfileSettingsPanel() {
 
   /**
    * Nyalakan/matikan konteks. Konteks yang masih berisi DOMPET tidak bisa
-   * dimatikan — menyembunyikannya membuat uang user tidak bisa dijangkau (aturan
+   * dimatikan - menyembunyikannya membuat uang user tidak bisa dijangkau (aturan
    * yang sama dijaga `availableContexts()` di `lib/data/money-context.ts`).
    * `pribadi` selalu menyala karena ia titik berangkat seluruh app.
    */
@@ -241,11 +241,11 @@ export function ProfileSettingsPanel() {
   }
 
   /**
-   * Pemasukan bulanan — field terpenting paket 57.
+   * Pemasukan bulanan - field terpenting paket 57.
    *
    * Angka ini yang membuat kartu "Jatah Hari Ini" di Home & /budget bisa
    * dihitung. Karena itu ia ditulis seketika (bukan menunggu "Simpan"), dan
-   * field kosong berarti "belum diatur" (0) — bukan 0 rupiah sebagai pemasukan.
+   * field kosong berarti "belum diatur" (0) - bukan 0 rupiah sebagai pemasukan.
    */
   function handleIncome(event: ChangeEvent<HTMLInputElement>) {
     const digits = onlyDigits(event.target.value, 12)
@@ -254,7 +254,7 @@ export function ProfileSettingsPanel() {
     saveUserMoneySettings({ monthlyIncome: digits ? Number(digits) : 0 })
   }
 
-  /** Total cicilan platform per bulan — dipotong dari pemasukan sebelum jatah harian */
+  /** Total cicilan platform per bulan - dipotong dari pemasukan sebelum jatah harian */
   function handleInstallments(event: ChangeEvent<HTMLInputElement>) {
     const digits = onlyDigits(event.target.value, 12)
     setInstallmentDigits(digits)
@@ -315,7 +315,7 @@ export function ProfileSettingsPanel() {
   }
 
   /**
-   * Simpan nama tampilan — SATU-SATUNYA tombol di panel ini yang menunggu server.
+   * Simpan nama tampilan - SATU-SATUNYA tombol di panel ini yang menunggu server.
    *
    * Sebelum ini fungsinya hanya `setDirty(false)` + toast sukses: namanya tidak
    * pernah ditulis ke mana pun, jadi sapaan Dashboard & sidebar tetap memakai
@@ -324,7 +324,7 @@ export function ProfileSettingsPanel() {
    * metadata akun (sumber sapaan) + `profiles` (identitas dompet bersama), lalu
    * hasilnya dipasang ke store sesi supaya semua layar ikut berubah tanpa reload.
    *
-   * Field uang (pemasukan, cicilan, periode, gajian) TIDAK menunggu tombol ini —
+   * Field uang (pemasukan, cicilan, periode, gajian) TIDAK menunggu tombol ini -
    * semuanya write-through, dan karena itu toast di bawah menyebut apa yang
    * benar-benar terjadi, bukan mengaku "semua tersimpan".
    */
@@ -402,7 +402,7 @@ export function ProfileSettingsPanel() {
             aria-label="Ganti foto profil"
             className="group relative size-20 shrink-0 overflow-hidden rounded-full ring-1 ring-soil/12 transition-shadow focus-visible:ring-2 focus-visible:ring-forest/40"
           >
-            {/* <img> biasa — sumbernya bisa blob URL hasil pilih file, dan
+            {/* <img> biasa - sumbernya bisa blob URL hasil pilih file, dan
                 next/image hanya mengoptimasi URL statis/lokal yang dikenal */}
             <img src={avatarUrl || FALLBACK_AVATAR_URL} alt="Foto profil" className="size-full object-cover" />
             <span className="absolute inset-0 flex items-center justify-center bg-ink/45 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -654,7 +654,7 @@ export function ProfileSettingsPanel() {
             Putus Koneksi Dompet
           </button>
 
-          {/* Pratinjau halaman undangan — memakai kode yang SEDANG AKTIF
+          {/* Pratinjau halaman undangan - memakai kode yang SEDANG AKTIF
               (paket 39). Kalau belum ada kode hidup, yang tampil bukan tautan
               mati melainkan jalan ke halaman tempat kodenya dibuat. */}
           <div className="mt-4 border-t border-soil/12 pt-3.5">
@@ -695,7 +695,7 @@ export function ProfileSettingsPanel() {
           <Link
             href="/joint"
             /* H12-4 (audit UI/UX): menekan "Ajak Pasangan" LANGSUNG mengaktifkan
-               konteks "Bersama" — user tidak perlu menyalakan toggle-nya manual
+               konteks "Bersama" - user tidak perlu menyalakan toggle-nya manual
                dulu (dua kontrol yang saling bertentangan sebelumnya). */
             onClick={() => {
               if (!enabledContexts.includes('bersama')) toggleContext('bersama')
@@ -708,7 +708,7 @@ export function ProfileSettingsPanel() {
 
           {/* Sisi B: orang yang DIUNDANG membuka form kode langsung dari sini.
               Sebelum tautan ini ada, satu-satunya jalan adalah membuka link
-              `/join/<kode>` dari chat — akun kedua tidak tahu harus ke mana. */}
+              `/join/<kode>` dari chat - akun kedua tidak tahu harus ke mana. */}
           <Link
             href={`/joint?${JOINT_JOIN_PARAM}=1`}
             onClick={() => {
@@ -775,7 +775,7 @@ export function ProfileSettingsPanel() {
   )
 }
 
-/* ── Panel: Keluar — DIPINDAH (revisi pemilik produk) ─────────────────────────
+/* ── Panel: Keluar - DIPINDAH (revisi pemilik produk) ─────────────────────────
    Panel perantara ini sudah dihapus. Tombol "Keluar" di sidebar & di bawah
    halaman Pengaturan sekarang LANGSUNG membuka dialog konfirmasi lewat
    `LogoutButton` (`components/catetind/logout-action.tsx`): klik → "Yakin mau

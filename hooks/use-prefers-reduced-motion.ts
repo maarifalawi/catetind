@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react'
  *
  * Sebelumnya hook ini datang dari framer-motion (`useReducedMotion`), dan
  * memakainya berarti seluruh framer-motion (±224 KB mentah / ±70 KB gzip)
- * ikut ke bundel halaman yang memanggilnya — termasuk landing. Untuk kebutuhan
+ * ikut ke bundel halaman yang memanggilnya - termasuk landing. Untuk kebutuhan
  * sesederhana "matikan gerak", media query sudah cukup.
  *
  * Nilai awal SELALU `false` (sama di server & klien) lalu disinkronkan di efek,

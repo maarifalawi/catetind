@@ -29,11 +29,11 @@ const TRANSACTION_HANDOFF_MS = 320
  * Dipicu tombol "+ Tambah Transaksi" di DesktopSidebar. Shell-nya mengikuti
  * konvensi modal CatetInd lain (lihat top-up-modal.tsx): sheet nempel bawah di
  * layar kecil, panel ngambang di tengah begitu viewport >= lg. Isinya tetap
- * engine yang sama dengan versi mobile — bedanya layout="dialog" (tipografi
+ * engine yang sama dengan versi mobile - bedanya layout="dialog" (tipografi
  * lebih lega + tombol OCR/Voice jadi pil berlabel karena ruangnya cukup).
  *
  * PAKET 33: shell ini juga menyimpan hasilnya (dulu `onSubmitted={close}` saja,
- * jadi catatannya hilang) — urutannya tulis → tutup → toast, sama seperti
+ * jadi catatannya hilang) - urutannya tulis → tutup → toast, sama seperti
  * `transaction-bottom-sheet.tsx`, lewat hook bersama `useTransactionSubmit`.
  */
 export function TransactionWebModal({
@@ -46,17 +46,17 @@ export function TransactionWebModal({
   defaultType?: TransactionTypeId
 }) {
   const panelRef = useRef<HTMLDivElement>(null)
-  /* dompet default ikut konteks uang aktif (paket 33) — sumber yang sama dengan
+  /* dompet default ikut konteks uang aktif (paket 33) - sumber yang sama dengan
      penyaring dompet di halaman lain */
   const { context } = useMoneyContext()
-  /* Toast sukses menampilkan nominal transaksi — jadi ia WAJIB ikut sensor tombol
+  /* Toast sukses menampilkan nominal transaksi - jadi ia WAJIB ikut sensor tombol
      mata (paket 31). `hooks/` sengaja tidak mengimpor provider dari `components/`,
      jadi statusnya dioper dari sini. */
   const { masked } = usePrivacy()
   const submit = useTransactionSubmit(defaultWalletNameFor(context), masked)
 
   /* Pintu "Pindah Dana" (paket 70): tutup modal ini DULU, baru buka alur pindah
-     dananya — dua overlay sekaligus akan saling menimpa scroll-lock & fokus. */
+     dananya - dua overlay sekaligus akan saling menimpa scroll-lock & fokus. */
   const [transferOpen, setTransferOpen] = useState(false)
   const transferTimer = useRef<number | null>(null)
   useEffect(
@@ -72,8 +72,8 @@ export function TransactionWebModal({
    * membentuk stacking context sendiri. Akibatnya `z-[75]` di sini cuma berlaku
    * DI DALAM konteks sidebar, sehingga panel tertimbun kartu-kartu dashboard
    * (yang di-paint belakangan di root karena berada setelah sidebar dalam urutan
-   * DOM). Portal mengeluarkan panel dari konteks itu — cara yang sama dipakai
-   * Radix/Vaul lewat `Drawer.Portal` — jadi panel benar-benar berada di atas.
+   * DOM). Portal mengeluarkan panel dari konteks itu - cara yang sama dipakai
+   * Radix/Vaul lewat `Drawer.Portal` - jadi panel benar-benar berada di atas.
    *
    * `portalReady` menjaga SSR & render pertama client tetap identik (keduanya
    * tidak me-render apa pun), baru setelah mount overlay dipindah ke body.
@@ -123,11 +123,11 @@ export function TransactionWebModal({
       inert={!open}
       aria-hidden={!open}
     >
-      {/* backdrop — HANYA digelapkan, sengaja TANPA `backdrop-blur`.
+      {/* backdrop - HANYA digelapkan, sengaja TANPA `backdrop-blur`.
           Alasan performa: `backdrop-filter` seluas viewport memaksa browser
           menghitung ulang blur tiap frame selama overlay beranimasi, dan
           konten di belakangnya memang repaint terus-menerus (komet
-          CashFlowCard, ayunan tanaman, titik `animate-ping`) — hasilnya frame
+          CashFlowCard, ayunan tanaman, titik `animate-ping`) - hasilnya frame
           drop berat: buka/tutup modal terasa patah-patah. Blur sengaja tidak
           dipakai lagi di overlay fullscreen (lihat catatan di globals.css);
           fokus mata dijaga lewat kegelapan /60. Animasi opacity tetap
@@ -170,7 +170,7 @@ export function TransactionWebModal({
             aria-hidden
           />
 
-          {/* header — tetap diam, tidak ikut scroll */}
+          {/* header - tetap diam, tidak ikut scroll */}
           <div className="flex shrink-0 items-start gap-3 px-5 pt-5 sm:px-6">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-forest text-mint">
               <Plus className="size-5" strokeWidth={2.4} />
@@ -199,10 +199,10 @@ export function TransactionWebModal({
             </button>
           </div>
 
-          {/* isi engine — satu-satunya sumber kebenaran form input transaksi.
+          {/* isi engine - satu-satunya sumber kebenaran form input transaksi.
               `min-h-0 flex-1`: panel di atas `overflow-hidden` + `max-h`, jadi
               tanpa dua kelas ini badan gulir menolak mengecil dan isi bawahnya
-              (tombol Catat) terpotong & tidak bisa dijangkau — sama seperti bug
+              (tombol Catat) terpotong & tidak bisa dijangkau - sama seperti bug
               bottom sheet. Berlaku juga saat modal ini dibuka dari drawer di HP. */}
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-6 sm:px-6">
             <TransactionInputEngine
@@ -226,7 +226,7 @@ export function TransactionWebModal({
   return (
     <>
       {createPortal(overlay, document.body)}
-      {/* alur Pindah Dana yang sebenarnya — sheet yang sama dengan pintu lain,
+      {/* alur Pindah Dana yang sebenarnya - sheet yang sama dengan pintu lain,
           jadi tidak ada jalur tulis transfer kedua */}
       <TransferFlow open={transferOpen} onOpenChange={setTransferOpen} />
     </>

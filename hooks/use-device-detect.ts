@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-/** 3 kelompok perangkat — masing-masing punya panduan install yang berbeda */
+/** 3 kelompok perangkat - masing-masing punya panduan install yang berbeda */
 export type DeviceType = 'ios' | 'android' | 'desktop'
 
 /**
@@ -21,7 +21,7 @@ type UserAgentDataLike = {
 export type DeviceInfo = {
   device: DeviceType
   browser: string
-  /** false selama render pertama (SSR) — UI menampilkan placeholder deteksi dulu */
+  /** false selama render pertama (SSR) - UI menampilkan placeholder deteksi dulu */
   isReady: boolean
 }
 
@@ -42,7 +42,7 @@ function detectBrowser(ua: string, uaData?: UserAgentDataLike): string {
   return 'Browser lain'
 }
 
-/** deteksi perangkat — iPadOS 13+ menyamar sebagai Mac, jadi dicek lewat maxTouchPoints juga */
+/** deteksi perangkat - iPadOS 13+ menyamar sebagai Mac, jadi dicek lewat maxTouchPoints juga */
 function detectDevice(
   ua: string,
   uaData?: UserAgentDataLike,
@@ -51,14 +51,14 @@ function detectDevice(
   const isIpadDesktopMode = /Macintosh/.test(ua) && maxTouchPoints > 1
   if (/iPad|iPhone|iPod/.test(ua) || isIpadDesktopMode) return 'ios'
   if (/Android/.test(ua) || uaData?.platform?.toLowerCase() === 'android') return 'android'
-  /* sinyal "mobile" dari userAgentData tapi platform tak dikenali (langka) —
+  /* sinyal "mobile" dari userAgentData tapi platform tak dikenali (langka) -
      semua mobile non-iOS praktis Android */
   if (uaData?.mobile === true && !/Windows|Macintosh|Linux/.test(ua)) return 'android'
   return 'desktop'
 }
 
 /**
- * useDeviceDetect — klasifikasi perangkat & browser user.
+ * useDeviceDetect - klasifikasi perangkat & browser user.
  *
  * Dipakai halaman /install untuk menyembunyikan panduan yang tidak relevan:
  * iPhone dapat tutorial manual (iOS tidak punya beforeinstallprompt), Android &

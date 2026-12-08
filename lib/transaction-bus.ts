@@ -5,7 +5,7 @@
 // `recorded` di memory modulnya, menyiarkan CustomEvent "transaction-recorded",
 // dan halaman-halaman menyalin isinya ke state masing-masing. Tiga akibatnya
 // (temuan audit #7):
-//   • hapus catatan tidak pernah sampai ke halaman lain — `removedIds` hidup per
+//   • hapus catatan tidak pernah sampai ke halaman lain - `removedIds` hidup per
 //     halaman, jadi baris yang dihapus "lahir lagi" begitu halamannya di-mount
 //     ulang;
 //   • catatan hanya jadi daftar pajangan: ia tidak pernah menyentuh saldo
@@ -16,7 +16,7 @@
 // Sekarang bus ini TIDAK menyimpan apa pun. Semua tulis-menulis uang lewat
 // `lib/money/store.ts` (baris ledger + saldo), dan setiap halaman membaca store
 // yang sama. Nama fungsi di bawah dipertahankan supaya shell input & AI capture
-// tidak perlu tahu soal ledger — itu satu-satunya alasan file ini masih ada.
+// tidak perlu tahu soal ledger - itu satu-satunya alasan file ini masih ada.
 //
 // 🚧 Di produksi dua fungsi ini jadi `POST /api/transactions` (satu request per
 // catatan, `clientTxId` jadi header idempotency), dan file ini dihapus.
@@ -32,10 +32,10 @@ import { postTransaction, toHistoryTransaction } from './money/store'
 import { notifyExpense, notifyIncome, notifySaving } from './money/notification-events'
 import type { TransactionType } from './types'
 
-/** yang dikirim pemanggil — id, jam, dan badge ✨ ditentukan di store */
+/** yang dikirim pemanggil - id, jam, dan badge ✨ ditentukan di store */
 export interface NewTransactionInput {
   name: string
-  /** selalu angka positif — arah uang ditentukan `type` (pola `HistoryTransaction`) */
+  /** selalu angka positif - arah uang ditentukan `type` (pola `HistoryTransaction`) */
   amount: number
   type: TransactionType
   category: string
@@ -67,7 +67,7 @@ export interface DraftTransactionInput {
   type: TransactionType
   category?: string
   wallet?: string
-  /** ID dompet pilihan user (paket 102) — pasangan `wallet` */
+  /** ID dompet pilihan user (paket 102) - pasangan `wallet` */
   walletId?: string
   date?: string
   /** kunci idempotensi dari engine input (paket 42) */
@@ -75,14 +75,14 @@ export interface DraftTransactionInput {
 }
 
 /**
- * Catat transaksi baru. Barisnya masuk ledger store SEKALIGUS — kalau dompetnya
+ * Catat transaksi baru. Barisnya masuk ledger store SEKALIGUS - kalau dompetnya
  * dikenal, saldo dompet itu ikut bergerak; kalau namanya belum ada di ledger
  * (mis. `OVO` sebelum dompetnya ditambahkan), barisnya tetap tercatat apa adanya
  * tapi tidak menggerakkan saldo mana pun (lihat `postTransaction`).
  *
  * PAKET 54: fungsi ini TIDAK LAGI mencatat pemakaian kuota `categorize`.
  *
- * Dulu setiap catatan baru dihitung sebagai satu panggilan kategorisasi AI —
+ * Dulu setiap catatan baru dihitung sebagai satu panggilan kategorisasi AI -
  * padahal AI tidak pernah dipanggil di jalur manual: kategorinya cuma nilai
  * `type.suggested` yang ditulis di klien. Meter yang menagih jatah AI untuk
  * pekerjaan yang tidak terjadi adalah klaim palsu, jadi angkanya dipindahkan ke
@@ -121,7 +121,7 @@ export function recordTransaction(input: NewTransactionInput): HistoryTransactio
 }
 
 /**
- * Catat draft dari PANEL INPUT MANUAL (paket 33) — satu pintu untuk semua shell
+ * Catat draft dari PANEL INPUT MANUAL (paket 33) - satu pintu untuk semua shell
  * (`TransactionBottomSheet`, `TransactionWebModal`), supaya default-nya tidak
  * ditulis dua kali.
  *
@@ -130,13 +130,13 @@ export function recordTransaction(input: NewTransactionInput): HistoryTransactio
  *               (`draft.category`, mis. "Makanan"/"Gaji"/"Bonus") supaya Riwayat
  *               langsung terbaca apa catatannya. `TRANSACTION_DEFAULT_NAME`
  *               (mis. "Pengeluaran") cuma jaring terakhir kalau kategorinya pun
- *               tidak ada (jalur onboarding) — bukan lagi default yang dipakai
+ *               tidak ada (jalur onboarding) - bukan lagi default yang dipakai
  *               diam-diam saat user hanya tidak mengetik catatan.
  *   • kategori→ PILIHAN USER yang dibawa engine (paket 54), atau kategori tetap
  *               tipe untuk Tabungan/Transfer (`manualCategoryChoice()` di
  *               `lib/data/history.ts`). `TRANSACTION_FALLBACK_CATEGORY` di bawah
  *               cuma jaring pengaman terakhir untuk pemanggil lain yang tidak
- *               membawa kategori sama sekali — form tambah tertahan sampai user
+ *               membawa kategori sama sekali - form tambah tertahan sampai user
  *               memilih, jadi ia tidak pernah jadi default yang dikirim diam-diam
  *   • dompet  → dompet kanon pertama di konteks uang aktif (`defaultWalletNameFor`),
  *               fallback `'Tunai'`
@@ -147,10 +147,10 @@ export function recordDraftTransaction(
   fallbackWallet: string,
 ): HistoryTransaction {
   return recordTransaction({
-    /* PAKET 86 — catatan kosong TIDAK lagi jadi "Pengeluaran cepat".
+    /* PAKET 86 - catatan kosong TIDAK lagi jadi "Pengeluaran cepat".
        Kategori pilihan user sudah menjelaskan catatannya ("Makanan", "Gaji",
        "Bonus"), jadi Riwayat terbaca tanpa perlu tebakan: pemilik produk
-       memintanya persis begitu — "langsung aja darimana? gaji? bonus?". */
+       memintanya persis begitu - "langsung aja darimana? gaji? bonus?". */
     name:
       draft.note.trim() ||
       draft.category?.trim() ||

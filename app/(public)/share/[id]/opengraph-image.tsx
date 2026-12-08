@@ -2,10 +2,10 @@ import { ImageResponse } from 'next/og'
 import { SHARE_IMAGE_COPY, getShareCard } from '@/lib/data/share'
 import { SHARE_OG_SIZE, ShareOgImage } from '@/components/catetind/share-og-image'
 
-/* ── PRATINJAU TAUTAN (Open Graph) untuk /share/[id] — paket 63 ───────────────
+/* ── PRATINJAU TAUTAN (Open Graph) untuk /share/[id] - paket 63 ───────────────
    Sebelum paket ini metadata `openGraph.images` sengaja KOSONG (memasang aset
    lain = memalsukan pratinjau). Sekarang gambarnya NYATA: dibangkitkan dari kartu
-   yang sama dengan halaman, lewat `next/og` — tanpa layanan luar. Isinya tetap
+   yang sama dengan halaman, lewat `next/og` - tanpa layanan luar. Isinya tetap
    privacy-safe (jumlah catatan, hari konsisten, milestone, tahap tanaman; nol
    rupiah, PRD 6572–6576). Next otomatis memasang berkas ini ke metadata rute ini. */
 

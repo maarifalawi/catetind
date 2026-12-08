@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { PaletteScreen } from '@/components/catetind/palette-screen'
 import { PhoneStage } from '@/components/catetind/phone-stage'
 
-/* ── /palette — halaman REVIEW DESAIN (bukan fitur user) ──────────────────────
+/* ── /palette - halaman REVIEW DESAIN (bukan fitur user) ──────────────────────
    Tipis sesuai konvensi repo: `metadata` + bungkus screen di `PhoneStage`.
    Isinya ada di `components/catetind/palette-screen.tsx` dan datanya di
    `lib/data/palette.ts`. */

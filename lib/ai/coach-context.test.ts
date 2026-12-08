@@ -44,7 +44,7 @@ describe('looksLikeTransactionIntent', () => {
     expect(looksLikeTransactionIntent('catet ya')).toBe(true)
   })
 
-  it('mengenali typo & nama warung — temuan "makn gacoan 30k" (paket 80)', () => {
+  it('mengenali typo & nama warung - temuan "makn gacoan 30k" (paket 80)', () => {
     /* dulu pesan ini lolos ke model dan dijawab "sudah tercatat" */
     expect(looksLikeTransactionIntent('makn gacoan 30k')).toBe(true)
     expect(looksLikeTransactionIntent('minm 20k')).toBe(true)
@@ -87,7 +87,7 @@ describe('buildCoachContext', () => {
     expect(ctx).toContain('(belum ada pengeluaran)')
   })
 
-  it('membawa angka minggu ini & hari ini — "gimana minggu ini?" bisa dijawab', () => {
+  it('membawa angka minggu ini & hari ini - "gimana minggu ini?" bisa dijawab', () => {
     const ctx = buildCoachContext(SUMMARY)
     expect(ctx).toContain('Pengeluaran minggu ini')
     expect(ctx).toContain(formatRupiah(275_000))
@@ -97,7 +97,7 @@ describe('buildCoachContext', () => {
 })
 
 describe('buildWelcomeText', () => {
-  it('memakai angka NYATA — tidak ada "Rp 150.000" / "naik 35%" template', () => {
+  it('memakai angka NYATA - tidak ada "Rp 150.000" / "naik 35%" template', () => {
     const welcome = buildWelcomeText(SUMMARY)
     expect(welcome).toContain(formatRupiah(95_000))
     expect(welcome).toContain(formatRupiah(1_850_000))
@@ -176,7 +176,7 @@ describe('status jatah di prompt & sapaan', () => {
   })
 })
 
-describe('collectCoachSummary — angka dari data user, bukan konstanta demo', () => {
+describe('collectCoachSummary - angka dari data user, bukan konstanta demo', () => {
   beforeEach(() => {
     purgeMoneyStore()
     purgeFundsStore()
@@ -206,7 +206,7 @@ describe('collectCoachSummary — angka dari data user, bukan konstanta demo', (
   it('pemasukan diatur: angka = konfigurasi user ÷ sisa hari KALENDER nyata', () => {
     saveUserMoneySettings({ monthlyIncome: 7_500_000, totalInstallments: 800_000 })
     /* 25 Okt 2026: 31 hari, sisa 7 hari → (7,5jt − 800rb) ÷ 7 = 957.142.
-       Angka demo lama (CURRENT_DAY 27 / DAYS_IN_MONTH 30) adalah 1.100.000 —
+       Angka demo lama (CURRENT_DAY 27 / DAYS_IN_MONTH 30) adalah 1.100.000 -
        kalau angka itu muncul lagi, ringkasan masih membaca konstanta. */
     const summary = collectCoachSummary(new Date('2026-10-25T10:00:00'))
     expect(summary.allowanceState).toBe('ready')
@@ -236,7 +236,7 @@ describe('gerbang konteks vs gerbang niat transaksi', () => {
     }
   })
 
-  it('pertanyaan luar konteks ditolak — walaupun menyebut nominal', () => {
+  it('pertanyaan luar konteks ditolak - walaupun menyebut nominal', () => {
     for (const text of ['resep nasi goreng 30k', 'buatkan script python 100k', 'kamu pakai model apa?']) {
       expect(detectOutOfScope(text)).toBe(true)
     }

@@ -1,4 +1,4 @@
-# Paket 65 — Tuntas: data real (demo lewat store), semua transaksi ke ledger, AI benar-benar mencatat, switch konteks, & Ringkasan Saldo
+# Paket 65 - Tuntas: data real (demo lewat store), semua transaksi ke ledger, AI benar-benar mencatat, switch konteks, & Ringkasan Saldo
 
 > **Cara pakai:** jalankan seluruh instruksi di file ini sebagai SATU paket. Jangan
 > berhenti di tengah; kalau ada yang tidak bisa diverifikasi (butuh browser),
@@ -6,7 +6,7 @@
 
 ---
 
-## 0. Konteks — apa yang SUDAH selesai (jangan diubah lagi)
+## 0. Konteks - apa yang SUDAH selesai (jangan diubah lagi)
 
 Perbaikan sebelumnya sudah masuk & hijau (`tsc` bersih, 807 test lulus, `pnpm build` sukses):
 
@@ -21,7 +21,7 @@ Kalau perubahan paket ini menyentuh poin 1–6, JANGAN merusak perilakunya.
 
 ---
 
-## 1. Aturan main WAJIB (kanon repo — dibaca dulu)
+## 1. Aturan main WAJIB (kanon repo - dibaca dulu)
 
 Baca `docs/handoff/CONTEXT-WAJIB.md` dan patuhi:
 
@@ -37,7 +37,7 @@ Baca `docs/handoff/CONTEXT-WAJIB.md` dan patuhi:
 
 ---
 
-## 2. TUGAS A — Akun demo = DATA REAL lewat store (bukan konstanta)
+## 2. TUGAS A - Akun demo = DATA REAL lewat store (bukan konstanta)
 
 ### Masalah
 Data contoh masih berupa **konstanta yang di-inject** ke semua store (wallet, kekayaan, celengan, tagihan, joint, riwayat, home-money). Karena itu ia tidak persisten, tidak editable, dan tidak konsisten. Yang diminta: untuk **akun demo yang sedang berjalan**, datanya harus **benar-benar ditulis lewat API store** (jalur tulis yang sama dengan data user) sehingga real: persisten di IndexedDB, bisa diedit/dihapus, muncul di semua halaman karena memang baris sungguhan.
@@ -67,7 +67,7 @@ Data contoh masih berupa **konstanta yang di-inject** ke semua store (wallet, ke
 
 ---
 
-## 3. TUGAS B — SETIAP transaksi dari fitur apa pun WAJIB tercatat di ledger
+## 3. TUGAS B - SETIAP transaksi dari fitur apa pun WAJIB tercatat di ledger
 
 ### Masalah
 Pemilik produk: "gua mau SETIAP transaksi dimanapun, itu ke record di sistemnya." Sebagian alur menggerakkan uang hanya di store-nya sendiri (tidak menulis baris ledger), jadi tidak muncul di "Transaksi Terakhir"/Riwayat dan saldo dompet tidak bergerak.
@@ -80,14 +80,14 @@ Pemilik produk: "gua mau SETIAP transaksi dimanapun, itu ke record di sistemnya.
 
 ### Yang HARUS diaudit & disambungkan
 Telusuri tiap alur tulis dan pastikan yang menggerakkan uang menulis baris ledger lewat SATU pintu:
-1. **Setoran celengan dari SEMUA pintu** — `budget-screen.tsx` DAN `goal-detail-screen.tsx` (keduanya `contributeToFund`), plus `monthly-review-modal.tsx` (setoran target) dan `sweep-sheet`/`sweepIntoFund`.
+1. **Setoran celengan dari SEMUA pintu** - `budget-screen.tsx` DAN `goal-detail-screen.tsx` (keduanya `contributeToFund`), plus `monthly-review-modal.tsx` (setoran target) dan `sweep-sheet`/`sweepIntoFund`.
    - **Rekomendasi kuat:** pindahkan penulisan baris ledger `saving` KE DALAM `contributeToFund()` + `sweepIntoFund()` di `lib/money/funds-store.ts` (bukan di UI), supaya semua pemanggil tercatat. Cek tidak ada import cycle (`funds-store` → `store` → tidak balik).
-2. **Investasi** (beli/jual, RDN) — `components/catetind/add-investment-sheet.tsx` + `lib/money/wealth-store.ts`. Kalau menyentuh dompet kas, tulis baris ledger (debit/kredit) lewat `postExpense`/`postIncome`/`postTransaction`.
-3. **Properti / Aset Fisik** — `components/catetind/add-physical-asset-sheet.tsx` + `lib/money/physical-store.ts`.
-4. **Koreksi/ubah aset kekayaan** — halaman edit di `wealth-*`.
-5. **Joint wallet** — `lib/money/joint-store.ts` + `joint-screen.tsx` (kalau menyentuh kas pribadi, pakai `postTransfer`/`postTransaction`).
-6. **Onboarding transaksi pertama** — `components/catetind/onboarding-step-first-transaction.tsx`.
-7. **Review pengeluaran bulanan / sapu bersih** — kalau menambah setoran celengan, ikut aturan #1.
+2. **Investasi** (beli/jual, RDN) - `components/catetind/add-investment-sheet.tsx` + `lib/money/wealth-store.ts`. Kalau menyentuh dompet kas, tulis baris ledger (debit/kredit) lewat `postExpense`/`postIncome`/`postTransaction`.
+3. **Properti / Aset Fisik** - `components/catetind/add-physical-asset-sheet.tsx` + `lib/money/physical-store.ts`.
+4. **Koreksi/ubah aset kekayaan** - halaman edit di `wealth-*`.
+5. **Joint wallet** - `lib/money/joint-store.ts` + `joint-screen.tsx` (kalau menyentuh kas pribadi, pakai `postTransfer`/`postTransaction`).
+6. **Onboarding transaksi pertama** - `components/catetind/onboarding-step-first-transaction.tsx`.
+7. **Review pengeluaran bulanan / sapu bersih** - kalau menambah setoran celengan, ikut aturan #1.
 
 Jaga kanon: kalau uang keluar dari dompet, HARUS ada baris ledger; kalau memang tidak menyentuh kas (mis. menaikkan valuasi aset), JANGAN tulis baris kas (jangan mengarang pengeluaran).
 
@@ -99,7 +99,7 @@ Jaga kanon: kalau uang keluar dari dompet, HARUS ada baris ledger; kalau memang 
 
 ---
 
-## 4. TUGAS C — Selidiki & bereskan sumber "8 dompet / Rp 3.600.000"
+## 4. TUGAS C - Selidiki & bereskan sumber "8 dompet / Rp 3.600.000"
 
 ### Gejala
 Setelah semua dompet dihapus, halaman Dompet & Akun masih menampilkan "**Total Saldo Rp 3.600.000 · 8 dompet aktif**" + komposisi "Uang Cair Rp 3.600.000 / Aset Ditahan Rp 0" + "Dompet Pribadi: Rp 500.000". Angka ini **tidak sama** dengan seed bawaan (`WALLET_SEED` = 3 dompet / Rp 1.850.000), jadi ada **sumber data lain** yang mengisi 8 dompet.
@@ -109,7 +109,7 @@ Setelah semua dompet dihapus, halaman Dompet & Akun masih menampilkan "**Total S
 2. Kalau MASIH muncul, lacak sistematis:
    - `app/api/wallets/route.ts` + `app/api/wallets/store.ts` (jalur server).
    - `app/api/wallets/[id]/route.ts`.
-   - `lib/money/store.ts` hidrasi/merge (`mergeMoneySnapshot`, `mergeWithRemote`, `readRemoteMoney`, `migrateLocalDataToServer`) — pastikan data lama di IndexedDB/localStorage/remote tidak "bangkit".
+   - `lib/money/store.ts` hidrasi/merge (`mergeMoneySnapshot`, `mergeWithRemote`, `readRemoteMoney`, `migrateLocalDataToServer`) - pastikan data lama di IndexedDB/localStorage/remote tidak "bangkit".
    - `lib/supabase/money-remote.ts` + `lib/supabase/domain-mappers.ts`.
    - IndexedDB lama (key dompet) yang belum dibersihkan saat purge.
 3. Perbaiki akarnya. Kalau data menumpuk di storage lokal pengguna, sediakan jalur bersih (`purgeMoneyStore()` + hapus key IndexedDB terkait) dan pastikan tidak ada yang mengisi ulang.
@@ -122,7 +122,7 @@ Setelah semua dompet dihapus, halaman Dompet & Akun masih menampilkan "**Total S
 
 ---
 
-## 5. TUGAS D — AI Coach harus MENCATAT beneran & pakai DATA REAL (bukan template)
+## 5. TUGAS D - AI Coach harus MENCATAT beneran & pakai DATA REAL (bukan template)
 
 ### Gejala (pemilik produk)
 > "gua habis makan 50k, catet ya"
@@ -130,7 +130,7 @@ Setelah semua dompet dihapus, halaman Dompet & Akun masih menampilkan "**Total S
 > Tapi **tidak ada transaksi** yang masuk, **tidak ada saldo** yang berubah, dan kalau diulang jawabannya **sama** (jatah masih 100k). ⇒ balasan template/halusinasi.
 
 ### Akar (sudah dipastikan)
-- `app/api/ai/text/route.ts` memanggil `generateText({ system: COACH_SYSTEM_PROMPT, turns })` — **tidak mengirim ringkasan data user** dan **tidak punya kemampuan mencatat**. Sementara `lib/ai/prompts.ts` (COACH_SYSTEM_PROMPT) menulis "Kamu menerima ringkasan data user (...) sisa jatah harian" → model MENGARANG angka.
+- `app/api/ai/text/route.ts` memanggil `generateText({ system: COACH_SYSTEM_PROMPT, turns })` - **tidak mengirim ringkasan data user** dan **tidak punya kemampuan mencatat**. Sementara `lib/ai/prompts.ts` (COACH_SYSTEM_PROMPT) menulis "Kamu menerima ringkasan data user (...) sisa jatah harian" → model MENGARANG angka.
 - `lib/ai-chat.ts`:
   - `PROACTIVE_WELCOME` = template keras ("Sisa jatah kamu hari ini Rp 150.000", "Kopi minggu ini naik 35%").
   - `MOCK_LIMIT_REPLY`, `MOCK_SPENDING_REVIEW_REPLY`, `MOCK_APPRECIATION_REPLY` = balasan kalengan.
@@ -140,13 +140,13 @@ Setelah semua dompet dihapus, halaman Dompet & Akun masih menampilkan "**Total S
 ### Yang harus dibangun
 1. **Grounding data.** Kirim ringkasan data NYATA dari klien ke `/api/ai/text` (atau hitung di server): pemasukan & pengeluaran bulan ini, kategori teratas, **sisa jatah harian** (`computeDailyHud`), jumlah dompet + total saldo, hutang aktif, progres celengan. Sisipkan ke prompt sistem/turn. Model DILARANG menyebut angka jatah/saldo yang tidak ada di ringkasan itu.
 2. **AI benar-benar mencatat.** Untuk pesan berupa ucapan transaksi ("makan 50k", "catet ya", "nabung 200 ribu"):
-   - Deteksi intent transaksi → ekstraksi terstruktur (pakai `EXTRACTION_SYSTEM_PROMPT`/`normalizeExtraction` di `lib/ai/extract.ts` — sudut yang SAMA dengan voice/OCR).
+   - Deteksi intent transaksi → ekstraksi terstruktur (pakai `EXTRACTION_SYSTEM_PROMPT`/`normalizeExtraction` di `lib/ai/extract.ts` - sudut yang SAMA dengan voice/OCR).
    - Tampilkan **kartu konfirmasi** yang sama dengan `AICaptureBubble` (field bisa diedit), lalu saat user menekan "Catat ✓" → `recordTransaction()` → baris BENAR-BENAR masuk Riwayat & saldo berubah → balasan AI menyebut angka NYATA sesudahnya (jatah harian baru dari `computeDailyHud`).
    - JANGAN pernah menjawab "sudah aku catat" sebelum `recordTransaction()` benar-benar mengembalikan transaksi.
-3. **Jaring aman jujur.** Kalau provider tak tersambung / tak yakin, AI boleh menjawab dari aturan lokal — TAPI: angka HARUS dari data lokal nyata (bukan konstanta); beri label `ruleBased: true` (mekanismenya sudah ada) dan **jangan** mengklaim aksi yang tak dilakukan.
+3. **Jaring aman jujur.** Kalau provider tak tersambung / tak yakin, AI boleh menjawab dari aturan lokal - TAPI: angka HARUS dari data lokal nyata (bukan konstanta); beri label `ruleBased: true` (mekanismenya sudah ada) dan **jangan** mengklaim aksi yang tak dilakukan.
 4. **Kalau user minta "catat" tapi ada yang kurang** (nominal/kategori/dompet), AI menanyakan singkat lalu tetap lewat jalur konfirmasi yang sama.
-5. **Hapus/turunkan semua template palsu**: `PROACTIVE_WELCOME` dihitung dari data real (sapaan + sisa jatah harian + satu temuan nyata); `MOCK_*` tidak boleh lagi berisi angka/klaim finansial karangan — kalau perlu contoh, tandai jelas sebagai contoh.
-6. **Refleksi real-time.** Setelah pencatatan sukses, kartu Jatah Hari Ini di Home ikut berubah (via store) — buktikan.
+5. **Hapus/turunkan semua template palsu**: `PROACTIVE_WELCOME` dihitung dari data real (sapaan + sisa jatah harian + satu temuan nyata); `MOCK_*` tidak boleh lagi berisi angka/klaim finansial karangan - kalau perlu contoh, tandai jelas sebagai contoh.
+6. **Refleksi real-time.** Setelah pencatatan sukses, kartu Jatah Hari Ini di Home ikut berubah (via store) - buktikan.
 
 ### Acceptance criteria
 - [ ] "gua habis makan 50k, catet ya" → kartu konfirmasi → setelah konfirmasi: baris muncul di Riwayat & "Transaksi Terakhir", saldo dompet turun, balasan AI menyebut **sisa jatah harian baru yang benar** (dari `computeDailyHud`).
@@ -157,7 +157,7 @@ Setelah semua dompet dihapus, halaman Dompet & Akun masih menampilkan "**Total S
 
 ---
 
-## 6. TUGAS E — Switch "Pribadi/Keluarga/Bersama" KEPOTONG → dropdown di samping search
+## 6. TUGAS E - Switch "Pribadi/Keluarga/Bersama" KEPOTONG → dropdown di samping search
 
 ### Gejala
 Di dashboard, tombol switch menampilkan label terpotong: "Kelua...", "Bersam...".
@@ -176,14 +176,14 @@ Jadikan **dropdown/pill-menu yang menarik**, ditempatkan **di samping kolom sear
 - [ ] Tidak ada label terpotong ("Kelua…") di lebar mana pun yang didukung.
 - [ ] Menu/dropdown di samping search, bisa dibuka dengan keyboard, `Esc` menutup, opsi aktif ditandai.
 - [ ] Mengganti konteks dari menu benar-benar mengubah Arus Uang/Distribusi/Transaksi Terakhir/Jatah Hari Ini.
-- [ ] Komponen lama: pilih satu — dipertahankan sebagai varian, atau dihapus kalau tak dipakai (jangan tinggalkan kode mati).
+- [ ] Komponen lama: pilih satu - dipertahankan sebagai varian, atau dihapus kalau tak dipakai (jangan tinggalkan kode mati).
 
 ---
 
-## 7. TUGAS F — "Ringkasan Saldo" (popup dompet): desain & ukuran lebih maksimal
+## 7. TUGAS F - "Ringkasan Saldo" (popup dompet): desain & ukuran lebih maksimal
 
 ### Masalah
-Popup Ringkasan Saldo (`components/catetind/overview-panel.tsx`) perlu dirapikan lagi — ukuran & tata letaknya belum nyaman dibaca. Diminta: "dibuat lebih maksimal agar nyaman dilihat".
+Popup Ringkasan Saldo (`components/catetind/overview-panel.tsx`) perlu dirapikan lagi - ukuran & tata letaknya belum nyaman dibaca. Diminta: "dibuat lebih maksimal agar nyaman dilihat".
 
 ### Konteks kode
 - `overview-panel.tsx` (shell dialog + donat + kartu pemasukan), `balance-ring.tsx` (donat), `income-card.tsx` (kartu pemasukan).

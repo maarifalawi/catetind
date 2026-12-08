@@ -4,7 +4,7 @@ import type { HistoryTransaction } from './history'
 
 /* ── PEMASUKAN REAL MENANG (redesain 82 · round 3) ──────────────────────────
    Sebelum ini jendela BULAN KALENDER selalu memakai angka konfigurasi user,
-   sehingga catatan pemasukan yang BENAR-BENAR masuk di bulan itu diabaikan —
+   sehingga catatan pemasukan yang BENAR-BENAR masuk di bulan itu diabaikan -
    kartu "Jatah Hari Ini" menampilkan angka statis yang tidak sync dengan ledger
    (keluhan: "kok ngga real time, jangan ada seed data").
 
@@ -31,7 +31,7 @@ const row = (
   aiGenerated: false,
 })
 
-describe('computeDailyHud — sumber pemasukan jendela bulanan', () => {
+describe('computeDailyHud - sumber pemasukan jendela bulanan', () => {
   it('pemasukan ledger NYATA menang atas angka konfigurasi yang lebih besar', () => {
     const hud = computeDailyHud({
       monthlyIncome: 75_000_000, // angka statis (mis. warisan onboarding)
@@ -54,7 +54,7 @@ describe('computeDailyHud — sumber pemasukan jendela bulanan', () => {
     expect(hud.availablePool).toBe(9_000_000)
   })
 
-  it('uang keluar ledger tetap menurunkan sisa — jatah harian ikut bergerak', () => {
+  it('uang keluar ledger tetap menurunkan sisa - jatah harian ikut bergerak', () => {
     const before = computeDailyHud({ monthlyIncome: 9_000_000, earned: 0, spent: 0, window })
     const after = computeDailyHud({
       monthlyIncome: 9_000_000,
@@ -67,7 +67,7 @@ describe('computeDailyHud — sumber pemasukan jendela bulanan', () => {
   })
 })
 
-describe('periodIncome — pemasukan nyata menentukan keadaan "belum diatur"', () => {
+describe('periodIncome - pemasukan nyata menentukan keadaan "belum diatur"', () => {
   it('sudah ada catatan pemasukan (walau konfigurasi 0) → BUKAN "belum diatur"', () => {
     const ledger = [row('2026-10-03', 6_500_000, 'income')]
     const income = periodIncome(window, ledger, 0)

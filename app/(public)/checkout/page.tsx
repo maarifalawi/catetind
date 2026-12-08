@@ -13,10 +13,10 @@ import { readSupabaseSession } from '@/lib/supabase/session-cookie'
 import { SITE_ORIGIN } from '@/lib/site'
 
 /**
- * Checkout (/checkout) — inventaris #3, halaman PUBLIK.
+ * Checkout (/checkout) - inventaris #3, halaman PUBLIK.
  *
  * Bingkai halaman memakai `LandingNavbarLp` di dalam satu `<main id="top">`,
- * TANPA footer landing — halaman daftar/checkout sengaja berakhir di kartu
+ * TANPA footer landing - halaman daftar/checkout sengaja berakhir di kartu
  * paket & ringkasan, bukan di menu pemasaran. Desain lama (PhoneStage + panel
  * batik dua kolom) sudah tidak dipakai lagi di sini.
  *
@@ -29,7 +29,7 @@ import { SITE_ORIGIN } from '@/lib/site'
  * menyembunyikan dirinya sendiri di prefix `/checkout` supaya tidak ada
  * navigasi app yang mengganggu alur membayar.
  *
- * KATALOG: 3 tier `PLANS`, SATU periode yang dijual — `lifetime` (akses
+ * KATALOG: 3 tier `PLANS`, SATU periode yang dijual - `lifetime` (akses
  * selamanya, sekali bayar). Harga dibaca dari `lib/data/pricing.ts`; pembayaran
  * terjadi di `/checkout/bayar` setelah user punya sesi.
  *
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   title: 'Pembayaran | CatetInd',
   description:
     'Pilih paket, isi email & nama panggilan, bayar lewat QRIS/e-wallet/Virtual Account, langsung masuk onboarding tanpa langkah verifikasi yang menghadang.',
-  /* ── `canonical` SENDIRI — WAJIB ──────────────────────────────────────────
+  /* ── `canonical` SENDIRI - WAJIB ──────────────────────────────────────────
      `app/layout.tsx` memasang `alternates.canonical` = beranda, dan nilai itu
      diwarisi semua rute yang tidak menimpanya. Tanpa baris ini `/checkout`
      (halaman harga yang justru paling ingin diindeks) dianggap duplikat
@@ -75,13 +75,13 @@ export default async function CheckoutPage({
      Masalah yang ditutup di sini: user sudah membayar, middleware tidak melihat
      paket aktif (webhook telat), lalu melemparnya ke `/checkout`. Sebelum
      halaman harga digambar, server mencocokkan order `pending` user ke Midtrans
-     — persis yang dilakukan tombol “Cek lagi”. Kalau ternyata sudah lunas,
+     - persis yang dilakukan tombol “Cek lagi”. Kalau ternyata sudah lunas,
      aksesnya dipenuhi dan user LANGSUNG dikembalikan ke halaman yang tadi
      dituju (`?lanjut=`, dipasang middleware), bukan disuruh membeli lagi.
 
      Yang TIDAK dilakukan: redirect membabi buta untuk semua user yang sudah
      punya paket. Tanpa `lanjut`/pemenuhan baru, halaman checkout tetap boleh
-     dibuka — di sinilah user yang ingin UPGRADE memilih paket yang lebih tinggi.
+     dibuka - di sinilah user yang ingin UPGRADE memilih paket yang lebih tinggi.
      Anonim juga tidak disentuh: tanpa sesi, `readSupabaseSession` = null. */
   const session = readSupabaseSession((await cookies()).toString())
   let caller: CallerPlan | null = null
@@ -99,7 +99,7 @@ export default async function CheckoutPage({
         if (justFulfilled) caller = await readCallerPlan(session.accessToken)
       } else {
         /* BUKAN jalur pemulihan: jangan menahan render halaman harga.
-           Rekonsiliasi tetap berjalan, tetapi SETELAH response terkirim —
+           Rekonsiliasi tetap berjalan, tetapi SETELAH response terkirim -
            sebelumnya hingga 8 panggilan status Midtrans berurutan membuat klik
            "Pesan" terasa diam beberapa detik sebelum halaman tampil. */
         const token = session.accessToken
@@ -123,7 +123,7 @@ export default async function CheckoutPage({
        · CTA tidak lagi berbunyi "Daftar & mulai" untuk user yang sudah masuk;
        · paket yang sudah aktif TIDAK menawarkan pembelian yang pasti dilempar
          balik oleh `/checkout/bayar` (penyebab tab bolak-balik).
-     `failed` dibaca sebagai "tidak tahu" — jangan menuduh paket user. */
+     `failed` dibaca sebagai "tidak tahu" - jangan menuduh paket user. */
   const signedIn = Boolean(session)
   const ownedPlanId = caller && !caller.failed ? caller.planId : null
   const ownedIsLifetime = Boolean(caller?.active && caller.isLifetime)

@@ -9,7 +9,7 @@ import { localISODate } from '@/lib/time'
 /* ── RINGKASAN DATA NYATA UNTUK AI COACH (paket 65 · Tugas D) ────────────────
    Akar masalah yang ditutup: `/api/ai/text` memanggil model TANPA ringkasan data
    user, sementara prompt sistem menulis "kamu menerima ringkasan data user (...)
-   sisa jatah harian" — jadi model MENGARANG angka. Modul ini menyusun ringkasan
+   sisa jatah harian" - jadi model MENGARANG angka. Modul ini menyusun ringkasan
    dari DATA STORE yang nyata (bukan konstanta), mengirimnya ke server, dan
    dipakai juga untuk sapaan pembuka + jaring aman aturan lokal.
 
@@ -17,12 +17,12 @@ import { localISODate } from '@/lib/time'
    kolektor `collectCoachSummary()` membaca store yang sama dengan halaman. */
 
 /**
- * Keadaan jatah harian — SATU-SATUNYA izin bagi AI untuk menyebut nominal jatah.
+ * Keadaan jatah harian - SATU-SATUNYA izin bagi AI untuk menyebut nominal jatah.
  *
  * Tiga nilai ini sengaja memetakan PERSIS tiga cabang kartu "Jatah Hari Ini"
  * (`components/catetind/daily-hud-card.tsx`): belum diatur (CTA), jatah ditahan
  * (shortfall), atau angka siap dibaca. Tanpa status ini, ringkasan hanya bisa
- * mengirim angka 0 dan model akan menyebut "Rp 0" sebagai jatah — klaim yang sama
+ * mengirim angka 0 dan model akan menyebut "Rp 0" sebagai jatah - klaim yang sama
  * palsunya dengan angka demo.
  */
 export type CoachAllowanceState = 'ready' | 'not-configured' | 'shortfall'
@@ -33,13 +33,13 @@ export interface CoachDataSummary {
   monthLabel: string
   incomeThisMonth: number
   expenseThisMonth: number
-  /** kategori pengeluaran terbesar bulan ini — `null` kalau belum ada pengeluaran */
+  /** kategori pengeluaran terbesar bulan ini - `null` kalau belum ada pengeluaran */
   topCategory: string | null
   /**
    * Pengeluaran Senin–Minggu yang memuat hari ini + kategori teratasnya.
    *
    * Kenapa ada: user bertanya "pengeluaranku gimana minggu ini?", dan tanpa dua
-   * angka ini model hanya bisa menjawab "belum ada rincian per minggu" —
+   * angka ini model hanya bisa menjawab "belum ada rincian per minggu" -
    * jawaban yang benar secara teknis tapi tidak berguna. Angkanya dihitung dari
    * jendela periode yang SAMA dengan tab Mingguan di `/budget`
    * (`periodWindowForTab('weekly')`), jadi tidak ada definisi minggu kedua.
@@ -49,7 +49,7 @@ export interface CoachDataSummary {
   /** pengeluaran hari ini (tanggal perangkat) */
   expenseToday: number
   /**
-   * Sisa jatah harian dari `computeDailyHud()` — inti kartu "Jatah Hari Ini".
+   * Sisa jatah harian dari `computeDailyHud()` - inti kartu "Jatah Hari Ini".
    *
    * HANYA bermakna saat `allowanceState === 'ready'`. Akun baru (belum ada
    * pemasukan yang diatur) bernilai 0 di sini, dan 0 itu BUKAN jatah user.
@@ -70,7 +70,7 @@ export function formatRupiah(value: number): string {
 }
 
 /**
- * Satu baris jatah harian untuk prompt sistem — TIDAK PERNAH memuat nominal saat
+ * Satu baris jatah harian untuk prompt sistem - TIDAK PERNAH memuat nominal saat
  * angkanya belum ada, jadi model tidak punya angka untuk dikarang/diulang.
  */
 function allowanceLine(summary: CoachDataSummary): string {
@@ -78,9 +78,9 @@ function allowanceLine(summary: CoachDataSummary): string {
     return `Sisa jatah harian: ${formatRupiah(summary.remainingToday)}`
   }
   if (summary.allowanceState === 'shortfall') {
-    return 'Sisa jatah harian: DITAHAN (pemasukan bulan ini belum cukup menutup cicilan & celengan) — JANGAN sebut nominal jatah apa pun'
+    return 'Sisa jatah harian: DITAHAN (pemasukan bulan ini belum cukup menutup cicilan & celengan) - JANGAN sebut nominal jatah apa pun'
   }
-  return 'Sisa jatah harian: BELUM TERSEDIA (pemasukan bulan ini belum diatur user) — JANGAN sebut nominal jatah apa pun'
+  return 'Sisa jatah harian: BELUM TERSEDIA (pemasukan bulan ini belum diatur user) - JANGAN sebut nominal jatah apa pun'
 }
 
 /** ringkasan angka → teks yang disisipkan ke prompt sistem (server) */
@@ -103,7 +103,7 @@ export function buildCoachContext(summary: CoachDataSummary): string {
 }
 
 /**
- * Sapaan pembuka dari data NYATA — dan TIDAK menyebut angka jatah kalau angkanya
+ * Sapaan pembuka dari data NYATA - dan TIDAK menyebut angka jatah kalau angkanya
  * belum ada. Akar bug yang ditutup: akun yang baru dibuat (0 dompet, 0 catatan,
  * pemasukan belum diatur) dulu disapa "Sisa jatah harianmu Rp 1.100.000" karena
  * ringkasannya memakai konstanta demo.
@@ -127,7 +127,7 @@ export function buildWelcomeText(summary: CoachDataSummary): string {
 
   parts.push(
     summary.allowanceState === 'shortfall'
-      ? 'Jatah harian lo lagi ditahan — pemasukan bulan ini belum nutup cicilan & celengan.'
+      ? 'Jatah harian lo lagi ditahan - pemasukan bulan ini belum nutup cicilan & celengan.'
       : 'Jatah harian lo belum bisa dihitung karena pemasukan bulanan belum diisi.',
   )
   parts.push(
@@ -138,13 +138,13 @@ export function buildWelcomeText(summary: CoachDataSummary): string {
   parts.push(
     summary.walletCount > 0
       ? 'Isi pemasukan bulanan di Pengaturan, nanti gue hitungin jatah hariannya.'
-      : 'Bikin dompet pertama di menu Dompet, lalu isi pemasukan bulanan di Pengaturan — setelah itu gue bisa hitung jatah hariannya.',
+      : 'Bikin dompet pertama di menu Dompet, lalu isi pemasukan bulanan di Pengaturan - setelah itu gue bisa hitung jatah hariannya.',
   )
   return parts.join(' ')
 }
 
 /**
- * Balasan jujur setelah pencatatan SUKSES dari chat — menyebut angka NYATA
+ * Balasan jujur setelah pencatatan SUKSES dari chat - menyebut angka NYATA
  * SESUDAH baris benar-benar tertulis (sisa jatah harian baru dari
  * `computeDailyHud`), bukan angka lama/karangan.
  *
@@ -152,12 +152,12 @@ export function buildWelcomeText(summary: CoachDataSummary): string {
  * ditahan) → kalimat sisa jatah DILEWATI, bukan diganti "Rp 0".
  */
 /**
- * Pembuka balasan pencatatan — DIPILIH DETERMINISTIK dari nama catatannya.
+ * Pembuka balasan pencatatan - DIPILIH DETERMINISTIK dari nama catatannya.
  *
  * Kenapa variasinya ada: balasan yang selalu sama persis ("Sip, sudah aku catat
  * ya 🧩") terbaca seperti struk kasir, bukan seperti sahabat yang ikut senang.
  * Kenapa TIDAK pakai `Math.random()`: app ini dirender server & klien, jadi
- * balasan acak akan berbeda antara dua render dan memicu hydration mismatch —
+ * balasan acak akan berbeda antara dua render dan memicu hydration mismatch -
  * ditambah test jadi tidak bisa diandalkan. Karena itu pilihannya diturunkan
  * dari isi catatan: nama yang sama selalu dapat pembuka yang sama, nama berbeda
  * berpencar ke pembuka yang berbeda.
@@ -191,14 +191,14 @@ export function buildRecordedReply(
 /**
  * Deteksi niat MENCATAT transaksi dari pesan bebas (Domain 4B).
  *
- * Bukan klasifikasi model — sengaja aturan sederhana & murah, dan sejak paket 80
+ * Bukan klasifikasi model - sengaja aturan sederhana & murah, dan sejak paket 80
  * TOLERAN SALAH KETIK. Akar temuan 8 Okt 2026: user mengetik "makn gacoan 30k",
- * aturan lama cocokkan kata persis (`makan`), jadi pesan itu lolos ke model —
+ * aturan lama cocokkan kata persis (`makan`), jadi pesan itu lolos ke model -
  * dan model (yang memang tidak bisa menulis) menjawab "sudah tercatat", padahal
  * Riwayat kosong.
  *
  * Tiga sinyal, dari yang paling kuat:
- *   1. perintah mencatat ("catet/catat/input") — kartu konfirmasi akan menanyakan
+ *   1. perintah mencatat ("catet/catat/input") - kartu konfirmasi akan menanyakan
  *      nominalnya kalau user belum menyebutkannya;
  *   2. nominal + kata aksi/nama tempat, dibaca TOLERAN typo ("makn" → "makan",
  *      "gacoan" adalah nama warung);
@@ -207,7 +207,7 @@ export function buildRecordedReply(
  *
  * Sinyal 3 boleh agak longgar karena jalurnya AMAN: yang muncul hanya kartu
  * konfirmasi yang bisa dibatalkan (`Catat` yang menulis, bukan AI), dan semua
- * nilainya dibaca dari ketikan user — sementara salah tafsir di jalur model
+ * nilainya dibaca dari ketikan user - sementara salah tafsir di jalur model
  * harganya klaim palsu.
  */
 const RECORD_COMMANDS = ['catet', 'catat', 'catatkan', 'input'] as const
@@ -288,22 +288,22 @@ const PLACE_WORDS = [
   'lazada',
 ] as const
 
-/** kata tanya/perintah analisis — kalimat seperti ini TIDAK dianggap ucapan transaksi */
+/** kata tanya/perintah analisis - kalimat seperti ini TIDAK dianggap ucapan transaksi */
 const QUESTION_MARKERS =
   /\?|\b(apa|apakah|kenapa|kok|mengapa|berapa|brp|gimana|bagaimana|kapan|siapa|dimana|mana|boleh|bisakah|bisa|harus|perlu|menurutmu|jelasin|jelaskan|rekomendasi|saran|tips|prediksi|analisa|analisis|hitung|hitungin|ringkas|rangkum|review|baik|lebih)\b/
 
-/** kata status ledger — "saldo bca 30k" itu pernyataan, bukan transaksi */
+/** kata status ledger - "saldo bca 30k" itu pernyataan, bukan transaksi */
 const LEDGER_STATUS_WORDS =
   /\b(saldo|saldoku|saldomu|jatah|jatahku|sisa|sisaku|punya|punyaku|uangku|duitku|dompetku|total|target|limit|budget|anggaran|rencana|tabunganku|celenganku)\b/
 
-/** maksimal kata untuk sinyal 3 — kalimat panjang hampir selalu bukan ucapan transaksi */
+/** maksimal kata untuk sinyal 3 - kalimat panjang hampir selalu bukan ucapan transaksi */
 const MAX_BARE_STATEMENT_WORDS = 6
 
 export function looksLikeTransactionIntent(text: string): boolean {
   const t = text.toLowerCase().trim()
   if (!t) return false
 
-  /* 1. perintah eksplisit — tidak butuh nominal (kartu akan menanyakannya) */
+  /* 1. perintah eksplisit - tidak butuh nominal (kartu akan menanyakannya) */
   if (mentionsWordLoose(t, RECORD_COMMANDS)) return true
 
   const hasAmount = /\d/.test(t)
@@ -344,9 +344,9 @@ export function collectCoachSummary(now: Date = new Date()): CoachDataSummary {
 
   /* ── JATAH HARIAN DARI DATA USER, BUKAN KONSTANTA DEMO ─────────────────────
      BUG YANG DITUTUP: dulu di sini cuma `computeDailyHud({ sinkingFunds: funds })`.
-     Semua argumen lain jatuh ke DEFAULT DEMO — pemasukan 7.500.000, cicilan
+     Semua argumen lain jatuh ke DEFAULT DEMO - pemasukan 7.500.000, cicilan
      800.000, pengeluaran 2.300.000, dan 4 hari tersisa (CURRENT_DAY 27 /
-     DAYS_IN_MONTH 30) — sehingga akun yang benar-benar baru (0 dompet, 0 catatan,
+     DAYS_IN_MONTH 30) - sehingga akun yang benar-benar baru (0 dompet, 0 catatan,
      pemasukan belum diatur) disapa AI dengan "Sisa jatah harianmu Rp 1.100.000":
      (7.500.000 − 800.000 − 2.300.000) ÷ 4.
 
@@ -371,7 +371,7 @@ export function collectCoachSummary(now: Date = new Date()): CoachDataSummary {
      Jendela minggunya SAMA dengan tab "Mingguan" di `/budget`
      (`periodWindowForTab('weekly')` → Senin–Minggu), jadi tidak ada definisi
      minggu kedua di app ini. Kategori teratas dihitung dari baris di jendela
-     itu saja; kalau belum ada pengeluaran, `null` — bukan nama kategori karangan. */
+     itu saja; kalau belum ada pengeluaran, `null` - bukan nama kategori karangan. */
   const weekWindow = periodWindowForTab('weekly', todayIso)
   const weekByCategory = new Map<string, number>()
   for (const tx of txs) {
@@ -387,7 +387,7 @@ export function collectCoachSummary(now: Date = new Date()): CoachDataSummary {
   /* Tiga keadaan yang PERSIS memetakan tiga cabang kartu Home: belum diatur
      (CTA), jatah ditahan (shortfall), atau angka siap disebut. Tanpa ini, akun
      kosong akan mengirim `remainingToday: 0` dan model menyebut "Rp 0" seolah
-     itu jatah user — sama palsunya dengan angka demo. */
+     itu jatah user - sama palsunya dengan angka demo. */
   const allowanceState: CoachAllowanceState = !hasConfiguredIncome(settings)
     ? 'not-configured'
     : hud.shortfall

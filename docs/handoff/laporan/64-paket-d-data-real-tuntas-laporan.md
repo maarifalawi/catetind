@@ -1,7 +1,7 @@
-# 64 — PAKET D TUNTAS: DATA REAL (Supabase satu-satunya sumber)
+# 64 - PAKET D TUNTAS: DATA REAL (Supabase satu-satunya sumber)
 
 **Status:** SELESAI untuk D1–D7 (kode + test + validasi). Beberapa item **verifikasi
-browser** pada §4 prompt TIDAK dijalankan (tidak ada browser/perangkat) — ditulis
+browser** pada §4 prompt TIDAK dijalankan (tidak ada browser/perangkat) - ditulis
 apa adanya di bawah.
 
 Sumber kebenaran: `docs/handoff/prompts/64-paket-d-data-real-tuntas.md`,
@@ -24,7 +24,7 @@ Sumber kebenaran: `docs/handoff/prompts/64-paket-d-data-real-tuntas.md`,
 
 ---
 
-## 2. D1 — Gerbang seed (`SHOWS_SAMPLE_DATA`)
+## 2. D1 - Gerbang seed (`SHOWS_SAMPLE_DATA`)
 
 Pola `SEED_WALLETS` (`lib/money/store.ts`) diulang di semua store & satu route:
 
@@ -39,27 +39,27 @@ Pola `SEED_WALLETS` (`lib/money/store.ts`) diulang di semua store & satu route:
   produksi).
 
 Semua `const` seed dideklarasikan **SEBELUM** `SERVER_SNAPSHOT` (hindari TDZ), dan
-setiap referensi seed di jalur **hidrasi** + **filter tombstone** ikut diganti —
+setiap referensi seed di jalur **hidrasi** + **filter tombstone** ikut diganti -
 jadi tidak ada satu pun jalur yang masih membaca `INITIAL_*` langsung.
 
 ---
 
-## 3. D2 — Remote read/write
+## 3. D2 - Remote read/write
 
 **Mapper** (`lib/supabase/domain-mappers.ts`, murni + diuji dua arah):
 investasi/aset·utang·pembayaran·tagihan·celengan·setoran. `lib/supabase/uuid.ts`
 (`randomUuid` / `isUuid`).
 
 **Lapisan remote** (semua TIDAK PERNAH `throw`; tanpa sesi → `null`/`false`):
-- `lib/supabase/bills-remote.ts` — `readRemoteBills`, `pushBillToServer`, `deleteRemoteBill`.
-- `lib/supabase/wealth-remote.ts` — `readRemoteWealth` (+ `pushInvestmentToServer`,
+- `lib/supabase/bills-remote.ts` - `readRemoteBills`, `pushBillToServer`, `deleteRemoteBill`.
+- `lib/supabase/wealth-remote.ts` - `readRemoteWealth` (+ `pushInvestmentToServer`,
   `pushPriceToServer`, `pushDebtToServer`, `pushPaymentToServer`, `deleteRemote*`).
-- `lib/supabase/funds-remote.ts` — `readRemoteFunds` (+ `pushFundToServer`,
+- `lib/supabase/funds-remote.ts` - `readRemoteFunds` (+ `pushFundToServer`,
   `pushContributionToServer`, `deleteRemoteFund`).
-- `lib/supabase/joint-remote.ts` (**ditambah**) — `pushJointTransactionToServer`,
+- `lib/supabase/joint-remote.ts` (**ditambah**) - `pushJointTransactionToServer`,
   `deleteRemoteJointTransaction` (baca sudah ada sejak paket 52).
 
-**Wiring store** — SERVER jadi sumber saat ada sesi; IndexedDB jadi cache/antrean:
+**Wiring store** - SERVER jadi sumber saat ada sesi; IndexedDB jadi cache/antrean:
 - pure `mergeWithRemoteBills` / `mergeWithRemoteFunds` / `mergeWithRemoteWealth`
   (diekspor → diuji tanpa jaringan);
 - hidrasi: baca server → merge → tulis balik baris perangkat yang belum terkirim;
@@ -69,7 +69,7 @@ investasi/aset·utang·pembayaran·tagihan·celengan·setoran. `lib/supabase/uui
 **Jembatan id:** id domain lokal (`inv-6`, `'7'`, celengan numerik) ≠ uuid kolom
 Postgres. Dipakai `remoteId?: string` (opsional, ditambahkan ke `Investment`,
 `Debt`, `DebtPayment`, `Bill`, `JointTransaction`, `SinkingFundItem`,
-`FundContribution`). Celengan memakai `numericIdFromUuid()` (12 heks pertama —
+`FundContribution`). Celengan memakai `numericIdFromUuid()` (12 heks pertama -
 stabil antar perangkat, tak menabrak id kecil). Saat push pertama, uuid dibuat lalu
 **disimpan balik** ke baris lokal → pembacaan berikutnya mengenali baris yang sama.
 
@@ -79,13 +79,13 @@ ber-PK **`id` tunggal** (bukan gabungan `(user_id, id)` seperti `wallets`), jadi
 
 ---
 
-## 4. D3/D4/D5/D6 — verifikasi ulang
+## 4. D3/D4/D5/D6 - verifikasi ulang
 
 - **D3:** `lib/money/export.ts` (`collectExportSources`) sudah membaca
   `getBillsSnapshot`/`getFundsSnapshot`/`getWealthSnapshot`; `help-center-screen.tsx`
   sudah mengoper `liveBills/liveFunds/liveDebts/liveInvestments` ke
   `buildHelpExportPayload()`. **Tidak ada** jalur ekspor yang membaca konstanta seed.
-- **D4:** empty state ada — `bills-screen.tsx` (`EmptyState`), `history-screen.tsx`,
+- **D4:** empty state ada - `bills-screen.tsx` (`EmptyState`), `history-screen.tsx`,
   `joint-screen.tsx` (tiga keadaan: empty/waiting/active), `insight-cards.tsx`
   (nurturing), dan empty-per-konteks (`CONTEXT_EMPTY_COPY`).
 - **D5:** pola fail-loud sudah ada (banner kuota AI, `problem state` scan/voice,
@@ -125,12 +125,12 @@ ber-PK **`id` tunggal** (bukan gabungan `(user_id, id)` seperti `wallets`), jadi
 2. **`numericIdFromUuid`** dipilih agar id domain celengan tetap stabil di semua
    perangkat tanpa tabel pemetaan di server.
 3. **Kolom yang tak ada di skema tidak dikarang.** `scope`, `emoji`, `notes`,
-   `symbol`, `is_paid_this_month` diambil dari cache perangkat / default jujur —
+   `symbol`, `is_paid_this_month` diambil dari cache perangkat / default jujur -
    bukan ditambah ke server.
 4. **`user_net_worth` TIDAK diubah.** Net Worth tetap dihitung di lapis app
    (paket F), sesuai opsi yang prompt izinkan; menghindari `drop/create view`.
 5. **Test tetap hijau tanpa diubah** karena di `NODE_ENV=test` seed tampil
-   (`SHOWS_SAMPLE_DATA=true`) dan tidak ada sesi Supabase — jalur remote `null`.
+   (`SHOWS_SAMPLE_DATA=true`) dan tidak ada sesi Supabase - jalur remote `null`.
 
 ---
 
@@ -138,10 +138,10 @@ ber-PK **`id` tunggal** (bukan gabungan `(user_id, id)` seperti `wallets`), jadi
 
 ```
 $ pnpm theme:audit
-✔ palet bersih — 425 file diperiksa, tidak ada warna di luar palet.
+✔ palet bersih - 425 file diperiksa, tidak ada warna di luar palet.
 
 $ pnpm exec tsc --noEmit
-(bersih — 0 error)
+(bersih - 0 error)
 
 $ pnpm build
 ✓ Compiled successfully
@@ -168,16 +168,16 @@ Perintah dijalankan dengan `pnpm --config.manage-package-manager-versions=false`
 - **Verifikasi browser §4 prompt tidak dijalankan** (butuh perangkat): `/checkout`,
   gambar share (`/share/[id]`), tombol "Share Report", widget AI, scan/voice,
   Tab Properti, tautan mati, 375/1440px. Tidak ada Playwright/DOM.
-- **Midtrans & waitlist tidak disentuh** (sesuai larangan) — semua titiknya tetap
+- **Midtrans & waitlist tidak disentuh** (sesuai larangan) - semua titiknya tetap
   fail-closed 503 / daftar kosong jujur.
 - **Batas mapping jujur:** `scope`/`emoji`/`notes`/`symbol`/`is_paid_this_month`
   tidak dipersist ke server (kolomnya tidak ada di skema kanon); disimpan di
   cache perangkat.
-- **Migrasi data lokal lama (IndexedDB) ke tabel baru belum ada** — hanya baris
+- **Migrasi data lokal lama (IndexedDB) ke tabel baru belum ada** - hanya baris
   yang lahir/diubah setelah paket ini yang naik ke server. (Pola migrasi sekali
   jalan baru ada untuk dompet/ledger di `lib/supabase/local-migration.ts`.)
 - **Penulisan joint memakai identitas sesi** (`viewerId`) sebagai `user_id`/
-  `paid_by_user_id`, karena domain joint memakai id demo (`JOINT_ME.id`) —
+  `paid_by_user_id`, karena domain joint memakai id demo (`JOINT_ME.id`) -
   sedangkan kolomnya uuid. Batas ini tertulis di komentar `joint-remote.ts`.
 
 ---

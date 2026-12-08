@@ -9,7 +9,7 @@ import { track } from '@vercel/analytics'
    "saldo beda", kami tidak punya satu pun jejak tentang aksi apa yang terjadi.
 
    File ini menutup lubang itu sekaligus menjaga satu aturan yang TIDAK BOLEH
-   dilanggar (CONTEXT-WAJIB §1 & PRD 3064–3504 — privasi-first):
+   dilanggar (CONTEXT-WAJIB §1 & PRD 3064–3504 - privasi-first):
 
      ⛔ PAYLOAD TIDAK PERNAH MEMUAT ANGKA UANG, NAMA CATATAN, NAMA DOMPET,
         ATAU IDENTITAS APA PUN YANG BISA DIKENALI.
@@ -26,11 +26,11 @@ import { track } from '@vercel/analytics'
    tetap). Penjaga itu diuji di `lib/analytics.test.ts`.
 
    🚧 Di produksi file ini tidak berubah: `track()` yang sudah ada memang
-   mengirim ke Vercel Web Analytics. Yang berubah cuma siapa yang memanggil —
+   mengirim ke Vercel Web Analytics. Yang berubah cuma siapa yang memanggil -
    store uang & store kuota AI, bukan komponen halaman, supaya tidak ada satu
    aksi uang pun yang lolos tanpa jejak karena lupa dipasang di UI. */
 
-/** nama event — SENGAJA daftar tertutup (bukan string bebas) supaya tidak ada
+/** nama event - SENGAJA daftar tertutup (bukan string bebas) supaya tidak ada
  *  event baru yang lahir tanpa melewati penjaga payload di file ini */
 export type MoneyEventName =
   | 'transaction_created'
@@ -59,7 +59,7 @@ export const MONEY_EVENT_NAMES: readonly MoneyEventName[] = [
  * Kunci yang HARAM dikirim. Sengaja pola (bukan daftar kunci) supaya varian
  * penamaan baru (`amountLabel`, `note_text`, `walletName`, …) ikut tertangkap.
  * `balance`/`total`/`value` ada di daftar bukan karena angkanya selalu uang,
- * tapi karena di domain ini hampir selalu berarti saldo — dan salah kirim satu
+ * tapi karena di domain ini hampir selalu berarti saldo - dan salah kirim satu
  * kali saja sudah pelanggaran.
  */
 const FORBIDDEN_KEY_PATTERN =
@@ -68,7 +68,7 @@ const FORBIDDEN_KEY_PATTERN =
 /**
  * Panjang maksimum nilai string. Nilai sah di katalog ini selalu pendek
  * (`'expense'`, `'cash'`, `'recap'`, …), sedangkan catatan user hampir selalu
- * lebih panjang — jadi batas ini menutup jalur "menyelundupkan catatan lewat
+ * lebih panjang - jadi batas ini menutup jalur "menyelundupkan catatan lewat
  * nilai, bukan lewat kunci".
  */
 export const MAX_EVENT_VALUE_LENGTH = 24
@@ -84,7 +84,7 @@ export const MONEY_EVENT_CATALOG: readonly {
   when: string
   /** kunci payload yang BOLEH dikirim */
   payload: readonly string[]
-  /** yang SENGAJA tidak pernah ikut — jawaban untuk pertanyaan auditor */
+  /** yang SENGAJA tidak pernah ikut - jawaban untuk pertanyaan auditor */
   never: readonly string[]
 }[] = [
   {
@@ -162,7 +162,7 @@ export function sanitizeEventPayload(payload: MoneyEventPayload): SanitizeResult
 }
 
 /**
- * SINK — jaring satu arah untuk TEST (dan review desain).
+ * SINK - jaring satu arah untuk TEST (dan review desain).
  *
  * Kenapa ada: `@vercel/analytics` menembak ke jaringan (`window.va`), jadi event
  * yang benar-benar terkirim TIDAK bisa diperiksa test. Dengan sink, test bisa
@@ -205,6 +205,6 @@ export function trackMoneyEvent(name: MoneyEventName, payload: MoneyEventPayload
   try {
     track(name, clean)
   } catch {
-    /* diabaikan — lihat penjaga #2 */
+    /* diabaikan - lihat penjaga #2 */
   }
 }

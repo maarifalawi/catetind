@@ -1,6 +1,6 @@
-# 56 — Hilangkan "Ramalan" dari Kalender Cashflow
+# 56 - Hilangkan "Ramalan" dari Kalender Cashflow
 
-**Paket:** temuan uji pemakaian 28 Sep 2026 · **Fase 13** · **Depends on:** — (bisa jalan sendiri;
+**Paket:** temuan uji pemakaian 28 Sep 2026 · **Fase 13** · **Depends on:** - (bisa jalan sendiri;
 koordinasi dengan 49 & 51 untuk isi kalender yang sah)
 
 > Baca `docs/handoff/CONTEXT-WAJIB.md` sampai habis + `lib/data/calendar.ts` (satu-satunya sumber
@@ -34,7 +34,7 @@ untuk hal yang sudah punya rumahnya sendiri di `/bills`).
   (paket 49). Yang belum terjadi tidak digambar.
 - **Kewajiban yang belum dibayar tetap punya rumah:** `/bills` (+ timeline-nya). Setelah paket 51,
   "Lunas" di sana benar-benar menggerakkan uang.
-- Ini **menyimpang dari PRD 3C** yang memang menyebut "Ramalan Tagihan" — penyimpangan itu wajib
+- Ini **menyimpang dari PRD 3C** yang memang menyebut "Ramalan Tagihan" - penyimpangan itu wajib
   ditulis di laporan sebagai keputusan produk, bukan disembunyikan; kode lama yang tidak dipakai lagi
   boleh dihapus (jangan tinggalkan jalur mati).
 
@@ -53,11 +53,11 @@ untuk hal yang sudah punya rumahnya sendiri di `/bills`).
      `status`); hapus `statusFor()` sehingga tidak ada lagi entri yang lahir sebagai ramalan.
    - Hapus `CellTotals.forecast`, `DayMetrics.hasForecast`, `plannedCount`/`plannedDays` **kecuali**
      masih dipakai untuk SEL non-ramalan (kalau dipakai untuk "hari ini hanya berisi tagihan tetap",
-     ganti namanya jadi jelas: `fixedOnlyCount` — jangan pertahankan nama `planned` yang bermakna ramalan).
+     ganti namanya jadi jelas: `fixedOnlyCount` - jangan pertahankan nama `planned` yang bermakna ramalan).
    - `calendarTone()`: cabang `isFuture` **dihapus** → hari masa depan tanpa catatan = `'none'`
      (netral, tanpa larangan warna). Tone `'planned'` hanya untuk hari yang benar-benar berisi entri
      tetap (mis. tagihan yang sudah tercatat/dibayar).
-2. **Grid: bubble jujur** (`cashflow-calendar-grid.tsx`) — `cellSummary()` hanya: (1) pemasukan,
+2. **Grid: bubble jujur** (`cashflow-calendar-grid.tsx`) - `cellSummary()` hanya: (1) pemasukan,
    (2) pengeluaran, (3) kosong. Tidak ada lagi `· ramalan`. Legenda (`CALENDAR_LEGEND`) diperbarui:
    penanda ramalan/Terencana dihapus dari daftar; label tone yang tersisa tetap dijelaskan.
 3. **Inspector: hanya hari yang punya isi** (`cashflow-inspector.tsx`)
@@ -69,14 +69,14 @@ untuk hal yang sudah punya rumahnya sendiri di `/bills`).
    - hari masa depan yang kosong → empty state jujur + jalur "Catat di tanggal ini" (buka
      `AddCalendarNoteSheet` dengan tanggal terpilih) supaya user tetap punya aksi;
    - copy `plannedOnly`/ringkasan jadwal disesuaikan dengan keadaan baru (semua copy ke `lib/data/*`).
-4. **Screen: bersihkan state ramalan** (`cashflow-calendar-screen.tsx`) — hapus `paidForecastIds`,
+4. **Screen: bersihkan state ramalan** (`cashflow-calendar-screen.tsx`) - hapus `paidForecastIds`,
    `handlePayForecast`, dan impor yang jadi mati. Pastikan tidak ada penanda localStorage/sesi
    ramalan yang tersisa (kalau ada, hapus + tulis di laporan).
 5. **Konsistensi dengan paket lain (tanpa mengerjakannya di sini):**
    - paket 49: catatan user & transaksi store tetap muncul di tanggalnya (itu satu-satunya isi kalender);
    - paket 51: tagihan yang dibayar di `/bills` menggerakkan uang di DOMAIN tagihan; kalau ingin
      barisnya muncul di kalender, itu pekerjaan lanjutan (tulis sebagai usulan, jangan setengah-setengah).
-6. **Test murni** (`lib/data/calendar.test.ts` — buat berkasnya kalau belum ada):
+6. **Test murni** (`lib/data/calendar.test.ts` - buat berkasnya kalau belum ada):
    - entri bertanggal masa depan TIDAK lagi punya status ramalan;
    - `calendarCell()` untuk hari masa depan kosong → `tone: 'none'`, tanpa `forecast`/`plannedCount`;
    - hari yang berisi entri nyata → `tone` & ringkasan benar;
@@ -84,7 +84,7 @@ untuk hal yang sudah punya rumahnya sendiri di `/bills`).
 
 ## Larangan
 
-- Menampilkan angka yang belum terjadi sebagai fakta (termasuk "proyeksi saldo akhir periode" — kalau
+- Menampilkan angka yang belum terjadi sebagai fakta (termasuk "proyeksi saldo akhir periode" - kalau
   ada di layar kalender, ikut dihapus).
 - Menyentuh mesin lain di `calendar.ts` (window periode, tone defisit/surplus, benih "nol belanja").
 - Menghapus kemampuan user mencatat dari kalender (justru dipertahankan lewat poin 3).

@@ -11,7 +11,7 @@ import { EDIT_TRANSACTION_COPY, type HistoryTransaction } from '@/lib/data/histo
 /* ── Sheet Edit Transaksi (paket 03) ──────────────────────────────────────────
    Jalur UTAMA perbaikan data. Kasus paling umum bukan "user mau mengarang
    catatan baru", tapi "Minca salah nebak kategori" (lihat artikel bantuan
-   "Minca Salah Nebak Kategori, Gimana?") — karena itu menekan Edit harus
+   "Minca Salah Nebak Kategori, Gimana?") - karena itu menekan Edit harus
    membuka form yang SUDAH TERISI, bukan form kosong yang harus diisi ulang.
 
    Isinya tetap `TransactionInputEngine` yang sama dengan bottom sheet FAB &
@@ -26,7 +26,7 @@ export function EditTransactionSheet({
   onSave,
   onClose,
 }: {
-  /** transaksi yang sedang diubah — null = sheet tertutup */
+  /** transaksi yang sedang diubah - null = sheet tertutup */
   tx: HistoryTransaction | null
   /** menerima transaksi VERSI BARU (id tetap sama) */
   onSave: (next: HistoryTransaction) => void
@@ -36,7 +36,7 @@ export function EditTransactionSheet({
    * `shown` = salinan transaksi terakhir yang dibuka.
    *
    * Dua alasannya: (1) saat sheet sedang MENUTUP, halaman pemanggil sudah
-   * mengosongkan `tx` padahal animasi tutup Vaul masih berjalan ~280ms — tanpa
+   * mengosongkan `tx` padahal animasi tutup Vaul masih berjalan ~280ms - tanpa
    * salinan ini judulnya berkedip jadi "Edit " kosong; (2) data yang dipakai
    * saat submit harus yang terakhir terlihat, bukan yang sudah di-null-kan.
    */
@@ -47,7 +47,7 @@ export function EditTransactionSheet({
   }, [tx])
 
   /* dibaca sinkron (bukan dari state turunan lewat effect) supaya frame PERTAMA
-     saat sheet dibuka sudah berisi data — tidak ada kedipan "Edit " */
+     saat sheet dibuka sudah berisi data - tidak ada kedipan "Edit " */
   const data = tx ?? shown
 
   function submit(draft: TransactionDraft) {

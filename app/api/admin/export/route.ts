@@ -3,12 +3,12 @@ import { requireAdminApi } from '@/lib/admin/guard'
 import { csvFileName, paymentsCsv, usersCsv } from '@/lib/admin/csv'
 import { loadAdminSnapshot } from '@/lib/admin/server'
 
-/* ── GET /api/admin/export?type=users|payments|unsubscribed — LAPORAN CSV ────
+/* ── GET /api/admin/export?type=users|payments|unsubscribed - LAPORAN CSV ────
    Tiga laporan: Direktori User (identitas + hitungan + paket), Riwayat
    Pembayaran (order, status, metode, nominal), dan **Belum Berlangganan**
-   (akun terdaftar yang belum punya paket aktif) — yang terakhir ini dipakai
+   (akun terdaftar yang belum punya paket aktif) - yang terakhir ini dipakai
    untuk follow-up: kolom emailnya bisa langsung diimpor ke alat email/marketing.
-   Isi catatan pribadi user TIDAK pernah ikut — sama seperti layarnya.
+   Isi catatan pribadi user TIDAK pernah ikut - sama seperti layarnya.
 
    Unduhan dipaksa (`Content-Disposition: attachment`) dan respons tidak
    di-cache. Admin diverifikasi sebelum data dibaca.

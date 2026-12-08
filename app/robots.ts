@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { SITE_ORIGIN } from '@/lib/site'
 
 /**
- * robots.txt — ATURAN YANG BERLAKU SEKARANG.
+ * robots.txt - ATURAN YANG BERLAKU SEKARANG.
  *
  *   · `allow: '/'`  → seluruh halaman boleh DIBACA crawler.
  *   · `disallow: '/api/'` → satu-satunya yang ditutup. Endpoint JSON bukan
@@ -10,7 +10,7 @@ import { SITE_ORIGIN } from '@/lib/site'
  *     bahkan menolak GET). Tidak ada konten yang perlu diindeks di dalamnya.
  *
  * KENAPA HALAMAN YANG TIDAK BOLEH MUNCUL DI GOOGLE *TIDAK* DILARANG DI SINI:
- * `robots.txt` mencegah crawler MEMBACA halaman — termasuk membaca tag
+ * `robots.txt` mencegah crawler MEMBACA halaman - termasuk membaca tag
  * `<meta name="robots" content="noindex">`. Halaman yang diblokir bisa tetap
  * muncul di hasil pencarian sebagai URL tanpa deskripsi ("terindeks karena
  * ditautkan") dan tag noindex-nya tidak akan pernah terlihat. Karena itu

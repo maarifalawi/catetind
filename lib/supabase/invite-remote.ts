@@ -4,23 +4,23 @@ import { browserSupabase } from './client'
 
 /* ── KODE UNDANGAN DOMPET BERSAMA DI SERVER (`invite_codes`) (paket 45) ──────
    Sebelum paket ini satu-satunya penyimpanan kode undangan adalah
-   `localStorage` perangkat pembuatnya — artinya kode yang dibuat Jon TIDAK BISA
+   `localStorage` perangkat pembuatnya - artinya kode yang dibuat Jon TIDAK BISA
    dipakai Dany di perangkat lain, padahal itu inti fiturnya. Batas itu ditulis
    apa adanya di `lib/invite-store.ts`.
 
    Sekarang status undangan hidup di server dan ditegakkan oleh RPC
    `security definer`:
-     · `catetind_create_invite` — hanya anggota dompet yang boleh membuat kode,
+     · `catetind_create_invite` - hanya anggota dompet yang boleh membuat kode,
        dan kode lama otomatis kedaluwarsa (satu kode aktif per dompet);
-     · `catetind_resolve_invite` — boleh dipanggil TANPA login (halaman
+     · `catetind_resolve_invite` - boleh dipanggil TANPA login (halaman
        `/join/[code]` menampilkan status sebelum user masuk), dan hanya
        mengembalikan status + nama dompet;
-     · `catetind_accept_invite` — sekali pakai: kode yang sama ditolak untuk
+     · `catetind_accept_invite` - sekali pakai: kode yang sama ditolak untuk
        akun berikutnya (dibuktikan `curl` di laporan paket 45).
 
    Fungsi di file ini selalu mengembalikan bentuk yang sama dengan tipe di
    `lib/data/joint-invite.ts`, jadi pemanggil (layar /join & flow undangan) tidak
-   perlu tahu dari mana datanya datang — hanya perlu tahu bahwa `null` berarti
+   perlu tahu dari mana datanya datang - hanya perlu tahu bahwa `null` berarti
    "jalur server tidak tersedia" dan pemanggil jatuh ke jalur lokal. */
 
 export type InviteStatus = 'valid' | 'expired' | 'used' | 'not_found'
@@ -31,7 +31,7 @@ export interface RemoteInviteStatus {
   walletName: string | null
   expiresAt: string | null
   memberCount: number
-  /** nama panggilan PEMBUAT kode — `null` = belum diketahui (jangan dikarang) */
+  /** nama panggilan PEMBUAT kode - `null` = belum diketahui (jangan dikarang) */
   inviterName: string | null
 }
 
@@ -80,12 +80,12 @@ export async function resolveInviteRemote(code: string): Promise<RemoteInviteSta
  *
  * Kenapa perlu: `catetind_create_invite` mencabut kode aktif sebelumnya setiap
  * kali dipanggil. Dulu modal selalu membuat kode LOKAL baru saat dibuka, lalu
- * mengirimkannya — artinya membuka modal dua kali mematikan kode yang sudah
+ * mengirimkannya - artinya membuka modal dua kali mematikan kode yang sudah
  * dikirim ke pasangan. Dengan membaca kode aktif lebih dulu, kode yang sama
  * dipakai ulang (dan `H9FKJF` tetap hidup).
  *
  * RLS `invite_codes_creator_select` hanya mengizinkan PEMBUAT kode membacanya;
- * anggota lain akan mendapat `null` dan modal membuat kode baru — perilaku yang
+ * anggota lain akan mendapat `null` dan modal membuat kode baru - perilaku yang
  * benar: kode adalah otorisasi milik pembuatnya.
  */
 export async function activeInviteRemote(
@@ -140,14 +140,14 @@ export interface AcceptInviteResult {
   walletName: string | null
   /**
    * Apa yang TERJADI di server (paket 100 + migrasi multi-member):
-   *   · `joined`  — baris keanggotaan baru ditulis; kode TIDAK dibakar, jadi
+   *   · `joined`  - baris keanggotaan baru ditulis; kode TIDAK dibakar, jadi
    *                 orang ketiga/keempat masih bisa memakai tautan yang sama;
-   *   · `member`  — pemanggil sudah anggota dompet itu (idempoten);
-   *   · `creator` — pemanggil adalah PEMBUAT kode (pratinjau pemiliknya sendiri);
-   *   · `full`    — kantong sudah berisi batas maksimum anggota.
+   *   · `member`  - pemanggil sudah anggota dompet itu (idempoten);
+   *   · `creator` - pemanggil adalah PEMBUAT kode (pratinjau pemiliknya sendiri);
+   *   · `full`    - kantong sudah berisi batas maksimum anggota.
    * `null` = backend lama belum mengembalikan kolom ini / tidak ada backend.
    * Tanpa nilai ini layar tidak bisa membedakan "berhasil gabung" dari "sedang
-   * memeriksa pratinjau sendiri" — dan dulu keduanya sama-sama tampil sukses.
+   * memeriksa pratinjau sendiri" - dan dulu keduanya sama-sama tampil sukses.
    */
   outcome: 'joined' | 'member' | 'creator' | 'full' | null
   error?: string
@@ -200,10 +200,10 @@ export async function acceptInviteRemote(code: string): Promise<AcceptInviteResu
 }
 
 /**
- * Hubungan PEMANGGIL dengan dompet di balik satu kode — hanya dua boolean,
+ * Hubungan PEMANGGIL dengan dompet di balik satu kode - hanya dua boolean,
  * tanpa membakar kode:
- *   · `isCreator` — ia pembuat kode (pratinjau pemiliknya sendiri, jangan tawarkan "gabung");
- *   · `isMember`  — ia sudah anggota (buka tautan lagi setelah gabung tetap
+ *   · `isCreator` - ia pembuat kode (pratinjau pemiliknya sendiri, jangan tawarkan "gabung");
+ *   · `isMember`  - ia sudah anggota (buka tautan lagi setelah gabung tetap
  *                   menampilkan keadaan sukses, bukan "tautan sudah dipakai").
  *
  * `null` = RPC belum ada (migrasi belum jalan) / tidak ada sesi. Pemanggil
@@ -230,7 +230,7 @@ export async function readJoinStateRemote(
 }
 
 
-/** daftar anggota satu dompet bersama (nama panggilan) — untuk layar /joint */
+/** daftar anggota satu dompet bersama (nama panggilan) - untuk layar /joint */
 export async function jointMembersRemote(
 
   jointWalletId: string,

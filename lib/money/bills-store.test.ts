@@ -38,10 +38,10 @@ import { cashTotal, getMoneySnapshot, recordedTransactions, resetMoneyStore, wal
 /* ── Test SATU STORE TAGIHAN (paket 51 · temuan E laporan 46) ────────────────
    Dua janji yang dikunci di sini, karena dua-duanya pernah gagal:
 
-     1. daftar tagihan BERTAHAN & LINTAS PEMBACA — tagihan yang ditambah/diubah/
+     1. daftar tagihan BERTAHAN & LINTAS PEMBACA - tagihan yang ditambah/diubah/
         dihapus terlihat oleh selector halaman, file ekspor (`/settings/data` &
         `/help`), dan tidak kembali ke data contoh setelah akun dihapus;
-     2. "LUNAS" MENGGERAKKAN UANG — `markBillPaid()` menulis baris kas (kategori
+     2. "LUNAS" MENGGERAKKAN UANG - `markBillPaid()` menulis baris kas (kategori
         `Tagihan`) DAN menandai statusnya dalam satu pemanggilan; kalau store
         menolak (dompet asing / saldo kurang), TIDAK ada satu pun bagian yang
         ditulis. `unmarkBillPaid()` membalikkan barisnya juga, bukan cuma
@@ -50,7 +50,7 @@ import { cashTotal, getMoneySnapshot, recordedTransactions, resetMoneyStore, wal
    Tidak ada komponen yang diuji: halaman hanya menyusun tampilan dari selector
    yang sama, jadi janji "satu sumber" cukup dikunci di lapis data. */
 
-/** tagihan contoh untuk kasus uji — angka demo seed tidak pernah diubah */
+/** tagihan contoh untuk kasus uji - angka demo seed tidak pernah diubah */
 function newBill(over: Partial<Omit<Bill, 'id'>> = {}): Omit<Bill, 'id'> {
   return {
     emoji: '🧾',
@@ -101,11 +101,11 @@ describe('pintu tulis tagihan (satu sumber untuk semua pembaca)', () => {
     expect(updated?.isPaidThisMonth).toBe(true)
     expect(updated?.paidRowId).toBe(paid.row.id)
     expect(billById(getBillsSnapshot(), '5')?.name).toBe('Kredivo (cicilan HP)')
-    /* nominal baris kas yang SUDAH tertulis tidak ikut berubah — uangnya sudah keluar */
+    /* nominal baris kas yang SUDAH tertulis tidak ikut berubah - uangnya sudah keluar */
     expect(recordedTransactions(getMoneySnapshot())[0].amount).toBe(350_000)
 
     /* dipaksa dari luar (data lama / bug pemanggil): jejak uangnya tetap tidak
-       boleh ikut ditambal — kalau boleh, satu form bisa mencabut stempel LUNAS
+       boleh ikut ditambal - kalau boleh, satu form bisa mencabut stempel LUNAS
        tanpa membalikkan baris kasnya */
     const forced = editBill('5', {
       isPaidThisMonth: false,
@@ -147,7 +147,7 @@ describe('hapus = tombstone + Undo mengembalikan statusnya', () => {
     markBillPaid('5', 'BCA')
     deleteBill('5')
 
-    /* uangnya memang sudah keluar — jejaknya tetap ada di Riwayat */
+    /* uangnya memang sudah keluar - jejaknya tetap ada di Riwayat */
     expect(recordedTransactions(getMoneySnapshot())).toHaveLength(1)
     expect(walletBalance(getMoneySnapshot(), 'bca')).toBe(1_100_000)
   })
@@ -204,7 +204,7 @@ describe('"Lunas" yang benar-benar menggerakkan uang', () => {
     /* 'OVO' ada di daftar pilihan tagihan tapi TIDAK ada di ledger → tidak ada
        dompet yang bisa didebit, jadi permintaannya ditolak */
     expect(markBillPaid('5', 'OVO', 350_000)).toBeNull()
-    /* Tunai hanya berisi Rp 50.000 — uang tidak boleh keluar lebih dari isinya */
+    /* Tunai hanya berisi Rp 50.000 - uang tidak boleh keluar lebih dari isinya */
     expect(markBillPaid('5', 'Tunai', 350_000)).toBeNull()
     expect(markBillPaid('5', 'BCA', 0)).toBeNull()
     expect(markBillPaid('tidak-ada', 'BCA', 100_000)).toBeNull()
@@ -241,7 +241,7 @@ describe('"Lunas" yang benar-benar menggerakkan uang', () => {
       'Batal bayar Kredivo',
     ])
 
-    /* membatalkan dua kali ditolak — uangnya tidak pernah kembali dua kali */
+    /* membatalkan dua kali ditolak - uangnya tidak pernah kembali dua kali */
     expect(unmarkBillPaid('5')).toBeNull()
     expect(walletBalance(getMoneySnapshot(), 'bca')).toBe(1_450_000)
   })
@@ -292,7 +292,7 @@ describe('bertahan setelah refresh (IndexedDB key `bills`)', () => {
     expect(afterPurge.removedIds).toEqual([])
   })
 
-  it('state tersimpan jadi DASAR — data contoh tidak muncul lagi di sampingnya', () => {
+  it('state tersimpan jadi DASAR - data contoh tidak muncul lagi di sampingnya', () => {
     const merged = mergeBillsState({
       version: 1,
       bills: [{ ...INITIAL_BILLS[0], id: 'kos-lama', name: 'Kos Lama' }],
@@ -341,7 +341,7 @@ describe('ekspor & kontrak store untuk komponen', () => {
     const file = moneyExportJson(null, '2026-09-27T10:15:00.000Z').file
 
     /* bentuk file berubah karena ada bagian baru → versi skemanya naik.
-       v2 = bagian `bills` (paket 51); v3 = `settings.money` — konfigurasi uang
+       v2 = bagian `bills` (paket 51); v3 = `settings.money` - konfigurasi uang
        user yang menentukan Jatah Harian (paket 57). */
     expect(file.schemaVersion).toBe(4)
     expect(file.counts.bills).toBe(liveBills(getBillsSnapshot()).length)
@@ -414,7 +414,7 @@ describe('bills: bulan berjalan, tenor, & jatuh tempo akhir bulan (paket 103)', 
     const live = billById(getBillsSnapshot(), created.id)!
     expect(live.isPaidThisMonth).toBe(false)
     expect(unpaidBills(getBillsSnapshot()).some((bill) => bill.id === created.id)).toBe(true)
-    /* baris kas bulan lalu TETAP ada — yang berubah hanya status bulan ini */
+    /* baris kas bulan lalu TETAP ada - yang berubah hanya status bulan ini */
     expect(getMoneySnapshot().rows.some((row) => row.id === paid.row.id)).toBe(true)
   })
 

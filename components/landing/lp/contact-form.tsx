@@ -11,14 +11,14 @@ import {
 import { cn } from '@/lib/utils'
 
 /* ── FORM KONTAK (/contact) ─────────────────────────────────────────────────
-   Tiga field saja — Nama, Kontak (WhatsApp/Email), Pesan/Pertanyaan. Repo ini
+   Tiga field saja - Nama, Kontak (WhatsApp/Email), Pesan/Pertanyaan. Repo ini
    DEMO tanpa backend email/WhatsApp Business, jadi submit TIDAK berpura-pura
    mengirim ke server:
 
      · utama    → membuka `https://wa.me/6281908444468?text=…` berisi isi form;
      · cadangan → `mailto:halo@catetind.com` dengan subject + body yang sama.
 
-   Catatan di bawah tombol menjelaskan aplikasi mana yang akan terbuka — bukan
+   Catatan di bawah tombol menjelaskan aplikasi mana yang akan terbuka - bukan
    toast "terkirim". Validasi semua field wajib; error diumumkan lewat
    role="alert" + aria-describedby, dan fokus pindah ke field invalid pertama.
    Semua label/placeholder/teks berasal dari `LP_CONTACT`. */

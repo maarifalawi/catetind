@@ -18,7 +18,7 @@ import { BillGlyph } from './bill-glyph'
 import { MenuOption, MenuPanel } from './menu-panel'
 
 /* ── Kartu tagihan: geser untuk aksi + stempel LUNAS ─────────────────────────
-   - Geser KANAN → area sage 'Tandai Lunas' — membuka pemilih DOMPET (paket 51).
+   - Geser KANAN → area sage 'Tandai Lunas' - membuka pemilih DOMPET (paket 51).
      Stempel LUNAS baru muncul setelah baris kasnya benar-benar ditulis
      (`markBillPaid`), jadi kartu ini tidak pernah mengaku lunas tanpa uang keluar
    - Geser KIRI  → area amber 'Edit' + terracotta 'Hapus'
@@ -26,7 +26,7 @@ import { MenuOption, MenuPanel } from './menu-panel'
 
    REDESAIN (padat & minimalis): kartu dipadatkan jadi satu baris ±64px.
      · Baris meta yang dulu memanjang (konteks · dompet · kategori · tenor ·
-       catatan) dipangkas jadi SATU baris yang digabung dengan teks jatuh tempo —
+       catatan) dipangkas jadi SATU baris yang digabung dengan teks jatuh tempo -
        konteks tidak perlu diulang karena daftarnya sudah disaring per konteks.
      · Status dibawa oleh LATAR baris yang tipis (lihat ROW_TINT di bawah), bukan
        badge tambahan. Aksi selalu terlihat sebagai pil Evergreen "Bayar →"
@@ -37,14 +37,14 @@ import { MenuOption, MenuPanel } from './menu-panel'
    ke atas kartu sehingga tidak ada aksi yang cuma bisa diakses via geser.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** lebar area aksi yang tersingkap (px) — kanan lebih lebar karena memuat dua
+/** lebar area aksi yang tersingkap (px) - kanan lebih lebar karena memuat dua
  *  tombol (Edit + Hapus) */
 const REVEAL_PAY = 116
 const REVEAL_ACTIONS = 168
 /** ambang snap: geseran > 44px langsung membuka penuh */
 const SNAP = 44
 
-/* ── TINT BARIS PER STATUS — meminjam opasitas daftar di halaman lain ────────
+/* ── TINT BARIS PER STATUS - meminjam opasitas daftar di halaman lain ────────
    Nilainya SAMA dengan `CATEGORY_VISUAL.row` (History/Dashboard), jadi baris
    tagihan terasa satu keluarga dengan daftar transaksi:
      · belum dibayar → Cantelope 10%  (`bg-cantelope/[0.10]`)
@@ -78,10 +78,10 @@ export function BillCard({
   bill: Bill
   masked: boolean
   currentDay: number
-  /** hari terakhir bulan berjalan — clamp jatuh tempo 29/30/31 (paket 103) */
+  /** hari terakhir bulan berjalan - clamp jatuh tempo 29/30/31 (paket 103) */
   daysInMonth?: number
   /** 'fresh' = stempel baru dicap (0 → 1.1 → 1.0); 'none' = tanpa stempel.
-   *  Baris yang sudah menetap lunas TIDAK diberi watermark — statusnya cukup
+   *  Baris yang sudah menetap lunas TIDAK diberi watermark - statusnya cukup
    *  dibawa oleh nominal yang dicoret + tombol centang di kanan kartu. */
   stamp: StampState
   /** kartu baru disorot karena tanggalnya dipilih di timeline */
@@ -89,7 +89,7 @@ export function BillCard({
   /** jeda animasi masuk (stagger antar kartu) */
   delay?: number
   onMarkPaid: (bill: Bill) => void
-  /** batalkan "lunas" (paket 60.4) — hanya dipasang untuk tagihan yang punya
+  /** batalkan "lunas" (paket 60.4) - hanya dipasang untuk tagihan yang punya
    *  catatan pembayaran (`paidRowId`), karena hanya itu yang bisa dibalikkan */
   onUnmarkPaid?: (bill: Bill) => void
   onEdit: (bill: Bill) => void
@@ -101,7 +101,7 @@ export function BillCard({
 
   /* satu baris keterangan: status jatuh tempo + info yang benar-benar dibaca
      (dompet sumber & tenor cicilan). Untuk baris LUNAS, teks statusnya tidak
-     diulang — barisnya sudah berada di grup "Sudah dibayar". */
+     diulang - barisnya sudah berada di grup "Sudah dibayar". */
   const metaLine = [
     paid ? '' : due.text,
     billWalletName(bill.walletId),
@@ -118,7 +118,7 @@ export function BillCard({
   const [dragging, setDragging] = useState(false)
   const startX = useRef<number | null>(null)
   const moved = useRef(false)
-  /* menu "⋯" — pintu aksi yang SELALU terlihat (tidak bergantung pada gestur).
+  /* menu "⋯" - pintu aksi yang SELALU terlihat (tidak bergantung pada gestur).
      Ini satu-satunya jalan menghapus tagihan LUNAS, karena geser kiri dulu
      dimatikan untuk baris lunas. */
   const [menuOpen, setMenuOpen] = useState(false)
@@ -141,7 +141,7 @@ export function BillCard({
   }, [menuOpen])
 
   /* kartu lunas: geser KANAN (Tandai Lunas) memang tidak berlaku lagi, tetapi
-     geser KIRI ke Edit/Hapus tetap harus bisa — tagihan yang sudah dibayar pun
+     geser KIRI ke Edit/Hapus tetap harus bisa - tagihan yang sudah dibayar pun
      berhak dihapus. */
   const clamp = (value: number) =>
     paid
@@ -195,7 +195,7 @@ export function BillCard({
         {/* pembungkus kartu: area aksi tersingkap DIKLIP di sini supaya tingginya
             persis setinggi permukaan kartu. Tombol aksi tetap ada DI LUAR. */}
         <div className="relative min-h-[56px] min-w-0 flex-1 overflow-hidden rounded-xl">
-          {/* aksi KIRI — sage, tersingkap saat geser KANAN. Tidak dirender untuk
+          {/* aksi KIRI - sage, tersingkap saat geser KANAN. Tidak dirender untuk
               baris lunas: baris itu tidak bisa digeser, jadi teks "Lunas" di
               dalamnya tidak perlu ada sama sekali. */}
           {!paid && (
@@ -217,7 +217,7 @@ export function BillCard({
             </button>
           )}
 
-          {/* aksi KANAN — amber Edit + terracotta Hapus, tersingkap saat geser
+          {/* aksi KANAN - amber Edit + terracotta Hapus, tersingkap saat geser
               KIRI. TIDAK lagi digerbang `!paid`: tagihan yang sudah dibayar juga
               harus bisa diedit/dihapus (dulu tombol ini hilang total untuk baris
               lunas, jadi satu-satunya jalan adalah "Bersihkan" massal). */}
@@ -253,7 +253,7 @@ export function BillCard({
             </button>
           </div>
 
-          {/* permukaan kartu — inilah yang digeser & ditempeli stempel LUNAS */}
+          {/* permukaan kartu - inilah yang digeser & ditempeli stempel LUNAS */}
           <button
             type="button"
             onPointerDown={onPointerDown}
@@ -274,7 +274,7 @@ export function BillCard({
               animationDelay: `${delay}ms`,
             }}
           >
-            {/* ikon identitas tagihan — SATU set ikon garis untuk semua kartu
+            {/* ikon identitas tagihan - SATU set ikon garis untuk semua kartu
                 (emoji bawaan sistem diganti BillGlyph supaya gayanya konsisten) */}
             <BillGlyph bill={bill} muted={paid} />
 
@@ -303,7 +303,7 @@ export function BillCard({
               </span>
             </span>
 
-            {/* nominal (kanan, sejajar) — status tidak diulang sebagai label:
+            {/* nominal (kanan, sejajar) - status tidak diulang sebagai label:
                 warna baris + tanggal jatuh tempo sudah membawanya */}
             <span className="flex shrink-0 flex-col items-end gap-1">
               <span
@@ -318,13 +318,13 @@ export function BillCard({
               </span>
             </span>
 
-            {/* stempel karet hanya saat BARU dibayar — baris yang sudah menetap
+            {/* stempel karet hanya saat BARU dibayar - baris yang sudah menetap
                 tidak lagi diberi watermark LUNAS supaya daftar tetap bersih. */}
             {stamp === 'fresh' && <LunasStamp />}
           </button>
         </div>
 
-        {/* AKSI YANG SELALU TERLIHAT — bentuknya sengaja BEDA antara aksi dan
+        {/* AKSI YANG SELALU TERLIHAT - bentuknya sengaja BEDA antara aksi dan
             status supaya di layar sentuh tidak ada yang salah tap:
                 · belum lunas → tombol PIL penuh Evergreen "Bayar →" (jelas bisa
                   ditekan; membuka sheet pemilih dompet). Yang telat memakai
@@ -359,7 +359,7 @@ export function BillCard({
             <RotateCcw className="size-3.5" strokeWidth={2.4} aria-hidden />
           </button>
         )}
-        {/* AKSI "⋯" — SELALU TERLIHAT, TIDAK BERGANTUNG PADA GESTUR ──────────
+        {/* AKSI "⋯" - SELALU TERLIHAT, TIDAK BERGANTUNG PADA GESTUR ──────────
             Ini pintu resmi Edit/Hapus untuk SEMUA tagihan, termasuk yang sudah
             lunas (geser kiri dulu dimatikan untuk baris lunas, jadi tagihan
             lunas mustahil dihapus satu per satu). Panel-nya `MenuPanel` yang
@@ -420,15 +420,15 @@ export function BillCard({
   )
 }
 
-/* ── STAMP LUNAS — visual tanda tangan halaman ini ──────────────────────────
+/* ── STAMP LUNAS - visual tanda tangan halaman ini ──────────────────────────
    Stempel karet diagonal −15° yang HANYA muncul tepat setelah user menekan
    "Tandai Lunas" (animasi scale 0 → 1.1 → 1.0 + denyut bayangan sage), lalu
    hilang bersama `stampId`. Kartu yang sudah menetap di grup "Sudah Dibayar"
-   tidak lagi membawa watermark — daftar tetap bersih dan nominal yang dicoret
+   tidak lagi membawa watermark - daftar tetap bersih dan nominal yang dicoret
    sudah cukup menjelaskan statusnya.
 
    Tepi kasar ditiru dengan garis dalam putus-putus + tekstur titik rapat (bukan
-   SVG filter — tetap murah saat banyak kartu sekaligus). Posisi diatur
+   SVG filter - tetap murah saat banyak kartu sekaligus). Posisi diatur
    pembungkus luar, animasinya di elemen dalam, jadi transform framer tidak
    bertabrakan dengan utility Tailwind.
    ────────────────────────────────────────────────────────────────────────── */

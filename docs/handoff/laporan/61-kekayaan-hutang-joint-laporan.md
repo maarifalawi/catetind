@@ -1,24 +1,24 @@
-# Laporan 61 — Kekayaan & Hutang + Joint (Uang Bersama)
+# Laporan 61 - Kekayaan & Hutang + Joint (Uang Bersama)
 
 **Status:** ✅ SELESAI · **Paket:** 61
 **Prompt:** `docs/handoff/prompts/61-kekayaan-hutang-joint.md`
 **Konteks wajib:** `docs/handoff/CONTEXT-WAJIB.md` + `docs/handoff/AUDIT-UANG-2026-09.md`
 **Acuan terkait:** laporan 50 (hutang/aset) & 52 (joint)
 
-> Kerangka ini diisi oleh paket 61. Judul bagian jangan dihapus — isi selnya.
+> Kerangka ini diisi oleh paket 61. Judul bagian jangan dihapus - isi selnya.
 
 ## 1. Ringkas (3–5 baris)
 
 1. **Hutang & piutang akhirnya punya EDIT dan HAPUS.** `editDebt()`/`deleteDebt()` sudah ada &
-   teruji di store sejak paket 50 tapi **nol pemanggil** (diakui laporan 50 §8 poin 4) — sekarang
+   teruji di store sejak paket 50 tapi **nol pemanggil** (diakui laporan 50 §8 poin 4) - sekarang
    ada tombolnya, dibuka lewat sheet yang SAMA dengan Tambah (mode edit, pola sheet Investasi).
 2. **"Catat Bayar / Diterima" sekarang LANGSUNG TERLIHAT.** Dulu hanya ada di dalam panel yang
    harus di-expand (atau di balik geseran kanan yang tak terlihat); sekarang tiap kartu hutang
    platform & personal punya baris aksi tetap: `[Catat Bayar] [Edit] [Hapus]`.
-3. **Hapus berubah dari "buang baris" menjadi TOMBSTONE + Undo**, untuk hutang **dan** aset —
+3. **Hapus berubah dari "buang baris" menjadi TOMBSTONE + Undo**, untuk hutang **dan** aset -
    satu dialog, satu jendela Undo, satu nada copy (kanon AUDIT §4.6).
 4. **Joint: hapus PER BARIS ada (sebelumnya nol), kantong baru benar-benar KOSONG, dan tiga
-   keadaan halaman dinyatakan di layar** — termasuk pernyataan bahwa kantong bersama tidak
+   keadaan halaman dinyatakan di layar** - termasuk pernyataan bahwa kantong bersama tidak
    menyentuh kas pribadi.
 5. Empat perintah validasi hijau: **618 test / 39 file** (naik dari 603), `tsc` 0 error,
    build sukses, palet bersih.
@@ -28,16 +28,16 @@
 | # | File | Perubahan | Alasan |
 |---|---|---|---|
 | 1 | `lib/money/wealth-store.ts` | +`removedIds` (ber-prefix `debt:`/`inv:`) di state/persisted/merge; `deleteDebt`/`deleteInvestment` jadi tombstone; +`restoreDebt`/`restoreInvestment`; +`liveDebts`/`liveInvestments`; guard tombstone di `editDebt`/`editInvestment`/`updateInvestmentPrice`/`settleDebt`; `debtById`/`investmentById`/`paymentsOf` menyaring tombstone | Kanon AUDIT §4.6: hapus = tombstone, bukan hapus fisik. Tanpa itu, Undo mustahil dan hapus bisa "hilang" saat seluruh daftar kosong (seed hidup lagi) |
-| 2 | `components/catetind/wealth-delete-dialog.tsx` | **BARU** — satu dialog hapus untuk hutang & aset | 61.2: "satu pengalaman, bukan dua" |
+| 2 | `components/catetind/wealth-delete-dialog.tsx` | **BARU** - satu dialog hapus untuk hutang & aset | 61.2: "satu pengalaman, bukan dua" |
 | 3 | `lib/data/wealth.ts` | +`DEBT_SHEET_COPY`, `DEBT_SHEET_FIELD_COPY`, `WEALTH_ROW_ACTION` (+`aria`), `DEBT_STATUS_COPY`, `DELETE_DEBT_COPY`, `DELETE_ASSET_COPY`, `DELETE_DEBT_TOAST`, `DELETE_ASSET_TOAST`, `DEBT_EDIT_TOAST`, +`debtName()`; import `UNDO_WINDOW_MS` | Copy user-facing wajib di `lib/data/*` (kanon §2), dan durasi Undo dibaca dari satu konstanta |
 | 4 | `components/catetind/confirm-dialog.tsx` | +prop opsional `note` | Dialog hapus kekayaan butuh satu kalimat fakta ("baris kas tidak ikut hilang") yang terpisah dari "apa yang hilang" |
-| 5 | `components/catetind/add-debt-sheet.tsx` | +mode EDIT (`initial`, `onEdit`), +kolom **sisa**, judul/deskripsi/tombol dari data, arah disembunyikan untuk platform, field tanggal tidak dipajang di mode edit | Satu sheet dua mode (pola sheet Investasi). Kolom sisa ada karena `Debt` menyimpan POKOK & SISA — dan angka yang dihitung di Net Worth adalah sisanya |
+| 5 | `components/catetind/add-debt-sheet.tsx` | +mode EDIT (`initial`, `onEdit`), +kolom **sisa**, judul/deskripsi/tombol dari data, arah disembunyikan untuk platform, field tanggal tidak dipajang di mode edit | Satu sheet dua mode (pola sheet Investasi). Kolom sisa ada karena `Debt` menyimpan POKOK & SISA - dan angka yang dihitung di Net Worth adalah sisanya |
 | 6 | `components/catetind/wealth-hutang.tsx` | +`DebtActionRow` (baris aksi selalu terlihat) di kartu platform & personal; +prop `onEditDebt`/`onDeleteDebt`; tombol bayar ganda di panel detail dihapus | 61.1: aksi utama harus langsung terlihat dan aksi Edit/Hapus harus ada |
 | 7 | `components/catetind/wealth-screen.tsx` | `liveDebts`/`liveInvestments`; +state edit/hapus +ref Undo; +`handleEditDebt`, `handleSaveDebtEdit`, `handleDeleteDebt`, `undoDeleteDebt`, `confirmDeleteDebt`; `handleDeleteAsset` jadi dua langkah + Undo; +2 dialog di `<AnimatePresence>` | Halaman pemilik state: dialog & jendela Undo; satu pintu tulis (`editDebt`/`deleteDebt`/`restoreDebt`) |
 | 8 | `lib/money/export.ts`, `components/catetind/help-center-screen.tsx` | daftar kekayaan dibaca lewat `liveDebts()`/`liveInvestments()` | Ekspor & Pusat Bantuan tidak boleh memuat catatan yang sudah dihapus user |
 | 9 | `lib/money/joint-store.ts` | +`removedIds` (state/persisted/merge); +`deleteJointTransaction`, `restoreJointTransaction`, `createJointPocket`, `jointDeleteState`; `jointLedgerFeed`/`jointNotes` menyaring tombstone; guard di `updateSplit`/`setPaidBy` | 61.3: hapus per baris + kantong baru kosong. Aturan "bulan yang sudah settle dikunci" hidup di SATU tempat |
 | 10 | `lib/data/joint.ts` | +`JOINT_STATE_COPY` (3 keadaan), `JOINT_PERSONAL_CASH_COPY`, `JOINT_DELETE_COPY`; +`created?` di `JointWallet`; import `UNDO_WINDOW_MS` | Keadaan halaman & relasi dengan kas pribadi harus DIKATAKAN, bukan ditebak; `created` memisahkan "belum ada kantong" dari "menunggu pasangan" |
-| 11 | `components/catetind/joint-state-card.tsx` | **BARU** — kartu tiga keadaan + catatan hubungan dengan kas pribadi | Satu tempat menjelaskan alur `/joint` |
+| 11 | `components/catetind/joint-state-card.tsx` | **BARU** - kartu tiga keadaan + catatan hubungan dengan kas pribadi | Satu tempat menjelaskan alur `/joint` |
 | 12 | `components/catetind/joint-timeline.tsx` | +prop `deleteState`/`onDelete`; tombol Hapus di detail kartu + `lockedNote` untuk bulan yang sudah settle | Pintu hapus per baris; alasan "kenapa tidak ada tombol" dituliskan |
 | 13 | `components/catetind/joint-screen.tsx` | +`jointState`; +`JointStateCard`; `onCreated` → `createJointPocket()`; +handler hapus/Undo + `ConfirmDialog`; timeline menerima `deleteState`/`onDelete` | Pemilik state & dialog; kantong baru = nama baru + buku besar kosong |
 | 14 | `lib/money/wealth-store.test.ts` | +8 kasus (edit setelah bayar, delete setelah bayar, tombstone, Undo, investasi, tolak lunas baris terhapus) + `netWorthOfStores()` memakai `live*()` | 61.1 & 61.2 |
@@ -58,16 +58,16 @@
 | 61.3 | Kantong BARU harus KOSONG | ✅ | `createJointPocket()` menandai semua baris seed terhapus (tombstone) + `settlements` dikosongkan + `createdAt` = hari ini + `created: true`; `onCreated` mengarah ke sana. Diukur: catatan `8 → 0`, dan **tetap 0** setelah `mergeJointState()` (simulasi refresh) |
 | 61.3 | Nyatakan relasi dengan kas pribadi di UI | ✅ | `JOINT_PERSONAL_CASH_COPY` di `JointStateCard` (tampil di ketiga keadaan) |
 | 61.3 | Hapus transaksi joint PER BARIS, hanya yang BELUM disettle, copy menyebut akibat ke saldo patungan | ✅ | `deleteJointTransaction()` (+ `jointDeleteState()` sebagai satu aturan yang dipakai UI & store); tombol Hapus di `joint-timeline.tsx`; `JOINT_DELETE_COPY` menyebut "saldo patungan kalian berdua ikut terhitung ulang"; bulan yang sudah settle → `lockedNote`, bukan tombol yang diam-diam hilang |
-| 61.3 | Jelaskan apa yang terjadi pada `isEmptyJoint` saat partner belum gabung | ✅ | `isEmptyJoint` tetap `partnerJoined && jointNotes(joint).length === 0` (`joint-screen.tsx`) — artinya: **selama pasangan belum bergabung, empty state itu TIDAK dipakai**; yang tampil adalah flow undangan. Setelah paket 61 keadaan itu tidak lagi ambigu karena `JointStateCard` menyebutkan langkahnya, dan kantong baru benar-benar kosong sehingga begitu pasangan bergabung, empty state-nya jujur |
+| 61.3 | Jelaskan apa yang terjadi pada `isEmptyJoint` saat partner belum gabung | ✅ | `isEmptyJoint` tetap `partnerJoined && jointNotes(joint).length === 0` (`joint-screen.tsx`) - artinya: **selama pasangan belum bergabung, empty state itu TIDAK dipakai**; yang tampil adalah flow undangan. Setelah paket 61 keadaan itu tidak lagi ambigu karena `JointStateCard` menyebutkan langkahnya, dan kantong baru benar-benar kosong sehingga begitu pasangan bergabung, empty state-nya jujur |
 | 61.3 | Test ≥ 6 kasus hapus + invariant "kantong tidak menyentuh kas pribadi" | ✅ **7 kasus** | `lib/money/joint-store.test.ts` → describe *"hapus satu baris & kantong baru kosong (paket 61.3)"*, termasuk invariant `cashTotal()` & jumlah baris kas |
 
 ## 4. SEBELUM → SESUDAH (angka)
 
 Semua angka di bawah **diukur** dengan skrip ukur sementara di atas store asli (seed kanon:
 BCA = Rp 1.450.000, kas total = Rp 1.850.000, hutang aktif seed = Rp 3.450.000, Net Worth seed =
-Rp 14.699.330), lalu skripnya dihapus — bukan dihitung tangan.
+Rp 14.699.330), lalu skripnya dihapus - bukan dihitung tangan.
 
-### 4.1 Siklus hutang (61.1) — `addDebt` → `settleDebt` → `editDebt` → `deleteDebt` → `restoreDebt`
+### 4.1 Siklus hutang (61.1) - `addDebt` → `settleDebt` → `editDebt` → `deleteDebt` → `restoreDebt`
 
 | Langkah | Saldo BCA | Hutang aktif (Net Worth) | Net Worth | Catatan | Baris kas |
 |---|---|---|---|---|---|
@@ -88,7 +88,7 @@ atas tab dan halaman `/history` (baris kas tetap ada di sana).
 | Aksi "Catat Bayar" terlihat tanpa aksi lain | Hanya di dalam kartu yang di-*expand* (`wealth-hutang.tsx` panel detail) | Baris aksi tetap di tiap kartu (`DebtActionRow`) | Buka `/wealth` → tab Hutang, lihat kartu tanpa menyentuh apa pun |
 | Edit pokok/sisa hutang | **Tidak ada tombol sama sekali** (`editDebt()` nol pemanggil) | Sheet mode edit (pokok + **sisa**) | Tombol ✏️ di kartu |
 | Hapus catatan hutang | **Tidak ada tombol sama sekali** (`deleteDebt()` nol pemanggil) | Dialog konfirmasi → tombstone → toast **Undo 5 detik** | Tombol 🗑️ di kartu |
-| Hapus = hapus fisik? | Ya (`filter()`), Undo mustahil | **Tidak** — tombstone; baris & riwayat pembayarannya disimpan | Test *"restoreDebt mengembalikan catatan + riwayat + Net Worth seperti semula"* |
+| Hapus = hapus fisik? | Ya (`filter()`), Undo mustahil | **Tidak** - tombstone; baris & riwayat pembayarannya disimpan | Test *"restoreDebt mengembalikan catatan + riwayat + Net Worth seperti semula"* |
 | Baris kas pelunasan saat catatan dihapus | Tetap | Tetap (disebut eksplisit di dialog) | Test *"deleteDebt menyembunyikan catatannya, TAPI baris kas & saldo dompet tetap"* |
 
 ### 4.2 Pola yang sama untuk aset & hutang (61.2)
@@ -109,11 +109,11 @@ Undo → Net Worth kembali `Rp 13.799.330`, aset kembali 4.
 
 | Keadaan | Yang tampil | Bukti terukur |
 |---|---|---|
-| **1. Belum ada kantong** | Kartu "Langkah 1 dari 3 — Belum ada kantong bersama" + CTA "Buat Dompet & Ajak Pasangan" (isi nama) + catatan "kantong baru selalu KOSONG" | `keadaan=empty`; nama masih seed `"Dompet Kita 💚"`, `wallet.created` kosong |
-| **2. Kantong ada, partner belum gabung** | Kartu "Langkah 2 dari 3 — Menunggu pasanganmu bergabung" + kode undangan (`JointInviteCodeModal`, status menunggu) | setelah `createJointPocket('Dompet Kita Berdua')`: `keadaan=waiting`, **catatan=0**, feed=0 |
-| **3. Partner sudah gabung** | Kartu "Langkah 3 dari 3 — Kantong kalian sudah aktif" + buku besar, catat bareng, settle | setelah `addJointMember(partner)`: `keadaan=active`, anggota `user_a,user_b` |
+| **1. Belum ada kantong** | Kartu "Langkah 1 dari 3 - Belum ada kantong bersama" + CTA "Buat Dompet & Ajak Pasangan" (isi nama) + catatan "kantong baru selalu KOSONG" | `keadaan=empty`; nama masih seed `"Dompet Kita 💚"`, `wallet.created` kosong |
+| **2. Kantong ada, partner belum gabung** | Kartu "Langkah 2 dari 3 - Menunggu pasanganmu bergabung" + kode undangan (`JointInviteCodeModal`, status menunggu) | setelah `createJointPocket('Dompet Kita Berdua')`: `keadaan=waiting`, **catatan=0**, feed=0 |
+| **3. Partner sudah gabung** | Kartu "Langkah 3 dari 3 - Kantong kalian sudah aktif" + buku besar, catat bareng, settle | setelah `addJointMember(partner)`: `keadaan=active`, anggota `user_a,user_b` |
 
-### 4.4 Hapus satu baris joint (61.3) — dampak ke timbangan & settlement
+### 4.4 Hapus satu baris joint (61.3) - dampak ke timbangan & settlement
 
 | Langkah (baris "Nonton bareng" Rp 400.000, ditanggung Jon, bagi rata) | Catatan | Total pengeluaran bersama | `myNet` | `partnerNet` | `settlementAmount` |
 |---|---|---|---|---|---|
@@ -124,9 +124,9 @@ Undo → Net Worth kembali `Rp 13.799.330`, aset kembali 4.
 | Yang diukur | Sebelum | Sesudah |
 |---|---|---|
 | Fungsi hapus di `joint-store.ts` | **0** (nol) | `deleteJointTransaction()` + `restoreJointTransaction()` |
-| Baris bulan yang **sudah** disettle | — | **ditolak** oleh store + alasannya ditulis di kartu (`lockedNote`) |
+| Baris bulan yang **sudah** disettle | - | **ditolak** oleh store + alasannya ditulis di kartu (`lockedNote`) |
 | Kantong baru dibuat | berisi 8 catatan contoh (`INITIAL_JOINT_TRANSACTIONS`) & tanggal seed | **0 catatan** (dan tetap 0 setelah refresh), tanggal = hari ini, `created: true` |
-| **Kantong joint menyentuh kas pribadi?** | TIDAK | **TIDAK** — `cashTotal()` tetap `Rp 1.850.000` dan jumlah baris kas tidak berubah setelah catat bareng + settle + ganti kantong (diuji; kalimatnya juga tampil di UI) |
+| **Kantong joint menyentuh kas pribadi?** | TIDAK | **TIDAK** - `cashTotal()` tetap `Rp 1.850.000` dan jumlah baris kas tidak berubah setelah catat bareng + settle + ganti kantong (diuji; kalimatnya juga tampil di UI) |
 | Jumlah test repo | 603 test / 39 file | **618 test / 39 file** (+15) |
 
 ## 5. Test
@@ -143,7 +143,7 @@ Kasus baru `wealth-store.test.ts` (describe *"hapus = tombstone + undo (paket 61
 2. `editDebt` menurunkan status dari sisa (`0` = `settled`, naik lagi = `active`) & menolak nilai tidak sah.
 3. `deleteDebt` menyembunyikan catatannya, **tapi baris kas & saldo dompet tetap** (delete **setelah** pembayaran).
 4. `restoreDebt` mengembalikan catatan + riwayat + Net Worth seperti semula.
-5. Undo yang tidak sah gagal jujur — `restore*` → `null`, `delete*` dua kali → `false`.
+5. Undo yang tidak sah gagal jujur - `restore*` → `null`, `delete*` dua kali → `false`.
 6. Tombstone bertahan setelah state dibaca ulang (`mergeWealthState`) & **hapus SEMUA hutang tidak menghidupkan seed**.
 7. `deleteInvestment` + `restoreInvestment`: nilai portofolio & Net Worth kembali utuh (+ edit/harga ditolak di balik tombstone).
 8. Catatan yang sudah dihapus tidak bisa dilunasi → tidak ada baris kas baru.
@@ -168,7 +168,7 @@ pnpm test
 #       Duration  2.74s
 
 pnpm exec tsc --noEmit
-# (tidak ada keluaran — 0 error)
+# (tidak ada keluaran - 0 error)
 # EXIT=0
 
 pnpm build
@@ -178,7 +178,7 @@ pnpm build
 # (rute /wealth, /joint, /history, /wallet, … semuanya terbentuk)
 
 pnpm theme:audit
-# ✓ palet bersih — 347 file diperiksa, tidak ada warna di luar palet.
+# ✓ palet bersih - 347 file diperiksa, tidak ada warna di luar palet.
 # EXIT=0
 ```
 
@@ -210,26 +210,26 @@ Catatan mesin: `pnpm --version` di sini **9.12.0** (sedangkan `package.json` men
 5. **`debtPayments` di file ekspor masih memuat riwayat pembayaran catatan yang sudah dihapus.**
    Sengaja: baris kas pelunasan itu fakta, dan `deleteDebt` tidak pernah menghapusnya. Yang
    disaring tombstone adalah daftar **`debts`** dan **`investments`**; `payments` sengaja dibiarkan
-   utuh — kalau pemilik repo ingin ekspor hanya memuat catatan yang masih ada, itu keputusan produk
+   utuh - kalau pemilik repo ingin ekspor hanya memuat catatan yang masih ada, itu keputusan produk
    (§8.3).
 6. **Undo hanya hidup selama jendelanya (5 detik) dan selama tab tidak di-reload.** Setelah itu
    tombolnya tidak ada lagi; tombstone-nya tetap tersimpan di perangkat (tidak ada data yang
    hilang), tapi tidak ada UI untuk membatalkan lewat jalan lain. Persis pola Tagihan & Riwayat.
 7. **"Kantong baru" hanya bisa dibuat dari flow undangan** (saat pasangan belum gabung). Di keadaan 3
-   (kantong aktif) tidak ada tombol "buat/ganti kantong" — dan paket ini tidak menambahkannya
+   (kantong aktif) tidak ada tombol "buat/ganti kantong" - dan paket ini tidak menambahkannya
    (di luar daftar item prompt; lihat §8.4).
 8. **`editDebt` boleh mengubah ARAH** (hutang ⇄ piutang) karena formnya sama dengan "Tambah", dan
    salah pilih arah termasuk salah ketik yang wajar. Akibatnya ke Net Worth berubah (hutang → aset),
    dan itu **tidak** diberi dialog konfirmasi tersendiri (§8.2).
 9. **Kolom "Sisa" dibatasi ≤ pokok.** Kalau memang uangnya sudah keluar lebih besar, jalurnya
-   "Catat Bayar" (supaya ada baris kasnya) — dan itu tertulis di form, bukan diam-diam ditolak.
+   "Catat Bayar" (supaya ada baris kasnya) - dan itu tertulis di form, bukan diam-diam ditolak.
 10. **Paket 60 belum punya laporan** (masih kerangka 1,5 KB) padahal AUDIT §9 menaruhnya sebelum 61.
     Paket 61 dikerjakan di atas baseline repo yang **hijau** (603 test / 39 file sebelum perubahan,
     diukur ulang di awal sesi ini), bukan di atas laporan 60 yang lengkap. Saya tidak menyentuh
     berkas paket 60.
 11. **`removedIds` kekayaan ber-prefix (`debt:` / `inv:`)** dan itu wajib: id seed berimpit antar
     daftar. Ini tertangkap test paket 61 sendiri (sebelum dirilis): dengan kunci telanjang,
-    menghapus hutang `'1'` ikut menghilangkan saham `'1'` dari portofolio — Net Worth salah
+    menghapus hutang `'1'` ikut menghilangkan saham `'1'` dari portofolio - Net Worth salah
     Rp 6.548.630. Kalau paket 62 (hapus data semua jalur) menyentuh tombstone, tempatnya
     `purgeWealthStore()`/`purgeJointStore()`, bukan `filter()` di komponen.
 
@@ -238,19 +238,19 @@ Catatan mesin: `pnpm --version` di sini **9.12.0** (sedangkan `package.json` men
 1. **Gesture kanon AUDIT §1.9 vs perilaku kartu hutang.** Sekarang aksinya sudah selalu terlihat,
    jadi gestur sebenarnya tidak lagi perlu. Pilihannya: (a) ubah jadi kanan = Edit / kiri = Hapus
    (mengikuti kanon), (b) hapus gesturnya sama sekali karena redundan dengan baris aksi, atau
-   (c) biarkan seperti sekarang. Saya memilih (c) + menuliskannya di §7.4 — keputusan ini milik
+   (c) biarkan seperti sekarang. Saya memilih (c) + menuliskannya di §7.4 - keputusan ini milik
    pemilik repo.
 2. **Batas `remaining` saat edit.** Paket 61 mengizinkan user membetulkan "sisa belum dibayar"
    (dibatasi ≤ pokok) supaya salah ketik tidak permanen. Kalau maksud produknya "sisa hanya boleh
-   berubah lewat Catat Bayar", tinggal hapus kolom sisa dari sheet edit — `editDebt()` di store
+   berubah lewat Catat Bayar", tinggal hapus kolom sisa dari sheet edit - `editDebt()` di store
    tetap menerima `remaining` (dipakai test & migrasi).
 3. **Riwayat pembayaran catatan yang dihapus di file ekspor** (§7.5): dipertahankan (fakta kas) atau
    ikut disaring tombstone supaya isi ekspor = yang terlihat di layar?
 4. **Kantong joint yang sudah aktif**: perlu pintu "buat kantong baru / mulai ulang" (mis. setelah
    pasangan tidak lagi dipakai)? `createJointPocket()` sudah siap dipanggil, tapi belum ada UI-nya
-   di keadaan 3 — dan menambahkannya berarti menyediakan aksi merusak untuk angka bersama, yang
+   di keadaan 3 - dan menambahkannya berarti menyediakan aksi merusak untuk angka bersama, yang
    butuh keputusan copy & konfirmasi sendiri.
 5. **Kasus tepi hari**: `createJointPocket()` memakai tanggal PERANGKAT (`new Date()`) sebagai
    `createdAt`. Kalau jam perangkat user salah, "Bersama sejak …" ikut salah. Alternatifnya memakai
-   `useTodayISO()`/jam server — paket 61 memilih tanggal perangkat karena jalur ini hanya berjalan
+   `useTodayISO()`/jam server - paket 61 memilih tanggal perangkat karena jalur ini hanya berjalan
    dari klik user (bukan render), jadi tidak ada risiko hydration mismatch.

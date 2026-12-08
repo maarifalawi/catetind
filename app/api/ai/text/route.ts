@@ -14,10 +14,10 @@ import { COACH_REPLY_ENVELOPE_PROMPT, COACH_SYSTEM_PROMPT } from '@/lib/ai/promp
 import { allowAiCall } from '@/lib/ai/rate-limit'
 import { requireCapability } from '@/lib/subscription/capability'
 
-/* ── POST /api/ai/text — balasan AI Coach (Domain 4B) ────────────────────────
+/* ── POST /api/ai/text - balasan AI Coach (Domain 4B) ────────────────────────
    Identitas pemanggil dibaca `aiCallerId()` (lihat `lib/ai/caller.ts`): sesi
    Supabase kalau ada, kalau tidak identitas anonim per-jaringan. Body:
-   `{ messages: [{ role: 'user' | 'ai', content: string }] }` — bentuk yang sudah
+   `{ messages: [{ role: 'user' | 'ai', content: string }] }` - bentuk yang sudah
    dipakai widget, jadi UI tidak perlu diubah.
 
    Balasan:
@@ -26,23 +26,23 @@ import { requireCapability } from '@/lib/subscription/capability'
      { ok:true, reply:'', …, blocked:'claim' }                      → 200 (klaim palsu)
      { ok:false, reason, error }                                    → 400/422/429/503
 
-   `model` = nama mesin versi PUBLIK (`AI_ENGINE_ID`, lihat `lib/ai/engine.ts`) —
+   `model` = nama mesin versi PUBLIK (`AI_ENGINE_ID`, lihat `lib/ai/engine.ts`) -
    BUKAN nama penyedia modelnya, dan `error` = pesan kanon app
    (`aiUserMessage()`), bukan pesan mentah penyedia: keduanya dulu membuat
    nama/sidik jari vendor bisa dibaca dari response.
 
    `reason` dipakai UI untuk memutuskan fallback JUJUR (aturan lokal) saat provider
-   tidak bisa dihubungi — bukan untuk mengarang balasan model.
+   tidak bisa dihubungi - bukan untuk mengarang balasan model.
 
-   DUA PAGAR SEBELUM BALASAN KELUAR (paket 80) — akar temuan uji pakai: user
+   DUA PAGAR SEBELUM BALASAN KELUAR (paket 80) - akar temuan uji pakai: user
    mengetik "makn gacoan 30k", AI menjawab "sudah tercatat sebagai pengeluaranmu",
    padahal Riwayat kosong, dan pertanyaan di luar konteks dijawab sebagai asisten
    umum. Karena itu:
-     · `blocked:'scope'` — pertanyaan di luar keuangan pribadi user (koding,
+     · `blocked:'scope'` - pertanyaan di luar keuangan pribadi user (koding,
        politik, tugas sekolah, …). Dicek DUA kali: deterministik di sini (tanpa
        panggilan provider) dan oleh model lewat `COACH_REPLY_ENVELOPE_PROMPT`.
        Yang ditampilkan app adalah copy kanonnya sendiri, bukan kalimat model.
-     · `blocked:'claim'` — balasan model mengklaim sudah menulis data
+     · `blocked:'claim'` - balasan model mengklaim sudah menulis data
        (`claimsRecordedAction`), padahal model tidak punya kemampuan itu.
    Balasan yang TIDAK diblokir tetap dikirim apa adanya: `blocked:null`. */
 
@@ -66,7 +66,7 @@ interface IncomingMessage {
 
 export async function POST(req: NextRequest) {
   /* KUNCI PER TIER (paket 84): AI Coach hanya ada di paket Waras ke atas.
-     Dicek SEBELUM apa pun — termasuk sebelum provider dipanggil, supaya kuota
+     Dicek SEBELUM apa pun - termasuk sebelum provider dipanggil, supaya kuota
      user dan biaya provider tidak terbakar untuk permintaan yang ditolak. */
   const gate = await requireCapability(req, 'ai-chat')
   if (!gate.ok) return gate.response
@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
      Klien mengirim ringkasan angka yang BENAR-BENAR ada di data user (pemasukan/
      pengeluaran bulan ini, kategori teratas, sisa jatah harian, dompet, hutang,
      celengan). Angka itu disisipkan ke prompt sistem supaya model TIDAK
-     mengarang jatah/saldo — kalau ringkasannya kosong, model diberi tahu tegas
+     mengarang jatah/saldo - kalau ringkasannya kosong, model diberi tahu tegas
      bahwa ia tidak punya angka dan harus bilang belum tahu, bukan menebak. */
   const contextText =
     typeof body.context === 'string' ? body.context.trim().slice(0, 2000) : ''
@@ -132,7 +132,7 @@ terkirim dan arahkan ke ringkasan di app. Jangan mengaku sudah mencatat apa pun.
     .filter((turn) => turn.text.length > 0)
     .slice(-MAX_TURNS)
 
-  /* yang terakhir WAJIB pesan user — model tidak menjawab pesannya sendiri */
+  /* yang terakhir WAJIB pesan user - model tidak menjawab pesannya sendiri */
   if (turns.length === 0 || turns[turns.length - 1]?.role !== 'user') {
     return NextResponse.json(
       { ok: false, reason: 'invalid', error: 'Tidak ada pesan user untuk dijawab.' },
@@ -140,7 +140,7 @@ terkirim dan arahkan ke ringkasan di app. Jangan mengaku sudah mencatat apa pun.
     )
   }
 
-  /* ── PAGAR KONTEKS — DETERMINISTIK (paket 80) ────────────────────────────────
+  /* ── PAGAR KONTEKS - DETERMINISTIK (paket 80) ────────────────────────────────
      Pertanyaan yang jelas bukan soal keuangan pribadi user ditolak SEBELUM model
      dipanggil: (a) penolakannya tidak bergantung pada suasana model, (b) kuota
      user tidak terbakar untuk pertanyaan yang memang tidak akan dijawab.
@@ -160,7 +160,7 @@ terkirim dan arahkan ke ringkasan di app. Jangan mengaku sudah mencatat apa pun.
     system: `${system}\n\n${COACH_REPLY_ENVELOPE_PROMPT}`,
     turns,
     /* 1600 (dulu 900) + reasoning 'low': jawaban coach panjang, dan token
-       berpikir ikut memakan `max_tokens` — jatah lama bisa membuat balasannya
+       berpikir ikut memakan `max_tokens` - jatah lama bisa membuat balasannya
        kosong ("Model AI belum mengirim jawaban", paket 101). */
     maxOutputTokens: 1600,
     temperature: 0.7,

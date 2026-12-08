@@ -4,24 +4,24 @@ import { WALLET_BRAND_OPTIONS, type WalletBrandOption } from '../wallets'
    Sebelum paket ini rail "Tambah Dompet Cepat" di /wallet adalah DERET GULIR
    horizontal: tiga brand + slot dashed "Lainnya", dan yang keempat tersembunyi
    di luar tepi layar. Artinya user harus menyapu (swipe) untuk menemukan jalan
-   masuk yang paling dasar — "tambah dompet" — dan di desktop gulir itu tidak
+   masuk yang paling dasar - "tambah dompet" - dan di desktop gulir itu tidak
    terlihat seperti gulir sama sekali (trackpad-only).
 
    Aturan barunya sederhana dan sengaja dipisah jadi fungsi MURNI di sini supaya
    bisa diuji tanpa React:
      1. buang brand yang SUDAH dimiliki user (tidak boleh menawarkan dompet yang
-        user sudah punya — aturan paket 04 yang tetap berlaku);
+        user sudah punya - aturan paket 04 yang tetap berlaku);
      2. urutkan sisa kandidat menurut SINYAL PAKAI (`usage`) menurun, jadi brand
         yang paling sering ia pakai muncul lebih dulu;
      3. seri = urutan kanon `WALLET_BRAND_OPTIONS`, BUKAN acak/trio hardcoded;
      4. ambil `QUICK_ADD_LIMIT` (3) teratas.
 
    Kalau sinyal pakainya kosong (kasus paling umum: brand itu belum pernah
-   dipakai), urutannya jatuh ke urutan kanon — jadi tiga saran pertama tetap
+   dipakai), urutannya jatuh ke urutan kanon - jadi tiga saran pertama tetap
    stabil dari hari ke hari, tidak "berpindah sendiri" tanpa sebab.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** berapa saran yang dirender langsung (bukan gulir) — "Top 3" */
+/** berapa saran yang dirender langsung (bukan gulir) - "Top 3" */
 export const QUICK_ADD_LIMIT = 3
 
 /** peta `nama brand (lowercase) → jumlah pemakaian` */
@@ -37,7 +37,7 @@ function nameKey(name: string): string {
  *
  * Kenapa dari buku besar: `lib/money/store.ts` adalah satu-satunya tempat yang
  * tahu dompet mana yang benar-benar dipakai mencatat uang. Nama yang dihitung
- * termasuk dompet yang SUDAH DIHAPUS user — justru itu sinyal yang paling
+ * termasuk dompet yang SUDAH DIHAPUS user - justru itu sinyal yang paling
  * berguna di sini: "kamu pernah pakai Mandiri" membuat Mandiri naik ke atas
  * saran, walau dompetnya sudah tidak ada di daftar.
  *
@@ -57,7 +57,7 @@ export function brandUsageFromWalletNames(names: readonly string[]): WalletBrand
  * Top-N brand yang boleh disarankan sebagai dompet baru.
  *
  * @param ownedNames nama SEMUA dompet yang dimiliki user (termasuk dompet di
- *   konteks uang lain — menawarkan dompet yang sudah dimiliki tetap keliru)
+ *   konteks uang lain - menawarkan dompet yang sudah dimiliki tetap keliru)
  * @param usage peta dari `brandUsageFromWalletNames`; kosong = pakai urutan kanon
  * @param limit jumlah saran (default 3)
  */
@@ -82,7 +82,7 @@ export function quickAddBrands({
   return ranked.slice(0, Math.max(0, Math.floor(limit))).map((entry) => entry.brand)
 }
 
-/* ── COPY RAIL (user-facing — tidak boleh ditulis di JSX) ─────────────────── */
+/* ── COPY RAIL (user-facing - tidak boleh ditulis di JSX) ─────────────────── */
 
 export const WALLET_QUICK_ADD_COPY = {
   title: 'Tambah Dompet Cepat',
@@ -93,7 +93,7 @@ export const WALLET_QUICK_ADD_COPY = {
     'Semua brand populer sudah kamu pakai, tambah dompet lain lewat “Lainnya” di bawah.',
   /** tombol LEBAR PENUH di bawah tiga saran */
   other: 'Lainnya',
-  /** aria-label tombol Lainnya — menyebut aksinya, bukan cuma "Lainnya" */
+  /** aria-label tombol Lainnya - menyebut aksinya, bukan cuma "Lainnya" */
   otherA11y: 'Tambah dompet lain, buka form Tambah Dompet',
   /** aria-label tiap saran brand: menyebut brandnya supaya jelas apa yang terjadi */
   brandA11y: (name: string) => `Tambah dompet ${name}, form dibuka dengan brand ini terisi`,

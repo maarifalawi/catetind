@@ -1,4 +1,4 @@
-# Laporan — Hero Landing: Adegan "Ponsel di Tangan"
+# Laporan - Hero Landing: Adegan "Ponsel di Tangan"
 
 > **Tanggal:** 15 Okt 2026
 > **Kanon kerja:** `docs/handoff/CONTEXT-WAJIB.md` (§2 struktur & konvensi kode, §3 palet, §7 no dead asset, §8 checklist validasi)
@@ -10,7 +10,7 @@
 
 Hero landing (Section 1) tidak lagi memakai mockup kartu HUD, tapi **satu adegan
 product shot**: layar Home CatetInd di dalam bingkai iPhone yang digenggam tangan,
-dengan empat kartu kaca melayang di sekelilingnya — pola yang sama dengan gambar
+dengan empat kartu kaca melayang di sekelilingnya - pola yang sama dengan gambar
 referensi yang dikirim pemilik produk.
 
 Yang penting untuk diketahui: **adegannya tidak memakai satu pun berkas gambar.**
@@ -25,7 +25,7 @@ sakelarnya (lihat bagian "Menukar layar dengan screenshot asli").
 
 | Berkas | Perubahan |
 |---|---|
-| `components/landing/hero-device.tsx` | **BARU** — seluruh adegan: bingkai iPhone, replika layar, dua lapis tangan (SVG), kartu kaca melayang |
+| `components/landing/hero-device.tsx` | **BARU** - seluruh adegan: bingkai iPhone, replika layar, dua lapis tangan (SVG), kartu kaca melayang |
 | `components/landing/hero.tsx` | Mockup HUD + tanaman diganti `<HeroDevice/>`; ringkasan a11y pindah ke `HERO_DEVICE_ARIA` |
 | `lib/data/landing.ts` | Blok data baru: `HERO_DEVICE`, `HERO_DEVICE_MONTHLY_SUMMARY`, `HERO_DEVICE_FLOAT`, `HERO_DEVICE_ARIA`, `HERO_DEVICE_SCREENSHOT`, `HERO_DEVICE_STATUS_TIME` |
 | `lib/data/landing.test.ts` | 8 test baru yang mengunci "satu cerita angka" di seluruh hero |
@@ -33,7 +33,7 @@ sakelarnya (lihat bagian "Menukar layar dengan screenshot asli").
 
 ## Tiga keputusan yang mengikat bentuknya
 
-### 1. Satu sumber angka — hero adalah cermin app, bukan iklan terpisah
+### 1. Satu sumber angka - hero adalah cermin app, bukan iklan terpisah
 
 Saldo kartu agregat (`Rp 2.120.000`) **dijumlahkan** dari daftar dompet di data
 (BCA 1.650.000 · GoPay 320.000 · ShopeePay 85.000 · Tunai 65.000), dan `net`
@@ -43,7 +43,7 @@ memakai nama/kategori/jam yang persis sama dengan seed persona demo di
 melihat catatan yang sama seperti di landing.
 
 Semua kalimat layar yang **sudah punya rumah** di app dibaca dari sana:
-`HOME_MONEY_COPY` (judul kartu, "Lihat semua", "Bulan ini", "masuk,"/"keluar —
+`HOME_MONEY_COPY` (judul kartu, "Lihat semua", "Bulan ini", "masuk,"/"keluar -
 net"), `HOME_MONEY_DAY_LABEL` ("Hari ini"), `OVERVIEW_PANEL_COPY.badgeAll`
 ("Semua Dompet"). Tidak ada satu pun kalimat yang ditulis dua kali.
 
@@ -57,7 +57,7 @@ kartu melayang memakai angka yang sama dengan layar.
 Layar app di hero hanya ±200 px lebar. Ukuran px apa pun akan terlihat salah
 begitu ponselnya mengecil di mobile, jadi setiap ukuran di dalam layar ditulis
 sebagai **persen lebar layar** (`text-[3.4cqw]` ≈ 3,4% lebar layar). Hasilnya
-komposisinya identik di HP maupun desktop — seperti screenshot yang diperkecil,
+komposisinya identik di HP maupun desktop - seperti screenshot yang diperkecil,
 bukan layout kedua yang harus dirawat terpisah. Bingkai iPhone pun begitu: ia
 punya `@container` sendiri, jadi proporsi tombol samping, Dynamic Island, dan
 radius sudutnya tetap sama di semua ukuran.
@@ -67,13 +67,13 @@ radius sudutnya tetap sama di semua ukuran.
 Ponsel diletakkan di "panggung" ber-viewBox 430×560; tangan digambar sebagai dua
 lapis SVG ber-viewBox **yang sama**: telapak + pergelangan di BELAKANG ponsel,
 empat ujung jari di DEPAN layar supaya terlihat benar-benar menggenggam. Karena
-satu sistem koordinat, tepi jari mustahil melenceng dari tepi ponsel — tidak ada
+satu sistem koordinat, tepi jari mustahil melenceng dari tepi ponsel - tidak ada
 satu pun nilai px absolut di adegan ini.
 
 Warna tangan memakai turunan palet kanon (`oat` → `plum-light` → `plum`, shade
 `plum-deep`), bukan warna kulit literal: penjaga palet (`pnpm theme:audit`) tidak
 boleh dilanggar, dan tangan jadi terasa satu keluarga dengan ilustrasi tanaman di
-app. Ibu jari sengaja TIDAK digambar — dengan cengkeraman begini ia memang ada di
+app. Ibu jari sengaja TIDAK digambar - dengan cengkeraman begini ia memang ada di
 balik bodi ponsel, jadi menampilkannya justru salah anatomi.
 
 ## Menukar layar dengan screenshot asli
@@ -103,8 +103,8 @@ Diukur di halaman yang benar-benar dirender (Chrome headless, media iframe):
 | Tinggi baris catatan | 24 px @ layar 166 px (±14,5cqw) |
 
 Angka-angka itu yang menentukan pengecilan proporsi di dalam layar: versi pertama
-kartu transaksinya meluber 30 px sehingga strip ringkasan periode — yang justru
-ada di gambar referensi — ikut terpotong. Setelah padding baris/kartu, tinggi deck,
+kartu transaksinya meluber 30 px sehingga strip ringkasan periode - yang justru
+ada di gambar referensi - ikut terpotong. Setelah padding baris/kartu, tinggi deck,
 dan ukuran kontrol deck diturunkan, seluruh isi layar pas.
 
 ## Yang diuji
@@ -126,11 +126,11 @@ tile ikonnya) dan kartu melayang tidak menutupi angka kartu di sebelahnya.
   dibuat dari kode dan tidak boleh diambil sembarangan (lisensi + palet). Kalau
   pemilik produk ingin foto asli, yang dibutuhkan satu PNG latar transparan di
   `public/` (mis. `public/hand-holding-iphone.png`); menggantinya berarti menukar
-  dua komponen `HandBehind`/`HandFront` dengan satu `<Image>` — geometri panggung
+  dua komponen `HandBehind`/`HandFront` dengan satu `<Image>` - geometri panggung
   & posisi ponselnya sudah siap dipakai apa adanya.
 - **Kartu melayang hanya tampil dari `xl` ke atas.** Di bawah itu kolomnya sempit
   dan empat kartu kaca justru menutupi ponselnya sendiri (di `lg` kartu kanan juga
-  terpotong tepi viewport — itu sebabnya ambangnya `xl`, bukan `lg`).
+  terpotong tepi viewport - itu sebabnya ambangnya `xl`, bukan `lg`).
 - **Layar menampilkan catatan "hari ini" saja** (lima baris), persis seperti
   tangkapan layar pemilik produk. Rekap hari lain tidak ditambah supaya tinggi
   layar tetap pas tanpa perlu menggulir.

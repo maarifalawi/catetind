@@ -1,12 +1,12 @@
 /**
- * scripts/qa/perf-tabs.mjs — P6 · waktu buka Riwayat & Budget (qa:perf).
+ * scripts/qa/perf-tabs.mjs - P6 · waktu buka Riwayat & Budget (qa:perf).
  *
  * Latar: pemilik produk melaporkan dua tab ini "ada delay beberapa detik".
  * Skrip ini menyiapkan akun uji berisi 620 baris ledger (2 halaman bacaan
  * server), memanaskan store sekali di Dashboard, lalu MENGUKUR waktu dari klik
  * menu sampai isi halaman benar-benar tampil.
  *
- * Angka yang dicetak bukan janji performa — ia bukti bahwa:
+ * Angka yang dicetak bukan janji performa - ia bukti bahwa:
  *   · halaman tidak lagi menampilkan "0 catatan" palsu (kerangka dulu);
  *   · modal/sheet berat tidak ikut ter-mount saat halaman pertama kali dibuka;
  *   · isi datang dalam hitungan detik yang wajar di mesin uji ini.
@@ -107,7 +107,7 @@ try {
     `dialog=${await page.getByRole('dialog').count()}`,
   )
 
-  /* tab Insight memakai perhitungan yang sengaja ditunda — pastikan tetap hidup */
+  /* tab Insight memakai perhitungan yang sengaja ditunda - pastikan tetap hidup */
   await page.getByRole('tab', { name: 'Insight' }).first().click()
   const insightVisible = await page
     .getByText('Insight AI')
@@ -147,7 +147,7 @@ try {
      Dua hal yang tidak terlihat di pengukuran hangat:
        · saat cache perangkat kosong, halaman harus menampilkan kerangka dulu
          (bukan "0 catatan" palsu) lalu menggantinya dengan isi;
-       · modal Rekap Mingguan dimuat dinamis — dipaksa muncul dengan tanggal
+       · modal Rekap Mingguan dimuat dinamis - dipaksa muncul dengan tanggal
          Jumat supaya jalur mount-tertunda itu benar-benar dijalankan. */
   const coldContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -219,6 +219,6 @@ log(`\nRingkasan perf-tabs: ${results.length - failed.length}/${results.length} 
 fs.writeFileSync('qa-perf-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }

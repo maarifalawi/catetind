@@ -1,7 +1,7 @@
-# 65 — TUNTAS: DATA REAL (demo lewat store), SEMUA TRANSAKSI KE LEDGER, AI MENCATAT BENERAN, SWITCH KONTEKS, RINGKASAN SALDO
+# 65 - TUNTAS: DATA REAL (demo lewat store), SEMUA TRANSAKSI KE LEDGER, AI MENCATAT BENERAN, SWITCH KONTEKS, RINGKASAN SALDO
 
 **Status:** SELESAI untuk A–F (kode + test + validasi). Beberapa item **verifikasi
-browser** TIDAK bisa dijalankan di lingkungan ini (tanpa browser/perangkat) —
+browser** TIDAK bisa dijalankan di lingkungan ini (tanpa browser/perangkat) -
 ditulis apa adanya di §8.
 
 Sumber kebenaran: `docs/handoff/prompts/65-data-real-ai-switch-overview.md`,
@@ -17,24 +17,24 @@ $ pnpm --config.manage-package-manager-versions=false test
       Tests  824 passed (824)
 
 $ pnpm exec tsc --noEmit
-(bersih — 0 error)
+(bersih - 0 error)
 
 $ pnpm --config.manage-package-manager-versions=false build
  ✓ Compiled successfully
 
 $ pnpm theme:audit
- ✔ palet bersih — 443 file diperiksa
+ ✔ palet bersih - 443 file diperiksa
 ```
 
 Baseline sebelum paket ini: **807 test**. Sekarang **824** (+17 test baru:
 `demo-bootstrap`, `contribute-ledger`, `clean-account`, `coach-context`).
 Tidak ada test yang dihapus/dinonaktifkan; satu test (`export.test.ts`) ditambah
 `resetFundsStore()` di `beforeEach` karena **state awal store kini SELALU
-kosong** (lihat §2) — bukan menghilangkan test.
+kosong** (lihat §2) - bukan menghilangkan test.
 
 ---
 
-## 2. TUGAS A — Akun demo = DATA REAL lewat store (bukan konstanta)
+## 2. TUGAS A - Akun demo = DATA REAL lewat store (bukan konstanta)
 
 ### Yang dibangun
 - **Baru:** `lib/money/demo-bootstrap.ts` → `seedDemoDataOnce()` (idempoten).
@@ -44,7 +44,7 @@ kosong** (lihat §2) — bukan menghilangkan test.
   `addDebt()`, `addPhysicalAsset()`. Penanda idempotensi: `catet-ind-demo-seeded`
   di `localStorage` (+ penanda memory sebagai cadangan saat localStorage diblokir).
   Diekspor juga: `isDemoSeeded()`, `resetDemoSeedMarker()`.
-- **Baru:** `components/catetind/demo-seed-gate.tsx` — memanggil
+- **Baru:** `components/catetind/demo-seed-gate.tsx` - memanggil
   `seedDemoDataOnce()` SEKALI saat mount klien, HANYA bila `DEMO_MODE`
   (`NEXT_PUBLIC_DEMO=1`). Dipasang di `app/layout.tsx`.
 
@@ -54,7 +54,7 @@ kosong** (lihat §2) — bukan menghilangkan test.
   `physical-store.ts`. `SERVER_SNAPSHOT` (render server + hidrasi) sekarang
   kosong di produksi MAUPUN demo.
 - Konstanta seed (`WALLET_SEED`, `INITIAL_*`) tetap ada sebagai **bahan test &
-  bahan bootstrap demo** — dipakai `reset*Store()` (khusus test) & `demo-bootstrap`.
+  bahan bootstrap demo** - dipakai `reset*Store()` (khusus test) & `demo-bootstrap`.
 - **`grep SHOWS_SAMPLE_DATA`:** hanya `lib/demo.ts` yang **mendefinisikan**; satu
   pemakai tersisa = `lib/demo.test.ts` (test gerbang itu sendiri). **Tidak ada
   store** yang lagi meng-inject state awal dengan `SHOWS_SAMPLE_DATA`.
@@ -67,25 +67,25 @@ kosong** (lihat §2) — bukan menghilangkan test.
 
 ### Acceptance (bukti)
 - [x] `grep SHOWS_SAMPLE_DATA` → hanya `lib/demo.ts` (definisi) + `lib/demo.test.ts`.
-- [x] Tanpa env: wallet/wealth/budget/bills/joint/history/Home kosong — dikunci
+- [x] Tanpa env: wallet/wealth/budget/bills/joint/history/Home kosong - dikunci
       `demo-bootstrap.test.ts` ("snapshot state awal (server) benar-benar kosong")
       dan `clean-account.test.ts`.
-- [x] Dengan `NEXT_PUBLIC_DEMO=1`: data muncul **lewat store** —
+- [x] Dengan `NEXT_PUBLIC_DEMO=1`: data muncul **lewat store** -
       `demo-bootstrap.test.ts` membuktikan `wallets>0`, `rows>0` (baris ledger
       nyata), `cashTotal>0`, plus kekayaan/tagihan/joint/aset fisik terisi.
-- [x] **Idempoten** — dipanggil 2× tidak menggandakan
+- [x] **Idempoten** - dipanggil 2× tidak menggandakan
       (`demo-bootstrap.test.ts`).
 
 ---
 
-## 3. TUGAS B — Setiap transaksi ke ledger
+## 3. TUGAS B - Setiap transaksi ke ledger
 
 ### Yang disambungkan
 - **Setoran celengan → SATU pintu.** Penulisan baris `saving` **dipindah ke
   dalam `contributeToFund()`** (`lib/money/funds-store.ts`). Karena
   `sweepIntoFund()` memanggil `contributeToFund()`, SEMUA pemanggil
   (`budget-screen.tsx`, `goal-detail-screen.tsx`, modal review, sapu bersih)
-  kini otomatis tercatat — dulu hanya `budget-screen.tsx` yang menulis, sehingga
+  kini otomatis tercatat - dulu hanya `budget-screen.tsx` yang menulis, sehingga
   setoran dari halaman detail celengan TIDAK pernah muncul di Riwayat.
   - `clientTxId = fund-contribution-<id>` ⇒ idempoten.
   - Kalau `walletId` bukan dompet nyata (sumber `'sweep'` / "Sisa budget"), name
@@ -114,13 +114,13 @@ kosong** (lihat §2) — bukan menghilangkan test.
 
 ---
 
-## 4. TUGAS C — Sumber "8 dompet / Rp 3.600.000"
+## 4. TUGAS C - Sumber "8 dompet / Rp 3.600.000"
 
 ### Akar (yang bisa dipastikan dari kode)
 Dua mekanisme membuat dompet contoh **hidup lagi** sebagai "milik user":
 1. **Seed di-inject sebagai state awal** setiap store (`SEED_WALLETS = SHOWS_SAMPLE_DATA ? WALLET_SEED : []`), DAN
 2. `mergeMoneySnapshot()` memakai `WALLET_SEED` sebagai **daftar dasar
-   "kunjungan pertama"** — jadi begitu state tersimpan kosong (atau setelah
+   "kunjungan pertama"** - jadi begitu state tersimpan kosong (atau setelah
    hapus-akun), dompet contoh lahir kembali; digabung state tersimpan lama ⇒
    jumlah dompet bisa melebihi seed (mis. "8").
 
@@ -134,7 +134,7 @@ berarti gabungan seed + state IndexedDB lama dari build sebelumnya.
   `purgeStorageKeys()` (`lib/account.ts`) menyapu kunci ber-awalan `catet`
   (termasuk penanda demo) ⇒ tidak ada yang mengisi ulang.
 
-### Acceptance (bukti — `clean-account.test.ts`)
+### Acceptance (bukti - `clean-account.test.ts`)
 - [x] Akun baru/bersih: `mergeMoneySnapshot(null, getServerMoneySnapshot())` →
       **0 dompet, Rp 0** (sebelumnya 3 dompet / Rp 1.850.000).
 - [x] Setelah hapus semua dompet: `walletAccounts()` = 0 dan tetap 0 setelah
@@ -143,7 +143,7 @@ berarti gabungan seed + state IndexedDB lama dari build sebelumnya.
 
 ---
 
-## 5. TUGAS D — AI Coach mencatat beneran & pakai DATA REAL
+## 5. TUGAS D - AI Coach mencatat beneran & pakai DATA REAL
 
 ### Yang dibangun
 - **Baru:** `lib/ai/coach-context.ts` (fungsi murni + satu kolektor):
@@ -155,17 +155,17 @@ berarti gabungan seed + state IndexedDB lama dari build sebelumnya.
   sistem dengan aturan tegas "JANGAN sebut angka di luar DATA USER" (saat
   ringkasan kosong, model DILARANG menyebut angka/berpura-pura mencatat).
 - **AI benar-benar mencatat:** pesan seperti "gua habis makan 50k, catet ya"
-  TIDAK dikirim ke model — widget menampilkan **KARTU KONFIRMASI** (jalur sama
+  TIDAK dikirim ke model - widget menampilkan **KARTU KONFIRMASI** (jalur sama
   dengan suara/struk) lewat `useTransactionCapture.startChatDraft()` (memakai
   `parseSpokenTransaction()` + `withCapturePrefs()`). "Catat ✓" →
   `recordTransaction()` benar-benar menulis baris, lalu balasan memakai
   `buildRecordedReply()` dengan **sisa jatah harian BARU** dari `computeDailyHud()`.
-- **Sapaan nyata:** `startConversation()` menghitung sapaan dari data store —
+- **Sapaan nyata:** `startConversation()` menghitung sapaan dari data store -
   bukan template "Rp 150.000".
 - **Bersihkan template palsu:** `PROACTIVE_WELCOME` (cadangan) & `MOCK_LIMIT_REPLY`
   tidak lagi menyebut angka/klaim finansial karangan; + `AI_CAPTURE_REPLY`.
 
-### Acceptance (bukti — `coach-context.test.ts`)
+### Acceptance (bukti - `coach-context.test.ts`)
 - [x] Deteksi intent: "gua habis makan 50k, catet ya" → true; "kok boros ya?" /
       "apa itu paylater?" → false.
 - [x] `buildWelcomeText()` memakai angka NYATA; **tidak** memuat "150.000" / "35%".
@@ -177,9 +177,9 @@ berarti gabungan seed + state IndexedDB lama dari build sebelumnya.
 
 ---
 
-## 6. TUGAS E — Switch konteks jadi dropdown di samping search
+## 6. TUGAS E - Switch konteks jadi dropdown di samping search
 
-- **Baru:** `components/catetind/context-menu.tsx` — trigger menampilkan konteks
+- **Baru:** `components/catetind/context-menu.tsx` - trigger menampilkan konteks
   aktif (ikon + **label PENUH** + chevron), menu `role="listbox"` dengan tiga
   `role="option"` (ikon + label penuh + centang pada yang aktif). `Esc` menutup,
   klik di luar menutup, `aria-haspopup`/`aria-expanded` benar, animasi
@@ -192,13 +192,13 @@ berarti gabungan seed + state IndexedDB lama dari build sebelumnya.
 
 ---
 
-## 7. TUGAS F — "Ringkasan Saldo" (popup dompet) lebih maksimal
+## 7. TUGAS F - "Ringkasan Saldo" (popup dompet) lebih maksimal
 
 - `components/catetind/overview-panel.tsx`: lebar desktop **440px → 512px**,
   padding desktop lebih lega (`lg:px-7 lg:pb-8`), `lg:max-h-88vh`; mobile tetap
   `dvh`. Hierarki header (judul/subjudul/badge) & ritme donat→kartu pemasukan
   dirapikan. Copy tetap dari `lib/data/home.ts`; tidak ada angka keras.
-- Ringkasan tambahan opsional **tidak ditambahkan** — kartu Pemasukan + badge
+- Ringkasan tambahan opsional **tidak ditambahkan** - kartu Pemasukan + badge
   tren donat sudah memakai data ledger NYATA.
 
 ---

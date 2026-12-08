@@ -4,7 +4,7 @@
    kuncinya sama dan store menolak baris kedua (`lib/money/store.ts`).
 
    Di produksi nilai yang sama dikirim sebagai header `Idempotency-Key` pada
-   `POST /api/transactions`, dan server yang menyimpannya — jadi retry network
+   `POST /api/transactions`, dan server yang menyimpannya - jadi retry network
    pun tidak menggandakan catatan.
 
    `crypto.randomUUID()` hanya hidup di secure context (HTTPS / localhost), jadi

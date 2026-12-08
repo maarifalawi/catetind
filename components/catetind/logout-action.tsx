@@ -85,7 +85,7 @@ export function LogoutButton({
   children,
 }: {
   className?: string
-  /** aria-label — wajib saat teksnya disembunyikan (sidebar collapsed) */
+  /** aria-label - wajib saat teksnya disembunyikan (sidebar collapsed) */
   label?: string
   children: ReactNode
 }) {

@@ -4,7 +4,7 @@ import { restConfigured, restFetch, restRpc } from '@/lib/supabase/rest'
 /* ── STORE PUSH PER-USER (paket 45: TABEL `push_subscriptions`) ──────────────
    Dulu: `Map<endpoint, subscription>` global tanpa identitas user, dan
    `/api/push/send` menyiarkan `title`/`body`/`url` dari body request ke SEMUA
-   subscription — vektor phishing massal (temuan audit paket 39).
+   subscription - vektor phishing massal (temuan audit paket 39).
 
    Paket 39 memperbaikinya di memory. Paket 45 memindahkannya ke tabel
    `push_subscriptions` dengan RLS `user_id = auth.uid()`, jadi janji "hanya
@@ -23,7 +23,7 @@ import { restConfigured, restFetch, restRpc } from '@/lib/supabase/rest'
 export interface PushRecord {
   userId: string
   subscription: PushSubscription
-  /** epoch ms — dipakai membersihkan record yang menggantung lama */
+  /** epoch ms - dipakai membersihkan record yang menggantung lama */
   createdAt: number
 }
 
@@ -86,7 +86,7 @@ export async function pushEndpoint(
 
 /**
  * Hapus subscription. `userId` selalu dikirim route: dengan begitu user A tidak
- * bisa mencabut subscription user B walau tahu endpoint-nya — dan kalau ada yang
+ * bisa mencabut subscription user B walau tahu endpoint-nya - dan kalau ada yang
  * mencoba, RLS membuat barisnya tidak ketemu (`removed: false`).
  */
 export async function dropEndpoint(endpoint: string, userId?: string, token = ''): Promise<boolean> {
@@ -98,7 +98,7 @@ export async function dropEndpoint(endpoint: string, userId?: string, token = ''
   }
   /* Tanpa `userId` (jalur internal) tidak ada yang bisa dihapus dari sini: RLS
      mensyaratkan sesi user. Pembersihan endpoint mati pada jalur internal
-     dilakukan operator lewat SQL/dashboard — dicatat sebagai batas di laporan. */
+     dilakukan operator lewat SQL/dashboard - dicatat sebagai batas di laporan. */
   if (!userId) return false
 
   const res = await restFetch<{ endpoint: string }[]>(
@@ -120,7 +120,7 @@ export async function subscriptionsOf(userId: string, token: string): Promise<Pu
 }
 
 /**
- * SEMUA subscription — hanya untuk jalur internal (`INTERNAL_PUSH_TOKEN`).
+ * SEMUA subscription - hanya untuk jalur internal (`INTERNAL_PUSH_TOKEN`).
  *
  * Tidak mungkin dibaca dengan sesi user biasa (RLS aktif), dan memang tidak boleh:
  * itulah yang membuat satu akun tidak bisa menyiarkan notifikasi ke akun lain.
@@ -145,7 +145,7 @@ export type RateLimitVerdict =
  * diam-diam membuang pesan.
  *
  * Catatan jujur: penghitungnya masih per-instance server (in-memory). Supaya
- * batasnya berlaku lintas instance, angkanya harus ikut ke database — itu belum
+ * batasnya berlaku lintas instance, angkanya harus ikut ke database - itu belum
  * ada, dan disebut apa adanya di laporan paket 45.
  */
 export function consumeRateSlot(userId: string, now = Date.now()): RateLimitVerdict {

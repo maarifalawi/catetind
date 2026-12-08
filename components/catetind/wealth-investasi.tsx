@@ -35,22 +35,22 @@ import {
 } from '@/lib/data/wealth'
 import { CONTEXT_LABEL } from '@/lib/data/money-context'
 
-/* ── TAB 1 — INVESTASI (Section 5) ──────────────────────────────────────────
+/* ── TAB 1 - INVESTASI (Section 5) ──────────────────────────────────────────
    Alur pandang (sengaja berlapis, bukan tabel):
 
-   5A. Ringkasan portofolio investasi — satu angka besar + return + modal.
+   5A. Ringkasan portofolio investasi - satu angka besar + return + modal.
        TANPA stempel waktu (audit fintech #4): sumber harga tiap aset berjalan
        ASINKRON (crypto menit-an, emas EOD), jadi satu timestamp global di kartu
-       master menyesatkan — apalagi saat timestamp itu justru milik aset yang
+       master menyesatkan - apalagi saat timestamp itu justru milik aset yang
        ditandai basi. "Update terakhir" hanya hidup di kartu aset masing-masing.
    5B. Donut alokasi (Recharts), TANPA legenda. Persennya dihitung Largest
        Remainder (audit fintech #3) supaya selalu berjumlah tepat 100%. Donut
        hanya muncul saat jumlah aset > 1 (satu aset = lingkaran penuh tanpa
        informasi); legenda di bawahnya dihapus karena mengulang daftar aset.
-   5C. "Detail per Aset" — accordion. Progressive disclosure-nya: user yang cuma
+   5C. "Detail per Aset" - accordion. Progressive disclosure-nya: user yang cuma
        mau tahu total bisa melipat daftarnya, yang mau audit membuka satu per
        satu. Tap pada kartu → riwayat beli/jual aset itu. Edit/Hapus kini IKON
-       INLINE di tepi kanan baris (pensil + tempat sampah) — bentuk yang sudah
+       INLINE di tepi kanan baris (pensil + tempat sampah) - bentuk yang sudah
        dipakai tab Properti, jadi dua tab bersaudara memakai satu bahasa aksi.
        Baris tombol selebar kartu yang lama (`AssetActionRow`) dihapus: dua
        tombol besar untuk aksi sekunder terlalu berat.
@@ -61,9 +61,9 @@ import { CONTEXT_LABEL } from '@/lib/data/money-context'
 
        AFFORDANCE (audit fintech #6 + masukan langsung user): setiap kartu punya
        chevron ">" + hover state jelas, dan tombol ikon aksi ber-`aria-label`
-       yang menyebut nama asetnya — tidak ada kemampuan yang harus ditebak.
+       yang menyebut nama asetnya - tidak ada kemampuan yang harus ditebak.
    5D. Banner amber per aset kalau harganya basi (crypto > 10 menit, lain-lain
-       > 24 jam) + tombol "Update Manual" — satu sumber gagal tidak mematikan
+       > 24 jam) + tombol "Update Manual" - satu sumber gagal tidak mematikan
        aset lain (fallback protocol PRD 2E.1 poin 5). TIDAK ada banner agregat
        kedua di kaki daftar (audit fintech #7): satu pesan, satu tempat, satu aksi.
        Tombol "Update Manual" membuka modal koreksi harga satu aset
@@ -71,7 +71,7 @@ import { CONTEXT_LABEL } from '@/lib/data/money-context'
        lalu stempel "Terakhir diperbarui" ikut berubah.
 
    5E. Tombol "+ Tambah Investasi" duduk di HEADER "Detail per Aset" (kanan
-       atas), bukan di dasar daftar (audit fintech #5) — portofolio panjang tidak
+       atas), bukan di dasar daftar (audit fintech #5) - portofolio panjang tidak
        bisa lagi mengubur primary action ini.
 
    Tata letak desktop: dua kolom (ringkasan + donut di kiri, daftar aset di
@@ -92,7 +92,7 @@ export function WealthInvestasi({
   investments: Investment[]
   /**
    * Ledger transaksi beli/jual (satu daftar datar, seperti tabel
-   * `investment_transactions`) — riwayat per aset diturunkan dari sini, jadi
+   * `investment_transactions`) - riwayat per aset diturunkan dari sini, jadi
    * aset yang belum punya baris ledger otomatis tampil sebagai empty state.
    */
   transactions: AssetTransaction[]
@@ -107,7 +107,7 @@ export function WealthInvestasi({
   const [detailOpen, setDetailOpen] = useState(true)
 
   /* Daftar aset dipakai dua jalur render: di dalam accordion (saat jumlah aset
-     > 1) atau langsung (saat hanya ada satu aset — donut & header lipat tidak
+     > 1) atau langsung (saat hanya ada satu aset - donut & header lipat tidak
      punya arti di situ). */
   const list = (
     <ul className="space-y-3.5">
@@ -131,7 +131,7 @@ export function WealthInvestasi({
 
   return (
     <div className="flex flex-col gap-5">
-      {/* donut alokasi — otomatis hilang kalau asetnya tinggal satu */}
+      {/* donut alokasi - otomatis hilang kalau asetnya tinggal satu */}
       <WealthAssetDonut investments={investments} masked={masked} />
 
       {investments.length > 1 ? (
@@ -170,7 +170,7 @@ export function WealthInvestasi({
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                {/* 5D — banner harga basi hanya menempel di KARTU aset yang
+                {/* 5D - banner harga basi hanya menempel di KARTU aset yang
                     bersangkutan; tidak ada banner agregat kedua di kaki daftar. */}
                 {list}
               </motion.div>
@@ -223,7 +223,7 @@ function AssetCard({
     >
       {/* Satu baris = kartu (tap → riwayat) + aksi ikon di tepi kanannya.
           Tombol aksi tidak boleh bersarang di dalam <button> kartu, jadi ia
-          duduk di luar kartu — persis pola yang sudah dipakai tab Properti. */}
+          duduk di luar kartu - persis pola yang sudah dipakai tab Properti. */}
       <div className="flex items-stretch gap-1.5">
         <motion.button
           type="button"
@@ -232,7 +232,7 @@ function AssetCard({
           aria-label={`${asset.name}, ${formatAssetQuantity(asset)}, nilai ${maskMoney(asset.currentValue, masked)}`}
           className="group relative min-w-0 flex-1 cursor-pointer overflow-hidden rounded-[1.35rem] bg-cream px-3.5 py-3.5 text-left shadow-[0_10px_28px_-24px_rgba(0,0,0,0.6)] ring-1 ring-soil/10 transition-[box-shadow,background-color,ring-color] duration-200 outline-none hover:bg-cream hover:shadow-[0_18px_34px_-24px_rgba(0,0,0,0.75)] hover:ring-forest/20 focus-visible:ring-2 focus-visible:ring-forest/30"
         >
-          {/* 5D — harga basi: banner amber tepat di atas isi kartu aset ini */}
+          {/* 5D - harga basi: banner amber tepat di atas isi kartu aset ini */}
           {stale && (
             <span className="mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-hud-amber/12 px-3 py-2 ring-1 ring-inset ring-hud-amber/25">
               <span className="flex min-w-0 flex-1 items-start gap-1.5 text-[12px] leading-snug text-hud-terracotta">
@@ -264,7 +264,7 @@ function AssetCard({
   
   
           {/* baris identitas: ikon + nama + chip + chevron. Nama mendapat
-              seluruh sisa lebar — dengan kolom nilai di baris yang sama, nama
+              seluruh sisa lebar - dengan kolom nilai di baris yang sama, nama
               aset terpotong sampai 0 px saat panel kanan-kiri (desktop). */}
           <span className="flex items-center gap-3">
             <span
@@ -285,7 +285,7 @@ function AssetCard({
                 <span className="shrink-0 rounded-full bg-ink/[0.05] px-1.5 py-0.5 text-[10.5px] font-medium uppercase tracking-wide text-forest-muted">
                   {asset.symbol}
                 </span>
-                {/* badge konteks uang aset ini (paket 47) — aset yang muncul di
+                {/* badge konteks uang aset ini (paket 47) - aset yang muncul di
                     beberapa halaman harus menyebut milik siapa */}
                 <span className="shrink-0 rounded-full bg-sage/70 px-1.5 py-0.5 text-[10.5px] font-medium uppercase tracking-wide text-forest ring-1 ring-inset ring-forest/10">
                   {CONTEXT_LABEL[asset.scope]}
@@ -296,7 +296,7 @@ function AssetCard({
               </span>
             </span>
 
-            {/* #6 — AFFORDANCE: chevron ">" adalah tanda universal "bisa dibuka",
+            {/* #6 - AFFORDANCE: chevron ">" adalah tanda universal "bisa dibuka",
                 plus hover state (kartu menyala + chevron bergeser & menggelap).
                 Ini menggantikan teks instruksi kecil "tap kartu untuk riwayat…". */}
             <ChevronRight
@@ -309,21 +309,21 @@ function AssetCard({
             />
           </span>
 
-          {/* baris nominal — pola dua tingkat yang SAMA dengan kartu Properti:
+          {/* baris nominal - pola dua tingkat yang SAMA dengan kartu Properti:
               kiri = modal + umur harga (+ pintu Update Harga), kanan = hasil. */}
           <span className="mt-3 flex items-end justify-between gap-3">
             <span className="min-w-0">
               <span className="block truncate text-[11.5px] text-forest-muted tabular-nums">
                 Avg {maskMoney(asset.avgBuyPrice, masked)}
               </span>
-              {/* "Terakhir diperbarui" per aset — satu-satunya tempat stempel harga
+              {/* "Terakhir diperbarui" per aset - satu-satunya tempat stempel harga
                   yang sah, karena jadwal update tiap aset berbeda (audit #4) */}
               <span className="mt-0.5 block text-[11px] leading-snug text-forest-muted tabular-nums">
                 {priceUpdatedLabel(formatPriceStamp(asset.lastUpdate))}
               </span>
               {/* pintu UPDATE HARGA yang SELALU ada (bukan hanya saat harga basi):
                   harga pasar diisi manual, jadi user harus bisa mengoreksinya kapan
-                  saja — termasuk saham yang harganya belum lewat 24 jam. Saat kartu
+                  saja - termasuk saham yang harganya belum lewat 24 jam. Saat kartu
                   sudah menandai basi, banner amber di atas yang mengambil alih
                   tombol ini supaya tidak ada dua tombol bernama sama. */}
               {!stale && (
@@ -367,7 +367,7 @@ function AssetCard({
           </span>
         </motion.button>
 
-        {/* AKSI INLINE — pensil + tempat sampah, ukuran & warna yang SAMA dengan
+        {/* AKSI INLINE - pensil + tempat sampah, ukuran & warna yang SAMA dengan
             tab Properti (size-8, lingkaran soil tipis). Aksi sekunder tidak
             boleh selebar kartu; baris tombol besar yang lama sudah dihapus. */}
         <div className="flex shrink-0 flex-col items-center justify-center gap-1">
@@ -411,7 +411,7 @@ function AssetCard({
               {/* Riwayat datang dari ledger `investment_transactions`
                   (asset_id, type buy/sell, quantity, price_per_unit,
                   transaction_date, fees, rdn_account). Aset yang belum punya
-                  baris di ledger TIDAK dibiarkan menampilkan daftar kosong —
+                  baris di ledger TIDAK dibiarkan menampilkan daftar kosong -
                   user diberi tahu apa adanya + jalan keluarnya. */}
               {history.length === 0 ? (
                 <div data-catetind-empty className="mt-2.5 rounded-2xl bg-cream px-3.5 py-3 ring-1 ring-inset ring-soil/8">

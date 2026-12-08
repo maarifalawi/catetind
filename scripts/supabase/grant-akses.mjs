@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* ── GRANT AKSES PAKET KE SATU EMAIL (jalankan MANUAL, bukan CI) ─────────────
-   Memberi satu akun akses paket premium TANPA lewat pembayaran Midtrans —
+   Memberi satu akun akses paket premium TANPA lewat pembayaran Midtrans -
    dipakai untuk akun internal/pemilik atau pemberian akses manual.
 
    Kenapa ini perlu skrip khusus: `user_subscriptions` (satu-satunya sumber
    "user ini premium atau bukan", lihat `lib/subscription/plan.ts`) TIDAK punya
-   policy INSERT/UPDATE untuk klien — RLS-nya read-only milik sendiri, dan yang
+   policy INSERT/UPDATE untuk klien - RLS-nya read-only milik sendiri, dan yang
    menulis hanya `service_role` (lewat RPC pemenuhan webhook). Jadi grant manual
    memang wajib memakai kunci peran server.
 
@@ -24,7 +24,7 @@
 
 import { readFile } from 'node:fs/promises'
 
-/** paket yang sah — HARUS sama dengan `PlanId` di `lib/data/pricing.ts`. */
+/** paket yang sah - HARUS sama dengan `PlanId` di `lib/data/pricing.ts`. */
 const TIERS = ['catet-aja', 'waras', 'sultan']
 
 const email = (process.argv[2] ?? '').trim().toLowerCase()
@@ -83,7 +83,7 @@ if (!userId) {
   process.exit(1)
 }
 
-/* upsert per `user_id` (kolomnya UNIQUE) — merge-duplicates = "update kolom yang
+/* upsert per `user_id` (kolomnya UNIQUE) - merge-duplicates = "update kolom yang
    dikirim kalau barisnya sudah ada". `started_at` TIDAK dikirim → tidak menimpa. */
 const nowIso = new Date().toISOString()
 const upsert = await fetch(`${url}/rest/v1/user_subscriptions?on_conflict=user_id`, {

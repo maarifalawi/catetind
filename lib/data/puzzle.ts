@@ -1,11 +1,11 @@
-/* ── GEOMETRI PAPAN PUZZLE — LAPIS DATA MURNI ────────────────────────────────
+/* ── GEOMETRI PAPAN PUZZLE - LAPIS DATA MURNI ────────────────────────────────
    Papan puzzle CatetInd = grid 4×3 = 12 kepingan jigsaw. Seluruh bentuknya
    dihitung di sini (tanpa React, tanpa DOM) supaya:
 
      1. BISA DIUJI. `lib/data/puzzle.test.ts` memastikan selalu ada 12 path
         yang berbeda. Dulu satu-satunya penjaga "papan benar-benar digambar"
         adalah komentar, dan komponennya sempat mengembalikan `null` tanpa ada
-        yang gagal — keluhan pemilik produk ("puzzle ngga berfungsi") baru
+        yang gagal - keluhan pemilik produk ("puzzle ngga berfungsi") baru
         ketahuan dari layar.
      2. DETERMINISTIK. Arah tonjolan/lekuk tiap sisi internal diambil dari tabel
         konstanta (`V_SIGN`/`H_SIGN`), BUKAN `Math.random()`. Server dan browser
@@ -16,10 +16,10 @@
         pemanggil tidak punya persen (mis. rekap mingguan/bulanan).
 
    Komponennya (`components/catetind/plant-illustration.tsx`) hanya mengubah
-   data ini menjadi SVG — tidak ada perhitungan kedua di sana.
+   data ini menjadi SVG - tidak ada perhitungan kedua di sana.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** tahap kepingan puzzle — kanon Domain 3B */
+/** tahap kepingan puzzle - kanon Domain 3B */
 export type PuzzleStage = 1 | 2 | 3 | 4
 
 export const PUZZLE_COLS = 4
@@ -99,7 +99,7 @@ function edgePath(
   ].join(' ')
 }
 
-/** path tertutup satu kepingan (baris, kolom) — searah jarum jam dari kiri-atas */
+/** path tertutup satu kepingan (baris, kolom) - searah jarum jam dari kiri-atas */
 function piecePath(row: number, col: number): string {
   const x0 = col * CELL
   const y0 = row * CELL
@@ -135,7 +135,7 @@ export interface PuzzlePiece {
 /**
  * Dua belas kepingan dalam urutan baca (kiri→kanan, atas→bawah). Urutan ini
  * yang dipakai tampilan: kepingan ke-0..N-1 dianggap "terpasang", jadi progres
- * kecil mengisi pojok kiri atas lebih dulu — pola yang sama dengan cara orang
+ * kecil mengisi pojok kiri atas lebih dulu - pola yang sama dengan cara orang
  * menyusun puzzle sungguhan.
  */
 export const PUZZLE_PIECES: readonly PuzzlePiece[] = Object.freeze(

@@ -32,11 +32,11 @@ import {
 /* ── SATU STORE TAGIHAN (paket 51 · temuan E laporan 46) ─────────────────────
    Dua masalah dengan satu akar, persis yang dilaporkan audit 28 Sep 2026:
 
-     1. DAFTAR TAGIHAN HIDUP DI HALAMAN — `bills-screen.tsx:71` memegang
+     1. DAFTAR TAGIHAN HIDUP DI HALAMAN - `bills-screen.tsx:71` memegang
         `useState(INITIAL_BILLS)`, jadi tagihan yang ditambah/diubah/dihapus
         hilang setelah refresh dan tidak pernah muncul di file ekspor
         (`lib/data/help.ts` membaca konstanta `INITIAL_BILLS`).
-     2. "LUNAS" TIDAK MENGGERAKKAN UANG — `handleMarkPaid()` cuma
+     2. "LUNAS" TIDAK MENGGERAKKAN UANG - `handleMarkPaid()` cuma
         `setBills(prev.map(... isPaidThisMonth: true))` + toast "LUNAS". Tidak
         ada satu baris pun di ledger kas, jadi saldo dompet tetap utuh padahal
         layarnya berkata sudah dibayar. Itu temuan yang SAMA dengan audit #1
@@ -47,23 +47,23 @@ import {
    dengan `lib/money/funds-store.ts` paket 46 & `lib/money/wealth-store.ts`
    paket 50):
 
-     · `bills`      — daftar tagihan, TERMASUK baris yang sedang di-tombstone
+     · `bills`      - daftar tagihan, TERMASUK baris yang sedang di-tombstone
                       (lihat `removedIds`): bentuknya sengaja menyimpan barisnya
                       supaya Undo mengembalikan tagihan BESERTA statusnya;
-     · `removedIds` — TOMBSTONE id tagihan yang dihapus user. Hapus yang cuma
+     · `removedIds` - TOMBSTONE id tagihan yang dihapus user. Hapus yang cuma
                       `filter` membuat Undo mustahil (status "lunas bulan ini"
                       ikut terbuang) dan membuat "hapus" tak bisa dibedakan dari
                       "belum pernah ada";
-     · `hydrated`   — false sampai IndexedDB selesai dibaca, supaya HTML server &
+     · `hydrated`   - false sampai IndexedDB selesai dibaca, supaya HTML server &
                       render pertama client identik (tanpa hydration mismatch).
 
    SALDO DOMPET SENGAJA **TIDAK** ADA DI SINI: kas tetap milik
    `lib/money/store.ts`, dan pembayaran tagihan ditulis lewat `postExpense()`
    (satu-satunya jalur pengeluaran kas). Karena itu `markBillPaid()` di bawah
-   MEMBUNGKUS fungsi itu, bukan menyalinnya — dua akibat (kas keluar + status
+   MEMBUNGKUS fungsi itu, bukan menyalinnya - dua akibat (kas keluar + status
    lunas) lahir dari satu tindakan, dan tidak mungkin ada stempel LUNAS tanpa
    baris kasnya. Kalau store menolak (dompet tidak dikenal / saldo kurang),
-   hasilnya `null` dan TIDAK ada satu pun bagian yang ditulis — bukan ditulis
+   hasilnya `null` dan TIDAK ada satu pun bagian yang ditulis - bukan ditulis
    sebagian lalu diklaim berhasil.
 
    BATAS JUJUR:
@@ -74,13 +74,13 @@ import {
        ledger (barisnya tidak pernah ada di ledger mock); `paidRowId` hanya diisi
        pembayaran yang benar-benar dilakukan user lewat `markBillPaid()`. Karena
        itu `unmarkBillPaid()` pada tagihan seed hanya mencabut stempelnya, dan
-       hasilnya menyebut `row: null` — bukan pura-pura menghapus baris yang tidak
+       hasilnya menyebut `row: null` - bukan pura-pura menghapus baris yang tidak
        ada;
      · 🚧 Di produksi tiap penulisan jadi `insert`/`update`/`delete` ke tabel
-       `bills` (tabelnya sudah ada + RLS) dan halaman membacanya dari server —
+       `bills` (tabelnya sudah ada + RLS) dan halaman membacanya dari server -
        karena itu bentuk state di sini sengaja JSON polos yang siap dikirim HTTP. */
 
-/** bentuk yang ditulis ke IndexedDB — JSON polos, siap HTTP */
+/** bentuk yang ditulis ke IndexedDB - JSON polos, siap HTTP */
 export interface PersistedBills {
   /** versi bentuk data; bentuk lama/asing diperlakukan sebagai "belum ada" */
   version?: number
@@ -102,7 +102,7 @@ export interface BillsSnapshot extends BillsState {
   hydrated: boolean
 }
 
-/** versi bentuk state di perangkat — naikkan kalau bentuknya berubah */
+/** versi bentuk state di perangkat - naikkan kalau bentuknya berubah */
 const BILLS_STATE_VERSION = 1
 
 /* ── STATE AWAL SELALU KOSONG (paket 65 · Tugas A) ────────────────────────────
@@ -111,21 +111,21 @@ const BILLS_STATE_VERSION = 1
    sungguhan. `SEED_BILLS` di bawah tinggal jadi BAHAN test & bahan bootstrap. */
 const SEED_BILLS: Bill[] = INITIAL_BILLS
 
-/** snapshot untuk render server & hidrasi — SELALU KOSONG sampai user mengisi */
+/** snapshot untuk render server & hidrasi - SELALU KOSONG sampai user mengisi */
 const SERVER_SNAPSHOT: BillsSnapshot = Object.freeze({
   bills: [] as Bill[],
   removedIds: [] as string[],
   hydrated: false,
 })
 
-/** snapshot seed — BAHAN test (`resetBillsStore()`), bukan state awal runtime */
+/** snapshot seed - BAHAN test (`resetBillsStore()`), bukan state awal runtime */
 const SEED_SNAPSHOT: BillsSnapshot = Object.freeze({
   bills: SEED_BILLS,
   removedIds: [] as string[],
   hydrated: false,
 })
 
-/** snapshot kosong — keadaan setelah user MENGHAPUS AKUN-nya (pola store lain) */
+/** snapshot kosong - keadaan setelah user MENGHAPUS AKUN-nya (pola store lain) */
 const EMPTY_SNAPSHOT: BillsSnapshot = Object.freeze({
   bills: [],
   removedIds: [],
@@ -135,7 +135,7 @@ const EMPTY_SNAPSHOT: BillsSnapshot = Object.freeze({
 let live: BillsSnapshot = SERVER_SNAPSHOT
 let accountPurged = false
 let hydrateStarted = false
-/** akun pemilik cache perangkat ini — cache tagihan DIPISAH per akun */
+/** akun pemilik cache perangkat ini - cache tagihan DIPISAH per akun */
 let deviceOwnerUserId: string | null | undefined = undefined
 const listeners = new Set<() => void>()
 
@@ -143,7 +143,7 @@ const listeners = new Set<() => void>()
    Cache tagihan disimpan per AKUN (`bills:<userId>`). Kalau sesi klien Supabase
    tidak terbaca sesaat setelah refresh (cookie sesi sah di middleware, tetapi
    klien browser belum/tidak bisa membacanya), `browserUserId()` menjawab
-   `null`, sehingga hidrasi membaca key anonim yang kosong — tagihan yang baru
+   `null`, sehingga hidrasi membaca key anonim yang kosong - tagihan yang baru
    dibuat seolah hilang padahal barisnya masih ada di key akun.
 
    Kunci kecil ini hanya menyimpan "id akun terakhir yang memakai perangkat
@@ -167,7 +167,7 @@ async function resolveOwner(): Promise<string | null> {
 }
 
 /**
- * Notifikasi jatuh tempo dihitung dari daftar yang BARU SAJA dimuat — bukan
+ * Notifikasi jatuh tempo dihitung dari daftar yang BARU SAJA dimuat - bukan
  * hanya saat halaman Tagihan dibuka. Dengan begitu lonceng tetap memberi tahu
  * H-3 / H-1 / hari H walau user mendarat di Dashboard.
  */
@@ -187,7 +187,7 @@ export function getServerBillsSnapshot(): BillsSnapshot {
 /**
  * Berlangganan perubahan state tagihan. Hidrasi IndexedDB ditunda sampai ada
  * pelanggan PERTAMA (yaitu setelah hidrasi React) supaya HTML server tidak
- * pernah berbeda dari render pertama client — pola yang sama dengan
+ * pernah berbeda dari render pertama client - pola yang sama dengan
  * `subscribeMoneyStore`/`subscribeFundsStore`/`subscribeWealthStore`.
  */
 export function subscribeBillsStore(listener: () => void): () => void {
@@ -222,8 +222,8 @@ function commit(next: BillsSnapshot): void {
 
 /* ── ID SEBELUM HIDRASI (anti tabrakan) ──────────────────────────────────────
    Penulisan bisa terjadi SEBELUM IndexedDB selesai dibaca (store ini hidup di
-   memory sejak render pertama). Kalau id-nya dihitung dari daftar seed — yang
-   saat itu isinya masih `INITIAL_BILLS` (id '1'–'6') — tagihan baru bisa dapat
+   memory sejak render pertama). Kalau id-nya dihitung dari daftar seed - yang
+   saat itu isinya masih `INITIAL_BILLS` (id '1'–'6') - tagihan baru bisa dapat
    id yang SUDAH dipakai tagihan tersimpan user, dan saat hidrasi
    `mergeBillsState` harus memilih salah satu: data user hilang.
 
@@ -247,7 +247,7 @@ function nextBillId(): string {
 /**
  * Gabungkan state tersimpan dengan yang sudah ada di memory. Fungsi murni
  * (`current` bisa dioper dari test) supaya jalur hidrasi bisa diuji tanpa
- * browser/IndexedDB — persis pola `mergeMoneySnapshot`/`mergeFundsState`.
+ * browser/IndexedDB - persis pola `mergeMoneySnapshot`/`mergeFundsState`.
  *
  * Aturan: daftar tersimpan jadi DASAR (itu yang benar-benar dimiliki user),
  * tagihan yang dibuat SEBELUM hidrasi selesai tetap ikut (dedupe per id), dan
@@ -263,7 +263,7 @@ export function mergeBillsState(
   const storedBills = known ? (persisted?.bills ?? []).filter((bill) => bill?.id) : []
   /* daftar dasar = HANYA yang tersimpan (kunjungan pertama = KOSONG, paket 65) */
   const base = storedBills
-  /* Yang ikut dari MEMORY hanyalah tagihan yang lahir di sesi ini — atau, untuk
+  /* Yang ikut dari MEMORY hanyalah tagihan yang lahir di sesi ini - atau, untuk
      KUNJUNGAN PERTAMA, tagihan seed yang sedang hidup di state test. Tanpa
      penyaring "bukan seed" (saat bukan kunjungan pertama), tagihan contoh akan
      muncul kembali di akun yang sudah dihapus, dan daftar tersimpan user bisa
@@ -291,7 +291,7 @@ export function mergeBillsState(
        `remoteId`), id domain lokal & kolom yang TIDAK ada di server (emoji,
        scope, status bayar) dipertahankan;
      · baris perangkat yang BELUM terkirim (tanpa `remoteId`, atau `remoteId`-nya
-       belum ada di server) tetap ikut — itu antrean offline;
+       belum ada di server) tetap ikut - itu antrean offline;
      · baris seed contoh tidak pernah dihidupkan kembali. */
 export function mergeWithRemoteBills(
   remote: readonly Bill[],
@@ -402,7 +402,7 @@ async function hydrateBillsStore(): Promise<void> {
  * Tarik ulang tagihan dari server lalu rekonsiliasi (dipakai realtime,
  * `visibilitychange`, dan `online`).
  *
- * Aturan: SERVER otoritatif untuk baris yang punya `remoteId` — baris yang
+ * Aturan: SERVER otoritatif untuk baris yang punya `remoteId` - baris yang
  * dihapus di perangkat lain karena itu benar-benar hilang di sini juga. Baris
  * lokal yang BELUM pernah terkirim (tanpa `remoteId`) dipertahankan sebagai
  * antrean, lalu dinaikkan ke server.
@@ -416,7 +416,7 @@ export async function refreshBillsFromServer(): Promise<boolean> {
      menyusun daftar sendiri dan mencampur kunci `remote:<remoteId>` dengan
      `local:<id lokal>`, sehingga baris yang sudah terkirim muncul DUA kali
      (satu dari server, satu dari antrean lokal). `mergeWithRemoteBills` juga
-     menahan baris lokal yang belum terkirim — tidak ada yang hilang saat
+     menahan baris lokal yang belum terkirim - tidak ada yang hilang saat
      koneksi pulih. */
   live = mergeWithRemoteBills(remote, live)
   persist(live)
@@ -442,7 +442,7 @@ export function startBillsRealtime(): void {
   window.addEventListener('online', wake)
 }
 
-/* ── API TULIS — satu-satunya jalur menulis tagihan ──────────────────────────
+/* ── API TULIS - satu-satunya jalur menulis tagihan ──────────────────────────
    Komponen tidak boleh menyentuh `bills`/`removedIds` langsung: halaman Tagihan,
    alat ekspor, dan Hapus Akun membaca state yang sama, jadi perubahan harus
    lewat pintu yang juga menyimpan ke perangkat. */
@@ -450,7 +450,7 @@ export function startBillsRealtime(): void {
 /** bentuk tagihan baru: `id` milik store (halaman menempelkan `scope` aktif) */
 export type NewBillInput = Omit<Bill, 'id'>
 
-/** tambah tagihan baru — selalu mulai dari "belum dibayar bulan ini" */
+/** tambah tagihan baru - selalu mulai dari "belum dibayar bulan ini" */
 export function addBill(input: NewBillInput): Bill {
   /* `paidRowId` sengaja TIDAK diterima dari luar: jejak uang hanya boleh lahir
      dari `markBillPaid()`, supaya mustahil ada tagihan yang mengaku punya baris
@@ -472,7 +472,7 @@ export function addBill(input: NewBillInput): Bill {
 
 /**
  * Ubah satu tagihan. `null` = tagihan tidak ada / sedang dihapus, dan itu berarti
- * TIDAK ada yang berubah — halaman pemanggil tidak boleh berbunyi "tersimpan".
+ * TIDAK ada yang berubah - halaman pemanggil tidak boleh berbunyi "tersimpan".
  *
  * `id` tidak bisa ikut diubah (kunci barisnya), dan `patch` sengaja hanya
  * sebagian: yang tidak dikoreksi user tetap seperti semula.
@@ -480,7 +480,7 @@ export function addBill(input: NewBillInput): Bill {
  * `isPaidThisMonth` & `paidRowId` DIPERTAHANKAN apa pun isi patch-nya: dua field
  * itu milik `markBillPaid()`/`unmarkBillPaid()` (jejak uang). Kalau boleh ikut
  * ditambal dari form edit, satu field form bisa mencabut stempel LUNAS tanpa
- * membalikkan baris kasnya — persis "dua cerita" yang ditutup paket ini.
+ * membalikkan baris kasnya - persis "dua cerita" yang ditutup paket ini.
  */
 export function editBill(
   id: string,
@@ -513,7 +513,7 @@ export function editBill(
  * mengembalikan tagihan seperti semula.
  *
  * Hapus tagihan TIDAK menyentuh ledger: kalau uangnya memang sudah keluar,
- * catatan pembayarannya tetap ada di Riwayat — menghapus tagihan bukan alasan
+ * catatan pembayarannya tetap ada di Riwayat - menghapus tagihan bukan alasan
  * menghapus jejak uang yang benar-benar berpindah.
  */
 export function deleteBill(id: string): Bill | null {
@@ -538,16 +538,16 @@ export function restoreBill(id: string): Bill | null {
    Dua fungsi di bawah menutup lubang temuan E: stempel LUNAS dan baris kas tidak
    boleh lagi jadi dua cerita. Urutannya sengaja:
      (1) validasi dulu (tagihan ada, belum lunas, dompet dikenal, saldo cukup);
-     (2) baris kas ditulis lewat `postExpense()` — jalur yang SAMA dengan seluruh
+     (2) baris kas ditulis lewat `postExpense()` - jalur yang SAMA dengan seluruh
          pengeluaran lain di app (`appendRow` → `commit` → penjaga invariant);
      (3) baru tagihannya ditandai lunas + `paidRowId` disimpan.
    Kalau langkah (1) atau (2) gagal, hasilnya `null` dan TIDAK ada satu pun bagian
-   yang ditulis — bukan ditulis sebagian. */
+   yang ditulis - bukan ditulis sebagian. */
 
 export interface BillPaymentResult {
   /** tagihan setelah dibayar (`isPaidThisMonth: true`, `paidRowId` terisi) */
   bill: Bill
-  /** baris kas yang BENAR-BENAR ditulis — bukti bahwa saldo dompetnya bergerak */
+  /** baris kas yang BENAR-BENAR ditulis - bukti bahwa saldo dompetnya bergerak */
   row: MoneyRow
   amount: number
   walletId: string
@@ -559,7 +559,7 @@ export interface BillPaymentResult {
 /**
  * "Tandai Lunas" yang menggerakkan uang: menulis SATU baris pengeluaran
  * (kategori `Tagihan`, catatan = nama tagihan) lewat `postExpense()` **dan**
- * menandai `isPaidThisMonth` — dua-duanya dalam satu pemanggilan.
+ * menandai `isPaidThisMonth` - dua-duanya dalam satu pemanggilan.
  *
  * `null` = DITOLAK dan tidak ada satu pun bagian yang ditulis:
  *   · tagihannya tidak ada / sedang dihapus,
@@ -640,14 +640,14 @@ export interface BillUnpaidResult {
  * Salah tekan → cabut stempel LUNAS **dan kembalikan uangnya**. Dua langkah,
  * karena satu langkah tidak cukup:
  *
- *   1. `hideRow(paidRowId)` — baris pembayarannya hilang dari SEMUA pembaca
+ *   1. `hideRow(paidRowId)` - baris pembayarannya hilang dari SEMUA pembaca
  *      (Riwayat, Home, `/wallet`, `/wallet/[id]`) tetapi TETAP ada di server.
  *      Ini yang diminta paket 51: membalikkan barisnya, bukan cuma stempelnya.
  *      Sengaja BUKAN `removeRow()`: penghapusan server + koreksi +500.000 di
  *      bawah akan mengembalikan uangnya DUA kali (uji `qa:bills` menangkapnya di
  *      `wallet_balances`). Pasangan −500.000/+500.000 di server justru yang
  *      membuat pembatalan ini seimbang & bisa diaudit.
- *   2. Koreksi saldo (`postBalanceAdjustment`) — tombstone hanya menyembunyikan
+ *   2. Koreksi saldo (`postBalanceAdjustment`) - tombstone hanya menyembunyikan
  *      barisnya; saldo klien dihitung dari baris (termasuk yang di-tombstone),
  *      jadi pengembaliannya ditulis di sini. Baris koreksinya
  *      memakai nama sendiri ("Batal bayar <tagihan>"), bukan copy koreksi bawaan,
@@ -726,7 +726,7 @@ export function useBillsStore(): BillsSnapshot {
  *
  * Sumber paling jujur adalah tanggal baris kas `paidRowId` (ledger). Kalau
  * barisnya tidak ada (tagihan contoh lama), bulan saat migrasi dipakai sebagai
- * titik awal — supaya bulan berikutnya statusnya benar-benar kembali "belum
+ * titik awal - supaya bulan berikutnya statusnya benar-benar kembali "belum
  * dibayar" dan tidak terkunci selamanya.
  */
 function withPaidMonthMarker(bill: Bill, currentMonthKey: string): Bill {
@@ -762,7 +762,7 @@ export function liveBills(snapshot: BillsSnapshot): Bill[] {
     })
 }
 
-/** satu tagihan dari id — `null` = belum ada / sedang dihapus (mis. id URL asing) */
+/** satu tagihan dari id - `null` = belum ada / sedang dihapus (mis. id URL asing) */
 export function billById(snapshot: BillsSnapshot, id: string): Bill | null {
   if (snapshot.removedIds.includes(id)) return null
   return liveBills(snapshot).find((bill) => bill.id === id) ?? null
@@ -774,7 +774,7 @@ export function unpaidBills(snapshot: BillsSnapshot): Bill[] {
 }
 
 /**
- * Tagihan pada SATU konteks uang (paket 47) — memakai penyaring kanon
+ * Tagihan pada SATU konteks uang (paket 47) - memakai penyaring kanon
  * `scopedItems()` supaya tidak ada logika penyaring kedua. Ringkasan (tameng,
  * waterfall) sengaja TIDAK disaring: konteks menyaring daftar, bukan total.
  */
@@ -784,7 +784,7 @@ export function billsForContext(snapshot: BillsSnapshot, scope: BudgetScope): Bi
 
 /**
  * Kosongkan store ke kondisi seed (dipakai test supaya tiap kasus mulai bersih).
- * Tidak pernah dipanggil UI: di produksi "reset" tidak punya arti — yang ada
+ * Tidak pernah dipanggil UI: di produksi "reset" tidak punya arti - yang ada
  * cuma `purgeBillsStore()` saat user menghapus akunnya.
  */
 export function resetBillsStore(): void {

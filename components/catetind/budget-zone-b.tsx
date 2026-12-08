@@ -13,13 +13,13 @@ import {
   type SinkingFundItem,
 } from '@/lib/data/budget'
 
-/* ── ZONA B — Celengan Impian (sinking funds) ────────────────────────────────
+/* ── ZONA B - Celengan Impian (sinking funds) ────────────────────────────────
    Kartu papan puzzle yang makin terisi, nudge penyemangat kalau belum setor
    bulan ini, empty state, dan social proof. Semua elemen tambahan hanya muncul
-   saat relevan — begitu ada setoran, kartu nudge hilang sendiri.
+   saat relevan - begitu ada setoran, kartu nudge hilang sendiri.
 
    REDESAIN (paket 101 · permintaan pemilik produk: "antar celengannya dibuat
-   batas, jangan digabung") — daftar TIDAK lagi satu kartu panjang ber-hairline.
+   batas, jangan digabung") - daftar TIDAK lagi satu kartu panjang ber-hairline.
    Tiap celengan sekarang kartu sendiri (`space-y-3`), jadi batasnya terbaca
    sebelum user membaca isinya:
 
@@ -46,20 +46,20 @@ export function BudgetZoneB({
   onAddGoal: () => void
   onContribute: (fund: SinkingFundItem) => void
   onOpenFund: (fund: SinkingFundItem) => void
-  /** hapus celengan (paket 60.2) — halaman yang memasang konfirmasi + Undo */
+  /** hapus celengan (paket 60.2) - halaman yang memasang konfirmasi + Undo */
   onDeleteGoal: (fund: SinkingFundItem) => void
 }) {
   /* nudge hanya bila belum ada setoran bulan ini dan bulan sudah berjalan
      (bukan di hari-hari pertama, biar tidak nagih) */
   const showNudge =
     funds.length > 0 && currentDay > 5 && funds.every((fund) => !fund.contributedThisMonth)
-  /* ringkasan agregat — menjumlah daftar yang SAMA dengan kartu di bawah, jadi
+  /* ringkasan agregat - menjumlah daftar yang SAMA dengan kartu di bawah, jadi
      strip atas & bar tiap tanaman tak bisa berbeda angka */
   const totals = fundsTotals(funds)
 
   return (
     <div className="space-y-4">
-      {/* ── nudge lembut — "gapapa, mulai lagi kapan aja" ─────────────────── */}
+      {/* ── nudge lembut - "gapapa, mulai lagi kapan aja" ─────────────────── */}
       {showNudge && (
         <motion.section
           initial={{ opacity: 0, y: 10 }}
@@ -85,8 +85,8 @@ export function BudgetZoneB({
         </motion.section>
       )}
 
-      {/* ── RINGKASAN AGREGAT — kartu sendiri, terpisah dari daftar ────────
-          Total terkumpul dari total target semua celengan di konteks ini —
+      {/* ── RINGKASAN AGREGAT - kartu sendiri, terpisah dari daftar ────────
+          Total terkumpul dari total target semua celengan di konteks ini -
           jawaban cepat "seberapa jauh impianku" sebelum membaca tiap papan.
           Isian bar-nya MINT (keluarga "kepingan terpasang"): untuk celengan makin penuh =
           makin baik, jadi tidak ada nada peringatan. */}
@@ -95,7 +95,7 @@ export function BudgetZoneB({
           aria-label={BUDGET_ZONE_B_COPY.summaryLead}
           className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-mint/25 via-sage/40 to-cream p-4 ring-1 ring-soil/[0.06] shadow-[0_18px_44px_-40px_rgba(69,89,78,0.55)]"
         >
-          {/* halo mint — dekorasi, tidak membawa informasi */}
+          {/* halo mint - dekorasi, tidak membawa informasi */}
           <span
             aria-hidden
             className="pointer-events-none absolute -right-9 -top-12 size-28 rounded-full bg-mint/20 blur-2xl"
@@ -146,7 +146,7 @@ export function BudgetZoneB({
       {/* ── DAFTAR CELENGAN / EMPTY STATE ────────────────────────────────
           Tiap celengan = kartu sendiri (`space-y-3`). Sebelumnya semua celengan
           menumpang di satu kartu panjang ber-hairline, jadi batas antar impian
-          tidak terbaca — user harus memilah barisnya sendiri. */}
+          tidak terbaca - user harus memilah barisnya sendiri. */}
       {funds.length === 0 ? (
         <div data-catetind-empty className="flex flex-col items-center rounded-[1.4rem] border border-dashed border-forest/15 bg-sage/25 px-5 py-7 text-center">
           <p className="text-[13.5px] font-medium text-forest">{BUDGET_ZONE_B_COPY.emptyTitle}</p>
@@ -180,7 +180,7 @@ export function BudgetZoneB({
         </ul>
       )}
 
-      {/* ── BUAT CELENGAN BARU — kartu putus-putus, bukan baris di dalam
+      {/* ── BUAT CELENGAN BARU - kartu putus-putus, bukan baris di dalam
           kartu daftar. Saat daftar kosong, CTA empty state yang mengambil
           peran ini supaya tidak ada dua ajakan yang sama di satu layar. */}
       {funds.length > 0 && (

@@ -26,7 +26,7 @@ import {
        pesan jenis apa, TANPA menembakkan push (tidak ada notifikasi nyasar ke
        user saat pengujian).
 
-   Angkanya datang dari `POST/GET /api/admin/push-cron` — route yang sudah
+   Angkanya datang dari `POST/GET /api/admin/push-cron` - route yang sudah
    memverifikasi sesi + email admin. Komponen ini tidak menghitung apa pun
    sendiri, jadi layar dan riwayat `push_cron_runs` tidak bisa berbeda.
 

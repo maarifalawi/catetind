@@ -36,7 +36,7 @@ import { formatDayLabel } from '@/lib/data/history'
    supaya kolomnya benar-benar hari Senin–Minggu, seperti kalender Cashflow).
    Tanggal dihitung dari tanggal PERANGKAT (`todayIso`, paket 57). */
 
-/** Senin = 0 … Minggu = 6 — urutan yang sama dengan `CALENDAR_WEEKDAYS` */
+/** Senin = 0 … Minggu = 6 - urutan yang sama dengan `CALENDAR_WEEKDAYS` */
 function mondayIndex(iso: string): number {
   const [year, month, day] = iso.split('-').map(Number)
   return (new Date(year, (month ?? 1) - 1, day ?? 1).getDay() + 6) % 7
@@ -60,11 +60,11 @@ export function BillTimeline({
 }: {
   bills: Bill[]
   currentDay: number
-  /** hari terakhir bulan berjalan — dipakai status telat & clamp tanggal 29–31 */
+  /** hari terakhir bulan berjalan - dipakai status telat & clamp tanggal 29–31 */
   daysInMonth?: number
   /** tanggal "hari ini" milik user (`useTodayISO()` di halaman) */
   todayIso?: string
-  /** ikut tombol mata global — nominal di bubble tidak boleh bocor */
+  /** ikut tombol mata global - nominal di bubble tidak boleh bocor */
   masked?: boolean
   /** membawa user ke kartu tagihan yang diketuk di bubble */
   onPick: (bill: Bill) => void
@@ -194,7 +194,7 @@ export function BillTimeline({
                       )}
                     >
                       {day.day}
-                      {/* akhir pekan — overlay tipis, bukan warna kedua */}
+                      {/* akhir pekan - overlay tipis, bukan warna kedua */}
                       {weekend && (
                         <span
                           aria-hidden

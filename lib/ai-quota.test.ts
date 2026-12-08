@@ -16,19 +16,19 @@ import { TERMS_DOC } from './legal/terms'
 
 /* ── KUOTA DASAR TIDAK DI-REFILL (revisi produk) ───────────────────────────────
    Dulu UI menjanjikan "di-reset tanggal 1 tiap bulan" dan pembacaan server hanya
-   mengambil baris BULAN BERJALAN — artinya sisa 50% bulan ini kembali 100% bulan
+   mengambil baris BULAN BERJALAN - artinya sisa 50% bulan ini kembali 100% bulan
    depan. Pemilik produk memutuskan: kuota dasar hanya berlaku SEKALI di bulan
    pertama paket; setelah habis, user membeli token AI tambahan.
 
    Test ini mengunci dua hal yang bisa dijaga di lapis murni:
      1. kunci bulan untuk baris `ai_usage` tetap ditulis (jejak audit), dan
      2. aturan "sekali pakai, tanpa refill, token tambahan tidak hangus" tetap
-        TERTULIS — sekarang di dokumen legal, bukan lagi di copy UI.
+        TERTULIS - sekarang di dokumen legal, bukan lagi di copy UI.
 
    Sejak revisi pemilik repo, kalimat aturan itu DICABUT dari layar (modal Top Up
    dan kartu Bahan Bakar AI) supaya tidak terbaca seperti dokumen jual. Karena
    itu penjaganya dipindah ke sini: yang diperiksa adalah `/terms` §7 dan
-   `/privacy` §6b — dua halaman yang memang memuat janji tersebut. Kalau ada yang
+   `/privacy` §6b - dua halaman yang memang memuat janji tersebut. Kalau ada yang
    menghapusnya dari sana, test ini gagal, jadi aturan bisnisnya tidak bisa
    hilang diam-diam hanya karena UI-nya dirapikan. */
 
@@ -51,15 +51,44 @@ describe('paket top up AI · tiga pilihan kanon (revisi 17 Nov 2026)', () => {
         description: pkg.description,
       })),
     ).toEqual([
-      { id: 'receh', name: 'Santai', price: 19_000, description: '~150x pakai · Cukup 1 bulan' },
-      { id: 'sedang', name: 'Reguler', price: 34_000, description: '~350x pakai · Aman 3 bulan' },
+      {
+        id: 'receh',
+        name: 'Santai',
+        price: 19_000,
+        description: '~150x pakai · Estimasi ~1 bulan · Gak hangus',
+      },
+      {
+        id: 'sedang',
+        name: 'Reguler',
+        price: 34_000,
+        description: '~350x pakai · Estimasi ~3 bulan · Gak hangus',
+      },
       {
         id: 'gede',
         name: 'Full Tank',
         price: 39_000,
-        description: '~800x pakai · Puas 6 bulan (cuma Rp 6rb/bln)',
+        description: '~800x pakai · Estimasi ~6 bulan (~Rp 6,5rb/bln) · Gak hangus',
       },
     ])
+  })
+
+  it('durasi = ESTIMASI pemakaian & kuota TIDAK hangus (bukan masa berlaku)', () => {
+    for (const pkg of AI_ADDON_PACKAGES) {
+      expect(pkg.description).toContain('Estimasi')
+      expect(pkg.description).toContain('Gak hangus')
+      expect(pkg.description).not.toMatch(/cukup 1 bulan|aman 3 bulan|puas 6 bulan/i)
+    }
+  })
+
+  it('label per bulan Full Tank akurat: Rp 39.000 / 6 bulan = Rp 6.500', () => {
+    const fullTank = AI_ADDON_PACKAGES.find((pkg) => pkg.id === 'gede')
+    expect(fullTank).toBeDefined()
+    if (!fullTank) return
+    const perMonth = fullTank.price / 6
+    expect(perMonth).toBe(6_500)
+    expect(fullTank.description).toContain('~Rp 6,5rb/bln')
+    /* label lama yang membulatkan ke bawah tidak boleh kembali */
+    expect(fullTank.description).not.toContain('cuma Rp 6rb/bln')
   })
 
   it('badge hanya di Full Tank + Full Tank jadi pilihan default', () => {
@@ -108,7 +137,7 @@ describe('kuota dasar AI · tanpa refill otomatis', () => {
    Tiga paket, tiga perilaku: tanpa AI (tanpa tangki), berkuota (tangki dasar),
    tanpa batas (tidak dibatasi). `null` = belum pernah beli → tidak ada AI. */
 
-describe('planQuota() — kuota mengikuti PAKET', () => {
+describe('planQuota() - kuota mengikuti PAKET', () => {
   it('Paket Catet Aja: tanpa AI sama sekali', () => {
     expect(planQuota('catet-aja')).toEqual({ aiEnabled: false, unlimited: false, monthlyTokens: 0 })
   })

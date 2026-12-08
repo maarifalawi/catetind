@@ -3,7 +3,7 @@ import { LandingNavbarLp } from '@/components/landing/lp/navbar'
 import { PaymentDoneScreen } from '@/components/catetind/payment-done-screen'
 
 /**
- * /checkout/selesai — halaman kembali dari Snap Midtrans (ALUR REDIRECT).
+ * /checkout/selesai - halaman kembali dari Snap Midtrans (ALUR REDIRECT).
  *
  * `order_id` hanya dipakai sebagai keterangan + jejak audit; status langganan
  * TIDAK diambil dari query string, melainkan dari database (`/api/subscription`).
@@ -12,7 +12,7 @@ import { PaymentDoneScreen } from '@/components/catetind/payment-done-screen'
  * Bingkai halaman: `LandingNavbarLp` + layar status yang mengisi sisa tinggi
  * layar. Footer landing SENGAJA TIDAK dipasang di sini (permintaan pemilik
  * produk): setelah pembayaran, satu-satunya hal yang perlu dibaca adalah status
- * dan tombol masuk — bukan menu pemasaran.
+ * dan tombol masuk - bukan menu pemasaran.
  */
 export const dynamic = 'force-dynamic'
 

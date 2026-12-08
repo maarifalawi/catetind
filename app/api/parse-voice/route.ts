@@ -7,17 +7,17 @@ import { normalizeExtraction, type RawExtraction } from '@/lib/ai/extract'
 import { allowAiCall } from '@/lib/ai/rate-limit'
 import { requireCapability } from '@/lib/subscription/capability'
 
-/* ── POST /api/parse-voice — teks → transaksi (Mode 3 + ketikan chat) ────────
+/* ── POST /api/parse-voice - teks → transaksi (Mode 3 + ketikan chat) ────────
    Body: `{ transcript: string, today?: 'YYYY-MM-DD', source?: 'voice'|'chat' }`.
    Teks datang dari DUA tempat yang sama-sama teks biasa:
-     · `'voice'` — hasil Web Speech API (STT tetap di perangkat, PRD A3, zero
+     · `'voice'` - hasil Web Speech API (STT tetap di perangkat, PRD A3, zero
        server cost untuk transkripsi); yang dipanggil ke provider hanya PARSING.
-     · `'chat'`  — kalimat transaksi yang user KETIK di AI Coach (paket 79).
+     · `'chat'`  - kalimat transaksi yang user KETIK di AI Coach (paket 79).
    Keduanya memakai prompt & normalisasi yang sama supaya hasilnya mustahil
    berbeda; yang membedakan cuma `source` di `ExtractedTransaction` (dipakai
    kartu konfirmasi untuk memilih kalimat yang benar: "didengar" vs "dibaca")
    dan kata "Ucapan"/"Tulisan" di prompt. Nama route dipertahankan supaya klien
-   yang sudah ada tidak putus — perannya memang sudah lebih luas dari namanya.
+   yang sudah ada tidak putus - perannya memang sudah lebih luas dari namanya.
 
    Keluaran `ExtractedTransaction` sama dengan `parseSpokenTransaction()` lama,
    jadi kartu konfirmasi di chat tidak berubah. Balasan:
@@ -37,7 +37,7 @@ function readSource(value: unknown): 'voice' | 'chat' {
 
 export async function POST(req: NextRequest) {
   /* KUNCI PER TIER (paket 84): input suara hanya di paket Waras ke atas.
-     Transkripsi sendiri tetap di perangkat (Web Speech API) — yang dikunci di
+     Transkripsi sendiri tetap di perangkat (Web Speech API) - yang dikunci di
      sini adalah PARSING kalimatnya, yang memang layanan berbayar. */
   const gate = await requireCapability(req, 'voice')
   if (!gate.ok) return gate.response
@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
     'Ubah kalimat berikut jadi SATU objek JSON transaksi.',
     'Contoh yang benar:',
     ...EXTRACTION_EXAMPLES.map((line) => `- ${line}`),
-    /* kata "Ucapan"/"Tulisan" mengikuti sumbernya — model yang diberi tahu dari
+    /* kata "Ucapan"/"Tulisan" mengikuti sumbernya - model yang diberi tahu dari
        mana teksnya datang menebak lebih sedikit (dan tidak mengarang "suara") */
     `${source === 'chat' ? 'Tulisan user' : 'Ucapan user'}: "${transcript}"`,
     'Balas HANYA JSON.',

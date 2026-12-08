@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 
-/* ── UMPAN PEMBELI — DIMUAT SETELAH HALAMAN TENANG ───────────────────────────
+/* ── UMPAN PEMBELI - DIMUAT SETELAH HALAMAN TENANG ───────────────────────────
    Toast "… baru saja beli Paket …" murni dekoratif: ia tidak menambah satu pun
    kata kunci untuk mesin pencari dan tidak dibutuhkan untuk membaca halaman.
    Karena itu komponennya TIDAK dirender saat muat pertama:
@@ -12,8 +12,8 @@ import { useEffect, useState } from 'react'
      · `ready`       → baru true setelah interaksi pertama pengunjung ATAU
        setelah 6 detik idle.
 
-   Efeknya: chunk komponen ini — beserta framer-motion yang dipakainya untuk
-   animasi masuk/keluar — TIDAK ada di bundel awal landing. Sebelumnya widget
+   Efeknya: chunk komponen ini - beserta framer-motion yang dipakainya untuk
+   animasi masuk/keluar - TIDAK ada di bundel awal landing. Sebelumnya widget
    ini ikut diunduh & dieksekusi sebelum pengunjung sempat menggulir, dan itu
    menaikkan Total Blocking Time di HP. */
 

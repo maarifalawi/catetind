@@ -158,7 +158,7 @@ export async function applyAdminAction(
     const client = adminSupabase()
     if (!client) return fail('Kunci peran server belum dikonfigurasi.')
     /* SEMUA bulan, bukan bulan berjalan: sejak kuota dasar tidak di-refill,
-       pemakaian dibaca KUMULATIF — mereset satu bulan saja tidak mengembalikan
+       pemakaian dibaca KUMULATIF - mereset satu bulan saja tidak mengembalikan
        tangki user dan tombol ini akan terasa "tidak bekerja". */
     const { data, error } = await client
       .from('ai_usage')
@@ -192,7 +192,7 @@ export async function applyAdminAction(
     if (current?.isLifetime && current.active && !expected.lifetime) {
       return {
         ok: true,
-        message: 'Akses selamanya sudah aktif — tidak ada yang perlu diubah.',
+        message: 'Akses selamanya sudah aktif - tidak ada yang perlu diubah.',
         changes: { skipped: 'lifetime-active' },
       }
     }
@@ -225,7 +225,7 @@ export interface AdminSyncResult {
  * Tidak ada jalur aktivasi kedua: yang menulis `user_subscriptions` tetap fungsi
  * pemenuhan milik database. Kalau baris pembelian sudah `settlement` tetapi
  * langganannya belum sesuai, tombol "Perbaiki hak akses" (repair-plan) yang
- * dipakai — karena RPC pemenuhan sengaja idempoten dan tidak menulis ulang.
+ * dipakai - karena RPC pemenuhan sengaja idempoten dan tidak menulis ulang.
  */
 export async function syncAdminOrder(orderId: string): Promise<AdminSyncResult> {
   const client = adminSupabase()
@@ -248,13 +248,13 @@ export async function syncAdminOrder(orderId: string): Promise<AdminSyncResult> 
   })
 
   const messages: Record<ReconcileOrderOutcome['reason'], string> = {
-    fulfilled: 'Pembayaran lunas — hak akses sudah diaktifkan.',
+    fulfilled: 'Pembayaran lunas - hak akses sudah diaktifkan.',
     'already-settled': 'Order ini sudah tercatat lunas sebelumnya.',
     pending: 'Midtrans belum melaporkan pembayaran. Status masih menunggu.',
     expired: 'Tagihan sudah kedaluwarsa.',
     failed: 'Pembayaran ditolak/gagal di provider.',
     'amount-mismatch':
-      'Nominal di Midtrans berbeda dari yang seharusnya ditagih — akses TIDAK diaktifkan.',
+      'Nominal di Midtrans berbeda dari yang seharusnya ditagih - akses TIDAK diaktifkan.',
     'not-configured': 'Midtrans belum dikonfigurasi di server ini.',
     'service-role-missing': 'Kunci peran server belum dikonfigurasi.',
     'provider-error': 'Status tidak bisa dibaca dari Midtrans sekarang.',

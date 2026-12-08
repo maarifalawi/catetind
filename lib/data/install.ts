@@ -1,20 +1,20 @@
 /* ── Panduan Install PWA (/install) · Inventaris #6 ─────────────────────────
    Satu sumber data + copy MURNI (tanpa React) untuk halaman install:
 
-   1. HERO + 3 alasan install — bahasa user, bukan bahasa fitur.
-   2. TUTORIALS — langkah per platform (iOS Safari, Android Chrome, Desktop).
+   1. HERO + 3 alasan install - bahasa user, bukan bahasa fitur.
+   2. TUTORIALS - langkah per platform (iOS Safari, Android Chrome, Desktop).
       Tiap langkah boleh menunjuk satu diagram di `install-step-visual.tsx`
       ("tunjukkan, jangan jelaskan"): panduan teknis adalah titik drop-off
       termahal, jadi kebingungan harus dituntaskan gambar, bukan paragraf.
-   3. INSTALL_LIMITS — batasan PWA yang kami jujurkan (PRD 4A: dukungan
+   3. INSTALL_LIMITS - batasan PWA yang kami jujurkan (PRD 4A: dukungan
       notifikasi tergantung browser/OS, dan offline hanya berarti app shell
-      tersimpan — data tetap butuh koneksi). Sisi jujur dari janji "bisa
+      tersimpan - data tetap butuh koneksi). Sisi jujur dari janji "bisa
       offline" di kartu benefit, supaya tidak ada klaim berlebihan (PRD 5.6).
-   4. INSTALL_HANDOFF — serah-terima desktop → HP tanpa QR & tanpa dependency
+   4. INSTALL_HANDOFF - serah-terima desktop → HP tanpa QR & tanpa dependency
       baru: Web Share API dengan fallback clipboard (pola referral-screen.tsx).
 
    Semua teks di bawah = copy kanon halaman install. Komponen hanya menyusun,
-   tidak menulis kalimat — supaya perubahan nada cukup di satu tempat.
+   tidak menulis kalimat - supaya perubahan nada cukup di satu tempat.
    ────────────────────────────────────────────────────────────────────────── */
 
 /* import tipe saja (tanpa runtime) supaya file data tetap bebas React */
@@ -28,7 +28,7 @@ export const INSTALL_HERO = {
   title: 'Install CatetInd di HP Kamu',
 } as const
 
-/** 3 alasan install — manfaat yang bisa dibuktikan user, bukan jargon teknis */
+/** 3 alasan install - manfaat yang bisa dibuktikan user, bukan jargon teknis */
 export const INSTALL_BENEFITS = [
   { emoji: '📴', title: 'Bisa Offline', desc: 'Catat walau tanpa sinyal.' },
   { emoji: '🚀', title: 'Buka Instan', desc: 'Langsung terbuka, tanpa nunggu.' },
@@ -37,7 +37,7 @@ export const INSTALL_BENEFITS = [
 
 /* ── STATE PEMBANTU ───────────────────────────────────────────────────────── */
 
-/** deteksi perangkat jalan setelah mount — jangan sempat menampilkan panduan yang salah */
+/** deteksi perangkat jalan setelah mount - jangan sempat menampilkan panduan yang salah */
 export const INSTALL_DETECTING_LABEL = 'Mendeteksi perangkat kamu…'
 
 /** label tombol buka/tutup daftar panduan perangkat lain */
@@ -53,13 +53,13 @@ export const INSTALL_TABLIST_LABEL = 'Pilih perangkat'
 export const INSTALL_IOS_PANEL_NOTE =
   'Panah panduan Share hanya muncul saat halaman ini dibuka di iPhone.'
 
-/** arahan khusus iPhone — jumlah langkah dihitung dari data, jangan di-hardcode */
+/** arahan khusus iPhone - jumlah langkah dihitung dari data, jangan di-hardcode */
 export function INSTALL_IOS_CTA(stepCount: number): string {
   return `Di iPhone: tap Share di Safari, ikuti ${stepCount} langkah 👇`
 }
 
 /* ── COPY TOMBOL INSTALL 1-KLIK (install-cta.tsx) ────────────────────────────
-   Kenapa tidak semua perangkat mendapat tombol install otomatis — dan kenapa
+   Kenapa tidak semua perangkat mendapat tombol install otomatis - dan kenapa
    kalimatnya dibedakan per perangkat, bukan satu kalimat generik:
 
      · Android (Chrome, Edge, Samsung Internet) & desktop Chrome/Edge
@@ -71,16 +71,16 @@ export function INSTALL_IOS_CTA(stepCount: number): string {
        jalan: Share → "Tambahkan ke Layar Utama". Kalimatnya menjelaskan batas
        platform, bukan menyalahkan browser user.
      · Android dari browser non-Chromium (Firefox/Opera) atau in-app browser
-       (Instagram/TikTok) — event juga tidak datang; arahkan ke Chrome atau ke
+       (Instagram/TikTok) - event juga tidak datang; arahkan ke Chrome atau ke
        langkah manual. */
 export const INSTALL_CTA_COPY = {
   /** setelah user menutup dialog install native tanpa memasang */
   dismissed:
     'Oke, install-nya di-nanti dulu. Kamu bisa install kapan saja lewat langkah manual di bawah 👇',
-  /** browser belum/tidak menawarkan dialog install — copy sesuai perangkat */
+  /** browser belum/tidak menawarkan dialog install - copy sesuai perangkat */
   unavailable: (device: DeviceType): string => {
     if (device === 'ios') {
-      return 'Di iPhone & iPad, install otomatis memang belum bisa — Apple belum membuka tombolnya untuk browser apa pun. Tenang, ada 3 langkah manual di bawah 👇'
+      return 'Di iPhone & iPad, install otomatis memang belum bisa - Apple belum membuka tombolnya untuk browser apa pun. Tenang, ada 3 langkah manual di bawah 👇'
     }
     if (device === 'android') {
       return 'Browser ini belum menawarkan tombol install otomatis. Buka catetind.com di Chrome untuk install 1 klik, atau ikuti langkah manual di bawah 👇'
@@ -89,7 +89,7 @@ export const INSTALL_CTA_COPY = {
   },
 } as const
 
-/** penutup halaman — jalan terakhir kalau panduan tetap tidak cukup */
+/** penutup halaman - jalan terakhir kalau panduan tetap tidak cukup */
 export const INSTALL_HELP_FOOTER = {
   prefix: 'Masih bingung? Buka ',
   linkLabel: 'Pusat Bantuan',
@@ -98,7 +98,7 @@ export const INSTALL_HELP_FOOTER = {
 
 /* ── PANDUAN PER PLATFORM ─────────────────────────────────────────────────── */
 
-/** kunci diagram pendamping langkah — dipetakan ke SVG di install-step-visual.tsx */
+/** kunci diagram pendamping langkah - dipetakan ke SVG di install-step-visual.tsx */
 export type InstallVisualKey =
   | 'ios-share-button'
   | 'ios-add-to-home'
@@ -121,7 +121,7 @@ export type Tutorial = {
   steps: TutorialStep[]
 }
 
-/** judul kartu panduan — satu resep untuk semua platform */
+/** judul kartu panduan - satu resep untuk semua platform */
 export function tutorialCardTitle(label: string): string {
   return `Cara install di ${label}`
 }
@@ -131,7 +131,7 @@ export function tutorialAriaLabel(label: string): string {
   return `Panduan install ${label}`
 }
 
-/** isi panduan manual per perangkat — copy kanon halaman /install */
+/** isi panduan manual per perangkat - copy kanon halaman /install */
 export const TUTORIALS: Record<DeviceType, Tutorial> = {
   ios: {
     label: 'iPhone / iPad',
@@ -184,7 +184,7 @@ export const TUTORIALS: Record<DeviceType, Tutorial> = {
 }
 
 /**
- * Caption diagram — teks nyata (bukan bagian SVG) supaya ikut ukuran font user,
+ * Caption diagram - teks nyata (bukan bagian SVG) supaya ikut ukuran font user,
  * bisa dibaca screen reader, dan tetap kontras di mode teks apa pun.
  */
 export const VISUAL_CAPTION: Record<InstallVisualKey, string> = {
@@ -208,11 +208,11 @@ export type InstallLimit = {
 export const INSTALL_LIMITS: {
   title: string
   blurb: string
-  /** label tombol disclosure tiap batas — detailnya disembunyikan sampai diminta */
+  /** label tombol disclosure tiap batas - detailnya disembunyikan sampai diminta */
   detailLabel: string
   points: InstallLimit[]
 } = {
-  /* H1-3 (audit UI/UX) — semula berjudul "Yang perlu kamu tahu" dengan frasa
+  /* H1-3 (audit UI/UX) - semula berjudul "Yang perlu kamu tahu" dengan frasa
      "Dua batas PWA yang kami jujurkan", yang bisa bikin user yang belum paham
      PWA justru ragu. Sekarang dibingkai POSITIF: setiap poin memimpin dengan apa
      yang BISA dilakukan ("Notifikasi bisa aktif di Chrome & Edge ✅"), detail
@@ -236,10 +236,10 @@ export const INSTALL_LIMITS: {
 
 /* ── SERAH-TERIMA DESKTOP → HP ────────────────────────────────────────────── */
 
-/** link yang DITAMPILKAN — tanpa skema, ringkas dibaca & bisa diketik manual */
+/** link yang DITAMPILKAN - tanpa skema, ringkas dibaca & bisa diketik manual */
 export const INSTALL_URL_TEXT = `${SITE_DOMAIN}/install`
 
-/** link PENUH — dipakai navigator.share & clipboard (butuh skema https) */
+/** link PENUH - dipakai navigator.share & clipboard (butuh skema https) */
 export const INSTALL_URL = siteUrl('/install')
 
 export const INSTALL_HANDOFF = {
@@ -249,7 +249,7 @@ export const INSTALL_HANDOFF = {
   linkLabel: 'Link install',
   shareLabel: 'Bagikan link',
   copyLabel: 'Salin link',
-  /** teks status setelah aksi — user harus tahu aksinya berhasil, bukan menebak */
+  /** teks status setelah aksi - user harus tahu aksinya berhasil, bukan menebak */
   status: {
     copied: 'Link tersalin',
     shared: 'Link terkirim',
@@ -258,7 +258,7 @@ export const INSTALL_HANDOFF = {
   instruction: "Buka di HP, lalu pilih 'Add to Home Screen'.",
 } as const
 
-/** payload Web Share API — satu paket judul + kalimat + link */
+/** payload Web Share API - satu paket judul + kalimat + link */
 export const INSTALL_SHARE_TITLE = 'Install CatetInd di HP kamu'
 export const INSTALL_SHARE_TEXT =
   "Buka link ini di HP kamu, lalu pilih 'Add to Home Screen' biar CatetInd bisa dibuka walau gak ada sinyal."
@@ -266,7 +266,7 @@ export const INSTALL_SHARE_TEXT =
 /* ── TAUTAN KE CHECKOUT (/checkout) ─────────────────────────────────────────
    Halaman /install bisa dibuka orang yang BELUM punya akun CatetInd (halaman
    publik, dijangkau dari sidebar & menu "Lainnya"). Tanpa tautan ini, pengunjung
-   berakhir di jalan buntu — dan route `/checkout` jadi yatim, padahal CONTEXT-
+   berakhir di jalan buntu - dan route `/checkout` jadi yatim, padahal CONTEXT-
    WAJIB §2 melarang halaman tanpa tautan masuk yang nyata. */
 
 export const INSTALL_CHECKOUT_CTA = {

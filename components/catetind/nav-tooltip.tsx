@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 /* ── Tooltip nav sidebar ──────────────────────────────────────────────────────
    Pill gelap yang melayang di kanan icon saat sidebar desktop sedang collapsed.
    Dipakai nav item, tombol "Tambah Transaksi", tombol Keluar, dan kartu Bahan
-   Bakar AI — jadi tampilannya cuma diatur di satu tempat ini.
+   Bakar AI - jadi tampilannya cuma diatur di satu tempat ini.
 
    Kontrak pemakaian: elemen pembungkus WAJIB `relative` + `group/item`, karena
    posisi (left-full) & kemunculannya (group-hover/item) diatur dari sini.

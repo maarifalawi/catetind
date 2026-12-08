@@ -17,7 +17,7 @@ import {
    banner peringatan di panel hari, dan baris transaksi memakai tabel visual
    yang sama dengan Riwayat/Dashboard.
 
-   Render memakai `react-dom/server` (environment node, tanpa DOM) — pola yang
+   Render memakai `react-dom/server` (environment node, tanpa DOM) - pola yang
    sama dengan `lib/data/bills-design.test.ts`. */
 
 const render = (element: ReturnType<typeof createElement>) => renderToStaticMarkup(element)

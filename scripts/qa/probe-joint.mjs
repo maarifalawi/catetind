@@ -1,5 +1,5 @@
 /**
- * scripts/qa/probe-joint.mjs — kenapa akun gratis mendarat di /checkout?
+ * scripts/qa/probe-joint.mjs - kenapa akun gratis mendarat di /checkout?
  * Pakai: node scripts/qa/probe-joint.mjs
  */
 import { chromium } from 'playwright-core'

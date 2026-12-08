@@ -33,18 +33,18 @@ import { LockedAmount } from './locked-amount'
    Angkanya TIDAK ditulis di kartu ini: semuanya datang dari `computeDailyHud()`
    di `lib/data/budget.ts`, rumus yang SAMA dengan kartu di tab Bulanan /budget.
 
-   PAKET 57 — sumber angkanya berubah, dan itu inti audit AKAR D:
+   PAKET 57 - sumber angkanya berubah, dan itu inti audit AKAR D:
 
      · pemasukan & cicilan → KONFIGURASI USER (`lib/user-money-settings.ts`,
        diisi di onboarding atau Pengaturan), bukan `MONTHLY_INCOME` 7.500.000;
      · uang keluar         → baris ledger NYATA (`recordedTransactions()`), bukan
-       `SPENT_THIS_MONTH` 2.300.000 — jadi mencatat pengeluaran Rp 50.000
+       `SPENT_THIS_MONTH` 2.300.000 - jadi mencatat pengeluaran Rp 50.000
        benar-benar menurunkan jatah harian;
      · kewajiban celengan  → daftar celengan yang HIDUP (`useLiveFunds()`;
-       tombstone celengan yang dihapus user tidak ikut dipotong — paket 60.2);
+       tombstone celengan yang dihapus user tidak ikut dipotong - paket 60.2);
      · jendela periode     → `periodWindowForTab("monthly", todayISO())`.
 
-   PAKET 58 — bentuknya DIPADATKAN (58.5 · permintaan user). Kartu ini dulu
+   PAKET 58 - bentuknya DIPADATKAN (58.5 · permintaan user). Kartu ini dulu
    memakai ring 104px + saldo `text-3xl` + tiga baris footer, sehingga tingginya
    mendikte tinggi baris pertama Home. Sekarang bentuknya: ANGKA UTAMA (28px)
    + satu bar progres + SATU baris konteks (sisa · hari tersisa · cicilan).
@@ -54,23 +54,23 @@ import { LockedAmount } from './locked-amount'
    daripada ring yang dulu `aria-hidden`), animasinya dihormati
    `prefers-reduced-motion` lewat `motion-reduce:transition-none`.
 
-   Baris copy status (`STATUS.copy`) dirender saat status ≠ `onTrack` — chip
+   Baris copy status (`STATUS.copy`) dirender saat status ≠ `onTrack` - chip
    statusnya sendiri selalu ada; saat on-track kalimat itu hanya pengulangan
    yang menambah tinggi, dan kanon 58.5 meminta "angka utama + 1 baris konteks
    + bar progres". */
 
-/** Dibungkus `memo` — kartu ini tidak menerima props, jadi tidak perlu ikut
+/** Dibungkus `memo` - kartu ini tidak menerima props, jadi tidak perlu ikut
  *  re-render saat HomeScreen mengubah state popup (lihat catatan di
  *  cash-flow-card.tsx). Membaca context privasi global untuk menyensor nominal. */
 /* Nominal di kartu ini DISENSOR di tempat (paket 59 · 59.5): dulu `hide(fmt(...))`
    mengganti stringnya, sehingga "Rp 85.000" → "Rp •••••••" mengubah lebar teks
    dan baris di sekitarnya ikut bergeser tiap kali tombol mata ditekan. Sekarang
-   pemformatnya `formatIDR()` (formatter kanon repo — bukan `toLocaleString`
+   pemformatnya `formatIDR()` (formatter kanon repo - bukan `toLocaleString`
    lokal) dan penyensornya `<LockedAmount/>`, yang mengunci lebar ke teks
    terpanjang di antara angka & titiknya. */
 export const DailyHudCard = memo(function DailyHudCard() {
   const { masked } = usePrivacy()
-  /* "hari ini" dari jam perangkat — `''` pada render pertama (hidrasi aman) */
+  /* "hari ini" dari jam perangkat - `''` pada render pertama (hidrasi aman) */
   const today = useTodayISO()
   /* konfigurasi uang user + celengan hidup + baris ledger NYATA */
   const settings = useUserMoneySettings()
@@ -85,7 +85,7 @@ export const DailyHudCard = memo(function DailyHudCard() {
   /* jendela bulan berjalan: panjang pembagi & posisi hari ini ikut tanggal asli */
   const window = useMemo(() => periodWindowForTab('monthly', today || TODAY_ISO), [today])
   const spent = useMemo(() => spentInWindow(ledger, window), [ledger, window])
-  /* uang keluar HARI INI saja — dipakai turunan "sisa jatah hari ini" & bar
+  /* uang keluar HARI INI saja - dipakai turunan "sisa jatah hari ini" & bar
      (paket 66), supaya mencatat pengeluaran hari ini LANGSUNG terlihat. */
   const spentToday = useMemo(() => spentOn(ledger, today || window.startISO), [ledger, today, window])
 
@@ -95,11 +95,11 @@ export const DailyHudCard = memo(function DailyHudCard() {
    * Dua masukan di bawah dulu BEDA dari halaman Budget, sehingga user yang sama
    * bisa melihat dua angka "Jatah Hari Ini":
    *
-   *   · `earned` — pemasukan yang BENAR-BENAR tercatat di periode ini. Dulu Home
+   *   · `earned` - pemasukan yang BENAR-BENAR tercatat di periode ini. Dulu Home
    *     mengabaikannya (selalu memakai pemasukan bulanan dari Pengaturan),
    *     sementara `/budget` memakai yang tercatat lebih dulu. Sekarang keduanya
    *     mengirim `earnedInWindow()` dari ledger yang sama.
-   *   · `contextFunds` — kewajiban celengan KONTEKS AKTIF. Dulu semua celengan
+   *   · `contextFunds` - kewajiban celengan KONTEKS AKTIF. Dulu semua celengan
    *     dipotong walau user sedang melihat "Pribadi", jadi jatah bisa ditahan
    *     oleh celengan konteks lain yang bahkan tidak tampil di layar mana pun.
    */
@@ -138,11 +138,11 @@ export const DailyHudCard = memo(function DailyHudCard() {
   /* ── "TERPAKAI" = PEMAKAIAN JATAH HARI INI (paket 66) ──────────────────────
      Dulu bar ini mengukur kolam PERIODE (`periodUsagePct`): pengeluaran
      Rp 600.000 di kolam puluhan juta cuma 2%, dan angka utama (rata-rata sisa
-     periode ÷ hari) juga nyaris tak bergerak — dua-duanya jadi terasa "tidak
+     periode ÷ hari) juga nyaris tak bergerak - dua-duanya jadi terasa "tidak
      nyambung" dengan catatan user. Sekarang bar & angka utama bicara soal HARI
      INI (`hud.todayUsedPct`), jadi satu catatan langsung menggerakkan kartu. */
   const usedPct = hud.todayUsedPct
-  /* status kanon PRD 2B.2 dari SATU fungsi murni (`hudStatusFor`, paket 76) —
+  /* status kanon PRD 2B.2 dari SATU fungsi murni (`hudStatusFor`, paket 76) -
      chip status & warna meter memakai ambang yang sama, jadi mustahil berbeda */
   const status: HudStatus = hudStatusFor(usedPct)
   const STATUS = HOME_HUD_COPY.status[status]
@@ -153,11 +153,11 @@ export const DailyHudCard = memo(function DailyHudCard() {
       aria-label={HOME_HUD_COPY.title}
       /* `flex-1` (bukan `h-full`): kartu ini hidup di dalam sel grid yang
          `flex flex-col` bersama `DailyNudge`, jadi ia harus TUMBUH mengisi sisa
-         tinggi sel — pasangan ROW 3 (bento 50/50) jadi sama tinggi dengan
+         tinggi sel - pasangan ROW 3 (bento 50/50) jadi sama tinggi dengan
          "Distribusi Pengeluaran" tanpa satu piksel ruang mati. */
       className="flex flex-1 flex-col rounded-2xl bg-cream p-4 ring-1 ring-soil/12 sm:p-5"
     >
-      {/* header — konsisten dengan kartu lain */}
+      {/* header - konsisten dengan kartu lain */}
       <div className="flex items-center justify-between">
         <p className="text-[13px] font-medium text-forest-muted">{HOME_HUD_COPY.title}</p>
         <span
@@ -173,7 +173,7 @@ export const DailyHudCard = memo(function DailyHudCard() {
       </div>
 
       {!configured ? (
-        /* ── BELUM DIATUR — paling jujur: jangan tampilkan angka contoh ──── */
+        /* ── BELUM DIATUR - paling jujur: jangan tampilkan angka contoh ──── */
         <div className="mt-4 flex flex-col items-center rounded-2xl bg-cream px-6 py-6 text-center ring-1 ring-soil/8">
           <p className="text-[14px] font-medium text-forest">{HUD_COPY.notConfiguredTitle}</p>
           <Link
@@ -186,7 +186,7 @@ export const DailyHudCard = memo(function DailyHudCard() {
           </Link>
         </div>
       ) : !income.hasIncome ? (
-        /* ── Dry Spell (PRD 2B.3) — pemasukan belum masuk di periode ini ── */
+        /* ── Dry Spell (PRD 2B.3) - pemasukan belum masuk di periode ini ── */
         <div className="mt-4 flex flex-col items-center rounded-2xl bg-cream px-6 py-6 text-center ring-1 ring-soil/8">
           <p className="text-[14px] font-medium text-forest">{HUD_COPY.drySpellTitle}</p>
           <TransactionBottomSheet
@@ -202,7 +202,7 @@ export const DailyHudCard = memo(function DailyHudCard() {
           />
         </div>
       ) : hud.shortfall ? (
-        /* ── Jatah ditahan (audit UX #2) — jangan pernah "Rp 0" tanpa sebab ────
+        /* ── Jatah ditahan (audit UX #2) - jangan pernah "Rp 0" tanpa sebab ────
            Home hanya menampilkan RINGKASAN: sebabnya + satu pintu ke rincian
            lengkap (hitungan per komponen & celengan penyebab) di /budget. Tanpa
            pintu itu, user melihat "ditahan" tapi tidak tahu harus mengubah apa. */
@@ -219,7 +219,7 @@ export const DailyHudCard = memo(function DailyHudCard() {
       ) : (
         /* ── HUD PADAT (58.5 · 66): angka utama + bar progres ────────────────
            Angkanya `remainingToday` (sisa jatah HARI INI) dan bar-nya
-           `todayUsedPct` — dua-duanya turunan `computeDailyHud` yang SAMA dengan
+           `todayUsedPct` - dua-duanya turunan `computeDailyHud` yang SAMA dengan
            /budget. Caption "sisa jatah hari ini", subjudul "Budget harian
            dinamis", baris "Sisa bulan · n hari lagi · Cicilan terpotong", dan
            tautan "Atur pemasukan & cicilan" DIHAPUS (permintaan pemilik produk):
@@ -228,7 +228,7 @@ export const DailyHudCard = memo(function DailyHudCard() {
           {/* ── ANGKA UTAMA = FOKUS TIPOGRAFI KARTU (mandat bento 68) ─────────
               Sisa jatah HARI INI dibesarkan (40px, semibold, tracking rapat) dan
               ditempatkan di ruang yang tumbuh (`flex-1`), jadi ia jadi
-              satu-satunya pusat pandang kartu — bukan bar atau ring. */}
+              satu-satunya pusat pandang kartu - bukan bar atau ring. */}
           <div className="mt-4 flex flex-1 flex-col justify-center">
             <p className="text-[40px] font-semibold leading-none tracking-tight text-forest tabular-nums">
               <LockedAmount value={formatIDR(hud.remainingToday)} masked={masked} />
@@ -239,7 +239,7 @@ export const DailyHudCard = memo(function DailyHudCard() {
               Mandat "Jatah Hari Ini" minimalis: angka besar di atas, satu bar
               ramping, lalu satu keterangan super singkat (sisa hari menuju
               gajian). Kotak-kotak kecil "Keluar hari ini" dan "Sisa periode"
-              DICABUT — dua angka pendukung itu hanya menambah kepadatan visual
+              DICABUT - dua angka pendukung itu hanya menambah kepadatan visual
               tanpa mengubah keputusan user di layar ini. */}
           <div className="mt-5">
             <div
@@ -269,7 +269,7 @@ export const DailyHudCard = memo(function DailyHudCard() {
             <p className="mt-2 text-[12.5px] font-medium leading-snug text-forest-soft">{STATUS.copy}</p>
           )}
 
-          {/* CTA ke AI Coach saat over — tanpa ikon hiasan */}
+          {/* CTA ke AI Coach saat over - tanpa ikon hiasan */}
           {status === 'over' && (
             <button
               type="button"

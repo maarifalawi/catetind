@@ -1,5 +1,5 @@
 /**
- * scripts/qa/probe-flow.mjs — buka menu-menu yang belum diketahui labelnya
+ * scripts/qa/probe-flow.mjs - buka menu-menu yang belum diketahui labelnya
  * (opsi dompet, form tambah dompet, drawer mobile, sheet pindah dana) lalu
  * cetak kontrol yang terlihat. Alat diagnosis, bukan penjaga.
  */

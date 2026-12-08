@@ -22,7 +22,7 @@ export function syncBudgetThresholds(): void {
   const budgets = readBudgets()
   if (budgets.length === 0) return
   const ledger = recordedTransactions(getMoneySnapshot())
-  /* Tanggal NYATA perangkat — dulu di sini dipakai jangkar seed `TODAY_ISO`
+  /* Tanggal NYATA perangkat - dulu di sini dipakai jangkar seed `TODAY_ISO`
      (2026-09-28), jadi pengeluaran hari ini jatuh di luar jendela periode dan
      ambang 80/100% TIDAK PERNAH tercapai walau kartu budget sudah 110%. */
   const today = localISODate()

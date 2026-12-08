@@ -7,32 +7,32 @@ import { cn } from '@/lib/utils'
 /**
  * Confetti ringan untuk Milestone Celebration (inventaris #k).
  *
- * Kenapa bukan Lottie: repo ini TIDAK memakai Lottie (CONTEXT §2 — resolusinya
+ * Kenapa bukan Lottie: repo ini TIDAK memakai Lottie (CONTEXT §2 - resolusinya
  * SVG + Framer Motion). Confetti 2.5 detik di inventaris digantikan 24 partikel
  * `div` yang dianimasikan Framer Motion: nol dependency baru, nol aset biner.
  *
  * Tiga hal yang dijamin di sini:
  *   1. DURASI kanon ~2.5 detik (`CONFETTI_DURATION_MS`, sama dengan durasi
- *      auto-dismiss overlay) lalu partikel DI-UNMOUNT — bukan animasi abadi yang
+ *      auto-dismiss overlay) lalu partikel DI-UNMOUNT - bukan animasi abadi yang
  *      terus membakar CPU di belakang overlay.
  *   2. `prefers-reduced-motion: reduce` → partikel tetap TAMPIL tapi DIAM
  *      (versi statis, tersebar di layar): user tetap dapat tanda "ini momen
  *      spesial" tanpa gerakan yang bisa mengganggu.
  *   3. Warna HANYA token palet (mint · brand · hud-sage · hud-amber · plum ·
- *      thistle) — tidak ada hex/rgb baru di sini.
+ *      thistle) - tidak ada hex/rgb baru di sini.
  *
  * Komponen ini `absolute inset-0` + `pointer-events-none`: ia menempel pada
  * overlay induknya dan tidak pernah mencuri tap. Karena itu ia dipasang DI DALAM
  * kartu perayaan, bukan sebagai layer `fixed` sendiri.
  */
 
-/** durasi total — inventaris #k: "Lottie confetti (2.5 detik)" */
+/** durasi total - inventaris #k: "Lottie confetti (2.5 detik)" */
 export const CONFETTI_DURATION_MS = 2500
 
 /** partikel berhenti sedikit lebih awal dari auto-dismiss → layar ber-"settle" */
 const FALL_DURATION_S = 2.1
 
-/** tone partikel — semuanya token palet */
+/** tone partikel - semuanya token palet */
 const TONES = ['bg-mint', 'bg-brand', 'bg-hud-sage', 'bg-hud-amber', 'bg-plum', 'bg-thistle'] as const
 
 interface ConfettiPiece {
@@ -49,7 +49,7 @@ interface ConfettiPiece {
 
 /**
  * Posisi & ukuran partikel DIHITUNG dengan rumus deterministik, bukan
- * `Math.random()` — supaya HTML server & render pertama client identik (pola
+ * `Math.random()` - supaya HTML server & render pertama client identik (pola
  * yang sama dengan `BloomConfetti` di goal-detail-screen.tsx). Variasi tetap
  * terasa karena setiap partikel memakai pengali yang berbeda.
  */
@@ -67,7 +67,7 @@ const PIECES: ConfettiPiece[] = Array.from({ length: 24 }, (_, i) => ({
 export function ConfettiOverlay({ className }: { className?: string }) {
   /* preferensi aksesibilitas dibaca SETELAH mount (pola goal-detail-screen.tsx
      & use-count-up.ts): render server & render pertama client identik dulu, baru
-     versinya disesuaikan — jadi tidak pernah ada hydration mismatch. */
+     versinya disesuaikan - jadi tidak pernah ada hydration mismatch. */
   const [still, setStill] = useState(false)
   /** true = sudah lewat durasi kanon, partikel berhenti & tidak dirender lagi */
   const [finished, setFinished] = useState(false)

@@ -1,20 +1,20 @@
 /* ── JEMBATAN KLIEN → ROUTE AI CAPTURE (paket 101) ────────────────────────────
-   Dua pintu masuk AI di app ini — kartu konfirmasi di AI Coach
+   Dua pintu masuk AI di app ini - kartu konfirmasi di AI Coach
    (`hooks/use-transaction-capture.ts`) dan tombol 📸/🎤 di form Catat
-   (`components/dashboard/transaction-input-engine.tsx`) — WAJIB memakai satu
+   (`components/dashboard/transaction-input-engine.tsx`) - WAJIB memakai satu
    jembatan yang sama. Sebelum paket 101 form Catat punya salinan MOCK sendiri
    (selalu "Rp 87.500" + nama berkas, dan "Beli kopi Rp 25.000"), jadi dua pintu
-   yang katanya satu mesin memberi cerita berbeda — persis yang dilarang prompt 20.
+   yang katanya satu mesin memberi cerita berbeda - persis yang dilarang prompt 20.
 
    Isi modul ini sengaja hanya dua hal:
      1. menormalkan foto struk di BROWSER ke JPEG (penyedia vision hanya menerima
-        png/jpeg/webp/gif; foto iPhone lahir HEIC) — lihat `receiptImageToJpeg`;
+        png/jpeg/webp/gif; foto iPhone lahir HEIC) - lihat `receiptImageToJpeg`;
      2. memanggil route NYATA dan mengembalikan `ExtractedTransaction` yang sudah
         dinormalisasi server, atau copy kegagalan yang bisa dibaca user.
 
    Tidak ada tebakan di sini. Kalau route gagal, pemanggil menampilkan pesan
    jujur (atau jatuh ke parser aturan LOKAL untuk ucapan, yang teksnya memang
-   nyata). Nama penyedia model tidak pernah muncul di berkas ini — ia ikut
+   nyata). Nama penyedia model tidak pernah muncul di berkas ini - ia ikut
    bundel klien. */
 
 import { AI_CAPTURE_COPY } from './ai-chat'
@@ -24,7 +24,7 @@ import type { CaptureSource, ExtractedTransaction } from './transaction-ai'
 /** batas sisi terpanjang foto struk setelah dinormalkan (piksel) */
 const MAX_RECEIPT_EDGE = 1600
 
-/** kualitas JPEG hasil normalisasi — cukup tajam untuk OCR, jauh di bawah batas ukuran route */
+/** kualitas JPEG hasil normalisasi - cukup tajam untuk OCR, jauh di bawah batas ukuran route */
 const RECEIPT_JPEG_QUALITY = 0.85
 
 export interface ReceiptImage {
@@ -37,7 +37,7 @@ export interface ReceiptImage {
  * Foto struk dinormalkan ke JPEG DI BROWSER (paket 87, dipindah ke sini paket 101).
  *
  * Kenapa: penyedia vision hanya menerima webp/png/jpeg/gif. Foto kamera iPhone
- * lahir sebagai HEIC/HEIF — `file.type` tidak bisa dipercaya dan Chrome/Windows
+ * lahir sebagai HEIC/HEIF - `file.type` tidak bisa dipercaya dan Chrome/Windows
  * tidak bisa men-decode-nya sama sekali. Dengan menggambar berkas ke `<canvas>`
  * lalu `toDataURL('image/jpeg')`, format apa pun yang BISA dibaca browser keluar
  * sebagai JPEG (format yang pasti diterima), sekaligus mengecilkan foto kamera
@@ -120,7 +120,7 @@ export async function requestReceiptTransaction(
 
   /* Pesan gagal bawaan = kalimat app. Route bisa mengirim alasan yang lebih
      spesifik dan tetap berbahasa user (format foto tidak didukung, model sedang
-     penuh, …) — pakai itu kalau ada, jangan ditelan. */
+     penuh, …) - pakai itu kalau ada, jangan ditelan. */
   let failure: string = AI_CAPTURE_COPY.scanFailed
   try {
     const res = await fetch('/api/ai/ocr', {
@@ -162,7 +162,7 @@ export async function requestTextTransaction(
         source,
         /* TANGGAL LOKAL PERANGKAT ikut dikirim: route berjalan di server (UTC),
            jadi tanpa ini "hari ini" bisa meleset satu hari untuk WIB/WITA/WIT
-           pada jam 00:00–07:00 — dan catatan yang dibuat pagi hari akan
+           pada jam 00:00–07:00 - dan catatan yang dibuat pagi hari akan
            bertanggal kemarin. */
         today: localISODate(),
       }),

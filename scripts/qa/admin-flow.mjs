@@ -1,5 +1,5 @@
 /**
- * scripts/qa/admin-flow.mjs — P5.5 · Founder Command Center (qa:admin).
+ * scripts/qa/admin-flow.mjs - P5.5 · Founder Command Center (qa:admin).
  *
  *   · Login SESI PEMILIK secara programatik lewat Admin API
  *     (`generateLink({ type: 'magiclink', email: shiimaify@gmail.com })` → verify),
@@ -159,6 +159,6 @@ log(`\nRingkasan admin-flow: ${results.length - failed.length}/${results.length}
 fs.writeFileSync('qa-admin-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }

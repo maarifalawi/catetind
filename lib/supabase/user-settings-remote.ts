@@ -8,12 +8,12 @@ import { dataApi, dataApiOk } from './data-api'
    penanda onboarding (`catet-ind-onboarding`), target bulanan
    (`catet-ind-monthly-target`), dan pilihan sensor nominal
    (`catet-ind-privacy-masked`). Akibatnya user yang membuka app di perangkat
-   kedua harus mengulang onboarding dan kehilangan targetnya — padahal itu data
+   kedua harus mengulang onboarding dan kehilangan targetnya - padahal itu data
    AKUN, bukan data perangkat.
 
    Tabel `user_settings` menyimpannya sebagai satu baris per user (jsonb untuk
    bagian yang bentuknya masih berkembang). Yang tetap lokal: PIN/kunci app
-   (`lib/app-lock-store.ts`) — rahasia perangkat memang tidak boleh naik ke server. */
+   (`lib/app-lock-store.ts`) - rahasia perangkat memang tidak boleh naik ke server. */
 
 export interface RemoteUserSettings {
   /** tombol mata: sensor nominal disimpan user */
@@ -25,11 +25,11 @@ export interface RemoteUserSettings {
   money: unknown | null
   /** limit budget per kategori + updatedAt */
   budgets: unknown | null
-  /** preferensi kategori (yang disembunyikan + kustom) — lintas perangkat */
+  /** preferensi kategori (yang disembunyikan + kustom) - lintas perangkat */
   categories?: unknown | null
-  /** preferensi AI (saklar capture + mode Minca) + updatedAt — kolom sendiri */
+  /** preferensi AI (saklar capture + mode Minca) + updatedAt - kolom sendiri */
   aiPrefs?: unknown | null
-  /** preferensi notifikasi (6 saklar) + updatedAt — kolom sendiri */
+  /** preferensi notifikasi (6 saklar) + updatedAt - kolom sendiri */
   notifPrefs?: unknown | null
 }
 
@@ -71,7 +71,7 @@ async function readSettingsViaBrowser(): Promise<RemoteUserSettings | null> {
   }
 }
 
-/** bentuk baris `user_settings` — `user_id` hanya diisi jalur browser (server menimpanya) */
+/** bentuk baris `user_settings` - `user_id` hanya diisi jalur browser (server menimpanya) */
 function settingsRow(patch: Partial<RemoteUserSettings>, userId?: string): Record<string, unknown> {
   const row: Record<string, unknown> = { updated_at: new Date().toISOString() }
   if (userId) row.user_id = userId
@@ -89,7 +89,7 @@ function settingsRow(patch: Partial<RemoteUserSettings>, userId?: string): Recor
 
 /**
  * Tulis sebagian pengaturan. `upsert` (bukan `update`) karena baris
- * `user_settings` dibuat trigger saat user mendaftar — kalau trigger itu tidak
+ * `user_settings` dibuat trigger saat user mendaftar - kalau trigger itu tidak
  * jalan (user lama/backfill), tulisannya tetap berhasil.
  *
  * Dua jalur: klien browser (RLS, token user) → kalau tidak ada sesi/gagal,

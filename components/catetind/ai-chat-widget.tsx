@@ -40,7 +40,7 @@ import { getMoneySnapshot, walletFundsCheck } from '@/lib/money/store'
 import { useAiQuota } from '@/hooks/use-ai-quota'
 import { AI_CHAT_SEED_EVENT, type AIChatSeedDetail } from '@/lib/ai-chat-bus'
 
-/** E. satu bubble chat — user di kanan, AI di kiri dengan avatar */
+/** E. satu bubble chat - user di kanan, AI di kiri dengan avatar */
 function ChatBubble({ message, onAction }: { message: ChatMessage; onAction: () => void }) {
   if (message.role === 'user') {
     return (
@@ -60,10 +60,10 @@ function ChatBubble({ message, onAction }: { message: ChatMessage; onAction: () 
       <div
         className={cn(
           'max-w-[82%] rounded-2xl rounded-bl-md px-3.5 py-2.5 text-sm leading-relaxed shadow-sm ring-1 ring-forest',
-          // Domain 3C — pesan apresiasi dapat treatment visual beda (highlight olive
+          // Domain 3C - pesan apresiasi dapat treatment visual beda (highlight olive
           // + prefix sparkle) supaya kebaca sebagai "pujian", bukan coaching biasa.
           // PAKET 94 (revisi): pembedanya sekarang HANYA permukaannya (`bg-sage`);
-          // stroke-nya seragam `ring-forest` 1px untuk semua bubble AI — permintaan
+          // stroke-nya seragam `ring-forest` 1px untuk semua bubble AI - permintaan
           // pemilik produk: "gausah ada stroke ijo, bikin stroke ijo tua aja dengan
           // ketebalan 1". Sebelumnya apresiasi memakai hairline hijau muda
           // (`ring-mint/50`) dan bubble biasa hairline hitam 12% (`ring-soil/12`).
@@ -77,7 +77,7 @@ function ChatBubble({ message, onAction }: { message: ChatMessage; onAction: () 
         )}
         <p>{message.content}</p>
 
-        {/* D. Quick Action — tombol aksi inline di dalam bubble AI.
+        {/* D. Quick Action - tombol aksi inline di dalam bubble AI.
             Sejak prompt 20 tombolnya BENAR-BENAR jalan: `href` menuju route
             yang sudah ada (mis. /budget untuk bikin limit, /history untuk
             melihat catatan yang baru disimpan), dan panelnya ditutup supaya
@@ -101,18 +101,18 @@ function ChatBubble({ message, onAction }: { message: ChatMessage; onAction: () 
   )
 }
 
-/** route yang menampilkan bubble AI Coach — HANYA Dashboard.
+/** route yang menampilkan bubble AI Coach - HANYA Dashboard.
  *  Sejak landing pindah ke root `/`, dashboard tinggal di `/app`. */
-/** route di mana AI Coach hidup — satu sumber di `lib/ai-chat.ts` */
+/** route di mana AI Coach hidup - satu sumber di `lib/ai-chat.ts` */
 const AI_CHAT_ROUTES = AI_COACH_ROUTES
 
-/** indikator "AI lagi ngetik" — tiga titik berdenyut berurutan */
+/** indikator "AI lagi ngetik" - tiga titik berdenyut berurutan */
 function TypingIndicator() {
   return (
     <div className="flex items-start gap-2">
       <AIAvatar className="mt-0.5 size-7" />
       {/* PAKET 94 (revisi): stroke bubble AI seragam `ring-forest` 1px (ijo tua),
-          bukan hairline hitam 12% — permintaan pemilik produk. */}
+          bukan hairline hitam 12% - permintaan pemilik produk. */}
       <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md bg-cream px-4 py-3.5 shadow-sm ring-1 ring-forest">
         {[0, 1, 2].map((i) => (
           <span
@@ -127,26 +127,26 @@ function TypingIndicator() {
 }
 
 /**
- * Floating AI Chat — AI Coach CatetInd.
+ * Floating AI Chat - AI Coach CatetInd.
  * Di-mount sekali di root layout: bubble & state percakapan persisten
  * saat pindah halaman, reset saat full refresh (lihat useAIChat).
  */
 export function AIChatWidget() {
   const pathname = usePathname()
   /* nominal di bubble/panel chat ikut toggle privasi global (tombol mata di
-     header) — biar sensor layar berlaku juga untuk catatan yang baru dicatat.
+     header) - biar sensor layar berlaku juga untuk catatan yang baru dicatat.
      `money` = teks nominal yang sudah disensor; `masked` = keadaannya, dipakai
      pemilih dompet di kartu konfirmasi (paket 81) supaya saldo di sana ikut
      disensor, bukan cuma nominal di balon percakapan. */
   const { money, masked } = usePrivacy()
-  /* Konteks uang aktif (Pribadi/Keluarga/Bersama) — DIOPER ke mesin capture:
+  /* Konteks uang aktif (Pribadi/Keluarga/Bersama) - DIOPER ke mesin capture:
      dompet draft AI mengikuti konteks yang sedang dibuka kalau tebakan AI tidak
      ada di daftar dompet user (paket 79). Hook-nya tidak boleh mengimpor provider
      komponen ini (arah impor repo: komponen → hook/lib), jadi nilainya lewat sini. */
   const { context } = useMoneyContext()
   /* Paket user (paket 84): AI Coach hanya terbuka di paket Waras ke atas.
      Selama paketnya BELUM DIKETAHUI (`planKnown` false, mis. build demo), tidak
-     ada yang dikunci — lihat catatan di `LockedFeatureNote`. Yang dikunci hanya
+     ada yang dikunci - lihat catatan di `LockedFeatureNote`. Yang dikunci hanya
      saat paketnya benar-benar dibaca dan memang tidak memuat kemampuan ini.
 
      Dua kunci yang hidup berdampingan dan TIDAK boleh tertukar:
@@ -155,7 +155,7 @@ export function AIChatWidget() {
   const { inputLocked, canUse, planKnown } = useSubscriptionGate()
   const aiLocked = planKnown && !canUse('ai-chat')
   const [open, setOpen] = useState(false)
-  // A. titik notifikasi berdenyut — AI punya insight proaktif (mock: ada saat
+  // A. titik notifikasi berdenyut - AI punya insight proaktif (mock: ada saat
   // load, mis. "spending spike terdeteksi"); hilang setelah panel dibuka
   const [hasInsight, setHasInsight] = useState(true)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -168,7 +168,7 @@ export function AIChatWidget() {
   /**
    * Jejak user masuk ke percakapan sebagai pesan user biasa: nama file struk
    * yang dipilih, atau transkrip yang barusan didengar mesin STT. Jadi user bisa
-   * melihat persis apa yang AI terima sebelum memutuskan menyimpan — bukan
+   * melihat persis apa yang AI terima sebelum memutuskan menyimpan - bukan
    * kotak hitam.
    */
   const echoToConversation = useCallback(
@@ -178,13 +178,13 @@ export function AIChatWidget() {
     [appendMessage],
   )
 
-  /* Dua pintu masuk AI-conversational-first (prompt 20) — logikanya di hook:
+  /* Dua pintu masuk AI-conversational-first (prompt 20) - logikanya di hook:
      baca struk (mock OCR), dengar suara (Web Speech API), dan kartu konfirmasi
      yang wajib dilewati sebelum apa pun tersimpan. */
   const capture = useTransactionCapture({ onUserEcho: echoToConversation, context })
 
   /* Kuota AI hidup (paket 42): gauge di header membaca angka ini, dan dua pintu
-     yang butuh AI (voice & scan struk) dimatikan saat kuota benar-benar habis —
+     yang butuh AI (voice & scan struk) dimatikan saat kuota benar-benar habis -
      dengan penjelasan, bukan tombol mati tanpa alasan. Percakapan & pencatatan
      manual tidak dikunci: itu alasan app ini ada. */
   const quota = useAiQuota()
@@ -197,7 +197,7 @@ export function AIChatWidget() {
   const captureParsing = capture.phase === 'reading' || capture.phase === 'parsing'
   const voiceUnavailable = capture.voiceSupport === 'no'
 
-  // kunci scroll background selama panel terbuka — mobile saja; di desktop
+  // kunci scroll background selama panel terbuka - mobile saja; di desktop
   // panel mengambang 420x550 dan scroll halaman tetap diizinkan
   useBodyScrollLock(open, true)
 
@@ -209,7 +209,7 @@ export function AIChatWidget() {
 
   /* Buka dari luar widget (prompt 19): panel "Review Pengeluaran Hari Ini" di
      /budget (dan CTA "Review Pengeluaran Hari Ini" di kartu Jatah Home) mengirim
-     pertanyaan seed lewat bus event — lihat lib/ai-chat-bus.ts untuk alasan
+     pertanyaan seed lewat bus event - lihat lib/ai-chat-bus.ts untuk alasan
      memilih bus, bukan menaikkan state chat ke provider. Yang terjadi di sini
      sama persis dengan user menekan bubble ✨ lalu mengetik pertanyaannya
      sendiri: panel terbuka, sapaan proaktif disemai kalau history masih kosong,
@@ -234,7 +234,7 @@ export function AIChatWidget() {
     if (el) el.scrollTop = el.scrollHeight
   }, [messages, isTyping, open, capture.phase])
 
-  // tutup panel dengan Escape — draft yang sedang dikonfirmasi TIDAK dibuang
+  // tutup panel dengan Escape - draft yang sedang dikonfirmasi TIDAK dibuang
   // (state-nya milik hook di widget), jadi user bisa lanjut setelah membuka ulang
   useEffect(() => {
     if (!open) return
@@ -269,9 +269,9 @@ export function AIChatWidget() {
     capture.startVoice()
   }
 
-  /* ── "Catat" di kartu konfirmasi — satu-satunya jalan menuju penyimpanan ─ */
+  /* ── "Catat" di kartu konfirmasi - satu-satunya jalan menuju penyimpanan ─ */
   function handleConfirmCapture() {
-    /* masa aktif habis: jangan simpan, tapi jangan buang draftnya juga — user
+    /* masa aktif habis: jangan simpan, tapi jangan buang draftnya juga - user
        bisa membaca kembali isiannya begitu masa aktifnya lanjut (task 23) */
     if (inputLocked) {
       toast(FEATURE_LOCK_COPY.inputHint)
@@ -300,7 +300,7 @@ export function AIChatWidget() {
       if (!transaction) return // masih ada yang kurang; kartunya sudah menjelaskan
       const amountLabel = money(transaction.amount) // hormati sensor layar
       /* ── BALASAN MENYEBUT ANGKA NYATA SESUDAHNYA (paket 65 · Tugas D) ────────
-         Baris benar-benar sudah tertulis di sini, jadi AI boleh mengaku mencatat —
+         Baris benar-benar sudah tertulis di sini, jadi AI boleh mengaku mencatat -
          DAN menyebut sisa jatah harian BARU dari `computeDailyHud()` (dibaca dari
          store), bukan angka lama. Kalau ringkasan gagal dibaca, jatuh ke kalimat
          tanpa angka supaya tidak mengarang. */
@@ -326,7 +326,7 @@ export function AIChatWidget() {
       })
     } catch {
       /* Produksi: kegagalan `POST /api/transactions`. Draftnya sengaja TIDAK
-         dibuang — user tidak boleh kehilangan isian hanya karena jaringan. */
+         dibuang - user tidak boleh kehilangan isian hanya karena jaringan. */
       appendMessage({ role: 'ai', kind: 'coaching', content: AI_CAPTURE_COPY.saveFailed })
     }
   }
@@ -337,12 +337,12 @@ export function AIChatWidget() {
        2. pesan terdengar seperti UCAPAN TRANSAKSI ("gua habis makan 50k, catet
           ya") → KARTU KONFIRMASI (jalur yang sama dengan input suara/struk),
           karena AI tidak boleh mengaku mencatat sebelum barisnya benar-benar
-          ditulis — dan yang menulis adalah tombol "Catat", bukan AI.
+          ditulis - dan yang menulis adalah tombol "Catat", bukan AI.
      Pesan biasa (pertanyaan keuangan) tetap ke model. */
   function handleSend() {
     const text = input.trim()
     if (!text || captureLocked) return
-    /* KUNCI PAKET: paket tanpa AI tidak boleh menembak model sama sekali —
+    /* KUNCI PAKET: paket tanpa AI tidak boleh menembak model sama sekali -
        dicek di sini (klien) DAN di route (server, 403). Klien memberi tahu
        sebabnya; server yang benar-benar menolak. */
     if (aiLocked) {
@@ -355,7 +355,7 @@ export function AIChatWidget() {
        Paket 80: pertanyaan yang bukan soal keuangan user tidak boleh berubah jadi
        kartu konfirmasi (dulu "resep nasi goreng 30k" bisa lolos lewat kata
        "nasi") maupun diteruskan ke model. Tolakannya dikerjakan `sendMessage()`
-       di hook — satu aturan yang sama dengan pagar di `POST /api/ai/text`. */
+       di hook - satu aturan yang sama dengan pagar di `POST /api/ai/text`. */
     if (detectOutOfScope(text)) {
       sendMessage()
       return
@@ -373,7 +373,7 @@ export function AIChatWidget() {
      Permintaan produk: bubble AI Coach hanya boleh muncul di route Dashboard
      (`/`), tidak lagi mengambang di setiap halaman. Alasannya: tombol yang selalu
      ada di semua layar berhenti terasa seperti ajakan dan mulai terasa seperti
-     gangguan — terutama di halaman publik (/login, /checkout, dokumen legal) dan
+     gangguan - terutama di halaman publik (/login, /checkout, dokumen legal) dan
      di alur fokus (onboarding, /join, /share) yang memang harus lurus.
      Daftar ini SATU sumber kebenaran cakupannya; jangan menambah route di tempat
      lain. Guard ditaruh setelah semua hook supaya urutan hook tetap stabil. */
@@ -381,7 +381,7 @@ export function AIChatWidget() {
 
   return (
     <>
-      {/* A. Floating bubble — hanya tampil saat panel tertutup.
+      {/* A. Floating bubble - hanya tampil saat panel tertutup.
           Mobile: di ATAS bottom nav (bottom-24, karena nav = bottom-5 + h-16).
           Desktop: pojok kanan bawah area konten (sidebar ada di kiri). */}
       {!open && (
@@ -395,7 +395,7 @@ export function AIChatWidget() {
           }
           /* PAKET 95 (permintaan pemilik produk): tombol ini PURE GAMBAR dari
              artwork `public/Buka AI Coach.png` yang ditaruh langsung pemilik
-             produk — artwork-nya SUDAH membawa cakram + stroke sendiri, jadi tidak
+             produk - artwork-nya SUDAH membawa cakram + stroke sendiri, jadi tidak
              ada lagi `bg-forest`, `ring`, shadow, atau glif tambahan. Ukuran &
              target sentuh tetap sama (48px ≥ 44px) plus animasi hover/scale yang
              lama.
@@ -432,14 +432,14 @@ export function AIChatWidget() {
 
       {open && (
         <>
-          {/* backdrop gelap — mobile saja; desktop panel mengambang tanpa dim */}
+          {/* backdrop gelap - mobile saja; desktop panel mengambang tanpa dim */}
           <div
             aria-hidden
             onClick={() => setOpen(false)}
             className="animate-in fade-in fixed inset-0 z-[55] bg-ink/40 duration-200 lg:hidden"
           />
 
-          {/* B. Chat panel — mobile: overlay slide-up hampir full-screen;
+          {/* B. Chat panel - mobile: overlay slide-up hampir full-screen;
               desktop: panel fixed ±420x550 di pojok kanan bawah */}
           <section
             role="dialog"
@@ -447,15 +447,15 @@ export function AIChatWidget() {
             aria-label={AI_CHAT_COPY.panelLabel}
             className="animate-in slide-in-from-bottom-6 fade-in fixed inset-x-0 bottom-0 z-[60] flex h-[92dvh] flex-col overflow-hidden rounded-t-[2rem] bg-cream shadow-2xl ring-1 ring-soil/12 duration-300 lg:inset-x-auto lg:bottom-8 lg:right-8 lg:h-[550px] lg:w-[420px] lg:rounded-3xl"
           >
-            {/* header — avatar, judul, fuel gauge kuota AI, tombol tutup.
+            {/* header - avatar, judul, fuel gauge kuota AI, tombol tutup.
                 PERFORMA (paket 86): di mobile panel ini hampir seluas layar, jadi
-                permukaannya sengaja OPAK tanpa `backdrop-blur` — blur seluas itu
+                permukaannya sengaja OPAK tanpa `backdrop-blur` - blur seluas itu
                 dihitung ulang tiap frame saat pesan digulir. Blur baru dipasang
                 di `lg`, saat panel mengecil jadi kartu kecil mengambang. */}
             <header className="flex items-center gap-3 border-b border-soil/12 bg-cream px-4 py-3 lg:bg-cream/85 lg:backdrop-blur">
               {/* PAKET 94 (revisi): avatar panel = mark AI dari
                   `public/brand/minca-mark-192.webp` (lewat `AIAvatar`; sumber
-                  aslinya `public/logo-ai.png`), bukan lagi teks "AI" — satu
+                  aslinya `public/logo-ai.png`), bukan lagi teks "AI" - satu
                   sumber mark untuk FAB, bubble, dan header ini. */}
               <AIAvatar className="size-9" />
               <div className="min-w-0 flex-1">
@@ -467,7 +467,7 @@ export function AIChatWidget() {
                     {AI_CHAT_COPY.quota(quota.remainingPct)}
                   </p>
                 </div>
-                {/* AI Token Fuel Gauge (Domain 5C) — mint → amber → prem.
+                {/* AI Token Fuel Gauge (Domain 5C) - mint → amber → prem.
                     Ambangnya dibaca dari SISA kuota, sejalan dengan sidebar.
                     Angkanya HIDUP sejak paket 42: setiap pesan, scan struk, dan
                     input suara benar-benar mengurangi kuota yang tampil di sini. */}
@@ -507,7 +507,7 @@ export function AIChatWidget() {
             {/* ── STATUS AI (paket 44 · disesuaikan paket 63) ──────────────────
                 Satu kalimat jujur, SEKALI, dan hanya saat memang benar: banner
                 ini muncul HANYA saat server tak punya kunci AI (`modelConnected
-                === false`). Begitu model menjawab, bannernya hilang — dulu ia
+                === false`). Begitu model menjawab, bannernya hilang - dulu ia
                 selalu tampil, dan setelah AI tersambung kalimat "belum pakai
                 model" jadi tidak benar. */}
             {modelConnected === false && (
@@ -534,7 +534,7 @@ export function AIChatWidget() {
                 <ChatBubble key={m.id} message={m} onAction={() => setOpen(false)} />
               ))}
 
-              {/* Alur voice & scan struk (prompt 20) — bubble-nya hidup di dalam
+              {/* Alur voice & scan struk (prompt 20) - bubble-nya hidup di dalam
                   percakapan: baca struk → kartu konfirmasi yang bisa diedit →
                   catat, atau penjelasan jujur kalau perangkatnya tidak mendukung. */}
               <AICaptureBubble
@@ -558,7 +558,7 @@ export function AIChatWidget() {
 
               {isTyping && <TypingIndicator />}
 
-              {/* C. quick-suggestion chips — hanya tampil tepat setelah sapaan
+              {/* C. quick-suggestion chips - hanya tampil tepat setelah sapaan
                   dan tidak saat alur voice/scan sedang berjalan */}
               {messages.length === 1 && !isTyping && !capture.busy && (
                 <div
@@ -586,7 +586,7 @@ export function AIChatWidget() {
               onSubmit={(e) => {
                 e.preventDefault()
                 /* saat draft menunggu keputusan, pesan baru tidak dikirim supaya
-                   urutan percakapan tidak membingungkan — alasannya tertulis di
+                   urutan percakapan tidak membingungkan - alasannya tertulis di
                    atas composer, bukan diam-diam diabaikan */
                 if (captureLocked) return
                 handleSend()
@@ -642,7 +642,7 @@ export function AIChatWidget() {
                   )}
                 </button>
 
-                {/* 📸 scan struk — membuka file picker native (kamera belakang di
+                {/* 📸 scan struk - membuka file picker native (kamera belakang di
                     HP lewat `capture="environment"`) */}
                 <button
                   type="button"
@@ -688,7 +688,7 @@ export function AIChatWidget() {
                 </button>
               </div>
 
-              {/* jalan keluar di perangkat tanpa Speech API — selalu terlihat,
+              {/* jalan keluar di perangkat tanpa Speech API - selalu terlihat,
                   bukan cuma sesaat setelah tombolnya ditekan */}
               {voiceUnavailable && (
                 <p id="ai-voice-fallback" className="mt-2 text-[12px] leading-relaxed text-forest-muted">
@@ -697,7 +697,7 @@ export function AIChatWidget() {
               )}
 
               {/* KUOTA HABIS (paket 42): dua ikon di atas mati, dan alasannya
-                  ditulis di sini — plus penegasan bahwa catat manual tetap jalan. */}
+                  ditulis di sini - plus penegasan bahwa catat manual tetap jalan. */}
               {quotaExhausted && (
                 <p id="ai-quota-off" className="mt-2 text-[12px] leading-relaxed text-forest-muted">
                   {AI_QUOTA_EXHAUSTED_COPY.body}
@@ -705,7 +705,7 @@ export function AIChatWidget() {
               )}
 
               {/* KUNCI PAKET (paket 84): paket yang tidak memuat AI Coach.
-                  Ditulis APA ADANYA + jalan keluarnya (upgrade dengan selisih) —
+                  Ditulis APA ADANYA + jalan keluarnya (upgrade dengan selisih) -
                   bukan tombol yang mati tanpa penjelasan, dan bukan "sepertinya
                   sudah aktif". */}
               {aiLocked && (

@@ -5,11 +5,11 @@ import { browserUserId } from './supabase/client'
 import { readAiUsage, recordAiUsageRemote, type RemoteAiUsage } from './supabase/ai-usage-remote'
 import { subscribeAiUsageChanges } from './supabase/realtime'
 
-/* ── USAGE STORE AI — SATU-SATUNYA TEMPAT ANGKA "TERPAKAI" BERUBAH (paket 42) ─
+/* ── USAGE STORE AI - SATU-SATUNYA TEMPAT ANGKA "TERPAKAI" BERUBAH (paket 42) ─
    Temuan audit Stage 5 #5: pemakaian dulu konstanta mati (`AI_USAGE_CALLS` di
    `lib/ai-quota.ts`), jadi meter di sidebar, Billing, banner Home, dan header AI
    Coach TIDAK PERNAH turun walau user benar-benar memakai AI/voice/OCR. Meter
-   yang tidak pernah bergerak bukan meter — itu hiasan.
+   yang tidak pernah bergerak bukan meter - itu hiasan.
 
    File ini menutupnya: satu store untuk seluruh app, dan setiap panggilan AI
    memanggil `recordAiUsage(...)`:
@@ -27,12 +27,12 @@ import { subscribeAiUsageChanges } from './supabase/realtime'
    (provider AI-nya sendiri masih mock). Yang NYATA sejak paket 45/86 adalah
    METER-nya: pemakaian disimpan di server (`ai_usage`, satu baris per
    user+bulan+aktivitas) lalu dibaca ulang saat berlangganan, saat ada sinyal
-   realtime, dan saat tab kembali terlihat — jadi angka yang sama muncul di semua
+   realtime, dan saat tab kembali terlihat - jadi angka yang sama muncul di semua
    perangkat user dan tidak hilang saat refresh.
 
    Snapshot-nya beku & stabil (`useSyncExternalStore` di `hooks/use-ai-quota.ts`),
    supaya HTML server dan render pertama client identik (anti hydration
-   mismatch) — pola yang sama dengan `lib/money/store.ts`. */
+   mismatch) - pola yang sama dengan `lib/money/store.ts`. */
 
 export interface AiUsageState {
   /** panggilan terpakai per aktivitas */
@@ -41,7 +41,7 @@ export interface AiUsageState {
   purchasedTokens: number
 }
 
-/** semua aktivitas 0 — titik berangkat user NYATA (belum memakai apa pun) */
+/** semua aktivitas 0 - titik berangkat user NYATA (belum memakai apa pun) */
 function emptyCallsUsed(): Record<AiQuotaActivityId, number> {
   return Object.fromEntries(
     AI_BASE_QUOTA.map((activity) => [activity.id, 0]),
@@ -56,7 +56,7 @@ const ZERO_STATE: AiUsageState = Object.freeze({
 
 /* ── TITIK BERANGKAT (paket 86) ──────────────────────────────────────────────
    Dulu store SELALU mulai dari angka contoh (`AI_SEED_USAGE_CALLS`), jadi user
-   baru mana pun langsung melihat tangki sudah terpakai separuh — angka milik
+   baru mana pun langsung melihat tangki sudah terpakai separuh - angka milik
    orang lain (temuan "masih seed data").
 
    Sekarang data contoh HANYA dipakai di lingkungan TEST (banyak test mengunci
@@ -64,7 +64,7 @@ const ZERO_STATE: AiUsageState = Object.freeze({
    angka yang sebenarnya datang dari server (`ai_usage`) lewat `hydrateAiUsage()`
    + langganan realtime di bawah. Pemilik produk melihat sendiri akibat versi
    lama: kartu sidebar menulis "23% sisa" untuk akun yang baru dibuat dan angka
-   itu TIDAK bergerak setelah AI dipakai — karena seed (`categorize: 624`,
+   itu TIDAK bergerak setelah AI dipakai - karena seed (`categorize: 624`,
    `chat: 156`) selalu menang pada penggabungan `max` melawan server yang kosong. */
 const SEED_STATE: AiUsageState =
   process.env.NODE_ENV === 'test'
@@ -81,7 +81,7 @@ let live: AiUsageState = SEED_STATE
  * besar akan menang selamanya dan meter tidak pernah turun.
  */
 let untouchedStartup = true
-/** id user yang angkanya sedang dipegang store — dipakai mendeteksi ganti akun */
+/** id user yang angkanya sedang dipegang store - dipakai mendeteksi ganti akun */
 let liveUserId: string | null = null
 const listeners = new Set<() => void>()
 
@@ -91,7 +91,7 @@ export function readAiUsageState(): AiUsageState {
   return live
 }
 
-/** snapshot awal — dipakai React saat render server & hidrasi */
+/** snapshot awal - dipakai React saat render server & hidrasi */
 export function seedAiUsageState(): AiUsageState {
   return SEED_STATE
 }
@@ -106,7 +106,7 @@ export function seedAiUsageState(): AiUsageState {
 
    Satu channel untuk SEMUA pelanggan (bukan satu per hook): penghitung
    `realtimeUsers` memastikan channel ditutup hanya setelah pelanggan TERAKHIR
-   pergi — kalau tidak, kartu sidebar & halaman Billing yang hidup berbarengan
+   pergi - kalau tidak, kartu sidebar & halaman Billing yang hidup berbarengan
    akan saling membuka/menutup channel terus-menerus.
    Saat tab disembunyikan channel ditutup oleh helper realtime; begitu tab
    kembali terlihat kita baca ulang sekali supaya tidak ada perubahan yang
@@ -151,7 +151,7 @@ let hydrated = false
 
 /* ── CACHE PERANGKAT PER AKUN ────────────────────────────────────────────────
    Kenapa ada: meter yang bergantung 100% pada satu bacaan jaringan bisa
-   "kembali penuh" saat bacaan itu gagal, lambat, atau ditolak — padahal user
+   "kembali penuh" saat bacaan itu gagal, lambat, atau ditolak - padahal user
    SUDAH memakai AI. Itu yang dilaporkan pemilik produk ("token gua balik lagi ke
    100%"). Cache ini menyimpan pemakaian terakhir per akun di perangkat, lalu
    digabung `max` dengan server: angka tidak pernah turun sendiri.
@@ -189,7 +189,7 @@ function persistAiUsage(): void {
 
 /**
  * Baca cache akun ini SEKALI per ganti akun. Pemakaian yang tersimpan di
- * perangkat dipakai sebagai titik berangkat pembacaan server — bukan `max`
+ * perangkat dipakai sebagai titik berangkat pembacaan server - bukan `max`
  * terhadap angka contoh, karena cache ini memang milik akun yang sama.
  */
 async function loadCachedAiUsage(userId: string): Promise<void> {
@@ -212,7 +212,7 @@ async function loadCachedAiUsage(userId: string): Promise<void> {
  *
  * Aturannya `max` per aktivitas, dan itu disengaja: angka yang lebih besar berarti
  * jatah user SUDAH terpakai di suatu tempat. Mengambil angka terkecil akan
- * "mengembalikan" jatah yang sudah dipakai hanya karena user pindah perangkat —
+ * "mengembalikan" jatah yang sudah dipakai hanya karena user pindah perangkat -
  * hadiah yang tidak pernah dijanjikan, dan dihitung sebagai pemakaian gratis.
  */
 export function mergeAiUsage(local: AiUsageState, remote: RemoteAiUsage): AiUsageState {
@@ -230,25 +230,25 @@ export function mergeAiUsage(local: AiUsageState, remote: RemoteAiUsage): AiUsag
 /**
  * Baca ulang meter dari server dan gabungkan.
  *
- * TIDAK digerbangi `hydrated` — justru inilah yang dipanggil realtime dan saat
+ * TIDAK digerbangi `hydrated` - justru inilah yang dipanggil realtime dan saat
  * tab kembali terlihat, jadi ia memang boleh jalan berkali-kali.
  * `false` = tidak ada yang dibaca (tanpa backend/sesi).
  *
  * TIGA aturan yang membuat angkanya BENAR-BENAR milik akun ini dan TIDAK PERNAH
  * "kembali penuh" hanya karena satu bacaan gagal:
  *   1. cache perangkat per akun dibaca DULU. Pembacaan server yang gagal/lambat
- *      tidak boleh mengembalikan tangki ke 100% — pemakaian yang sudah tercatat
+ *      tidak boleh mengembalikan tangki ke 100% - pemakaian yang sudah tercatat
  *      di perangkat ini tetap dihitung (temuan pemilik produk: "kok token gua
  *      balik lagi ke 100% padahal udah pernah dipake");
  *   2. pembacaan pertama saat state masih titik berangkat → GANTI (angka server
  *      yang berlaku), bukan digabung `max`;
  *   3. kalau id user berubah (logout lalu masuk akun lain di tab yang sama),
- *      angka akun sebelumnya dibuang dulu — kuota tidak boleh "menempel" antar
+ *      angka akun sebelumnya dibuang dulu - kuota tidak boleh "menempel" antar
  *      akun, dan cache akun baru yang dipakai.
  */
 export async function refreshAiUsage(): Promise<boolean> {
   /* `browserUserId()` = id sesi di perangkat ini. Hanya dipakai sebagai penanda
-     GANTI AKUN (label), bukan sebagai dasar izin data — RLS tetap yang menjaga. */
+     GANTI AKUN (label), bukan sebagai dasar izin data - RLS tetap yang menjaga. */
   const userId = await browserUserId()
   if (userId && liveUserId && userId !== liveUserId) {
     live = SEED_STATE
@@ -309,13 +309,13 @@ const KNOWN_ACTIVITIES = new Set<string>(AI_BASE_QUOTA.map((activity) => activit
    ditinggalkan jejak analitik supaya bisa diperiksa di produksi. */
 const LOW_QUOTA_RATIO = 0.2
 
-/** aktivitas yang sudah pernah dilaporkan menipis di SESI ini — anti spam */
+/** aktivitas yang sudah pernah dilaporkan menipis di SESI ini - anti spam */
 const lowQuotaReported = new Set<AiQuotaActivityId>()
 
 /**
  * Tembak `ai_quota_low` saat sisa panggilan satu aktivitas pertama kali menyentuh
  * ≤ 20% kuotanya. Yang dikirim hanya satuan teknis (nama aktivitas + jumlah
- * panggilan) — bukan nominal uang dan bukan isi percakapan/struk.
+ * panggilan) - bukan nominal uang dan bukan isi percakapan/struk.
  */
 function reportLowQuota(id: AiQuotaActivityId): void {
   const activity = AI_BASE_QUOTA.find((entry) => entry.id === id)
@@ -334,7 +334,7 @@ function reportLowQuota(id: AiQuotaActivityId): void {
 }
 
 /**
- * Catat pemakaian AI. Dipanggil di titik user BENAR-BENAR memakai fitur itu —
+ * Catat pemakaian AI. Dipanggil di titik user BENAR-BENAR memakai fitur itu -
  * bukan di tempat yang enak dipanggil (lihat daftar di doc atas file ini).
  * Dibungkus try/catch oleh pemanggil? Tidak: fungsi ini tidak bisa melempar
  * (id asing hanya diabaikan), karena gagal mencatat meter TIDAK boleh
@@ -348,13 +348,13 @@ export function recordAiUsage(id: AiQuotaActivityId, calls = 1): AiUsageState {
   untouchedStartup = false
   /* SIMPAN DI PERANGKAT SEBELUM apa pun: kalau RPC ke server gagal (offline,
      sesi habis, migrasi belum jalan), angka ini tetap jadi dasar bacaan
-     berikutnya — bukan kembali ke 100%. */
+     berikutnya - bukan kembali ke 100%. */
   persistAiUsage()
   emit()
   /* setelah angka benar-benar berubah: menipis atau tidak? (`lib/analytics.ts`) */
   reportLowQuota(id)
   /* METER KE SERVER (paket 45): satu baris per (user, bulan, aktivitas), dan
-     penambahannya atomik di RPC — dua tab yang chat bersamaan tidak saling
+     penambahannya atomik di RPC - dua tab yang chat bersamaan tidak saling
      menimpa. Gagal kirim tidak menggagalkan aksi user (angka lokal sudah benar). */
   void recordAiUsageRemote(id, step)
   return live
@@ -389,7 +389,7 @@ export function readPurchasedAddonTokens(): number {
 /**
  * Kembalikan store ke titik berangkat. Dipakai test supaya tiap kasus mulai dari
  * angka yang sama; UI tidak pernah memanggilnya. Sejak kuota dasar TIDAK
- * di-refill, angka pemakaian memang kumulatif — "reset" di produksi hanya
+ * di-refill, angka pemakaian memang kumulatif - "reset" di produksi hanya
  * terjadi kalau pemilik akun menghapus akunnya, bukan saat bulan berganti.
  */
 export function resetAiUsageStore(): void {

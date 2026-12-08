@@ -1,4 +1,4 @@
-# 55 — Alur Transfer/Pindah Dana Dibuat Jelas & Tidak Ada Lagi Jalur "Ngambang"
+# 55 - Alur Transfer/Pindah Dana Dibuat Jelas & Tidak Ada Lagi Jalur "Ngambang"
 
 **Paket:** temuan uji pemakaian 28 Sep 2026 · **Fase 13** · **Depends on:** 47 (badge konteks) ·
 **berkaitan dengan:** 49 (kalender), 53/54 (engine input)
@@ -14,7 +14,7 @@
 
 **Yang sudah benar (pertahankan, jangan ditulis ulang):**
 `/wallet` → kartu dompet → popover "Pindah Saldo" → `TransferSheet` (`transfer-sheet.tsx`) →
-`wallet-screen.tsx:268-298` → `postTransfer()` (`lib/money/store.ts:876`) — satu baris ledger
+`wallet-screen.tsx:268-298` → `postTransfer()` (`lib/money/store.ts:876`) - satu baris ledger
 menggerakkan DUA saldo, menolak nominal > saldo sumber, dan toast menyebut kedua dompet
 (`TRANSFER_SHEET_COPY.toastDescription`).
 
@@ -24,9 +24,9 @@ menggerakkan DUA saldo, menolak nominal > saldo sumber, dan toast menyebut kedua
 |---|---|---|
 | 1 | `components/dashboard/transaction-input-engine.tsx:140-146` (chip tipe `transfer`, `suggested: 'Transfer'`) + `:566-572` (submit `type: 'transfer'`) | chip "Transfer" di FAB menulis lewat `recordTransaction` → `postTransaction()` yang **tidak punya dompet tujuan**. Baris `transfer` lahir SATU SISI (tidak ada `counterWalletId`) |
 | 2 | `lib/money/ledger.ts:17-21,81-88` | invariant mewajibkan baris `transfer`/`settlement` seimbang (`movesBetweenWallets('transfer') === true`) → penjaga store menolak/melempar, jadi user tidak mendapat apa pun setelah menekan "Catat" |
-| 3 | `components/catetind/wallet-detail-screen.tsx:410` | halaman detail dompet hanya menyebut "pindah dana" di komentar — **tidak ada** tombol/jalurnya |
+| 3 | `components/catetind/wallet-detail-screen.tsx:410` | halaman detail dompet hanya menyebut "pindah dana" di komentar - **tidak ada** tombol/jalurnya |
 | 4 | `components/catetind/cashflow-calendar-screen.tsx:177-196` | tipe catatan `money_movement` ("Pindah dana") menulis CATATAN saja; uangnya tidak pindah ke mana pun |
-| 5 | `components/catetind/MobileBottomNav.tsx` + `desktop-sidebar.tsx` | tidak ada pintu "Pindah Dana" — satu-satunya jalan adalah popover di kartu dompet, yang tidak terlihat sebagai aksi utama |
+| 5 | `components/catetind/MobileBottomNav.tsx` + `desktop-sidebar.tsx` | tidak ada pintu "Pindah Dana" - satu-satunya jalan adalah popover di kartu dompet, yang tidak terlihat sebagai aksi utama |
 
 ## Peta baca
 
@@ -47,7 +47,7 @@ menggerakkan DUA saldo, menolak nominal > saldo sumber, dan toast menyebut kedua
 
 ## Yang dikerjakan (urutan)
 
-1. **Tutup lubang baris satu sisi di store** — `postTransaction()` harus MENOLAK `type: 'transfer'`
+1. **Tutup lubang baris satu sisi di store** - `postTransaction()` harus MENOLAK `type: 'transfer'`
    tanpa `counterWalletId` (return `null`, tanpa menulis apa pun), dan tulis alasannya di komentar
    + test murni:
    `postTransaction({ type: 'transfer', wallet: 'BCA', amount: 100000 })` → `null`, `rows` tidak berubah.
@@ -63,7 +63,7 @@ menggerakkan DUA saldo, menolak nominal > saldo sumber, dan toast menyebut kedua
    *dari dompet mana → ke dompet mana → berapa* (+ tanggal hari ini, catatan opsional) →
    ringkasan `Rp 250.000 · BCA → GoPay` → tombol "Pindah Rp 250.000".
    Semua pintu masuk memakai alur ini; jangan bikin modal transfer kedua.
-4. **Pintu masuk dilengkapi** — minimal: (i) kartu dompet di `/wallet` (ada), (ii) tombol "Pindah Dana"
+4. **Pintu masuk dilengkapi** - minimal: (i) kartu dompet di `/wallet` (ada), (ii) tombol "Pindah Dana"
    dari-dompet-ini di `/wallet/<id>` (`wallet-detail-screen.tsx`), (iii) satu entri di menu
    "Lainnya" (bottom-nav) / sidebar desktop dengan label jelas. Setiap pintu menyebutkan dompet asal
    bila sudah diketahui (user tidak perlu memilih dua kali).
@@ -75,11 +75,11 @@ menggerakkan DUA saldo, menolak nominal > saldo sumber, dan toast menyebut kedua
    - tujuan berada di konteks lain → badge konteks (paket 47) supaya user sadar ini pindah antar konteks;
    - sukses → toast 2 sisi + baris `Pindah ke <dompet>` (kategori `'Transfer'`) muncul di Riwayat,
      kartu Home, dan di kedua halaman dompet.
-6. **Membatalkan transfer yang salah** — jalurnya hapus baris di Riwayat (tombstone). Pastikan &
+6. **Membatalkan transfer yang salah** - jalurnya hapus baris di Riwayat (tombstone). Pastikan &
    buktikan: menghapus baris `transfer` mengembalikan KEDUA saldo (bukan cuma satu) dan
    `netEffect`/kas total kembali seperti sebelum transfer. Kalau sekarang tidak begitu, perbaiki di
    `lib/money/store.ts` + test.
-7. **Kalender & catatan** — "Pindah dana" di sheet catatan kalender (`money_movement`) dihapus atau
+7. **Kalender & catatan** - "Pindah dana" di sheet catatan kalender (`money_movement`) dihapus atau
    diarahkan ke alur ini (koordinasi dengan paket 49 poin 4). Tidak boleh ada catatan yang mengaku
    "pindah dana" tanpa perpindahan dana.
 8. **Test** (`lib/money/store.test.ts`): transfer normal (dua saldo ±, kas total tetap), transfer >
@@ -91,7 +91,7 @@ menggerakkan DUA saldo, menolak nominal > saldo sumber, dan toast menyebut kedua
 - Menulis baris `transfer` dari komponen (semua lewat `postTransfer`).
 - Membuat modal/flow transfer kedua (satu alur untuk semua pintu masuk).
 - Mengubah mesin ledger (`walletDelta`, invariant) selain menambah penjagaan di `postTransaction`.
-- Menambah dependency baru (mis. state machine) — cukup state lokal sheet yang ada.
+- Menambah dependency baru (mis. state machine) - cukup state lokal sheet yang ada.
 - Menghapus popover "Pindah Saldo" di kartu dompet tanpa menggantinya dengan pintu yang sama jelasnya.
 
 ## Bukti yang harus ditunjukkan

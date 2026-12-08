@@ -1,4 +1,4 @@
-# Laporan 103 — “Catat Bareng: isian gue ke-delete terus”
+# Laporan 103 - “Catat Bareng: isian gue ke-delete terus”
 
 Tanggal: 11 Nov 2026 · Laporan pemilik produk: mengetik di form transaksi Dompet
 Bersama, teks yang sudah diketik hilang sendiri. Terjadi **hanya** di `/joint`.
@@ -8,11 +8,11 @@ Bersama, teks yang sudah diketik hilang sendiri. Terjadi **hanya** di `/joint`.
 ## Akar masalah (dua hal bertemu)
 
 1. **Pemanggil melanggar kontrak prop.** `components/catetind/joint-add-sheet.tsx`
-   mengirim `types={['expense', 'income']}` — array **literal di dalam render**,
+   mengirim `types={['expense', 'income']}` - array **literal di dalam render**,
    jadi referensinya baru setiap kali komponennya render ulang.
    Engine sendiri sudah menulis aturannya di doc prop (`transaction-input-engine.tsx`):
    *“Dikirim sebagai array KONSTAN (bukan literal di dalam render) supaya
-   identitasnya stabil — engine memakai nilai ini sebagai dependensi effect reset
+   identitasnya stabil - engine memakai nilai ini sebagai dependensi effect reset
    form.”*
 
 2. **Halaman Joint render ulang di SETIAP digit.**
@@ -35,7 +35,7 @@ Kenapa pintu lain aman: Tambah Transaksi (Home) & Edit tidak mengirim `types`
    (`readonly TransactionTypeId[]`), dipakai sebagai `types={JOINT_ENGINE_TYPES}`.
    Ini saja sudah menghilangkan bug.
 
-2. **`components/dashboard/transaction-input-engine.tsx`** — pagar anti-ulang:
+2. **`components/dashboard/transaction-input-engine.tsx`** - pagar anti-ulang:
    reset form dijaga **kunci pembukaan** (`'new'` / `'edit:<id>'`), bukan identitas
    prop. Render ulang biasa (array baru, callback baru, objek `initial` baru dari
    store) tidak lagi mengosongkan isian user; reset hanya terjadi saat panel

@@ -5,7 +5,7 @@ import { defineConfig } from 'vitest/config'
    Repo ini sebelumnya NOL test, padahal fungsi yang menentukan "siapa harus
    transfer berapa" (`lib/data/joint-ledger.ts` + `computeSettlement`) murni dan
    gampang diuji. Konfigurasi sengaja minimal: environment node, tanpa React,
-   tanpa plugin — file test hidup berdampingan dengan modulnya
+   tanpa plugin - file test hidup berdampingan dengan modulnya
    (`lib/data/*.test.ts`) sehingga import-nya relatif.
 
    Ekstensi `.mts` (bukan `.ts`) karena `package.json` repo ini tidak memakai

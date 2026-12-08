@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 import { SHARE_IMAGE_COPY, getShareCard } from '@/lib/data/share'
 import { SHARE_OG_SIZE, ShareOgImage } from '@/components/catetind/share-og-image'
 
-/* ── PRATINJAU TAUTAN (Twitter/X) untuk /share/[id] — paket 63 ────────────────
+/* ── PRATINJAU TAUTAN (Twitter/X) untuk /share/[id] - paket 63 ────────────────
    Sama isinya dengan `opengraph-image.tsx`; dipisah karena Next memakai berkas
    ini khusus untuk kartu Twitter/X. Lihat catatan privasi di berkas itu. */
 

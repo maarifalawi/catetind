@@ -1,9 +1,9 @@
-# 57 — Fondasi: satu "hari ini", satu konfigurasi uang user, Jatah Harian yang hidup
+# 57 - Fondasi: satu "hari ini", satu konfigurasi uang user, Jatah Harian yang hidup
 
 **Baca dulu:** `docs/handoff/AUDIT-UANG-2026-09.md` (khusus AKAR B, C, D, §4, §5, §6) +
 `docs/handoff/CONTEXT-WAJIB.md` §1–§10.
 **Ketergantungan:** TIDAK ADA. Paket ini harus **SELESAI dan hijau** sebelum paket 58–62 dimulai.
-**Tujuan:** menghapus dua penyebab utama angka bohong — tanggal jangkar yang dipatok, dan pemasukan
+**Tujuan:** menghapus dua penyebab utama angka bohong - tanggal jangkar yang dipatok, dan pemasukan
 user yang dibuang.
 
 ## 1. Ruang lingkup
@@ -21,7 +21,7 @@ DILARANG menyentuh `lib/money/ledger.ts`, rumus `balanceOf`, dan `assertLedgerIn
 
 ## 2. Item kerja
 
-### 57.1 Satu fungsi `todayISO()` — hilangkan lima jangkar yang berbeda
+### 57.1 Satu fungsi `todayISO()` - hilangkan lima jangkar yang berbeda
 
 - Buat `lib/time.ts`: `todayISO()` + `localISODate(date)` + hook `useTodayISO()` yang mengisi
   nilainya SETELAH mount (pola `wallet-detail-screen.tsx:147`, `history-screen.tsx:171`) supaya
@@ -37,7 +37,7 @@ DILARANG menyentuh `lib/money/ledger.ts`, rumus `balanceOf`, dan `assertLedgerIn
 - Test: `lib/time.test.ts` (≥ 6 kasus: hari biasa; pergantian bulan; bulan 31 hari; pergantian
   tahun; nilai stabil dalam satu render; format ISO `YYYY-MM-DD`).
 
-### 57.2 Satu konfigurasi uang user — `lib/user-money-settings.ts`
+### 57.2 Satu konfigurasi uang user - `lib/user-money-settings.ts`
 
 - Bentuk JSON polos siap HTTP (pola `lib/money/idb.ts` + store yang sudah ada): `monthlyIncome`,
   `paydayDate`, `totalInstallments`, `dashboardPeriod`. Persist dengan penanda `purged` (pola yang
@@ -60,7 +60,7 @@ DILARANG menyentuh `lib/money/ledger.ts`, rumus `balanceOf`, dan `assertLedgerIn
   `budget.ts:96` / `bills.ts:80` / `wealth.ts:243` (7.500.000) → **satu sumber** = konfigurasi
   user (57.2).
 - Kalau user belum mengisi pemasukan: kartu menampilkan CTA jujur ("Atur pemasukanmu dulu biar
-  jatah hariannya benar") — BUKAN angka dari konstanta.
+  jatah hariannya benar") - BUKAN angka dari konstanta.
 - AC WAJIB (bukti angka): catat pengeluaran Rp 50.000 → Jatah Harian **TURUN**, dan angka yang
   sama muncul di Home **dan** `/budget` tab yang sama.
 - AC: dry spell (`hasIncomeInWindow`) ikut konfigurasi user, bukan konstanta.
@@ -88,7 +88,7 @@ DILARANG menyentuh `lib/money/ledger.ts`, rumus `balanceOf`, dan `assertLedgerIn
 ## 3. Definition of Done paket 57
 
 1. `pnpm test` (baseline terukur 511 test / 34 file + test baru, semua hijau),
-   `pnpm exec tsc --noEmit` 0 error, `pnpm build` sukses, `pnpm theme:audit` bersih — output ditempel.
+   `pnpm exec tsc --noEmit` 0 error, `pnpm build` sukses, `pnpm theme:audit` bersih - output ditempel.
 2. Tabel: halaman × tanggal yang ditampilkan (sesudah) semuanya tanggal berjalan.
 3. Tabel sebelum → sesudah: Jatah Harian, income yang dipakai, `spent` yang dipakai.
 4. Laporan `docs/handoff/laporan/57-fondasi-waktu-konfigurasi-uang-laporan.md` lengkap

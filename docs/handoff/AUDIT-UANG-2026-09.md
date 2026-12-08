@@ -1,4 +1,4 @@
-# AUDIT UANG & KEJUJURAN TAMPILAN — CatetInd (28 Sep 2026)
+# AUDIT UANG & KEJUJURAN TAMPILAN - CatetInd (28 Sep 2026)
 
 > Baca ini **sebelum** `docs/handoff/prompts/57..62-*.md`. Bersama `docs/handoff/CONTEXT-WAJIB.md`
 > (§1–§10), dua dokumen ini adalah kontrak kerja paket 57–62.
@@ -24,7 +24,7 @@ Baca `CONTEXT-WAJIB.md` §2 (peta file), §3 (warna), §4 (bahasa), §5.5–5.7 
    (`text-slate-500`, `bg-blue-600`, `text-white`, `bg-black`, dst).
 4. Uang selalu lewat formatter yang sudah ada (`formatIDR` / `maskMoney` / `money()`/`hide()`).
    Dilarang `toFixed` / `toLocaleString` sendiri di komponen.
-5. Angka uang **tidak pernah disimpan** — `balance = opening + Σ baris` (`lib/money/ledger.ts`).
+5. Angka uang **tidak pernah disimpan** - `balance = opening + Σ baris` (`lib/money/ledger.ts`).
    `commit()` (`lib/money/store.ts:259`) memanggil `assertLedgerInvariant()`: pelanggaran
    invariant = tulisan **DITOLAK**. Jangan pernah membuang baris ledger demi tampilan.
 6. Hapus = **tombstone** (`removedIds`), bukan hapus fisik; uang yang sudah keluar **tidak
@@ -44,7 +44,7 @@ Baca `CONTEXT-WAJIB.md` §2 (peta file), §3 (warna), §4 (bahasa), §5.5–5.7 
 ## 2. Perintah validasi (WAJIB dijalankan, output ditempel di laporan)
 
 ```bash
-pnpm test                # baseline TERUKUR 28 Sep 2026: 511 test / 34 file — HARUS hijau, tanpa .skip
+pnpm test                # baseline TERUKUR 28 Sep 2026: 511 test / 34 file - HARUS hijau, tanpa .skip
 pnpm exec tsc --noEmit   # HARUS 0 error
 pnpm build               # HARUS sukses
 pnpm theme:audit         # HARUS "palet bersih", 0 pelanggaran
@@ -63,7 +63,7 @@ Test baru mengikuti pola repo: `lib/**/<nama>.test.ts` (vitest, murni, tanpa Rea
 
 ## 3. EMPAT AKAR MASALAH (semua sudah diverifikasi di kode)
 
-### AKAR A — Dua sumber data berdampingan: store (bisa dikosongkan) vs konstanta `lib/data/*`
+### AKAR A - Dua sumber data berdampingan: store (bisa dikosongkan) vs konstanta `lib/data/*`
 
 Bukti paling telak: `components/catetind/history-screen.tsx:194-206` menggabung `recordedTxs`
 (store) dengan `HISTORY_TRANSACTIONS` (konstanta). Akibatnya, setelah `purgeDeviceData()`
@@ -85,7 +85,7 @@ Bukti paling telak: `components/catetind/history-screen.tsx:194-206` menggabung 
 **Aturan pengerjaan:** pindahkan SUMBER ke store / konfigurasi uang user. Dilarang hanya menambah
 cabang `if (kosong)` di atas mock lama.
 
-### AKAR B — "Hari ini" dipatok lima nilai berbeda, semuanya bukan hari ini
+### AKAR B - "Hari ini" dipatok lima nilai berbeda, semuanya bukan hari ini
 
 ```
 lib/data/bills.ts:77       TODAY_ISO          = '2026-09-25'
@@ -98,12 +98,12 @@ Hari ini saat audit: 28 Sep 2026.
 ```
 
 **Aturan pengerjaan:** satu fungsi `todayISO()` (dihitung SETELAH mount supaya HTML server &
-render pertama client identik — pola `localISODate()` di `wallet-detail-screen.tsx:147` dan
+render pertama client identik - pola `localISODate()` di `wallet-detail-screen.tsx:147` dan
 `history-screen.tsx:171`) untuk SEMUA jangkar UI: strip 7 hari tagihan, kalender, /joint, /wealth,
 Riwayat, Home, /budget. **Data seed tetap boleh bertanggal tetap** (demo stabil); yang WAJIB dari
 jam asli adalah JANGKAR-nya ("hari ini", "kemarin", jendela 30 hari, "7 hari ke depan").
 
-### AKAR C — Pemasukan user dibuang; ada dua angka gaji berbeda
+### AKAR C - Pemasukan user dibuang; ada dua angka gaji berbeda
 
 ```
 Rp 7.500.000 → lib/data/bills.ts:80, lib/data/budget.ts:96, lib/data/wealth.ts:243,
@@ -122,15 +122,15 @@ Dan yang paling menentukan:
 Itulah sebab keluhan "Jatah Hari Ini ngga bisa disetting": user SUDAH mengisi pemasukannya di
 onboarding, lalu nilainya dibuang.
 
-### AKAR D — Jatah Hari Ini bukan turunan
+### AKAR D - Jatah Hari Ini bukan turunan
 
-`daily-hud-card.tsx:54` memanggil `computeDailyHud({ sinkingFunds: funds })` — income, cicilan,
+`daily-hud-card.tsx:54` memanggil `computeDailyHud({ sinkingFunds: funds })` - income, cicilan,
 dan `spent` semua mengambil default konstanta: `MONTHLY_INCOME 7.500.000`,
 `TOTAL_INSTALLMENTS 800.000`, `SPENT_THIS_MONTH 2.300.000` (`lib/data/budget.ts:96, 126, 127`).
 Bar progres memakai `SPENT_TODAY` (konstanta, `daily-hud-card.tsx:56`). Akibatnya pengeluaran user
 **tidak pernah** menggerakkan angka.
 
-Bonus temuan: ada **tiga angka pengeluaran berbeda di Home yang sama** — HUD 2.300.000,
+Bonus temuan: ada **tiga angka pengeluaran berbeda di Home yang sama** - HUD 2.300.000,
 Distribusi Pengeluaran 3.150.000, grafik Arus Uang 752.000.
 
 ## 4. Aturan uang & hapus (berlaku di SEMUA paket)
@@ -142,10 +142,10 @@ Distribusi Pengeluaran 3.150.000, grafik Arus Uang 752.000.
    Pakai tombstone/purge yang teruji, dan pastikan rujukan dompet tidak jadi yatim:
    baris ledger (`walletId`), tagihan (`paidRowId`), celengan (`contributions.walletId`),
    pelunasan hutang (`postDebtSettlement`), transfer (`counterWalletId`).
-4. **Hapus celengan MENGUBAH Jatah Harian** (kewajiban bulanan dilepas — `lib/data/budget.ts:595,
+4. **Hapus celengan MENGUBAH Jatah Harian** (kewajiban bulanan dilepas - `lib/data/budget.ts:595,
    606, 615` dan `sinkingObligationOf()` `:634-638`). Konfirmasinya WAJIB menyebut ini. Riwayat
    setoran jangan dibuang: uangnya memang sudah keluar dari dompet.
-5. **Hapus catatan tidak mengembalikan saldo** — perilaku ini SENGAJA dan sudah terkunci test
+5. **Hapus catatan tidak mengembalikan saldo** - perilaku ini SENGAJA dan sudah terkunci test
    (`docs/handoff/laporan/49-...:211-215` dan `43-...:413`). Jangan "diperbaiki" tanpa keputusan
    produk tertulis. Kalimat konfirmasi wajib jujur soal ini.
 6. **Hapus hutang/piutang tidak menghapus baris kas** (keputusan paket 50, `50-...:90`).
@@ -159,9 +159,9 @@ dihitung (dari konstanta → turunan data user), jadi angka demo **bisa** beruba
 
 Aturan mainnya:
 
-- Perubahan itu **bukan regresi** — sebutkan alasannya di laporan + perbarui §10.1 dengan angka baru
+- Perubahan itu **bukan regresi** - sebutkan alasannya di laporan + perbarui §10.1 dengan angka baru
   beserta dasar hitungannya.
-- Kalau karena perubahan ini angka `DAILY_HUD` justru tetap sama, **buktikan** (hitung manual) —
+- Kalau karena perubahan ini angka `DAILY_HUD` justru tetap sama, **buktikan** (hitung manual) -
   jangan diklaim.
 - Saldo kanon **Rp 1.850.000 TIDAK BOLEH berubah**; itu di luar lingkup paket ini. Kalau berubah,
   itu bug dan harus dilaporkan sebagai temuan.
@@ -177,7 +177,7 @@ Ikuti format `docs/handoff/laporan/47..56-*-laporan.md`. Minimal berisi:
 4. Cara mereproduksi di browser (langkah klik), kalau ada browser.
 5. **"Batas jujur"**: apa yang belum bisa diverifikasi (mis. uji 375/1440 px kalau lingkungan kerja
    tidak punya browser) dan apa yang sengaja dibiarkan + alasannya.
-6. Pertanyaan terbuka kalau ada yang ambigu — **jangan menebak**.
+6. Pertanyaan terbuka kalau ada yang ambigu - **jangan menebak**.
 
 ## 7. Larangan eksplisit
 
@@ -192,12 +192,12 @@ Ikuti format `docs/handoff/laporan/47..56-*-laporan.md`. Minimal berisi:
 - ❌ **Menjalankan perintah git yang mengubah working tree**: `stash`, `checkout`, `restore`,
   `reset`, `clean`, `commit`, `switch`. Alasannya bukan soal gaya: saat audit (28 Sep 2026)
   `git log` menunjukkan HEAD baru di **10 commit** sementara `git status --short` menunjukkan
-  **220 perubahan belum di-commit** — kerja paket 43–56 hidup di working tree
+  **220 perubahan belum di-commit** - kerja paket 43–56 hidup di working tree
   (`CONTEXT-WAJIB` §10.4). Satu `git checkout .` menghapus semuanya tanpa jejak, dan bukti
   "sebelum → sesudah" paket ini ikut hilang. Commit snapshot adalah keputusan pemilik repo,
   bukan tugas agen.
 
-## 8. Indeks temuan tambahan (belum masuk keluhan asli — WAJIB ditangani di paket yang disebut)
+## 8. Indeks temuan tambahan (belum masuk keluhan asli - WAJIB ditangani di paket yang disebut)
 
 | # | Temuan | Bukti | Paket |
 |---|---|---|---|

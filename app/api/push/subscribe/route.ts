@@ -4,10 +4,10 @@ import { requireUser } from '@/lib/session'
 import { dropEndpoint, pushEndpoint } from '../store'
 
 /**
- * Web Push subscribe/unsubscribe — sekarang TERIKAT SESI.
+ * Web Push subscribe/unsubscribe - sekarang TERIKAT SESI.
  *
  * Sebelumnya: siapa pun bisa menyimpan subscription tanpa identitas, dan
- * pemiliknya tidak pernah dicatat — jadi `send` harus menyiarkan ke semua orang.
+ * pemiliknya tidak pernah dicatat - jadi `send` harus menyiarkan ke semua orang.
  * Sekarang tiap subscription menyimpan `userId` pemanggil, dan itulah yang
  * membuat `POST /api/push/send` bisa memilih target dengan benar.
  *

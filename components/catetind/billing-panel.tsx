@@ -15,7 +15,7 @@ import {
   priceFor,
 } from '@/lib/data/pricing'
 import { useSubscriptionGate } from './subscription-gate-provider'
-/* Semua angka kuota AI datang dari sini — bagian tampilan tidak menyimpan
+/* Semua angka kuota AI datang dari sini - bagian tampilan tidak menyimpan
    satu pun kuota/harga add-on (aturan yang sama dengan `lib/data/pricing.ts`). */
 import {
   AI_FUEL_COPY,
@@ -40,18 +40,18 @@ import { TopUpModal } from './top-up-modal'
                                `/api/billing/purchases` (`usePurchaseHistory`)
 
    Sebelumnya di sini ada tiga baris kwitansi karangan yang sama untuk SEMUA akun
-   — akun baru pun langsung melihat "Paket Waras Rp 129.000", "Top Up AI Rp 29.000",
+   - akun baru pun langsung melihat "Paket Waras Rp 129.000", "Top Up AI Rp 29.000",
    dan "Paket Catet Aja Rp 99.000" seolah-olah sudah membayar. Untuk aplikasi uang itu
    klaim palsu, bukan sekadar hiasan: riwayat pembayaran dipakai user untuk
    memastikan uangnya benar-benar tercatat.
 
    PAKET 84: tidak ada lagi masa aktif, tanggal berakhir, grace period, status
-   "expired", perpanjangan, atau tombol berhenti berlangganan — semuanya mustahil
+   "expired", perpanjangan, atau tombol berhenti berlangganan - semuanya mustahil
    untuk paket akses selamanya (sekali bayar). Yang tersisa: paket yang dimiliki,
    FITUR apa yang terbuka karenanya, dan ajakan upgrade untuk fitur terkunci. */
 
 
-/* Ikon per aktivitas kuota — label & angkanya datang dari `lib/ai-quota.ts`;
+/* Ikon per aktivitas kuota - label & angkanya datang dari `lib/ai-quota.ts`;
    di sini cuma ikonnya, karena ikon adalah lapis tampilan (React), bukan data. */
 const ACTIVITY_ICON: Record<AiQuotaActivityId, LucideIcon> = {
   categorize: Tags,
@@ -63,7 +63,7 @@ const ACTIVITY_ICON: Record<AiQuotaActivityId, LucideIcon> = {
 }
 
 /** warna bar SISA: makin tipis makin hangat (mint → olive → cantelope). Tidak ada
-    merah — "hampir habis" bukan bahasa yang dipakai app ini (kanon 2B.2 + 5C). */
+    merah - "hampir habis" bukan bahasa yang dipakai app ini (kanon 2B.2 + 5C). */
 function barTone(remainingPct: number) {
   if (remainingPct <= 15) return 'bg-hud-amber'
   if (remainingPct <= 35) return 'bg-hud-sage'
@@ -88,7 +88,7 @@ export function BillingPanel() {
         <FuelGaugeCard />
       </div>
 
-      {/* band CTA — pola kartu "Enterprise plans" referensi: label + copy + CTA besar.
+      {/* band CTA - pola kartu "Enterprise plans" referensi: label + copy + CTA besar.
           Disembunyikan untuk paket tanpa kuota AI / tanpa batas (paket 85). */}
       {showAddonBand && (
         <section className="mt-4 rounded-[1.75rem] bg-gradient-to-br from-forest to-forest-soft p-5 ring-1 ring-soil/12 sm:p-6">
@@ -133,7 +133,7 @@ function formatExpiry(iso: string): string {
 }
 
 function CurrentPlanCard() {
-  /* Paket dibaca dari gerbang global (`/api/subscription`) — SATU sumber, sama
+  /* Paket dibaca dari gerbang global (`/api/subscription`) - SATU sumber, sama
      dengan yang dipakai kunci fitur di seluruh app. Kalau paketnya belum bisa
      dibaca, kartu ini jujur berkata "belum ada paket"; tidak ada paket karangan. */
   const { plan, planId, expiresAt, isLifetime, billingPeriod, expired } = useSubscriptionGate()
@@ -162,7 +162,7 @@ function CurrentPlanCard() {
         ? BILLING_COPY.activeMonthlyBody
         : null
 
-  /* Tier lifetime berikutnya — HANYA untuk pemilik lifetime. Pemilik lifetime
+  /* Tier lifetime berikutnya - HANYA untuk pemilik lifetime. Pemilik lifetime
      di puncak tidak melihat tombol apa pun, dan yang masih bisa naik melihat
      NAMA tier tujuan ("Upgrade ke Sultan"), bukan lagi label generik yang
      membingungkan karena aksesnya memang sudah lifetime. */
@@ -246,7 +246,7 @@ function CurrentPlanCard() {
         )}
 
         {/* Catatan kaki: untuk paket LIFETIME tidak ada (kalimat "Lifetime tidak
-            perlu diperpanjang." dihapus atas permintaan pemilik repo — durasi
+            perlu diperpanjang." dihapus atas permintaan pemilik repo - durasi
             "Selamanya" di kartu atas sudah menyatakannya). Untuk paket yang sudah
             berakhir, `readOnlyNote` TETAP tampil karena ia menjelaskan sebab
             penambahan data ditahan. */}
@@ -260,7 +260,7 @@ function CurrentPlanCard() {
   )
 }
 
-/** pill status paket — jujur untuk tiga keadaan: aktif, expired, belum diketahui. */
+/** pill status paket - jujur untuk tiga keadaan: aktif, expired, belum diketahui. */
 function PlanPill() {
   const { plan, planKnown, expired, isLifetime } = useSubscriptionGate()
 
@@ -292,22 +292,22 @@ function PlanPill() {
 
 
 /* ── kartu 2: AI Token fuel gauge (inventaris #18) ─────────────────────────────
-   Semua angka datang dari `lib/ai-quota.ts` — kartu ini tidak menyimpan satu pun
+   Semua angka datang dari `lib/ai-quota.ts` - kartu ini tidak menyimpan satu pun
    kuota, jadi ia, kartu sidebar, banner Home, dan dokumen /terms sepakat.
 
    Struktur mengikuti contoh PRD 4915–4933 (bar + pemisahan base quota vs token
    tambahan + rincian per aktivitas), tapi DIPUTAR ke framing SISA: isian bar =
    kuota yang masih tersisa, tanpa kata habis/limit & tanpa warna merah. Dua
-   kolam TIDAK digabung jadi satu persen — kuota dasar (berlaku SEKALI di bulan
+   kolam TIDAK digabung jadi satu persen - kuota dasar (berlaku SEKALI di bulan
    pertama paket, tanpa refill otomatis) adalah angka utama; token add-on punya
    barisnya sendiri.
    Sejak prompt 24, baris token add-on itu IKUT hidup: ia membaca pembelian dari
    modal Top Up, dan sejak paket 42 ia juga membaca LIMPAHAN pemakaian lewat satu
-   snapshot kuota (`useAiQuota()` di `lib/ai-usage-store.ts`) — jadi banner kuota
+   snapshot kuota (`useAiQuota()` di `lib/ai-usage-store.ts`) - jadi banner kuota
    di Home dan angka di kartu ini tidak mungkin beda cerita. */
 function FuelGaugeCard() {
   /* Satu snapshot kuota HIDUP (paket 42): angka di kartu ini turun setiap kali
-     user memakai AI/voice/OCR dan naik saat top up — sama persis dengan kartu
+     user memakai AI/voice/OCR dan naik saat top up - sama persis dengan kartu
      sidebar, banner Home, dan header AI Coach (`lib/ai-usage-store.ts`). */
   const quota = useAiQuota()
   const baseLeftPct = quota.remainingPct
@@ -317,7 +317,7 @@ function FuelGaugeCard() {
   const { planId, planKnown } = useSubscriptionGate()
   const pq = planQuota(planId)
 
-  /* Kartu jujur untuk paket tanpa AI: tidak ada tangki, tidak ada top up —
+  /* Kartu jujur untuk paket tanpa AI: tidak ada tangki, tidak ada top up -
      yang ada penjelasan + jalan ke halaman paket. */
   if (planKnown && !pq.aiEnabled) {
     return (
@@ -349,7 +349,7 @@ function FuelGaugeCard() {
           "Tanpa batas" di kanan judul sudah menyatakan hal yang sama tanpa
           mengulang janji fair-use di setiap layar. */}
 
-      {/* bar sisa KUOTA DASAR — nada hangat (mint → olive → cantelope), bukan alarm.
+      {/* bar sisa KUOTA DASAR - nada hangat (mint → olive → cantelope), bukan alarm.
           Paket tanpa batas tidak punya bar: tidak ada yang bisa menyusut. */}
       {!pq.unlimited && (
         <>
@@ -376,7 +376,7 @@ function FuelGaugeCard() {
         </>
       )}
 
-      {/* pemisahan kolam — "base quota vs add-on" yang diminta inventaris #18.
+      {/* pemisahan kolam - "base quota vs add-on" yang diminta inventaris #18.
           PAKET TANPA BATAS (paket 104) tidak punya kolam yang bisa dihitung:
           menampilkan "sisa token" di bawah "Tanpa batas" adalah dua cerita di satu
           kartu, persis keluhan pemilik produk soal kartu sidebar. */}
@@ -409,7 +409,7 @@ function FuelGaugeCard() {
         </dl>
       )}
 
-      {/* rincian per aktivitas — angka turunan tabel kanon PRD 4778–4786 */}
+      {/* rincian per aktivitas - angka turunan tabel kanon PRD 4778–4786 */}
       {!pq.unlimited && (
         <>
           <p className="mt-4 text-[11px] font-medium tracking-[0.16em] text-forest-muted uppercase">
@@ -456,7 +456,7 @@ function FuelGaugeCard() {
             })}
           </ul>
 
-          {/* STATE KUOTA HABIS (paket 42): dijelaskan apa adanya — apa yang berhenti
+          {/* STATE KUOTA HABIS (paket 42): dijelaskan apa adanya - apa yang berhenti
               (voice & scan struk) dan apa yang TETAP jalan (catat manual), plus dua
               jalan keluarnya. Tombol yang mati tanpa penjelasan = teka-teki. */}
           {quota.exhausted && (
@@ -474,7 +474,7 @@ function FuelGaugeCard() {
 /* ── section: riwayat pembayaran (nyata, per akun) ─────────────────────────────
    Sumbernya `/api/billing/purchases` → tabel `purchases` milik akun ini. Tidak
    ada lagi daftar contoh: kalau akun belum pernah membayar, kartunya KOSONG dan
-   mengatakannya — bukan diisi kwitansi karangan supaya "kelihatan penuh". */
+   mengatakannya - bukan diisi kwitansi karangan supaya "kelihatan penuh". */
 
 /** tampilan tiap status pembayaran (label dari `BILLING_COPY`, warna di sini) */
 const PURCHASE_STATUS_VIEW: Record<
@@ -512,14 +512,14 @@ function formatPurchaseDate(paidAt: string | null, createdAt: string | null): st
   }).format(date)
 }
 
-/** satu keadaan kosong/gagal — judul, satu kalimat, jalan keluar opsional */
+/** satu keadaan kosong/gagal - judul, satu kalimat, jalan keluar opsional */
 function HistoryNotice({
   title,
   body,
   onRetry,
 }: {
   title: string
-  /** keterangan tambahan — opsional; empty state cukup satu kalimat + aksi */
+  /** keterangan tambahan - opsional; empty state cukup satu kalimat + aksi */
   body?: string
   onRetry?: () => void
 }) {
@@ -599,7 +599,7 @@ function BillingHistorySection() {
                 </span>
                 <span className="shrink-0 text-right">
                   <span className="block text-[14px] font-medium text-forest tabular-nums">
-                    {item.amount > 0 ? formatIDR(item.amount) : '—'}
+                    {item.amount > 0 ? formatIDR(item.amount) : '-'}
                   </span>
                   <span
                     className={cn(

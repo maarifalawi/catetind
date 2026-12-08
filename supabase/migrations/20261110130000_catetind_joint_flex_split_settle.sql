@@ -6,8 +6,8 @@
 --
 --   1. Pembagian "Bagi Rata" DULU selalu ke SEMUA anggota. Padahal pada dompet
 --      3–4 orang sering hanya 3 orang yang ikut makan malam. Daftar peserta
---      sekarang disimpan di `split_members` (array id anggota) — bukan hanya di
---      memori perangkat orang yang menginput — sehingga perangkat anggota lain
+--      sekarang disimpan di `split_members` (array id anggota) - bukan hanya di
+--      memori perangkat orang yang menginput - sehingga perangkat anggota lain
 --      menghitung porsi yang PERSIS sama setelah membaca ulang dari server.
 --      Persentase & nominal juga berlaku untuk seluruh anggota (tidak lagi
 --      dipaksa "dua sisi").
@@ -167,9 +167,9 @@ create policy joint_transactions_member_update on public.joint_transactions
 /*
  * `catetind_joint_access()` dipakai klien untuk MEMBEDAKAN tiga keadaan yang
  * dulu tampak sama:
- *   · `owner`  — pemilik dompet;
- *   · `member` — anggota (boleh membuka seluruh fitur tanpa langganan sendiri);
- *   · `none`   — bukan anggota: dompet sudah dihapus / ia sudah dikeluarkan.
+ *   · `owner`  - pemilik dompet;
+ *   · `member` - anggota (boleh membuka seluruh fitur tanpa langganan sendiri);
+ *   · `none`   - bukan anggota: dompet sudah dihapus / ia sudah dikeluarkan.
  * Tanpa pembeda ini, perangkat anggota hanya tahu "bacaan server kosong" dan
  * tidak bisa membersihkan dompet hantu di penyimpanan lokalnya.
  */
@@ -194,7 +194,7 @@ revoke all on function public.catetind_joint_access(uuid) from public, anon;
 grant execute on function public.catetind_joint_access(uuid) to authenticated;
 
 /* Pemilik mengeluarkan anggota. Pemilik TIDAK bisa mengeluarkan dirinya sendiri
-   (itu artinya menghapus dompet — jalurnya `delete joint_wallets`). */
+   (itu artinya menghapus dompet - jalurnya `delete joint_wallets`). */
 create or replace function public.catetind_remove_joint_member(
   p_wallet uuid,
   p_user uuid
@@ -238,7 +238,7 @@ grant execute on function public.catetind_is_joint_member(uuid, uuid) to authent
 
 -- ── 6. Realtime penuh: dompet, anggota, transaksi ───────────────────────────
 /* Tanpa `joint_wallets` di publication, anggota lain tidak pernah menerima
-   sinyal bahwa dompetnya DIHAPUS — layarnya tetap menampilkan dompet hantu
+   sinyal bahwa dompetnya DIHAPUS - layarnya tetap menampilkan dompet hantu
    sampai aplikasi ditutup. `replica identity full` supaya payload DELETE
    membawa kolomnya (termasuk `owner_id`, yang dipakai policy RLS realtime). */
 do $$

@@ -50,21 +50,21 @@ import {
 import { useLiveFunds } from '@/lib/money/funds-store'
 
 /* ── Monthly Review & Target Setup (inventaris #i · PRD 1878–1918) ───────────
-   Modal penuh dua panel — "ritual" bulanan: user berhenti sejenak, melihat recap
+   Modal penuh dua panel - "ritual" bulanan: user berhenti sejenak, melihat recap
    bulan lalu, lalu MEMUTUSKAN satu angka kecil untuk bulan ini.
 
    Tiga pagar yang menentukan baik/buruknya modal ini:
 
    1. TIDAK MENGARANG ANGKA. Kalau ambang data minimum (PRD 574–582) belum
       lewat, panel 1 menampilkan kartu sabar + progress, bukan savings rate dari
-      pembagian data tipis. Gerbangnya ada di `canShowRecap()` — bukan di sini.
+      pembagian data tipis. Gerbangnya ada di `canShowRecap()` - bukan di sini.
    2. TIDAK MENUNTUT. "Skip, nanti aja" menutup tanpa modal kedua & tanpa toast
       menyindir. Buka ulang manual tersedia dari kartu Target di Home.
    3. CEPAT. Panel 2 selesai < 20 detik: angka sudah terisi, tombol ± untuk
       menggeser, chip celengan untuk quick-pick. CTA-nya di zona ibu jari.
 
    Shell-nya (backdrop, drag-down mobile, MODAL TENGAH di desktop) memakai
-   geometri & gestur yang SAMA dengan Rekap Mingguan — sejak audit "Weekly Recap
+   geometri & gestur yang SAMA dengan Rekap Mingguan - sejak audit "Weekly Recap
    Layout" kedua popup ini sengaja satu keluarga: dua momen berbeda (ritual
    bulanan vs ringkasan pekan) tetapi dengan bahasa visual yang identik. */
 
@@ -78,7 +78,7 @@ const PANELS: { id: PanelId; label: string; icon: ReactNode }[] = [
 /* Celengan + nominal saran dihitung dari STORE (`useFundsStore()`), bukan dari
    konstanta seed: celengan yang baru ditanam user harus bisa dipilih sebagai
    tujuan target bulanan ini. Angkanya tetap datang dari `monthlyNeeded()` di
-   lib/data/budget.ts — bukan hitungan ulang di sini — jadi saran di modal, kartu
+   lib/data/budget.ts - bukan hitungan ulang di sini - jadi saran di modal, kartu
    Target di Home, dan halaman /budget tidak bisa berbeda. */
 
 export function MonthlyReviewModal({
@@ -90,20 +90,20 @@ export function MonthlyReviewModal({
   onSave,
 }: {
   open: boolean
-  /** kunci bulan berjalan `YYYY-MM` — dasar pre-fill & penanda "sudah dibuka" */
+  /** kunci bulan berjalan `YYYY-MM` - dasar pre-fill & penanda "sudah dibuka" */
   monthKey: string
   /** target terakhir yang disimpan user (null = belum pernah) */
   saved: SavedMonthlyTarget | null
   /** recap bulan lalu dari CATATAN NYATA user (dihitung `useMonthlyReview()`) */
   recap: MonthlyRecap
-  /** tutup modal — apa pun alasannya, bulan ini tidak ditagih lagi */
+  /** tutup modal - apa pun alasannya, bulan ini tidak ditagih lagi */
   onClose: () => void
   /** simpan target bulan ini (localStorage diurus hook, bukan modal) */
   onSave: (target: { amount: number; fundId: number | null }) => void
 }) {
   const { money } = usePrivacy()
   const router = useRouter()
-  /* daftar celengan untuk quick-pick — dibaca dari store yang sama dengan kartu
+  /* daftar celengan untuk quick-pick - dibaca dari store yang sama dengan kartu
      "Tabungan Impian" di Home & halaman /budget (paket 46), minus celengan yang
      sudah dihapus user (`useLiveFunds`, paket 60.2) */
   const funds = useLiveFunds()
@@ -113,12 +113,12 @@ export function MonthlyReviewModal({
   const { inputLocked } = useSubscriptionGate()
 
   const [panel, setPanel] = useState<PanelId>('recap')
-  /** angka awal hasil pre-fill — disimpan supaya chip "balik ke angka awal" tahu
+  /** angka awal hasil pre-fill - disimpan supaya chip "balik ke angka awal" tahu
    *  harus kembali ke mana, dan supaya asal angkanya bisa dijelaskan ke user */
   const [prefill, setPrefill] = useState<PrefillTarget>(() =>
     prefillTarget(recap, saved, monthKey),
   )
-  /** digit mentah (tanpa pemisah) — satu-satunya sumber kebenaran nominal target */
+  /** digit mentah (tanpa pemisah) - satu-satunya sumber kebenaran nominal target */
   const [digits, setDigits] = useState(() => String(prefillTarget(recap, saved, monthKey).amount))
   const [fundId, setFundId] = useState<number | null>(null)
   const [entered, setEntered] = useState(false)
@@ -140,7 +140,7 @@ export function MonthlyReviewModal({
     setFundId(next.fundId)
   }, [open, monthKey, recap, saved])
 
-  /* Escape menutup — sama seperti sheet lain; tombol tutup langsung difokuskan */
+  /* Escape menutup - sama seperti sheet lain; tombol tutup langsung difokuskan */
   useEffect(() => {
     if (!open) return
     closeRef.current?.focus()
@@ -189,12 +189,12 @@ export function MonthlyReviewModal({
   }
 
   /**
-   * "Let's go! 🧩" — target disimpan lewat hook (localStorage bukan urusan modal).
+   * "Let's go! 🧩" - target disimpan lewat hook (localStorage bukan urusan modal).
    * Toast-nya menyebut angka + celengan yang dipilih, plus jalan pintas SETOR ke
    * /budget: modal ini sengaja TIDAK meniru logika setoran yang sudah ada di sana.
    */
   function handleSubmit() {
-    /* kunci ganda — tombolnya sudah `disabled`, tapi guard tetap di sini supaya
+    /* kunci ganda - tombolnya sudah `disabled`, tapi guard tetap di sini supaya
        tidak ada jalur pemanggilan lain yang bisa menembusnya */
     if (inputLocked) return
     const finalAmount = clampTarget(amount)
@@ -215,7 +215,7 @@ export function MonthlyReviewModal({
   const isBottomSheet = useIsBottomSheet()
   const { dragY, dragging, flinging, handlers } = useSheetDrag({ enabled: isBottomSheet, onClose })
 
-  /* transform ditulis inline hanya saat drag/fling — kalau tidak, biarkan class
+  /* transform ditulis inline hanya saat drag/fling - kalau tidak, biarkan class
      transition yang mengatur buka & tutup normal */
   const sheetStyle: CSSProperties = flinging
     ? { transform: 'translateY(100%)', transition: 'transform 240ms cubic-bezier(0.4,0,1,1)' }
@@ -233,7 +233,7 @@ export function MonthlyReviewModal({
       inert={!open}
       aria-hidden={!open}
     >
-      {/* backdrop — ikut meredup saat panel ditarik ke bawah */}
+      {/* backdrop - ikut meredup saat panel ditarik ke bawah */}
       <button
         type="button"
         aria-label={COPY.close}
@@ -248,7 +248,7 @@ export function MonthlyReviewModal({
 
       {/* panel: bottom sheet di mobile, MODAL TENGAH di desktop ────────────────
           Gaya disamakan dengan Rekap Mingguan (audit "Weekly Recap Layout"): dua
-          popup ini satu keluarga, jadi geometrinya identik — bukan panel kanan
+          popup ini satu keluarga, jadi geometrinya identik - bukan panel kanan
           440px lagi yang terasa sesak/timpang dari grid Dashboard. */}
       <div
         role="dialog"
@@ -262,7 +262,7 @@ export function MonthlyReviewModal({
             : 'translate-y-full opacity-0 lg:translate-y-3 lg:scale-[0.98]',
         )}
       >
-        {/* zona drag (mobile): handle saja — tanpa teks petunjuk */}
+        {/* zona drag (mobile): handle saja - tanpa teks petunjuk */}
         <div
           {...handlers}
           style={{ touchAction: 'none' }}
@@ -270,13 +270,13 @@ export function MonthlyReviewModal({
         >
           <div className="mx-auto h-1.5 w-10 rounded-full bg-ink/15" aria-hidden />
         </div>
-        {/* handle statis di desktop (modal tengah — tanpa swipe) */}
+        {/* handle statis di desktop (modal tengah - tanpa swipe) */}
         <div
           className="mx-auto mt-3 hidden h-1.5 w-10 shrink-0 rounded-full bg-ink/15 lg:block"
           aria-hidden
         />
 
-        {/* kepala modal — sapaan hangat, bukan instruksi */}
+        {/* kepala modal - sapaan hangat, bukan instruksi */}
         <div className="mt-3 flex shrink-0 items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-2xl font-medium leading-tight tracking-tight text-forest">
@@ -294,7 +294,7 @@ export function MonthlyReviewModal({
           </button>
         </div>
 
-        {/* tab dua panel — segmented control di dalam track sage, GAYA SAMA
+        {/* tab dua panel - segmented control di dalam track sage, GAYA SAMA
             dengan Rekap Mingguan (satu bahasa visual untuk kedua popup, bukan
             lagi dua pill bertaut ring) */}
         <div
@@ -327,7 +327,7 @@ export function MonthlyReviewModal({
           })}
         </div>
 
-        {/* progress dua panel — di alur normal (bukan absolute) supaya tidak
+        {/* progress dua panel - di alur normal (bukan absolute) supaya tidak
             menimpa tab; segmen aktif lebih panjang sebagai penanda posisi,
             bahasa yang SAMA dengan penanda slide Rekap Mingguan */}
         <div className="mt-2.5 flex shrink-0 gap-1" aria-hidden>
@@ -343,7 +343,7 @@ export function MonthlyReviewModal({
           ))}
         </div>
 
-        {/* isi panel — hanya area ini yang scroll; kepala & CTA tetap diam */}
+        {/* isi panel - hanya area ini yang scroll; kepala & CTA tetap diam */}
         <div
           ref={bodyRef}
           data-lenis-prevent
@@ -378,7 +378,7 @@ export function MonthlyReviewModal({
           </div>
         </div>
 
-        {/* footer — aksi utama di ZONA IBU JARI (PRD 2141–2145): "Skip" sengaja
+        {/* footer - aksi utama di ZONA IBU JARI (PRD 2141–2145): "Skip" sengaja
             kecil di kiri supaya tidak terasa seperti pilihan yang salah, CTA-nya
             lebar di kanan. Tidak ada dialog kedua & tidak ada toast menyindir. */}
         <div className="mt-3 flex shrink-0 items-center gap-2 border-t border-soil/12 pt-3 pb-[env(safe-area-inset-bottom)]">
@@ -444,7 +444,7 @@ function MetaTag({ icon, children }: { icon: ReactNode; children: ReactNode }) {
   )
 }
 
-/** warna lingkaran ikon per jenis angka — hijau = masuk, amber = keluar,
+/** warna lingkaran ikon per jenis angka - hijau = masuk, amber = keluar,
  *  mint = yang disisihkan (bahasa warna uang yang sama dengan halaman lain) */
 const TILE_TONE = {
   income: 'bg-sage text-forest',
@@ -483,7 +483,7 @@ function StatTile({
   )
 }
 
-/* ── PANEL 1 — RECAP BULAN LALU ───────────────────────────────────────────────
+/* ── PANEL 1 - RECAP BULAN LALU ───────────────────────────────────────────────
    Dua wajah yang sengaja saling eksklusif:
    • data cukup  → angka recap + status target + snapshot tanaman
    • data tipis  → KARTU SABAR saja (tanpa satu pun nominal/klaim). Ini pagar
@@ -521,7 +521,7 @@ function RecapPanel({ recap }: { recap: MonthlyRecap }) {
 
       {ready ? (
         <>
-          {/* tiga angka inti — semua nominal ikut tombol mata global */}
+          {/* tiga angka inti - semua nominal ikut tombol mata global */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <StatTile
               tone="income"
@@ -556,7 +556,7 @@ function RecapPanel({ recap }: { recap: MonthlyRecap }) {
             {recap.setAside > 0 && ` ${COPY.setAsideNote(money(recap.setAside))}`}
           </p>
 
-          {/* status target bulan lalu — ✅ atau ⏳, dua-duanya tanpa menyalahkan.
+          {/* status target bulan lalu - ✅ atau ⏳, dua-duanya tanpa menyalahkan.
               Kalau user belum pernah menyimpan target untuk bulan itu, kartunya
               TIDAK ditampilkan sama sekali: "Rp 0" akan jadi klaim palsu. */}
           {recap.targetKnown && (
@@ -589,7 +589,7 @@ function RecapPanel({ recap }: { recap: MonthlyRecap }) {
             </div>
           )}
 
-          {/* snapshot papan puzzle — tanpa angka level/streak (kanon Domain 3B) */}
+          {/* snapshot papan puzzle - tanpa angka level/streak (kanon Domain 3B) */}
           <div className="flex items-center gap-4 rounded-2xl bg-cream p-4 ring-1 ring-soil/12">
             <div className="w-16 shrink-0">
               <PlantIllustration stage={recap.puzzleStage} />
@@ -603,7 +603,7 @@ function RecapPanel({ recap }: { recap: MonthlyRecap }) {
           </div>
         </>
       ) : (
-        /* kartu sabar — tidak ada satu nominal/klaim pun di dalamnya */
+        /* kartu sabar - tidak ada satu nominal/klaim pun di dalamnya */
         <div className="rounded-2xl bg-hud-amber/10 p-4 ring-1 ring-hud-amber/25">
           <div className="flex items-start gap-3">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-hud-amber/20 text-hud-terracotta">
@@ -615,7 +615,7 @@ function RecapPanel({ recap }: { recap: MonthlyRecap }) {
             </div>
           </div>
 
-          {/* progress unlock — engagement yang jujur: menambah catatan, bukan menebak */}
+          {/* progress unlock - engagement yang jujur: menambah catatan, bukan menebak */}
           <div className="mt-3.5">
             <div className="flex items-center justify-between gap-2 text-[12px] font-medium text-forest-muted">
               <span className="tabular-nums">{readiness.progressLabel}</span>
@@ -648,7 +648,7 @@ function RecapPanel({ recap }: { recap: MonthlyRecap }) {
   )
 }
 
-/* ── PANEL 2 — SET TARGET BULAN INI ───────────────────────────────────────────
+/* ── PANEL 2 - SET TARGET BULAN INI ───────────────────────────────────────────
    Tujuannya satu: user selesai < 20 detik. Karena itu angkanya SUDAH terisi
    (beserta alasan asal angkanya), penggeser ± untuk fine-tune, dan chip celengan
    untuk quick-pick kontribusi. Tidak ada langkah wajib kedua, tidak ada
@@ -675,7 +675,7 @@ function TargetPanel({
   onFundChange: (id: number | null) => void
   onStep: (delta: number) => void
   onReset: () => void
-  /** saran celengan dari STORE (paket 46) — daftar kosong = blok quick-pick
+  /** saran celengan dari STORE (paket 46) - daftar kosong = blok quick-pick
    *  disembunyikan seluruhnya, bukan menyisakan bagian kosong */
   funds: FundSuggestion[]
 }) {
@@ -684,9 +684,9 @@ function TargetPanel({
 
   return (
     <div className="space-y-4">
-      {/* pertanyaan PERSIS dari inventaris #i — dengan angka yang sudah terisi
+      {/* pertanyaan PERSIS dari inventaris #i - dengan angka yang sudah terisi
           CATATAN PRIVASI: nominal di field ini adalah INPUT user sendiri (yang
-          sedang ia putuskan), bukan angka yang dibaca dari data — sama seperti
+          sedang ia putuskan), bukan angka yang dibaca dari data - sama seperti
           field nominal di ContributeSheet, jadi tidak disensor. Semua angka yang
           datang dari data (recap panel 1, saran celengan, asal angka di hint,
           target tersimpan di kartu Home & toast) tetap lewat `money()`. */}
@@ -707,7 +707,7 @@ function TargetPanel({
         </p>
       </div>
 
-      {/* penggeser cepat — fine-tune tanpa mengetik ulang dari awal */}
+      {/* penggeser cepat - fine-tune tanpa mengetik ulang dari awal */}
       <div className="flex flex-wrap items-center gap-2">
         {steps.map((delta) => (
           <button
@@ -742,7 +742,7 @@ function TargetPanel({
         </p>
       )}
 
-      {/* quick-pick celengan — satu ketukan memilih, saran nominal dari
+      {/* quick-pick celengan - satu ketukan memilih, saran nominal dari
           `monthlyNeeded()`. Disembunyikan seluruhnya kalau tidak ada celengan
           yang masih bisa ditambah (jangan menyisakan bagian kosong). */}
       {funds.length > 0 && (

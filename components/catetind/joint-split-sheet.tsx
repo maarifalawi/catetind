@@ -27,8 +27,8 @@ import { cn } from '@/lib/utils'
    bersama) · 3. Nominal Custom (isi satu sisi, sisi lain dihitung otomatis) ·
    4. "Yang ini gue yang bayar" (100% satu orang).
 
-   Semua mode menghasilkan DRAFT dengan bentuk yang sama — satu `SplitSpec`
-   (`lib/data/joint-ledger.ts`) — jadi halaman Joint cukup menyimpan satu objek
+   Semua mode menghasilkan DRAFT dengan bentuk yang sama - satu `SplitSpec`
+   (`lib/data/joint-ledger.ts`) - jadi halaman Joint cukup menyimpan satu objek
    kecil per transaksi dan tidak ada bentuk kedua yang bisa dibaca salah.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -60,9 +60,9 @@ export function JointSplitSheet({
 }: {
   open: boolean
   onClose: () => void
-  /** tombol "kembali" di header — kembali ke form Catat Bareng (isian utuh) */
+  /** tombol "kembali" di header - kembali ke form Catat Bareng (isian utuh) */
   onBack?: () => void
-  /** nominal transaksi — basis hitung mode persentase & nominal */
+  /** nominal transaksi - basis hitung mode persentase & nominal */
   total: number
   initial?: JointSplitDraft
   onSave: (draft: JointSplitDraft) => void
@@ -130,7 +130,7 @@ export function JointSplitSheet({
   const percentOf = (id: string) => Math.max(0, Math.min(100, Number(percents[id] ?? '0') || 0))
   const amountOf = (id: string) => Math.max(0, Number(amountDigits[id] ?? '0') || 0)
 
-  /** sisi pasangan (dua orang) = sisa nominal — auto-kalkulasi real-time */
+  /** sisi pasangan (dua orang) = sisa nominal - auto-kalkulasi real-time */
   const nominalMine = Number(mineDigits || '0')
   const nominalPartner = Math.max(0, total - nominalMine)
 
@@ -168,7 +168,7 @@ export function JointSplitSheet({
   function toggleParticipant(id: string) {
     setParticipants((current) => {
       if (current.includes(id)) {
-        /* minimal satu peserta — dompet tidak boleh membagi ke nol orang */
+        /* minimal satu peserta - dompet tidak boleh membagi ke nol orang */
         return current.length <= 1 ? current : current.filter((item) => item !== id)
       }
       return [...current, id]
@@ -245,7 +245,7 @@ export function JointSplitSheet({
         </span>
       </div>
 
-      {/* mode pembagian — SEMUA mode tersedia untuk semua jumlah anggota.
+      {/* mode pembagian - SEMUA mode tersedia untuk semua jumlah anggota.
           Keterangan tiap mode sengaja TIDAK ditulis lagi: pil + kendali di
           bawahnya sudah menjelaskan sendiri, dan paragrafnya memenuhi layar. */}
       <ChoicePills
@@ -285,7 +285,7 @@ export function JointSplitSheet({
                         {person.name}
                       </span>
                       <span className="shrink-0 text-[12.5px] font-medium tabular-nums text-forest-muted">
-                        {checked ? moneyLabel(equalEach, false) : '—'}
+                        {checked ? moneyLabel(equalEach, false) : '-'}
                       </span>
                     </label>
                   </li>
@@ -426,7 +426,7 @@ export function JointSplitSheet({
         </RevealStep>
       </div>
 
-      {/* ringkasan hasil pembagian — selalu terlihat sebelum simpan */}
+      {/* ringkasan hasil pembagian - selalu terlihat sebelum simpan */}
       <div className="mt-4 rounded-2xl bg-hud-sage/15 px-4 py-3 ring-1 ring-hud-sage/30">
         <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-forest-soft">
           Hasil pembagian
@@ -531,7 +531,7 @@ function PercentSlider({
         <span className="absolute inset-x-0 top-1/2 h-2.5 -translate-y-1/2 overflow-hidden rounded-full bg-hud-amber/30">
           <span className="block h-full bg-hud-sage/80" style={{ width: `${percent}%` }} />
         </span>
-        {/* pegangan di batas dua sisi — begeser = dua sisi ikut menyesuaikan */}
+        {/* pegangan di batas dua sisi - begeser = dua sisi ikut menyesuaikan */}
         <motion.span
           aria-hidden
           animate={{ scale: dragging ? 1.14 : 1 }}

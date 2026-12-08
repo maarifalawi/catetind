@@ -1,4 +1,4 @@
-# Laporan 51 — Satu Store untuk Tagihan (+ "Lunas" yang Benar-benar Menggerakkan Uang)
+# Laporan 51 - Satu Store untuk Tagihan (+ "Lunas" yang Benar-benar Menggerakkan Uang)
 
 **Status:** selesai diimplementasikan & divalidasi · **Paket:** temuan **E** laporan 46 · **Fase 13**
 · **Depends on:** paket 47 (`scope` di model) · **Menutup:** `bills-screen.tsx:71` (`useState(INITIAL_BILLS)`),
@@ -18,9 +18,9 @@ alur "Hapus Akun" untuk domain tagihan.
 
 | # | Bukti (lokasi lama) | Status | Bukti perbaikan |
 |---|---|---|---|
-| 1 | `bills-screen.tsx:71` `useState(INITIAL_BILLS)` | ✅ FIXED | `useBillsStore()` + `liveBills(snapshot)` — 0 `useState` daftar tagihan di halaman |
+| 1 | `bills-screen.tsx:71` `useState(INITIAL_BILLS)` | ✅ FIXED | `useBillsStore()` + `liveBills(snapshot)` - 0 `useState` daftar tagihan di halaman |
 | 2 | `bills-screen.tsx:117-135` `handleMarkPaid()` hanya `setBills(... isPaidThisMonth: true)` + toast LUNAS | ✅ FIXED | `handleMarkPaid()` → sheet dompet → `markBillPaid()` (baris kas + status dalam satu panggilan) |
-| 3 | `bills-screen.tsx:145-192` hapus + Undo hanya `setBills(...)` | ✅ FIXED | `deleteBill()` (tombstone) + `restoreBill()` — status lunasnya ikut kembali |
+| 3 | `bills-screen.tsx:145-192` hapus + Undo hanya `setBills(...)` | ✅ FIXED | `deleteBill()` (tombstone) + `restoreBill()` - status lunasnya ikut kembali |
 | 4 | `bills-screen.tsx:195-210` `handleSaveBill()` tambah & edit | ✅ FIXED | `addBill()` / `editBill()` (id & jejak uang dijaga store) |
 | 5 | `lib/data/help.ts:749` ekspor membaca konstanta `INITIAL_BILLS` | ✅ FIXED | `buildHelpExportPayload(now, bills, …)`; `help-center-screen.tsx` mengoper `liveBills(getBillsSnapshot())` |
 | 6 | `lib/money/export.ts` tidak memuat tagihan sama sekali | ✅ FIXED | bagian `bills` + `counts.bills` + batas jujur; `EXPORT_SCHEMA_VERSION` naik ke **2** |
@@ -30,7 +30,7 @@ alur "Hapus Akun" untuk domain tagihan.
 | 10 | `bill-notif-nudge` disebut membaca daftar tagihan | ⚠️ TIDAK BERLAKU | komponen itu tidak pernah membaca tagihan: isinya izin `Notification` + localStorage (`NOTIF_NUDGE_KEY`) |
 
 **Akar masalahnya satu:** tagihan hidup di `useState` halaman, jadi (a) tidak bertahan setelah
-refresh, (b) tidak ikut file ekspor, dan (c) "LUNAS" tidak menyentuh kas sama sekali — jenis temuan
+refresh, (b) tidak ikut file ekspor, dan (c) "LUNAS" tidak menyentuh kas sama sekali - jenis temuan
 yang sama dengan audit #1 paket 41 dan dilarang kanon "jujur di setiap klaim" (PRD 244).
 
 ---
@@ -41,7 +41,7 @@ yang sama dengan audit #1 paket 41 dan dilarang kanon "jujur di setiap klaim" (P
 ### 2.1 Hapus = TOMBSTONE, bukan `filter`
 State-nya `{ bills, removedIds, hydrated }`. `deleteBill()` **menyimpan barisnya** dan memasang
 tombstone, jadi Undo (`restoreBill()`) mengembalikan tagihan **beserta status "lunas bulan ini" dan
-`paidRowId`-nya** — hal yang mustahil kalau hapus cuma `filter`. `liveBills(snapshot)` yang menyaring
+`paidRowId`-nya** - hal yang mustahil kalau hapus cuma `filter`. `liveBills(snapshot)` yang menyaring
 tombstone untuk semua pembaca (daftar, tameng, waterfall, timeline, ekspor), sehingga tidak ada satu
 pun dari mereka yang perlu tahu soal tombstone.
 
@@ -50,7 +50,7 @@ menghapus tagihannya bukan alasan menghapus jejak uang itu (dikunci test).
 
 ### 2.2 `markBillPaid()` = pembungkus `postExpense()`, bukan salinan logika
 Urutannya sengaja: (1) validasi (tagihan ada & belum lunas, dompet dikenal ledger, nominal > 0, saldo
-cukup) → (2) baris kas ditulis lewat `postExpense()` — jalur yang sama dengan seluruh pengeluaran lain
+cukup) → (2) baris kas ditulis lewat `postExpense()` - jalur yang sama dengan seluruh pengeluaran lain
 di app (`appendRow` → `commit` → penjaga invariant ledger) → (3) baru statusnya berubah + `paidRowId`
 disimpan. `null` = ditolak dan **tidak ada satu pun bagian yang ditulis**, bukan ditulis sebagian lalu
 diklaim berhasil.
@@ -60,25 +60,25 @@ dompet asing (`OVO`, yang ada di `BILL_WALLET_OPTIONS` tapi **tidak** ada di led
 pembayaran tidak boleh melebihi isi dompet.
 
 ### 2.3 `editBill()` menjaga jejak uang, `addBill()` tidak menerima `paidRowId`
-Dua field `isPaidThisMonth` & `paidRowId` **tidak** boleh ikut ditambal dari form edit — kalau boleh,
+Dua field `isPaidThisMonth` & `paidRowId` **tidak** boleh ikut ditambal dari form edit - kalau boleh,
 satu field form bisa mencabut stempel LUNAS tanpa membalikkan baris kasnya (dua cerita lagi). Nilainya
 selalu dikembalikan ke nilai lama setelah spread patch, dan `addBill()` sengaja membuang `paidRowId`
 dari inputnya: jejak uang hanya boleh lahir dari `markBillPaid()`. Keduanya dikunci test.
 
 ### 2.4 `unmarkBillPaid()` = `removeRow` **+ pengembalian uang** (temuan saat implementasi)
 Paket ini meminta pembatalan memakai `removeRow`. Saat diuji, ternyata **`removeRow()` tidak
-mengembalikan saldo** di repo ini — itu kanon yang disengaja dan sudah dikunci test
+mengembalikan saldo** di repo ini - itu kanon yang disengaja dan sudah dikunci test
 (`lib/money/store.test.ts`: *"yang dihapus barisnya, bukan uangnya"*). Artinya `removeRow` saja akan
 meninggalkan saldo user terpotong untuk pembayaran yang ia batalkan, tanpa satu baris pun yang bisa
 menjelaskannya.
 
 Karena itu `unmarkBillPaid()` melakukan **dua langkah** yang saling melengkapi:
-1. `removeRow(paidRowId)` — baris pembayarannya hilang dari SEMUA pembaca (Riwayat, Home, `/wallet`,
+1. `removeRow(paidRowId)` - baris pembayarannya hilang dari SEMUA pembaca (Riwayat, Home, `/wallet`,
    `/wallet/[id]`);
-2. `postBalanceAdjustment()` — **satu-satunya jalur mengembalikan uang tanpa menulis ulang riwayat** —
+2. `postBalanceAdjustment()` - **satu-satunya jalur mengembalikan uang tanpa menulis ulang riwayat** -
    dengan nama sendiri (`BILL_UNPAID_REVERSAL_NOTE`: "Batal bayar Kredivo") dan kategori `Tagihan`.
    `BalanceAdjustmentInput` diberi `note`/`category` opsional (default copy Smart Sync tetap sama)
-   supaya barisnya tidak terbaca sebagai "pemasukan tak tercatat" — kalimat yang membuat user mengira
+   supaya barisnya tidak terbaca sebagai "pemasukan tak tercatat" - kalimat yang membuat user mengira
    mendapat uang entah dari mana.
 
 Membatalkan dua kali ditolak, jadi uangnya tidak pernah kembali dua kali.
@@ -86,11 +86,11 @@ Membatalkan dua kali ditolak, jadi uangnya tidak pernah kembali dua kali.
 ### 2.5 Ekspor mengikuti pola paket 46 & 50
 `collectExportSources()` membaca `liveBills(getBillsSnapshot())`; file ekspor punya bagian `bills` +
 `counts.bills`, dan batas jujurnya menyebut bahwa tagihan dibaca dari store perangkat. Karena bentuk
-file berubah, **`EXPORT_SCHEMA_VERSION` naik ke 2** — aturan yang ditulis di file itu sendiri.
+file berubah, **`EXPORT_SCHEMA_VERSION` naik ke 2** - aturan yang ditulis di file itu sendiri.
 `buildHelpExportPayload()` tetap **fungsi murni** (daftar tagihan dioper sebagai argumen dengan default
 seed) karena `lib/data/*` tidak menyentuh store React.
 
-### 2.6 Copy toast "Lunas" (keputusan copy — diminta paket ini)
+### 2.6 Copy toast "Lunas" (keputusan copy - diminta paket ini)
 `MARK_PAID_TOAST` berubah dari `${name} LUNAS! ✅` menjadi:
 
 ```
@@ -100,8 +100,8 @@ MARK_PAID_TOAST(name, amount, walletName) →  "Kredivo Rp 350.000 lunas dari BC
 Alasannya: kalimat "LUNAS" tanpa nominal & dompet adalah bentuk klaim yang justru ditutup paket ini.
 Sekarang toast-nya menyebut **berapa** dan **dari mana**, plus satu baris pendukung *"Saldo dompetnya
 sudah berkurang & catatannya masuk Riwayat"* dan tombol **Batal** (membalikkan baris kasnya). Kalau
-user menutup sheet tanpa memilih, yang muncul justru `MARK_PAID_SHEET_COPY.closedNote` —
-*"Belum ada yang dibayar — status tagihannya masih seperti semula."* — bukan stempel.
+user menutup sheet tanpa memilih, yang muncul justru `MARK_PAID_SHEET_COPY.closedNote` -
+*"Belum ada yang dibayar - status tagihannya masih seperti semula."* - bukan stempel.
 
 Catatan angka: contoh di prompt (Kredivo Rp 420.000) hanya ilustrasi; data demo repo ini Kredivo
 **Rp 350.000**, dan bukti di §4/§5 memakai angka yang benar-benar ada di repo.
@@ -109,17 +109,17 @@ Catatan angka: contoh di prompt (Kredivo Rp 420.000) hanya ilustrasi; data demo 
 ### 2.7 Yang SENGAJA tidak dilakukan
 1. **`shield-meter`, `bill-timeline`, `salary-waterfall` tetap presentasional (menerima `bills` lewat
    props).** Alasannya: ketiganya komponen satu tanggung jawab, dan pencarian kode membuktikan **tidak
-   ada pemanggil lain** di repo ini selain `bills-screen.tsx` — jadi props yang kini berasal dari store
+   ada pemanggil lain** di repo ini selain `bills-screen.tsx` - jadi props yang kini berasal dari store
    sudah berarti satu sumber, tanpa menambah ketergantungan tersembunyi ke store di dalam komponen
    tampilan.
 2. **Sheet "Tandai Lunas" tidak punya field tanggal.** Pembayaran selalu tercatat pada `TODAY_ISO`
-   demo (`2026-09-25`) — sama seperti patokan `CURRENT_DAY` halaman ini. Tanggal yang bisa dipilih user
+   demo (`2026-09-25`) - sama seperti patokan `CURRENT_DAY` halaman ini. Tanggal yang bisa dipilih user
    adalah tambahan yang tidak diminta paket ini, dan menambahkannya berarti memindahkan lagi patokan
    bulan demo.
 3. **Baris kas lama milik tagihan seed tidak dikarang.** Empat tagihan contoh sudah berstatus "Lunas"
    sejak seed dan **tidak** punya baris ledger (baris itu tidak pernah ada). Karena itu `paidRowId`
    hanya diisi pembayaran yang benar-benar dilakukan user; `unmarkBillPaid()` pada tagihan seed hanya
-   mencabut stempelnya dan hasilnya menyebut `row: null` — bukan pura-pura menghapus baris yang tidak
+   mencabut stempelnya dan hasilnya menyebut `row: null` - bukan pura-pura menghapus baris yang tidak
    ada.
 4. **Tidak menyentuh kalender** (paket 56 yang mencabut ramalan) dan tidak mengubah `CURRENT_DAY`
    maupun nominal seed tagihan.
@@ -191,7 +191,7 @@ lingkungan test (jalur memory yang sama dengan app saat IndexedDB diblokir). Isi
 ## 6. Validasi (dijalankan, hasil apa adanya)
 
 ```bash
-pnpm theme:audit          # ✔ palet bersih — 328 file diperiksa, tidak ada warna di luar palet
+pnpm theme:audit          # ✔ palet bersih - 328 file diperiksa, tidak ada warna di luar palet
 pnpm exec tsc --noEmit    # 0 error (exit 0; juga dijalankan dengan --incremental false)
 pnpm test                 # 31 file · 433 test hijau (20 test baru bills-store + 1 export + 1 account)
 pnpm build                # ✓ Compiled successfully (exit 0), 37 route ter-render
@@ -207,7 +207,7 @@ Smoke test produksi (`next start -p 3013–3014`, hasil apa adanya dari SSR HTML
 | `/wallet` | 200 | halaman dompet terbuka |
 | `/history` | 200 | Riwayat terbuka |
 
-Catatan: angka demo **tidak bergeser** — daftar seed tetap 6 tagihan, saldo dompet tetap
+Catatan: angka demo **tidak bergeser** - daftar seed tetap 6 tagihan, saldo dompet tetap
 BCA Rp 1.450.000 / GoPay Rp 350.000 / Tunai Rp 50.000 sebelum user menekan apa pun.
 
 ---
@@ -215,9 +215,9 @@ BCA Rp 1.450.000 / GoPay Rp 350.000 / Tunai Rp 50.000 sebelum user menekan apa p
 ## 7. Hal yang belum bisa diverifikasi (batas jujur)
 
 1. **Perilaku IndexedDB di browser sungguhan** (mode privat, kuota penuh, dua tab) belum diuji di
-   perangkat — yang diuji adalah jalur logikanya (persist + `mergeBillsState` + purge) dan jalur
+   perangkat - yang diuji adalah jalur logikanya (persist + `mergeBillsState` + purge) dan jalur
    memory yang sama yang dipakai app saat IndexedDB diblokir.
-2. **Tidak ada sinkronisasi antar-perangkat** — sama seperti tiga store lain; di produksi barulah
+2. **Tidak ada sinkronisasi antar-perangkat** - sama seperti tiga store lain; di produksi barulah
    `insert`/`update`/`delete` ke tabel `bills` (tabelnya sudah ada + RLS).
 3. **Empat tagihan seed yang "Lunas" tidak punya baris ledger** (barisnya tidak pernah ada di ledger
    mock) sehingga `unmarkBillPaid()` pada tagihan itu hanya mencabut stempelnya (`row: null`).
@@ -229,7 +229,7 @@ BCA Rp 1.450.000 / GoPay Rp 350.000 / Tunai Rp 50.000 sebelum user menekan apa p
    **auditable** di file ekspor (ditandai `removed: true`).
 5. **Koreksi saldo pembatalan** dipakai karena itu satu-satunya jalur pengembalian uang tanpa menulis
    ulang riwayat. Alternatif yang sengaja TIDAK diambil: mengubah `walletBalance()` agar melewati
-   tombstone — itu akan membalik kanon "hapus catatan ≠ uang kembali" dan mematahkan test
+   tombstone - itu akan membalik kanon "hapus catatan ≠ uang kembali" dan mematahkan test
    `lib/money/store.test.ts`.
 6. **Belum diuji dengan klik sungguhan di browser**: animasi stempel LUNAS (sekarang langsung di grup
    "Sudah Dibayar"), haptic, buka/tutup sheet, dan toast Batal. Yang diperiksa: jalur kode, SSR HTML,
@@ -237,7 +237,7 @@ BCA Rp 1.450.000 / GoPay Rp 350.000 / Tunai Rp 50.000 sebelum user menekan apa p
 7. **Pesan penolakan di sheet** memakai satu kalimat (`MARK_PAID_SHEET_COPY.rejected`) untuk sisa
    alasan penolakan store (mis. tagihan sudah berubah di tab lain); pemeriksaan saldo & nominal
    memiliki kalimatnya sendiri (`insufficient` / `invalid`). Dicatat sebagai calon perbaikan copy.
-8. **`bill-notif-nudge`** tetap seperti semula (tidak pernah membaca daftar tagihan) — disebut di
+8. **`bill-notif-nudge`** tetap seperti semula (tidak pernah membaca daftar tagihan) - disebut di
    paket, tapi tidak ada perubahan yang diperlukan di sana.
 
 

@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// PAGAR JAWABAN AI COACH — MURNI (tanpa store, tanpa jaringan, tanpa JSX).
+// PAGAR JAWABAN AI COACH - MURNI (tanpa store, tanpa jaringan, tanpa JSX).
 //
 // Dua hal yang TIDAK BOLEH lagi lolos dari mulut AI Coach:
 //
@@ -11,12 +11,12 @@
 //
 //   2. JAWABAN DI LUAR KONTEKS. Peran AI di app ini satu: menemani keuangan
 //      pribadi user (PRD 244 + guardrail OJK). Pertanyaan koding, tugas sekolah,
-//      politik, resep, atau soal AI-nya sendiri harus DITOLAK — bukan dijawab
+//      politik, resep, atau soal AI-nya sendiri harus DITOLAK - bukan dijawab
 //      sebagai asisten umum (`detectOutOfScope`).
 //
 // Kenapa modul ini dipakai DUA sisi (route server sebagai pagar terakhir, hook
 // chat sebagai pagar pertama): supaya aturannya mustahil berbeda. Karena itu ia
-// sengaja bebas dari store/hook — satu-satunya isinya aturan bahasa.
+// sengaja bebas dari store/hook - satu-satunya isinya aturan bahasa.
 // ---------------------------------------------------------------------------
 
 /**
@@ -32,7 +32,7 @@ function tokenizeWords(text: string): string[] {
 }
 
 /**
- * Jarak edit (Levenshtein) dua kata — cukup untuk toleransi salah ketik ringan.
+ * Jarak edit (Levenshtein) dua kata - cukup untuk toleransi salah ketik ringan.
  * Implementasi dua baris (bukan matriks penuh) supaya murah dipanggil berkali-kali
  * dan tidak butuh dependency baru.
  */
@@ -57,7 +57,7 @@ export function editDistance(a: string, b: string): number {
 }
 
 /**
- * Teks menyebut salah satu kata kunci — PERSIS, tanpa toleransi salah ketik.
+ * Teks menyebut salah satu kata kunci - PERSIS, tanpa toleransi salah ketik.
  *
  * Dipakai untuk daftar yang salah tafsirnya MAHAL: menolak pertanyaan yang
  * sebenarnya sah lebih merugikan daripada menjawab satu pertanyaan nyasar. Kata
@@ -87,7 +87,7 @@ export function mentionsWord(
 }
 
 /**
- * Teks menyebut salah satu kata kunci — TOLERAN salah ketik.
+ * Teks menyebut salah satu kata kunci - TOLERAN salah ketik.
  *
  * Ambangnya sengaja konservatif supaya tidak menelan kata lain:
  *   · kata kunci ≤ 3 huruf  → harus persis (terlalu pendek untuk ditoleransi);
@@ -122,7 +122,7 @@ export function mentionsWordLoose(text: string, keywords: readonly string[]): bo
 
 /**
  * Kata yang MEMBATALKAN penolakan: selama pesannya menyentuh uang/keuangan,
- * model yang menjawab — termasuk pertanyaan investasi, yang punya guardrail
+ * model yang menjawab - termasuk pertanyaan investasi, yang punya guardrail
  * sendiri di prompt (edukatif + disclaimer), bukan penolakan.
  */
 const FINANCE_WORDS = [
@@ -192,7 +192,7 @@ const FINANCE_WORDS = [
      konteks: "beli tiket film 100k" adalah catatan pengeluaran, bukan pertanyaan
      film. Kata aksi di sini SENGAJA tidak menyerap kata yang ambigu sebagai
      pertanyaan (mis. "obat" tetap topik, jadi "obat apa untuk batuk?" tetap
-     ditolak — sementara "beli obat 50k" lolos lewat "beli"). */
+     ditolak - sementara "beli obat 50k" lolos lewat "beli"). */
   'beli',
   'makan',
   'minum',
@@ -221,7 +221,7 @@ const FINANCE_WORDS = [
 
 /**
  * Topik yang jelas bukan urusan app ini. Daftarnya SENGAJA berupa frasa/kata
- * yang khas — bukan kategori luas seperti "seni" — supaya penolakannya tidak
+ * yang khas - bukan kategori luas seperti "seni" - supaya penolakannya tidak
  * pernah menelan pertanyaan keuangan yang tidak sengaja mirip.
  */
 const OUT_OF_SCOPE_TOPICS = [
@@ -230,7 +230,7 @@ const OUT_OF_SCOPE_TOPICS = [
   'siapa kamu',
   'kamu model apa',
   'kamu ai apa',
-  /* varian "lo/gue" — sejak AI Coach bicara dengan gaya tongkrongan, user
+  /* varian "lo/gue" - sejak AI Coach bicara dengan gaya tongkrongan, user
      menulis dengan kata yang sama. Tanpa varian ini, "lo siapa?" lolos ke
      model dan dijawab sebagai asisten umum. */
   'lo siapa',
@@ -372,15 +372,15 @@ export function detectOutOfScope(text: string): boolean {
  * Pola kalimat yang mengklaim AI BARU SAJA menulis/mengubah data user.
  *
  * Pagar ini memeriksa balasan BARU saja (bukan riwayat percakapan). Kalimat jujur
- * yang dibuat SETELAH pencatatan — `buildRecordedReply()` di
- * `lib/ai/coach-context.ts` — dibentuk di klien sesudah barisnya benar-benar
+ * yang dibuat SETELAH pencatatan - `buildRecordedReply()` di
+ * `lib/ai/coach-context.ts` - dibentuk di klien sesudah barisnya benar-benar
  * tertulis, jadi ia memang berbunyi "sudah aku catat"; yang dilarang adalah MODEL
  * mengucapkannya, karena model tidak bisa menulis apa pun ke ledger.
  */
 const CLAIM_PATTERNS: readonly RegExp[] = [
   /* "sudah/udah/telah [aku] catat|simpan|masukkan|input|update|potong|kurangi" */
   /\b(udah|sudah|telah|dah)\s+(aku\s+|gue\s+|saya\s+)?(catat|catet|mencatat|mencatet|catatkan|simpan|menyimpan|masukin|masukkan|memasukkan|input|menginput|update|mengubah|potong|memotong|kurangi|mengurangi)\b/i,
-  /* balasan yang DIBUKA dengan "Oke/Sip, aku catat" — klaim tanpa kata "sudah" */
+  /* balasan yang DIBUKA dengan "Oke/Sip, aku catat" - klaim tanpa kata "sudah" */
   /^(oke|ok|okei|sip|siap|baik|baiklah|done|beres)\b[^\n]{0,24}\b(aku|gue|saya)\s+(catat|catet|simpan|masukin|masukkan|input)\b/i,
   /* "sudah tercatat / tersimpan / terinput" */
   /\b(udah|sudah|telah)\s+(tercatat|tercatet|tersimpan|terinput|terekam)\b/i,

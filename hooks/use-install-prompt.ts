@@ -20,13 +20,13 @@ export type InstallOutcome = 'accepted' | 'dismissed' | 'unavailable'
 function isStandalone(): boolean {
   if (typeof window === 'undefined') return false
   const fromMediaQuery = window.matchMedia('(display-mode: standalone)').matches
-  /* iOS Safari (legacy) belum ikut display-mode — punya flag sendiri */
+  /* iOS Safari (legacy) belum ikut display-mode - punya flag sendiri */
   const iosLegacy = (navigator as Navigator & { standalone?: boolean }).standalone === true
   return fromMediaQuery || iosLegacy
 }
 
 /**
- * useInstallPrompt — pembungkus Web API `beforeinstallprompt`.
+ * useInstallPrompt - pembungkus Web API `beforeinstallprompt`.
  *
  * Alur: browser membayar event saat app memenuhi syarat install (manifest +
  * service worker + HTTPS) → event kita tahan supaya prompt bawaan tidak muncul
@@ -41,7 +41,7 @@ export function useInstallPrompt() {
     setIsInstalled(isStandalone())
 
     function onBeforeInstallPrompt(event: Event) {
-      /* tahan dialog bawaan browser — kita buka saat user klik tombol kita */
+      /* tahan dialog bawaan browser - kita buka saat user klik tombol kita */
       event.preventDefault()
       setDeferredPrompt(event as BeforeInstallPromptEvent)
     }
@@ -68,7 +68,7 @@ export function useInstallPrompt() {
     }
   }, [])
 
-  /** buka dialog install native — mengembalikan pilihan user (accept/dismiss) */
+  /** buka dialog install native - mengembalikan pilihan user (accept/dismiss) */
   const install = useCallback(async (): Promise<InstallOutcome> => {
     if (!deferredPrompt) return 'unavailable'
 
@@ -77,7 +77,7 @@ export function useInstallPrompt() {
       await deferredPrompt.prompt()
       const { outcome } = await deferredPrompt.userChoice
       if (outcome === 'accepted') setIsInstalled(true)
-      /* event hanya bisa dipakai sekali — dibuang supaya tombol tidak jadi mati */
+      /* event hanya bisa dipakai sekali - dibuang supaya tombol tidak jadi mati */
       setDeferredPrompt(null)
       return outcome
     } catch {

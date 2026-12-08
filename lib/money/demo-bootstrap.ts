@@ -20,7 +20,7 @@ import { INITIAL_BILLS } from '@/lib/data/bills'
 import { INITIAL_PHYSICAL_ASSETS } from '@/lib/data/wealth'
 import { JOINT_DEFAULT_CATEGORY, JOINT_ME } from '@/lib/data/joint'
 
-/* ── BOOT DEMO — DATA CONTOH DITULIS LEWAT STORE (paket 65 · Tugas A) ─────────
+/* ── BOOT DEMO - DATA CONTOH DITULIS LEWAT STORE (paket 65 · Tugas A) ─────────
    Sebelum paket ini, data contoh "akun demo" adalah KONSTANTA yang di-inject
    langsung ke state awal setiap store. Akibatnya data itu bukan data user:
    tidak persisten, tidak bisa diedit/dihapus, dan tidak konsisten antar halaman.
@@ -28,13 +28,13 @@ import { JOINT_DEFAULT_CATEGORY, JOINT_ME } from '@/lib/data/joint'
    Modul ini mengubahnya: data contoh AKUN DEMO benar-benar DITULIS lewat API tulis
    yang SAMA dengan data user (`addWalletAccount`, `postExpense`, `addFund`,
    `contributeToFund`, `addBill`, `addInvestment`, `addDebt`, `addJointTransaction`,
-   `addPhysicalAsset`) — jadi ia hidup sebagai baris sungguhan: persisten di
+   `addPhysicalAsset`) - jadi ia hidup sebagai baris sungguhan: persisten di
    IndexedDB, bisa diedit/dihapus, dan muncul di SEMUA halaman karena memang baris
    nyata (satu sumber kebenaran, bukan daftar kedua).
 
    IDEMPOTEN: satu penanda di localStorage (`SEED_MARKER_KEY`) + penanda memory
    mencegah data menumpuk tiap reload. Di produksi (tanpa `NEXT_PUBLIC_DEMO=1`)
-   fungsi ini TIDAK PERNAH dipanggil — lihat `DemoSeedGate`.
+   fungsi ini TIDAK PERNAH dipanggil - lihat `DemoSeedGate`.
 
    ── CERITA AKUN DEMO (isi seed di bawah) ─────────────────────────────────────
    Satu persona yang sengaja DIBUAT RELATABLE, bukan angka "sultan": anak 20-an
@@ -43,19 +43,19 @@ import { JOINT_DEFAULT_CATEGORY, JOINT_ME } from '@/lib/data/joint'
    tipis. Yang ditulis ke store:
 
      · Dompet  : BCA 1.650.000 · GoPay 320.000 · ShopeePay 85.000 · Tunai 65.000
-                 (Σ = Rp 2.120.000 — sisa uang yang benar-benar ada di tangan)
+                 (Σ = Rp 2.120.000 - sisa uang yang benar-benar ada di tangan)
      · Uang    : pemasukan 7.300.000 (gaji pokok tanggal 1 + tunjangan yang
                  menyusul), pengeluaran 5.180.000 (6 kategori harian: kos+listrik,
                  makan/GoFood, transfer ortu, kopi & nongkrong, ojol/KRL,
                  self-reward Shopee)
      · Ekor daftar: dua baris NON-pengeluaran berjam paling malam di hari
-                 berjalan — tunjangan masuk (uang masuk) & top up GoPay (pindah
-                 dana) — supaya kartu "Transaksi Terakhir" tidak berbunyi lima
+                 berjalan - tunjangan masuk (uang masuk) & top up GoPay (pindah
+                 dana) - supaya kartu "Transaksi Terakhir" tidak berbunyi lima
                  baris "-Rp" semua. Ditulis `seedRecentActivity`.
      · Gelombang: tagihan bulanan (kos · listrik · transfer ortu) dipasang pada
                  RASIO bulan yang sudah berjalan (`anchorDayISO`), bukan tanggal
                  tetap, supaya grafik "Arus Uang" bergelombang dari tanggal 1
-                 sampai HARI INI — bukan satu puncak di awal lalu rata. Rincian
+                 sampai HARI INI - bukan satu puncak di awal lalu rata. Rincian
                  & alasannya ada di catatan "PENGELUARAN BULAN INI, DISEBAR
                  SAMPAI HARI INI" di `seedExpenses`.
      · Celengan: "Nabung Liburan ke Bali" (target 5.000.000, terkumpul 1.250.000
@@ -65,11 +65,11 @@ import { JOINT_DEFAULT_CATEGORY, JOINT_ME } from '@/lib/data/joint'
 
    CATATAN JUJUR: nominal di atas dipilih supaya saldo dompet = `opening + Σ
    baris ledger` jatuh PERSIS di angka target. Karena itu `opening` tiap dompet
-   BUKAN saldo awal yang "kelihatan" — ia hanya titik nol sebelum baris seed
+   BUKAN saldo awal yang "kelihatan" - ia hanya titik nol sebelum baris seed
    ditulis. Setoran celengan sengaja bertanggal BULAN SEBELUMNYA supaya tidak
    mengacaukan donut & "Transaksi Terakhir" bulan berjalan. Dua baris ekor
    (`seedRecentActivity`: tunjangan masuk & top up GoPay) juga sudah "dibayar" di
-   `opening` — jadi angka target di atas, total 2.120.000, dan Σ pemasukan 7,3jt
+   `opening` - jadi angka target di atas, total 2.120.000, dan Σ pemasukan 7,3jt
    tidak bergeser sedikit pun oleh variasi itu. */
 
 const SEED_MARKER_KEY = 'catet-ind-demo-seeded'
@@ -81,7 +81,7 @@ const SEED_MARKER_KEY = 'catet-ind-demo-seeded'
 
    Kenapa perlu "fresh start": data demo hidup di store yang SAMA dengan data
    user (IndexedDB perangkat ini). Kalau perangkat sudah berisi catatan lain
-   (sisa percobaan sebelumnya), persona demo akan TERCAMPUR — persis yang bikin
+   (sisa percobaan sebelumnya), persona demo akan TERCAMPUR - persis yang bikin
    "demo" tampil sebagai akun orang lain (saldo, nama dompet, dan transaksi yang
    bukan milik cerita). Karena itu, saat versinya belum cocok, state perangkat
    dibuang DULU:
@@ -90,7 +90,7 @@ const SEED_MARKER_KEY = 'catet-ind-demo-seeded'
      2. tulis penanda `…:cleared`, lalu MUAT ULANG halaman SEKALI.
 
    Reload itu bukan hiasan: ia satu-satunya cara memastikan state di MEMORY
-   (modul store yang sudah hidup saat halaman dibuka) benar-benar lahir kosong —
+   (modul store yang sudah hidup saat halaman dibuka) benar-benar lahir kosong -
    tanpa itu, hidrasi yang sedang berjalan bisa mengembalikan data lama tepat
    setelah dibersihkan. Setelah reload, penandanya `…:cleared` dan persona
    ditulis seperti biasa.
@@ -98,7 +98,7 @@ const SEED_MARKER_KEY = 'catet-ind-demo-seeded'
    Yang TIDAK disentuh: data di server (Supabase). Fresh start ini murni LOKAL. */
 const DEMO_SEED_VERSION = '5'
 const CLEARED_MARKER = `${DEMO_SEED_VERSION}:cleared`
-/** penanda cadangan di sessionStorage — penjaga agar reload tidak bisa berulang */
+/** penanda cadangan di sessionStorage - penjaga agar reload tidak bisa berulang */
 const FRESH_START_FLAG = 'catet-demo-fresh-start'
 
 let memoryMarker: string | null = null
@@ -154,7 +154,7 @@ function markFreshStarted(): void {
   try {
     window.sessionStorage.setItem(FRESH_START_FLAG, '1')
   } catch {
-    /* sessionStorage diblokir — penanda localStorage yang jadi pegangan */
+    /* sessionStorage diblokir - penanda localStorage yang jadi pegangan */
   }
 }
 
@@ -167,7 +167,7 @@ async function purgeDeviceStorage(): Promise<void> {
   await clearMoneyState()
   if (typeof window === 'undefined') return
   purgeStorageKeys(window.localStorage)
-  /* penanda ditulis SETELAH penyapuan — kalau tidak, ia ikut terbuang */
+  /* penanda ditulis SETELAH penyapuan - kalau tidak, ia ikut terbuang */
   writeMarker(CLEARED_MARKER)
 }
 
@@ -183,12 +183,12 @@ export function resetDemoSeedMarker(): void {
   try {
     window.localStorage.removeItem(SEED_MARKER_KEY)
   } catch {
-    /* tidak ada yang bisa dilakukan — penanda memory sudah kosong */
+    /* tidak ada yang bisa dilakukan - penanda memory sudah kosong */
   }
 }
 
 /**
- * Tulis data contoh akun demo lewat API tulis store — SEKALI saja.
+ * Tulis data contoh akun demo lewat API tulis store - SEKALI saja.
  * @param options.force `true` = tetap menyemai walau store sudah berisi baris.
  *   HANYA dipakai jalur review desain yang eksplisit menyalakan
  *   `NEXT_PUBLIC_DEMO_ALLOW_SESSION=1` (lihat `DemoSeedGate`). Default `false`:
@@ -202,11 +202,11 @@ export function seedDemoDataOnce(options: { force?: boolean } = {}): boolean {
   /* ── TIDAK BOLEH MENUMPUK DI ATAS DATA NYATA ───────────────────────────────
      Penanda localStorage hanya menjaga "sekali per perangkat". Begitu penanda
      itu hilang (localStorage dibersihkan browser, mode privat, ganti profil),
-     dulu persona demo ditulis DI ATAS apa pun yang sudah ada — termasuk baris
+     dulu persona demo ditulis DI ATAS apa pun yang sudah ada - termasuk baris
      transaksi user. Hasilnya angka yang tidak pernah dibuat user (dan, karena
      `appendRow` mengirim ke server, baris contoh itu masuk ke akun).
      Sekarang: kalau store sudah berisi baris, seed menolak berjalan. Perangkat
-     yang benar-benar mau dijadikan demo bisa direset dulu ("fresh start") —
+     yang benar-benar mau dijadikan demo bisa direset dulu ("fresh start") -
      atau reviewer memakai `force` lewat env yang memang untuk itu. */
   if (!options.force && getMoneySnapshot().rows.length > 0) return false
   /* Cache perangkat belum selesai dibaca → "belum ada baris" BUKAN berarti
@@ -214,12 +214,12 @@ export function seedDemoDataOnce(options: { force?: boolean } = {}): boolean {
      ini bisa membuang data akun yang sedang dibaca. */
   if (typeof window !== 'undefined' && !getMoneySnapshot().hydrated && !options.force) return false
 
-  /* ── FRESH START — hanya di BROWSER, dan hanya sekali per versi ─────────────
+  /* ── FRESH START - hanya di BROWSER, dan hanya sekali per versi ─────────────
      Tiga syarat, semuanya penting supaya reload tidak bisa berulang tanpa akhir:
-       · `markerPersistable()` — kalau penanda tidak bisa disimpan, reload
+       · `markerPersistable()` - kalau penanda tidak bisa disimpan, reload
          berikutnya akan mengulang fresh start selamanya (mode privat/blokir);
-       · belum `…:cleared` — jangan membersihkan dua kali;
-       · belum pernah fresh start di tab ini — jaring pengaman kalau penanda
+       · belum `…:cleared` - jangan membersihkan dua kali;
+       · belum pernah fresh start di tab ini - jaring pengaman kalau penanda
          localStorage gagal tersimpan.
 
      Di SSR/test (`window` tidak ada) blok ini dilewati: memang tidak ada state
@@ -267,8 +267,8 @@ export function seedDemoDataOnce(options: { force?: boolean } = {}): boolean {
 }
 
 /* ── UANG & TANGGAL CERITA ────────────────────────────────────────────────────
-   Gaji persona demo datang dalam DUA baris — gaji pokok di tanggal 1 dan
-   tunjangan yang menyusul — supaya daftar "Transaksi Terakhir" punya baris uang
+   Gaji persona demo datang dalam DUA baris - gaji pokok di tanggal 1 dan
+   tunjangan yang menyusul - supaya daftar "Transaksi Terakhir" punya baris uang
    MASUK di hari berjalan (bukan cuma pengeluaran). Yang dibaca konfigurasi
    `monthlyIncome` tetap SATU angka: TOTALNYA (`DEMO_INCOME`), jadi jatah harian
    tidak berubah oleh pemecahan baris ini. */
@@ -276,7 +276,7 @@ const DEMO_SALARY = 7_000_000
 const DEMO_ALLOWANCE = 300_000
 const DEMO_INCOME = DEMO_SALARY + DEMO_ALLOWANCE
 
-/** tanggal ISO `n` hari sebelum hari ini — DIJEPIT supaya tidak keluar bulan berjalan */
+/** tanggal ISO `n` hari sebelum hari ini - DIJEPIT supaya tidak keluar bulan berjalan */
 function daysAgoISO(n: number): string {
   const now = new Date()
   const day = now.getDate()
@@ -300,7 +300,7 @@ function elapsedDays(): number {
   return Math.max(1, new Date().getDate())
 }
 
-/** tanggal ISO untuk "hari ke-n bulan ini" — DIJEPIT ke rentang 1..hari ini */
+/** tanggal ISO untuk "hari ke-n bulan ini" - DIJEPIT ke rentang 1..hari ini */
 function dayOfMonthISO(n: number): string {
   const now = new Date()
   const day = Math.min(Math.max(1, n), now.getDate())
@@ -314,7 +314,7 @@ function dayOfMonthISO(n: number): string {
  * Kenapa RASIO, bukan tanggal tetap: kartu "Arus Uang" menggambar SATU TITIK PER
  * HARI, jadi bentuk gelombangnya wajib ikut tanggal seed dijalankan. Tagihan
  * yang dipatok "tanggal 12" akan menumpuk SEMUA di tanggal 3 kalau demo dibuka
- * tanggal 3 (lewat penjepitan `dayOfMonthISO`) — dan gelombangnya balik jadi
+ * tanggal 3 (lewat penjepitan `dayOfMonthISO`) - dan gelombangnya balik jadi
  * "cuma di awal", persis keluhan yang ditutup seed versi 4. Dengan rasio, puncak
  * tagihan selalu jatuh di ~sepertiga / ~dua pertiga bulan berjalan, di tanggal
  * berapa pun demo itu dibuka.
@@ -327,13 +327,13 @@ function anchorDayISO(ratio: number): string {
  * Bagi `total` ke `slots` hari dengan VARIASI tetap, tapi jumlahnya PERSIS.
  *
  * Kenapa tidak rata: kartu "Arus Uang" menggambar SATU TITIK PER HARI, jadi
- * pembagian rata sempurna menghasilkan garis mendatar — sama tidak realistisnya
+ * pembagian rata sempurna menghasilkan garis mendatar - sama tidak realistisnya
  * dengan garis berpaku (semua pengeluaran menumpuk di dua tanggal).
  *
  * Kenapa tidak membulatkan tiap hari sendiri-sendiri: sisa pembulatan membuat
  * Σ baris melenceng dari total kategori yang dipakai donut. Di sini tiap angka
  * dibulatkan ke `step` (biar nominalnya wajar dibaca), lalu sisanya disebar ke
- * hari-hari terbesar — tidak pernah ditumpuk ke satu hari.
+ * hari-hari terbesar - tidak pernah ditumpuk ke satu hari.
  */
 function spreadAmounts(total: number, slots: number, step = 500): number[] {
   if (slots <= 0 || total <= 0) return []
@@ -421,7 +421,7 @@ interface SeedExpense {
 /* ── DOMPET: `opening` di bawah BUKAN saldo yang "kelihatan" ──────────────────
    Saldo yang dibaca halaman selalu `opening + Σ baris ledger` (lihat
    `lib/money/ledger.ts`). Karena seed di bawah menulis gaji 7,3jt masuk ke BCA
-   dan pengeluaran dari dompet-dompet ini, `opening` di sini sengaja kecil — ia
+   dan pengeluaran dari dompet-dompet ini, `opening` di sini sengaja kecil - ia
    hanya titik nol supaya SALDO AKHIR jatuh persis di angka target cerita:
 
      BCA 1.650.000 · GoPay 320.000 · ShopeePay 85.000 · Tunai 65.000
@@ -431,10 +431,10 @@ interface SeedExpense {
    `seedRecentActivity` memindahkan Rp 200.000 dari BCA ke GoPay, jadi `opening`
    BCA naik 100.000 → 300.000 dan GoPay turun 950.000 → 750.000. Σ `opening`
    TIDAK berubah (tetap 1.250.000), dan SALDO AKHIR tiap dompet tetap angka
-   target di atas — pindah dana netral untuk total uang, bukan uang baru. */
+   target di atas - pindah dana netral untuk total uang, bukan uang baru. */
 function seedWallets(): SeededWallets {
   /* Idempoten: kalau dompet bernama sama sudah ada (seed ulang `force`, atau
-     perangkat demo yang sudah pernah diisi), PAKAI yang ada — jangan menambah
+     perangkat demo yang sudah pernah diisi), PAKAI yang ada - jangan menambah
      dompet kembar yang sekarang ditolak store. */
   const existing = (name: string) =>
     getMoneySnapshot().wallets.find(
@@ -485,7 +485,7 @@ function seedWallets(): SeededWallets {
 
 function seedMoneySettings(): void {
   /* Kartu "Jatah Hari Ini" menampilkan CTA "Atur pemasukanmu dulu" selama
-     `monthlyIncome` belum diisi (`hasConfiguredIncome`) — jadi demo WAJIB
+     `monthlyIncome` belum diisi (`hasConfiguredIncome`) - jadi demo WAJIB
      mengonfigurasi ini supaya jatah harian benar-benar muncul. Cicilan 0
      (ceritanya tanpa paylater), jadi jatah = (gaji − pengeluaran) ÷ sisa hari. */
   saveUserMoneySettings({ monthlyIncome: DEMO_INCOME, totalInstallments: 0 })
@@ -498,7 +498,7 @@ function seedIncome(bcaId: string): void {
 
      Nilainya GAJI POKOK saja (`DEMO_SALARY`): sisanya (`DEMO_ALLOWANCE`) masuk
      sebagai baris terpisah di `seedRecentActivity`, dan TOTAL keduanya tetap
-     `DEMO_INCOME` — angka yang sama dengan `monthlyIncome`. */
+     `DEMO_INCOME` - angka yang sama dengan `monthlyIncome`. */
   postIncome({
     walletId: bcaId,
     amount: DEMO_SALARY,
@@ -510,26 +510,26 @@ function seedIncome(bcaId: string): void {
 }
 
 /**
- * Dua baris TERAKHIR di hari berjalan — variasi kartu "Transaksi Terakhir"
+ * Dua baris TERAKHIR di hari berjalan - variasi kartu "Transaksi Terakhir"
  * (paket 96).
  *
  * KENAPA ADA: seluruh pengeluaran seed jatuh dari tanggal 1 sampai HARI INI,
  * jadi daftar 7-hari-terakhir di Home (yang dipotong 5 baris) berisi pengeluaran
- * saja — user melihat lima baris "-Rp" berturut-turut, padahal uang masuk &
+ * saja - user melihat lima baris "-Rp" berturut-turut, padahal uang masuk &
  * pindah dana adalah bagian normal hidup sehari-hari. Dua baris ini mengisi
  * ekornya: satu uang MASUK (mint, tanda `+`) dan satu pindah dana (netral,
  * tanda `⇄`), jadi kartunya bercampur apa adanya.
  *
  * ATURAN YANG DIPATUHI (bukan kebetulan):
- *   1. DITULIS PALING AKHIR — `appendRow` menyisipkan baris baru di DEPAN, jadi
+ *   1. DITULIS PALING AKHIR - `appendRow` menyisipkan baris baru di DEPAN, jadi
  *      yang terakhir ditulis = yang paling atas di kartu;
- *   2. JAMNYA PALING MALAM (22:15 & 22:30) — lebih lambat dari jam seed
+ *   2. JAMNYA PALING MALAM (22:15 & 22:30) - lebih lambat dari jam seed
  *      termalam yang mungkin ada di hari ini (`Gojek ke stasiun (malam)` 22:10,
  *      self-reward Shopee 21:30), jadi urutan "terbaru dulu" tetap utuh walau
  *      seed dijalankan tanggal 1 (saat semua jangkar terjepit ke hari ini);
  *   3. ANGKA CERITA TIDAK BERGESER: tunjangan 300.000 adalah bagian dari
  *      `DEMO_INCOME` (gaji pokoknya dikurangi sebesar itu di `seedIncome`), dan
- *      pindah dana 200.000 netral untuk total saldo — keduanya sudah dilunasi di
+ *      pindah dana 200.000 netral untuk total saldo - keduanya sudah dilunasi di
  *      `opening` BCA/GoPay (lihat catatan di `seedWallets`). Σ pemasukan tetap
  *      7.300.000, Σ pengeluaran tetap 5.180.000, total dompet tetap 2.120.000.
  */
@@ -566,7 +566,7 @@ function seedExpenses({ bcaId, gopayId, shopeepayId }: SeededWallets): void {
      user. Menyisipkan urut waktu membuat Riwayat berbunyi sebagai kronologi,
      bukan campuran kategori yang lompat-lompat tanggal. */
   const draft: SeedExpense[] = []
-  /** catat satu baris pengeluaran — `time` supaya jam di Riwayat masuk akal */
+  /** catat satu baris pengeluaran - `time` supaya jam di Riwayat masuk akal */
   const spend = (
     walletId: string,
     note: string,
@@ -587,13 +587,13 @@ function seedExpenses({ bcaId, gopayId, shopeepayId }: SeededWallets): void {
      Kenapa tidak boleh menumpuk di awal (paket seed versi 4): kartu "Arus Uang"
      menggambar SATU TITIK PER HARI di atas sumbu yang puncaknya ditentukan gaji
      (7,3jt). Saat semua tagihan besar jatuh di tanggal 1–4, sisa bulan cuma
-     berisi Rp 60–180 rb/hari — 1–5 piksel di kanvas 10jt. Hasilnya satu puncak
+     berisi Rp 60–180 rb/hari - 1–5 piksel di kanvas 10jt. Hasilnya satu puncak
      tinggi di ujung kiri lalu GARIS RATA sampai "hari ini", dan gelombangnya
      terbaca seperti "pengeluaran gue berhenti", bukan "sisa bulan belum jalan".
 
      Aturan barunya:
-       1. tagihan besar dipasang lewat `anchorDayISO(ratio)` — rasio dari bulan
-          yang SUDAH berjalan — jadi puncak gelombangnya selalu tersebar
+       1. tagihan besar dipasang lewat `anchorDayISO(ratio)` - rasio dari bulan
+          yang SUDAH berjalan - jadi puncak gelombangnya selalu tersebar
           (tanggal 1 · ~⅓ · ~⅔ · ~⅞ bulan berjalan), bukan menumpuk di awal;
        2. kos dibayar DUA KALI (DP + pelunasan). Ini yang membuat gelombangnya
           benar-benar berjalan sampai "hari ini": Σ kos 1,8jt sekaligus di
@@ -601,7 +601,7 @@ function seedExpenses({ bcaId, gopayId, shopeepayId }: SeededWallets): void {
           bulan, sedangkan dipecah dua, kurvanya naik-turun dua kali dengan
           tinggi yang sebanding. Nominal, kategori, dan saldo dompet TIDAK
           berubah sedikit pun (Σ tetap 2.150.000 untuk "Kos, Listrik & WiFi");
-       3. makan & kopi disebar ke hari 1…hari ini (`spreadAmounts`) — lantai
+       3. makan & kopi disebar ke hari 1…hari ini (`spreadAmounts`) - lantai
           "hidup" kurva yang membuat tiap hari punya nilai, bukan nol;
        4. transport disebar MERATA dari hari ini mundur ke tanggal 1. */
 
@@ -624,7 +624,7 @@ function seedExpenses({ bcaId, gopayId, shopeepayId }: SeededWallets): void {
     )
   })
 
-  /* 3 · Transfer Orang Tua = 1.000.000 — pertengahan bulan (~85% bulan berjalan),
+  /* 3 · Transfer Orang Tua = 1.000.000 - pertengahan bulan (~85% bulan berjalan),
      bukan tanggal 4: satu-satunya tagihan besar yang bisa ditempatkan di paruh
      akhir, jadi ia yang menjaga gelombang tetap bergerak sampai hari ini. */
   spend(bcaId, 'Transfer Mamah', 1_000_000, CAT_ORTU, anchorDayISO(0.85), '20:45')
@@ -643,7 +643,7 @@ function seedExpenses({ bcaId, gopayId, shopeepayId }: SeededWallets): void {
     )
   })
 
-  /* 5 · Transport (Ojol & KRL) = 210.000 — satu perjalanan tiap beberapa hari,
+  /* 5 · Transport (Ojol & KRL) = 210.000 - satu perjalanan tiap beberapa hari,
      disebar MERATA dari hari ini MUNDUR ke tanggal 1 (`ago` = rasio, bukan
      tanggal tetap): titik transport ikut mengisi hari-hari terakhir bulan
      berjalan, jadi ekor kurva tidak "kering" di ujung kanan. */
@@ -662,7 +662,7 @@ function seedExpenses({ bcaId, gopayId, shopeepayId }: SeededWallets): void {
     spend(gopayId, note, amount, CAT_TRANSPORT, daysAgoISO(ago), time)
   })
 
-  /* 6 · Self-Reward / Shopee = 50.000 — mendekati hari ini */
+  /* 6 · Self-Reward / Shopee = 50.000 - mendekati hari ini */
   spend(shopeepayId, 'Checkout Shopee (self-reward)', 50_000, CAT_REWARD, anchorDayISO(0.95), '21:30')
 
   /* baru ditulis ke ledger, urut kronologis (tanggal → jam) */
@@ -718,7 +718,7 @@ function seedBills(): void {
 }
 
 function seedJoint(): void {
-  /* kantong bersama baru mulai tanpa anggota (state awal kosong) — daftarkan
+  /* kantong bersama baru mulai tanpa anggota (state awal kosong) - daftarkan
      pemiliknya dulu supaya catatan contoh benar-benar sah sebagai catatan kantong */
   addJointMember(JOINT_ME.id)
   addJointTransaction({

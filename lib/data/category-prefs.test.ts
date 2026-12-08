@@ -12,7 +12,7 @@ import {
 /* ── Test preferensi kategori (paket 62) ──────────────────────────────────────
    Yang dijaga di sini bukan "ada tombol hapus", tapi janji perilakunya:
 
-     1. kategori BAWAAN tidak bisa dihapus (hanya disembunyikan) — alasan yang
+     1. kategori BAWAAN tidak bisa dihapus (hanya disembunyikan) - alasan yang
         dipakai di UI memang benar, jadi tidak boleh bocor jadi bisa dihapus;
      2. hapus yang gagal TIDAK mengubah apa pun (bukan "hapus sebagian");
      3. Undo mengembalikan kategori DI POSISI SEMULA (bukan menempel di akhir);
@@ -100,7 +100,7 @@ describe('copy hapus kategori', () => {
 
   it('tidak lagi menjanjikan hal yang tidak terjadi (kategori ikut ke form catat)', () => {
     /* Kalimat lama: "Atur kategori apa saja yang muncul saat kamu mencatat
-       transaksi" — janji yang tidak benar karena pemilih kategori di form masih
+       transaksi" - janji yang tidak benar karena pemilih kategori di form masih
        memakai daftar baku app.
 
        Revisi pemilik repo: `desc` dan `storageNote` DICABUT dari halaman

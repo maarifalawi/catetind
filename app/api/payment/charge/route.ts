@@ -22,7 +22,7 @@ import {
   type PlanId,
 } from '@/lib/data/pricing'
 /* Harga add-on token AI hidup di `lib/ai-quota.ts` (satu sumber, bukan salinan).
-   Route MEMBACA dari sana — harga dari klien hanya dipakai untuk DICEK. */
+   Route MEMBACA dari sana - harga dari klien hanya dipakai untuk DICEK. */
 import { AI_ADDON_PACKAGES, planQuota } from '@/lib/ai-quota'
 import { readCallerPlan } from '@/lib/subscription/plan'
 import { hasSupabaseServiceRole, supabaseServiceKey } from '@/lib/supabase/config'
@@ -43,16 +43,16 @@ import { restConfigured, restFetch, restRpc } from '@/lib/supabase/rest'
    Yang TIDAK berubah: baris pertama `requireUser()` (identitas dari sesi cookie),
    guard harga kanon dari `lib/data/pricing.ts` (nominal dari klien tidak
    dipercaya → 422), dan baris `purchases` `pending` yang SUDAH ditulis atas nama
-   user sebelum provider dipanggil — itulah satu-satunya cara webhook (yang tidak
+   user sebelum provider dipanggil - itulah satu-satunya cara webhook (yang tidak
    membawa sesi) memetakan notifikasi ke pemiliknya.
 
    Idempotensi: token Snap dibuat per percobaan dan `order_id` yang masih
    HIDUP boleh di-token ulang. Yang TIDAK boleh: memakai ulang `order_id` yang
-   transaksinya sudah mati (kedaluwarsa/dibatalkan/dibayar) — Snap menolak
+   transaksinya sudah mati (kedaluwarsa/dibatalkan/dibayar) - Snap menolak
    dengan `transaction_details.order_id has already been taken`, dan itulah
    pesan yang dulu muncul di layar user. Karena itu:
      · order pending yang niatnya masih sama (nominal + kode teman) DIPAKAI
-       ULANG — user mendapat halaman pembayaran baru tanpa baris `purchases`
+       ULANG - user mendapat halaman pembayaran baru tanpa baris `purchases`
        kedua;
      · sudah dibayar tapi webhook belum mencatat → dilaporkan `settled`, TIDAK
        ada tagihan kedua (mencegah bayar dua kali);
@@ -82,7 +82,7 @@ interface ChargeBody {
   packageId?: unknown
   itemName?: unknown
   method?: unknown
-  /** kode teman opsional — WAJIB diverifikasi server sebelum diskon dipakai */
+  /** kode teman opsional - WAJIB diverifikasi server sebelum diskon dipakai */
   code?: unknown
 }
 
@@ -93,7 +93,7 @@ interface ChargeBody {
  *
  * `expected_amount` & `referral_code` ikut dibaca: tagihan lama hanya boleh
  * dipakai ulang kalau NOMINAL dan KODE-nya sama. Kalau user menambahkan kode
- * teman setelah tagihan penuh dibuat, tagihan lama harus dibatalkan — bukan
+ * teman setelah tagihan penuh dibuat, tagihan lama harus dibatalkan - bukan
  * ditagih ulang dengan angka berbeda.
  */
 async function findPendingOrder(
@@ -125,7 +125,7 @@ async function findPendingOrder(
  * Midtrans hanya mengizinkan satu transaksi hidup per `order_id`: setelah
  * transaksinya kedaluwarsa/dibatalkan/dibayar, Snap menolak token baru untuk id
  * yang sama (`transaction_details.order_id has already been taken`). Maka
- * tagihannya dibatalkan di provider (best effort — yang sudah mati membalas
+ * tagihannya dibatalkan di provider (best effort - yang sudah mati membalas
  * 4xx, dan itu bukan kegagalan), lalu barisnya ditandai `expire` lewat RPC yang
  * SAMA dengan webhook kalau provider memang menyatakan tagihan itu mati.
  *
@@ -133,7 +133,7 @@ async function findPendingOrder(
  * `status` untuk status non-settlement, dan notifikasi settlement yang datang
  * belakangan tetap memenuhi order itu (titik awalnya boleh status apa pun).
  * Uang yang sudah masuk karena itu tidak pernah hilang gara-gara penandaan ini.
- * Kalau kunci peran server tidak ada, baris dibiarkan `pending` — rekonsiliasi
+ * Kalau kunci peran server tidak ada, baris dibiarkan `pending` - rekonsiliasi
  * (`/api/payment/reconcile`) tetap bisa menemukannya.
  */
 async function releaseStaleOrder(orderId: string, { markExpired }: { markExpired: boolean }): Promise<void> {
@@ -144,7 +144,7 @@ async function releaseStaleOrder(orderId: string, { markExpired }: { markExpired
     'catetind_fulfill_purchase',
     {
       p_order_id: orderId,
-      /* label generik untuk "tagihan ini sudah tidak bisa dipakai" — nilai yang
+      /* label generik untuk "tagihan ini sudah tidak bisa dipakai" - nilai yang
          dikenali filter admin (`lib/admin/filters.ts`) sebagai gagal */
       p_status: 'expire',
       p_amount: 0,
@@ -157,7 +157,7 @@ async function releaseStaleOrder(orderId: string, { markExpired }: { markExpired
 }
 
 /**
- * Validasi kode teman ke DATABASE — bukan hanya bentuknya.
+ * Validasi kode teman ke DATABASE - bukan hanya bentuknya.
  *
  * `validate_referral_code` mengembalikan `user_id` pemilik kode (atau NULL).
  * Diskon 10% hanya boleh dipakai kalau hasilnya ada dan BUKAN akun pemanggil
@@ -295,7 +295,7 @@ export async function POST(req: NextRequest) {
 
   /* Periode wajib untuk pembelian paket. Hanya `lifetime` yang dijual: body
      tanpa `period` diperlakukan sebagai lifetime, sedangkan `monthly` (dan nilai
-     lain) ditolak 422 — tidak diubah diam-diam menjadi lifetime. */
+     lain) ditolak 422 - tidak diubah diam-diam menjadi lifetime. */
   let period: BillingPeriod | null = 'lifetime'
   if (purpose === 'topup') {
     period = null
@@ -326,7 +326,7 @@ export async function POST(req: NextRequest) {
      `purchases` ditulis dan sebelum provider dipanggil (audit pra-rilis 30 Okt
      2026: seluruh kanal membalas 402 di produksi). Tanpa pagar ini, permintaan
      langsung ke API meninggalkan baris `pending` yang tidak akan pernah bisa
-     dibayar — dan UI yang sudah menyembunyikan metodenya jadi tidak konsisten
+     dibayar - dan UI yang sudah menyembunyikan metodenya jadi tidak konsisten
      dengan server. Sumber kebenarannya satu: `VERIFIED_ACTIVE_METHOD_IDS` di
      `lib/payments/methods.ts`. */
   if (!isPaymentMethodActive(method.id)) {
@@ -353,7 +353,7 @@ export async function POST(req: NextRequest) {
        · 'subscribe' (belum punya paket) → harga penuh paket target
        · 'upgrade'   (sudah punya paket) → SELISIH dari `priceFor()`
 
-     Target yang lebih rendah/sama ditolak 403 — downgrade tidak ditawarkan dan
+     Target yang lebih rendah/sama ditolak 403 - downgrade tidak ditawarkan dan
      tidak ada refund, jadi menerimanya berarti menagih user untuk akses yang
      lebih sedikit. */
   /* expected_amount = nominal yang BENAR-BENAR ditagih (termasuk diskon teman
@@ -366,7 +366,7 @@ export async function POST(req: NextRequest) {
   let addonName: string | null = null
   /**
    * Paket yang dimiliki pembeli top-up. Baris `purchases` WAJIB punya
-   * `tier_name` (kolomnya `not null`), sedangkan top-up bukan pembelian tier —
+   * `tier_name` (kolomnya `not null`), sedangkan top-up bukan pembelian tier -
    * dulu route menulis `null` di sini dan seluruh top-up gagal dengan
    * "Tagihan tidak bisa dicatat, jadi pembayaran belum dibuat." tanpa Midtrans
    * pernah dipanggil. Nilai ini juga yang dipakai webhook saat membaca konteks.
@@ -375,7 +375,7 @@ export async function POST(req: NextRequest) {
 
   /* ── Top up token AI: server MEMBACA harga dari lib/ai-quota.ts ──
      Token AI hanya dijual untuk paket yang BERKUOTA (Paket Waras): Paket Catet
-     Aja tidak punya AI sama sekali, dan Paket Sultan tidak dibatasi — menjual
+     Aja tidak punya AI sama sekali, dan Paket Sultan tidak dibatasi - menjual
      token ke paket tanpa batas = jebakan (tidak ada kuota yang perlu ditambah). */
   if (purpose === 'topup') {
     const pkg = AI_ADDON_PACKAGES.find((item) => item.id === String(body.packageId))
@@ -488,7 +488,7 @@ export async function POST(req: NextRequest) {
       )
     }
     /* yang ditagih = yang dikirim klien (sudah lolos guard di atas), bukan
-       harga penuh — kalau tidak, webhook menandainya amount_mismatch. */
+       harga penuh - kalau tidak, webhook menandainya amount_mismatch. */
     expectedAmount = amount
   }
 
@@ -502,7 +502,7 @@ export async function POST(req: NextRequest) {
 
   /* URL webhook + halaman selesai diambil dari `Origin` request: tidak ada domain
      yang di-hardcode, jadi benar baik di localhost maupun produksi. Kalau header
-     itu tidak dikirim (mis. sebagian klien/proxy), pakai origin URL request —
+     itu tidak dikirim (mis. sebagian klien/proxy), pakai origin URL request -
      lebih baik daripada `undefined`, yang membuat Midtrans memakai setelan
      dashboard dan bisa menunjuk host lain. */
   const origin = req.headers.get('origin') ?? new URL(req.url).origin
@@ -540,8 +540,8 @@ export async function POST(req: NextRequest) {
      Sejak pindah ke Snap, tagihan tidak lagi "hidup" di sisi kita: transaksi
      baru lahir saat user membuka halaman pembayaran. Token dibuat per
      percobaan, dan `order_id` yang transaksinya MASIH HIDUP boleh di-token
-     ulang. Jadi order pending yang niatnya masih sama dipakai ulang — satu
-     baris `purchases`, webhook tetap mengenali ordernya — sementara user
+     ulang. Jadi order pending yang niatnya masih sama dipakai ulang - satu
+     baris `purchases`, webhook tetap mengenali ordernya - sementara user
      mendapat halaman pembayaran yang baru.
 
      Batasnya: `order_id` yang transaksinya sudah MATI (kedaluwarsa/dibatalkan/
@@ -582,7 +582,7 @@ export async function POST(req: NextRequest) {
       }
 
       /* Provider bilang tagihan lama sudah mati: `order_id`-nya tidak bisa
-         ditokenkan lagi, jadi jangan dicoba. Tutup barisnya (aman — kalau
+         ditokenkan lagi, jadi jangan dicoba. Tutup barisnya (aman - kalau
          ternyata sudah dibayar, notifikasi settlement tetap memenuhinya) dan
          biarkan langkah 2 membuat order baru. */
       const deadAtProvider =
@@ -609,7 +609,7 @@ export async function POST(req: NextRequest) {
         }
 
         /* Status provider tidak terbaca, tetapi Snap TETAP menolak karena
-           `order_id`-nya sudah terpakai. Itu bukan pesan untuk user — jalan
+           `order_id`-nya sudah terpakai. Itu bukan pesan untuk user - jalan
            keluarnya sama: order baru. Barisnya sengaja TIDAK ditandai
            `expire`, supaya rekonsiliasi masih bisa memeriksanya kalau
            ternyata pembayarannya sudah masuk. */
@@ -622,7 +622,7 @@ export async function POST(req: NextRequest) {
         await releaseStaleOrder(existingOrderId, { markExpired: false })
       } else {
         /* Tagihan lama tidak mewakili niat pembayaran yang sekarang (nominal
-           atau kode berubah), atau sudah mati di provider — tutup supaya tidak
+           atau kode berubah), atau sudah mati di provider - tutup supaya tidak
            ada dua tagihan hidup, lalu buat order baru di langkah 2. */
         await releaseStaleOrder(existingOrderId, { markExpired: deadAtProvider })
       }
@@ -642,7 +642,7 @@ export async function POST(req: NextRequest) {
     body: {
       order_id: orderId,
       status: 'pending',
-      /* Top-up bukan pembelian tier, tetapi kolomnya `not null` — nilai yang
+      /* Top-up bukan pembelian tier, tetapi kolomnya `not null` - nilai yang
          ditulis adalah paket yang SEDANG dimiliki pembeli (bukan karangan).
          `null` di sini pernah membuat SEMUA top-up gagal sebelum Midtrans
          dipanggil ("Tagihan tidak bisa dicatat"). */
@@ -692,7 +692,7 @@ export async function POST(req: NextRequest) {
     /* konfigurasi `snap.js` → halaman pembayaran di-EMBED di kartu checkout
        (tanpa tab baru). `null` = client key belum diisi di environment. */
     snap: snapClientConfig(),
-    /* Snap tidak memberi instruksi QR/VA untuk digambar di app — jangan
+    /* Snap tidak memberi instruksi QR/VA untuk digambar di app - jangan
        mengarang. Yang ditampilkan adalah halaman Snap yang di-embed itu. */
     instructions: null satisfies PaymentInstructions | null,
   })

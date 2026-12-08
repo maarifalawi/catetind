@@ -7,20 +7,20 @@ import { cn } from '@/lib/utils'
 
    Revisi 11 Nov 2026 (pemilik produk): "ada corak batiknya, bener-bener batik
    yang keliatan gitu". `BatikBackdrop` (dipakai kartu paket) sengaja memudar ke
-   tengah lewat mask radial karena kartunya penuh teks & daftar harga — di kartu
+   tengah lewat mask radial karena kartunya penuh teks & daftar harga - di kartu
    hero hasilnya cuma terlihat seperti gradasi hijau, bukan batik.
 
    Komponen ini menenun motif yang SAMA (kawung + parang) tetapi sebagai KAIN
    PENUH, bukan hiasan sudut:
 
-     · KAWUNG (Yogyakarta) — empat kelopak kolang-kaling mengelilingi satu inti
+     · KAWUNG (Yogyakarta) - empat kelopak kolang-kaling mengelilingi satu inti
        mlinjon emas, berisi garis rangkap + isen-isen titik, diulang rapat
        seperti kain kawung klasik. Motif yang paling gampang dikenali sebagai
        batik.
-     · PARANG (Solo/Yogyakarta) — pita S diagonal berisi mlinjon emas,
+     · PARANG (Solo/Yogyakarta) - pita S diagonal berisi mlinjon emas,
        dipasang sebagai sabuk di tepi bawah kartu (mask linear), jadi terasa
        seperti kain yang dilipat sekali di kaki kartu.
-     · TEPI KAIN — dua garis bingkai (satu utuh, satu putus-putus ala cecek)
+     · TEPI KAIN - dua garis bingkai (satu utuh, satu putus-putus ala cecek)
        supaya motif terasa bercap sampai pinggir, bukan pola yang berhenti di
        sudut rounded.
 
@@ -29,7 +29,7 @@ import { cn } from '@/lib/utils'
    memakai cream pekat + text-shadow dari pemanggil.
 
    Murni dekorasi: `aria-hidden`, `pointer-events-none`, dan selalu
-   `absolute inset-0` — tidak pernah mengubah layout. `id` wajib unik karena
+   `absolute inset-0` - tidak pernah mengubah layout. `id` wajib unik karena
    repo ini merender dua pohon (server & client) dalam satu halaman.
 
    `data-catetind-batik` adalah PENANDA RESMI yang dibaca

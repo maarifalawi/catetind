@@ -74,33 +74,33 @@ import {
 } from '@/lib/money/funds-store'
 import { getMoneySnapshot, walletFundsCheckById, walletNameOfId } from '@/lib/money/store'
 
-/* ── Celengan Detail (/budget/[id]) — inventaris #25 ──────────────────────────
+/* ── Celengan Detail (/budget/[id]) - inventaris #25 ──────────────────────────
    Halaman ini SENGAJA bukan halaman administrasi: PRD 2C.3 menulisnya sebagai
    momen emosional (US-SANDWICH-02, baris 811–812). Pertanyaan yang dijawabnya:
-   "target yang lagi aku kejar ini gimana kabarnya — dan apa yang bikin aku
+   "target yang lagi aku kejar ini gimana kabarnya - dan apa yang bikin aku
    tetap semangat?"
 
    Isinya, dari atas ke bawah:
-     1. HEADER — kembali ke /budget, nama celengan, setoran terakhir, dan tombol
+     1. HEADER - kembali ke /budget, nama celengan, setoran terakhir, dan tombol
         mata privasi GLOBAL (satu-satunya kontrol privasi app).
-     2. HERO — tanaman (metafora kanon PRD 2C.3, bukan progress bar generik),
+     2. HERO - tanaman (metafora kanon PRD 2C.3, bukan progress bar generik),
         persentase besar `font-display`, bar progres, dan BADGE COPY tahap
         ("Baru ditanam" … "TERCAPAI! 🎉").
-     3. NUDGE TELAT — muncul sekali, boleh ditutup, copy PRD 861 yang tidak
+     3. NUDGE TELAT - muncul sekali, boleh ditutup, copy PRD 861 yang tidak
         menghakimi; hanya muncul kalau memang jeda ≥ 2 minggu.
-     4. DUA KARTU ANGKA — "Rencana Nabung" (auto-kalkulasi PRD 2C.3) dan
+     4. DUA KARTU ANGKA - "Rencana Nabung" (auto-kalkulasi PRD 2C.3) dan
         "Perkiraan Penuh" (proyeksi dari rata-rata setoran terakhir; asumsinya
         dikatakan di kartu itu sendiri, bukan disembunyikan).
-     5. RIWAYAT SETORAN — tanggal, nominal, dompet sumber + empty state nurturing.
+     5. RIWAYAT SETORAN - tanggal, nominal, dompet sumber + empty state nurturing.
      6. CTA "Setor" STICKY DI BAWAH (zona ibu jari, PRD 2141–2145) memakai
         <ContributeSheet/> yang sama dengan halaman induk, jadi setoran di sini
         benar-benar menambah progres + riwayat.
 
    Kenapa tanpa Lottie: PRD 3B menyebut Lottie untuk detail view, tapi resolusi
-   yang dipakai repo ini (CONTEXT §2) adalah SVG + CSS/Framer Motion — tidak ada
+   yang dipakai repo ini (CONTEXT §2) adalah SVG + CSS/Framer Motion - tidak ada
    dependency animasi baru. Animasi yang tetap ada: sway tanaman (SVG + keyframes
    yang sudah dipakai homescreen), bar progres yang tumbuh, dan confetti ringan
-   saat 100% — semuanya hormat `prefers-reduced-motion`.
+   saat 100% - semuanya hormat `prefers-reduced-motion`.
 
    Tidak ada angka yang dihitung di komponen: persentase dari `fundPercent()`,
    rencana bulanan dari `monthlyNeeded()`, proyeksi dari `projectedCompletion()`. */
@@ -108,7 +108,7 @@ import { getMoneySnapshot, walletFundsCheckById, walletNameOfId } from '@/lib/mo
 /** cubic-bezier khas app: masuk cepat lalu settle lembut */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
-/** partikel confetti — posisi/rotasi DITULIS TETAP (bukan Math.random) supaya
+/** partikel confetti - posisi/rotasi DITULIS TETAP (bukan Math.random) supaya
  *  HTML server & render pertama client identik. Warna hanya token palet. */
 const CONFETTI_PIECES: {
   tone: string
@@ -143,7 +143,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
   const { masked } = usePrivacy()
   /** `prefers-reduced-motion` dibaca SETELAH mount (pola wallet-detail-trend.tsx
    *  & use-count-up.ts): render server & render pertama client identik dulu,
-   *  baru animasinya disesuaikan — jadi tidak pernah ada hydration mismatch. */
+   *  baru animasinya disesuaikan - jadi tidak pernah ada hydration mismatch. */
   const [reduceMotion, setReduceMotion] = useState(false)
   useEffect(() => {
     setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -151,7 +151,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
 
   /* ── DATA: SATU STORE CELENGAN (paket 46) ─────────────────────────────────
      Halaman ini TIDAK lagi menyimpan `fund` & `history` di `useState` sendiri.
-     Dulu cara itu membuat setoran di sini tidak terlihat di /budget & Home —
+     Dulu cara itu membuat setoran di sini tidak terlihat di /budget & Home -
      padahal ketiganya sedang membicarakan celengan yang sama. Sekarang sumbernya
      `useFundsStore()` (`lib/money/funds-store.ts`): progres, riwayat setoran, dan
      tahap tanaman semuanya turunan dari state yang sama dengan halaman lain.
@@ -170,7 +170,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
   const fund = fundById(snapshot, fundId)
   const history = useMemo(() => contributionsOf(snapshot, fundId), [snapshot, fundId])
   const [contributeOpen, setContributeOpen] = useState(false)
-  /** sheet tarik dana — sheet yang sama dengan mode `out` */
+  /** sheet tarik dana - sheet yang sama dengan mode `out` */
   const [withdrawOpen, setWithdrawOpen] = useState(false)
   /** sheet ubah nama & target celengan (sesi 5) */
   const [editOpen, setEditOpen] = useState(false)
@@ -181,7 +181,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
   /* ── HAPUS CELENGAN DARI HALAMAN DETAIL (paket 60.2) ─────────────────────
      Sebelum paket ini halaman detail hanya bisa Setor + menampilkan riwayat:
      tidak ada satu pun jalan mencabut target. Tombolnya sekarang ada di bar aksi
-     bawah (zona ibu jari), dan konsekuensinya menyentuh uang — kewajiban
+     bawah (zona ibu jari), dan konsekuensinya menyentuh uang - kewajiban
      bulanannya berhenti dipotong dari kolam, jadi Jatah Harian NAIK.
 
      Karena itu urutannya: konfirmasi dulu (dengan nominal kewajiban yang
@@ -198,7 +198,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
   }, [])
 
   /* Perayaan "target tercapai" (inventaris #k): `auto: false` artinya TIDAK
-     diperiksa saat halaman dibuka — momennya milik setoran yang barusan
+     diperiksa saat halaman dibuka - momennya milik setoran yang barusan
      melunasi target, bukan kedatangan user ke halaman ini.
      Hook dipanggil SEBELUM cabang render di bawah: jumlah hook tidak boleh
      berubah antar render (aturan React), jadi ia tidak boleh ada di dalam `if`. */
@@ -253,7 +253,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
     router.push('/budget')
   }
 
-  /** Undo: cabut tombstone-nya — target, progres, dan posisinya balik apa adanya */
+  /** Undo: cabut tombstone-nya - target, progres, dan posisinya balik apa adanya */
   function undoDelete(fundIdToRestore: number) {
     if (undoRef.current !== fundIdToRestore) {
       toast(FUND_DELETE_TOAST.expired)
@@ -277,13 +277,13 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
   const perMonth = monthlyNeeded(fund.target, fund.current, fund.deadline)
   const remaining = fundRemaining(fund)
   const monthsLeft = monthsUntil(fund.deadline)
-  /** PRD 2C.4 baris 857 — "dikit lagi" hanya kalau sisanya benar-benar tipis */
+  /** PRD 2C.4 baris 857 - "dikit lagi" hanya kalau sisanya benar-benar tipis */
   const nearTarget = !reached && remaining > 0 && remaining <= FUND_NEAR_THRESHOLD
   const showLateNudge = late.late && !lateDismissed && !reached
 
   const money = (value: number) => maskNominal(value, masked)
 
-  /** chip ketepatan proyeksi — satu-dua kata, bukan kalimat (halaman ini
+  /** chip ketepatan proyeksi - satu-dua kata, bukan kalimat (halaman ini
    *  direvisi karena terlalu banyak teks). `null` = belum ada proyeksi. */
   const projectionChip = projection
     ? projection.dateISO < fund.deadline
@@ -295,7 +295,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
 
   /* ── AKSI ──────────────────────────────────────────────────────────────── */
 
-  /** setoran: satu tulisan ke STORE — progres, tahap tanaman, riwayat, dan
+  /** setoran: satu tulisan ke STORE - progres, tahap tanaman, riwayat, dan
    *  kewajiban bulan ini berubah SEKALIGUS, dan halaman lain (Home, /budget)
    *  membaca perubahan yang sama tanpa refresh. `reachedNow` dari store = target
    *  benar-benar dilunasi setoran INI, jadi perayaannya berdasar perhitungan,
@@ -338,12 +338,12 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
   }
 
   /**
-   * TARIK DANA — kebalikan setoran, dan satu-satunya jalan mengeluarkan uang dari
+   * TARIK DANA - kebalikan setoran, dan satu-satunya jalan mengeluarkan uang dari
    * celengan tanpa menghapusnya.
    *
    * Yang terjadi sekaligus: `current` turun, riwayat mencatat satu baris
    * `direction: 'out'`, dan dompet yang dipilih NAIK lewat `postFundWithdrawal()`
-   * (baris `saving_withdraw`, bukan pemasukan — jadi Arus Uang & Jatah Hari Ini
+   * (baris `saving_withdraw`, bukan pemasukan - jadi Arus Uang & Jatah Hari Ini
    * tidak naik). Penolakan store (nominal melebihi saldo celengan / dompet tidak
    * dikenal) dikatakan apa adanya, tanpa menulis apa pun.
    */
@@ -362,7 +362,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
   }
 
   /**
-   * UBAH CELENGAN (sesi 5) — koreksi nama & target lewat `updateFund()`.
+   * UBAH CELENGAN (sesi 5) - koreksi nama & target lewat `updateFund()`.
    * `current`, tahap, dan riwayat setoran tidak disentuh: uang yang sudah keluar
    * tetap tercatat, yang berubah hanya identitas & jarak targetnya.
    */
@@ -387,7 +387,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
         {/* ── HEADER: kembali + identitas celengan + toggle privasi ──────────
             TIDAK sticky (permintaan produk: header ikut terdorong saat scroll).
             Tombol mata disembunyikan di mobile karena header app global di atas
-            sudah punya kontrol privasi yang sama — dua ikon mata berdampingan
+            sudah punya kontrol privasi yang sama - dua ikon mata berdampingan
             hanya membingungkan. Di desktop header app tidak ada, jadi tombolnya
             tetap tampil di sini. */}
         <header className="flex items-center justify-between gap-3 rounded-[1.5rem] bg-cream px-3 py-3 shadow-[0_18px_40px_-32px_rgba(0,0,0,0.65)] ring-1 ring-soil/10 sm:px-4">
@@ -415,7 +415,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            {/* Ubah nama & target (sesi 5) — satu-satunya pintu mengoreksi
+            {/* Ubah nama & target (sesi 5) - satu-satunya pintu mengoreksi
                 celengan tanpa melepas progres yang sudah terkumpul. */}
             <button
               type="button"
@@ -431,7 +431,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
           </div>
         </header>
 
-        {/* ── HERO PADAT — SATU blok horizontal berisi tanaman · persen · bar,
+        {/* ── HERO PADAT - SATU blok horizontal berisi tanaman · persen · bar,
             lalu grid tiga angka di bawahnya. Badge tahap DIHAPUS (tanaman dan
             persen sudah menyampaikan tahap yang sama, dan halaman ini direvisi
             supaya tidak penuh label). */}
@@ -446,7 +446,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
           {reached && <BloomConfetti still={Boolean(reduceMotion)} />}
 
           <div className="relative z-10 flex items-end gap-3 sm:gap-5">
-            {/* tanaman — metafora progres (SVG statis + sway CSS, tanpa Lottie) */}
+            {/* tanaman - metafora progres (SVG statis + sway CSS, tanpa Lottie) */}
             <span className="flex h-20 w-20 shrink-0 items-end justify-center sm:h-24 sm:w-24">
               <PlantIllustration
                 stage={PLANT_STAGE_INDEX[fund.stage] as IllustrationStage}
@@ -456,7 +456,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
             </span>
 
             <div className="min-w-0 flex-1">
-              {/* persen besar + badge prioritas SEBARIS — badge tahap tidak lagi
+              {/* persen besar + badge prioritas SEBARIS - badge tahap tidak lagi
                   dicetak di sini */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <span className="flex items-baseline gap-1">
@@ -477,7 +477,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
                 </span>
               </div>
 
-              {/* bar progres — indikator kedua, melengkapi tanaman (bukan pengganti) */}
+              {/* bar progres - indikator kedua, melengkapi tanaman (bukan pengganti) */}
               <div
                 role="progressbar"
                 aria-label={FUND_DETAIL_COPY.heroLabel}
@@ -496,7 +496,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
             </div>
           </div>
 
-          {/* tiga angka — grid 3 kolom rapat (bukan dl berjarak lebar): terkumpul ·
+          {/* tiga angka - grid 3 kolom rapat (bukan dl berjarak lebar): terkumpul ·
               target · deadline, semuanya terbaca tanpa perlu menggulir */}
           <dl className="relative z-10 mt-4 grid grid-cols-3 gap-2">
             <div className="min-w-0 rounded-2xl bg-cream/70 px-2.5 py-2 ring-1 ring-soil/8">
@@ -527,7 +527,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
           </dl>
 
           {reached && (
-            /* perayaan PRD 2C.4 baris 859 — `role="status"` supaya pembaca layar
+            /* perayaan PRD 2C.4 baris 859 - `role="status"` supaya pembaca layar
                ikut mendengar kabar baiknya (partikel confetti dekoratif) */
             <p
               role="status"
@@ -537,7 +537,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
             </p>
           )}
 
-          {/* PRD 2C.4 baris 857 — "dikit lagi" saat sisa ≤ Rp 500.000 */}
+          {/* PRD 2C.4 baris 857 - "dikit lagi" saat sisa ≤ Rp 500.000 */}
           <AnimatePresence initial={false}>
             {nearTarget && (
               <motion.p
@@ -554,7 +554,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
           </AnimatePresence>
         </section>
 
-        {/* ── NUDGE TELAT — muncul sekali, copy PRD 861 (tidak menghakimi) ───── */}
+        {/* ── NUDGE TELAT - muncul sekali, copy PRD 861 (tidak menghakimi) ───── */}
         <AnimatePresence initial={false}>
           {showLateNudge && (
             <motion.section
@@ -597,7 +597,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
           )}
         </AnimatePresence>
 
-        {/* ── RENCANA RINGKAS (revisi "kebanyakan teks") — SATU kartu, DUA baris
+        {/* ── RENCANA RINGKAS (revisi "kebanyakan teks") - SATU kartu, DUA baris
             fakta: nabung per bulan + perkiraan penuh. Kalimat panjang diganti
             chip pendek; asumsi proyeksi tetap dikatakan dalam satu baris kecil
             (CONTEXT §5.3) supaya angkanya tidak terkesan tebakan. */}
@@ -661,7 +661,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
           )}
         </section>
 
-        {/* ── RIWAYAT SETORAN — tanggal, nominal, dompet sumber ─────────────── */}
+        {/* ── RIWAYAT SETORAN - tanggal, nominal, dompet sumber ─────────────── */}
         <section className="mt-4">
           <div className="flex flex-wrap items-center gap-2">
             <span className="flex size-7 items-center justify-center rounded-xl bg-gradient-to-br from-sage via-cream to-mint-soft text-forest ring-1 ring-forest/10">
@@ -686,7 +686,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
           )}
         </section>
 
-        {/* ── CTA SETOR — STICKY DI ZONA IBU JARI (PRD 2141–2145) ─────────────
+        {/* ── CTA SETOR - STICKY DI ZONA IBU JARI (PRD 2141–2145) ─────────────
             Aksi primer halaman ini duduk di BAWAH, bukan di header: ibu jari
             menjangkau dasar layar, header adalah hard-reach area.
             `bottom-[5.5rem]` = tepat di atas bottom nav (nav = bottom-5 + 16 ≈
@@ -695,7 +695,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
         <div className="sticky bottom-[5.5rem] z-30 mt-4 lg:bottom-5">
           <div className="rounded-[1.4rem] bg-cream p-2 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.28)] ring-1 ring-soil/12 lg:max-w-lg lg:bg-cream/95 lg:backdrop-blur-md">
             {/* SATU BARIS: aksi primer (Setor / Buat target baru) + tombol hapus ikon.
-                REDESAIN round 3 — dulu tiga tingkatan bertumpuk (tombol penuh →
+                REDESAIN round 3 - dulu tiga tingkatan bertumpuk (tombol penuh →
                 kalimat hint → tombol "Hapus celengan" penuh) sehingga bar-nya tinggi,
                 penuh teks, dan mendorong konten. Sekarang hint hidup di `title`
                 (tetap terbaca, nol tinggi) dan hapus jadi ikon berkotak di ujung
@@ -735,7 +735,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
                   {FUND_DETAIL_COPY.setCta}
                 </button>
               )}
-              {/* hapus celengan (paket 60.2) — ikon berkotak di zona ibu jari;
+              {/* hapus celengan (paket 60.2) - ikon berkotak di zona ibu jari;
                   plum = kanon aksi merusak (`ConfirmDialog` memakai nada sama) */}
               <button
                 type="button"
@@ -748,7 +748,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
                 <Trash2 className="size-4" strokeWidth={2.4} aria-hidden />
               </button>
             </div>
-            {/* TARIK DANA — hanya muncul kalau memang ada saldo celengan yang
+            {/* TARIK DANA - hanya muncul kalau memang ada saldo celengan yang
                 bisa ditarik. Tombolnya tidak disembunyikan saat saldonya nol:
                 yang tampil adalah alasannya, karena kontrol yang hilang tanpa
                 sebab lebih membingungkan daripada kontrol yang menjelaskan. */}
@@ -772,7 +772,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
         </div>
       </div>
 
-      {/* ── SHEET SETOR — komponen yang SAMA dengan halaman induk ─────────────
+      {/* ── SHEET SETOR - komponen yang SAMA dengan halaman induk ─────────────
           `fund` yang dikirim dibaca dari STORE (`useFundsStore`), bukan salinan
           state lokal: begitu ada setoran (dari halaman ini atau halaman lain),
           sheet-nya selalu menampilkan progres terbaru. */}
@@ -783,7 +783,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
         onContribute={handleContribute}
         masked={masked}
       />
-      {/* sheet TARIK — komponen yang sama dengan mode `out`: satu bidang, satu
+      {/* sheet TARIK - komponen yang sama dengan mode `out`: satu bidang, satu
           tujuan dompet, dan arah uangnya adalah kebalikan setoran */}
       <ContributeSheet
         fund={fund}
@@ -793,14 +793,14 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
         masked={masked}
         mode="out"
       />
-      {/* sheet ubah nama & target (sesi 5) — progres tidak disentuh */}
+      {/* sheet ubah nama & target (sesi 5) - progres tidak disentuh */}
       <EditGoalSheet
         fund={fund}
         open={editOpen}
         onClose={() => setEditOpen(false)}
         onSave={handleEditSave}
       />
-      {/* perayaan "target tercapai" (inventaris #k) — dipasang di halaman ini,
+      {/* perayaan "target tercapai" (inventaris #k) - dipasang di halaman ini,
           bukan di Home, karena momennya milik setoran tadi. Auto-dismiss ~2.5
           detik, bisa langsung ditutup, dan penanda seen-nya ditulis oleh
           `celebration.dismiss()` supaya tidak berulang. */}
@@ -813,7 +813,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
       {/* ── KONFIRMASI HAPUS CELENGAN (paket 60.2) ────────────────────────────
           Sebelum user menekan Hapus, tiga fakta terbaca: targetnya dilepas,
           uang yang sudah disetor TIDAK kembali, dan dampaknya ke Jatah Hari Ini
-          (nominal kewajiban yang dilepas — dihitung dengan rumus yang sama
+          (nominal kewajiban yang dilepas - dihitung dengan rumus yang sama
           dengan pemotongan kolam, `sinkingObligationOf()`). */}
       <AnimatePresence>
         {deleteOpen && (
@@ -838,7 +838,7 @@ export function GoalDetailScreen({ fundId }: { fundId: number }) {
  * Kalimat efek uang untuk dialog hapus celengan.
  *
  * Nominal kewajiban yang dilepas dihitung dengan `sinkingObligationOf([fund])`
- * — rumus yang SAMA dengan yang memotong kolam Jatah Hari Ini — jadi angka di
+ * - rumus yang SAMA dengan yang memotong kolam Jatah Hari Ini - jadi angka di
  * dialog tidak mungkin berbeda dari yang benar-benar terjadi. Kalau
  * kewajibannya nol (sudah disetor bulan ini / target sudah penuh), dialog TIDAK
  * menjanjikan kenaikan; ia memakai `noObligationNote`.
@@ -859,7 +859,7 @@ function fundDeleteNote(fund: SinkingFundItem, masked: boolean): string {
 /* ── komponen kecil halaman ini ───────────────────────────────────────────── */
 
 /**
- * Confetti sederhana di state 100% — 8 partikel Framer Motion (tanpa canvas,
+ * Confetti sederhana di state 100% - 8 partikel Framer Motion (tanpa canvas,
  * tanpa library baru). Saat `prefers-reduced-motion` aktif partikel tetap
  * TAMPIL tapi tanpa gerakan (`still`): user tetap dapat tanda "selesai",
  * hanya tanpa animasi yang bisa mengganggu.
@@ -896,11 +896,11 @@ function BloomConfetti({ still }: { still: boolean }) {
 /**
  * Satu baris riwayat setoran: tanggal, dompet sumber, dan nominal.
  * Nominal memakai `+` (uang yang MASUK ke celengan) dan warna hijau uang-masuk
- * (`text-forest`) — konsisten dengan bahasa warna transaksi di halaman lain.
+ * (`text-forest`) - konsisten dengan bahasa warna transaksi di halaman lain.
  *
- * PAKET 82 — barisnya sekarang KARTU TIPIS bertint (`bg-sage/40`) dengan sudut
+ * PAKET 82 - barisnya sekarang KARTU TIPIS bertint (`bg-sage/40`) dengan sudut
  * membulat, dan daftarnya dipisah `gap-1.5` (bukan lagi `divide-y`). Aturan
- * pemilik produk: "catatan transaksi jangan ada yang mepet" — jarak antar
+ * pemilik produk: "catatan transaksi jangan ada yang mepet" - jarak antar
  * catatan harus terlihat, sama seperti daftar di Dashboard & Riwayat. Tint-nya
  * yang membuat jarak itu terbaca; tanpa latar, celah di atas putih tak kasat mata.
  */
@@ -916,7 +916,7 @@ function ContributionRow({
 }) {
   const source = walletSourceById(item.walletId)
   /* Dompet buatan user (id sembarang) tidak ada di tabel sumber statis. Tanpa
-     nama dari ledger hidup, riwayat setorannya berbunyi "ke Dompet" — netral tapi
+     nama dari ledger hidup, riwayat setorannya berbunyi "ke Dompet" - netral tapi
      tidak informatif. `''` = memang tidak ketemu (mis. dompet sudah dihapus). */
   const liveName = source ? '' : walletNameOfId(getMoneySnapshot(), item.walletId)
   const sourceName = source?.name ?? liveName
@@ -958,7 +958,7 @@ function ContributionRow({
  * "Tambah Celengan Baru" di /budget) belum punya setoran sama sekali.
  *
  * REVISI "kebanyakan teks": dulu tiga paragraf + tombol Setor di dalam kotak
- * putus-putus — padahal CTA Setor sudah menempel di bawah halaman, jadi tombol
+ * putus-putus - padahal CTA Setor sudah menempel di bawah halaman, jadi tombol
  * kedua itu cuma duplikat. Sekarang satu baris ringkas: ikon + judul + satu
  * kalimat pengantar, tanpa CTA.
  */
@@ -993,7 +993,7 @@ function EmptyContributions() {
  *
  * PAKET 60.2 menambah wajah KETIGA (`removed`): celengannya ada di data tapi
  * sudah dicabut user (tombstone). Halaman ini bisa saja masih terbuka sesaat
- * setelah penghapusan — dan kalau itu ditampilkan sebagai "tidak ditemukan",
+ * setelah penghapusan - dan kalau itu ditampilkan sebagai "tidak ditemukan",
  * user yang baru menghapusnya sendiri akan mengira tombolnya rusak. Kalimatnya
  * justru menunjuk jalan kembali: Undo di notifikasi bawah.
  */

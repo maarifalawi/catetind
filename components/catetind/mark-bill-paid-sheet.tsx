@@ -12,13 +12,13 @@ import { MARK_PAID_SHEET_COPY, maskMoney, type Bill } from '@/lib/data/bills'
    dompet tetap utuh. Sheet ini menutupnya dengan pola yang SAMA seperti "Catat
    Bayar" di halaman Kekayaan (`wealth-hutang.tsx`):
 
-     1. nominal yang akan dibayar (terisi dari tagihannya, tapi boleh dikoreksi —
+     1. nominal yang akan dibayar (terisi dari tagihannya, tapi boleh dikoreksi -
         tagihan dengan nominal fleksibel sengaja boleh diisi manual);
      2. dompet sumber dari LEDGER yang asli (`walletOptionsFor`), lengkap dengan
-        saldonya — jadi user tahu uangnya cukup atau tidak SEBELUM menekan simpan;
+        saldonya - jadi user tahu uangnya cukup atau tidak SEBELUM menekan simpan;
      3. satu kalimat yang menyebut uangnya benar-benar keluar dari dompet itu.
 
-   Kalau saldonya kurang, tombol simpan mati dan alasannya ditulis di tempat —
+   Kalau saldonya kurang, tombol simpan mati dan alasannya ditulis di tempat -
    bukan toast yang hilang. Kalau user menutup sheet tanpa memilih, TIDAK ada
    baris kas dan status tagihannya juga tidak berubah (`MARK_PAID_SHEET_COPY.closedNote`
    yang mengatakan itu apa adanya). */
@@ -119,7 +119,7 @@ export function MarkBillPaidSheet({
         ) : (
           /* Daftar dompet VERTIKAL: nama + saldo penuh sejajar, bukan deret pill
              yang memotong nominal. Saldo adalah alasan user memilih dompet ini,
-             jadi ia harus terbaca utuh — termasuk saat angkanya panjang. */
+             jadi ia harus terbaca utuh - termasuk saat angkanya panjang. */
           <div
             role="radiogroup"
             aria-label={MARK_PAID_SHEET_COPY.walletLabel}
@@ -174,7 +174,7 @@ export function MarkBillPaidSheet({
         )}
 
         {/* saldo tidak cukup / nominal tidak sah / ditolak store: tampil DI SINI,
-            bukan sebagai toast yang hilang — user harus bisa membetulkan tanpa
+            bukan sebagai toast yang hilang - user harus bisa membetulkan tanpa
             menebak. Dua sumbernya: pemeriksaan lokal atas saldo (`notEnough`)
             dan pesan dari percobaan simpan yang ditolak store (`error`). */}
         {walletOptions.length > 0 && (error || notEnough) && (

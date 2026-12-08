@@ -24,7 +24,7 @@ import { useSubscriptionGate } from './subscription-gate-provider'
      · belum punya paket: harga penuh target.
    Tidak ada tombol palsu: semua CTA menuju halaman bayar dengan
    `period=lifetime` (satu-satunya periode yang dijual). Tidak ada perpanjangan
-   bulanan di mana pun — pelanggan lama diarahkan ke lifetime. */
+   bulanan di mana pun - pelanggan lama diarahkan ke lifetime. */
 
 function fill(template: string, values: Record<string, string>): string {
   return Object.entries(values).reduce(
@@ -58,7 +58,7 @@ export function UpgradeModal({
   return (
     /* ── KERANGKA PANEL: KEPALA TETAP → BADAN GULIR → (isi) ────────────────────
        KELUHAN YANG DITUTUP: di HP isi panel ini lebih tinggi dari layar, tetapi
-       yang dijadikan wadah gulir adalah SELURUH panel — tanpa `min-h-0`, tanpa
+       yang dijadikan wadah gulir adalah SELURUH panel - tanpa `min-h-0`, tanpa
        `overscroll-contain`, dan tanpa `data-lenis-prevent`. Akibatnya daftar
        paket & catatan "masih terkunci" terpotong di bawah dan tombol
        "Nanti aja" tidak pernah bisa dijangkau.
@@ -66,7 +66,7 @@ export function UpgradeModal({
        Sekarang polanya SAMA dengan sheet lain yang sudah terbukti jalan di HP
        (`budget-sheet.tsx`, `joint-invite-flow.tsx`):
          · panel = flex-col dengan `max-h`, TIDAK menggulir sendiri;
-         · kepala (judul + tombol tutup) `shrink-0` — selalu terlihat, jadi user
+         · kepala (judul + tombol tutup) `shrink-0` - selalu terlihat, jadi user
            bisa keluar tanpa harus menggulir ke bawah dulu;
          · BADAN = `min-h-0 flex-1 overflow-y-auto overscroll-contain
            touch-pan-y` + `data-lenis-prevent` supaya gestur gulir di dalamnya
@@ -109,7 +109,7 @@ export function UpgradeModal({
         >
           {/* Catatan kecil hanya muncul saat user belum punya paket aktif. Untuk
               user yang sudah punya paket, panel cukup menampilkan judul + daftar
-              fitur — tanpa paragraf pengantar yang mengulang informasi. */}
+              fitur - tanpa paragraf pengantar yang mengulang informasi. */}
           {!plan && (
             <p className="mt-2 text-[14px] leading-relaxed text-forest-muted">
               {UPGRADE_COPY.noPurchaseBody}
@@ -133,7 +133,7 @@ export function UpgradeModal({
               Dulu modal ini hanya menampilkan baris paket + nominal. User yang
               merasa "cukup" tidak punya alasan untuk menekan tombol. Sekarang
               daftar kemampuan yang BARU terbuka diturunkan dari matriks
-              `PLAN_CAPABILITIES` — bukan copy kedua. */}
+              `PLAN_CAPABILITIES` - bukan copy kedua. */}
           {plan && hero && heroFeatures.length > 0 && (
             <section className="mt-4 rounded-2xl bg-cream p-4 ring-1 ring-soil/12">
               <p className="text-[13.5px] font-medium text-forest">

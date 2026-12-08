@@ -1,7 +1,7 @@
 /**
  * scripts/theme/audit-text-contrast.mjs
  * ─────────────────────────────────────────────────────────────────────────────
- * PENJAGA KONTRAS TEKS — memastikan teks tidak kembali "samar-samar".
+ * PENJAGA KONTRAS TEKS - memastikan teks tidak kembali "samar-samar".
  *
  * Latar belakang: `app/globals.css` melarang opacity 40–60% untuk TEKS (hanya
  * 1,9–2,9:1 di atas putih, gagal WCAG AA) dan menyediakan dua token pengganti:
@@ -58,7 +58,7 @@ for (const file of files) {
 }
 
 if (violations.length === 0) {
-  console.log(`✓ kontras teks bersih — ${files.length} berkas diperiksa, tidak ada teks di bawah 60% opacity.`)
+  console.log(`✓ kontras teks bersih - ${files.length} berkas diperiksa, tidak ada teks di bawah 60% opacity.`)
   process.exit(0)
 }
 

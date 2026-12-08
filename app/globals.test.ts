@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
    `--background` adalah `html`/`body`, dan itu sumber bug nyata.
 
    Semua permukaan app memakai token putih STATIS (`bg-canvas`, `bg-cream`,
-   teks `forest`) — jadi tema gelap/"Ikuti Sistem" tidak mewarnai halaman
+   teks `forest`) - jadi tema gelap/"Ikuti Sistem" tidak mewarnai halaman
    sama sekali. Yang berubah hanya `--background` ⇒ HITAM. Latar dokumen itulah
    yang dipakai browser untuk area di luar halaman:
      • karet overscroll saat halaman ditarik ke bawah di HP ("pull-down"),
@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest'
 
    Yang dikunci di sini:
      1. ada aturan yang mengunci latar kanvas `:root`/`:root.light`/`:root.dark`
-        + `body` ke `bg-canvas` — jadi putih di SEMUA keadaan tema;
+        + `body` ke `bg-canvas` - jadi putih di SEMUA keadaan tema;
      2. aturan yang sama mengunci `color-scheme: light` (bukan `dark`), supaya
         perangkat bermode gelap tidak mengecat area luar dokumen dengan hitam
         walau latar kita sudah putih;
@@ -32,11 +32,11 @@ const CSS = readFileSync(new URL('./globals.css', import.meta.url), 'utf8')
 /** komentar dibuang dulu supaya narasi di dalamnya tidak dibaca sebagai aturan */
 const RULES = CSS.replace(/\/\*[\s\S]*?\*\//g, '')
 
-/** aturan kanvas dokumen — dikenali dari selector `:root.dark` (tidak ada blok
+/** aturan kanvas dokumen - dikenali dari selector `:root.dark` (tidak ada blok
  *  lain di berkas ini yang memakainya; blok `@media` memakai `:root:not(.light)`) */
 const CANVAS_LOCK = RULES.match(/[^{}]*:root\.dark[^{}]*\{[^}]*\}/)?.[0] ?? ''
 
-describe('kanvas dokumen — putih di semua keadaan tema', () => {
+describe('kanvas dokumen - putih di semua keadaan tema', () => {
   it('mengunci latar `:root`, `:root.light`, `:root.dark`, dan `body` ke `bg-canvas`', () => {
     expect(CANVAS_LOCK).not.toBe('')
     for (const selector of [':root', ':root.light', ':root.dark', 'body']) {
@@ -45,7 +45,7 @@ describe('kanvas dokumen — putih di semua keadaan tema', () => {
     expect(CANVAS_LOCK).toContain('bg-canvas')
   })
 
-  it('mengunci `color-scheme: light` — bukan `dark`', () => {
+  it('mengunci `color-scheme: light` - bukan `dark`', () => {
     expect(CANVAS_LOCK).toContain('color-scheme: light')
     expect(CANVAS_LOCK).not.toContain('color-scheme: dark')
   })
@@ -64,7 +64,7 @@ describe('kanvas dokumen — putih di semua keadaan tema', () => {
    memicu jeda itu, jedanya dibatasi ke elemen dekoratif (bukan seluruh halaman),
    dan tidak menumbuk animasi panel/sheet (yang di-render lewat portal di luar
    `[data-catetind-page-root]`). */
-describe('performa mobile — jeda animasi hias saat overlay terbuka', () => {
+describe('performa mobile - jeda animasi hias saat overlay terbuka', () => {
   const PAUSE =
     RULES.match(/[^{}]*\{[^}]*animation-play-state:\s*paused[^}]*\}/)?.[0] ?? ''
 
@@ -86,25 +86,25 @@ describe('performa mobile — jeda animasi hias saat overlay terbuka', () => {
     expect(PAUSE).toContain('[data-catetind-page-root]')
   })
 
-  it('yang dijeda hanya animasi hias — bukan semua animasi', () => {
+  it('yang dijeda hanya animasi hias - bukan semua animasi', () => {
     expect(PAUSE).toContain('animate-ping')
     expect(PAUSE).toContain('puzzle-piece')
     expect(PAUSE).toContain('.progress-shimmer')
   })
 })
 
-/* ── TIPOGRAFI — INTER DISPLAY YANG DIBUNDEL DI REPO ─────────────────────────
+/* ── TIPOGRAFI - INTER DISPLAY YANG DIBUNDEL DI REPO ─────────────────────────
    Font app ini WAJIB datang dari berkas di repo (`app/fonts/…woff2`) lewat
    `next/font/local`, BUKAN `next/font/google`. Alasannya bukan selera: saat
    koneksi ke fonts.googleapis.com gagal, Next hanya memberi PERINGATAN lalu
-   memakai fallback Arial ber-`size-adjust` (`@font-face "Inter Fallback"`) —
+   memakai fallback Arial ber-`size-adjust` (`@font-face "Inter Fallback"`) -
    build tetap sukses, tapi seluruh teks app berubah wajah: hurufnya terasa
    "asing" dan teks kecil tidak terbaca sejelas Inter. Itu persis keluhan yang
    muncul setelah font sistem dipakai, jadi jalur rapuh ini dijaga di sini.
 
    Yang juga dikunci: potongan "Display" (opsz 32) dan tracking Inter yang
    membuat teks tetap kompak tanpa dipepetin. */
-describe('tipografi — Inter Display dari berkas lokal', () => {
+describe('tipografi - Inter Display dari berkas lokal', () => {
   const LAYOUT = readFileSync(new URL('./layout.tsx', import.meta.url), 'utf8')
   const FONT_FILE = new URL('./fonts/inter-latin-variable.woff2', import.meta.url)
 

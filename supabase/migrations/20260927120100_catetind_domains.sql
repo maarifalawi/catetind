@@ -8,7 +8,7 @@
 --     sisa utang      = principal − Σ debt_payments.amount
 --     nilai celengan  = Σ goal_contributions.amount
 --
--- (`remaining` di `debts` sengaja disimpan sebagai `principal` saja — lihat catatan
+-- (`remaining` di `debts` sengaja disimpan sebagai `principal` saja - lihat catatan
 -- di tabelnya. Pergerakan KAS tetap lewat `ledger_rows` sesuai Stage 4B.)
 -- ═══════════════════════════════════════════════════════════════════════════
 
@@ -195,7 +195,7 @@ create table if not exists public.user_settings (
 
 -- ── 7. Push subscription ────────────────────────────────────────────────────
 -- `endpoint` = kunci primer (satu endpoint per browser/perangkat). RLS
--- `user_id = auth.uid()` membuat endpoint orang lain tidak terbaca — dan
+-- `user_id = auth.uid()` membuat endpoint orang lain tidak terbaca - dan
 -- pengiriman "ke semua orang" hanya lewat RPC internal (migrasi 04).
 create table if not exists public.push_subscriptions (
   endpoint     text primary key,
@@ -268,7 +268,7 @@ create index if not exists joint_transactions_wallet_date_idx
 
 -- ── 10. Kode undangan dompet bersama ───────────────────────────────────────
 -- Status invite adalah OTORISASI, jadi ia hidup di server (dulu di localStorage
--- perangkat — kode yang dibuat satu orang tidak bisa dipakai orang lain di
+-- perangkat - kode yang dibuat satu orang tidak bisa dipakai orang lain di
 -- perangkat lain). `used_by` + `expires_at` ditegakkan RPC di migrasi 04.
 create table if not exists public.invite_codes (
   code            text primary key,
@@ -286,7 +286,7 @@ create index if not exists invite_codes_created_by_idx on public.invite_codes (c
 -- View publik transaksi bersama: isi catatan privat disamarkan untuk SEMUA orang
 -- kecuali pemiliknya. Nominal sengaja TETAP terlihat karena memang dipakai
 -- menghitung kewajiban bersama (`PRIVATE_EXPENSE_POLICY = 'shared'` di
--- `lib/data/joint-ledger.ts`) — batas ini ditulis apa adanya di laporan paket 45,
+-- `lib/data/joint-ledger.ts`) - batas ini ditulis apa adanya di laporan paket 45,
 -- bukan diklaim sebagai "zero-access".
 create or replace view public.joint_transactions_public
 with (security_invoker = true) as

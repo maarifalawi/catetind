@@ -10,13 +10,13 @@ import { subscribeTables } from '@/lib/supabase/realtime'
 
    Sebelum hook ini ada, ketiganya memakai konstanta demo yang di-hardcode
    ('Jon Snow' / 'jon@snow.com' / avatar contoh). Karena sidebar tampil di SEMUA
-   halaman app, setiap user melihat identitas orang lain di layarnya sendiri —
+   halaman app, setiap user melihat identitas orang lain di layarnya sendiri -
    dan itu bukan cuma soal tampilan: itu mengklaim sesuatu yang tidak benar.
 
    Kontraknya sengaja jujur, mengikuti pola `app-lock-provider.tsx`:
      • sumbernya TETAP `fetchSessionUser()` → `/api/session` (server), sehingga
        jawabannya sama dengan yang dipakai route server;
-     • `user === null` berarti "belum ada sesi / belum terbaca" — BUKAN "tamu
+     • `user === null` berarti "belum ada sesi / belum terbaca" - BUKAN "tamu
        pasti". Karena itu pemanggil WAJIB menyediakan label netral
        (`SESSION_COPY.unknownName` / `unknownEmail`), bukan menebak nama;
      • `loaded` dipakai kalau nanti perlu membedakan "masih memuat" dari "tidak
@@ -25,7 +25,7 @@ import { subscribeTables } from '@/lib/supabase/realtime'
    GANTI NAMA (perbaikan: nama benar-benar berubah di semua layar): nilainya
    sekarang hidup di SATU store modul, bukan state per komponen. `useState`
    lokal membuat sidebar, sapaan, dan panel Pengaturan bisa menyimpan jawaban
-   yang berbeda — dan setelah user menyimpan nama baru, hanya panel yang
+   yang berbeda - dan setelah user menyimpan nama baru, hanya panel yang
    berubah. Dengan store ini, `setSessionUserName()` memperbarui SEMUA pemakai
    sekaligus tanpa reload.
    ──────────────────────────────────────────────────────────────────────────── */
@@ -36,7 +36,7 @@ export interface SessionUserState {
   loaded: boolean
 }
 
-/** kondisi "belum terbaca" — objek TETAP supaya `useSyncExternalStore` stabil */
+/** kondisi "belum terbaca" - objek TETAP supaya `useSyncExternalStore` stabil */
 const UNLOADED: SessionUserState = { user: null, loaded: false }
 
 let snapshot: SessionUserState = UNLOADED
@@ -114,7 +114,7 @@ export function refreshSessionUser(): Promise<void> {
 
 /**
  * Nama baru SUDAH tersimpan di server (`updateDisplayName()`). Dipasang langsung
- * ke semua pemakai hook supaya sapaan Dashboard & sidebar berubah seketika —
+ * ke semua pemakai hook supaya sapaan Dashboard & sidebar berubah seketika -
  * tanpa reload, dan tanpa menunggu `/api/session` membacakan cookie yang baru.
  */
 export function setSessionUserName(name: string): void {
@@ -124,7 +124,7 @@ export function setSessionUserName(name: string): void {
 /**
  * Perbarui identitas tampilan setelah server mengonfirmasi perubahan
  * (`updateDisplayName` / `updateAvatar`). Semua pemakai hook ikut berubah
- * seketika — sapaan Dashboard, sidebar, dan panel Pengaturan.
+ * seketika - sapaan Dashboard, sidebar, dan panel Pengaturan.
  */
 export function setSessionUserProfile(patch: {
   name?: string

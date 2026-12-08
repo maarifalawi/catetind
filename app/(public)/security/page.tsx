@@ -6,12 +6,12 @@ import { SECURITY_DOC } from '@/lib/legal/security'
 import { SITE_ORIGIN } from '@/lib/site'
 
 /**
- * Keamanan Data (/security) — halaman PUBLIK.
+ * Keamanan Data (/security) - halaman PUBLIK.
  *
  * Footer landing menautkan kolom Legal ke sini. Isinya bukan teks di JSX:
  * dokumennya ada di `lib/legal/security.ts` dan `LegalShell` (shell yang sama
- * dengan `/privacy` & `/terms`) menyusunnya. Rute ini tipis — metadata + rangka
- * halaman landing — sehingga tidak ada desain legal ketiga yang berbeda.
+ * dengan `/privacy` & `/terms`) menyusunnya. Rute ini tipis - metadata + rangka
+ * halaman landing - sehingga tidak ada desain legal ketiga yang berbeda.
  *
  * Route terdaftar di `PUBLIC_ROUTES` supaya middleware tidak meminta sesi:
  * orang boleh membaca komitmen keamanan sebelum punya akun.

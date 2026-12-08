@@ -5,7 +5,7 @@ import { NET_WORTH_COPY, compactMoney, maskMoney, netWorthParts, tugOfWar } from
 
 /* ── HERO · KEKAYAAN BERSIH (Net Worth) ──────────────────────────────────────
    Satu-satunya angka yang harus dipahami user dalam satu detik: nominal Net
-   Worth. Tidak ada paragraf yang menjelaskan "apa itu net worth" — hanya satu
+   Worth. Tidak ada paragraf yang menjelaskan "apa itu net worth" - hanya satu
    label mikro di atas angka besar, satu bar rasio tipis, lalu satu strip
    legenda yang menjawab "asetku berapa, hutangku berapa".
 
@@ -21,8 +21,8 @@ import { NET_WORTH_COPY, compactMoney, maskMoney, netWorthParts, tugOfWar } from
    halaman Kekayaan terasa satu keluarga dengan kartu dompet:
 
      · gradien Evergreen berlapis (forest-soft → forest → evergreen-deep)
-     · CORAK BATIK dua lapis — kawung dari kiri atas, mega mendung dari kanan
-       bawah — dipasang sebagai lapisan `mask-image` radial supaya coraknya
+     · CORAK BATIK dua lapis - kawung dari kiri atas, mega mendung dari kanan
+       bawah - dipasang sebagai lapisan `mask-image` radial supaya coraknya
        hanya menyentuh sudut kartu dan angkanya tetap bersih dibaca
      · tekstur titik halus + hairline bercahaya di bibir atas (resep kartu)
 
@@ -30,7 +30,7 @@ import { NET_WORTH_COPY, compactMoney, maskMoney, netWorthParts, tugOfWar } from
    nol chip tambahan. Kalimat yang muncul di kartu ini semuanya dari
    `NET_WORTH_COPY` (kanon repo: copy bukan literal di JSX).
 
-   Definisi aset TETAP satu pintu (`netWorthParts`) — kas likuid + investasi +
+   Definisi aset TETAP satu pintu (`netWorthParts`) - kas likuid + investasi +
    aset fisik + piutang. Komponen ini menerima potongannya lalu menjumlahkan
    sendiri, jadi mustahil ada halaman yang memakai definisi berbeda.
    ────────────────────────────────────────────────────────────────────────── */
@@ -43,13 +43,13 @@ export function WealthNetWorthBar({
   debts,
   masked,
 }: {
-  /** kas likuid — saldo seluruh dompet (BCA, GoPay, Tunai) */
+  /** kas likuid - saldo seluruh dompet (BCA, GoPay, Tunai) */
   cash: number
   /** total nilai portofolio investasi (saham, reksadana, emas, crypto) */
   investments: number
-  /** nilai aset fisik / properti — ikut sisi aset */
+  /** nilai aset fisik / properti - ikut sisi aset */
   physical?: number
-  /** total piutang aktif — uang kita yang masih dipegang orang lain */
+  /** total piutang aktif - uang kita yang masih dipegang orang lain */
   receivables: number
   debts: number
   masked: boolean
@@ -72,7 +72,7 @@ export function WealthNetWorthBar({
       aria-label={NET_WORTH_COPY.aria}
       className="relative isolate overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest-soft via-forest to-evergreen-deep px-5 py-7 text-cream shadow-[0_30px_70px_-32px_rgba(0,0,0,0.75)] ring-1 ring-inset ring-cream/10 sm:px-8 sm:py-9"
     >
-      {/* DEFINISI CORAK BATIK — resep SAMA dengan muka kartu dompet & panel
+      {/* DEFINISI CORAK BATIK - resep SAMA dengan muka kartu dompet & panel
           brand; id diprefiks `networth-batik-` supaya tidak bentrok dengan
           pattern halaman lain yang bisa hidup di DOM yang sama. */}
       <svg aria-hidden data-catetind-batik className="pointer-events-none absolute size-0">
@@ -109,7 +109,7 @@ export function WealthNetWorthBar({
         </defs>
       </svg>
 
-      {/* aurora: mint (aset) di kiri atas, terracotta (hutang) di kanan bawah —
+      {/* aurora: mint (aset) di kiri atas, terracotta (hutang) di kanan bawah -
           arah warnanya menyiapkan mata sebelum ia membaca bar di bawahnya */}
       <div
         aria-hidden
@@ -120,7 +120,7 @@ export function WealthNetWorthBar({
         className="pointer-events-none absolute -bottom-28 -right-24 size-64 rounded-full bg-hud-terracotta/20 blur-[100px]"
       />
 
-      {/* dua lapis batik yang saling menimpa — kawung dari kiri atas, mega
+      {/* dua lapis batik yang saling menimpa - kawung dari kiri atas, mega
           mendung dari kanan bawah. Keduanya DIBERI TOPENG radial supaya corak
           hanya menyentuh sudut kartu dan angka di tengah tetap bersih. */}
       <svg
@@ -169,9 +169,9 @@ export function WealthNetWorthBar({
         )}
       </div>
 
-      {/* BAR RASIO — aset (mint) vs hutang (terracotta), lebar ikut data.
+      {/* BAR RASIO - aset (mint) vs hutang (terracotta), lebar ikut data.
           Hairline di atasnya yang memisahkan angka dari bar: pemisah, bukan
-          hiasan — supaya kartunya tetap terbaca sebagai satu blok utuh. */}
+          hiasan - supaya kartunya tetap terbaca sebagai satu blok utuh. */}
       <div className="relative mt-6 border-t border-cream/10 pt-5">
         <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-cream/12">
           {spanEmpty ? (
@@ -196,7 +196,7 @@ export function WealthNetWorthBar({
           )}
         </div>
 
-        {/* STRIP LEGENDA — dua kolom, dipisah hairline vertikal. Hanya label
+        {/* STRIP LEGENDA - dua kolom, dipisah hairline vertikal. Hanya label
             SATU kata + nominal: persen sudah dibawa oleh bar di atasnya, jadi
             menuliskannya lagi di sini cuma menambah teks. Nominal memakai
             font-display + tabular-nums supaya dua angka tetap sejajar kolomnya

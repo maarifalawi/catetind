@@ -32,7 +32,7 @@ import type { Debt, DebtDirection } from './wealth'
          catatan `owed_to_me` ("harus kamu terima").
 
    Konsekuensi yang penting dan diuji: catatan kembalian itu membuat
-   `settlementNetWorthEffect()` selalu 0 — pelunasan (pas, sebagian, maupun lebih
+   `settlementNetWorthEffect()` selalu 0 - pelunasan (pas, sebagian, maupun lebih
    bayar) TIDAK PERNAH mengubah Net Worth. Tanpa catatan itu, kelebihan bayar
    akan membuat Net Worth melompat tanpa dasar.
 
@@ -84,7 +84,7 @@ export interface SettlementPlan {
 
 /**
  * Rencana pelunasan hutang/piutang. `null` = permintaan tidak sah (nominal nol,
- * bukan rupiah bulat, atau catatannya sudah lunas) — store menolak menulis apa
+ * bukan rupiah bulat, atau catatannya sudah lunas) - store menolak menulis apa
  * pun, jadi tidak ada saldo yang bergerak tanpa catatan.
  */
 export function planDebtSettlement(input: {
@@ -148,7 +148,7 @@ export function planDebtSettlement(input: {
   }
 }
 
-/** kalimat kembalian untuk baris ledger — menyebut siapa yang harus bayar */
+/** kalimat kembalian untuk baris ledger - menyebut siapa yang harus bayar */
 function changeNoteFor(direction: CashDirection, amount: number, counterparty: string): string {
   return direction === 'in'
     ? `Kembalian ${formatIDR(amount)} yang harus kamu kembalikan ke ${counterparty}`
@@ -156,7 +156,7 @@ function changeNoteFor(direction: CashDirection, amount: number, counterparty: s
 }
 
 
-/** catatan hutang/piutang setelah pelunasan — satu-satunya cara `remaining` berubah */
+/** catatan hutang/piutang setelah pelunasan - satu-satunya cara `remaining` berubah */
 export function applySettlement(debt: Debt, plan: SettlementPlan): Debt {
   return {
     ...debt,
@@ -166,7 +166,7 @@ export function applySettlement(debt: Debt, plan: SettlementPlan): Debt {
 }
 
 /**
- * Catatan baru dari kembalian — `null` kalau uangnya pas (tidak ada selisih).
+ * Catatan baru dari kembalian - `null` kalau uangnya pas (tidak ada selisih).
  *
  * Tanpa catatan ini, kembalian hanya "kelihatan" dari selisih saldo, dan Net
  * Worth user melompat: kelebihan yang diterima menaikkan kas tanpa kewajiban
@@ -198,7 +198,7 @@ export function changeDebtFrom(plan: SettlementPlan, id: string, scope: BudgetSc
 /**
  * Efek satu pelunasan terhadap NET WORTH (`kas + investasi + piutang − hutang`).
  *
- * Selalu 0, dan itu memang tujuan paket ini: uang pindah, kewajiban ikut turun —
+ * Selalu 0, dan itu memang tujuan paket ini: uang pindah, kewajiban ikut turun -
  * yang berubah hanya bentuknya (kas ↔ piutang), bukan total kekayaannya.
  * Fungsi ini ada supaya janji itu bisa diuji, bukan cuma ditulis di komentar.
  */
@@ -240,7 +240,7 @@ export function settlementNote(direction: CashDirection, counterparty: string): 
 /**
  * Kategori baris kas utang/piutang. Nilainya WAJIB salah satu label kanon
  * `TRANSACTION_CATEGORY_OPTIONS` (`lib/data/history.ts`): kategori baru yang
- * tidak ada di daftar itu tidak akan terjaring filter mana pun di Riwayat —
+ * tidak ada di daftar itu tidak akan terjaring filter mana pun di Riwayat -
  * jadi lebih baik memakai "Tagihan" (hutang) & "Lainnya" (piutang/kembalian)
  * daripada mengarang label.
  */
@@ -274,7 +274,7 @@ export const DEBT_CASH_COPY = {
     toastShrinking: 'Piutangmu langsung berkurang.',
     toastSettled: 'Piutang ini lunas! 🎉',
   },
-  /** `Sisa setelah transaksi ini: Rp 0 — langsung LUNAS! 🎉` */
+  /** `Sisa setelah transaksi ini: Rp 0 - langsung LUNAS! 🎉` */
   remainingLine: (value: string, settled: boolean) =>
     `Sisa setelah transaksi ini: ${value}${settled ? ', langsung LUNAS! 🎉' : ''}`,
   /** pengingat bahwa kas-nya benar-benar bergerak */
@@ -304,7 +304,7 @@ export const DEBT_CASH_COPY = {
     `Kamu menyerahkan ${value} lebih dari sisa hutangnya. Kembalian itu dicatat sebagai piutang ke ${name} supaya tidak lupa ditagih.`,
   insufficient: (walletName: string) =>
     `Saldo ${walletName} gak cukup untuk ini. Pilih dompet lain atau catat nominal yang lebih kecil.`,
-  /** saldo dompet terpilih — supaya user tahu batasnya sebelum menekan simpan */
+  /** saldo dompet terpilih - supaya user tahu batasnya sebelum menekan simpan */
   walletBalance: (value: string) => `Saldo sekarang ${value}`,
   noWallet: 'Belum ada dompet yang bisa dipakai. Tambah dompet dulu di halaman Dompet & Akun.',
   invalid: 'Nominalnya belum sah, isi angka rupiah lebih dari nol.',

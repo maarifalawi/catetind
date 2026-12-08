@@ -3,7 +3,7 @@ import { PhoneStage } from '@/components/catetind/phone-stage'
 import { WalletDetailScreen } from '@/components/catetind/wallet-detail-screen'
 import { WALLET_DETAIL_COPY } from '@/lib/data/wallet-detail'
 
-/* ── Dompet Detail (/wallet/[id]) — inventaris #13 ────────────────────────────
+/* ── Dompet Detail (/wallet/[id]) - inventaris #13 ────────────────────────────
    Route TIPIS: cuma meneruskan `id` di URL ke <WalletDetailScreen/>.
 
    Sejak paket 40 halaman ini TIDAK LAGI merender dompet dari konstanta server:
@@ -11,7 +11,7 @@ import { WALLET_DETAIL_COPY } from '@/lib/data/wallet-detail'
    karena di situlah baris ledger (termasuk koreksi saldo yang ditulis user)
    berada. Akibat pemeriksaan lama: halaman ini menampilkan saldo seed sementara
    halaman Dompet sudah dikoreksi user (temuan audit #6). Sekarang keduanya
-   membaca angka yang sama — `opening + Σ baris ledger`.
+   membaca angka yang sama - `opening + Σ baris ledger`.
 
    Konsekuensinya judul tab tidak bisa menyebut nama dompet (nama itu ada di
    store, bukan di server), jadi judulnya generik dan jujur. Id yang tidak

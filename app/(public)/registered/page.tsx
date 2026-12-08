@@ -6,11 +6,11 @@ import { LANDING_PATH, REGISTERED_COPY } from '@/lib/data/landing'
 import { PLANS, buildPayHref } from '@/lib/data/pricing'
 
 /**
- * /registered — halaman "Terima Kasih" setelah registrasi dari landing.
+ * /registered - halaman "Terima Kasih" setelah registrasi dari landing.
  *
  * Dibaca lewat prop server karena di Next 16 `searchParams` adalah Promise
  * (pola sama dengan `app/budget/page.tsx`); email dari query dipakai menyapa
- * user secara personal. Halaman ini di-`noindex` — ia penutup alur, bukan
+ * user secara personal. Halaman ini di-`noindex` - ia penutup alur, bukan
  * halaman yang perlu muncul di mesin pencari.
  */
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default async function RegisteredPage({
   const raw = params.email
   const email = (Array.isArray(raw) ? raw[0] : raw)?.trim()
   /* paket yang dipilih di kartu harga landing ikut dibawa sebagai `?plan=`
-     (`buildRegisteredHref`) — divalidasi terhadap katalog kanon supaya query
+     (`buildRegisteredHref`) - divalidasi terhadap katalog kanon supaya query
      tidak bisa menampilkan paket yang tidak ada. */
   const rawPlan = params.plan
   const planId = (Array.isArray(rawPlan) ? rawPlan[0] : rawPlan)?.trim()

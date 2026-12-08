@@ -1,4 +1,4 @@
-# Laporan paket 101 — Join Wallet: dua pintu (buat / gabung) & sinkron nyata
+# Laporan paket 101 - Join Wallet: dua pintu (buat / gabung) & sinkron nyata
 
 **Halaman:** `/joint` (pilihan + form kode), `/join/[code]` (tetap), Pengaturan → Dompet Bersama
 **Migrasi:** `20261030120000_catetind_join_claim.sql` (diterapkan), `20261104120000_catetind_joint_roster_join_date.sql` (baru)
@@ -13,7 +13,7 @@
 
 | # | Bukti | Akibat yang dilihat user |
 |---|-------|--------------------------|
-| 1 | `invite_codes`, `joint_wallets`, `joint_members` **0 baris** di database padahal akun 1 sudah "membuat dompet" | Kode `H9FKJF` hanya hidup di `localStorage` perangkat pengundang — akun 2 mustahil memakainya |
+| 1 | `invite_codes`, `joint_wallets`, `joint_members` **0 baris** di database padahal akun 1 sudah "membuat dompet" | Kode `H9FKJF` hanya hidup di `localStorage` perangkat pengundang - akun 2 mustahil memakainya |
 | 2 | `supabase_migrations.schema_migrations` berhenti di `20261029150000`; `catetind_ensure_joint_pocket` & `catetind_join_state` **tidak ada**, dan `catetind_accept_invite` masih versi 2 kolom | `ensureJointPocketRemote()` selalu gagal → kode tidak pernah dikirim ke server; tombol gabung tidak bisa membedakan `joined`/`member`/`creator` |
 | 3 | `components/catetind/joint-screen.tsx` hanya merender `JointInviteFlow` ("Buat Dompet & Ajak Pasangan") saat pasangan belum ada | Sisi B tidak punya tempat memasukkan kode di dalam aplikasi; satu-satunya jalan adalah tautan `/join/<kode>` dari chat |
 | 4 | `catetind_joint_roster` memakai `order by m.created_at` padahal kolomnya `joined_at` (**42703**) | RPC gagal-sunyi → nama pasangan SELALU "Pasangan" di kedua perangkat |
@@ -32,13 +32,13 @@
 | Berkas | Perubahan |
 |--------|-----------|
 | `components/catetind/joint-join-flow.tsx` **(baru)** | `JointEntryChoice` (dua kartu: **Buat dompet baru** / **Gabung pakai kode**) dan `JointJoinCodeForm` (input 6 karakter, auto-uppercase, error dari server, state "Menghubungkan…") |
-| `lib/money/joint-store.ts` | `joinJointPocketByCode()` — memanggil RPC `catetind_accept_invite`, lalu `attachRemoteJoint()` (uuid dompet, roster, catatan, realtime). Hasil dibedakan `joined`/`member`/`creator`; gagal = pesan server, bukan klaim sukses |
+| `lib/money/joint-store.ts` | `joinJointPocketByCode()` - memanggil RPC `catetind_accept_invite`, lalu `attachRemoteJoint()` (uuid dompet, roster, catatan, realtime). Hasil dibedakan `joined`/`member`/`creator`; gagal = pesan server, bukan klaim sukses |
 | `components/catetind/joint-screen.tsx` | state `entryMode` (`choice`/`create`/`join`); prop `initialEntry`; blok kantong aktif tidak berubah |
 | `app/joint/page.tsx` | `?kode=1` → langsung membuka form kode (dibaca di server, Next 16 `searchParams` Promise) |
 | `components/catetind/settings-panel-account.tsx` | tautan sekunder "Punya kode dari pasangan? Gabung di sini" → `/joint?kode=1` |
 | `components/catetind/joint-invite-flow.tsx` | **server-first**: baca kode AKTIF dari `invite_codes` lalu pakai ulang (tidak mencabut kode yang sudah dibagikan); tombol Bagikan/Salin mati sampai kode benar-benar tercatat di server, dengan tombol "coba simpan lagi" |
-| `lib/supabase/invite-remote.ts` | `activeInviteRemote()` — baca kode aktif milik pembuatnya (RLS `invite_codes_creator_select`) |
-| `lib/invite-store.ts` | `adoptInviteFromServer()` — kode dari server disimpan lokal dengan masa berlaku yang SAMA (bukan dibuat ulang) |
+| `lib/supabase/invite-remote.ts` | `activeInviteRemote()` - baca kode aktif milik pembuatnya (RLS `invite_codes_creator_select`) |
+| `lib/invite-store.ts` | `adoptInviteFromServer()` - kode dari server disimpan lokal dengan masa berlaku yang SAMA (bukan dibuat ulang) |
 | `lib/data/joint-invite.ts` | `JOIN_CODE_COPY`, `JOINT_JOIN_PARAM`, `isJoinIntentParam()`; catatan modal `syncingNote`/`syncFailedNote`/`syncRetry` |
 | `.env.development.local` | `NEXT_PUBLIC_DEMO=1` **dimatikan** (tidak ada seed demo, tidak ada persona contoh) |
 
@@ -73,7 +73,7 @@ Akun 1 menerima keanggotaan lewat langganan realtime `joint_members` (bukan refr
 - Join lewat **kode** dan lewat **tautan** `/join/<kode>` memakai RPC yang sama; tidak ada
   jalur simulasi di perangkat.
 
-## 7. Susulan — bottom nav hilang di `/joint` (101b)
+## 7. Susulan - bottom nav hilang di `/joint` (101b)
 
 **Keluhan:** *"Di halaman joint nav bawahnya nggak ada. Pas udah masuk cuma tombol plus
 doang ada, yang lain nggak ada."*
@@ -89,7 +89,7 @@ tersisa adalah FAB milik `JointScreen`, persis seperti yang dilihat user.
 | Berkas | Perubahan |
 |---|---|
 | `lib/route-match.ts` **(baru)** | `matchesRoute()` / `matchesAnyRoute()`: batas **segmen** (`=== route` atau `startsWith(route + '/')`, `/` exact) |
-| `components/MobileBottomNav.tsx` | `FOCUS_ROUTES`, status aktif tab & menu "Lainnya", dan deteksi `/joint` memakai helper itu — bukan `startsWith` mentah |
+| `components/MobileBottomNav.tsx` | `FOCUS_ROUTES`, status aktif tab & menu "Lainnya", dan deteksi `/joint` memakai helper itu - bukan `startsWith` mentah |
 | `lib/public-routes.ts` | ikut memakai helper yang sama → satu aturan pencocokan untuk semua daftar rute |
 | `lib/route-match.test.ts` **(baru)** | 6 test, termasuk regresi `/joint` ≠ `/join` dan `/join/H9FKJF` = `/join` |
 | `components/catetind/joint-screen.tsx` | FAB `bottom-8` → `bottom-10` + safe-area iOS, supaya duduk di slot tengah nav dengan geometri SAMA seperti FAB `/app` |
@@ -100,15 +100,15 @@ tersisa adalah FAB milik `JointScreen`, persis seperti yang dilihat user.
   `Home`, `Wallet`, `Insight`, dan `Menu lainnya`; slot tengah kosong (diisi FAB Joint).
 - Geometri FAB terukur **identik** di `/app` dan `/joint`: `x=167, y=748, 56×56,
   bottom=804` (menonjol 12px di atas nav). Sebelum perbaikan `/joint` memakai `bottom-8`
-  (y=764) — 16px lebih rendah.
-- `/join/H9FKJF` tetap halaman fokus (tanpa nav) — perilaku lama yang benar tidak berubah.
+  (y=764) - 16px lebih rendah.
+- `/join/H9FKJF` tetap halaman fokus (tanpa nav) - perilaku lama yang benar tidak berubah.
 - Status dompet bersama terbaca nyata dari server saat halaman dibuka:
   `joint_wallets` → `joint_members` → `joint_transactions_public` →
   `rpc/catetind_joint_roster` (semua `200`), header menampilkan **"Kamu & Alawi"**.
 - `npx tsc --noEmit` bersih; `npx vitest run` **1848 test lulus**; `npx next build`
   **Compiled successfully**.
 
-**Catatan data:** join akun ke-2 yang dilakukan user sendiri (`H9FKJF`) **berhasil** —
+**Catatan data:** join akun ke-2 yang dilakukan user sendiri (`H9FKJF`) **berhasil** -
 `invite_codes.used_by` terisi dan baris `joint_members` (`role = member`) ada. Kode itu
 karena itu sudah terpakai; kalau perlu mengundang orang lain, buat kode baru dari modal
 `/joint` (satu dompet = satu kode aktif).

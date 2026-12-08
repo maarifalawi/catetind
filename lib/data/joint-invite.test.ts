@@ -32,7 +32,7 @@ import { INITIAL_JOINT_WALLET, JOINT_PARTNER } from './joint'
 
 /* ── Test kode undangan (paket 39) ───────────────────────────────────────────
    Gap yang ditutup paket ini: dulu `INVITE_CODE = 'A7K2M9'` global dipakai
-   SEMUA dompet sambil copy-nya menjanjikan "berlaku 24 jam, 1x pakai" — janji
+   SEMUA dompet sambil copy-nya menjanjikan "berlaku 24 jam, 1x pakai" - janji
    tanpa pelaksana. Test ini mengunci tiga perilaku penggantinya:
 
      1. kode PER DOMPET (dua dompet → dua kode berbeda, tidak bertabrakan);
@@ -236,7 +236,7 @@ describe('label & tautan undangan', () => {
 /* ── Paket 100: "login -> auto-join" & status dari SERVER ─────────────────────
    Gap yang ditutup: tombol "Gabung Dompet Ini" dulu menaut ke `/login` POLOS
    (kode undangan hilang di tengah jalan), dan jawaban `catetind_resolve_invite`
-   dibuang kecuali status used/expired — sehingga kode yang sah tampil
+   dibuang kecuali status used/expired - sehingga kode yang sah tampil
    "Kodenya nggak ketemu" di perangkat yang diundang. Test di bawah mengunci
    bentuk tautan tujuan login dan pemetaan status server -> copy layar. */
 

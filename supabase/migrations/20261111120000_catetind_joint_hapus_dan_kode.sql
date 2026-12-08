@@ -9,7 +9,7 @@
 --      `joint_transactions_member_delete` (migrasi flex_split_settle) memang
 --      sudah mengizinkan semua anggota dompet, tetapi policy lama TIDAK PERNAH
 --      dijatuhkan. Dua policy permissive di-OR oleh Postgres, jadi perilakunya
---      sudah benar — yang tersisa adalah aturan GANDA yang menyesatkan saat
+--      sudah benar - yang tersisa adalah aturan GANDA yang menyesatkan saat
 --      diaudit (dan membuat orang mengira hapus lintas anggota dilarang).
 --      Di sini policy lama dijatuhkan supaya hanya ada SATU aturan, dan aturan
 --      itu yang dipakai klien (`lib/supabase/joint-remote.ts`).
@@ -19,7 +19,7 @@
 --      `catetind_create_invite` versi lama memakai
 --        on conflict (code) do update set created_by = excluded.created_by
 --      sehingga 6 karakter yang SUDAH ADA bisa dipindahkan kepemilikannya ke
---      akun yang mengirimkannya — termasuk kalau kode itu milik anggota lain.
+--      akun yang mengirimkannya - termasuk kalau kode itu milik anggota lain.
 --      Pemilik aslinya lalu ditolak server sebagai "creator" saat memakai
 --      kodenya sendiri. Sekarang kode milik akun lain DITOLAK (23505), tidak
 --      pernah diambil alih.

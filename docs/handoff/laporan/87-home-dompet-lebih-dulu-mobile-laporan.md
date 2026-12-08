@@ -1,4 +1,4 @@
-# Laporan Paket 87 — Home: Dompet Lebih Dulu di Mobile, Switcher Turun ke Dalam Panel Dompet
+# Laporan Paket 87 - Home: Dompet Lebih Dulu di Mobile, Switcher Turun ke Dalam Panel Dompet
 
 > **Tanggal:** 13 Okt 2026
 > **Kanon kerja:** `docs/handoff/CONTEXT-WAJIB.md` (§2 peta file, §3 warna, §8 validasi)
@@ -8,10 +8,10 @@
 1. Switcher konteks (**Pribadi / Bersama / Keluarga**) JANGAN di atas dompet.
    Bingung mau ditaruh di mana (header atau lain). → **dipilih pemilik produk:**
    segmented control 3 tombol **di dalam panel dompet**, tepat di bawah tumpukan kartu.
-2. **Tidak ada elemen konten apa pun di atas dompet di tampilan MOBILE** — termasuk
+2. **Tidak ada elemen konten apa pun di atas dompet di tampilan MOBILE** - termasuk
    kartu "Hemat Rp xxx" (`rounded-2xl bg-cream ring-1 ring-soil/12` = `MonthlyTargetCard`).
 3. Riwayat transaksi: kenapa ada **"Pengeluaran cepat / Pemasukan cepat"**? Lebih baik
-   tidak — langsung nama (mis. "Gacoan"), kategorinya di bawahnya.
+   tidak - langsung nama (mis. "Gacoan"), kategorinya di bawahnya.
 
 ## File yang diubah (3)
 
@@ -26,7 +26,7 @@ Tidak ada file baru; tidak ada komponen baru.
 ## Keputusan desain (dan alasannya)
 
 1. **Switcher jadi pill pilih-satu DI DALAM panel dompet.** Primitif yang dipakai adalah
-   `ChoicePills` (dari `budget-sheet.tsx`) — primitif pilih-satu kanon repo — jadi **nol
+   `ChoicePills` (dari `budget-sheet.tsx`) - primitif pilih-satu kanon repo - jadi **nol
    gaya baru** dan **mustahil terpotong** ("Kelua…") karena label full-width & hanya teks.
    Alasan UX: deck dompet MEMANG disaring konteks (`homeWallets(snapshot, context)`), jadi
    kontrolnya menempel pada benda yang ia kendalikan. Desktop TIDAK berubah: tetap
@@ -35,18 +35,18 @@ Tidak ada file baru; tidak ada komponen baru.
    cara membuat dompet benar-benar pertama di mobile adalah memindahkannya ke grid yang
    sama (`order-2` mobile). Desktop dipertahankan lewat `lg:col-span-12 lg:row-start-1`;
    baris bento lain bergeser +1 (`row-start-2..5`). Visual desktop praktis sama.
-3. **`ContextMenu` tetap diimpor** — desktop masih memakainya (tidak ada dead import).
+3. **`ContextMenu` tetap diimpor** - desktop masih memakainya (tidak ada dead import).
 
 ## Yang SENGAJA tidak diubah
 
 - **`EmptyAccountNotice` tetap di atas grid.** Ia `null` kecuali akun baru saja dihapus;
   dalam keadaan itu justru WAJIB jadi hal pertama yang dibaca ("janji jujur" paket 43).
   Jadi ia satu-satunya pengecualian sadar dari aturan "tidak ada apa pun di atas dompet"
-  — bukan kelalaian.
+  - bukan kelalaian.
 - **Angka & logika uang tidak disentuh.** `total = cashTotal(snapshot)` (seluruh dompet)
   tetap; strip & kartu-kartu lain tetap membaca store yang sama.
 
-## Poin 3 — akar masalah & status
+## Poin 3 - akar masalah & status
 
 - **Kode sumber SUDAH benar** (paket 86): `TRANSACTION_DEFAULT_NAME` = `Pengeluaran`/`Pemasukan`
   (tanpa kata "cepat"), `recordDraftTransaction()` memakai `note` → **kategori** → default
@@ -63,7 +63,7 @@ Tidak ada file baru; tidak ada komponen baru.
 
 ```bash
 pnpm exec tsc --noEmit   →  exit 0 (tanpa output/error)
-pnpm theme:audit         →  ✓ palet bersih — 503 file diperiksa, tidak ada warna di luar palet
+pnpm theme:audit         →  ✓ palet bersih - 503 file diperiksa, tidak ada warna di luar palet
 pnpm test                →  Test Files 87 passed (87) · Tests 1162 passed (1162)
 pnpm build               →  ✓ sukses (tabel route lengkap, termasuk /app, /wallet, /history)
 ```
@@ -78,26 +78,26 @@ grep 'Pengeluaran cepat|Pemasukan cepat' di .next/server + .next/static  →  0 
 ## Yang belum diverifikasi lewat mata
 
 - Cek visual 375 px (tidak ada elemen konten di atas dompet; pill tidak terpotong) dan
-  1440 px (grid desktop rapi) **belum dijalankan di browser sungguhan** — hanya diverifikasi
+  1440 px (grid desktop rapi) **belum dijalankan di browser sungguhan** - hanya diverifikasi
   lewat struktur kelas (`order-*`/`lg:*`) + build. Jalankan `pnpm dev` lalu periksa /app.
 
 ---
 
-# Bagian 2 — Preferensi "Konteks Uang" + tombol di-center
+# Bagian 2 - Preferensi "Konteks Uang" + tombol di-center
 
 ## Permintaan pemilik produk (2 poin)
 
 1. 3 tombol konteks **dibuat center**.
-2. **Opsi**: user bisa memilih mau ditampilkan 3 jenis konteks atau tidak — tidak semua
+2. **Opsi**: user bisa memilih mau ditampilkan 3 jenis konteks atau tidak - tidak semua
    user butuh dompet **Keluarga** & **Bersama**. Diminta rekomendasi solusi terbaik.
 
 ## Solusi yang dipilih (dan alasannya)
 
-**Bukan menambah pertanyaan baru** — jawabannya sudah ada di onboarding. Onboarding
+**Bukan menambah pertanyaan baru** - jawabannya sudah ada di onboarding. Onboarding
 langkah 1 sudah menanyakan situasi hidup, dan pilihannya menyalakan modul:
 `couple` → `joint_wallet`, `sandwich` → `sandwich_generation`. Jadi:
 
-1. **Preferensi** = `UserMoneySettings.enabledContexts` (`lib/user-money-settings.ts`) —
+1. **Preferensi** = `UserMoneySettings.enabledContexts` (`lib/user-money-settings.ts`) -
    store yang sama dengan pemasukan/payday, ikut `purgeDeviceData()`. Default `['pribadi']`.
    Diwarisi dari modul onboarding saat pertama dibaca (`contextsFromOnboarding()`), termasuk
    untuk file lama yang belum punya field ini.
@@ -107,7 +107,7 @@ langkah 1 sudah menanyakan situasi hidup, dan pilihannya menyalakan modul:
    + alasannya ditulis). Aturan yang sama dijaga `availableContexts()` sebagai jaring kedua.
    Alasan: menyembunyikan konteks = uang user tidak bisa dijangkau.
 4. **Saklar ada di Pengaturan → `/settings` (Profil & Akun)**, kartu baru "Konteks Uang",
-   tepat sebelum kartu "Dompet Bersama" — di situ juga user mengelola hubungan pasangan.
+   tepat sebelum kartu "Dompet Bersama" - di situ juga user mengelola hubungan pasangan.
 
 ## File yang diubah (6) / alasan
 
@@ -123,18 +123,18 @@ langkah 1 sudah menanyakan situasi hidup, dan pilihannya menyalakan modul:
 ## Keputusan desain yang perlu diingat
 
 - **`availableContexts` = pilihan user ∪ konteks berisi dompet ∪ `pribadi`.** Efek samping
-  yang diterima: di demo (ada dompet Keluarga dari seed) saklar Keluarga terkunci — itu
+  yang diterima: di demo (ada dompet Keluarga dari seed) saklar Keluarga terkunci - itu
   MEMANG aturannya, dan saklar **Bersama** tetap bisa dicoba untuk melihat efeknya.
 - **Satu sumber urutan** (`CONTEXT_ORDER`): pill mobile, dropdown desktop, dan panel
   Pengaturan tidak bisa punya urutan berbeda.
-- **Kontrol yang tidak mengontrol apa pun dilarang** (aturan paket 60.3) — karena itu
+- **Kontrol yang tidak mengontrol apa pun dilarang** (aturan paket 60.3) - karena itu
   pemilih disembunyikan, bukan ditampilkan dengan satu pilihan.
 
 ## Validasi Bagian 2 (output apa adanya)
 
 ```bash
 pnpm exec tsc --noEmit   →  exit 0 (tanpa output/error)
-pnpm theme:audit         →  ✓ palet bersih — 503 file diperiksa
+pnpm theme:audit         →  ✓ palet bersih - 503 file diperiksa
 pnpm test                →  Test Files 87 passed (87) · Tests 1172 passed (1172)  (+10 kasus baru)
 pnpm build               →  exit 0
 ```
@@ -143,7 +143,7 @@ pnpm build               →  exit 0
 
 - Cek visual: (a) pill di-center di panel dompet; (b) pemilih HILANG saat saklar Keluarga &
   Bersama dimatikan; (c) kartu "Konteks Uang" di `/settings` + saklar terkunci untuk konteks
-  berisi dompet. Belum dijalankan di browser — jalankan `pnpm dev`, buka `/settings` lalu `/app`.
+  berisi dompet. Belum dijalankan di browser - jalankan `pnpm dev`, buka `/settings` lalu `/app`.
 - `inventaris_ui_definitif.md:43` masih menulis "Context Switcher pill toggle … sticky header"
   sebagai permintaan PRD. Realitas repo sudah berbeda sejak lama (dropdown non-sticky, paket
   65/75) dan sekarang ditambah pilihan user; dokumen inventaris belum diubah di paket ini.

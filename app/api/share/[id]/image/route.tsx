@@ -2,9 +2,9 @@ import { ImageResponse } from 'next/og'
 import { getShareCard } from '@/lib/data/share'
 import { SHARE_STORY_SIZE, ShareStoryImage } from '@/components/catetind/share-og-image'
 
-/* ── GET /api/share/[id]/image — kartu versi STORY (1080×1920) — paket 63 ─────
+/* ── GET /api/share/[id]/image - kartu versi STORY (1080×1920) - paket 63 ─────
    Dipakai tombol "Share Report" di panel bagikan: kartu ini bisa diunduh/dibagikan
-   sebagai GAMBAR (PRD 6580–6611), bukan cuma tautan. Isinya privacy-safe — nol
+   sebagai GAMBAR (PRD 6580–6611), bukan cuma tautan. Isinya privacy-safe - nol
    angka rupiah (PRD 6572–6576). Publik (tanpa sesi): kartu ini memang untuk
    dibagikan, sama seperti halaman `/share/[id]`. */
 

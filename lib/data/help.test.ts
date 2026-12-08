@@ -20,7 +20,7 @@ const topicCopy = HELP_TOPICS.flatMap((topic) => [
   ...topic.articles.flatMap((article) => [article.title, ...article.steps, article.proTip ?? '']),
 ]).join(' ')
 
-describe('HELP_TOPICS — 9 topik & 25 artikel', () => {
+describe('HELP_TOPICS - 9 topik & 25 artikel', () => {
   it('jumlah topik dan artikel tetap seperti kontrak halaman', () => {
     expect(HELP_TOPICS).toHaveLength(9)
     expect(totalHelpArticles()).toBe(25)
@@ -82,7 +82,7 @@ describe('nada & kosakata Pusat Bantuan', () => {
   })
 })
 
-describe('HELP_QUICK_ANSWERS — 5 pertanyaan default', () => {
+describe('HELP_QUICK_ANSWERS - 5 pertanyaan default', () => {
   it('setiap kartu menunjuk label topik yang benar-benar ada', () => {
     expect(HELP_QUICK_ANSWERS).toHaveLength(5)
     const ids = new Set<string>()
@@ -101,7 +101,7 @@ describe('HELP_QUICK_ANSWERS — 5 pertanyaan default', () => {
   })
 })
 
-describe('searchHelp — pencarian tanpa backend', () => {
+describe('searchHelp - pencarian tanpa backend', () => {
   it('query kosong = mode idle', () => {
     expect(searchHelp('').idle).toBe(true)
     expect(searchHelp('   ').articles).toEqual([])

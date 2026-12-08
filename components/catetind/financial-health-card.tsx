@@ -12,24 +12,24 @@ import {
 import { cn } from '@/lib/utils'
 
 /* ── Kalibrasi Profil AI → Skor Kewarasan Finansial (hero Riwayat & Insight) ─
-   Tiga wujud, dipisah oleh DATA — bukan oleh konstanta:
+   Tiga wujud, dipisah oleh DATA - bukan oleh konstanta:
 
-   · `calibrating` — catatan belum mencapai ambang PRD 2A.5 (30). Yang diukur di
+   · `calibrating` - catatan belum mencapai ambang PRD 2A.5 (30). Yang diukur di
      sini adalah seberapa banyak data AI Coach punya untuk mengenali pola user,
      BUKAN kesehatan finansial (audit vanity-metric: menghitung jumlah catatan
      tidak boleh dijual sebagai "Kewarasan Finansial").
-   · `no-income`   — catatan sudah cukup, tapi belum ada pemasukan sama sekali;
+   · `no-income`   - catatan sudah cukup, tapi belum ada pemasukan sama sekali;
      tanpa pembagi, rasio pemasukan vs pengeluaran tidak bisa dihitung. Dulu
      keadaan ini ditutupi skor 72 karangan.
-   · `ready`       — skor BENAR-BENAR dihitung dari catatan user
+   · `ready`       - skor BENAR-BENAR dihitung dari catatan user
      (`financialHealthScore()`), lengkap dengan rasio yang jadi dasarnya.
 
    PAKET 59 · 59.1: `HEALTH_SCORE = 72` tidak ada lagi. Tidak ada satu pun angka
-   di kartu ini yang tidak berasal dari catatan user — dan kalau angkanya belum
+   di kartu ini yang tidak berasal dari catatan user - dan kalau angkanya belum
    bisa dihitung, yang muncul penjelasan, bukan angka contoh.
 
    Keadaan `empty` (0 catatan) SENGAJA tidak dirender di sini: halaman yang
-   menggantinya dengan empty state jujur (`HISTORY_NO_DATA_COPY`) — kartu ini
+   menggantinya dengan empty state jujur (`HISTORY_NO_DATA_COPY`) - kartu ini
    tidak "menyembunyikan diri" diam-diam, ia memang tidak punya apa pun untuk
    dikatakan saat belum ada satu catatan pun. */
 
@@ -53,7 +53,7 @@ export function FinancialHealthCard({
   totalTransactions: number
   /** skor 0–100 hasil `financialHealthScore()`; `null` = belum bisa dihitung */
   score: number | null
-  /** rasio sisih dalam persen — dipakai kalimat hasil supaya angkanya nyata */
+  /** rasio sisih dalam persen - dipakai kalimat hasil supaya angkanya nyata */
   savingsRate: number | null
 }) {
   const state = healthCardState({ totalTransactions, score })
@@ -96,7 +96,7 @@ export function FinancialHealthCard({
   )
 }
 
-/** Varian A — gauge 0–100 dengan busur yang tumbuh saat halaman dibuka */
+/** Varian A - gauge 0–100 dengan busur yang tumbuh saat halaman dibuka */
 function ScoreGauge({ score, rate }: { score: number; rate: number }) {
   const band = healthScoreBand(score)
   const offset = Math.max(0, Math.min(100, 100 - score))
@@ -124,7 +124,7 @@ function ScoreGauge({ score, rate }: { score: number; rate: number }) {
             pathLength={100}
           />
 
-          {/* busur nilai — tumbuh dari 0 ke skor */}
+          {/* busur nilai - tumbuh dari 0 ke skor */}
           <motion.path
             d={ARC}
             fill="none"
@@ -181,7 +181,7 @@ function ScoreGauge({ score, rate }: { score: number; rate: number }) {
       </span>
 
       {/* kalimat hasil + dasar hitungannya: angkanya dari catatan user, bukan
-          contoh — dan "apa yang diukur" ditulis supaya skornya tidak misterius */}
+          contoh - dan "apa yang diukur" ditulis supaya skornya tidak misterius */}
       <p className="mt-3 max-w-[26rem] text-center text-[14px] leading-relaxed text-forest-muted">
         {HEALTH_CARD_COPY.verdict(rate)}
       </p>
@@ -192,7 +192,7 @@ function ScoreGauge({ score, rate }: { score: number; rate: number }) {
   )
 }
 
-/** Varian B — progres KALIBRASI PROFIL dengan bar berkilau (curiosity loop).
+/** Varian B - progres KALIBRASI PROFIL dengan bar berkilau (curiosity loop).
  *  Copy sengaja tidak menyebut "kewarasan/kesehatan finansial": yang diukur di
  *  sini cuma kecukupan data AI Coach, bukan rasio kesehatan keuangan. */
 function UnlockProgress({ total }: { total: number }) {
@@ -233,7 +233,7 @@ function UnlockProgress({ total }: { total: number }) {
 }
 
 /**
- * Varian C — catatan SUDAH cukup (≥ ambang) tapi belum ada pemasukan sama sekali.
+ * Varian C - catatan SUDAH cukup (≥ ambang) tapi belum ada pemasukan sama sekali.
  *
  * Tanpa pemasukan, "rasio pemasukan vs pengeluaran" tidak punya pembagi; yang
  * benar bukan angka 0 (itu menyiratkan penilaian buruk atas data yang bahkan

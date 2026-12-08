@@ -9,7 +9,7 @@ import { sessionFixture } from '@/lib/supabase/session-fixture'
    adalah PAGARNYA, bukan jalan bahagianya:
 
      · tanpa sesi sah        → 401 (identitas tidak pernah dari body);
-     · sesi sah tapi kunci peran server tidak ada → 503 (FAIL CLOSED — route ini
+     · sesi sah tapi kunci peran server tidak ada → 503 (FAIL CLOSED - route ini
        tidak pernah diam-diam bekerja tanpa hak yang benar).
 
    Penjagaan lain (allowlist tabel, `user_id` dari sesi, `match` hanya kolom
@@ -42,7 +42,7 @@ describe('POST /api/data · pagar identitas & kunci', () => {
 
   /* "Tandai semua dibaca" & "Bersihkan" di lonceng dulu hanya lewat klien
      browser. Saat klien itu tidak punya sesi, keduanya diam-diam tidak
-     menyentuh server. Dua operasi massal ini menutup jalur itu — dan tetap
+     menyentuh server. Dua operasi massal ini menutup jalur itu - dan tetap
      melewati pagar identitas yang sama dengan operasi lain. */
   it('aksi massal notifikasi dikenal, dan tetap fail-closed tanpa kunci server', async () => {
     const { cookieHeader } = sessionFixture()

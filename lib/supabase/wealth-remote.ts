@@ -32,7 +32,7 @@ export interface RemoteWealth {
   investments: Investment[]
   debts: Debt[]
   payments: DebtPayment[]
-  /** ledger beli/jual aset (riwayat per aset) — sumber NYATA, bukan konstanta mock */
+  /** ledger beli/jual aset (riwayat per aset) - sumber NYATA, bukan konstanta mock */
   assetTransactions: AssetTransaction[]
 }
 
@@ -43,7 +43,7 @@ export interface RemoteWealth {
  * ── STAMPEL WAKTU: `created_at`, BUKAN `date` ────────────────────────────────
  * `date` di `asset_transactions` bertipe `date` (hanya TANGGAL). Selama
  * "Terakhir diperbarui" dibaca dari kolom itu, jamnya selalu jatuh ke tengah
- * malam UTC — dan di zona `Asia/Jakarta` (`formatPriceStamp`) jadi **07:00**,
+ * malam UTC - dan di zona `Asia/Jakarta` (`formatPriceStamp`) jadi **07:00**,
  * berapa pun jam user menekan "Update Harga". Keluhan pemilik produk: "baru aja
  * gua update, tapi terakhir di perbaruinya itu ngga real time".
  *
@@ -51,7 +51,7 @@ export interface RemoteWealth {
  * stempel di layar cocok dengan tindakan user. `date` tetap dipakai sebagai
  * cadangan untuk baris lama yang kolomnya kosong.
  *
- * Fungsi ini MURNI (tanpa jaringan) supaya aturannya bisa diuji langsung —
+ * Fungsi ini MURNI (tanpa jaringan) supaya aturannya bisa diuji langsung -
  * lihat `lib/supabase/wealth-remote.test.ts`.
  */
 export function priceStampOf(row: AssetTransactionDbRow): string {

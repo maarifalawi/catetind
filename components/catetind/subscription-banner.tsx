@@ -55,7 +55,7 @@ export function SubscriptionBanner() {
         className={cn(
           'sticky top-0 z-[45] w-full px-4 py-2.5 ring-1 ring-inset backdrop-blur-md',
           /* Banner ini HARUS selebar sisa layar setelah sidebar, bukan 100%
-             lalu digeser margin — `w-full` + `ml` melebarkan kotak 296px ke luar
+             lalu digeser margin - `w-full` + `ml` melebarkan kotak 296px ke luar
              viewport, dan yang paling dulu terpotong adalah tombol tutupnya. */
           'lg:w-[calc(100%_-_var(--catet-sidebar-w,280px))] lg:ml-[var(--catet-sidebar-w,280px)]',
           'transition-[margin-left,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',

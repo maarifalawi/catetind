@@ -4,7 +4,7 @@ import { ADMIN_COLUMNS, ADMIN_TABLES } from './columns'
 /* ── PAGAR PRIVASI: KOLOM YANG DIBACA ────────────────────────────────────────
    Kalau ada yang menambahkan `note`, `description`, `amount`, `category`, atau
    `balance` ke SELECT transaksi/dompet, dashboard admin berubah menjadi alat
-   mengintip catatan pribadi. Test ini mengunci janji privasi di tingkat query —
+   mengintip catatan pribadi. Test ini mengunci janji privasi di tingkat query -
    bukan hanya di tingkat komentar.
    ────────────────────────────────────────────────────────────────────────── */
 

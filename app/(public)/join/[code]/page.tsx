@@ -7,22 +7,22 @@ import { resolveInvite } from '@/lib/invite-store'
 import { resolveInviteStatusOnServer } from '@/lib/supabase/invite-server'
 
 /**
- * Joint Wallet Invite Landing (/join/[code]) — inventaris #7, halaman PUBLIK.
+ * Joint Wallet Invite Landing (/join/[code]) - inventaris #7, halaman PUBLIK.
  *
  * Ini pintu masuk sisi B dari KEY FLOW #2 (PRD 900–932): User A membagikan link
  * 6 karakter dari /joint, User B membukanya di sini. `params` adalah Promise di
  * Next 16, jadi kode undangan dibaca di server lalu diteruskan sebagai prop ke
- * komponen klien — status invite dihitung sekali, konsisten untuk metadata &
+ * komponen klien - status invite dihitung sekali, konsisten untuk metadata &
  * tampilan sekaligus.
  *
  * SUMBER STATUS (paket 100): `catetind_resolve_invite` dipanggil di SERVER
  * memakai kunci anon. Sebelumnya statusnya dibaca dari `localStorage` PERANGKAT
  * PENGUNDANG, sehingga kode yang sah tampil "Kodenya nggak ketemu" di perangkat
- * orang yang diundang — dan judul halamannya ikut salah. Kalau RPC/backend belum
+ * orang yang diundang - dan judul halamannya ikut salah. Kalau RPC/backend belum
  * tersedia, `resolveInvite()` (jalur lokal) tetap dipakai; halaman tidak kosong.
  *
  * `?terima=1` = penanda "baru kembali dari /login" (lihat `buildJoinClaimHref`):
- * komponen klien yang menulis keanggotaan, bukan halaman ini — halaman ini hanya
+ * komponen klien yang menulis keanggotaan, bukan halaman ini - halaman ini hanya
  * meneruskan fakta itu sebagai prop supaya render pertama sudah benar.
  *
  * `PhoneStage plain` seperti /login & /checkout: layar fokus tanpa sidebar, dan

@@ -125,12 +125,12 @@ const spring = (p: number): Spring => ({ p, v: 0 })
  * sehingga beberapa ratus milidetik kartu depan TEMBUS PANDANG dan teks kartu
  * belakang terbaca menumpuk di atasnya ("BCA Rp 1.394.967" menimpa
  * "Rp 345.052.838"). Di HP lambat keadaan itu bertahan lama dan terbaca sebagai
- * dashboard rusak/ngelag — buktinya ada di `qa-shots/batik-deck-dashboard.png`.
+ * dashboard rusak/ngelag - buktinya ada di `qa-shots/batik-deck-dashboard.png`.
  *
  * Sekarang kartu baru lahir LANGSUNG di tempatnya. Animasi "deal-in" tidak
  * hilang: ia dipasang eksplisit oleh jalur yang memang ingin menganimasikan
  * (`startPrev` / commit `startNext` / kartu baru setelah Tambah Dompet), jadi
- * yang beranimasi hanya kartu yang benar-benar BERpindah slot — bukan seluruh
+ * yang beranimasi hanya kartu yang benar-benar BERpindah slot - bukan seluruh
  * deck saat halaman dimuat.
  */
 const makeVisual = (slot: number): Visual => ({
@@ -198,7 +198,7 @@ const CARD_ARTS: readonly WalletArt[] = ['kawung', 'mendung', 'parang', 'rings']
 
 /**
  * motif aman per kartu. Nilai di luar daftar (data lama / tema tak dikenal)
- * jatuh ke kawung — tanpa ini `url(#card-art-undefined)` = lapisan kosong, dan
+ * jatuh ke kawung - tanpa ini `url(#card-art-undefined)` = lapisan kosong, dan
  * kartu tersebut tampil tanpa batik sama sekali.
  */
 function artOf(art: WalletArt | string | undefined): WalletArt {
@@ -813,11 +813,11 @@ export const WalletCardStack = memo(function WalletCardStack({
       >
         {/* dasar gradient vivid khas dompet */}
         <div aria-hidden className={cn('absolute inset-0 bg-gradient-to-br', face.face)} />
-        {/* CORAK BATIK per dompet — kawung/mendung/parang/rings sesuai tema,
+        {/* CORAK BATIK per dompet - kawung/mendung/parang/rings sesuai tema,
             dipasang di SELURUH muka kartu (memudar dari kanan atas supaya nama
             & saldo tetap tajam). Karena tiap kartu di deck memakai pola yang
             sama-sama terdefinisi, corak ini muncul di kartu ke-1, ke-2, ke-3,
-            dst. — bukan hanya kartu depan. */}
+            dst. - bukan hanya kartu depan. */}
         <svg
           aria-hidden
           data-catetind-batik
@@ -825,7 +825,7 @@ export const WalletCardStack = memo(function WalletCardStack({
         >
           <rect width="100%" height="100%" fill={`url(#card-art-${art})`} />
         </svg>
-        {/* SABUK PARANG di kaki kartu — motif yang sama untuk semua jenis
+        {/* SABUK PARANG di kaki kartu - motif yang sama untuk semua jenis
             dompet (bank, e-wallet, tunai), jadi tidak ada kartu yang polos.
             Kartu belakang (`peek`) tidak perlu: kakinya tertutup kartu depan. */}
         {!peek && (
@@ -944,15 +944,15 @@ export const WalletCardStack = memo(function WalletCardStack({
 
                 WARNANYA PUTIH (permintaan pemilik produk; sebelumnya emas
                 `bg-daisy` `#ecd768`): bentuknya diambil dari ALPHA wordmark
-                putih master `public/Dashboard-putih.png` (1779Ã—490 â€” bentuk &
-                cakupan sama dengan `Dashboard.png`, hanya 2Ã— resolusi) lewat
+                putih master `public/Dashboard-putih.png` (1779Ã-490 â€” bentuk &
+                cakupan sama dengan `Dashboard.png`, hanya 2Ã- resolusi) lewat
                 `mask-image`, lalu diisi token `cream` yang nilainya memang
                 PUTIH RATA `#ffffff` (kelas putih bawaan Tailwind sengaja TIDAK
                 dipakai â€” penjaga palet menandainya sebagai warna di luar
                 palet). Jadi warnanya persis token, bukan hasil kira-kira
                 filter, dan tidak ada elemen raster tambahan per kartu.
                 Ukuran tetap sama seperti sebelumnya (`h-2.5` = 10px, rasio
-                aset 1779Ã—490 â†’ lebar Â±36px). */}
+                aset 1779Ã-490 â†’ lebar Â±36px). */}
             <span
               role="img"
               aria-label="CatetInd"
@@ -1015,7 +1015,7 @@ export const WalletCardStack = memo(function WalletCardStack({
         onPointerLeave={resetPointer}
         onPointerCancel={resetPointer}
       >
-        {/* CORAK BATIK — definisi motif dibuat SEKALI di sini, lalu dipakai
+        {/* CORAK BATIK - definisi motif dibuat SEKALI di sini, lalu dipakai
             setiap kartu lewat `url(#card-art-…)`. Empat motif punya bentuk
             asli batik (kawung bermahkota mlinjon, mega mendung berlapis,
             parang berpita ganda, rings ber-cecek emas) supaya kartu dompet
@@ -1157,7 +1157,7 @@ export const WalletCardStack = memo(function WalletCardStack({
                 'absolute inset-x-0',
                 /* `will-change` HANYA di kartu depan: hanya dia yang benar-benar
                    bergerak (drag/keluar). Empat lapisan ber-will-change berarti
-                   empat layer GPU permanen + dua blur besar masing-masing —
+                   empat layer GPU permanen + dua blur besar masing-masing -
                    beban yang dibayar terus walau deck diam. */
                 isFront
                   ? 'will-change-transform cursor-pointer rounded-[1.75rem] outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-cream'

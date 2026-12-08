@@ -11,7 +11,7 @@ export { maskMoney, UNDO_WINDOW_MS } from './history'
 
    1. Daftar tagihan berulang (Kos, Netflix, Spotify, cicilan HP, Kredivo, …)
       beserta status bulan ini.
-   2. Fungsi status/filter/pengelompokan — dipakai chip filter & daftar.
+   2. Fungsi status/filter/pengelompokan - dipakai chip filter & daftar.
    3. Data turunan untuk dua visual khas halaman ini: ringkasan nominal
       (belum dibayar · progres · total) dan strip 7 hari (tanggal + titik).
 
@@ -21,7 +21,7 @@ export { maskMoney, UNDO_WINDOW_MS } from './history'
 
    Catatan tanggal: "hari ini" dipatok KONSTAN (TODAY_ISO / CURRENT_DAY), bukan
    `new Date()`. Sebabnya dua: (1) HTML hasil render server & render pertama
-   client jadi identik — tidak ada hydration mismatch pada teks turunan seperti
+   client jadi identik - tidak ada hydration mismatch pada teks turunan seperti
    "Telat 3 hari" atau tanggal di strip 7 hari; (2) demo bisa dipindah tanggal
    dengan mengubah satu baris. Nanti saat data datang dari Supabase, dua
    konstanta ini yang diganti tanggal server.
@@ -32,7 +32,7 @@ export type BillFilter = 'semua' | 'aktif' | 'telat' | 'lunas'
 
 export interface Bill {
   id: string
-  /** id baris `bills` di Supabase (uuid) — `undefined` = belum dikirim (paket 64) */
+  /** id baris `bills` di Supabase (uuid) - `undefined` = belum dikirim (paket 64) */
   remoteId?: string
   /** emoji identitas tagihan (pengganti logo brand) */
   emoji: string
@@ -49,12 +49,12 @@ export interface Bill {
   /** ingatkan sekian hari sebelum jatuh tempo (0 = jangan ingatkan) */
   reminderDaysBefore: number
   /**
-   * Konteks uang tagihan ini (paket 47) — Pribadi / Keluarga / Bersama
+   * Konteks uang tagihan ini (paket 47) - Pribadi / Keluarga / Bersama
    * (PRD Domain 2C.2). Tipenya diimpor dari `lib/data/budget.ts` supaya app
    * hanya punya SATU definisi konteks; tidak ada tipe konteks kedua.
    *
    * Halaman Tagihan menyaring daftarnya dengan kolom ini, sementara ringkasan
-   * (nominal belum dibayar & progres lunas) tetap menghitung SEMUA tagihan —
+   * (nominal belum dibayar & progres lunas) tetap menghitung SEMUA tagihan -
    * konteks menyaring daftar & arus, bukan total (kanon paket 47).
    */
   scope: BudgetScope
@@ -65,7 +65,7 @@ export interface Bill {
   /**
    * id baris ledger pembayaran bulan ini (paket 51).
    *
-   * Diisi HANYA oleh `markBillPaid()` — tagihan yang benar-benar dibayar lewat
+   * Diisi HANYA oleh `markBillPaid()` - tagihan yang benar-benar dibayar lewat
    * app, bukan stempel contoh. Yang disimpan id barisnya (bukan cuma boolean)
    * supaya `unmarkBillPaid()` bisa membalikkan baris kas yang SAMA ketika user
    * salah tekan, dan supaya jejak uangnya bisa ditelusuri dari kartunya.
@@ -74,7 +74,7 @@ export interface Bill {
    */
   paidRowId?: string
   /**
-   * Bulan kalender pembayaran terakhir (`YYYY-MM`) — PAKET 103, LOKAL SAJA.
+   * Bulan kalender pembayaran terakhir (`YYYY-MM`) - PAKET 103, LOKAL SAJA.
    *
    * Tabel `bills` di produksi TIDAK punya kolom ini (lihat `toBillDbRow()` yang
    * memetakan field satu per satu). Nilainya hidup di snapshot perangkat, dan
@@ -90,7 +90,7 @@ export interface Bill {
 /* ── KONSTANTA WAKTU & UANG (jangkar DEFAULT + kanon demo) ───────────────────
    PAKET 57: "hari ini" milik user datang dari `lib/time.ts`. Konstanta tanggal di
    bawah tinggal sebagai jangkar DEFAULT (render server, test, data seed) dan
-   TIDAK lagi dibaca layar — halaman Tagihan mengirim `todayIso` dari
+   TIDAK lagi dibaca layar - halaman Tagihan mengirim `todayIso` dari
    `useTodayISO()` supaya strip 7 hari & status telat memakai hari yang
    benar-benar berjalan. */
 export const TODAY_ISO = '2026-09-25'
@@ -105,7 +105,7 @@ export const TIMELINE_DAYS = 14
    CURRENT_DAY atau majukan dueDate salah satu tagihan yang belum dibayar.
 
    `scope` (paket 47) mengikuti arti tagihannya: mayoritas milik Pribadi, tapi
-   ketiga konteks sengaja punya isi nyata — kalau semua `pribadi`, bug penyaring
+   ketiga konteks sengaja punya isi nyata - kalau semua `pribadi`, bug penyaring
    (daftar tidak berubah saat konteks ditukar) justru tidak akan pernah terlihat. */
 export const INITIAL_BILLS: Bill[] = [
   {
@@ -282,7 +282,7 @@ export function daysUntil(
   return Math.max(0, effectiveDueDay(bill, daysInMonth) - currentDay)
 }
 
-/** konteks jatuh tempo di kartu tagihan — teks + warna kanonnya */
+/** konteks jatuh tempo di kartu tagihan - teks + warna kanonnya */
 export function dueContext(
   bill: Bill,
   status: BillStatus,
@@ -355,7 +355,7 @@ export function filterBills(
   return bills.filter((bill) => matchesBillFilter(bill, filter, currentDay, daysInMonth))
 }
 
-/** jumlah per chip — selalu dihitung dari SEMUA tagihan, jadi angkanya tidak
+/** jumlah per chip - selalu dihitung dari SEMUA tagihan, jadi angkanya tidak
  *  ikut berubah saat salah satu chip dipilih */
 export function billFilterCounts(
   bills: Bill[],
@@ -426,7 +426,7 @@ export function upcomingDays(count: number = TIMELINE_DAYS, fromIso: string = TO
       iso,
       day: d,
       monthShort: MONTHS_SHORT[(m ?? 1) - 1],
-      /* offset 0 selalu hari ini — sumbernya TODAY_ISO, bukan jam mesin user */
+      /* offset 0 selalu hari ini - sumbernya TODAY_ISO, bukan jam mesin user */
       isToday: i === 0,
       nextMonth: m !== baseMonth || y !== (fromIso.split('-').map(Number)[0] ?? y),
     }
@@ -455,7 +455,7 @@ export function groupBills(
 
 /* ── PILIHAN DI SHEET TAMBAH TAGIHAN (Section 9) ─────────────────────────── */
 
-/** 12 kunci ikon preset — baris pertama picker. Nilainya tetap emoji supaya
+/** 12 kunci ikon preset - baris pertama picker. Nilainya tetap emoji supaya
  *  data tagihan lama (dan sinkronisasi Supabase) tidak perlu dimigrasi; yang
  *  dirender ke user adalah ikon garis dari `bill-glyph.tsx`. */
 export const BILL_EMOJI_PRESETS = [
@@ -478,7 +478,7 @@ export const BILL_CATEGORY_OPTIONS = [
   'Lainnya',
 ] as const
 
-/** dompet sumber pembayaran — diselaraskan dengan halaman Dompet & Akun */
+/** dompet sumber pembayaran - diselaraskan dengan halaman Dompet & Akun */
 export const BILL_WALLET_OPTIONS: { id: string; name: string; kind: string }[] = [
   { id: 'bca', name: 'BCA', kind: 'Bank' },
   { id: 'gopay', name: 'GoPay', kind: 'E-Wallet' },
@@ -494,7 +494,7 @@ export function billWalletName(walletId: string): string {
    Dua helper di bawah menjaga prinsip yang sama: sheet edit TIDAK boleh
    diam-diam mengubah data user. Kalau tagihan lamanya memakai kategori/dompet
    yang belum ada di daftar kanon (mis. dompet baru dari paket 04), nilainya
-   tetap ditampilkan sebagai opsi — bukan dipaksa pindah ke opsi pertama. */
+   tetap ditampilkan sebagai opsi - bukan dipaksa pindah ke opsi pertama. */
 
 /** daftar kategori + kategori lama (kalau belum ada di daftar) */
 export function billCategoryOptions(current?: string): string[] {
@@ -513,7 +513,7 @@ export function billWalletOptions(
   return [...BILL_WALLET_OPTIONS, { id: currentId, name: billWalletName(currentId), kind: 'Dompet lain' }]
 }
 
-/** 'Ingatkan sebelum jatuh tempo' — nilai = hari (0 = jangan ingatkan) */
+/** 'Ingatkan sebelum jatuh tempo' - nilai = hari (0 = jangan ingatkan) */
 export const BILL_REMINDER_OPTIONS: { days: number; label: string }[] = [
   { days: 1, label: '1 hari' },
   { days: 3, label: '3 hari' },
@@ -524,7 +524,7 @@ export const BILL_REMINDER_OPTIONS: { days: number; label: string }[] = [
 /* ── COPY TETAP ───────────────────────────────────────────────────────────── */
 
 /* ── SHEET TAMBAH ⇄ EDIT TAGIHAN ────────────────────────────────────────────
-   Satu sheet dipakai untuk dua mode (paket 03). Judul & CTA-nya berganti —
+   Satu sheet dipakai untuk dua mode (paket 03). Judul & CTA-nya berganti -
    kata "Edit" dipakai apa adanya supaya user tahu ia sedang mengubah yang
    sudah ada, bukan menambah baru. Deskripsi mode edit sengaja menenangkan:
    yang salah cuma satu bagian, bukan seluruh catatannya. */
@@ -551,15 +551,15 @@ export const UPDATE_BILL_TOAST = {
 } as const
 
 /**
- * Dipakai saat kartu dicap LUNAS (stempel + haptic + toast) — dan sejak paket 51
+ * Dipakai saat kartu dicap LUNAS (stempel + haptic + toast) - dan sejak paket 51
  * kalimatnya menyebut NOMINAL + DOMPET, karena uangnya benar-benar keluar dari
  * dompet itu sebelum stempelnya naik (satu baris ledger ditulis `markBillPaid()`
  * lebih dulu). Toast "LUNAS!" yang tidak menyebut dari mana uangnya keluar
  * adalah jenis klaim yang justru ditutup paket ini.
  *
  * NADA (revisi ToV): membayar tagihan itu melegakan, bukan sekadar status yang
- * berubah. Kalimatnya sekarang menyebut rasa lega itu — "satu beban hidup kelar"
- * — sementara fakta nominal & dompetnya tetap di baris pertama supaya tidak ada
+ * berubah. Kalimatnya sekarang menyebut rasa lega itu - "satu beban hidup kelar"
+ * - sementara fakta nominal & dompetnya tetap di baris pertama supaya tidak ada
  * klaim yang kabur.
  */
 export const MARK_PAID_TOAST = (name: string, amount: string, walletName: string) =>
@@ -568,7 +568,7 @@ export const MARK_PAID_TOAST = (name: string, amount: string, walletName: string
 /* ── KONFIRMASI & UNDO HAPUS TAGIHAN ────────────────────────────────────────
    Menghapus tagihan rutin itu merusak kebiasaan yang sudah jalan (ringkasan &
    progres ikut berubah). Karena itu hapus SELALU lewat konfirmasi + menyediakan
-   Undo 5 detik — bukan langsung hilang. */
+   Undo 5 detik - bukan langsung hilang. */
 export const CONFIRM_DELETE_BILL_COPY = {
   overlay: 'Batal hapus tagihan',
   title: 'Hapus tagihan ini?',
@@ -627,19 +627,19 @@ export const NOTIF_NUDGE_KEY = 'catetind-bills-notif-nudge'
 /* ── BAYAR TAGIHAN YANG BENAR-BENAR MENGGERAKKAN UANG (paket 51) ─────────────
    Sebelum paket ini, satu geser ke kanan hanya menempelkan stempel LUNAS + toast
    "sudah dibayar": tidak ada satu baris pun di ledger kas, jadi saldo dompet
-   tidak berkurang (temuan E laporan 46 — jenis yang SAMA dengan audit #1 paket
+   tidak berkurang (temuan E laporan 46 - jenis yang SAMA dengan audit #1 paket
    41, dan dilarang kanon "jujur di setiap klaim" PRD 244: kata "LUNAS" di layar
    tidak boleh berarti uangnya masih utuh).
 
    Sekarang "Tandai Lunas" membuka pemilih DOMPET, dan baris kasnya ditulis
    (kategori `BILL_PAYMENT_CATEGORY`) SEBELUM statusnya berubah. Semua kalimatnya
-   tinggal di sini — termasuk yang menjelaskan bahwa uangnya benar-benar keluar —
+   tinggal di sini - termasuk yang menjelaskan bahwa uangnya benar-benar keluar -
    supaya tidak ada halaman yang mengarang versinya sendiri. */
 
 /** kategori baris ledger untuk pembayaran tagihan (satu nilai, satu tempat) */
 export const BILL_PAYMENT_CATEGORY = 'Tagihan'
 
-/** sheet "Tandai Lunas" — pemilih dompet + nominal yang benar-benar dibayar */
+/** sheet "Tandai Lunas" - pemilih dompet + nominal yang benar-benar dibayar */
 export const MARK_PAID_SHEET_COPY = {
   title: (name: string) => `Tandai ${name} lunas`,
   amountLabel: 'Nominal dibayar',
@@ -656,7 +656,7 @@ export const MARK_PAID_SHEET_COPY = {
   rejected: 'Tagihannya belum bisa ditandai lunas sekarang. Buka ulang halamannya ya 🧩',
   /**
    * Saat sheet DITUTUP tanpa menekan simpan: tidak ada yang dibayar, jadi
-   * statusnya sengaja TIDAK berubah. Kalimat ini yang dikatakan ke user — bukan
+   * statusnya sengaja TIDAK berubah. Kalimat ini yang dikatakan ke user - bukan
    * stempel LUNAS tanpa uang keluar.
    */
   closedNote: 'Belum ada yang dibayar, status tagihannya masih seperti semula.',
@@ -665,7 +665,7 @@ export const MARK_PAID_SHEET_COPY = {
 /** detail toast setelah baris kasnya benar-benar tertulis */
 export const MARK_PAID_TOAST_EXTRA = {
   description:
-    'Saldo dompetnya sudah berkurang & catatannya masuk Riwayat. Satu beban hidup kelar — tidur malam ini lebih nyenyak 🛌',
+    'Saldo dompetnya sudah berkurang & catatannya masuk Riwayat. Satu beban hidup kelar - tidur malam ini lebih nyenyak 🛌',
   /** tombol batal di toast: membalikkan baris kas yang baru ditulis */
   undo: 'Batal',
   undoneTitle: 'Tanda lunas dibatalkan',
@@ -678,7 +678,7 @@ export const MARK_PAID_TOAST_EXTRA = {
  * Nama baris kas yang MENGEMBALIKAN uang saat pembatalan "Lunas".
  *
  * Ditulis apa adanya ("Batal bayar Kredivo") karena:
- *   · `removeRow()` saja hanya menyembunyikan barisnya — saldo dompet tidak ikut
+ *   · `removeRow()` saja hanya menyembunyikan barisnya - saldo dompet tidak ikut
  *     pulih (kanon paket 46), jadi pengembaliannya harus ditulis;
  *   · kalau baris itu memakai copy koreksi saldo bawaan ("Pemasukan tak
  *     tercatat"), user membaca seolah mendapat uang entah dari mana.
@@ -687,12 +687,12 @@ export const BILL_UNPAID_REVERSAL_NOTE = (name: string) => `Batal bayar ${name}`
 
 /* ── AKSI BAYAR YANG TERLIHAT DI KARTU (paket 60 · 60.4 · AKAR B) ────────────
    Temuan audit: satu-satunya jalan menandai lunas adalah GESER KANAN pada kartu.
-   Di desktop gesture itu nyaris tidak ditemukan — tidak ada tombol, tidak ada
+   Di desktop gesture itu nyaris tidak ditemukan - tidak ada tombol, tidak ada
    menu, hanya garis sage tipis di tepi kartu sebagai petunjuk. Aksi terpenting
    halaman Tagihan tidak boleh cuma bisa dijangkau oleh user yang tahu rahasianya.
 
    Sekarang kartu punya tombolnya sendiri, dan geser tetap hidup sebagai jalur
-   cepat (bukan lagi satu-satunya jalur). Tiga keadaan, tiga perlakuan — dan
+   cepat (bukan lagi satu-satunya jalur). Tiga keadaan, tiga perlakuan - dan
    bedanya penting supaya tidak ada tombol tanpa akibat:
 
      · BELUM LUNAS          → tombol `markPaid` (buka sheet pemilih dompet,
@@ -712,7 +712,7 @@ export const BILL_CARD_ACTION_COPY = {
   unmarkPaid: 'Batal lunas',
   unmarkPaidA11y: (name: string) => `Batalkan status lunas ${name}`,
   unmarkPaidHint: 'Mengembalikan uangnya ke dompet yang kamu pakai membayar.',
-  /** aksi di balik geser KIRI — label & nama untuk pembaca layar */
+  /** aksi di balik geser KIRI - label & nama untuk pembaca layar */
   edit: 'Edit',
   editA11y: (name: string) => `Edit ${name}`,
   delete: 'Hapus',
@@ -733,7 +733,7 @@ export const BILL_CARD_ACTION_COPY = {
   paidSeedNote: 'Lunas contoh (tanpa catatan dompet)',
 } as const
 
-/** konfirmasi "Batal lunas" — uangnya benar-benar kembali ke dompet, jadi aksi
+/** konfirmasi "Batal lunas" - uangnya benar-benar kembali ke dompet, jadi aksi
  *  ini tidak boleh jalan tanpa persetujuan (kanon: aksi merusak selalu ditolak
  *  dulu; pola `ConfirmDialog` yang sama dengan hapus) */
 export const CONFIRM_UNPAID_COPY = {
@@ -759,7 +759,7 @@ export const UNPAID_TOAST = {
 } as const
 
 /* ── COPY REVISI AUDIT UI/UX (H6) ────────────────────────────────────────────
-   H6-4 — placeholder mengajak menambah tagihan rutin lain. */
+   H6-4 - placeholder mengajak menambah tagihan rutin lain. */
 
 export const BILL_ADD_PLACEHOLDER = {
   title: 'Tambah tagihan rutin lainnya',

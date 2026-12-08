@@ -14,11 +14,11 @@ import { formatIDR } from '@/lib/wallets'
 import { ONBOARD_CARD, OnboardLabel, OnboardingStepHeader } from './onboarding-ui'
 
 /**
- * Step 2 — "Berapa Gajimu?" (pemasukan + dompet pertama).
+ * Step 2 - "Berapa Gajimu?" (pemasukan + dompet pertama).
  *
  * Keputusan desain (revisi):
  * - PEMASUKAN OPSIONAL. Tidak semua user sudah punya penghasilan per bulan
- *   (mahasiswa, baru mulai kerja, income tidak tetap) — jadi field ini boleh
+ *   (mahasiswa, baru mulai kerja, income tidak tetap) - jadi field ini boleh
  *   kosong dan TIDAK memblokir tombol Lanjut. Yang wajib hanya dompet pertama,
  *   karena transaksi pertama (Step 3) butuh tempat menempel.
  * - Badge "Opsional" + salinan yang jujur ("boleh dikosongkan") ditata di atas,
@@ -50,7 +50,7 @@ export function OnboardingStepIncome({
   const incomeRef = useRef<HTMLInputElement>(null)
   const balanceRef = useRef<HTMLInputElement>(null)
 
-  /* 5B — auto-focus nominal begitu step masuk, supaya keyboard angka langsung
+  /* 5B - auto-focus nominal begitu step masuk, supaya keyboard angka langsung
      muncul. Ditunda ~220ms supaya tidak berebut dengan animasi slide 200ms
      (kalau fokus dipaksa terlalu cepat, layout suka "nabrak" di tengah animasi). */
   useEffect(() => {
@@ -84,7 +84,7 @@ export function OnboardingStepIncome({
       {/* ── nominal raksasa (center) ─────────────────────────────────────
           Prefix "Rp" dirender terpisah + spacer kembar di kanan supaya angka
           benar-benar center. Placeholder "5.000.000" tampil utuh saat kosong
-          (Rp dari prefix + 5.000.000 dari placeholder) — sengaja TIDAK kosong
+          (Rp dari prefix + 5.000.000 dari placeholder) - sengaja TIDAK kosong
           supaya user punya jangkar angka. Cangkang garis putus-putus menandai
           bahwa ini TEMPAT MENGISI (placeholder miring = contoh, bukan isi). */}
       <div className="mt-9 flex w-full items-baseline justify-center gap-1.5 rounded-2xl border-2 border-dashed border-oat px-3 py-2 transition-colors focus-within:border-mint">
@@ -122,7 +122,7 @@ export function OnboardingStepIncome({
       {/* ── preview alokasi 50/30/20 (read-only, hanya kalau angkanya ada) ──
           Muncul begitu ada angka: user langsung lihat budget hariannya akan
           dihitung otomatis, tanpa perlu menyetel apa pun di step ini. Kalau
-          field dikosongkan, seluruh seksi ini hilang — bukan pesan error. */}
+          field dikosongkan, seluruh seksi ini hilang - bukan pesan error. */}
       <AnimatePresence initial={false}>
         {income !== null && income > 0 && (
           <motion.section
@@ -169,11 +169,11 @@ export function OnboardingStepIncome({
         )}
       </AnimatePresence>
 
-      {/* ── dompet pertama (WAJIB — ini yang membuka Step 3) ───────────── */}
+      {/* ── dompet pertama (WAJIB - ini yang membuka Step 3) ───────────── */}
       <section className="mt-10">
         <OnboardLabel>Dompet pertama</OnboardLabel>
 
-        {/* ghost card 1 ketukan — gulir horizontal dengan snap; padding samping
+        {/* ghost card 1 ketukan - gulir horizontal dengan snap; padding samping
             negatif supaya kartu bisa "keluar" dari kolom konten 480px */}
         <div
           data-lenis-prevent-horizontal
@@ -221,7 +221,7 @@ export function OnboardingStepIncome({
           })}
         </div>
 
-        {/* input saldo — baru muncul setelah dompet dipilih, lalu langsung
+        {/* input saldo - baru muncul setelah dompet dipilih, lalu langsung
             difokuskan (lihat useEffect di atas) */}
         <AnimatePresence initial={false}>
           {walletName !== '' && (

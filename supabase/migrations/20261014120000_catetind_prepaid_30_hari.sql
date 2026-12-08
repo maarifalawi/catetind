@@ -10,7 +10,7 @@
 --   · `monthly`  = prabayar 30 hari. Sekali bayar via Midtrans, TIDAK ada
 --                  auto-debet. Perpanjangan menumpuk:
 --                  expires_at = greatest(now(), expires_at lama) + 30 hari.
---                  Tier boleh berubah (termasuk turun tier) — tanpa refund.
+--                  Tier boleh berubah (termasuk turun tier) - tanpa refund.
 --   · `lifetime` = sekali bayar, akses selamanya. expires_at = NULL,
 --                  is_lifetime = TRUE. Tidak bisa diturunkan ke monthly.
 --   · Baris lama tanpa `billing_period` diperlakukan LIFETIME (backward
@@ -92,7 +92,7 @@ begin
     return;
   end if;
 
-  /* nominal yang BENAR-BENAR dibayar (dari webhook) — dicatat apa adanya */
+  /* nominal yang BENAR-BENAR dibayar (dari webhook) - dicatat apa adanya */
   update public.purchases
      set status                  = 'settlement',
          price_paid              = greatest(p_amount, 0),
@@ -103,7 +103,7 @@ begin
    where id = v_purchase.id;
 
   /* niat pembayaran: baris lama (sebelum kolom `purpose` ada) diperlakukan
-     sebagai pembelian paket — top-up belum pernah dijual waktu itu. */
+     sebagai pembelian paket - top-up belum pernah dijual waktu itu. */
   v_purpose := coalesce(v_purchase.purpose, 'subscribe');
 
   /* ── 2a. TOP-UP TOKEN AI: TIDAK menyentuh user_subscriptions ── */

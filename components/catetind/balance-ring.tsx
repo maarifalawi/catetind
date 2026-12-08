@@ -8,11 +8,11 @@ import { usePrivacy } from './privacy-provider'
 /* ── DONAT SALDO DI PANEL "RINGKASAN SALDO" ──────────────────────────────────
    REDESAIN (paket 82). Panel ini dibuka dari kartu dompet di Dashboard.
 
-   Yang DIHAPUS dari versi lama — semuanya visual yang mengklaim data yang tidak
+   Yang DIHAPUS dari versi lama - semuanya visual yang mengklaim data yang tidak
    ada, dan itu yang membuat panel terasa "UI-nya buruk":
-     · busur progres `PROGRESS = 0.72` — SELALU 72% untuk dompet apa pun (angka
+     · busur progres `PROGRESS = 0.72` - SELALU 72% untuk dompet apa pun (angka
        karangan tepat di muka panel yang isinya nominal sungguhan);
-     · grafik garis `GROWTH_PATH` — kurva naik statis, bukan saldo user;
+     · grafik garis `GROWTH_PATH` - kurva naik statis, bukan saldo user;
      · tiga tombol yang MENGAPUNG di tepi donat (kiri/kanan/bawah) dan saling
        menabrak tepi cincin saat panel sempit.
 
@@ -33,7 +33,7 @@ export function BalanceRing({
 }: {
   /** saldo yang ditampilkan di tengah donat (Rp) */
   amount?: number
-  /** label kecil di bawah nominal — nama dompet atau "Total saldo" */
+  /** label kecil di bawah nominal - nama dompet atau "Total saldo" */
   caption?: string
   /** badge persentase NYATA (arus bersih bulan ini vs bulan lalu); `undefined` = disembunyikan */
   trend?: string
@@ -51,7 +51,7 @@ export function BalanceRing({
           </defs>
           {/* track Oat */}
           <circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill="none" stroke="#ebe4de" strokeWidth={STROKE} />
-          {/* cincin penuh — dekoratif, bukan persentase */}
+          {/* cincin penuh - dekoratif, bukan persentase */}
           <circle
             cx={SIZE / 2}
             cy={SIZE / 2}
@@ -83,7 +83,7 @@ export function BalanceRing({
         </div>
       </div>
 
-      {/* pintasan — satu baris rata, bukan tombol mengambang yang menabrak cincin */}
+      {/* pintasan - satu baris rata, bukan tombol mengambang yang menabrak cincin */}
       <div className="mt-5 flex items-center justify-center gap-2.5">
         <RingShortcut href="/joint" label={BALANCE_RING_COPY.jointLabel}>
           <Users className="size-4" aria-hidden />
@@ -99,7 +99,7 @@ export function BalanceRing({
   )
 }
 
-/** pintasan ikon di bawah donat — selalu tautan ke halaman yang benar-benar ada */
+/** pintasan ikon di bawah donat - selalu tautan ke halaman yang benar-benar ada */
 function RingShortcut({
   href,
   label,

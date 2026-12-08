@@ -28,7 +28,7 @@ export function useIsBottomSheet() {
 }
 
 /**
- * Swipe-down-untuk-menutup — khusus bottom sheet mobile.
+ * Swipe-down-untuk-menutup - khusus bottom sheet mobile.
  * - ditarik ke ATAS di-resist (dragY × 0.18) supaya panel tidak terasa "lepas"
  * - dilepas > 96px ATAU velocity > 0.5px/ms → fling keluar dulu, baru onClose()
  * - hanya aktif di < lg (di desktop panelnya modal tengah, bukan bottom sheet)

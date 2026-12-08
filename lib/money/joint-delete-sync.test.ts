@@ -15,14 +15,14 @@ import {
    Keluhan pemilik produk: "transaksi yang gua hapus di akun pertama masih ada
    di akun kedua". Dua bug nyata yang dikunci di sini:
 
-     1. Baris hasil BACAAN server tidak membawa `remoteId` — id-nya sendiri sudah
+     1. Baris hasil BACAAN server tidak membawa `remoteId` - id-nya sendiri sudah
         uuid server. `deleteJointTransaction()` versi lama hanya mengirim DELETE
         kalau `remoteId` ada, jadi catatan yang dibuka dari server TIDAK PERNAH
         dihapus di sana: hilang di perangkat ini, tetap ada di perangkat lain.
      2. `deleteRemoteJointTransaction()` hanya memeriksa `error`. DELETE yang
         ditolak RLS menghasilkan 0 baris TANPA error, jadi dilaporkan "berhasil".
 
-   Tanpa backend, "server" tidak bisa dihubungi — dan itulah yang diuji: baris
+   Tanpa backend, "server" tidak bisa dihubungi - dan itulah yang diuji: baris
    ber-id server TIDAK boleh hilang dari layar kalau server belum menerima.
    Menghapus lokal saja adalah cara paling pasti membuat dua akun menampilkan
    angka yang berbeda. */

@@ -21,7 +21,7 @@ import {
    Sumber daftar aktif: Dashboard Midtrans Production → Payment Methods
    (GoPay Dynamic QRIS, GoPay, BNI VA, BRI VA, Mandiri, Permata VA aktif;
    BCA VA & ShopeePay TIDAK). Core `/v2/charge` membalas `402` untuk semuanya,
-   jadi produksi memakai Snap — lihat `createSnapCharge` di `midtrans.ts`. */
+   jadi produksi memakai Snap - lihat `createSnapCharge` di `midtrans.ts`. */
 
 describe('katalog metode bayar', () => {
   it('katalog teknis memuat delapan metode fase 1 tanpa duplikat', () => {

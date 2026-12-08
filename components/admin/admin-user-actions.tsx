@@ -14,14 +14,14 @@ import { AdminPill, formatDate, formatNumber } from './admin-ui'
 /* ── PANEL TINDAKAN CEPAT USER (FOUNDER TOOLS) ───────────────────────────────
    Tiga tindakan yang diminta pemilik:
 
-     1. Beri/ubah paket manual (30 hari atau selamanya) — untuk kreator, penguji,
+     1. Beri/ubah paket manual (30 hari atau selamanya) - untuk kreator, penguji,
         atau penyelesaian keluhan;
      2. Perpanjang masa aktif (7 / 30 / 90 hari);
      3. Kelola kuota AI: bonus token atau reset pemakaian (semua bulan).
 
    Semuanya dikirim ke `/api/admin/action`, divalidasi ulang di server
    (`parseAdminAction`), dan hanya ditulis setelah admin diverifikasi. Layar ini
-   hanya mengumpulkan niat admin — tidak pernah menentukan hasilnya sendiri.
+   hanya mengumpulkan niat admin - tidak pernah menentukan hasilnya sendiri.
    ────────────────────────────────────────────────────────────────────────── */
 
 const DAY_OPTIONS = [7, 30, 90] as const
@@ -109,7 +109,7 @@ export function AdminUserActions({
       </div>
 
       <div className="mt-3 grid gap-3 lg:grid-cols-3">
-        {/* 1 — UBAH / BERI PAKET */}
+        {/* 1 - UBAH / BERI PAKET */}
         <div className={CARD_CLASS}>
           <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-forest">
             Beri / ubah paket
@@ -151,7 +151,7 @@ export function AdminUserActions({
           </div>
         </div>
 
-        {/* 2 — PERPANJANG MASA AKTIF */}
+        {/* 2 - PERPANJANG MASA AKTIF */}
         <div className={CARD_CLASS}>
           <p
             className="flex items-center gap-1.5 text-[13.5px] font-semibold text-forest"
@@ -185,7 +185,7 @@ export function AdminUserActions({
           </div>
         </div>
 
-        {/* 3 — KUOTA AI */}
+        {/* 3 - KUOTA AI */}
         <div className={CARD_CLASS}>
           <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-forest">
             <Bot className="size-4" aria-hidden strokeWidth={1.8} /> Kuota AI

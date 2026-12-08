@@ -90,29 +90,29 @@ import { useTodayISO } from '@/lib/use-today-iso'
 import { trackMoneyEvent } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
-/* ── Joint Wallet (/app/joint) — PRD Domain 2D ───────────────────────────────
+/* ── Joint Wallet (/app/joint) - PRD Domain 2D ───────────────────────────────
    "Multiplayer mode" CatetInd: satu dompet untuk dua orang. Halaman ini harus
-   terasa seperti MILESTONE hubungan — hangat, intim, sedikit playful — bukan
+   terasa seperti MILESTONE hubungan - hangat, intim, sedikit playful - bukan
    buku besar korporat. Dua visual tanda tangannya:
 
-   1. Kartu Settlement tunggal — arah transfer + nominal + satu CTA; tidak ada
+   1. Kartu Settlement tunggal - arah transfer + nominal + satu CTA; tidak ada
       lagi panci timbangan, banner rekap, dan kartu settle duplikat.
-   2. Cerita Kita — daftar transaksi bergaya halaman Riwayat (kepala hari garis
+   2. Cerita Kita - daftar transaksi bergaya halaman Riwayat (kepala hari garis
       rambut, baris kartu tipis, satu tap target → bottom sheet).
 
    DUA KOREKSI BESAR (audit fintech #1 & #4):
-   • TIDAK ADA "saldo bersama". Ini shared ledger — uang tidak dikumpulkan di
+   • TIDAK ADA "saldo bersama". Ini shared ledger - uang tidak dikumpulkan di
      satu rekening, jadi hero-nya adalah TOTAL PENGELUARAN BERSAMA bulan ini
      (angka yang memang ada di catatan), bukan saldo fiktif.
    • Layout DESKTOP 2 KOLOM dan melebar penuh: kiri = settlement, kanan =
      aktivitas (Cerita Kita).
 
-   Aturan hitungnya ada di `lib/data/joint.ts` (paidBy vs weighedPaidBy) —
+   Aturan hitungnya ada di `lib/data/joint.ts` (paidBy vs weighedPaidBy) -
    jangan menghitung ulang nominal di komponen.
 
    Transparansi: SEMUA anggota melihat isi catatan (toggle "Sembunyikan dari
    pasangan" dihapus atas permintaan pemilik produk). Yang tersisa dari lapisan
-   privasi hanya sensor NOMINAL global (tombol mata di header) — itu menyensor
+   privasi hanya sensor NOMINAL global (tombol mata di header) - itu menyensor
    tampilan, bukan menyembunyikan data dari anggota lain.
 
    PEMILIK DATA (paket 52 · temuan F laporan 46): halaman ini berhenti memegang
@@ -123,7 +123,7 @@ import { cn } from '@/lib/utils'
    pembagian, nominal yang sedang diketik, dan indikator "sedang mencatat".
 
    Realtime: baris dari server masuk lewat STORE (`applyRemoteJointRow()`).
-   Di demo TANPA sesi Supabase, yang hidup tetap TIMER MOCK di bawah — dan itu
+   Di demo TANPA sesi Supabase, yang hidup tetap TIMER MOCK di bawah - dan itu
    jujur disebut mock: hanya menyala saat `DEMO_REALTIME_MOCK`
    (`NEXT_PUBLIC_DEMO=1`), tidak pernah menimpa baris yang sudah ada (dedupe di
    store), dan tidak diklaim sebagai sinkronisasi antar-perangkat.
@@ -134,8 +134,8 @@ export function JointScreen({
 }: {
   /**
    * Pintu masuk awal saat BELUM ada pasangan:
-   *   · `choice` — dua pilihan (buat / gabung), keadaan bawaan;
-   *   · `join`   — langsung ke form kode, dipakai tautan `/joint?kode=1`
+   *   · `choice` - dua pilihan (buat / gabung), keadaan bawaan;
+   *   · `join`   - langsung ke form kode, dipakai tautan `/joint?kode=1`
    *                (mis. dari Pengaturan) supaya orang yang diundang tidak
    *                perlu mencari tombolnya sendiri.
    */
@@ -150,19 +150,19 @@ export function JointScreen({
   const participants = useMemo(() => jointParticipants(joint), [joint])
   const me = participants.me
   const partner = participants.partner
-  /* SELURUH anggota (2 orang atau lebih) — kantong bersama tidak lagi terbatas
+  /* SELURUH anggota (2 orang atau lebih) - kantong bersama tidak lagi terbatas
      satu pasangan, jadi pemilih pembayar, kartu settle, dan timeline membaca
      daftar ini. */
   const people = useMemo(() => jointMemberList(joint), [joint])
   const wallet = joint.wallet
   const partnerJoined = jointPartnerJoined(joint)
 
-  /* BULAN YANG DILIHAT — dulu halaman ini dipaku ke BULAN CONTOH (`2026-09`),
+  /* BULAN YANG DILIHAT - dulu halaman ini dipaku ke BULAN CONTOH (`2026-09`),
      sehingga catatan yang dibuat hari ini tidak pernah masuk hitungan ("Total
      Pengeluaran Bersama" tetap Rp 0 padahal timeline penuh). Sekarang:
        · bulan bawaan = bulan berjalan;
        · kalau bulan berjalan belum ada catatan TAPI bulan lain punya, halaman
-         membuka bulan terakhir yang ada datanya — supaya user tidak melihat
+         membuka bulan terakhir yang ada datanya - supaya user tidak melihat
          Rp 0 padahal catatannya ada (kasus nyata: catatan uji bertanggal
          25 Sep 2026 dibuka di bulan November);
        · user bisa pindah bulan dengan panah di kartu hero, jadi riwayat lama
@@ -196,12 +196,12 @@ export function JointScreen({
     [monthKey],
   )
 
-  /* paket user (paket 84) — menentukan apakah PEMBUAT dompet boleh membuat
+  /* paket user (paket 84) - menentukan apakah PEMBUAT dompet boleh membuat
      dompet baru. Dipanggil di sini (bukan di bawah) supaya urutan hook stabil. */
   const { planKnown, canUse } = useSubscriptionGate()
   /**
    * AKSES ANGGOTA (aturan produk): yang berlangganan cukup PEMBUAT dompet.
-   * Anggota yang DIUNDANG — termasuk akun gratis — membuka seluruh fitur selama
+   * Anggota yang DIUNDANG - termasuk akun gratis - membuka seluruh fitur selama
    * dompetnya aktif (ada anggota lain di roster). Karena itu kunci halaman
    * TIDAK boleh dipasang di level halaman; yang dikunci hanya aksi "Buat".
    */
@@ -212,15 +212,15 @@ export function JointScreen({
   /**
    * Pemilik SENDIRIAN yang dompetnya masih punya riwayat (anggota terakhir baru
    * keluar). Tanpa cabang ini layar jatuh ke "Mau mulai dari mana?" padahal
-   * dompet & catatannya masih ada — pemilik jadi tidak bisa mengundang lagi
+   * dompet & catatannya masih ada - pemilik jadi tidak bisa mengundang lagi
    * atau menghapus dompetnya dari layar itu.
    */
   const soloOwnerWithHistory = !partnerJoined && isOwner && jointNotes(joint).length > 0
 
-  /* konteks uang (Pribadi/Keluarga/Bersama) — state GLOBAL (paket 47).
+  /* konteks uang (Pribadi/Keluarga/Bersama) - state GLOBAL (paket 47).
      Halaman ini MEMANG konteks `bersama` (PRD Domain 2D): kantong ini khusus
      uang patungan, jadi kalau konteks aktif bukan `bersama`, halaman tidak
-     menampilkan daftar kosong tanpa sebab — ia menjelaskan + menyediakan satu
+     menampilkan daftar kosong tanpa sebab - ia menjelaskan + menyediakan satu
      ketukan untuk pindah (`setContext('bersama')`). */
   const { context, setContext } = useMoneyContext()
 
@@ -228,7 +228,7 @@ export function JointScreen({
   const { masked: isMasked } = usePrivacy()
 
   /* Timer mock realtime di bawah menembak toast dari dalam callback, jadi ia
-     membaca sensor lewat ref ini — nilai TERKINI selalu dipakai, tapi mengubah
+     membaca sensor lewat ref ini - nilai TERKINI selalu dipakai, tapi mengubah
      tombol mata tidak me-restart urutan "sedang mencatat → transaksi masuk"
      (yang bikin transaksi & toast tampil dua kali). */
   const maskedRef = useRef(isMasked)
@@ -249,7 +249,7 @@ export function JointScreen({
    *
    * Dulu nilainya dipicu tombol simulasi penggabungan di perangkat
    * sendiri. Tombol itu sudah dihapus; sekarang selebrasi menyala saat jumlah
-   * anggota yang dibaca dari server BERTAMBAH selama halaman terbuka — bukti
+   * anggota yang dibaca dari server BERTAMBAH selama halaman terbuka - bukti
    * bahwa seseorang benar-benar menerima undangannya. `DEMO_JOINED_CELEBRATION`
    * tetap ada untuk review desain (dan tetap mati di kedua mode bawaan).
    */
@@ -263,7 +263,7 @@ export function JointScreen({
 
   /**
    * Settlement bukan lagi state halaman: penanda per bulannya hidup di store,
-   * dan baris ledger-nya DITURUNKAN dari penanda itu (`jointLedgerFeed`) — jadi
+   * dan baris ledger-nya DITURUNKAN dari penanda itu (`jointLedgerFeed`) - jadi
    * membuka halaman berkali-kali tidak pernah menggandakan barisnya, dan bulan
    * berikutnya otomatis menerima sisa yang belum tertutup.
    */
@@ -277,11 +277,11 @@ export function JointScreen({
   /**
    * ISIAN FORM CATAT BARENG yang sedang berjalan (nominal, catatan, kategori,
    * tipe). Disimpan di HALAMAN, bukan cuma di dalam sheet, karena sheet ini
-   * harus ditutup sebentar setiap kali user membuka "Atur Pembagian" — dan
+   * harus ditutup sebentar setiap kali user membuka "Atur Pembagian" - dan
    * state internal engine hilang saat sheet ditutup.
    *
    * `null` = belum ada isian (form baru). Dikosongkan HANYA saat form catatnya
-   * ditutup user atau catatannya tersimpan — bukan saat mampir ke pembagian.
+   * ditutup user atau catatannya tersimpan - bukan saat mampir ke pembagian.
    */
   const [addDraft, setAddDraft] = useState<{
     amount: number
@@ -295,12 +295,12 @@ export function JointScreen({
    * tidak boleh mengosongkan draft.
    */
   const keepDraftOnClose = useRef(false)
-  /** kantong yang nalangin di form tambah — default Aku (Stage 2 #3) */
+  /** kantong yang nalangin di form tambah - default Aku (Stage 2 #3) */
   const [paidBy, setPaidBy] = useState<string>(me.id)
   /* mock Supabase Realtime (5C) */
   const [partnerTyping, setPartnerTyping] = useState(false)
   const [pushTx, setPushTx] = useState<JointTransaction | null>(null)
-  /** catatan bareng yang menunggu konfirmasi hapus (paket 61.3) — tidak pernah langsung hilang */
+  /** catatan bareng yang menunggu konfirmasi hapus (paket 61.3) - tidak pernah langsung hilang */
   const [pendingDeleteTx, setPendingDeleteTx] = useState<JointTransaction | null>(null)
   /** dompet bersama yang menunggu konfirmasi HAPUS (bukan sekadar keluar) */
   const [pendingDeleteWallet, setPendingDeleteWallet] = useState(false)
@@ -310,7 +310,7 @@ export function JointScreen({
   const [pendingLeave, setPendingLeave] = useState(false)
   /** id catatan yang detailnya sedang dibuka di bottom sheet (null = tertutup) */
   const [detailTxId, setDetailTxId] = useState<string | null>(null)
-  /** salinan terakhir untuk sheet — supaya animasi tutup tidak kehilangan isinya */
+  /** salinan terakhir untuk sheet - supaya animasi tutup tidak kehilangan isinya */
   const [detailTxSnapshot, setDetailTxSnapshot] = useState<JointTransaction | null>(null)
   /** hak Undo hapus: id baris yang masih bisa dikembalikan selama jendelanya hidup */
   const undoJointRef = useRef<string | null>(null)
@@ -322,7 +322,7 @@ export function JointScreen({
   const [remoteStale, setRemoteStale] = useState(false)
 
   /* Penanda settle (Stage 2 #5) tidak lagi dipulihkan lewat efek mount: ia hidup
-     di store, dan halaman cuma membaca turunannya — lihat blok "DATA TURUNAN"
+     di store, dan halaman cuma membaca turunannya - lihat blok "DATA TURUNAN"
      di bawah (`settlementRecordFor`, `carryOverRecordFor`, `jointLedgerFeed`). */
 
   /** semua timer halaman dibersihkan saat unmount (pola yang sama dengan
@@ -340,13 +340,13 @@ export function JointScreen({
      Store sudah memasang langganan realtime saat hidrasi, tapi bacaan awal itu
      terjadi SEKALI (saat tab pertama dibuka). Kalau catatan ditambah dari
      perangkat lain sementara channel sempat terlepas (tab disembunyikan), daftar
-     di layar bisa tertinggal. Satu bacaan ulang di sini menutup celah itu — dan
+     di layar bisa tertinggal. Satu bacaan ulang di sini menutup celah itu - dan
      kalau tidak ada sesi/backend, `refreshRemoteJoint()` pulang tanpa mengubah
      apa pun (`false`). */
   const syncFromServer = useCallback(async () => {
     await refreshRemoteJoint()
     /* Baris yang sebelumnya gagal terkirim dicoba lagi setiap kali layar
-       disegarkan — supaya catatan yang sempat lokal tidak tertinggal
+       disegarkan - supaya catatan yang sempat lokal tidak tertinggal
        selamanya di satu akun. */
     await retryPendingJointRows()
     /* Bedakan "dompet memang kosong" dari "server belum bisa dibaca": layar
@@ -367,7 +367,7 @@ export function JointScreen({
     void syncFromServer()
     /* Saat tab/aplikasi dibuka kembali, periksa lagi: dompet bisa saja dihapus
        pemilik sementara tab ini disembunyikan (channel realtime ikut dilepas
-       saat tab hidden — lihat `lib/supabase/realtime.ts`). */
+       saat tab hidden - lihat `lib/supabase/realtime.ts`). */
     const onVisibility = () => {
       if (document.visibilityState === 'visible') void syncFromServer()
     }
@@ -384,7 +384,7 @@ export function JointScreen({
   /* ── CATATAN YANG BELUM SAMPAI KE SERVER ────────────────────────────────────
      Baris `pendingSync` tetap tampil (offline-first), tapi user diberi tahu
      SEKALI per baris bahwa pasangannya belum melihatnya. Sebelum ini, catatan
-     yang gagal terkirim terlihat identik dengan yang sudah tersinkron — persis
+     yang gagal terkirim terlihat identik dengan yang sudah tersinkron - persis
      kebingungan "di akun pertama ada, di akun kedua kosong". */
   const warnedPending = useRef<Set<string>>(new Set())
   useEffect(() => {
@@ -402,7 +402,7 @@ export function JointScreen({
   /**
    * Pembagian tidak lagi ditempel dari `splitOverrides` milik halaman: pilihan
    * user DITULIS ke catatannya (`updateSplit()` di store), jadi label timeline,
-   * angka timbangan, dan baris ledger membaca objek yang sama — tidak ada dua
+   * angka timbangan, dan baris ledger membaca objek yang sama - tidak ada dua
    * sumber kebenaran yang bisa berbeda cerita.
    */
   const feed = useMemo(() => jointLedgerFeed(joint, monthKey), [joint, monthKey])
@@ -423,15 +423,15 @@ export function JointScreen({
     [feed, settled, monthKey, joint.members, people, me.id],
   )
 
-  /* ── MOCK SUPABASE REALTIME (Section 5C) — demo yang jujur disebut demo ───
+  /* ── MOCK SUPABASE REALTIME (Section 5C) - demo yang jujur disebut demo ───
      Dua tahap: indikator "Dany sedang mencatat..." → catatan partner masuk
      (slide-in dari kanan) + toast ringan.
 
      PAKET 52: timer ini BUKAN realtime. Ia hidup HANYA saat `DEMO_REALTIME_MOCK`
      (`NEXT_PUBLIC_DEMO=1`) dan hanya kalau kantong ini sudah punya anggota lain;
      di build produksi saklarnya mati, jadi tidak ada satu pun catatan yang
-     "muncul sendiri". Barisnya masuk lewat STORE (`applyJointRow`) — jalur yang
-     sama dengan baris dari Postgres Changes — sehingga dedupe & penyimpanannya
+     "muncul sendiri". Barisnya masuk lewat STORE (`applyJointRow`) - jalur yang
+     sama dengan baris dari Postgres Changes - sehingga dedupe & penyimpanannya
      gratis: kalau id-nya sudah ada, tidak ada yang ditulis dan toast-nya tidak
      diulang. Konsekuensinya jujur: animasi "baris partner masuk" hanya terjadi
      sekali per perangkat, karena barisnya kini benar-benar tersimpan. */
@@ -461,14 +461,14 @@ export function JointScreen({
     }
   }, [partner, later])
 
-  /* ── REALTIME SUNGGUHAN — sekarang milik STORE (paket 52) ────────────────
+  /* ── REALTIME SUNGGUHAN - sekarang milik STORE (paket 52) ────────────────
      Langganan Postgres Changes pada `joint_transactions` tidak lagi dipegang
      halaman ini. `lib/money/joint-store.ts` yang membaca id dompet dari tabel
      `joint_wallets` (bukan id kanon `joint_1` yang tidak pernah ada di sana),
      menarik baris yang sudah ada, lalu membuka channel untuk id itu dan
      menerima tiap baris lewat `applyRemoteJointRow()`. Alasannya sederhana:
      kalau halaman yang berlangganan, dua tab bisa punya dua channel untuk satu
-     kantong yang sama — dan baris yang diterima salah satu tab tidak pernah
+     kantong yang sama - dan baris yang diterima salah satu tab tidak pernah
      sampai ke tab lain. Channel tetap dibuang saat tab disembunyikan
      (`lib/supabase/realtime.ts`). */
 
@@ -479,7 +479,7 @@ export function JointScreen({
     const next = nameDraft.trim()
     setEditingName(false)
     if (!next || next === wallet.name) return
-    /* satu pintu: nama kantong ditulis ke store (persist IndexedDB) — dulu
+    /* satu pintu: nama kantong ditulis ke store (persist IndexedDB) - dulu
        `setWallet()` halaman saja, jadi nama yang diubah user hilang saat refresh */
     const saved = renameJointWallet(next)
     if (saved) toast.success('Nama dompet diperbarui 💚')
@@ -499,7 +499,7 @@ export function JointScreen({
        · catatan tersimpan             → draft dikosongkan.
 
      Draft disimpan di `addDraft` dan dipulangkan ke engine sebagai
-     `resumeDraft` — engine sendiri mengosongkan form setiap kali dibuka, jadi
+     `resumeDraft` - engine sendiri mengosongkan form setiap kali dibuka, jadi
      tanpa titipan ini nominal yang barusan diketik akan hilang. */
 
   /** engine melaporkan isian terbaru (nominal/catatan/kategori/tipe) */
@@ -527,7 +527,7 @@ export function JointScreen({
     setShowAddSheet(true)
   }, [me.id])
 
-  /** form ditutup USER (X, geser, Esc) — bukan karena pindah ke pembagian */
+  /** form ditutup USER (X, geser, Esc) - bukan karena pindah ke pembagian */
   const handleAddSheetClose = useCallback(() => {
     setShowAddSheet(false)
     if (keepDraftOnClose.current) return
@@ -541,8 +541,8 @@ export function JointScreen({
    *
    * Stage 2 #4 & #6: sheet add DITUTUP dulu sebelum sheet split dibuka. Dulu
    * dua `Drawer.Root` z-[70] bisa hidup bersamaan (nested Vaul), sehingga fokus
-   * & tombol back jadi tidak menentu. Setelah pembagian disimpan — atau user
-   * kembali — sheet add dibuka lagi dengan isian yang SAMA (bukan kosong).
+   * & tombol back jadi tidak menentu. Setelah pembagian disimpan - atau user
+   * kembali - sheet add dibuka lagi dengan isian yang SAMA (bukan kosong).
    */
   const openSplitForNew = useCallback(() => {
     /* tandai: penutupan sheet berikutnya bukan kehendak user */
@@ -583,7 +583,7 @@ export function JointScreen({
          "pindah langkah", jadi flag penahan draft dilepas lagi */
       keepDraftOnClose.current = false
       /* JEJAK (paket 43): pembagian menentukan siapa menanggung berapa. Yang
-         dikirim cuma MODE-nya (+ persen untuk mode persentase) — nominalnya,
+         dikirim cuma MODE-nya (+ persen untuk mode persentase) - nominalnya,
          bahkan untuk mode nominal, tidak pernah ikut. */
       const split = draft.split
       trackMoneyEvent(
@@ -607,7 +607,7 @@ export function JointScreen({
         return
       }
       if (!splitTarget) return
-      /* pembagian pilihan user DITULIS ke catatannya (store) — bukan disimpan
+      /* pembagian pilihan user DITULIS ke catatannya (store) - bukan disimpan
          sebagai override di halaman, supaya angka yang dilihat halaman lain &
          ekspor membaca pembagian yang sama */
       const updated = updateSplit(splitTarget, split)
@@ -619,28 +619,28 @@ export function JointScreen({
 
   /**
    * transaksi baru dari FAB: disisipkan ke timeline (dan ikut hitungan
-   * settlement + hero "Total Pengeluaran Bersama" — TIDAK ada saldo dompet
+   * settlement + hero "Total Pengeluaran Bersama" - TIDAK ada saldo dompet
    * yang dikurangi, karena dompet ini buku besar bersama, bukan rekening).
    *
-   * KEPUTUSAN TERTULIS (paket 37/49) — buku besar BERSAMA ini SENGAJA terpisah
+   * KEPUTUSAN TERTULIS (paket 37/49) - buku besar BERSAMA ini SENGAJA terpisah
    * dari ledger pribadi (`lib/money/store.ts`), dan itu bukan kelalaian:
    *
    *   1. Yang menanggung uangnya adalah orang, bukan dompet. Satu pengeluaran
    *      bareng punya `paidByUserId` + pembagian (`SplitSpec`) yang tidak punya
-   *      padanan di ledger pribadi — memaksakannya ke sana berarti mengarang
+   *      padanan di ledger pribadi - memaksakannya ke sana berarti mengarang
    *      dompet pribadi yang tidak ada, atau menggeser saldo dompet user tanpa
    *      satu pun rupiah benar-benar berpindah.
    *   2. Cerita yang dibaca user juga beda: Riwayat pribadi menjawab "dompetku
    *      berapa", halaman ini menjawab "siapa berutang berapa". Menggabungkan
    *      keduanya membuat dua pertanyaan itu dijawab satu angka.
    *   3. Karena itu pemilik data di sini adalah STORE kantong bersama
-   *      (`lib/money/joint-store.ts` — paket 52), dan toast-nya
-   *      (`JOINT_ADDED_TOAST`) muncul setelah baris itu BENAR-BENAR ditulis —
+   *      (`lib/money/joint-store.ts` - paket 52), dan toast-nya
+   *      (`JOINT_ADDED_TOAST`) muncul setelah baris itu BENAR-BENAR ditulis -
    *      bukan setelah `bus` pribadi yang tidak tahu apa-apa.
    *
    * Yang wajib tetap berlaku: kalau alur joint ini kelak menyentuh kas pribadi
    * (mis. menarik biaya bareng dari BCA), jalurnya `postTransfer()` /
-   * `postTransaction()` di store uang — bukan disisipkan diam-diam ke daftar di
+   * `postTransaction()` di store uang - bukan disisipkan diam-diam ke daftar di
    * sini.
    */
   const handleAddTransaction = useCallback(
@@ -668,14 +668,14 @@ export function JointScreen({
            pengeluaran. */
         kind: input.kind,
         /* kantong yang keluar uang datang dari pemilih "Siapa yang nalangin?"
-           (Stage 2 #3) — bukan lagi selalu pencatat. */
+           (Stage 2 #3) - bukan lagi selalu pencatat. */
         paidByUserId: input.paidByUserId,
         /* pembagian hanya relevan untuk pengeluaran; store memaksa bagi rata
            untuk pemasukan (porsi kewajiban semuanya nol). */
         split: input.kind === 'income' ? null : (input.split?.split ?? null),
         /* TIDAK mengirim `cashWalletId`: catatan bersama murni buku besar dan
            tidak menggeser saldo dompet pribadi. Store masih menerima field itu
-           untuk data lama — lihat catatan di `joint-add-sheet.tsx`. */
+           untuk data lama - lihat catatan di `joint-add-sheet.tsx`. */
       })
 
       /* store menolak (nominal ≤ 0 / kantong bukan anggota) → TIDAK ada yang
@@ -713,7 +713,7 @@ export function JointScreen({
    *
    * Yang ditulis hanya PENANDA bulan itu (`recordSettlement`) ke store; baris
    * ledger `settlement {from, to, amount, method, month}` DITURUNKAN dari
-   * penanda tersebut oleh `jointLedgerFeed()` — ditandai `isSettlement` supaya
+   * penanda tersebut oleh `jointLedgerFeed()` - ditandai `isSettlement` supaya
    * tidak ikut "Total Pengeluaran Bersama", tapi tetap masuk lapisan net
    * sehingga timbangannya benar-benar rata. Karena barisnya turunan (id-nya
    * `settle-<bulan>-<dari>-<ke>`), refresh berkali-kali tidak pernah
@@ -721,7 +721,7 @@ export function JointScreen({
    *
    * `carryOver` = bagian utang yang TIDAK tertutup transfer ini. Alur sekarang
    * selalu mentransfer penuh (tombolnya baru muncul di atas ambang settle), jadi
-   * nilainya 0 — tapi jalurnya tetap ada & teruji: sisanya otomatis jadi
+   * nilainya 0 - tapi jalurnya tetap ada & teruji: sisanya otomatis jadi
    * pembuka bulan berikutnya lewat `buildCarryOverEntry()`.
    */
   const handleSettle = useCallback(
@@ -761,7 +761,7 @@ export function JointScreen({
          Catatan baru setelah settle menciptakan utang BARU. Menimpanya dengan
          penanda bulan akan menghapus efek transfer pertama dari hitungan (net
          tidak pernah kembali nol), jadi sisa ini dicatat sebagai BARIS
-         pelunasan tersendiri — mekanisme yang sama dengan grup 3+ orang. */
+         pelunasan tersendiri - mekanisme yang sama dengan grup 3+ orang. */
       if (settlementRecordFor(joint, settlement.month)) {
         const extra = settleJointTransfer({
           month: settlement.month,
@@ -794,7 +794,7 @@ export function JointScreen({
           0,
           Math.round(Math.abs(settlement.myNet) - settlement.settlementAmount),
         ),
-        /* waktu SUNGGUHAN tombol ini ditekan — dipakai baris timeline, supaya
+        /* waktu SUNGGUHAN tombol ini ditekan - dipakai baris timeline, supaya
            akun pasangan membaca tanggal & jam yang sama (dulu dikarang:
            `1 <bulan> · 20:30`) */
         settledAt: today,
@@ -807,7 +807,7 @@ export function JointScreen({
         return
       }
       /* JEJAK (paket 43): settle menyelesaikan kewajiban bulan ini. Yang dikirim
-         hanya arah + metode transfernya — nominal transfer TIDAK dikirim. */
+         hanya arah + metode transfernya - nominal transfer TIDAK dikirim. */
       trackMoneyEvent('settlement_recorded', {
         scope: 'joint',
         direction: stored.from === me.id ? 'out' : 'in',
@@ -858,7 +858,7 @@ export function JointScreen({
       }
       toast('Kamu keluar dari perangkat ini', {
         description:
-          'Server tidak bisa dihubungi. Keanggotaanmu mungkin masih tercatat — coba lagi saat online.',
+          'Server tidak bisa dihubungi. Keanggotaanmu mungkin masih tercatat - coba lagi saat online.',
       })
     })
   }, [])
@@ -881,7 +881,7 @@ export function JointScreen({
 
   /** pasangan bergabung (8C): selebrasi singkat. Keanggotaannya SUDAH ditulis
    *  server saat seseorang menerima undangan, jadi menutup overlay ini tidak
-   *  mengubah status apa pun — tidak ada lagi "gabung" yang dikarang lokal. */
+   *  mengubah status apa pun - tidak ada lagi "gabung" yang dikarang lokal. */
   const finishCelebration = useCallback(() => {
     setShowCelebration(false)
     later(() => toast.success('Dompet bersama kalian aktif'), 400)
@@ -889,7 +889,7 @@ export function JointScreen({
 
   /**
    * Koreksi kantong yang keluar uang ("Siapa yang nalangin?" yang salah pilih).
-   * Uangnya tidak berpindah, tapi timbangan & arah transfer ikut berubah — dan
+   * Uangnya tidak berpindah, tapi timbangan & arah transfer ikut berubah - dan
    * itu memang tujuannya (audit fintech #4).
    */
   const handleChangePaidBy = useCallback(
@@ -904,7 +904,7 @@ export function JointScreen({
   )
 
   /**
-   * HAPUS SATU BARIS catatan bareng (paket 61.3) — tolak dulu, jangan langsung
+   * HAPUS SATU BARIS catatan bareng (paket 61.3) - tolak dulu, jangan langsung
    * hilang. Syarat boleh-tidaknya ada di store (`deleteJointTransaction()`):
    * hanya catatan di bulan yang BELUM disettle, karena bulan yang sudah
    * disepakati tidak boleh berubah angka di belakang pasangan.
@@ -930,7 +930,7 @@ export function JointScreen({
     setPendingDeleteTx(null)
     /* SERVER ditanya DULU: baris baru hilang dari layar kalau server benar-benar
        menerima penghapusannya. Kalau hanya tombstone lokal, anggota lain tetap
-       melihat catatan yang sama — persis keluhan "di akun kedua masih ada". */
+       melihat catatan yang sama - persis keluhan "di akun kedua masih ada". */
     void deleteJointTransactionEverywhere(tx.id).then(({ removed, reason }) => {
       if (!removed) {
         toast(
@@ -959,7 +959,7 @@ export function JointScreen({
    * HAPUS DOMPET BERSAMA (bukan "keluar"). Ditolak dulu lewat `ConfirmDialog`,
    * lalu `deleteJointPocket()` menghapus baris dompet di server (cascade ke
    * anggota & catatan) dan membersihkan state perangkat. Kalau server tidak bisa
-   * dihubungi / yang menekan bukan pemilik, UI mengatakannya apa adanya —
+   * dihubungi / yang menekan bukan pemilik, UI mengatakannya apa adanya -
    * tidak mengklaim "sudah terhapus" untuk data yang masih ada di database.
    */
   const confirmDeleteWallet = useCallback(() => {
@@ -986,7 +986,7 @@ export function JointScreen({
     splitTarget === 'new'
       ? (draftSplit ?? undefined)
       : splitTargetTx
-        ? /* bentuk kanonik lewat `splitSpecOf()` — jalur migrasi data lama
+        ? /* bentuk kanonik lewat `splitSpecOf()` - jalur migrasi data lama
              (splitType/splits) hidup di lib, bukan di komponen */
           { split: splitSpecOf(splitTargetTx) }
         : undefined
@@ -994,12 +994,12 @@ export function JointScreen({
   /* baris settlement bukan "catatan": kalau yang ada cuma baris settle, empty
      state-nya harus tetap muncul */
   const isEmptyJoint = partnerJoined && jointNotes(joint).length === 0
-  /** catatan yang dibuka di bottom sheet — dicari dari feed supaya ikut ter-update */
+  /** catatan yang dibuka di bottom sheet - dicari dari feed supaya ikut ter-update */
   const detailTx = detailTxId ? (feed.find((tx) => tx.id === detailTxId) ?? null) : null
   const detailTxView = detailTx ?? detailTxSnapshot
 
   /* ── AKSES (paket 84 → direvisi sesi ini) ─────────────────────────────────
-     Halaman ini SELALU bisa dibuka — termasuk akun gratis — karena pintu
+     Halaman ini SELALU bisa dibuka - termasuk akun gratis - karena pintu
      "Gabung Pakai Kode" harus tersedia. Kunci paket sekarang hanya pada aksi
      MEMBUAT dompet (dipercabangan `entryMode === 'create'`) dan pada anggota
      aktif yang selalu terbuka penuh tanpa langganan sendiri. */
@@ -1009,7 +1009,7 @@ export function JointScreen({
       {/* FULL-WIDTH (audit #4): halaman ini dulu dikurung dalam satu kolom
           720px di tengah sehingga separuh layar desktop terbuang. Sekarang
           konten melebar penuh (offset sidebar ditangani ScreenShell) dan
-          dipecah dua kolom di desktop — lihat grid di bawah. */}
+          dipecah dua kolom di desktop - lihat grid di bawah. */}
       <div className="w-full">
         {/* ── KONTEKS UANG (paket 47) ─────────────────────────────────────────
             Halaman ini MEMANG konteks `bersama` (PRD 2D) dan punya DUA wujud:
@@ -1019,7 +1019,7 @@ export function JointScreen({
             aktif bukan `bersama`. */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-end lg:gap-4">
           {/* dua penempatan seperti Home/Budget: satu untuk mobile, satu untuk
-              desktop (paket 47) — bukan satu kontrol yang direntangkan */}
+              desktop (paket 47) - bukan satu kontrol yang direntangkan */}
           <div className="flex justify-center lg:hidden">
             {/* PAKET 75: dropdown label-penuh, sama dengan semua halaman lain
                 (menggantikan segmented control lama). */}
@@ -1048,7 +1048,7 @@ export function JointScreen({
                       {people.map((person) => person.name).join(' & ')}
                     </h1>
 
-                    {/* nama dompet tetap bisa diubah — satu tap, tanpa paragraf */}
+                    {/* nama dompet tetap bisa diubah - satu tap, tanpa paragraf */}
                     {editingName ? (
                       <input
                         autoFocus
@@ -1093,9 +1093,9 @@ export function JointScreen({
                     <span aria-hidden className="size-1.5 rounded-full bg-hud-sage" />
                     Aktif · {people.length} orang
                   </span>
-                  {/* HAPUS DOMPET BERSAMA — aksi merusak, jadi selalu lewat
+                  {/* HAPUS DOMPET BERSAMA - aksi merusak, jadi selalu lewat
                       ConfirmDialog (tidak pernah sekali tap). */}
-                  {/* HAPUS DOMPET BERSAMA — khusus PEMILIK. Aksi merusak untuk
+                  {/* HAPUS DOMPET BERSAMA - khusus PEMILIK. Aksi merusak untuk
                       SEMUA anggota, jadi selalu lewat ConfirmDialog. Anggota
                       bukan pemilik memakai "Keluar" di kartu anggota. */}
                   {isOwner && (
@@ -1116,8 +1116,8 @@ export function JointScreen({
                   Pemasukan bersama DULU cuma badge kecil di bawah angka
                   pengeluaran, jadi mudah disalahartikan sebagai pengurang
                   pengeluaran. Ia bukan: uang masuk ke kas bersama dan hanya
-                  menambah talangan penyetornya. Sekarang dua kartu sejajar —
-                  pengeluaran & pemasukan — dengan tanda `+` yang jelas. */}
+                  menambah talangan penyetornya. Sekarang dua kartu sejajar -
+                  pengeluaran & pemasukan - dengan tanda `+` yang jelas. */}
               <div className="mt-5">
                 <div className="flex items-center gap-1.5">
                   <button
@@ -1162,7 +1162,7 @@ export function JointScreen({
                 </div>
               </div>
 
-              {/* contribution split bar — satu segmen per anggota (2 orang atau
+              {/* contribution split bar - satu segmen per anggota (2 orang atau
                   lebih). Angka ini adalah KONTRIBUSI setelah pelunasan: settle
                   memindahkan beban, jadi setelah B melunasi bagiannya bar
                   kembali 50%–50%. Label sengaja tanpa kata "bayar". */}
@@ -1215,7 +1215,7 @@ export function JointScreen({
             />
 
             {/* ── DUA KOLOM DI DESKTOP ──────────────────────────────────────
-                Mobile: satu kolom — settlement dulu, lalu Cerita Kita.
+                Mobile: satu kolom - settlement dulu, lalu Cerita Kita.
                 Desktop ≥ lg: KIRI 5/12 = SATU kartu settlement (sticky),
                 KANAN 7/12 = daftar transaksi. Tidak ada lagi ringkasan
                 bertumpuk (timbangan + 3 kartu statistik + 2 banner rekap). */}
@@ -1224,7 +1224,7 @@ export function JointScreen({
                 {/* ── ANGGOTA DOMPET (kelola 3–4 orang) ─────────────────────
                     Pemilik bisa mengeluarkan anggota tertentu; anggota lain bisa
                     keluar mandiri. Keduanya lewat dialog konfirmasi, dan
-                    keanggotaan di server yang menentukan — bukan state lokal. */}
+                    keanggotaan di server yang menentukan - bukan state lokal. */}
                 <section
                   aria-label={JOINT_MEMBER_LIST_TITLE}
                   className="rounded-[1.75rem] bg-cream p-4 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] ring-1 ring-soil/10"
@@ -1285,7 +1285,7 @@ export function JointScreen({
                   </ul>
 
                   {/* anggota bukan pemilik: keluar mandiri. Pemilik memakai tombol
-                      hapus dompet di header (bukan keluar) — supaya tidak ada
+                      hapus dompet di header (bukan keluar) - supaya tidak ada
                       dompet tanpa pemilik. */}
                   {!isOwner && (
                     <button
@@ -1324,7 +1324,7 @@ export function JointScreen({
                 {isEmptyJoint ? (
                   remoteStale ? (
                     /* GAGAL MEMUAT ≠ KOSONG. Dulu layar tetap berkata "dompet
-                       masih kosong" walau bacaan server gagal — klaim palsu
+                       masih kosong" walau bacaan server gagal - klaim palsu
                        yang bikin user mengira datanya hilang (akun kedua: 0
                        catatan padahal server berisi 3). */
                     <div data-catetind-empty className="mt-4 rounded-[1.75rem] border-2 border-dashed border-hud-sage/45 bg-cream px-6 py-10 text-center">
@@ -1335,7 +1335,7 @@ export function JointScreen({
                         Data belum kebaca dari server
                       </h3>
                       <p className="mt-1.5 text-[14px] leading-relaxed text-forest-muted">
-                        Bukan berarti dompet kamu kosong — sambungannya yang lagi goyang. Coba
+                        Bukan berarti dompet kamu kosong - sambungannya yang lagi goyang. Coba
                         muat ulang dulu ya.
                       </p>
                       <div className="mt-5 flex justify-center">
@@ -1382,7 +1382,7 @@ export function JointScreen({
                     </div>
                   )
                 ) : (
-                  /* AREA GULIR SENDIRI — daftar catatan bersama bisa panjang
+                  /* AREA GULIR SENDIRI - daftar catatan bersama bisa panjang
                      (ratusan baris), dan dulu ia memanjangkan SELURUH halaman
                      ke bawah sehingga kartu settlement & tombol lain hilang dari
                      layar. Sekarang daftarnya punya tinggi maksimum sendiri:
@@ -1419,7 +1419,7 @@ export function JointScreen({
              Sebelum ini tidak ada tempat memasukkan kode di dalam aplikasi:
              orang yang diundang harus membuka tautan `/join/<kode>`. Form ini
              memanggil RPC `catetind_accept_invite` (menulis `joint_members`),
-             lalu store membaca ulang kantong dari server — jadi begitu berhasil,
+             lalu store membaca ulang kantong dari server - jadi begitu berhasil,
              blok di atas (kantong aktif) yang dirender, bukan layar ini. */
           <JointJoinCodeForm
             onBack={() => setEntryMode('choice')}
@@ -1432,7 +1432,7 @@ export function JointScreen({
 
              KUNCI PAKET HANYA DI SINI: membuat dompet = fitur berbayar. Akun
              gratis tetap bisa memilih "Gabung Pakai Kode" di layar sebelumnya
-             dan — setelah diterima — memakai seluruh fitur tanpa membeli. */
+             dan - setelah diterima - memakai seluruh fitur tanpa membeli. */
           canCreateWallet ? (
             <JointInviteFlow
               defaultWalletName={wallet.name}
@@ -1441,7 +1441,7 @@ export function JointScreen({
                 /* KANTONG BARU = nama baru + BUKU BESAR KOSONG (paket 61.3).
                    `createJointPocket()` menandai seluruh catatan contoh terhapus,
                    jadi kantong yang baru dibuat tidak tampil berisi "Groceries
-                   Superindo" — satu-satunya cara klaim "baru dibuat" bisa
+                   Superindo" - satu-satunya cara klaim "baru dibuat" bisa
                    dipercaya. Ditulis ke store (persist), bukan ke state halaman. */
                 if (!createJointPocket(name)) return
                 setShowInviteModal(true)
@@ -1460,7 +1460,7 @@ export function JointScreen({
             </div>
           )
         ) : soloOwnerWithHistory ? (
-          /* Pemilik sendirian setelah anggota terakhir keluar — dompet & riwayat
+          /* Pemilik sendirian setelah anggota terakhir keluar - dompet & riwayat
              tetap miliknya. Dua jalan yang masuk akal: undang lagi, atau hapus. */
           <div className="mt-6 w-full max-w-[560px] rounded-[1.75rem] bg-cream p-5 ring-1 ring-soil/12">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-forest-muted">
@@ -1499,14 +1499,14 @@ export function JointScreen({
           />
         )}
       </div>
-      {/* ── SECTION 9: FAB (+) halaman ini — Catat transaksi bareng ────────
+      {/* ── SECTION 9: FAB (+) halaman ini - Catat transaksi bareng ────────
           Di mobile tombol ini MENGGANTIKAN FAB bottom-nav (nav menyembunyikan
           FAB-nya saat berada di /joint) supaya tetap hanya ada SATU tombol
           tambah, tapi isinya form khas dompet bersama.
 
           POSISI = SLOT TENGAH NAV (paket 101): nav bawah kini benar-benar
           tampil di /joint (dulu hilang karena `/joint` salah cocok dengan
-          `/join`). FAB ini duduk di placeholder `size-14` milik nav — jadi
+          `/join`). FAB ini duduk di placeholder `size-14` milik nav - jadi
           geometrinya DISAMAKAN dengan FAB "Catat" halaman lain: `bottom-10`
           membuat tepi bawahnya 40px dari layar, sama seperti FAB nav di
           `/app` (diukur di viewport 390×844: y=748, protrudes 12px di atas
@@ -1514,7 +1514,7 @@ export function JointScreen({
           yang mengambang rendah.
 
           Z-INDEX (revisi 11 Nov 2026): dulu `z-50`, sedangkan nav bawah
-          `z-[60]` — akibatnya nav MENUTUPI tombol ini dan yang terlihat hanya
+          `z-[60]` - akibatnya nav MENUTUPI tombol ini dan yang terlihat hanya
           busur hijaunya yang mengintip di atas nav ("tombol tambah ada di
           belakang, ketutupan"). Sekarang FAB berada di `z-[65]`: di atas nav,
           tetapi tetap di bawah bottom sheet (`z-[70]`) dan dialog (`z-[80]`)
@@ -1542,9 +1542,9 @@ export function JointScreen({
           `partner` ada. Sebelumnya semuanya dirender dengan identitas contoh. */}
       {partner && (
         <>
-          {/* 9 — form transaksi bareng: engine standar + pemilih pembagian.
+          {/* 9 - form transaksi bareng: engine standar + pemilih pembagian.
               "Sumber Dana" (dompet pribadi) DIHAPUS: kantong bersama murni buku
-              besar — mencatat di sini tidak menggeser saldo dompet mana pun. */}
+              besar - mencatat di sini tidak menggeser saldo dompet mana pun. */}
           <JointAddSheet
             open={showAddSheet}
             onClose={handleAddSheetClose}
@@ -1560,7 +1560,7 @@ export function JointScreen({
             memberAccess={memberAccess}
           />
 
-          {/* 6 — Split Bill: satu instance per target (key) supaya formnya fresh.
+          {/* 6 - Split Bill: satu instance per target (key) supaya formnya fresh.
               "kembali" (←) dan "tutup" (X) sama-sama mengembalikan user ke form
               Catat Bareng dengan isian yang SAMA; untuk catatan lama, ← kembali
               ke detail catatannya. */}
@@ -1576,7 +1576,7 @@ export function JointScreen({
             memberAccess={memberAccess}
           />
 
-          {/* 6b — Detail catatan: dibuka dari SATU tap pada baris Cerita Kita.
+          {/* 6b - Detail catatan: dibuka dari SATU tap pada baris Cerita Kita.
               Sheet ditutup dulu sebelum Split Sheet dibuka (pola yang sama dengan
               form tambah → split) supaya dua Drawer tidak hidup bersamaan. */}
           <JointEntrySheet
@@ -1594,7 +1594,7 @@ export function JointScreen({
             onDelete={setPendingDeleteTx}
           />
 
-          {/* 7 — Settlement modal (satu-satunya aksi transfer, dibuka dari kartu settle) */}
+          {/* 7 - Settlement modal (satu-satunya aksi transfer, dibuka dari kartu settle) */}
           <JointSettlementModal
             open={showSettlementModal}
             onClose={() => setShowSettlementModal(false)}
@@ -1621,7 +1621,7 @@ export function JointScreen({
             }}
           />
 
-          {/* 8C — selebrasi anggota baru bergabung */}
+          {/* 8C - selebrasi anggota baru bergabung */}
           <JointJoinedCelebration
             open={showCelebration}
             onStart={finishCelebration}
@@ -1631,11 +1631,11 @@ export function JointScreen({
         </>
       )}
 
-      {/* 8B — kode undangan: SENGAJA di luar blok `partner &&`.
+      {/* 8B - kode undangan: SENGAJA di luar blok `partner &&`.
           Modal ini justru dibuka saat pasangan BELUM ada (tepat setelah user
           menekan "Buat Dompet & Ajak Pasangan"). Sebelumnya ia berada di dalam
           `partner &&`, jadi `setShowInviteModal(true)` berhasil tetapi modalnya
-          tidak pernah dirender — pemilik produk melaporkannya sebagai "klik
+          tidak pernah dirender - pemilik produk melaporkannya sebagai "klik
           tombolnya, nggak terjadi apa-apa". */}
       <JointInviteCodeModal
         open={showInviteModal}
@@ -1646,7 +1646,7 @@ export function JointScreen({
       />
 
 
-      {/* 61.3 — konfirmasi hapus SATU baris catatan bareng. Bentuknya dialog
+      {/* 61.3 - konfirmasi hapus SATU baris catatan bareng. Bentuknya dialog
           kanon yang sama dengan hapus catatan lain (`ConfirmDialog`), dan
           nominalnya ikut tersensor saat mode privasi menyala. */}
       <AnimatePresence>
@@ -1663,7 +1663,7 @@ export function JointScreen({
         )}
       </AnimatePresence>
 
-      {/* HAPUS DOMPET BERSAMA — konfirmasi kanon yang sama dengan hapus catatan
+      {/* HAPUS DOMPET BERSAMA - konfirmasi kanon yang sama dengan hapus catatan
           (bukan `window.confirm`), karena aksinya merusak untuk SEMUA anggota. */}
       <AnimatePresence>
         {pendingDeleteWallet && (
@@ -1713,5 +1713,5 @@ export function JointScreen({
   )
 }
 
-/** Toggle privasi halaman kini komponen baku GLOBAL (audit UX #7) — satu bentuk
+/** Toggle privasi halaman kini komponen baku GLOBAL (audit UX #7) - satu bentuk
  *  tombol mata yang sama di semua halaman. Lihat <GlobalPrivacyToggle />. */

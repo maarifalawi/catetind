@@ -12,14 +12,14 @@ import {
 import { ONBOARD_CARD, OnboardLabel, OnboardingStepHeader } from './onboarding-ui'
 
 /**
- * Step 1 — "Siapa Kamu?" (module gating + periode dashboard).
+ * Step 1 - "Siapa Kamu?" (module gating + periode dashboard).
  *
  * Dua keputusan tetap digabung dalam satu layar (total onboarding 3 langkah, di
  * bawah 60 detik), tapi bentuknya dirombak jadi minimalis:
  * 1. situasi hidup (MULTI-select, minimal 1) → menentukan modul mana yang nyala
  *    (freelancer_budgeting / sandwich_generation / joint_wallet). Kartu 2x2
  *    ber-emoji besar + badge centang diganti BARIS rapi (emoji mungil di tile
- *    krem, label + keterangan, centang di kanan) — lebih tenang dibaca dan
+ *    krem, label + keterangan, centang di kanan) - lebih tenang dibaca dan
  *    tingginya tetap 60px+ jadi nyaman disentuh.
  * 2. siklus dashboard → SEGMENTED CONTROL dua pilihan (bukan dua kartu besar
  *    ber-emoji). Keterangan pilihan aktif tampil sebagai satu baris redup.
@@ -39,7 +39,7 @@ export function OnboardingStepSituation({
   paydayDate: number
   onPaydayChange: (day: number) => void
 }) {
-  /* modul yang menyala dari pilihan user — dipakai sebagai umpan balik kecil,
+  /* modul yang menyala dari pilihan user - dipakai sebagai umpan balik kecil,
      jadi user tahu pilihannya "melakukan sesuatu" (bukan sekadar formalitas) */
   const activeModules = LIFE_SITUATIONS.filter(
     (item) => item.module && selectedIds.includes(item.id),
@@ -100,7 +100,7 @@ export function OnboardingStepSituation({
           })}
         </div>
 
-        {/* chip "Modul yang nyala" diganti satu baris redup — informasinya tetap
+        {/* chip "Modul yang nyala" diganti satu baris redup - informasinya tetap
             ada (pilihan user berpengaruh), tapi tanpa tumpukan pill berwarna */}
         <AnimatePresence initial={false}>
           {activeModules.length > 0 && (

@@ -41,7 +41,7 @@ import { assertLedgerInvariant } from './ledger'
    tidak sinkron dengan halaman lain. Test di bawah mengunci janjinya:
 
      1. celengan yang ditanam lewat satu pintu (`addFund`) TERLIHAT oleh setiap
-        pembaca store — kartu Home (`heroFundOf`/`sortFundsByUrgency`), /budget,
+        pembaca store - kartu Home (`heroFundOf`/`sortFundsByUrgency`), /budget,
         dan /budget/<id> (`fundById` + `contributionsOf`);
      2. setoran lewat `contributeToFund` mengubah progres, tahap puzzle,
         kewajiban bulan ini, DAN riwayat setoran dalam satu tulisan;
@@ -49,7 +49,7 @@ import { assertLedgerInvariant } from './ledger'
      4. `mergeFundsState` (hidrasi IndexedDB) tidak menghidupkan kembali data
         contoh setelah akun dihapus.
 
-   Tidak ada komponen yang diuji di sini — halaman hanya menyusun tampilan dari
+   Tidak ada komponen yang diuji di sini - halaman hanya menyusun tampilan dari
    selector yang sama, jadi janji "satu sumber" cukup dikunci di lapis data. */
 
 beforeEach(() => {
@@ -147,13 +147,13 @@ describe('pintu tulis celengan', () => {
     expect(after.contributions).toEqual(before.contributions)
   })
 
-  it('setoran ke dompet yang sudah DIHAPUS ditolak — progres celengan tidak bergerak', () => {
+  it('setoran ke dompet yang sudah DIHAPUS ditolak - progres celengan tidak bergerak', () => {
     const before = getFundsSnapshot()
     removeWalletAccount('bca')
 
     const result = contributeToFund(before.funds[0].id, 10_000, 'bca')
 
-    /* paket 102 — dulu progres celengan sudah di-commit sebelum pintu kas
+    /* paket 102 - dulu progres celengan sudah di-commit sebelum pintu kas
        menolak, jadi celengan bertambah tanpa uang keluar dari dompet mana pun */
     expect(result).toBeNull()
     expect(getFundsSnapshot().funds).toEqual(before.funds)
@@ -234,7 +234,7 @@ describe('mergeFundsState (hidrasi IndexedDB)', () => {
     })
     expect(created.id).toBeGreaterThanOrEqual(1_000_000)
 
-    /* state tersimpan user memakai id kecil & berurutan — kalau id dihitung dari
+    /* state tersimpan user memakai id kecil & berurutan - kalau id dihitung dari
        daftar seed, dua-duanya akan bertabrakan di angka 4 dan salah satunya hilang */
     const persisted: PersistedFunds = {
       version: 1,
@@ -315,7 +315,7 @@ describe('kontrak store untuk komponen (pembaca yang sama)', () => {
 
   it('kartu "Jatah Hari Ini" Home & /budget bergerak bersama (satu daftar celengan)', () => {
     /* Baseline: HUD yang dihitung dari daftar seed identik dengan angka kanon
-       `DAILY_HUD` — jadi memindahkan hitungan ini ke store TIDAK mengubah demo. */
+       `DAILY_HUD` - jadi memindahkan hitungan ini ke store TIDAK mengubah demo. */
     const baseline = computeDailyHud({ sinkingFunds: getFundsSnapshot().funds })
     const canon = computeDailyHud({ sinkingFunds: INITIAL_SINKING_FUNDS })
     expect(baseline.dailyBudget).toBe(canon.dailyBudget)
@@ -348,19 +348,19 @@ describe('kontrak store untuk komponen (pembaca yang sama)', () => {
 })
 
 /* ── HAPUS CELENGAN = JATAH HARIAN NAIK, DAN ITU DIKATAKAN (paket 60 · 60.2) ──
-   Temuan audit #4: celengan punya efek uang yang tidak diberitahukan —
+   Temuan audit #4: celengan punya efek uang yang tidak diberitahukan -
    `sinkingObligationOf()` memotong kewajiban bulanannya dari kolam SEBELUM jatah
    harian dibagi. Test di bawah mengunci empat janji yang diucapkan dialog
    `FUND_DELETE_COPY`:
 
      · celengan hilang dari SEMUA pembaca tampilan (`liveFunds`, `fundById`) dan
        kartu Home (`heroFundOf`) ikut berganti wajah;
-     · Jatah Harian NAIK — dengan angka sebelum/sesudahnya;
+     · Jatah Harian NAIK - dengan angka sebelum/sesudahnya;
      · kalau kewajiban bulan ini SUDAH disetor, Jatah Harian TIDAK berubah
        (kalimat `noObligationNote` di dialog);
      · riwayat setoran tetap utuh: uangnya memang sudah keluar dari dompet. */
 
-describe('deleteFund / restoreFund — hapus celengan (60.2)', () => {
+describe('deleteFund / restoreFund - hapus celengan (60.2)', () => {
   /** iPhone 16: kewajiban bulanan Rp 2.000.000 (target 18jt − 10jt / 4 bulan) */
   const kewajibanTerbesar = INITIAL_SINKING_FUNDS[2]
 
@@ -396,7 +396,7 @@ describe('deleteFund / restoreFund — hapus celengan (60.2)', () => {
 
   it('kewajiban bulan ini SUDAH disetor → Jatah Harian tidak berubah', () => {
     /* nominal setoran cukup kecil untuk tertutup saldo BCA (1.450.000): sejak
-       pagar "saldo tidak boleh sub-nol", setoran di atas saldo dompet DITOLAK —
+       pagar "saldo tidak boleh sub-nol", setoran di atas saldo dompet DITOLAK -
        dan test ini memang tidak menguji nominal, hanya efek "sudah disetor". */
     contributeToFund(kewajibanTerbesar.id, 1_000_000, 'bca', localISODate())
     const sebelum = computeDailyHud({ sinkingFunds: liveFunds(getFundsSnapshot()) })
@@ -405,7 +405,7 @@ describe('deleteFund / restoreFund — hapus celengan (60.2)', () => {
     deleteFund(kewajibanTerbesar.id)
 
     const sesudah = computeDailyHud({ sinkingFunds: liveFunds(getFundsSnapshot()) })
-    /* kewajibannya sudah lunas, jadi tidak ada yang dilepas — dialog hapus
+    /* kewajibannya sudah lunas, jadi tidak ada yang dilepas - dialog hapus
        memakai `noObligationNote` untuk keadaan ini, bukan menjanjikan kenaikan */
     expect(sesudah.dailyBudget).toBe(sebelum.dailyBudget)
     expect(sesudah.remaining).toBe(sebelum.remaining)
@@ -417,7 +417,7 @@ describe('deleteFund / restoreFund — hapus celengan (60.2)', () => {
 
     const removed = deleteFund(2)
     expect(removed).not.toBeNull()
-    /* hapus dua kali ditolak — bukan menghapus baris lain atau menulis tombstone ganda */
+    /* hapus dua kali ditolak - bukan menghapus baris lain atau menulis tombstone ganda */
     expect(deleteFund(2)).toBeNull()
     expect(getFundsSnapshot().removedIds).toEqual([2])
 

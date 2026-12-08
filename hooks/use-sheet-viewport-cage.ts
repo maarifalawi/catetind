@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from 'react'
 
-/* ── INPUT FOCUS LIFECYCLE — bottom sheet × keyboard virtual ─────────────────
+/* ── INPUT FOCUS LIFECYCLE - bottom sheet × keyboard virtual ─────────────────
    Satu tempat yang menangani "apa yang terjadi saat keyboard HP terbuka di atas
    bottom sheet", supaya ~18 sheet yang memakai `BudgetSheet` (registrasi di
    /checkout + semua form tambah di /app/*) tidak pernah punya perilaku berbeda.
@@ -10,25 +10,25 @@ import { useEffect, useRef, type RefObject } from 'react'
    MASALAHNYA (iOS Safari & Chrome Android). Sheet `fixed bottom-0` terlihat
    benar sampai sebuah input difokuskan. Karena keyboard TIDAK menyusutkan layout
    viewport di iOS Safari, `100vh`/`dvh`, `bottom: 0`, dan `max-height` yang
-   diturunkan darinya tetap mengacu ke tinggi layar PENUH — bukan ruang yang
+   diturunkan darinya tetap mengacu ke tinggi layar PENUH - bukan ruang yang
    benar-benar terlihat. Yang berubah cuma *visual viewport*: tingginya menyusut
    dan `offsetTop`-nya bergeser (Safari menggeser visual viewport untuk mengejar
    input). Akibatnya footer sheet "terlepas" dari dasarnya dan mengambang di
    tengah layar, sementara elemen `fixed` latar (CTA "Daftar & mulai" di
    /checkout) tetap menempel ke layout viewport dan bocor menembus area sheet.
 
-   SOLUSINYA — tiga lapis, semuanya di sini:
-     1. `useSheetBackgroundIsolation` — latar dibekukan (overflow hidden +
+   SOLUSINYA - tiga lapis, semuanya di sini:
+     1. `useSheetBackgroundIsolation` - latar dibekukan (overflow hidden +
         `inert`). Tidak ada elemen sticky/fixed latar yang bisa ikut dihitung
         ulang, dan tidak ada sentuhan yang menembus ke belakang sheet.
-     2. `useSheetViewportCage` — sebuah "kandang" setinggi visual viewport yang
+     2. `useSheetViewportCage` - sebuah "kandang" setinggi visual viewport yang
         sebenarnya, diisi dari event `resize` **dan** `scroll`
         `window.visualViewport`. Sheet (`bottom-0`) menempel di dasar kandang,
-        jadi footer SELALU tepat di atas keyboard — di iOS maupun Chrome.
-     3. `revealFieldInSheet` — kalau field yang fokus masih tertutup di dalam
+        jadi footer SELALU tepat di atas keyboard - di iOS maupun Chrome.
+     3. `revealFieldInSheet` - kalau field yang fokus masih tertutup di dalam
         area gulir sheet, area itu digeser sendiri. Sengaja menulis `scrollTop`
         langsung (bukan `scrollIntoView`) supaya tidak pernah menggulir WINDOW:
-        menggulir window justru menggeser visual viewport — akar bug sheet
+        menggulir window justru menggeser visual viewport - akar bug sheet
         "melayang" itu sendiri.
 
    Kandang-nya sendiri (`[data-catetind-sheet-cage]`) didefinisikan di
@@ -51,7 +51,7 @@ export interface SheetViewport {
 
 /**
  * Geometri kandang dari angka mentah visual viewport. Fungsi MURNI (tanpa DOM)
- * supaya aturannya bisa dikunci test — `use-sheet-viewport-cage.test.ts`.
+ * supaya aturannya bisa dikunci test - `use-sheet-viewport-cage.test.ts`.
  *
  * `baseHeight` = tinggi visual viewport TERBESAR yang pernah terlihat, dipakai
  * sebagai acuan "tanpa keyboard". Acuan terbesar (bukan `window.innerHeight`)
@@ -66,7 +66,7 @@ export function computeSheetViewport(input: {
   viewportHeight: number
   /** `visualViewport.offsetTop` saat ini (px) */
   viewportTop: number
-  /** `window.innerHeight` — tinggi layout viewport (px) */
+  /** `window.innerHeight` - tinggi layout viewport (px) */
   layoutHeight: number
   /** acuan "tanpa keyboard": tinggi visual viewport terbesar yang pernah terlihat */
   baseHeight: number
@@ -79,8 +79,8 @@ export function computeSheetViewport(input: {
 
 /**
  * Geser SATU area gulir di dalam sheet (`[data-catetind-sheet-body]`) sampai
- * field yang fokus terlihat penuh. Menulis `scrollTop` langsung — bukan
- * `scrollIntoView` — supaya tidak pernah menggulir WINDOW: di iOS, menggulir
+ * field yang fokus terlihat penuh. Menulis `scrollTop` langsung - bukan
+ * `scrollIntoView` - supaya tidak pernah menggulir WINDOW: di iOS, menggulir
  * window menggeser visual viewport (`offsetTop`) yang justru membuat sheet
  * melayang. Tidak melakukan apa pun kalau field sudah terlihat.
  */
@@ -99,8 +99,8 @@ export function revealFieldInSheet(root: HTMLElement, field: HTMLElement, pad = 
 /**
  * Sematkan elemen "kandang" ke visual viewport (mobile).
  *
- * Menulis dua CSS custom property pada kandang — `--catetind-vv-height` dan
- * `--catetind-vv-top` — lalu menandai `data-keyboard-open`. Ditulis lewat `ref`,
+ * Menulis dua CSS custom property pada kandang - `--catetind-vv-height` dan
+ * `--catetind-vv-top` - lalu menandai `data-keyboard-open`. Ditulis lewat `ref`,
  * BUKAN state React: event ini bisa memicu puluhan kali per detik selama animasi
  * keyboard, dan re-render seluruh isi sheet di tengah animasi itu justru membuat
  * terasa "patah-patah". `active` hendaknya `open && <pasangan mobile>` supaya
@@ -158,7 +158,7 @@ export function useSheetViewportCage(active: boolean): RefObject<HTMLDivElement 
     apply()
     /* `resize` = Android/Chrome (viewport ikut menyusut); `scroll` = iOS Safari
        (visual viewport DIGESER tanpa berubah tinggi). Versi lama hanya
-       mendengarkan `resize` — dan itulah yang melepas sheet dari dasarnya. */
+       mendengarkan `resize` - dan itulah yang melepas sheet dari dasarnya. */
     viewport?.addEventListener('resize', schedule)
     viewport?.addEventListener('scroll', schedule)
     window.addEventListener('resize', schedule)
@@ -182,7 +182,7 @@ export function useSheetViewportCage(active: boolean): RefObject<HTMLDivElement 
   return cageRef
 }
 
-/* penghitung lintas-instance: kalau dua sheet terbuka bertumpuk (jarang — repo
+/* penghitung lintas-instance: kalau dua sheet terbuka bertumpuk (jarang - repo
    ini selalu menutup sheet sebelum membuka yang lain), kunci latar baru
    benar-benar dilepas setelah yang TERAKHIR menutup. */
 let isolationDepth = 0
@@ -194,7 +194,7 @@ let isolationDepth = 0
  * accessibility tree, sehingga elemen sticky/fixed latar benar-benar mati dan
  * tidak bisa ikut "bicara" saat visual viewport bergeser karena keyboard. Kunci
  * gulirnya (`overflow: hidden`) dipasang lewat ATRIBUT + CSS di app/globals.css
- * — sengaja BUKAN dengan menulis `body.style.overflow`. Vaul sudah mengunci body
+ * - sengaja BUKAN dengan menulis `body.style.overflow`. Vaul sudah mengunci body
  * lewat *inline style* (`react-remove-scroll`), dan karena effect anak berjalan
  * lebih dulu daripada effect kita, menyimpan-lalu-memulihkan inline itu bisa
  * saling menimpa dan meninggalkan body terkunci 'hidden' selamanya. Atribut kita

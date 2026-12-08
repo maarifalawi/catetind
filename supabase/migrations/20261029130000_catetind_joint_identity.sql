@@ -9,7 +9,7 @@
 -- `profiles` RLS-nya owner-only, jadi nama anggota lain TIDAK bisa dibaca lewat
 -- REST biasa. Satu-satunya jalan adalah RPC di bawah: ia memeriksa keanggotaan
 -- lebih dulu (lewat `catetind_is_joint_member`), baru mengembalikan nama. Yang
--- keluar hanya `user_id`, `nickname`, `role` untuk anggota kantong itu — bukan
+-- keluar hanya `user_id`, `nickname`, `role` untuk anggota kantong itu - bukan
 -- profil orang lain secara umum.
 --
 -- Idempotent: aman dijalankan berkali-kali.

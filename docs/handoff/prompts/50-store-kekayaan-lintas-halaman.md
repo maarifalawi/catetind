@@ -1,4 +1,4 @@
-# 50 — Satu Store untuk Kekayaan (Hutang, Piutang, Investasi, Aset)
+# 50 - Satu Store untuk Kekayaan (Hutang, Piutang, Investasi, Aset)
 
 **Paket:** temuan D dari laporan 46 · **Fase 13** · **Depends on:** 47 (untuk `scope` di model)
 
@@ -16,7 +16,7 @@
 | `wealth-screen.tsx:269,348` | `handlePayDebt`, `handleSaveDebt` → `setDebts(...)`/`setPayments(...)` |
 | `lib/money/export.ts:215-218` | file ekspor membaca **konstanta** `INITIAL_DEBTS`, `INITIAL_DEBT_PAYMENTS`, `INITIAL_INVESTMENTS` |
 | `lib/data/help.ts:750-752` | ekspor dari Pusat Bantuan juga konstanta |
-| `components/catetind/wealth-net-worth-bar.tsx:56` | `netWorthParts({ cash, investments, receivables, debts })` — benar, tapi masukannya dari state halaman |
+| `components/catetind/wealth-net-worth-bar.tsx:56` | `netWorthParts({ cash, investments, receivables, debts })` - benar, tapi masukannya dari state halaman |
 
 Akibat yang bisa dibuktikan: tambah hutang / "Catat Bayar" / update harga di `/wealth` **tidak
 muncul** di file ekspor (`/settings/data`, `/help`) dan hilang total setelah refresh; user mengira
@@ -25,7 +25,7 @@ akar B–F).
 
 ## Peta baca
 
-- **Resep wajib (tiru apa adanya):** `lib/money/funds-store.ts` + `lib/money/funds-store.test.ts` —
+- **Resep wajib (tiru apa adanya):** `lib/money/funds-store.ts` + `lib/money/funds-store.test.ts` -
   store modul + `useSyncExternalStore` + `hydrated` + persist IndexedDB per bagian +
   `purgeXStore()` + selector. Paket 46 sudah membuktikan pola ini jalan di repo ini.
 - `lib/money/idb.ts` → `loadDeviceState`/`saveDeviceState` + `DEVICE KEYS` (key `wealth`, database
@@ -35,17 +35,17 @@ akar B–F).
 - `lib/data/wealth.ts` → `Investment`, `Debt`, `DebtPayment`, `netWorthParts()`,
   `activeDebtRemaining()`, `totalPortfolioValue()`, `activeReceivableTotal()`.
 - `lib/data/wealth-cash.ts` → `planDebtSettlement()`, `applySettlement()`, `cashDirectionOf()`.
-- `docs/handoff/prompts/41-stage4b-utang-piutang-net-worth.md` — kontrak rumus Net Worth yang sudah
+- `docs/handoff/prompts/41-stage4b-utang-piutang-net-worth.md` - kontrak rumus Net Worth yang sudah
   disepakati (jangan diubah).
 
 ## Yang dikerjakan (urutan)
 
-1. **Store baru `lib/money/wealth-store.ts`** — bentuk state `{ investments, debts, payments, hydrated }`,
+1. **Store baru `lib/money/wealth-store.ts`** - bentuk state `{ investments, debts, payments, hydrated }`,
    API tulis (semua memakai satu `commit` + `persist`, id dari `nextId()` pola funds-store):
    - `addInvestment(input)`, `updateInvestmentPrice(id, price)`, `editInvestment(id, patch)`,
      `deleteInvestment(id)`;
    - `addDebt(input)`, `deleteDebt(id)`, `editDebt(id, patch)`;
-   - `settleDebt(input)` — **membungkus** `postDebtSettlement()` (kas) + `applySettlement()` (sisa
+   - `settleDebt(input)` - **membungkus** `postDebtSettlement()` (kas) + `applySettlement()` (sisa
      hutang/piutang) + menyimpan `DebtPayment`, dan mengembalikan hasilnya supaya toast/celebrasi
      memakai fakta yang benar-benar terjadi. `null` = ditolak (saldo kurang/dompet asing) → **tidak
      ada yang ditulis**;
@@ -53,15 +53,15 @@ akar B–F).
      `paymentsOf(debtId)`.
    - **Ruang id sebelum hidrasi** (≥ 1.000.000) seperti funds-store, supaya penulisan sebelum
      IndexedDB terbaca tidak menabrakan id dengan data tersimpan.
-2. **`/wealth` berhenti memegang salinan** — hapus tiga `useState(INITIAL_*)`; semua handler di
+2. **`/wealth` berhenti memegang salinan** - hapus tiga `useState(INITIAL_*)`; semua handler di
    `wealth-screen.tsx` memanggil store. `totalInvestments`/`totalDebt`/`cash` dihitung dari
    snapshot store + `useMoneyStore()` seperti sekarang (rumus tidak berubah).
-3. **Ekspor & Pusat Bantuan ikut store** — `lib/money/export.ts` (`collectExportSources`) dan
+3. **Ekspor & Pusat Bantuan ikut store** - `lib/money/export.ts` (`collectExportSources`) dan
    `lib/data/help.ts` (`buildHelpExportPayload`) membaca snapshot store (pola paket 46 untuk
    celengan), sehingga file ekspor memuat hutang/piutang/investasi yang BENAR-BENAR dimiliki user.
-4. **Hapus Akun** — `lib/account.ts` memanggil `purgeWealthStore()` + laporkan jumlahnya di
+4. **Hapus Akun** - `lib/account.ts` memanggil `purgeWealthStore()` + laporkan jumlahnya di
    `PurgeReport` (pola `fundsCleared`).
-5. **Sinkron ke arah sebaliknya** — setelah `settleDebt()`, `/wealth`, kartu kas, `/wallet`,
+5. **Sinkron ke arah sebaliknya** - setelah `settleDebt()`, `/wealth`, kartu kas, `/wallet`,
    Riwayat, dan ekspor membaca keadaan yang sama (testnya di poin 6). Jangan menambah tulisan
    langsung ke `snapshot.wallets`/`rows`.
 6. **Test murni** `lib/money/wealth-store.test.ts` + tambahan di `lib/money/store.test.ts`:

@@ -6,29 +6,29 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-/* ── PickerSheet — cangkang bersama pemilih (kategori & dompet), paket 69 ─────
+/* ── PickerSheet - cangkang bersama pemilih (kategori & dompet), paket 69 ─────
    Satu wujud, dua rasa: bottom sheet di layar kecil, panel ngambang di layar
-   besar — sama seperti shell modal CatetInd yang sudah ada (top-up-modal).
+   besar - sama seperti shell modal CatetInd yang sudah ada (top-up-modal).
 
-   PAKET 70 — KENAPA HOST-NYA DICARI DARI TOMBOL PEMICU (`closest`), BUKAN
+   PAKET 70 - KENAPA HOST-NYA DICARI DARI TOMBOL PEMICU (`closest`), BUKAN
    `document.querySelector`. Perilaku lama mencari elemen PERTAMA yang cocok di
    seluruh dokumen (`[data-catetind-sheet]` / `[role=dialog][aria-modal]`).
    Masalahnya: app ini punya BANYAK dialog yang sudah ter-mount walau tertutup
    (modal web transaksi di sidebar, panel Overview, modal rekap, dst). Yang
-   ditemukan hampir pasti dialog TERTUTUP yang tidak terlihat — jadi pemilihnya
+   ditemukan hampir pasti dialog TERTUTUP yang tidak terlihat - jadi pemilihnya
    benar-benar dirender, tapi di dalam panel transparan yang berada di luar
    layar. Dari sisi user: "kategori & dompet nggak bisa dipencet, nggak muncul
    apa-apa".
 
    Obatnya deterministik: tiap pemilih menerima `anchor` = tombol pemicunya
-   sendiri, lalu host dicari dengan `anchor.closest(...)` — ancestor TERDEKAT dari
+   sendiri, lalu host dicari dengan `anchor.closest(...)` - ancestor TERDEKAT dari
    tombol itu, yang PASTI sheet/modal yang sedang membungkusnya (Vaul Drawer,
    BudgetSheet, atau panel modal web). Tidak ada lagi tebakan urutan DOM.
 
    KENAPA DI-PORTAL KE DALAM SHEET TRANSAKSI, BUKAN KE `document.body`:
    pemilih ini dibuka DARI DALAM bottom sheet transaksi (Vaul). Vaul memakai
    Radix DismissableLayer, yang menutup panel begitu pointer-down terjadi "di
-   luar" isi panel. Elemen yang di-portal ke `body` DIANGGAP di luar — jadi
+   luar" isi panel. Elemen yang di-portal ke `body` DIANGGAP di luar - jadi
    mengetuk kategori akan ikut menutup form transaksi yang sedang diisi. Karena
    itu overlay-nya disuntikkan ke elemen sheet/modal yang membungkus tombolnya;
    kalau pemilih dipakai mandiri (tanpa anchor/sheet), ia jatuh ke
@@ -36,30 +36,30 @@ import { cn } from '@/lib/utils'
 
    `fixed inset-0` + `z-[90]`: kalau host-nya punya transform (Vaul menyisipkan
    transform saat animasi), overlay terkurung rapi di dalam sheet; kalau tidak,
-   ia menutup viewport. Dua-duanya benar — dan yang penting, elemen ini tetap
+   ia menutup viewport. Dua-duanya benar - dan yang penting, elemen ini tetap
    keturunan DOM sheet, jadi Vaul tidak pernah menganggapnya "luar". */
 
 /** selector pemilik pemilih: shell sheet CatetInd atau dialog modal ngambang */
 const PICKER_HOST_SELECTOR =
   '[data-catetind-sheet="true"], [role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]'
 
-/* ── PAKET 78 — BAHASA "TERPILIH" YANG LEMBUT + GUTTER DAFTAR ────────────────
+/* ── PAKET 78 - BAHASA "TERPILIH" YANG LEMBUT + GUTTER DAFTAR ────────────────
    Dua hal yang lahir dari keluhan pemilik produk atas pemilih "Pilih Dompet":
 
    1. STROKE OPSI PERTAMA TERPOTONG. Badan gulir pemilih
       (`overflow-y-auto px-4 …`) tidak punya jarak ATAS, sedangkan Tailwind
       menggambar `ring`/`ring-2` di LUAR kotak elemen (box-shadow). Akibatnya
-      stroke opsi paling atas — dan opsi terpilih kalau ia yang pertama — terpotong
+      stroke opsi paling atas - dan opsi terpilih kalau ia yang pertama - terpotong
       tepi atas area gulir. Karena `overflow-y: auto` membuat `overflow-x` juga
       `auto`, seluruh isi diklip di tepi padding box. Obatnya bukan menghapus
       ring-nya (itu justru satu-satunya penanda "terpilih"), tapi memberi GUTTER
       di dalam area gulir: `pt-1` pada badan gulir di bawah + `-mx-1 px-1` pada
       daftarnya, sehingga stroke punya ruang 4px dan tidak ada satu piksel pun
-      yang terpotong — tanpa menggeser satu pun elemen (gutter horizontal
+      yang terpotong - tanpa menggeser satu pun elemen (gutter horizontal
       dikompensasi margin negatif). Ini berlaku untuk SEMUA pemilih yang memakai
       cangkang ini (dompet & kategori), bukan cuma dompet.
 
-   2. STATUS TERPILIH TERLALU KERAS. Opsi aktif dulu `ring-2 ring-forest` —
+   2. STATUS TERPILIH TERLALU KERAS. Opsi aktif dulu `ring-2 ring-forest` -
       garis 2px hijau tua mengelilingi kotak. Sekarang satu bahasa terpilih yang
       lembut dan bisa dipakai pemilih mana pun: isian `bg-mint/30` + garis tipis
       `ring-leaf/45` + bayangan halus, dengan `text-forest` tetap dipertahankan
@@ -67,7 +67,7 @@ const PICKER_HOST_SELECTOR =
       pemilih berikutnya tidak menemukan bahasa "terpilih" versi keduanya.
 
    Catatan penting: `IDLE` & `ACTIVE` masing-masing sudah membawa `ring-1`-nya
-   sendiri. Jangan digabung dengan `cn(base, active && ACTIVE)` — kelas
+   sendiri. Jangan digabung dengan `cn(base, active && ACTIVE)` - kelas
    background/ring yang bertabrakan diselesaikan oleh URUTAN CSS Tailwind, bukan
    urutan di atribut `class`, jadi hasilnya bisa tak terduga. Pakai salah satu. */
 export const PICKER_OPTION_IDLE =
@@ -121,7 +121,7 @@ export function PickerSheet({
   closeLabel: string
   /**
    * tombol pemicu pemilih. Dipakai mencari sheet/modal PEMILIKNYA lewat
-   * `closest()` — lihat catatan "PAKET 70" di atas.
+   * `closest()` - lihat catatan "PAKET 70" di atas.
    */
   anchor?: RefObject<HTMLElement | null>
   children: ReactNode
@@ -154,7 +154,7 @@ export function PickerSheet({
           className="fixed inset-0 z-[90] flex items-end justify-center lg:items-center lg:p-6"
           data-lenis-prevent
         >
-          {/* backdrop — menutup pemilih saja; ketukan di sini TIDAK menutup form */}
+          {/* backdrop - menutup pemilih saja; ketukan di sini TIDAK menutup form */}
           <motion.button
             type="button"
             aria-label={closeLabel}
@@ -170,7 +170,7 @@ export function PickerSheet({
           <motion.div
             role="dialog"
             aria-modal="true"
-            /* penanda "ini pemilih, bukan pemilik" — supaya pencarian host
+            /* penanda "ini pemilih, bukan pemilik" - supaya pencarian host
                (`closest`) & alat bantu apa pun tidak pernah menjadikan pemilih
                sebagai host dirinya sendiri */
             data-catetind-picker="true"

@@ -7,7 +7,7 @@ import { REFERRAL_REWARD_TOKENS, getReferrerReward, referralRewardFor } from './
    untuk pembelian paket APA PUN, dan TIDAK untuk top-up token (top-up bukan
    pembelian paket). Angka tokennya tidak ditulis tangan di sini. */
 
-describe('reward referral — satu bentuk, token kanon', () => {
+describe('reward referral - satu bentuk, token kanon', () => {
   it('angka token = kuota dasar bulanan kanon (bukan angka tulis tangan)', () => {
     expect(REFERRAL_REWARD_TOKENS).toBe(AI_BASE_TOKENS_TOTAL)
   })

@@ -9,7 +9,7 @@ import {
   type PuzzleStage,
 } from '@/lib/data/puzzle'
 
-/* ── PAPAN PUZZLE KEUANGAN — SATU-SATUNYA ILUSTRASI PROGRES ──────────────────
+/* ── PAPAN PUZZLE KEUANGAN - SATU-SATUNYA ILUSTRASI PROGRES ──────────────────
    Metaforanya papan puzzle 4×3 = 12 kepingan: tiap kemajuan memasang satu
    keping, dan "puzzle lengkap" = target tercapai.
 
@@ -17,7 +17,7 @@ import {
      · Dulu komponen ini menggambar tanaman yang tumbuh (benih → berbunga),
        lalu diganti metafora puzzle.
      · Saat penggantian itu, seluruh SVG-nya dicabut ("sapu bersih SVG hiasan")
-       dan komponennya dikembalikan sebagai stub `return null` — padahal
+       dan komponennya dikembalikan sebagai stub `return null` - padahal
        geometri jigsaw-nya tetap tertinggal di file sebagai kode mati.
        Akibatnya SEMUA permukaan yang memakai komponen ini kosong: kartu
        "Puzzle kamu" di Dashboard, kartu celengan di /budget, detail celengan,
@@ -29,7 +29,7 @@ import {
    ATURAN YANG DIPEGANG:
      1. HIASAN, BUKAN ANGKA. Tidak ada teks/angka di dalam SVG; `aria-hidden`
         dan `role="presentation"`. Angka progres tetap dibaca dari teks di
-        sekitarnya (badge kepingan, bar tahap) — bukan ditebak dari gambar.
+        sekitarnya (badge kepingan, bar tahap) - bukan ditebak dari gambar.
      2. TANPA ASET & TANPA ACAK. Semua kepingan dari satu fungsi kurva jigsaw
         (deterministik) → tidak ada request tambahan, tidak ada hydration
         mismatch.
@@ -39,7 +39,7 @@ import {
         `stage` hanya dipakai saat pemanggil tidak punya persen (rekap).
    ────────────────────────────────────────────────────────────────────────── */
 
-/** alias nama lama — pemanggil lama (`PlantStage`) tidak perlu diubah */
+/** alias nama lama - pemanggil lama (`PlantStage`) tidak perlu diubah */
 export type PlantStage = PuzzleStage
 
 export const STAGE_NAMES: Record<PlantStage, string> = {
@@ -54,11 +54,11 @@ export const STAGE_NAMES: Record<PlantStage, string> = {
 export { PUZZLE_TOTAL, piecesForProgress, piecesForStage }
 
 /**
- * Papan puzzle — dipakai di SEMUA tempat yang menampilkan progres berilustrasi.
+ * Papan puzzle - dipakai di SEMUA tempat yang menampilkan progres berilustrasi.
  *
  * `progress` OPSIONAL (0–100). Tanpa `progress`, jumlah kepingan mengikuti
  * `stage` (3/6/9/12). Dengan `progress`, kepingan bertambah tiap ~8%, jadi
- * celengan 20% dan 80% benar-benar terlihat berbeda — bukan empat wujud diskret.
+ * celengan 20% dan 80% benar-benar terlihat berbeda - bukan empat wujud diskret.
  *
  * `wilted`  = progres rendah → kepingan terpasang dipudarkan (tanpa nada
  *             menghukum, tidak ada teks negatif).
@@ -73,7 +73,7 @@ export function PlantIllustration({
   className,
 }: {
   stage: PlantStage
-  /** progres celengan 0–100 (opsional) — menentukan jumlah kepingan */
+  /** progres celengan 0–100 (opsional) - menentukan jumlah kepingan */
   progress?: number
   wilted?: boolean
   /** true = mode "menunggu paket aktif" (tanpa angka apa pun) */
@@ -115,7 +115,7 @@ export function PlantIllustration({
               'puzzle-piece-enter',
               attached && wilted && 'opacity-70',
             )}
-            /* kepingan "nempel" berurutan dari kiri-atas — gerakan yang sama
+            /* kepingan "nempel" berurutan dari kiri-atas - gerakan yang sama
                dengan `puzzle-snap` di app/globals.css */
             style={{ animationDelay: `${Math.min(piece.index, 11) * 35}ms` }}
           />

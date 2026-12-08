@@ -9,14 +9,14 @@ import { usePushNotifications } from '@/lib/use-push-notifications'
 import { ONBOARD_CARD } from './onboarding-ui'
 
 /**
- * Upacara Puzzle (section 4C) — tampilan setelah transaksi pertama tersimpan.
+ * Upacara Puzzle (section 4C) - tampilan setelah transaksi pertama tersimpan.
  *
- * Alasan ada: hadiah sensorik di akhir onboarding (Domain 3A/3B) — user baru
+ * Alasan ada: hadiah sensorik di akhir onboarding (Domain 3A/3B) - user baru
  * selesai 3 langkah dan langsung melihat papan puzzle pertamanya. Dari sini
  * juga minta izin push, karena momentumnya paling tepat (baru lihat hasil).
  *
  * Revisi metafora: dulu layar ini "menanam benih" (ilustrasi tanaman + tetesan
- * air). Sekarang "memasang kepingan pertama" — ilustrasinya papan puzzle dan
+ * air). Sekarang "memasang kepingan pertama" - ilustrasinya papan puzzle dan
  * hiasannya halo yang berdenyut lembut, bukan tetesan air.
  */
 export function OnboardingPlantCeremony({
@@ -31,7 +31,7 @@ export function OnboardingPlantCeremony({
 
   /** izin notifikasi: activate() = requestPermission + subscribe push server.
    *  Sejak hook-nya diperbaiki, hasilnya KODE ('ok' | 'denied' | 'no-worker' | …),
-   *  bukan boolean — jadi pengecekannya harus eksplisit `=== 'ok'`; string
+   *  bukan boolean - jadi pengecekannya harus eksplisit `=== 'ok'`; string
    *  apa pun selain itu truthy dan dulu akan salah dianggap berhasil. */
   async function handleActivate() {
     setBusy(true)
@@ -46,7 +46,7 @@ export function OnboardingPlantCeremony({
       }
     } catch {
       /* VAPID/browser yang tidak mendukung push jangan sampai bikin step
-         terakhir macet — cukup beri tahu dengan tenang */
+         terakhir macet - cukup beri tahu dengan tenang */
       toast('Belum bisa nyalain pengingat di perangkat ini')
     } finally {
       setBusy(false)
@@ -58,13 +58,13 @@ export function OnboardingPlantCeremony({
       {/* ── papan puzzle + halo lembut ───────────────────────────────── */}
       <div className="relative flex w-full justify-center pt-2">
         <div className="relative w-36">
-          {/* halo yang berdenyut pelan — pengganti tetesan air versi tanaman */}
+          {/* halo yang berdenyut pelan - pengganti tetesan air versi tanaman */}
           <span
             aria-hidden
             className="onboarding-puzzle-glow pointer-events-none absolute inset-x-0 top-1/4 mx-auto size-28 rounded-full bg-mint/30 blur-2xl"
           />
 
-          {/* Papan puzzle (tahap 1) — komponen yang SAMA dengan Home & Puzzle
+          {/* Papan puzzle (tahap 1) - komponen yang SAMA dengan Home & Puzzle
               Detail, jadi bahasa visualnya konsisten sejak upacara pertama. */}
           <PlantIllustration stage={1} className="relative z-10" />
         </div>
@@ -77,7 +77,7 @@ export function OnboardingPlantCeremony({
       {/* ── izin notifikasi ──────────────────────────────────────────────
           Cuma dirender kalau browser memang punya PushManager. Di iOS Safari
           yang belum di-install ke Home Screen, prompt-nya tidak ada gunanya
-          (push memang belum tersedia) — jadi lebih baik dilewati daripada
+          (push memang belum tersedia) - jadi lebih baik dilewati daripada
           menampilkan tombol yang pasti gagal. */}
       {support === 'supported' && (
         <section className={cn('mt-8 w-full p-4 text-left ring-1 ring-ink/[0.06]', ONBOARD_CARD)}>

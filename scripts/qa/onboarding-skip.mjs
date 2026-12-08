@@ -1,5 +1,5 @@
 /**
- * scripts/qa/onboarding-skip.mjs — BUKTI TIGA LAPIS untuk jalur "Lewati langkah 3".
+ * scripts/qa/onboarding-skip.mjs - BUKTI TIGA LAPIS untuk jalur "Lewati langkah 3".
  *
  * Bug yang ditutup: dompet langkah 2 (nama + saldo awal) dulu hanya ditulis ke
  * ledger di dalam langkah 3. User yang menekan "Lewati dulu, catat nanti" selesai
@@ -15,7 +15,7 @@
  *
  * Ditambah satu bukti Fase C (pemulihan lintas perangkat): akun kedua yang
  * payload onboarding-nya HANYA ada di server dibuka di konteks browser baru tanpa
- * cache lokal — dompet + saldo awalnya harus muncul lagi dan ikut tersinkron.
+ * cache lokal - dompet + saldo awalnya harus muncul lagi dan ikut tersinkron.
  *
  * Akun uji dihapus di akhir, lalu `sisa akun uji` diverifikasi 0.
  *
@@ -46,7 +46,7 @@ fs.mkdirSync(SHOTS, { recursive: true })
 
 const stamp = Date.now().toString(36)
 const USER = { email: `qa.onbskip.${stamp}@catetind.test`, password: `Qa!${stamp}Sk7`, name: 'Uji Lewati' }
-/** akun kedua: perangkat tanpa cache lokal (Fase C — pemulihan dari server) */
+/** akun kedua: perangkat tanpa cache lokal (Fase C - pemulihan dari server) */
 const USER_C = { email: `qa.onbrepair.${stamp}@catetind.test`, password: `Qa!${stamp}Rp4`, name: 'Uji Pulih' }
 const WALLET = 'BCA'
 const OPENING = 500_000

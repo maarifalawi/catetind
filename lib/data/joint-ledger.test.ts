@@ -196,7 +196,7 @@ describe('PRIVATE_EXPENSE_POLICY', () => {
     })
   })
 
-  it('excluded: baris privat keluar dari paid & owed — tidak ada utang maupun pengungkapan', () => {
+  it('excluded: baris privat keluar dari paid & owed - tidak ada utang maupun pengungkapan', () => {
     const txs = [privateTx(PARTNER)]
     const totals = ledgerTotals(txs, MEMBERS, { privatePolicy: 'excluded' })
 

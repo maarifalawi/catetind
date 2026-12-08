@@ -18,16 +18,16 @@ import {
    tersangkut di sini adalah drop-off termahal (niatnya sudah ada, cuma macet di
    langkah teknis).
 
-   Isinya sekarang aksi yang benar-benar jalan — tanpa dependency baru:
+   Isinya sekarang aksi yang benar-benar jalan - tanpa dependency baru:
    • `Bagikan link` → Web Share API kalau browser punya (langsung kirim ke
      WhatsApp/Telegram/AirDrop), kalau tidak ada jatuh ke clipboard.
    • `Salin link`   → clipboard, pintu darurat universal semua browser.
    • Status + toast berubah setelah aksi, karena user berhak tahu aksinya
-     berhasil — bukan menebak dari tombol yang diam.
+     berhasil - bukan menebak dari tombol yang diam.
 
    Nama file & komponen dipertahankan supaya kontrak import halaman tidak
    berubah; QR sungguhan butuh paket tambahan yang sengaja TIDAK dipakai
-   (lihat laporan task) — jadi tidak ada label kosong di sini.
+   (lihat laporan task) - jadi tidak ada label kosong di sini.
    ────────────────────────────────────────────────────────────────────────── */
 
 type HandoffStatus = 'idle' | 'copied' | 'shared' | 'failed'
@@ -35,7 +35,7 @@ type HandoffStatus = 'idle' | 'copied' | 'shared' | 'failed'
 export function InstallQrHandoff({ className }: { className?: string }) {
   const [status, setStatus] = useState<HandoffStatus>('idle')
 
-  /** micro-feedback 2,5 detik lalu balik netral — pola sama dengan tombol Copy di referral */
+  /** micro-feedback 2,5 detik lalu balik netral - pola sama dengan tombol Copy di referral */
   function flash(next: Exclude<HandoffStatus, 'idle'>) {
     setStatus(next)
     window.setTimeout(() => setStatus('idle'), 2500)
@@ -47,7 +47,7 @@ export function InstallQrHandoff({ className }: { className?: string }) {
       flash('copied')
       toast.success(INSTALL_HANDOFF.status.copied)
     } catch {
-      /* clipboard diblokir browser (mis. halaman bukan https) — link tetap terbaca di layar */
+      /* clipboard diblokir browser (mis. halaman bukan https) - link tetap terbaca di layar */
       flash('failed')
       toast.error(INSTALL_HANDOFF.status.failed)
     }
@@ -56,7 +56,7 @@ export function InstallQrHandoff({ className }: { className?: string }) {
   /**
    * Web Share API dulu; browser yang tidak punya (`typeof` check, bukan
    * `'share' in navigator`, supaya tipe navigator tidak menyempit jadi never)
-   * otomatis dialihkan ke salin link — user tetap cukup sekali tempel.
+   * otomatis dialihkan ke salin link - user tetap cukup sekali tempel.
    */
   async function shareLink() {
     const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
@@ -74,7 +74,7 @@ export function InstallQrHandoff({ className }: { className?: string }) {
       })
       flash('shared')
     } catch {
-      /* user menutup dialog share — bukan error, jangan bikin toast ganggu */
+      /* user menutup dialog share - bukan error, jangan bikin toast ganggu */
     }
   }
 
@@ -108,7 +108,7 @@ export function InstallQrHandoff({ className }: { className?: string }) {
         </p>
       </div>
 
-      {/* H1-2 (audit UI/UX) — "Bagikan link" & "Salin link" adalah aksi
+      {/* H1-2 (audit UI/UX) - "Bagikan link" & "Salin link" adalah aksi
           SEKUNDER: yang primer di halaman ini adalah tombol Install. Karena itu
           keduanya bergaya tenang (outline/sage), bukan filled forest. */}
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
@@ -134,7 +134,7 @@ export function InstallQrHandoff({ className }: { className?: string }) {
         </button>
       </div>
 
-      {/* status aksi — aria-live supaya screen reader ikut tahu, bukan cuma mata */}
+      {/* status aksi - aria-live supaya screen reader ikut tahu, bukan cuma mata */}
       <p
         aria-live="polite"
         className="mt-2 min-h-4 text-center text-xs font-medium text-forest"

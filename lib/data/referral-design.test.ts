@@ -29,7 +29,7 @@ import {
         berasal dari `GET /api/referral/me`), dan keadaan kosong ditampilkan
         sebagai kalimat pendek, BUKAN baris contoh.
 
-   Render memakai `react-dom/server` (environment node) — pola yang sama dengan
+   Render memakai `react-dom/server` (environment node) - pola yang sama dengan
    `lib/data/bills-design.test.ts`. */
 
 const render = (element: ReturnType<typeof createElement>) => renderToStaticMarkup(element)
@@ -42,7 +42,7 @@ const SOURCE = readFileSync(
 /** komentar boleh menyebut larangan desain; yang diperiksa adalah kodenya */
 const CODE = SOURCE.replace(/\/\*[\s\S]*?\*\//g, '')
 
-/** kode & nama contoh yang dulu tampil untuk SEMUA user — tidak boleh ada lagi */
+/** kode & nama contoh yang dulu tampil untuk SEMUA user - tidak boleh ada lagi */
 const LEAKED_CODE = 'RINA-X7K'
 const LEAKED_NAMES = ['Budi Santoso', 'Siska Ayu', 'Reza Pratama', 'Ahmad Fauzi', 'Lisa Permata']
 
@@ -64,7 +64,7 @@ function shareHtml(referralLink: string | null) {
   )
 }
 
-describe('Ajak Teman — data nyata, tanpa kode/nama contoh', () => {
+describe('Ajak Teman - data nyata, tanpa kode/nama contoh', () => {
   it('modul data tidak lagi mengekspor konstanta contoh', () => {
     const data = readFileSync(new URL('./referral.ts', import.meta.url), 'utf8')
     const dataCode = data.replace(/\/\*[\s\S]*?\*\//g, '')

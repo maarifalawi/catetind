@@ -10,15 +10,15 @@ import { readSupabaseSession, sessionCookieName } from './supabase/session-cooki
    Sekarang isinya sesi SUPABASE: cookie `sb-<ref>-auth-token` berisi sesi Auth
    yang ditandatangani server, plus `access_token` yang dipakai SETIAP query ke
    PostgREST. Yang dibaca di file ini cuma bentuk cookie-nya (tanpa verifikasi
-   tanda tangan — kunci rahasia project memang tidak boleh ada di klien);
+   tanda tangan - kunci rahasia project memang tidak boleh ada di klien);
    verifikasinya terjadi DI DATABASE, tempat `auth.uid()` ditentukan dari token
    yang sama. Jadi cookie palsu = token palsu = `401` dari PostgREST, dan
-   `user.id` di sini TIDAK PERNAH dipakai sebagai izin akses — ia identitas untuk
+   `user.id` di sini TIDAK PERNAH dipakai sebagai izin akses - ia identitas untuk
    label, analitik, dan pemilihan store demo (yang selalu punya fallback RLS).
 
    API-nya SENGAJA dipertahankan (`requireUser(req)` → `{ ok, user }`), karena
    seluruh route sudah memakainya sebagai baris pertama. Yang ditambahkan:
-   `token` — access token pemanggil, supaya route bisa memanggil PostgREST ATAS
+   `token` - access token pemanggil, supaya route bisa memanggil PostgREST ATAS
    NAMA user itu (lihat `lib/supabase/rest.ts`).
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -49,7 +49,7 @@ export type SessionGuard =
  *     const userId = auth.user.id     // ← identitas dari SESI, bukan body request
  *
  * `req` dipakai supaya cookie-nya dibaca dari permintaan yang sedang berjalan
- * (bukan dari state global) — dua request paralel tidak bisa saling menimpa sesi.
+ * (bukan dari state global) - dua request paralel tidak bisa saling menimpa sesi.
  */
 export function requireUser(req: NextRequest): SessionGuard {
   const session = readSupabaseSession(req.headers.get('cookie'))

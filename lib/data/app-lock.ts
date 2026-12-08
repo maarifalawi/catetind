@@ -1,6 +1,6 @@
-/* ── KUNCI APLIKASI (PIN) — data, copy, dan kebijakan murni (paket 39) ───────
+/* ── KUNCI APLIKASI (PIN) - data, copy, dan kebijakan murni (paket 39) ───────
    Sebelum paket ini, toggle "Kunci Aplikasi dengan PIN" hanya `useState` di
-   `settings-panel-privacy.tsx` sambil berbunyi "App minta PIN tiap dibuka" —
+   `settings-panel-privacy.tsx` sambil berbunyi "App minta PIN tiap dibuka" -
    tidak ada satu baris lain di repo yang membaca statusnya. Janji itu sekarang
    ditepati: layar kunci ada di root layout dan benar-benar menghalangi render
    halaman app.
@@ -12,13 +12,13 @@
    Batas yang harus jujur: PIN ini mengunci PERANGKAT, bukan akun. Ia tersimpan
    sebagai hash PBKDF2 di perangkat (bukan di server), jadi:
      • orang yang memegang perangkat + punya akses DevTools bisa menghapus
-       storagenya — APP LOCK bukan pengganti autentikasi server (`lib/session.ts`);
+       storagenya - APP LOCK bukan pengganti autentikasi server (`lib/session.ts`);
      • PIN 6 angka hanya punya 10⁶ kemungkinan, jadi brute-force OFFLINE tetap
        mungkin; PBKDF2 210.000 iterasi memperlambatnya, dan anti brute-force di
        UI menutup jalur online (5 salah → tunggu 5 menit).
    ────────────────────────────────────────────────────────────────────────── */
 
-/** panjang PIN — 6 angka, sama seperti yang tertulis di pengaturan */
+/** panjang PIN - 6 angka, sama seperti yang tertulis di pengaturan */
 export const PIN_LENGTH = 6
 
 /** percobaan salah sebelum dikunci sementara */
@@ -41,7 +41,7 @@ export interface PinAttemptState {
 
 export const EMPTY_ATTEMPT_STATE: PinAttemptState = { failures: 0, lockedUntil: null }
 
-/** hanya angka & panjangnya tepat — dipakai keypad maupun dialog pengaturan */
+/** hanya angka & panjangnya tepat - dipakai keypad maupun dialog pengaturan */
 export function isValidPin(pin: string): boolean {
   return new RegExp(`^\\d{${PIN_LENGTH}}$`).test(pin)
 }
@@ -60,7 +60,7 @@ export function lockoutRemainingMs(state: PinAttemptState, now = Date.now()): nu
  * Catat satu percobaan SALAH.
  *
  * Saat percobaan ke-`MAX_PIN_ATTEMPTS` habis, state masuk mode tunggu 5 menit dan
- * hitungan percobaan di-reset — supaya setelah masa tunggu selesai user kembali
+ * hitungan percobaan di-reset - supaya setelah masa tunggu selesai user kembali
  * punya 5 kesempatan (bukan terkunci selamanya karena satu salah ketik lagi).
  */
 export function registerFailedAttempt(state: PinAttemptState, now = Date.now()): PinAttemptState {
@@ -76,7 +76,7 @@ export function registerSuccess(): PinAttemptState {
   return { ...EMPTY_ATTEMPT_STATE }
 }
 
-/** `m:ss` — dipakai hitung mundur masa tunggu (tanpa `toFixed`/locale mesin) */
+/** `m:ss` - dipakai hitung mundur masa tunggu (tanpa `toFixed`/locale mesin) */
 export function formatLockoutCountdown(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000))
   const minutes = Math.floor(total / 60)
@@ -129,7 +129,7 @@ export const LOCK_SETTINGS_COPY = {
   toggleLabel: 'Kunci Aplikasi dengan PIN',
   toggleHelper: (length: number) =>
     `Minta PIN ${length} angka setiap kali app dibuka atau ditinggal sebentar.`,
-  /** baris biometrik — hanya muncul kalau perangkat punya platform authenticator */
+  /** baris biometrik - hanya muncul kalau perangkat punya platform authenticator */
   biometricLabel: 'Buka dengan Sidik Jari / Face ID',
   biometricHelper: 'Setelah PIN dibuat, sensor perangkat bisa jadi jalan cepat membuka kunci.',
   biometricNeedsPin:

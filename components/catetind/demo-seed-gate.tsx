@@ -12,13 +12,13 @@ import { seedDemoDataOnce } from '@/lib/money/demo-bootstrap'
 
 /* ── GERBANG SEED DEMO (paket 65 · Tugas A) ──────────────────────────────────
    DIJALANKAN dari root layout. Hanya menulis data contoh lewat store
-   ketika `NEXT_PUBLIC_DEMO=1` — di produksi (tanpa env) ia no-op, jadi akun
+   ketika `NEXT_PUBLIC_DEMO=1` - di produksi (tanpa env) ia no-op, jadi akun
    nyata benar-benar mulai dari nol. Tidak merender apa pun.
 
    PAKET 100 menambahkan dua pagar:
      · `DEMO_MODE` sendiri sudah mati di `NODE_ENV=production` (lib/demo.ts);
      · seed TIDAK dijalankan kalau ada sesi Supabase. Dulu persona demo ditulis
-       lewat `addWalletAccount()` yang langsung mengirim baris ke server — jadi
+       lewat `addWalletAccount()` yang langsung mengirim baris ke server - jadi
        siapa pun yang login di build demo bisa mendapat dompet & transaksi contoh
        sebagai data akunnya. Sekarang demo hanya untuk perangkat tanpa sesi.
 
@@ -30,7 +30,7 @@ import { seedDemoDataOnce } from '@/lib/money/demo-bootstrap'
        perangkat yang benar-benar bersih.
 
    Ditaruh setelah hidrasi React (useEffect) supaya HTML server tetap = render
-   pertama client (keduanya kosong) — tidak ada hydration mismatch.
+   pertama client (keduanya kosong) - tidak ada hydration mismatch.
 
    HANYA DI HALAMAN APP (bukan route publik), karena demo punya "fresh start"
    yang bisa membuang state perangkat lama (`clearMoneyState()` + kunci `catet*`).
@@ -62,7 +62,7 @@ export function DemoSeedGate() {
       }
 
       /* Perangkat yang pernah dipakai akun nyata: snapshot-nya adalah data akun
-         itu. Menyemai persona demo di atasnya = mencampur dua cerita — kecuali
+         itu. Menyemai persona demo di atasnya = mencampur dua cerita - kecuali
          reviewer MENYALAKAN `NEXT_PUBLIC_DEMO_ALLOW_SESSION=1` (jalur dev yang
          didokumentasikan di `lib/demo.ts`, default mati). */
       const persisted = await loadMoneyState<PersistedMoney>()

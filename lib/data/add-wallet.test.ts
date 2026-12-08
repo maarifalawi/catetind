@@ -8,7 +8,7 @@ import { createWalletAccount, walletBrandByName, WALLET_KIND_OPTIONS } from '../
 
      1. copy mode TAMBAH tetap sama kata per kata (permintaan produk: alur tambah
         tidak boleh ikut berubah saat mode ubah ditambahkan);
-     2. copy mode UBAH punya kalimatnya sendiri — termasuk alasan saldo tidak
+     2. copy mode UBAH punya kalimatnya sendiri - termasuk alasan saldo tidak
         diubah di sana;
      3. fungsi titik berangkat kartu (`createWalletAccount`) tetap menghasilkan
         kartu yang sah untuk pratinjau di kedua mode. */
@@ -36,7 +36,7 @@ describe('copy sheet dompet', () => {
   it('tidak ada em-dash di copy yang baru (aturan nada app)', () => {
     for (const value of Object.values(EDIT_WALLET_SHEET_COPY)) {
       const text = typeof value === 'string' ? value : ''
-      expect(text).not.toContain('—')
+      expect(text).not.toContain('\u2014')
     }
   })
 })
@@ -47,7 +47,7 @@ describe('pratinjau kartu di kedua mode', () => {
     expect(card.name).toBe('BCA Harian')
     expect(card.type).toBe('Bank')
     expect(card.balance).toBe(250_000)
-    /* resep palet: muka, halo, dan motif — bukan warna pilihan user */
+    /* resep palet: muka, halo, dan motif - bukan warna pilihan user */
     expect(card.face.length).toBeGreaterThan(0)
     expect(card.color.length).toBeGreaterThan(0)
     expect(card.art.length).toBeGreaterThan(0)
@@ -55,7 +55,7 @@ describe('pratinjau kartu di kedua mode', () => {
 
   it('mode UBAH: kartu dompet yang sudah ada dipakai apa adanya (warna tidak berubah)', () => {
     const existing = createWalletAccount({ name: 'GoPay', type: 'E-Wallet', balance: 85_000 }, 3)
-    /* sheet mempratinjau `{ ...wallet, name }` — jadi warna/motif harus identik */
+    /* sheet mempratinjau `{ ...wallet, name }` - jadi warna/motif harus identik */
     const preview = { ...existing, name: 'GoPay Harian' }
     expect(preview.face).toBe(existing.face)
     expect(preview.art).toBe(existing.art)

@@ -85,7 +85,7 @@ import { moneyExportJson } from './export'
      BCA Rp 1.450.000 + GoPay Rp 350.000 + Tunai Rp 50.000 = Rp 1.850.000
 
    Angka itulah yang sekarang dibaca Home, `/wallet`, `/wallet/[id]`, Kekayaan,
-   dan `app/api/wallets` — bukan lagi Rp 4.309.573 milik daftar dompet kedua yang
+   dan `app/api/wallets` - bukan lagi Rp 4.309.573 milik daftar dompet kedua yang
    dulu membuat Net Worth satu user berbeda Rp 2.459.573. */
 
 const CANON_CASH = 1_850_000
@@ -93,7 +93,7 @@ const CANON_CASH = 1_850_000
 /**
  * Σ saldo seluruh konteks uang (`pribadi + keluarga + bersama`).
  *
- * Ini BUKAN implementasi kedua dari Total Saldo — ia justru bentuk invariant
+ * Ini BUKAN implementasi kedua dari Total Saldo - ia justru bentuk invariant
  * paket 44: jumlah ketiga konteks HARUS sama dengan `cashTotal()` yang dipakai
  * Home, `/wallet`, dan Kekayaan. Kalau suatu hari dua angka itu berbeda, satu
  * konteks pasti "menelan" dompet yang tidak boleh dilupakan.
@@ -107,7 +107,7 @@ function totalAcrossContexts(snapshot: MoneySnapshot): number {
 
 beforeEach(() => {
   resetMoneyStore()
-  /* status koneksi netral di setiap kasus — test offline menyalakannya sendiri
+  /* status koneksi netral di setiap kasus - test offline menyalakannya sendiri
      lewat `setOnlineOverride(false)` (paket 42) */
   setOnlineOverride(null)
 })
@@ -117,7 +117,7 @@ beforeEach(() => {
  *
  * `addWalletAccount()` sekarang menolak nama kembar, tetapi hydrate/server tetap
  * menerima dompet kembar lama. Helper ini membentuk snapshot sintetis dengan
- * dompet seperti itu — jalur baca (`walletSelectOptionsFor`,
+ * dompet seperti itu - jalur baca (`walletSelectOptionsFor`,
  * `captureWalletChoice`, `walletTransactionsOf`) menerima snapshot sebagai
  * parameter, jadi tidak perlu menulis ke store hidup.
  */
@@ -264,7 +264,7 @@ describe('pindah dana & koreksi saldo', () => {
       amount: 250_000,
     })
 
-    /* membatalkannya dari halaman dompet tujuan menunjuk baris yang SAMA —
+    /* membatalkannya dari halaman dompet tujuan menunjuk baris yang SAMA -
        kedua saldo tetap kembali seperti sebelum pindah */
     expect(cancelTransferRow(into!.id)).not.toBeNull()
     const after = getMoneySnapshot()
@@ -291,7 +291,7 @@ describe('pagar pindah dana di jalur catatan umum (paket 55)', () => {
     expect(cashTotal(getMoneySnapshot())).toBe(CANON_CASH)
   })
 
-  it('setoran celengan (`saving`) tetap boleh — satu sisi itu memang aturannya', () => {
+  it('setoran celengan (`saving`) tetap boleh - satu sisi itu memang aturannya', () => {
     const row = postTransaction({
       name: 'Setor Dana Darurat',
       amount: 100_000,
@@ -310,7 +310,7 @@ describe('pagar pindah dana di jalur catatan umum (paket 55)', () => {
   })
 })
 
-describe('koreksi saldo (Smart Sync) — satu baris, nama yang sama dengan janji modal', () => {
+describe('koreksi saldo (Smart Sync) - satu baris, nama yang sama dengan janji modal', () => {
   it('koreksi saldo menulis satu baris balance_adjustment bernama sama seperti janji modal', () => {
     const row = postBalanceAdjustment({ walletId: 'bca', newBalance: 1_400_000 })
 
@@ -365,7 +365,7 @@ describe('membatalkan pindah dana yang salah (paket 55)', () => {
 
     expect(cancellation).not.toBeNull()
     const afterCancel = getMoneySnapshot()
-    /* kedua saldo kembali seperti SEBELUM transfer — bukan cuma satu sisi */
+    /* kedua saldo kembali seperti SEBELUM transfer - bukan cuma satu sisi */
     expect(walletBalance(afterCancel, 'bca')).toBe(1_450_000)
     expect(walletBalance(afterCancel, 'gopay')).toBe(350_000)
     expect(cashTotal(afterCancel)).toBe(CANON_CASH)
@@ -416,7 +416,7 @@ describe('membatalkan pindah dana yang salah (paket 55)', () => {
 
     const restored = getMoneySnapshot()
     /* saldonya kembali ke keadaan SETELAH transfer (bukan cuma catatannya yang
-       kembali) — kanon “hapus baris ≠ uang kembali” membuat Undo harus menulis
+       kembali) - kanon “hapus baris ≠ uang kembali” membuat Undo harus menulis
        pasangan koreksi baru, bukan mencabut tombstone */
     expect(walletBalance(restored, 'bca')).toBe(1_200_000)
     expect(walletBalance(restored, 'gopay')).toBe(600_000)
@@ -479,7 +479,7 @@ describe('hapus bertahan (tombstone lintas halaman)', () => {
 
     /* "pindah halaman lalu kembali": semua halaman membaca snapshot yang sama,
        jadi barisnya mustahil lahir lagi (dulu tiap halaman punya `removedIds`
-       sendiri — temuan audit #7). */
+       sendiri - temuan audit #7). */
     expect(recordedTransactions(getMoneySnapshot())).toHaveLength(0)
     /* yang dihapus barisnya, bukan uangnya: saldonya tetap seperti setelah dicatat */
     expect(walletBalance(getMoneySnapshot(), 'bca')).toBe(1_430_000)
@@ -498,7 +498,7 @@ describe('hapus bertahan (tombstone lintas halaman)', () => {
   it('satu baris sesi dikenali sama dari Home (`session-9001`) maupun Riwayat (`9001`)', () => {
     const row = postExpense({ walletId: 'bca', amount: 15_000, note: 'Kopi ketiga' }) as MoneyRow
     /* Home memakai id ringkasannya (`session-9001`), Riwayat & halaman dompet
-       memakai `HistoryTransaction.id` (angka) — keduanya harus menunjuk baris
+       memakai `HistoryTransaction.id` (angka) - keduanya harus menunjuk baris
        yang sama, kalau tidak hapus di Home tidak terlihat di Riwayat. */
     expect(row.id).toBe(`session-${row.seq}`)
 
@@ -568,7 +568,7 @@ describe('jalur tulis dari panel input & AI capture', () => {
   it('dompet default ikut konteks uang yang aktif', () => {
     expect(defaultWalletNameFor('pribadi')).toBe('BCA')
     expect(defaultWalletNameFor('keluarga')).toBe('Tunai')
-    /* PAKET 59 · 59.4 — `''`, BUKAN 'Tunai'. Sebelumnya konteks `bersama` yang
+    /* PAKET 59 · 59.4 - `''`, BUKAN 'Tunai'. Sebelumnya konteks `bersama` yang
        belum punya dompet kanon jatuh ke 'Tunai' (dompet konteks KELUARGA), jadi
        catatan yang dibuat sambil switcher di posisi "Bersama" memotong saldo
        Tunai tanpa user sadari (temuan audit #1). Konteks tanpa dompet sekarang
@@ -621,7 +621,7 @@ describe('satu angka di empat titik', () => {
 describe('Total Saldo per konteks uang (paket 44)', () => {
   /* Temuan uji pemakaian: Home menjumlahkan dompet yang TERSARING konteks
      (Rp 1.800.000 di konteks "pribadi") sementara `/wallet` & Kekayaan
-     menjumlahkan semuanya (Rp 1.850.000) — dua "Total Saldo" untuk satu user.
+     menjumlahkan semuanya (Rp 1.850.000) - dua "Total Saldo" untuk satu user.
      Aturan paket ini: Total Saldo = SELURUH dompet, dan saldo konteks tampil
      sebagai baris terpisah (`cashTotalByContext`). */
 
@@ -648,7 +648,7 @@ describe('Total Saldo per konteks uang (paket 44)', () => {
   it('konteks menyaring DAFTAR, bukan total: `cashTotal` sama untuk konteks apa pun', () => {
     const snapshot = getMoneySnapshot()
 
-    /* daftarnya memang beda panjang — inilah yang membuat baris keterangan
+    /* daftarnya memang beda panjang - inilah yang membuat baris keterangan
        "Dompet Pribadi: Rp X" di Home perlu ada */
     expect(homeWallets(snapshot, 'pribadi').map((wallet) => wallet.id)).toEqual(['bca', 'gopay'])
     expect(homeWallets(snapshot, 'all')).toHaveLength(3)
@@ -805,7 +805,7 @@ describe('bayar hutang = debit dompet', () => {
     expect(after.netWorth).toBe(before.netWorth)
   })
 
-  it('menolak pembayaran yang melebihi saldo dompet — tanpa menulis apa pun', () => {
+  it('menolak pembayaran yang melebihi saldo dompet - tanpa menulis apa pun', () => {
     const rows = getMoneySnapshot().rows.length
     const rejected = postDebtSettlement({
       debtId: '1',
@@ -990,7 +990,7 @@ describe('jenis baris baru di daftar transaksi', () => {
    Dua temuan audit Stage 5 yang dikunci di sini:
      1. `handleSubmit` dulu tidak punya kunci apa pun, jadi double-tap / Enter
         lalu tap menghasilkan DUA catatan identik (dan saldo bergerak dua kali);
-     2. tidak ada satu pun jejak "catatan lahir offline" — app tidak bisa jujur
+     2. tidak ada satu pun jejak "catatan lahir offline" - app tidak bisa jujur
         berkata berapa catatan yang belum diproses.
 
    Angka patokan yang dipakai sama dengan test lain di file ini: kas kanon
@@ -1013,7 +1013,7 @@ describe('idempotensi aksi tulis (paket 42)', () => {
     expect(getMoneySnapshot().rows).toHaveLength(1)
     /* yang dikembalikan adalah baris PERTAMA (semantik idempotency key) */
     expect(second?.id).toBe(first?.id)
-    /* dan saldonya hanya bergerak sekali — inti temuan audit #1 */
+    /* dan saldonya hanya bergerak sekali - inti temuan audit #1 */
     expect(walletBalance(getMoneySnapshot(), 'bca')).toBe(1_450_000 - 25_000)
     expect(cashTotal(getMoneySnapshot())).toBe(CANON_CASH - 25_000)
   })
@@ -1070,14 +1070,14 @@ describe('antrean offline (paket 42)', () => {
     /* catatannya TETAP ada (tersimpan lokal) & saldonya tetap benar ... */
     expect(recordedTransactions(getMoneySnapshot())).toHaveLength(2)
     expect(walletBalance(getMoneySnapshot(), 'bca')).toBe(1_450_000 - 36_000)
-    /* ... tapi ditandai belum diproses — inilah angka yang dibaca banner */
+    /* ... tapi ditandai belum diproses - inilah angka yang dibaca banner */
     expect(pendingSyncCount()).toBe(2)
     expect(pendingSyncRows().map((row) => row.clientTxId)).toEqual(['offline-2', 'offline-1'])
 
     setOnlineOverride(true)
     /* paket 45: `flushPendingSync()` mengembalikan Promise karena ia benar-benar
        mengirim ke server (di test env tanpa Supabase, jalur "tersimpan di
-       perangkat" yang dipakai — perilaku paket 42 dipertahankan apa adanya) */
+       perangkat" yang dipakai - perilaku paket 42 dipertahankan apa adanya) */
     expect(await flushPendingSync()).toBe(2)
     expect(pendingSyncCount()).toBe(0)
     /* memproses ulang tidak menggandakan catatan */
@@ -1090,7 +1090,7 @@ describe('antrean offline (paket 42)', () => {
     expect(pendingSyncCount()).toBe(0)
   })
 
-  it('antrean bertahan saat state dibaca ulang (refresh) — belum tersinkron tetap menunggu', () => {
+  it('antrean bertahan saat state dibaca ulang (refresh) - belum tersinkron tetap menunggu', () => {
     setOnlineOverride(false)
     postTransaction({ ...draft, clientTxId: 'offline-refresh' })
 
@@ -1127,14 +1127,14 @@ describe('antrean offline (paket 42)', () => {
 /* ── Test EDIT LINTAS HALAMAN (paket 48 · temuan B laporan 46) ───────────────
    Yang dibuktikan di sini bukan "formnya tersimpan", tapi janji yang lebih
    mahal: SATU tindakan edit terlihat SAMA di semua tempat yang menampilkan
-   baris itu — Riwayat, Home ("Transaksi Terakhir" + strip "Bulan ini"), grafik
-   "Arus Uang", dan `/wallet/[id]` — dan tetap begitu setelah refresh.
+   baris itu - Riwayat, Home ("Transaksi Terakhir" + strip "Bulan ini"), grafik
+   "Arus Uang", dan `/wallet/[id]` - dan tetap begitu setelah refresh.
 
    Caranya: halaman-halaman itu membaca store yang sama (`recordedTransactions`
    untuk baris store, `applyRowOverride` untuk baris mock), jadi yang diuji di
-   sini adalah fungsi yang benar-benar mereka panggil — bukan salinan rumus. */
+   sini adalah fungsi yang benar-benar mereka panggil - bukan salinan rumus. */
 
-/** jumlah efek seluruh baris ledger — sisi kiri invariant "Σ baris = Σ saldo − Σ opening" */
+/** jumlah efek seluruh baris ledger - sisi kiri invariant "Σ baris = Σ saldo − Σ opening" */
 function rowsTotal(rows: readonly MoneyRow[]): number {
   return rows.reduce((sum, row) => sum + netEffect(row), 0)
 }
@@ -1156,7 +1156,7 @@ describe('edit catatan = satu pintu tulis lintas halaman (paket 48)', () => {
 
     /* 2) pindah dompet BCA → GoPay: uangnya IKUT pindah, total kas tidak berubah.
        Riwayat memanggil baris ini dengan id angkanya (`seq`), Home dengan
-       `session-<seq>` — keduanya harus menunjuk baris yang sama. */
+       `session-<seq>` - keduanya harus menunjuk baris yang sama. */
     expect(editRow(row.seq, { wallet: 'GoPay' })).not.toBeNull()
     const snapshot = getMoneySnapshot()
     expect(walletBalance(snapshot, 'bca')).toBe(1_450_000)
@@ -1195,10 +1195,10 @@ describe('edit catatan = satu pintu tulis lintas halaman (paket 48)', () => {
     /* tidak ada baris ledger baru & tidak ada rupiah yang bergerak */
     expect(snapshot.rows).toHaveLength(0)
     expect(cashTotal(snapshot)).toBe(CANON_CASH)
-    /* konstanta demo TIDAK disunting — yang berubah cuma pajangannya.
+    /* konstanta demo TIDAK disunting - yang berubah cuma pajangannya.
        Nominal barisnya sendiri 7.500.000 sejak paket 57: dulu 8.500.000,
        disatukan ke kanon demo `MONTHLY_INCOME` supaya tidak ada dua angka gaji
-       (temuan AKAR C audit 2026-09) — lihat `HOME_MONEY_GROUPS`. */
+       (temuan AKAR C audit 2026-09) - lihat `HOME_MONEY_GROUPS`. */
     expect(HISTORY_TRANSACTIONS[1]?.amount).toBe(32_000)
     expect(homeRow.amount).toBe(7_500_000)
     /* yang dibaca Riwayat / Home / grafik arus uang: override yang sama */
@@ -1208,7 +1208,7 @@ describe('edit catatan = satu pintu tulis lintas halaman (paket 48)', () => {
 
   it('edit bertahan setelah refresh (mergeMoneySnapshot) untuk baris store & baris mock', () => {
     const row = postExpense({ walletId: 'bca', amount: 50_000, note: 'Kopi' }) as MoneyRow
-    /* Home memakai `session-<seq>`, Riwayat memakai angka — dua bentuk, satu baris */
+    /* Home memakai `session-<seq>`, Riwayat memakai angka - dua bentuk, satu baris */
     editRow(`session-${row.seq}`, { amount: 18_000, wallet: 'Tunai' })
     editRow(row.seq, { name: 'Kopi susu' })
     editRow(2, { amount: 45_000 })
@@ -1343,7 +1343,7 @@ describe('edit catatan = satu pintu tulis lintas halaman (paket 48)', () => {
     const row = postExpense({ walletId: 'bca', amount: 25_000, note: 'Kopi' }) as MoneyRow
 
     /* user memilih OVO di sheet padahal OVO belum jadi dompet: baris keluar dari
-       BCA dan TIDAK menambah dompet mana pun — persis perilaku `postTransaction`
+       BCA dan TIDAK menambah dompet mana pun - persis perilaku `postTransaction`
        untuk dompet yang belum terhubung */
     expect(editRow(row.id, { wallet: 'OVO' })).not.toBeNull()
     const snapshot = getMoneySnapshot()
@@ -1357,7 +1357,7 @@ describe('edit catatan = satu pintu tulis lintas halaman (paket 48)', () => {
   it('satu edit terbaca sama di Riwayat, Home, dan /wallet/[id] (arus uang ikut bergerak)', () => {
     /* Baris Home & strip "Bulan ini" dibangun persis seperti di
        `recent-transactions-card.tsx`/`cash-flow-card.tsx` SEJAK PAKET 58: satu
-       sumber, baris LEDGER NYATA (`recordedTransactions()`) — konstanta seed
+       sumber, baris LEDGER NYATA (`recordedTransactions()`) - konstanta seed
        `HOME_MONEY_ROWS` sudah berhenti menjadi sumber angka kartu Home (temuan
        AKAR A audit 2026-09), jadi ia tidak lagi ikut menyusun angka "before". */
     const homeRowsOf = (snapshot: MoneySnapshot) =>
@@ -1378,7 +1378,7 @@ describe('edit catatan = satu pintu tulis lintas halaman (paket 48)', () => {
     expect(after.expense).toBe(before.expense + 20_000)
     expect(after.count).toBe(before.count + 1)
 
-    /* (c) /wallet/[id]: barisnya IKUT PINDAH dompet — hilang dari BCA, muncul di GoPay */
+    /* (c) /wallet/[id]: barisnya IKUT PINDAH dompet - hilang dari BCA, muncul di GoPay */
     expect(history.filter((tx) => tx.wallet === 'BCA')).toHaveLength(0)
     expect(history.filter((tx) => tx.wallet === 'GoPay')).toHaveLength(1)
     expect(walletBalance(snapshot, 'gopay')).toBe(350_000 - 20_000)
@@ -1436,15 +1436,15 @@ describe('kekayaan & kas membaca keadaan yang sama', () => {
     const result = settleDebt({ debtId: '1', walletId: 'bca', paidAmount: 500_000, dateISO: '2026-09-27' })
 
     expect(result).not.toBeNull()
-    /* /wallet — saldo dibaca dari ledger yang sama */
+    /* /wallet - saldo dibaca dari ledger yang sama */
     expect(walletBalance(getMoneySnapshot(), 'bca')).toBe(1_450_000 - 500_000)
-    /* /history — baris kas nyata, bukan cuma angka di kartu hutang */
+    /* /history - baris kas nyata, bukan cuma angka di kartu hutang */
     expect(recordedTransactions(getMoneySnapshot())[0]).toMatchObject({
       name: 'Bayar Kredivo',
       amount: 500_000,
       wallet: 'BCA',
     })
-    /* /wealth — sisa hutang & riwayat pembayarannya */
+    /* /wealth - sisa hutang & riwayat pembayarannya */
     expect(activeDebtRemaining(getWealthSnapshot().debts)).toBe(activeDebtRemaining(INITIAL_DEBTS) - 500_000)
     expect(paymentsOf(getWealthSnapshot(), '1').some((row) => row.id === result!.payment.id)).toBe(true)
     /* Net Worth TIDAK naik hanya karena melunasi (aturan laporan 41) */
@@ -1453,10 +1453,10 @@ describe('kekayaan & kas membaca keadaan yang sama', () => {
 })
 
 /* ── Test HAPUS SEMUA RIWAYAT (paket 59 · item 59.2) ──────────────────────────
-   Tombol "Hapus semua" di Riwayat memakai SATU pintu tulis (`removeRows`) — bukan
+   Tombol "Hapus semua" di Riwayat memakai SATU pintu tulis (`removeRows`) - bukan
    perulangan `removeRow()` dari komponen. Yang dikunci di sini: tombstone untuk
    baris sesi DAN baris mock dalam satu panggilan, idempoten, SALDO TIDAK
-   BERUBAH (kanon §4.5 — uang yang sudah keluar tidak kembali), Undo massal
+   BERUBAH (kanon §4.5 - uang yang sudah keluar tidak kembali), Undo massal
    memulihkan semuanya, dan "hapus semua" benar-benar menyisakan nol catatan.
 
    Catatan: setiap `commit()` di store menjalankan `assertLedgerInvariant()`, jadi
@@ -1472,7 +1472,7 @@ describe('hapus massal riwayat (59.2)', () => {
     const snapshot = getMoneySnapshot()
     for (const id of ids) expect(isRowRemoved(snapshot, id)).toBe(true)
     /* daftar pajangan (Riwayat & Home) kosong, tapi barisnya TIDAK dibuang dari
-       state — tombstone-nya yang menyembunyikan (aturan hapus repo) */
+       state - tombstone-nya yang menyembunyikan (aturan hapus repo) */
     expect(recordedTransactions(snapshot)).toHaveLength(0)
     expect(snapshot.rows).toHaveLength(1)
   })
@@ -1530,7 +1530,7 @@ describe('hapus massal riwayat (59.2)', () => {
 
 /* ── Test KONTEKS TANPA DOMPET = TOLAK, JANGAN MENEMPEL (paket 59 · 59.4) ─────
    Bug yang ditutup (temuan audit #1): catatan yang dibuat sambil switcher di
-   posisi "Bersama" — konteks yang belum punya dompet — menempel ke dompet
+   posisi "Bersama" - konteks yang belum punya dompet - menempel ke dompet
    'Tunai' milik konteks Keluarga, sehingga saldo Tunai berkurang tanpa user
    memilihnya. Sekarang `wallet` kosong ditolak di pintu tulis (satu baris pun
    tidak lahir), sementara nama dompet yang belum ada di ledger tetap dicatat apa
@@ -1575,7 +1575,7 @@ describe('konteks tanpa dompet tidak memotong dompet lain (59.4)', () => {
     expect(walletBalance(snapshot, 'tunai')).toBe(50_000)
   })
 
-  it('dompet yang benar-benar dipilih user bergerak — dan HANYA dompet itu', () => {
+  it('dompet yang benar-benar dipilih user bergerak - dan HANYA dompet itu', () => {
     const chosen = addWalletAccount({ name: 'Kas Bersama', type: 'Cash', opening: 100_000 })!
     expect(postTransaction({ ...draft, wallet: chosen.name })).not.toBeNull()
 
@@ -1593,15 +1593,15 @@ describe('konteks tanpa dompet tidak memotong dompet lain (59.4)', () => {
    "Belum berkonteks" dan tidak memotong saldo mana pun.
 
    Yang dikunci di sini: kartu SELALU memilih dompet yang benar-benar dimiliki
-   user, dan penggantian tebakan disebutkan (`unknownGuess`) — bukan disembunyikan. */
-describe('captureWalletChoice — dompet kartu konfirmasi AI', () => {
+   user, dan penggantian tebakan disebutkan (`unknownGuess`) - bukan disembunyikan. */
+describe('captureWalletChoice - dompet kartu konfirmasi AI', () => {
   it('tebakan AI yang MEMANG dompet user dipakai apa adanya', () => {
     const choice = captureWalletChoice(getMoneySnapshot(), 'pribadi', 'GoPay')
 
     expect(choice.value).toBe('GoPay')
     expect(choice.unknownGuess).toBe('')
     /* pilihan = dompet hidup, konteks aktif lebih dulu, lalu konteks lain
-       (pindah konteks tetap sah — sama seperti sheet Pindah Dana) */
+       (pindah konteks tetap sah - sama seperti sheet Pindah Dana) */
     expect(choice.options).toEqual(['BCA', 'GoPay', 'Tunai'])
     /* dompet DISEBUT user ⇒ bukan default yang diisi app (paket 81) */
     expect(choice.fromContext).toBe(false)
@@ -1616,7 +1616,7 @@ describe('captureWalletChoice — dompet kartu konfirmasi AI', () => {
     expect(captureWalletChoice(getMoneySnapshot(), 'keluarga', '').value).toBe('Tunai')
 
     /* konteks yang belum punya dompet: tidak ada yang diisi, jadi tidak ada
-       yang diklaim — dan dompet konteks lain SENGAJA tidak ditambalkan (59.4) */
+       yang diklaim - dan dompet konteks lain SENGAJA tidak ditambalkan (59.4) */
     const bersama = captureWalletChoice(getMoneySnapshot(), 'bersama', '')
     expect(bersama.value).toBe('')
     expect(bersama.fromContext).toBe(false)
@@ -1675,10 +1675,10 @@ describe('captureWalletChoice — dompet kartu konfirmasi AI', () => {
    Galat React "Encountered two children with the same key, `OVO`" di kartu
    konfirmasi AI bukan soal tampilan: user MEMANG boleh punya dua dompet bernama
    sama (`addWalletAccount()` tidak melarangnya), sementara daftar pilihannya dulu
-   berisi NAMA dompet — dan nama itu dipakai sebagai React key.
+   berisi NAMA dompet - dan nama itu dipakai sebagai React key.
 
    Yang dikunci di sini (PAKET 102 memperbarui aturannya):
-     1. daftar pilihan dompet memuat SATU BARIS PER DOMPET — dua dompet bernama
+     1. daftar pilihan dompet memuat SATU BARIS PER DOMPET - dua dompet bernama
         sama tidak digabung lagi, karena tiap baris membawa `id` yang dipakai
         saat menulis uang;
      2. label tampilannya berbeda (`displayLabel`), jadi user bisa membedakan
@@ -1727,7 +1727,7 @@ describe('pilihan dompet per ID & urut konteks (paket 81/102)', () => {
     const snapshot = snapshotWithLegacy([first, twin])
 
     const options = captureWalletOptionsFor(snapshot, 'pribadi')
-    /* paket 102 — dua dompet = dua baris; yang di konteks aktif lebih dulu */
+    /* paket 102 - dua dompet = dua baris; yang di konteks aktif lebih dulu */
     expect(options.map((option) => option.label)).toEqual([
       'BCA',
       'GoPay',
@@ -1747,14 +1747,14 @@ describe('pilihan dompet per ID & urut konteks (paket 81/102)', () => {
 /* ── DOMPET KEMBAR BISA DIPILIH & DIPAKAI (paket 102) ────────────────────────
    Laporan pemilik produk: punya TIGA dompet, tapi pemilih dompet di form Catat
    hanya menampilkan SATU pilihan. Penyebabnya bukan tampilan: daftar pilihan
-   dulu di-dedupe per NAMA, dan nilai yang dikirim balik ke store juga NAMA —
+   dulu di-dedupe per NAMA, dan nilai yang dikirim balik ke store juga NAMA -
    jadi dompet kedua & ketiga mustahil dipilih, dan kalaupun bisa, uangnya tetap
    memotong dompet pertama yang namanya sama.
 
    Yang dikunci di sini:
      1. pemilih transaksi memuat SATU BARIS PER DOMPET (id unik), nama kembar
         diberi pembeda yang bisa dibaca;
-     2. menulis dengan `walletId` memotong saldo dompet ITU — bukan yang pertama;
+     2. menulis dengan `walletId` memotong saldo dompet ITU - bukan yang pertama;
      3. dua pintu (tambah & ubah) memakai aturan "satu nama = satu dompet". */
 describe('dompet kembar: pilihan per ID, bukan per nama (paket 102)', () => {
   it('tiga dompet WARISAN bernama sama → tiga baris dengan id & label unik', () => {
@@ -1764,7 +1764,7 @@ describe('dompet kembar: pilihan per ID, bukan per nama (paket 102)', () => {
 
     const options = walletSelectOptionsFor(snapshot)
     const bcaOptions = options.filter((option) => option.label.toLowerCase() === 'bca')
-    /* seed punya satu BCA; dua dompet warisan menambah barisnya — TIDAK digabung */
+    /* seed punya satu BCA; dua dompet warisan menambah barisnya - TIDAK digabung */
     expect(bcaOptions).toHaveLength(3)
     expect(new Set(options.map((option) => option.id)).size).toBe(options.length)
     expect(new Set(bcaOptions.map((option) => option.displayLabel)).size).toBe(3)
@@ -1806,7 +1806,7 @@ describe('dompet kembar: pilihan per ID, bukan per nama (paket 102)', () => {
       type: 'expense',
       category: 'Makanan',
       /* nama dompet lain sengaja dikirim: tanpa pagar ini, barisnya akan
-         memotong BCA pertama yang namanya berbeda pun tidak masalah — intinya
+         memotong BCA pertama yang namanya berbeda pun tidak masalah - intinya
          id eksplisit tidak boleh diabaikan */
       wallet: 'BCA Cadangan',
       walletId: second.id,
@@ -1824,7 +1824,7 @@ describe('dompet kembar: pilihan per ID, bukan per nama (paket 102)', () => {
     expect(addWalletAccount({ name: 'bca baru', type: 'Bank', opening: 0 })).toBeNull()
   })
 
-  it('ID dompet baru memakai UUID — bebas bentrok antar-perangkat', () => {
+  it('ID dompet baru memakai UUID - bebas bentrok antar-perangkat', () => {
     const first = addWalletAccount({ name: 'Dompet UUID A', type: 'Bank', opening: 0 })!
     const second = addWalletAccount({ name: 'Dompet UUID B', type: 'Bank', opening: 0 })!
     expect(first.id).not.toBe(second.id)

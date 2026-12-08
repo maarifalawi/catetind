@@ -13,7 +13,7 @@ import type { AdminAction, AdminBillingPeriod, AdminPlanState } from './types'
      · `repairPatch()`          → sinkronisasi dari pembelian yang sudah lunas;
      · `aiBonusTokens()`        → batas wajar bonus token.
 
-   Penulisan ke database TIDAK ada di sini — itu `lib/admin/server.ts`, dan
+   Penulisan ke database TIDAK ada di sini - itu `lib/admin/server.ts`, dan
    hanya boleh dipanggil setelah `lib/admin/guard.ts` memverifikasi admin.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -34,7 +34,7 @@ export const ADMIN_ACTION_ERRORS = {
   days: `Perpanjangan harus ${MIN_EXTEND_DAYS}–${MAX_EXTEND_DAYS} hari.`,
   tokens: `Bonus token harus 1–${MAX_AI_BONUS_TOKENS.toLocaleString('id-ID')}.`,
   noPlan: 'Akun ini belum punya paket. Berikan paket dulu sebelum memperpanjang.',
-  lifetime: 'Paket ini sudah akses selamanya — tidak ada masa aktif untuk diperpanjang.',
+  lifetime: 'Paket ini sudah akses selamanya - tidak ada masa aktif untuk diperpanjang.',
 } as const
 
 export type ParsedAdminAction =
@@ -215,7 +215,7 @@ export function extendPlanPatch({
  * `null` = TIDAK ADA yang boleh ditulis:
  *   · hak akses dari pembelian itu sudah lewat masa berlakunya, atau
  *   · akun sudah punya akses SELAMANYA yang aktif sementara yang dihitung hanya
- *     pembelian bulanan — menulis 30 hari di sini akan MENCABUT akses selamanya.
+ *     pembelian bulanan - menulis 30 hari di sini akan MENCABUT akses selamanya.
  */
 export function repairPatch(
   expected: ExpectedEntitlement,
@@ -256,7 +256,7 @@ export function isValidAiBonusTokens(value: unknown): boolean {
 
 /**
  * `order_id` untuk baris `ai_addons` bonus manual. Tabel itu memakai
- * `order_id` unik sebagai kunci idempoten, jadi bonus manual butuh id sendiri —
+ * `order_id` unik sebagai kunci idempoten, jadi bonus manual butuh id sendiri -
  * berpola `admin-bonus-…` supaya jelas bukan pembelian Midtrans.
  */
 export function aiBonusOrderId(now = new Date(), random = Math.random): string {

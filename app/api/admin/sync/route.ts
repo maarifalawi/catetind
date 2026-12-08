@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireAdminApi } from '@/lib/admin/guard'
 import { syncAdminOrder } from '@/lib/admin/server-actions'
 
-/* ── POST /api/admin/sync — CEK & SINKRON ULANG SATU ORDER KE MIDTRANS ───────
+/* ── POST /api/admin/sync - CEK & SINKRON ULANG SATU ORDER KE MIDTRANS ───────
    Tombol di setiap baris transaksi pembayaran. Server menanyakan status terbaru
    ke Midtrans (kunci server hanya di server), lalu memenuhi order lewat RPC yang
    sama dengan webhook bila provider menyatakan lunas.

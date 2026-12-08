@@ -19,10 +19,10 @@ import {
 } from '@/lib/data/budget'
 
 /* ── Kartu Celengan Impian (Zona B) ──────────────────────────────────────────
-   REDESAIN (paket 101) — kartu ini sekarang BERDIRI SENDIRI, bukan baris di
+   REDESAIN (paket 101) - kartu ini sekarang BERDIRI SENDIRI, bukan baris di
    dalam satu kartu daftar panjang:
 
-     · chrome kartu sendiri: putih, ring tipis, shadow lembut, sudut 1,4rem —
+     · chrome kartu sendiri: putih, ring tipis, shadow lembut, sudut 1,4rem -
        jadi batas antar celengan terbaca tanpa perlu hairline pemisah;
      · tanaman tetap ANCHOR visual di kiri (tile bergradien mint→sage);
      · prioritas & konteks jadi chip pastel kecil, bukan deretan teks + titik;
@@ -47,7 +47,7 @@ export function SinkingFundCard({
   masked: boolean
   onOpen: (fund: SinkingFundItem) => void
   onContribute: (fund: SinkingFundItem) => void
-  /** hapus celengan ini (opsional — kartu tetap utuh tanpa prop ini) */
+  /** hapus celengan ini (opsional - kartu tetap utuh tanpa prop ini) */
   onDelete?: (fund: SinkingFundItem) => void
 }) {
   const priority = priorityStyle(fund.priority)
@@ -56,7 +56,7 @@ export function SinkingFundCard({
   const perMonth = monthlyNeeded(fund.target, fund.current, fund.deadline)
   const perDay = Math.round(perMonth / SINKING_PER_DAY_DAYS)
   const percentLabel = `${Math.round(percent)}%`
-  /* label tahap DITURUNKAN dari persen yang sama dengan ilustrasi — jangan baca
+  /* label tahap DITURUNKAN dari persen yang sama dengan ilustrasi - jangan baca
      `fund.stage` yang bisa tertinggal dari progres sebenarnya */
   const stageLabel = reached
     ? PLANT_STAGES.bloom.label
@@ -77,7 +77,7 @@ export function SinkingFundCard({
         'motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-4',
       )}
     >
-      {/* halo mint di sudut — dekorasi, bukan informasi */}
+      {/* halo mint di sudut - dekorasi, bukan informasi */}
       <span
         aria-hidden
         className="pointer-events-none absolute -right-10 -top-12 size-28 rounded-full bg-mint/15 blur-2xl"
@@ -110,14 +110,14 @@ export function SinkingFundCard({
                 {fund.name}
               </span>
               {/* affordance buka detail: seluruh badan kartu sudah bisa ditekan,
-                  jadi cukup chevron — tanpa teks "Lihat detail" */}
+                  jadi cukup chevron - tanpa teks "Lihat detail" */}
               <ChevronRight
                 className="mt-0.5 size-4 shrink-0 text-forest-muted transition-transform duration-300 group-hover/card:translate-x-0.5 motion-reduce:transition-none"
                 strokeWidth={2.2}
                 aria-hidden
               />
             </span>
-            {/* meta dipadatkan jadi chip pastel — bukan deretan teks + titik */}
+            {/* meta dipadatkan jadi chip pastel - bukan deretan teks + titik */}
             <span className="mt-1.5 flex flex-wrap items-center gap-1">
               <span className="inline-flex items-center gap-1 rounded-full bg-sage/60 px-2 py-[3px] text-[10.5px] font-medium text-forest-muted">
                 <span aria-hidden className={cn('size-1.5 shrink-0 rounded-full', priority.dot)} />
@@ -130,7 +130,7 @@ export function SinkingFundCard({
           </span>
         </span>
 
-        {/* nominal + persen SEBARIS di bawah identitas — nama celengan dapat
+        {/* nominal + persen SEBARIS di bawah identitas - nama celengan dapat
             seluruh lebar kartu, dan target tidak lagi terpotong kolom persen */}
         <span className="mt-3 flex items-end justify-between gap-2">
           <span className="min-w-0 truncate text-[16px] font-semibold leading-none tracking-tight tabular-nums text-forest">
@@ -168,7 +168,7 @@ export function SinkingFundCard({
         </span>
       </button>
 
-      {/* ── KAKI KARTU — deadline di kiri, aksi di kanan, dipisah hairline
+      {/* ── KAKI KARTU - deadline di kiri, aksi di kanan, dipisah hairline
           supaya area sentuh "Setor" tidak bercampur dengan badan kartu. */}
       <div className="relative mt-3 flex items-center justify-between gap-2 border-t border-soil/[0.06] pt-3">
         <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-sage/50 px-2.5 py-1 text-[11px] font-medium tabular-nums text-forest-muted">

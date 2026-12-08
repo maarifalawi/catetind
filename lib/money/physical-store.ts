@@ -14,7 +14,7 @@ import { PHYSICAL_STATE_KEY, accountStateKey, loadDeviceState, resolveDeviceOwne
 import { browserUserId } from '@/lib/supabase/client'
 
 /* ── SATU STORE ASET FISIK / PROPERTI (paket 63) ─────────────────────────────
-   Tab "Properti & Aset Fisik" di `/wealth` — pola yang sama dengan
+   Tab "Properti & Aset Fisik" di `/wealth` - pola yang sama dengan
    `lib/money/funds-store.ts` & `wealth-store.ts`: satu state modul, ditulis ke
    IndexedDB (key `physical`, database yang SAMA), dibaca lewat `useSyncExternalStore`.
 
@@ -29,7 +29,7 @@ import { browserUserId } from '@/lib/supabase/client'
 export interface PersistedPhysical {
   version?: number
   assets?: PhysicalAsset[]
-  /** TOMBSTONE aset yang dihapus user — pola sama dengan store lain */
+  /** TOMBSTONE aset yang dihapus user - pola sama dengan store lain */
   removedIds?: string[]
 }
 
@@ -40,7 +40,7 @@ export interface PhysicalSnapshot {
   hydrated: boolean
 }
 
-/** BAHAN test (`resetPhysicalStore()`) & bahan bootstrap demo — bukan state awal */
+/** BAHAN test (`resetPhysicalStore()`) & bahan bootstrap demo - bukan state awal */
 const SEED_ASSETS: PhysicalAsset[] = INITIAL_PHYSICAL_ASSETS
 
 const SERVER_SNAPSHOT: PhysicalSnapshot = Object.freeze({
@@ -60,7 +60,7 @@ const EMPTY_SNAPSHOT: PhysicalSnapshot = Object.freeze({ assets: [], removedIds:
 let live: PhysicalSnapshot = SERVER_SNAPSHOT
 let accountPurged = false
 let hydrateStarted = false
-/** akun pemilik cache perangkat ini — cache aset fisik DIPISAH per akun */
+/** akun pemilik cache perangkat ini - cache aset fisik DIPISAH per akun */
 let deviceOwnerUserId: string | null | undefined = undefined
 let nextId = 1
 const listeners = new Set<() => void>()
@@ -119,7 +119,7 @@ async function hydrate(): Promise<void> {
    server lewat tabel `physical_assets` dan ikut realtime, jadi dua perangkat
    menampilkan aset yang sama tanpa refresh. */
 
-/** gabung daftar server dengan antrean perangkat — fungsi murni (mudah diuji) */
+/** gabung daftar server dengan antrean perangkat - fungsi murni (mudah diuji) */
 export function mergePhysicalRemote(
   remote: PhysicalAsset[],
   current: PhysicalSnapshot,
@@ -190,7 +190,7 @@ export function subscribePhysicalStore(listener: () => void): () => void {
   }
 }
 
-/** aset yang masih HIDUP (yang dihapus disaring tombstone) — semua pembaca pakai ini */
+/** aset yang masih HIDUP (yang dihapus disaring tombstone) - semua pembaca pakai ini */
 export function livePhysicalAssets(snapshot: PhysicalSnapshot): PhysicalAsset[] {
   if (snapshot.removedIds.length === 0) return snapshot.assets
   return snapshot.assets.filter((asset) => !snapshot.removedIds.includes(asset.id))
@@ -215,7 +215,7 @@ export interface NewPhysicalInput {
   scope?: BudgetScope
 }
 
-/** tambah aset. `null` = ditolak (nama kosong / nilai sekarang 0) — tidak menulis apa pun */
+/** tambah aset. `null` = ditolak (nama kosong / nilai sekarang 0) - tidak menulis apa pun */
 export function addPhysicalAsset(input: NewPhysicalInput): PhysicalAsset | null {
   const name = input.name.trim()
   const currentValue = normalizeAmount(input.currentValue)
@@ -265,7 +265,7 @@ export function editPhysicalAsset(id: string, patch: PhysicalEdit): PhysicalAsse
   return updated
 }
 
-/** hapus (tombstone) — barisnya disimpan supaya Undo bisa memulihkannya apa adanya */
+/** hapus (tombstone) - barisnya disimpan supaya Undo bisa memulihkannya apa adanya */
 export function deletePhysicalAsset(id: string): PhysicalAsset | null {
   const asset = live.assets.find((row) => row.id === id)
   if (!asset || live.removedIds.includes(id)) return null
@@ -275,7 +275,7 @@ export function deletePhysicalAsset(id: string): PhysicalAsset | null {
   return asset
 }
 
-/** Undo hapus: cabut tombstone-nya — nilainya balik ke Net Worth seperti semula */
+/** Undo hapus: cabut tombstone-nya - nilainya balik ke Net Worth seperti semula */
 export function restorePhysicalAsset(id: string): PhysicalAsset | null {
   if (!live.removedIds.includes(id)) return null
   const asset = live.assets.find((row) => row.id === id) ?? null

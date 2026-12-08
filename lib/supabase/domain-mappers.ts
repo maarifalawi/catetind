@@ -13,7 +13,7 @@
        nilainya) atau jatuh ke default yang paling konservatif.
      · Nilai TURUNAN (currentValue = units × harga pasar terakhir, remaining =
        principal − Σ cicilan) dihitung di sini dari data yang ada, bukan disimpan
-       sebagai kolom — sama seperti aturan skema ("tidak ada kolom saldo bebas").
+       sebagai kolom - sama seperti aturan skema ("tidak ada kolom saldo bebas").
      · `id` domain untuk celengan numerik diambil dari uuid lewat
        `numericIdFromUuid()` (STABIL antar perangkat), sisanya memakai uuid apa
        adanya. */
@@ -71,7 +71,7 @@ export function dateOfDay(day: number | undefined, today: Date = new Date()): st
  * Id numerik STABIL dari uuid (dipakai celengan/setoran yang domain-nya
  * `number`). Mengambil 12 heks pertama (48 bit < 2^53) supaya:
  *   · tidak pernah bertabrakan dengan id seed/pre-hidrasi yang kecil (1…1e6+n);
- *   · sama di SEMUA perangkat (deterministik) — jadi baris yang sama selalu
+ *   · sama di SEMUA perangkat (deterministik) - jadi baris yang sama selalu
  *     punya id domain yang sama tanpa perlu tabel pemetaan di server.
  */
 export function numericIdFromUuid(uuid: string): number {
@@ -111,7 +111,7 @@ export interface AssetTransactionDbRow {
    * Stempel waktu baris (`timestamptz`, default `now()` di tabel).
    *
    * KENAPA DIBACA: `date` di atas hanya TANGGAL. "Terakhir diperbarui" di halaman
-   * Kekayaan butuh jam, jadi ia memakai kolom ini — bukan `date`. Lihat
+   * Kekayaan butuh jam, jadi ia memakai kolom ini - bukan `date`. Lihat
    * `latestPriceByAsset()` di `wealth-remote.ts`.
    */
   created_at?: string | null
@@ -165,7 +165,7 @@ export function toInvestmentDbRow(inv: Investment, id = inv.id): InvestmentDbRow
   }
 }
 
-/** baris harga (`asset_transactions` kind 'price') — sumber `investment_values` */
+/** baris harga (`asset_transactions` kind 'price') - sumber `investment_values` */
 export function toPriceTransactionDbRow(
   inv: Investment,
   clientTxId: string,
@@ -544,7 +544,7 @@ export function toFundContribution(row: GoalContributionDbRow): FundContribution
   }
 }
 
-/** penanda arah `out` di `client_tx_id` — lihat `toFundContribution` */
+/** penanda arah `out` di `client_tx_id` - lihat `toFundContribution` */
 export const CONTRIBUTION_OUT_PREFIX = 'out:'
 
 /** `FundContribution` → payload `goal_contributions` (butuh uuid goal induknya) */

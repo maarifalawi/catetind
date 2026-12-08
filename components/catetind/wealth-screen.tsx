@@ -66,7 +66,7 @@ import {
   type WealthTab,
 } from '@/lib/data/wealth'
 import { DEBT_CASH_COPY, cashDirectionOf, settlementCounterparty } from '@/lib/data/wealth-cash'
-/* jendela Undo (5 detik, PRD 2251) — SATU konstanta untuk Riwayat, Tagihan, dan
+/* jendela Undo (5 detik, PRD 2251) - SATU konstanta untuk Riwayat, Tagihan, dan
    hapus di halaman ini, supaya janji durasinya tidak berbeda antar halaman */
 import { UNDO_WINDOW_MS } from '@/lib/data/history'
 import { WealthDeleteDialog } from './wealth-delete-dialog'
@@ -75,23 +75,23 @@ import { CONTEXT_EMPTY_COPY, CONTEXT_LABEL, scopedItems } from '@/lib/data/money
 
 /**
  * Dua panel halaman ini SIMETRIS: Kekayaan (Investasi | Properti) di kiri dan
- * Hutang (Hutang | Piutang) di kanan. Tipe ini yang membatasi tab sisi aset —
+ * Hutang (Hutang | Piutang) di kanan. Tipe ini yang membatasi tab sisi aset -
  * "Hutang" bukan lagi tab di kartu kiri, ia punya panelnya sendiri di kanan.
  */
 type AssetTab = Extract<WealthTab, 'investasi' | 'properti'>
 
-/* ── Kekayaan & Hutang (/app/wealth) — PRD Domain 2E ────────────────────────
+/* ── Kekayaan & Hutang (/app/wealth) - PRD Domain 2E ────────────────────────
    Halaman SIGNATURE CatetInd: satu layar yang menunjukkan gambaran finansial
-   lengkap — investasi, properti (V1: placeholder), dan hutang.
+   lengkap - investasi, properti (V1: placeholder), dan hutang.
 
    Yang membedakannya dari aplikasi pencatat keuangan biasa bukan jumlah fitur,
    tapi DUA visual:
 
-   1. Tug-of-War Net Worth Bar (Section 3) — Aset vs Hutang dalam satu bar yang
+   1. Tug-of-War Net Worth Bar (Section 3) - Aset vs Hutang dalam satu bar yang
       saling tarik, jadi user tahu "siapa yang menang" dalam sekejap, tanpa
       membaca satu angka pun. Definisi Aset di sini FINAL (audit fintech #1):
       KAS LIKUID (saldo dompet: BCA, GoPay, Tunai) + ASET INVESTASI.
-   2. Debt Snowball Tracker (Section 7C) — daftar hutang platform yang diurut
+   2. Debt Snowball Tracker (Section 7C) - daftar hutang platform yang diurut
       dari yang paling kecil supaya pelunasan terasa seperti menamatkan level
       game (bar mencair + confetti), bukan sekadar membayar tagihan.
 
@@ -100,22 +100,22 @@ type AssetTab = Extract<WealthTab, 'investasi' | 'properti'>
    nilainya ditulis terang-terangan di kartu ringkasan Tab 3.
 
    Koreksi (paket 17): aset & hutang WAJIB bisa dibetulkan user, karena nilainya
-   diisi manual — tidak ada bank-sync (PRD 2E.1). Dua jalur koreksinya:
+   diisi manual - tidak ada bank-sync (PRD 2E.1). Dua jalur koreksinya:
      - "Edit" di kartu aset → sheet yang sama dengan Tambah Investasi, mode edit.
      - "Update Manual" di kartu aset basi → modal harga sekarang (update-price-modal).
 
-   Koreksi (paket 41 — audit Stage 4): pelunasan hutang & penerimaan piutang
+   Koreksi (paket 41 - audit Stage 4): pelunasan hutang & penerimaan piutang
    MENGGERAKKAN KAS. Dulu "Catat Bayar" hanya mengurangi `debt.remaining`, jadi
    Net Worth naik Rp 500.000 setiap user melunasi Rp 500.000 tanpa ada uang
    keluar. Sekarang debet/kreditnya lewat `postDebtSettlement()`
    (`lib/money/store.ts`), piutang ikut sisi ASET, dan kembalian (lebih bayar)
    dicatat sebagai baris `change` + catatan hutang/piutang barunya.
 
-   Koreksi (paket 50 — temuan D laporan 46): halaman ini BERHENTI memegang
+   Koreksi (paket 50 - temuan D laporan 46): halaman ini BERHENTI memegang
    salinan datanya sendiri. Dulu tiga `useState(INITIAL_*)` di dalam komponen
    membuat hutang yang ditambahkan / pelunasan / harga aset yang dikoreksi
    hilang begitu halaman di-refresh **dan** tidak pernah ikut file ekspor.
-   Sekarang semua bacaan & tulisan lewat `lib/money/wealth-store.ts` — sumber
+   Sekarang semua bacaan & tulisan lewat `lib/money/wealth-store.ts` - sumber
    yang sama dengan ekspor `/settings/data`, Pusat Bantuan, dan bar Net Worth.
 
    Waktu: "sekarang" memakai WAKTU PERANGKAT (store menstempel harga & tanggal
@@ -126,7 +126,7 @@ type AssetTab = Extract<WealthTab, 'investasi' | 'properti'>
 /**
  * Jeda sebelum perayaan pelunasan ditutup (ms).
  *
- * Sejak paket 50 catatan hutangnya SUDAH lunas begitu `settleDebt()` menulis —
+ * Sejak paket 50 catatan hutangnya SUDAH lunas begitu `settleDebt()` menulis -
  * yang ditahan di sini hanya ANIMASI-nya: `WealthHutang` menahan bar yang
  * mencair (`celebrateId`) selama jeda ini, lalu halaman melepasnya sehingga
  * bar-nya hilang dari daftar dan kartu perayaan muncul (pola paket 17).
@@ -137,17 +137,17 @@ export function WealthScreen() {
   /* ── STATE ──────────────────────────────────────────────────────────────── */
   /* privasi nominal: state GLOBAL (PrivacyProvider) */
   const { masked: isMasked } = usePrivacy()
-  /* konteks uang (Pribadi/Keluarga/Bersama) — state GLOBAL (paket 47). Dipakai
+  /* konteks uang (Pribadi/Keluarga/Bersama) - state GLOBAL (paket 47). Dipakai
      untuk menyaring DAFTAR aset & hutang; Net Worth di atas tetap seluruhnya. */
   const { context, setContext } = useMoneyContext()
-  /* tab sisi ASET — tab "Hutang" lama dihapus; panel hutang ada di kanan */
+  /* tab sisi ASET - tab "Hutang" lama dihapus; panel hutang ada di kanan */
   const [assetTab, setAssetTab] = useState<AssetTab>('investasi')
   const [debtView, setDebtView] = useState<DebtView>('hutangku')
   const [showAddInvestment, setShowAddInvestment] = useState(false)
   const [showAddDebt, setShowAddDebt] = useState(false)
   const [expandedAssetId, setExpandedAssetId] = useState<string | null>(null)
   /**
-   * KEKAYAAN — SATU store (paket 50). Halaman ini TIDAK lagi menyimpan salinan
+   * KEKAYAAN - SATU store (paket 50). Halaman ini TIDAK lagi menyimpan salinan
    * aset/hutang/pembayaran: dulu tiga `useState(INITIAL_*)` di sini membuat
    * catatan user hilang setelah refresh dan tidak pernah ikut file ekspor
    * (temuan D laporan 46). Sekarang: baca dari snapshot, tulis lewat API tulis
@@ -156,14 +156,14 @@ export function WealthScreen() {
    */
   const wealth = useWealthStore()
   /* `live*()` menyaring tombstone (paket 61): catatan yang baru dihapus tidak
-     ikut ke daftar, Net Worth, tab, maupun riwayat pembayaran di layar ini —
+     ikut ke daftar, Net Worth, tab, maupun riwayat pembayaran di layar ini -
      dan tidak pula ke file ekspor, yang membaca dua selector yang sama. */
   const investments = liveInvestments(wealth)
   const debts = liveDebts(wealth)
   /* ledger beli/jual NYATA dari store (dulu diisi konstanta mock
-     `INITIAL_ASSET_TRANSACTIONS`) — riwayat per aset diturunkan dari sini */
+     `INITIAL_ASSET_TRANSACTIONS`) - riwayat per aset diturunkan dari sini */
   const assetTransactions = liveAssetTransactions(wealth)
-  /* aset fisik / properti (paket 63) — store terpisah, pola sama dengan funds/bills */
+  /* aset fisik / properti (paket 63) - store terpisah, pola sama dengan funds/bills */
   const physicalSnapshot = usePhysicalStore()
   const physicalAssets = livePhysicalAssets(physicalSnapshot)
   const physicalTotal = totalPhysicalValue(physicalAssets)
@@ -172,7 +172,7 @@ export function WealthScreen() {
   const [editingAsset, setEditingAsset] = useState<Investment | null>(null)
   /** hutang/piutang yang sedang dibuka di sheet Edit Utang; null = tertutup */
   const [editingDebt, setEditingDebt] = useState<Debt | null>(null)
-  /** catatan yang menunggu konfirmasi hapus — hapus TIDAK pernah langsung jalan */
+  /** catatan yang menunggu konfirmasi hapus - hapus TIDAK pernah langsung jalan */
   const [pendingDeleteDebt, setPendingDeleteDebt] = useState<Debt | null>(null)
   const [pendingDeleteAsset, setPendingDeleteAsset] = useState<Investment | null>(null)
   /** aset fisik (properti): sheet tambah/edit + target edit (paket 63) */
@@ -182,29 +182,29 @@ export function WealthScreen() {
    * Hak Undo per baris: id yang hapusnya MASIH bisa dibatalkan. Selama jendela
    * `UNDO_WINDOW_MS` hidup, tombol Undo di toast mengembalikannya; sesudahnya
    * jejaknya dibuang sehingga Undo yang datang terlambat ditolak dengan kalimat
-   * jujur — pola yang sama dengan halaman Tagihan & Riwayat (paket 03).
+   * jujur - pola yang sama dengan halaman Tagihan & Riwayat (paket 03).
    */
   const undoDebtRef = useRef<string | null>(null)
   const undoAssetRef = useRef<string | null>(null)
-  /** tombstone Undo khusus aset fisik (properti) — pola sama dengan aset/hutang */
+  /** tombstone Undo khusus aset fisik (properti) - pola sama dengan aset/hutang */
   const undoPhysicalRef = useRef<string | null>(null)
   /** aset yang harganya sedang dikoreksi lewat modal "Update Manual" */
   const [priceTarget, setPriceTarget] = useState<Investment | null>(null)
-  /** hutang platform yang barnya baru lunas — memicu confetti + kolaps */
+  /** hutang platform yang barnya baru lunas - memicu confetti + kolaps */
   const [celebrateId, setCelebrateId] = useState<string | null>(null)
   /**
    * Pemasukan bulanan untuk pembagi rasio DTI (paket 57).
    *
-   * Dulu konstanta demo `MONTHLY_INCOME` (7.500.000) — angka contoh yang dipakai
+   * Dulu konstanta demo `MONTHLY_INCOME` (7.500.000) - angka contoh yang dipakai
    * seolah-olah pemasukan user. Sekarang dari konfigurasi uang user
    * (`lib/user-money-settings.ts`, sumber awal = hasil onboarding). Kalau belum
-   * diatur, nilainya 0 dan kartu DTI menampilkan "belum bisa dihitung" — bukan
+   * diatur, nilainya 0 dan kartu DTI menampilkan "belum bisa dihitung" - bukan
    * "Sehat 0%" yang membaca seperti klaim aman.
    */
   const settings = useUserMoneySettings()
   const monthlyIncome = settings.monthlyIncome
 
-  /** semua timer halaman — dibersihkan saat unmount (pola yang sama dengan
+  /** semua timer halaman - dibersihkan saat unmount (pola yang sama dengan
    *  halaman Tagihan) supaya tidak ada set-state pada komponen yang hilang */
   const timers = useRef<number[]>([])
   useEffect(() => {
@@ -251,10 +251,10 @@ export function WealthScreen() {
   }
 
   /* ── DATA TURUNAN ───────────────────────────────────────────────────────── */
-  /** aset investasi saja (saham/reksadana/emas/crypto) — untuk kartu Tab 1 */
+  /** aset investasi saja (saham/reksadana/emas/crypto) - untuk kartu Tab 1 */
   const totalInvestments = useMemo(() => totalPortfolioValue(investments), [investments])
   /**
-   * DAFTAR aset & hutang konteks aktif (paket 47) — yang disaring hanya daftar
+   * DAFTAR aset & hutang konteks aktif (paket 47) - yang disaring hanya daftar
    * tab-nya. Angka Net Worth di bawah tetap memakai himpunan PENUH (`investments`,
    * `debts`), persis aturan kanon: konteks menyaring daftar & arus, bukan total.
    */
@@ -264,9 +264,9 @@ export function WealthScreen() {
   )
   const visibleDebts = useMemo(() => scopedItems(debts, context), [debts, context])
   /**
-   * KAS LIKUID — saldo seluruh dompet (BCA, GoPay, Tunai) dari SATU store uang
+   * KAS LIKUID - saldo seluruh dompet (BCA, GoPay, Tunai) dari SATU store uang
    * (`lib/money/store.ts`), sumber yang sama dengan Home dan halaman Dompet.
-   * Audit fintech #1: kas WAJIB ikut jadi sisi ASET pada Net Worth — kalau
+   * Audit fintech #1: kas WAJIB ikut jadi sisi ASET pada Net Worth - kalau
    * tidak, uang Rp 1 M di rekening tanpa saham akan ditampilkan sebagai Net
    * Worth nol. Karena `cashTotal()` membaca store, koreksi saldo yang ditulis
    * user di `/wallet` LANGSUNG terlihat di sini (audit #3).
@@ -275,13 +275,13 @@ export function WealthScreen() {
   const cash = useMemo(() => cashTotal(snapshot), [snapshot])
   const totalDebt = useMemo(() => activeDebtRemaining(debts), [debts])
   /**
-   * PIUTANG aktif — uang kita yang masih dipegang orang lain. Sejak paket 41
+   * PIUTANG aktif - uang kita yang masih dipegang orang lain. Sejak paket 41
    * angkanya ikut sisi ASET Net Worth (audit fintech #2); sebelum itu ia cuma
    * pajangan di tab "Piutangku".
    */
   const totalReceivable = useMemo(() => activeReceivableTotal(debts), [debts])
   /**
-   * Dompet untuk sheet uang (Catat Bayar / Terima) — dari LEDGER, bukan daftar
+   * Dompet untuk sheet uang (Catat Bayar / Terima) - dari LEDGER, bukan daftar
    * mock, supaya dompet yang dipilih benar-benar bisa didebit/dikredit.
    */
   const walletOptions = useMemo(() => walletOptionsFor(snapshot), [snapshot])
@@ -297,12 +297,12 @@ export function WealthScreen() {
 
   /* ── AKSI ───────────────────────────────────────────────────────────────── */
 
-  /** transaksi investasi baru dicatat sebagai posisi baru — SATU tulisan ke
+  /** transaksi investasi baru dicatat sebagai posisi baru - SATU tulisan ke
    *  store (`addInvestment`), jadi kartu aset, total portofolio, bar Net Worth,
    *  dan file ekspor membaca aset yang sama.
    *  Arah produksi: `investment_transactions` yang menampung barisnya, lalu
    *  `avg_buy_price` & quantity per aset DIHITUNG dari ledger itu (weighted
-   *  average, PRD 2E.1 AC2) — dan aset yang belum punya baris ledger tampil
+   *  average, PRD 2E.1 AC2) - dan aset yang belum punya baris ledger tampil
    *  sebagai empty state riwayat di kartu asetnya. */
   const handleSaveInvestment = useCallback(
     (tx: NewInvestmentTx) => {
@@ -315,7 +315,7 @@ export function WealthScreen() {
         /* arah & TANGGAL transaksi ikut tercatat ke ledger riwayat aset */
         side: tx.side,
         dateISO: tx.date,
-        /* aset baru masuk ke KONTEKS YANG SEDANG AKTIF (paket 47) — kalau tidak,
+        /* aset baru masuk ke KONTEKS YANG SEDANG AKTIF (paket 47) - kalau tidak,
            aset yang dicatat saat konteks "Keluarga" tidak akan muncul di tab yang
            user lihat sendiri setelah menyimpan. */
         scope: context,
@@ -331,14 +331,14 @@ export function WealthScreen() {
   )
 
   /** fallback protocol 2E.1 poin 4: tombol "Update Manual" di kartu aset basi
-   *  MEMBUKA modal koreksi harga — bukan langsung menulis angka. User harus
+   *  MEMBUKA modal koreksi harga - bukan langsung menulis angka. User harus
    *  melihat harga sekarang & akibatnya dulu sebelum angkanya masuk ke Net Worth. */
   const handleUpdatePrice = useCallback((asset: Investment) => {
     setPriceTarget(asset)
   }, [])
 
   /** Simpan harga hasil input user: harga pasar, nilai aset, dan stempel waktu
-   *  ikut berubah — warning amber di kartu itu langsung hilang (`isStale: false`).
+   *  ikut berubah - warning amber di kartu itu langsung hilang (`isStale: false`).
    *  Hitungannya di store (`updateInvestmentPrice`) supaya satu tindakan hanya
    *  punya satu tempat hitung. */
   const handleSavePrice = useCallback(
@@ -362,7 +362,7 @@ export function WealthScreen() {
   }, [])
 
   /** koreksi posisi aset: identitas, kuantitas, dan harga rata-rata beli.
-   *  Harga pasar tidak disentuh di sini — jalurnya "Update Manual" di kartu,
+   *  Harga pasar tidak disentuh di sini - jalurnya "Update Manual" di kartu,
    *  supaya stempel "Terakhir diperbarui" selalu berasal dari satu tindakan nyata. */
   const handleSaveAssetEdit = useCallback(
     (draft: InvestmentEditDraft) => {
@@ -382,7 +382,7 @@ export function WealthScreen() {
    * Hapus aset: DUA LANGKAH sejak paket 61 (dulu sekali tekan langsung hilang).
    *
    * Menghapus aset mengubah Net Worth, jadi tidak boleh terjadi tanpa
-   * konfirmasi — dan sesudahnya masih ada jendela Undo. Ini juga yang membuat
+   * konfirmasi - dan sesudahnya masih ada jendela Undo. Ini juga yang membuat
    * aset & hutang punya SATU pengalaman (paket 61.2), bukan dua.
    */
   const handleDeleteAsset = useCallback((asset: Investment) => {
@@ -392,7 +392,7 @@ export function WealthScreen() {
   /**
    * Undo hapus aset: cabut tombstone-nya (`restoreInvestment`) sehingga asetnya
    * balik BESERTA nilainya. Undo yang datang setelah jendelanya tutup ditolak
-   * dengan kalimat jujur — bukan diam-diam tidak terjadi apa-apa.
+   * dengan kalimat jujur - bukan diam-diam tidak terjadi apa-apa.
    */
   const undoDeleteAsset = useCallback((assetId: string) => {
     if (undoAssetRef.current !== assetId) {
@@ -409,7 +409,7 @@ export function WealthScreen() {
     })
   }, [])
 
-  /** hapus aset sesungguhnya — HANYA dipanggil dari dialog konfirmasi */
+  /** hapus aset sesungguhnya - HANYA dipanggil dari dialog konfirmasi */
   const confirmDeleteAsset = useCallback(() => {
     const asset = pendingDeleteAsset
     if (!asset) return
@@ -432,7 +432,7 @@ export function WealthScreen() {
   }, [pendingDeleteAsset, undoDeleteAsset])
 
   /**
-   * AKSI UANG UTANG/PIUTANG (paket 41 & 50) — satu handler untuk dua arah:
+   * AKSI UANG UTANG/PIUTANG (paket 41 & 50) - satu handler untuk dua arah:
    *   · `Catat Bayar` (platform & personal hutang) → DEBIT dompet (`debt_payment`)
    *   · `Diterima` (piutang)                        → KREDIT dompet (`receivable_payment`)
    *
@@ -441,7 +441,7 @@ export function WealthScreen() {
    * invariant) → sisa & status catatan → riwayat `debt_payments` → catatan
    * kembalian. Kalau store menolak (nominal tidak sah / saldo dompet kurang /
    * aksi ini sudah pernah tercatat), fungsi ini mengembalikan `false` dan TIDAK
-   * ada state yang berubah — jadi mustahil ada catatan hutang yang "lunas" tanpa
+   * ada state yang berubah - jadi mustahil ada catatan hutang yang "lunas" tanpa
    * uang yang benar-benar keluar (temuan audit #1).
    */
   const handlePayDebt = useCallback(
@@ -460,7 +460,7 @@ export function WealthScreen() {
         toast.message(DEBT_CASH_COPY.changeRecorded(maskMoney(plan.changeAmount, isMasked)))
       }
 
-      /* Perayaan: catatannya SUDAH lunas (itu fakta yang tersimpan) — yang
+      /* Perayaan: catatannya SUDAH lunas (itu fakta yang tersimpan) - yang
          ditahan di sini animasinya saja. `celebrateId` membuat bar khusus itu
          tetap tampil & mencair selama SETTLE_DELAY, lalu halaman melepasnya. */
       if (plan.settled) {
@@ -494,7 +494,7 @@ export function WealthScreen() {
    * Buka sheet EDIT untuk satu catatan hutang/piutang (paket 61).
    *
    * Sebelum paket 61 `editDebt()` sudah ada & teruji di store, tapi tidak ada
-   * satu pun tombol yang memanggilnya — jadi user yang salah mengetik pokok/sisa
+   * satu pun tombol yang memanggilnya - jadi user yang salah mengetik pokok/sisa
    * hutangnya hanya punya dua pilihan: membiarkan angkanya salah, atau menghapus
    * catatannya. Yang dibuka sekarang adalah sheet yang SAMA dengan Tambah
    * (mode edit), bukan form kedua yang harus dijaga terpisah.
@@ -504,7 +504,7 @@ export function WealthScreen() {
   }, [])
 
   /**
-   * Simpan hasil edit: SATU pintu tulis `editDebt()` — tidak ada salinan hasil
+   * Simpan hasil edit: SATU pintu tulis `editDebt()` - tidak ada salinan hasil
    * edit di state halaman (larangan paket 48). Konteks uang catatannya
    * DIPERTAHANKAN dari catatan aslinya: membetulkan angka bukan alasan
    * memindahkan catatan itu ke konteks lain.
@@ -530,7 +530,7 @@ export function WealthScreen() {
 
   /**
    * Undo hapus hutang/piutang: cabut tombstone-nya. Riwayat pembayarannya ikut
-   * kembali UTUH karena barisnya tidak pernah dibuang — hanya disembunyikan
+   * kembali UTUH karena barisnya tidak pernah dibuang - hanya disembunyikan
    * (`paymentsOf()` yang menyaring saat catatannya bertombstone).
    */
   const undoDeleteDebt = useCallback((debtId: string) => {
@@ -549,10 +549,10 @@ export function WealthScreen() {
   }, [])
 
   /**
-   * Hapus catatan hutang sesungguhnya — HANYA dipanggil dari dialog konfirmasi.
+   * Hapus catatan hutang sesungguhnya - HANYA dipanggil dari dialog konfirmasi.
    *
    * Yang ditulis: tombstone di store kekayaan. Yang TIDAK disentuh: baris kas
-   * pelunasan yang sudah terjadi (`lib/money/store.ts`) — uang yang sudah
+   * pelunasan yang sudah terjadi (`lib/money/store.ts`) - uang yang sudah
    * berpindah tangan itu fakta, dan menghapus catatannya tidak mengembalikannya
    * (kanon AUDIT §4). Akibatnya ke Net Worth sudah disebut di dialognya.
    */
@@ -577,7 +577,7 @@ export function WealthScreen() {
   /* ── RENDER ─────────────────────────────────────────────────────────────── */
   return (
     <ScreenShell>
-      {/* kolom konten: lebar kolom TIDAK lagi dipasang di halaman ini — satu
+      {/* kolom konten: lebar kolom TIDAK lagi dipasang di halaman ini - satu
           batas (`max-w-[1800px]` + `mx-auto`) dipegang `ScreenShell` untuk
           SEMUA halaman app, jadi tepi kiri-kanan header halaman, kartu
           onboarding, hero net worth, dan grid dua kartu di sini lurus dengan
@@ -592,14 +592,14 @@ export function WealthScreen() {
           </h1>
           {/* cluster aksi desktop: pemilih konteks + tombol mata (paket 47).
               Di MOBILE keduanya sudah disediakan header mobile GLOBAL (paket 75)
-              — /wealth menampilkan nominal, jadi tombol matanya ikut di sana. */}
+              - /wealth menampilkan nominal, jadi tombol matanya ikut di sana. */}
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <ContextMenu value={context} onChange={setContext} className="w-44" />
             <GlobalPrivacyToggle />
           </div>
         </header>
 
-        {/* pemilih konteks (mobile): barisnya sendiri di bawah header —
+        {/* pemilih konteks (mobile): barisnya sendiri di bawah header -
             pola penempatan yang sama dengan Home & Budget (paket 47) */}
         <div className="mt-4 flex justify-center lg:hidden">
           <ContextMenu value={context} onChange={setContext} className="w-56" />
@@ -623,7 +623,7 @@ export function WealthScreen() {
           </div>
         )}
 
-        {/* ── SECTION 3: HERO — Kekayaan Bersih (fokus absolut) ───────────
+        {/* ── SECTION 3: HERO - Kekayaan Bersih (fokus absolut) ───────────
             Angkanya GLOBAL: seluruh aset, piutang, dan hutang (kanon paket 47
             #1). Komponennya sendiri yang menjumlahkan potongannya. */}
         <div className="mt-5 lg:mt-6">
@@ -637,10 +637,10 @@ export function WealthScreen() {
           />
         </div>
 
-        {/* ── SECTION 4: DUA KARTU KEMBAR — KEKAYAAN | HUTANG ───────────────
+        {/* ── SECTION 4: DUA KARTU KEMBAR - KEKAYAAN | HUTANG ───────────────
             Grid, lebar maksimum, gap, DAN gaya kartu disalin PERSIS dari
             Dashboard (`home-screen.tsx`) supaya tepi & ritme dua halaman
-            identik — `grid lg:grid-cols-12 · gap-5 lg:gap-6` di dalam kolom
+            identik - `grid lg:grid-cols-12 · gap-5 lg:gap-6` di dalam kolom
             `max-w-[1400px]` milik pembungkus di atas
             + `rounded-[2rem] bg-cream p-4 ring-1 ring-soil/12`. */}
         <div className="mt-5 grid w-full grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-12 lg:gap-6">
@@ -786,14 +786,14 @@ export function WealthScreen() {
         onSave={handleSaveInvestment}
         onEdit={handleSaveAssetEdit}
       />
-      {/* Modal kecil "Update Manual" — koreksi harga SATU aset (PRD 2E.1 poin 4) */}
+      {/* Modal kecil "Update Manual" - koreksi harga SATU aset (PRD 2E.1 poin 4) */}
       <UpdatePriceModal
         asset={priceTarget}
         masked={isMasked}
         onClose={() => setPriceTarget(null)}
         onConfirm={handleSavePrice}
       />
-      {/* Sheet utang/piutang — satu sheet dua mode (paket 61), sama seperti
+      {/* Sheet utang/piutang - satu sheet dua mode (paket 61), sama seperti
           sheet investasi di atas: `showAddDebt` = tambah, `editingDebt` = edit. */}
       <AddDebtSheet
         open={showAddDebt || editingDebt !== null}
@@ -807,7 +807,7 @@ export function WealthScreen() {
         defaultView={debtView}
       />
 
-      {/* Sheet aset fisik / properti (paket 63) — satu sheet dua mode, pola
+      {/* Sheet aset fisik / properti (paket 63) - satu sheet dua mode, pola
           sama dengan sheet investasi & hutang di atas. */}
       <AddPhysicalAssetSheet
         open={showAddPhysical || editingPhysical !== null}
@@ -820,7 +820,7 @@ export function WealthScreen() {
         onSave={handleSavePhysical}
       />
 
-      {/* Dialog konfirmasi hapus (paket 61) — SATU bentuk untuk hutang & aset,
+      {/* Dialog konfirmasi hapus (paket 61) - SATU bentuk untuk hutang & aset,
           dibungkus <AnimatePresence> supaya animasi keluarnya tetap jalan.
           Nominalnya lewat `maskMoney`, jadi ikut tersensor saat mode privasi
           menyala (kanon privasi: yang dibaca disensor). */}
@@ -853,7 +853,7 @@ export function WealthScreen() {
 /* ── sub-komponen halaman ini ─────────────────────────────────────────────── */
 
 /**
- * Kartu panel premium — SATU bentuk untuk sisi Kekayaan & sisi Hutang supaya
+ * Kartu panel premium - SATU bentuk untuk sisi Kekayaan & sisi Hutang supaya
  * kedua kartu benar-benar simetris. Kepala kartu = label mikro + nominal
  * (mengikuti toggle) + satu tombol tambah; isinya bebas.
  */
@@ -904,7 +904,7 @@ function WealthPanel({
 }
 
 /**
- * Toggle dua posisi di dalam kepala kartu — bentuk pill yang sama untuk kedua
+ * Toggle dua posisi di dalam kepala kartu - bentuk pill yang sama untuk kedua
  * panel (Kekayaan: Investasi/Properti · Hutang: Hutang/Piutang). Posisi aktif
  * meluncur dengan `layoutId` per kartu (`id`) supaya kedua kartu tidak saling
  * menarik pill satu sama lain.
@@ -954,14 +954,14 @@ function PanelToggle({
   )
 }
 
-/** 8A — empty state investasi: nurturing, langsung kasih jalan keluar */
+/** 8A - empty state investasi: nurturing, langsung kasih jalan keluar */
 function EmptyInvestasi({
   onAdd,
   contextLine,
 }: {
   onAdd: () => void
   /**
-   * Judul khusus konteks (paket 47) — diisi HANYA kalau user punya aset, tapi
+   * Judul khusus konteks (paket 47) - diisi HANYA kalau user punya aset, tapi
    * tidak satu pun di konteks yang sedang dibaca. Kalau daftarnya memang kosong
    * total, copy umum tetap dipakai ("belum ada aset") supaya pesannya tidak
    * menyalahkan konteks.
@@ -987,6 +987,6 @@ function EmptyInvestasi({
   )
 }
 
-/** Toggle privasi halaman kini komponen baku GLOBAL (audit UX #7) — satu bentuk
+/** Toggle privasi halaman kini komponen baku GLOBAL (audit UX #7) - satu bentuk
  *  tombol mata yang sama di semua halaman. Lihat <GlobalPrivacyToggle />. */
 

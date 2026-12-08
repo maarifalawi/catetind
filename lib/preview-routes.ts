@@ -1,7 +1,7 @@
 /* ── RUTE PREVIEW DESAIN (DEV SAJA) ──────────────────────────────────────────
    Beberapa layar app hanya bisa dilihat setelah login DAN punya paket aktif
-   (`/app/onboarding` salah satunya). Untuk meninjau desainnya — tanpa membuat
-   akun, tanpa mengotori akun pemilik — ada rute preview yang merender komponen
+   (`/app/onboarding` salah satunya). Untuk meninjau desainnya - tanpa membuat
+   akun, tanpa mengotori akun pemilik - ada rute preview yang merender komponen
    layarnya APA ADANYA: tanpa sesi, tanpa data akun, tanpa gerbang paket.
 
    ATURAN YANG MENGIKAT (jangan dilonggarkan):
@@ -19,7 +19,7 @@
         tidak pernah dikirim sebagai milik akun.
      4. Rute preview tidak boleh dipakai untuk menguji alur yang MENULIS ke
         server: `POST /api/onboarding` di sana dijawab 401 karena tidak ada
-        sesi — itu memang disengaja.
+        sesi - itu memang disengaja.
 
    Kenapa dipisah ke file murni: `middleware.ts` (edge) dan halaman preview
    (server component) harus membaca SATU daftar dan SATU gerbang, supaya tidak
@@ -27,7 +27,7 @@
 import { matchesRoute } from './route-match'
 
 export const PREVIEW_ROUTES = [
-  /** `/app/onboarding` tanpa sesi — untuk review desain flow 3 langkah */
+  /** `/app/onboarding` tanpa sesi - untuk review desain flow 3 langkah */
   '/preview-onboarding',
 ] as const
 

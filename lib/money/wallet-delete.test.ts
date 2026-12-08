@@ -37,11 +37,11 @@ import { WALLET_SEED } from '@/lib/wallets'
 /* ── Test HAPUS DOMPET (paket 62 · temuan audit #2) ──────────────────────────
    Sampai paket 61 `DELETE /api/wallets/:id` sudah ADA di server tapi tidak punya
    satu pun pemanggil: user bisa menambah dompet, mengoreksi saldonya, memindahkan
-   dananya — tapi tidak bisa membuangnya. Yang diuji di sini bukan "ada tombolnya",
+   dananya - tapi tidak bisa membuangnya. Yang diuji di sini bukan "ada tombolnya",
    melainkan janji-janji yang gampang rusak:
 
      1. hapus dompet TIDAK boleh merusak invariant ledger (`Σ baris = Σ saldo −
-        Σ opening`) — penjaganya menolak tulisan yang membuang dompet tanpa
+        Σ opening`) - penjaganya menolak tulisan yang membuang dompet tanpa
         menangani barisnya, jadi bentuk "hapus"-nya tombstone;
      2. saldo dompet LAIN tidak boleh bergerak sedikit pun;
      3. uang yang sudah keluar TIDAK kembali dan catatannya tetap ada di Riwayat
@@ -51,7 +51,7 @@ import { WALLET_SEED } from '@/lib/wallets'
      6. tombstone bertahan setelah refresh/hidrasi, dan Undo benar-benar
         mengembalikan (bukan cuma menjanjikan). */
 
-/** invariant lengkap dari snapshot hidup — bentuk yang sama dengan `assertSnapshot` */
+/** invariant lengkap dari snapshot hidup - bentuk yang sama dengan `assertSnapshot` */
 function assertStillBalanced(snapshot: MoneySnapshot) {
   assertLedgerInvariant(snapshot.rows, {
     openings: Object.fromEntries(snapshot.wallets.map((wallet) => [wallet.id, wallet.opening])),
@@ -91,7 +91,7 @@ describe('hapus dompet = tombstone, invariant tetap seimbang', () => {
     expect(cashTotal(after)).toBe(1_800_000)
     expect(walletBalance(after, 'bca')).toBe(1_450_000)
     expect(walletBalance(after, 'gopay')).toBe(350_000)
-    /* `walletBalance` dompet yang dihapus tetap bisa dibaca — dipakai laporan &
+    /* `walletBalance` dompet yang dihapus tetap bisa dibaca - dipakai laporan &
        file ekspor, dan itu yang membuat selisih total bisa dipertanggungjawabkan */
     expect(walletBalance(after, 'tunai')).toBe(50_000)
     expect(removedWalletSeeds(after).map((wallet) => wallet.id)).toEqual(['tunai'])
@@ -140,7 +140,7 @@ describe('hapus dompet = tombstone, invariant tetap seimbang', () => {
     /* Total Saldo turun sebesar saldo Tunai SAAT dihapus (Rp 30.000), bukan Rp 50.000:
        pengeluaran Rp 20.000 yang sudah tercatat tetap terhitung sebagai sudah keluar */
     expect(cashTotal(after)).toBe(1_800_000)
-    /* catatannya TIDAK ikut hilang — kanon §4.5: yang dihapus dompetnya, bukan uangnya */
+    /* catatannya TIDAK ikut hilang - kanon §4.5: yang dihapus dompetnya, bukan uangnya */
     const rows = recordedTransactions(after)
     expect(rows).toHaveLength(1)
     expect(rows[0]).toMatchObject({ name: 'Parkir', wallet: 'Tunai', amount: 20_000 })
@@ -198,7 +198,7 @@ describe('pagar tulis: tidak ada uang baru di dompet yang sudah dihapus', () => 
     const row = postExpense({ walletId: 'bca', amount: 10_000, note: 'Kopi' })!
     removeWalletAccount('gopay')
 
-    /* paket 102 — dulu pemeriksaannya memakai SEMUA dompet (termasuk tombstone),
+    /* paket 102 - dulu pemeriksaannya memakai SEMUA dompet (termasuk tombstone),
        jadi catatan bisa dipindah ke dompet yang tidak muncul di halaman mana pun
        dan namanya berubah jadi kosong. */
     expect(editRow(row.seq, { walletId: 'gopay' })).toBeNull()
@@ -214,7 +214,7 @@ describe('pagar tulis: tidak ada uang baru di dompet yang sudah dihapus', () => 
     removeWalletAccount('gopay')
 
     /* uang yang sudah keluar tidak boleh kehilangan riwayatnya hanya karena
-       dompetnya dibuang user — memperbaiki nominal/catatan tetap sah */
+       dompetnya dibuang user - memperbaiki nominal/catatan tetap sah */
     const edited = editRow(row.seq, { name: 'Kopi susu', amount: 12_000 })
     expect(edited).not.toBeNull()
     expect(getMoneySnapshot().rows.find((item) => item.id === row.id)?.note).toBe('Kopi susu')
@@ -307,7 +307,7 @@ describe('jejak analitik hapus dompet', () => {
 
     expect(seen).toHaveLength(1)
     expect(seen[0].name).toBe('wallet_deleted')
-    /* hanya konteks & ada-tidaknya catatan — nama dompet & nominalnya tidak ikut */
+    /* hanya konteks & ada-tidaknya catatan - nama dompet & nominalnya tidak ikut */
     expect(seen[0].payload).toEqual({ scope: 'keluarga', had_rows: true })
   })
 })

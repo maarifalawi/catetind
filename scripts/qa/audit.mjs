@@ -1,5 +1,5 @@
 /**
- * scripts/qa/audit.mjs — sapuan halaman nyata di Chromium (HP 390×844 & desktop 1280×800).
+ * scripts/qa/audit.mjs - sapuan halaman nyata di Chromium (HP 390×844 & desktop 1280×800).
  *
  * Yang diperiksa per halaman:
  *   · halaman benar-benar terbuka (tidak terlempar ke /login atau /checkout)
@@ -264,6 +264,6 @@ log(`\nRingkasan: ${results.length - failed.length}/${results.length} lulus · $
 fs.writeFileSync('qa-audit-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} — ${f.detail}`)
+  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} - ${f.detail}`)
   process.exit(1)
 }

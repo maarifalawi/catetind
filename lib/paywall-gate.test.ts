@@ -1,5 +1,5 @@
 /**
- * Gerbang paket — kontrak yang tidak boleh regresi:
+ * Gerbang paket - kontrak yang tidak boleh regresi:
  *   · user login TANPA paket aktif → 307 ke /checkout (halaman harga);
  *   · user login DENGAN paket aktif → halaman app dirender;
  *   · backend gagal dibaca → lolos (jangan menuduh pelanggan belum bayar);
@@ -74,7 +74,7 @@ beforeEach(() => {
   })
 })
 
-describe('middleware — gerbang paket', () => {
+describe('middleware - gerbang paket', () => {
   it('login tanpa paket → /checkout, bukan Dashboard', async () => {
     const response = await middleware(signedInRequest('/app'))
 
@@ -97,7 +97,7 @@ describe('middleware — gerbang paket', () => {
     }
   })
 
-  it('query halaman app TIDAK menjadi query checkout — hanya disimpan di `lanjut`', async () => {
+  it('query halaman app TIDAK menjadi query checkout - hanya disimpan di `lanjut`', async () => {
     const response = await middleware(signedInRequest('/wallet?tab=akun'))
 
     const url = new URL(paywallLocation(response) ?? '')

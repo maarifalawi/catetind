@@ -9,7 +9,7 @@ import { restConfigured, restFetch } from '@/lib/supabase/rest'
      · belum ada (sekarang: pembayaran/Midtrans belum aktif) → `{ items: [],
        firstHere: true }`.
 
-   `firstHere: true` = "kamu yang pertama di sini" — keadaan yang BENAR saat belum
+   `firstHere: true` = "kamu yang pertama di sini" - keadaan yang BENAR saat belum
    ada pembelian, bukan angka fiktif. Komponen landing sudah dibentuk untuk
    menerima bentuk ini. */
 

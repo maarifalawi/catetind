@@ -11,18 +11,18 @@ import { CALENDAR_NOTE_TYPES, shortDateLabel } from '@/lib/data/calendar'
 
 /* ── Modal "Tambah Catatan di Tgl X" (2B Zero-Friction Backdating) ────────────
    Masalah yang diselesaikan: user men-tap tanggal 15 di kalender, lalu ditanya
-   lagi "tanggal berapa?" — itu friksi yang bikin orang malas backdating.
+   lagi "tanggal berapa?" - itu friksi yang bikin orang malas backdating.
 
    Solusinya: modal ini MEMBAWA tanggal terpilih dari kalender. Field tanggal
    langsung terisi dan TERKUNCI (chip 🔒), jadi alurnya cuma: ketik nominal →
    Catat → selesai. Kalau memang perlu, user boleh membukanya lewat "Ubah
-   tanggal" — tapi jalur defaultnya nol langkah tambahan.
+   tanggal" - tapi jalur defaultnya nol langkah tambahan.
 
    Shell-nya memakai `BudgetSheet` (bottom sheet di mobile, dialog di desktop)
-   dan isi formnya `TransactionInputEngine` — SATU sumber kebenaran form
+   dan isi formnya `TransactionInputEngine` - SATU sumber kebenaran form
    transaksi di seluruh app, bukan form baru yang perilakunya bisa menyimpang.
 
-   PAKET 49 — sheet ini juga menetapkan DUA hal yang bukan urusan tampilan:
+   PAKET 49 - sheet ini juga menetapkan DUA hal yang bukan urusan tampilan:
 
      • TIPE yang ditawarkan cuma pemasukan & pengeluaran (`CALENDAR_NOTE_TYPES`).
        "Pindah dana" tidak ada di sini selama alur pindah dana (dua sisi ledger)
@@ -40,11 +40,11 @@ import { CALENDAR_NOTE_TYPES, shortDateLabel } from '@/lib/data/calendar'
  * Draft yang dikirim sheet: draft engine + tanggal yang dibawa kalender.
  *
  * `date` di sini WAJIB (di `TransactionDraft` ia opsional) karena panel ini
- * memang selalu mencatat di tanggal tertentu — itulah gunanya backdating.
+ * memang selalu mencatat di tanggal tertentu - itulah gunanya backdating.
  * `clientTxId` dari engine diteruskan apa adanya supaya double-tap tetap ditolak
  * store, dan `wallet` dibiarkan kosong: dompet diisi pemanggil lewat
  * `useTransactionSubmit(fallbackWallet)`, pola yang sama dengan dua shell input
- * lain (FAB & modal web) — jadi tidak ada dompet yang di-hardcode di halaman.
+ * lain (FAB & modal web) - jadi tidak ada dompet yang di-hardcode di halaman.
  */
 export type CalendarNoteInput = TransactionDraft & {
   /** tanggal catatan `YYYY-MM-DD` */
@@ -62,7 +62,7 @@ export function AddCalendarNoteSheet({
   onClose: () => void
   /** tanggal terpilih di Macro Heatmap (`YYYY-MM-DD`) */
   date: string
-  /** dompet tujuan catatan (dari konteks uang aktif) — ditampilkan apa adanya */
+  /** dompet tujuan catatan (dari konteks uang aktif) - ditampilkan apa adanya */
   walletName: string
   /**
    * Diteruskan ke `useTransactionSubmit()` pemanggil: TULIS → TUTUP → toast.
@@ -132,7 +132,7 @@ export function AddCalendarNoteSheet({
              user berhak tahu catatannya masuk ke dompet mana. Chip-nya memakai
              `sourceLabel` engine yang sama dengan halaman Joint Wallet. */
           sourceLabel={walletName}
-          /* hanya pemasukan & pengeluaran — lihat CALENDAR_NOTE_TYPES */
+          /* hanya pemasukan & pengeluaran - lihat CALENDAR_NOTE_TYPES */
           types={CALENDAR_NOTE_TYPES}
           onSubmitted={(payload) => {
             /* tanggal dari sheet (terkunci atau hasil "Ubah tanggal") digabung

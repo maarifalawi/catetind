@@ -9,7 +9,7 @@ import { MONTHLY_TARGET_CARD_COPY as COPY } from '@/lib/data/monthly-review'
 import { useLiveFunds } from '@/lib/money/funds-store'
 
 /**
- * Kartu kecil "Target bulan ini" di Home — efek NYATA dari ritual bulanan.
+ * Kartu kecil "Target bulan ini" di Home - efek NYATA dari ritual bulanan.
  *
  * Kenapa ada: modal Monthly Review hanya muncul sendiri tanggal 1–3. Tanpa kartu
  * ini, target yang sudah dipilih user akan "tersimpan sunyi" (tidak terlihat di
@@ -21,7 +21,7 @@ import { useLiveFunds } from '@/lib/money/funds-store'
  *
  * Nama & saran bulanan celengan dibaca dari STORE (`useFundsStore()`), bukan
  * konstanta: kalau celengan yang dipilih ternyata sudah dihapus/diganti nama,
- * kartu ini ikut menyesuaikan — dan celengan yang baru ditanam juga langsung
+ * kartu ini ikut menyesuaikan - dan celengan yang baru ditanam juga langsung
  * dikenali. Nominal sarannya tetap dari `monthlyNeeded()` yang sama dengan
  * /budget, jadi angkanya tidak bisa berbeda antar layar.
  *
@@ -64,7 +64,7 @@ export const MonthlyTargetCard = memo(function MonthlyTargetCard({
         </span>
         <span className="min-w-0 flex-1">
           {/* tanpa `truncate`: judul keadaan kosong ("Belum ada target bulan
-              ini") tidak boleh berakhir jadi ellipsis di 375px — lebih baik
+              ini") tidak boleh berakhir jadi ellipsis di 375px - lebih baik
               turun baris, teksnya tetap utuh. */}
           <span className="block text-[14px] leading-snug font-medium break-words text-forest">
             {savedThisMonth ? COPY.savingsLabel(money(amount)) : COPY.emptyTitle}
@@ -85,7 +85,7 @@ export const MonthlyTargetCard = memo(function MonthlyTargetCard({
         </span>
       </button>
 
-      {/* pintasan ke halaman yang MEMANG punya alur setor — kartu ini tidak
+      {/* pintasan ke halaman yang MEMANG punya alur setor - kartu ini tidak
           menduplikasi logika setoran celengan */}
       {showFundLink && (
         <div className="border-t border-soil/8 px-4 py-2">

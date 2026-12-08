@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest'
    Inilah satu-satunya tempat izin admin diberikan. Test ini memakai sesi
    PALSU: pengunjung tanpa sesi, sesi yang gagal diverifikasi, user biasa, dan
    pemilik. Yang dijaga: dashboard bisnis tidak pernah terbuka untuk tiga yang
-   pertama — termasuk saat klien Supabase tidak tersedia.
+   pertama - termasuk saat klien Supabase tidak tersedia.
    ────────────────────────────────────────────────────────────────────────── */
 
 vi.mock('@/lib/supabase/server', () => ({ serverSupabase: vi.fn() }))

@@ -10,9 +10,9 @@ import { readSupabaseSession } from '@/lib/supabase/session-cookie'
 import { restConfigured } from '@/lib/supabase/rest'
 import { readCallerPlan } from './plan'
 
-/* ── GUARD KEMAMPUAN (SERVER) — kunci fitur yang BENAR-BENAR terkunci ────────
+/* ── GUARD KEMAMPUAN (SERVER) - kunci fitur yang BENAR-BENAR terkunci ────────
    Permintaan produk: "kalau ada orang yang subs paket bawah, fitur-fitur paket atas itu
-   di-lock". Menyembunyikan tombol saja bukan kunci — endpoint harus menolak.
+   di-lock". Menyembunyikan tombol saja bukan kunci - endpoint harus menolak.
    Karena itu route `/api/ai/*` memanggil `requireCapability()` sebelum
    menyentuh provider: paket yang tidak punya kemampuan itu dijawab 403.
 
@@ -25,7 +25,7 @@ import { readCallerPlan } from './plan'
      · Tidak ada sesi & backend terkonfigurasi → 401. Fitur berbayar tidak
        dilayani untuk pemanggil anonim di produksi.
      · Ada sesi, tapi baca database GAGAL → 503. Fail-CLOSED dan jujur
-       ("belum bisa diperiksa") — bukan 200 yang berpura-pura aman.
+       ("belum bisa diperiksa") - bukan 200 yang berpura-pura aman.
      · Paket terbaca & tidak punya kemampuan → 403 + nama paket pembukanya,
        supaya UI bisa menyebut jalan keluarnya tanpa menebak. */
 

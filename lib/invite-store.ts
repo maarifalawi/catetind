@@ -16,12 +16,12 @@ import { INVITE_TTL_MS } from './data/joint-invite'
 
    Di repo demo ini storagenya `localStorage` (`catet-ind-invites`) + cache di
    memori modul. Konsekuensi yang WAJIB dinyatakan jujur:
-     • kode yang dibuat user hidup di PERANGKATNYA, bukan di server — jadi kode
+     • kode yang dibuat user hidup di PERANGKATNYA, bukan di server - jadi kode
        itu tidak bisa dipakai orang lain di perangkat lain (di produksi harus
        `POST /api/joint/invite` + `GET /api/joint/invite/:code`);
      • status invite adalah otorisasi, jadi di produksi ia WAJIB dibaca di server,
        bukan dari localStorage. Yang bisa dipakai dari file ini adalah LOGIKA-nya
-       (`resolveInviteFrom`/`consumeInviteIn`) — sudah murni & teruji.
+       (`resolveInviteFrom`/`consumeInviteIn`) - sudah murni & teruji.
    Yang sudah nyata di demo: validasi 24 jam, sekali pakai, dan satu kode per
    dompet berlaku sungguhan (bukan copy).
 
@@ -47,7 +47,7 @@ function isInviteRecord(value: unknown): value is InviteRecord {
   )
 }
 
-/** record yang dibuat user (di perangkat ini) — hanya ini yang dipersist */
+/** record yang dibuat user (di perangkat ini) - hanya ini yang dipersist */
 function storedRecords(): InviteRecord[] {
   if (g.catetindInvites) return g.catetindInvites
   let parsed: InviteRecord[] = []
@@ -70,7 +70,7 @@ function persist(): void {
   try {
     window.localStorage.setItem(INVITE_STORAGE_KEY, JSON.stringify(storedRecords()))
   } catch {
-    /* private mode / kuota penuh — kode tetap hidup sampai tab ditutup */
+    /* private mode / kuota penuh - kode tetap hidup sampai tab ditutup */
   }
 }
 
@@ -115,7 +115,7 @@ export function createInvite(walletId: string, now = Date.now()): InviteRecord {
   return fresh
 }
 
-/** status undangan dari kode — satu-satunya pintu yang dipakai halaman /join */
+/** status undangan dari kode - satu-satunya pintu yang dipakai halaman /join */
 export function resolveInvite(code: string, now = Date.now()): ResolvedInvite {
   return resolveInviteFrom(inviteRecords(), code, now)
 }
@@ -125,7 +125,7 @@ export function resolveInvite(code: string, now = Date.now()): ResolvedInvite {
  *
  * Kode buatan user sudah hidup di simpanan, jadi cukup ditandai. Kode SEED DEMO
  * (mis. tautan review "Valid" di kaki /join) cuma ada di memori, jadi ia
- * DIPROMOSIKAN ke simpanan begitu dipakai — kalau tidak, kode yang sama akan
+ * DIPROMOSIKAN ke simpanan begitu dipakai - kalau tidak, kode yang sama akan
  * terlihat valid lagi setelah reload dan janji "cuma bisa dipakai 1x" jadi palsu
  * tepat di layar yang memamerkannya.
  */
@@ -170,7 +170,7 @@ export function resetInviteStore(): void {
  *
  * Dipakai modal /joint supaya kode yang dibaca dari `invite_codes` (mis.
  * `H9FKJF` yang masih berlaku) tampil dengan masa berlaku YANG SAMA seperti di
- * server — bukan dibuat ulang secara lokal. Tanpa ini, membuka modal lagi akan
+ * server - bukan dibuat ulang secara lokal. Tanpa ini, membuka modal lagi akan
  * mengarang kode baru dan (karena `catetind_create_invite` mencabut kode aktif
  * sebelumnya) mematikan kode yang sudah dibagikan.
  *
@@ -193,7 +193,7 @@ export function adoptInviteFromServer(
   if (existing) {
     existing.walletId = walletId
     existing.expiresAt = expires
-    /* server berkata `used_by = null` (masih berlaku) — itu yang menang */
+    /* server berkata `used_by = null` (masih berlaku) - itu yang menang */
     existing.usedBy = null
     persist()
     return existing
@@ -213,7 +213,7 @@ export function adoptInviteFromServer(
 
 /* ── STATUS DARI SERVER (paket 45) ──────────────────────────────────────────
    Kode undangan yang hidup di database (dibuat di perangkat lain) tidak dikenal
-   simpanan lokal, jadi `resolveInvite()` akan bilang `unknown` — padahal
+   simpanan lokal, jadi `resolveInvite()` akan bilang `unknown` - padahal
    jawabannya sudah ada di server. Fungsi di bawah menyerap jawaban itu ke bentuk
    yang SUDAH dipakai halaman /join (`ResolvedInvite`), yaitu dengan mencatat
    fakta "kode ini sudah dipakai / kedaluwarsa" sebagai record lokal.
@@ -221,7 +221,7 @@ export function adoptInviteFromServer(
    Kenapa tidak mengembalikan objek `ResolvedInvite` buatan sendiri: bentuk itu
    membawa `validUntilLabel`/`inviterName` yang disusun `resolveInviteFrom()`
    (copy kanon /join). Menyusunnya ulang di komponen berarti dua tempat yang bisa
-   berbeda soal copy — persis yang dihindari CONTEXT-WAJIB §4. */
+   berbeda soal copy - persis yang dihindari CONTEXT-WAJIB §4. */
 
 /**
  * Catat status dari server. Mengembalikan `true` kalau ada yang berubah, supaya

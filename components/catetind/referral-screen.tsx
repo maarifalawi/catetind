@@ -35,14 +35,14 @@ import {
 } from '@/lib/data/referral'
 import { refreshReferral, useReferral } from '@/lib/money/referral-store'
 
-/* ── Ajak Teman (/referral) — SATU PEKERJAAN: membuat user menekan Bagikan.
+/* ── Ajak Teman (/referral) - SATU PEKERJAAN: membuat user menekan Bagikan.
    Konten dibaca sebagai satu alur dari atas ke bawah:
 
-     1. Reward Kamu        — apa yang user dapat
-     2. Link Referral Kamu — tinggal salin / bagikan
-     3. Pencapaian Kamu    — tiga angka + total reward dalam SATU blok
-     4. Riwayat Teman    — dikelompokkan per status
-     5. Cara kerja       — accordion tertutup default
+     1. Reward Kamu        - apa yang user dapat
+     2. Link Referral Kamu - tinggal salin / bagikan
+     3. Pencapaian Kamu    - tiga angka + total reward dalam SATU blok
+     4. Riwayat Teman    - dikelompokkan per status
+     5. Cara kerja       - accordion tertutup default
 
    SUMBER DATA (perbaikan P0): seluruh angka & kode datang dari
    `useReferral()` → `GET /api/referral/me` (RPC `catetind_referral_overview()`,
@@ -62,7 +62,7 @@ import { refreshReferral, useReferral } from '@/lib/money/referral-store'
 /** cubic-bezier khas app: masuk cepat lalu settle lembut (animasi accordion 4D) */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
-/** label kecil di atas judul kartu — satu gaya untuk semua kartu halaman ini */
+/** label kecil di atas judul kartu - satu gaya untuk semua kartu halaman ini */
 const CARD_EYEBROW = 'text-[11px] font-medium uppercase tracking-[0.14em] text-forest-muted'
 
 /**
@@ -85,20 +85,20 @@ function formatJoinedAt(iso: string): string {
 }
 
 export function ReferralScreen() {
-  /** accordion 4D — tertutup default, teks langkah baru dibaca kalau diminta */
+  /** accordion 4D - tertutup default, teks langkah baru dibaca kalau diminta */
   const [howItWorksOpen, setHowItWorksOpen] = useState(false)
   /** micro-feedback 2 detik di tombol Copy (pola sama dengan InstallQrHandoff) */
   const [copied, setCopied] = useState(false)
 
   const state = useReferral()
   const referralCode = state.code
-  /** link yang benar-benar dibagikan — `null` = belum ada kode, jangan mengarang */
+  /** link yang benar-benar dibagikan - `null` = belum ada kode, jangan mengarang */
   const referralLink = referralCode ? buildReferralLinkText(referralCode) : null
   const reward = getReferrerReward()
 
   /* ── AKSI ───────────────────────────────────────────────────────────────── */
 
-  /** 3C — salin LINK saja (tanpa kalimat share) */
+  /** 3C - salin LINK saja (tanpa kalimat share) */
   async function handleCopyLink() {
     if (!referralLink) return
     try {
@@ -112,7 +112,7 @@ export function ReferralScreen() {
   }
 
   /**
-   * 3D — Web Share API dulu (satu payload: judul + kalimat + link unik).
+   * 3D - Web Share API dulu (satu payload: judul + kalimat + link unik).
    * Pengecekan pakai `typeof` (bukan `'share' in navigator`) supaya TypeScript
    * tidak mempersempit tipe `navigator` menjadi `never` di cabang fallback.
    *
@@ -135,7 +135,7 @@ export function ReferralScreen() {
           description: 'Reward cair otomatis begitu temanmu membeli paket.',
         })
       } catch {
-        /* user membatalkan dialog share — bukan error, jangan bikin toast ganggu */
+        /* user membatalkan dialog share - bukan error, jangan bikin toast ganggu */
       }
       return
     }
@@ -157,7 +157,7 @@ export function ReferralScreen() {
   /* ── RENDER ─────────────────────────────────────────────────────────────── */
   return (
     <ScreenShell>
-      {/* HEADER — judul saja. Eyebrow lama & tiga chip (kode/klik/beli)
+      {/* HEADER - judul saja. Eyebrow lama & tiga chip (kode/klik/beli)
           dicabut: kode sudah ada di kartu link, angka sudah ada di blok
           pencapaian. */}
       <header className="mt-4 flex items-start justify-between gap-3 lg:mt-0">
@@ -230,7 +230,7 @@ export function ReferralScreen() {
 /* ── komponen kecil halaman ini ───────────────────────────────────────────── */
 
 /**
- * REWARD LO — satu janji, satu kartu. Kalimat reward datang dari
+ * REWARD LO - satu janji, satu kartu. Kalimat reward datang dari
  * `getReferrerReward()` supaya tidak mungkin berbeda dari aturan produk. Baris
  * kedua adalah sisi lain program dua arah: apa yang didapat TEMAN saat checkout.
  */
@@ -255,7 +255,7 @@ export function RewardCard({ reward }: { reward: RewardCopy }) {
 }
 
 /**
- * LINK REFERRAL LO — label, link, dan dua aksi. Satu-satunya informasi tambahan
+ * LINK REFERRAL LO - label, link, dan dua aksi. Satu-satunya informasi tambahan
  * (janji privasi) hidup di balik ikon info.
  *
  * `disabled` = belum ada kode yang bisa dibagikan. Kedua tombol MATI dan
@@ -280,7 +280,7 @@ export function ShareCard({
       <div className="flex items-center justify-between gap-2">
         <p className={CARD_EYEBROW}>Link Referral Kamu</p>
 
-        {/* 3E — segel privasi dipindah ke tooltip. `title` tetap jadi cadangan
+        {/* 3E - segel privasi dipindah ke tooltip. `title` tetap jadi cadangan
             native; hover/focus menampilkan kalimat lengkapnya. */}
         <span
           tabIndex={0}
@@ -342,7 +342,7 @@ export function ShareCard({
   )
 }
 
-/** server belum menjawab — jangan menampilkan angka apa pun sebelum itu */
+/** server belum menjawab - jangan menampilkan angka apa pun sebelum itu */
 function LoadingCard() {
   return (
     <section className="rounded-[1.75rem] bg-cream p-5 ring-1 ring-soil/12 sm:p-6">
@@ -372,7 +372,7 @@ function LoadFailedCard({ onRetry }: { onRetry: () => void }) {
 }
 
 /**
- * PENCAPAIAN LO — tiga angka + total reward dalam SATU blok. Angka besar &
+ * PENCAPAIAN LO - tiga angka + total reward dalam SATU blok. Angka besar &
  * tebal, label kecil & redup; total reward duduk di bawah garis pemisah sebagai
  * ringkasan, bukan kartu kedua.
  *
@@ -429,14 +429,14 @@ export function AchievementCard({
   )
 }
 
-/** kelompok riwayat — urutan tetap: yang sudah membayar dulu, baru yang menunggu */
+/** kelompok riwayat - urutan tetap: yang sudah membayar dulu, baru yang menunggu */
 const FRIEND_GROUPS = [
   { id: 'converted', label: 'Sudah Beli', converted: true },
   { id: 'pending', label: 'Menunggu Pembayaran', converted: false },
 ] as const
 
 /**
- * RIWAYAT TEMAN — dikelompokkan per status dengan pembatas tipis (pola yang
+ * RIWAYAT TEMAN - dikelompokkan per status dengan pembatas tipis (pola yang
  * sama dengan "Akan Datang" / "Sudah Dibayar" di halaman Tagihan). Status
  * dibawa oleh kelompok + tint baris, jadi tiap baris cukup nama & tanggal.
  *
@@ -511,7 +511,7 @@ export function FriendHistoryCard({ friends }: { friends: ReferralFriend[] }) {
 }
 
 /**
- * 4D — Accordion "Bagaimana cara kerjanya?": tiga langkah, tertutup default.
+ * 4D - Accordion "Bagaimana cara kerjanya?": tiga langkah, tertutup default.
  * Pola buka/tutupnya sama dengan "Detail per Aset" di halaman Kekayaan
  * (AnimatePresence + tinggi auto + chevron berputar) supaya bahasa geraknya
  * konsisten lintas halaman.

@@ -9,7 +9,7 @@ import { INITIAL_DEBTS, INITIAL_INVESTMENTS, compactMoney, type Debt } from './w
 
 /* ── SMOKE TEST REDESAIN HALAMAN KEKAYAAN & HUTANG ───────────────────────────
    Mengunci janji desain yang tidak terlihat dari tipe:
-   · angka Net Worth tidak pernah dipotong (`truncate`) — versi ringkas + nominal
+   · angka Net Worth tidak pernah dipotong (`truncate`) - versi ringkas + nominal
      penuh sebagai sub-label;
    · donut & legendanya hilang saat aset tinggal satu;
    · aksi Edit/Hapus Investasi berupa ikon inline (bukan baris tombol lebar);
@@ -17,7 +17,7 @@ import { INITIAL_DEBTS, INITIAL_INVESTMENTS, compactMoney, type Debt } from './w
      section PLATFORM kedua, tanpa badge "Mulai dari sini", tanpa copy onboarding,
      dan label jatuh tempo hanya muncul kalau tanggalnya ada.
 
-   Render memakai `react-dom/server` (environment node, tanpa DOM) — pola yang
+   Render memakai `react-dom/server` (environment node, tanpa DOM) - pola yang
    sama dengan `lib/data/bills-design.test.ts` & `calendar-design.test.ts`. */
 
 const render = (element: ReturnType<typeof createElement>) => renderToStaticMarkup(element)
@@ -105,7 +105,7 @@ describe('donut alokasi', () => {
       }),
     )
     expect(html).toContain('Alokasi Aset')
-    /* legenda lama satu-satunya <ul> di kartu ini — sekarang daftar aset yang
+    /* legenda lama satu-satunya <ul> di kartu ini - sekarang daftar aset yang
        jadi legenda, jadi donut tidak boleh punya daftar sendiri */
     expect(html).not.toContain('<ul')
   })

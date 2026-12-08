@@ -17,7 +17,7 @@ import type { TransactionType } from '@/lib/types'
    Ini RUMAH BARU tabel yang sejak paket 68 tinggal di dalam
    `recent-transactions-card.tsx`. Alasan ia pindah: halaman Riwayat & Insight
    (`history-transaction-row.tsx`) juga menampilkan transaksi yang sama, dan
-   sebelum paket 78 daftar di sana polos — dua halaman, satu data, dua bahasa
+   sebelum paket 78 daftar di sana polos - dua halaman, satu data, dua bahasa
    visual. Sekarang keduanya mengimpor tabel ini, jadi warna kategori kategori
    tidak mungkin berbeda antar-daftar (Dashboard, Riwayat & Insight, Dompet
    Detail, dan kalender yang memakai baris yang sama).
@@ -31,7 +31,7 @@ import type { TransactionType } from '@/lib/types'
    Nol warna baru: seluruh kelas di bawah meminjam palet kanon
    (`cantelope`/`thistle`/`plum`/`daisy`/`mint`/`sage`) yang sudah dipakai
    Dashboard sejak paket 68, dengan opasitas rendah supaya teks `text-forest`
-   tetap kontras — penjaga palet (`scripts/theme/audit-palette.mjs`) tetap hijau.
+   tetap kontras - penjaga palet (`scripts/theme/audit-palette.mjs`) tetap hijau.
    ───────────────────────────────────────────────────────────────────────── */
 
 export interface CategoryVisual {
@@ -39,9 +39,9 @@ export interface CategoryVisual {
   icon: LucideIcon
   /** tile ikon: gradient + drop shadow warna per keluarga (makin kuat saat hover) */
   tile: string
-  /** latar baris SOFT keluarga yang sama — inilah yang membuat daftar mudah dipindai */
+  /** latar baris SOFT keluarga yang sama - inilah yang membuat daftar mudah dipindai */
   row: string
-  /** chip kecil di baris meta/notes (kategori + jam) — tint keluarga yang sama */
+  /** chip kecil di baris meta/notes (kategori + jam) - tint keluarga yang sama */
   chip: string
 }
 
@@ -89,7 +89,7 @@ export const CATEGORY_VISUAL: Record<CategoryVisualKey, CategoryVisual> = {
   },
 }
 
-/** visual untuk kategori apa pun — kuncinya ditentukan `categoryVisualKey()` */
+/** visual untuk kategori apa pun - kuncinya ditentukan `categoryVisualKey()` */
 export function categoryVisualFor(category: string | null | undefined): CategoryVisual {
   return CATEGORY_VISUAL[categoryVisualKey(category)]
 }
@@ -100,11 +100,11 @@ export function categoryVisualFor(category: string | null | undefined): Category
  * `text`-nya TIDAK ditulis di sini: ia menunjuk `MONEY_TONE` (`lib/data/history`)
  * lewat `moneyToneFor()`, jadi cuma ada SATU definisi warna nominal di app ini.
  * Sebelum paket 78 kartu Dashboard punya tabel kedua (`ROW_TONE`) yang menulis
- * pengeluaran sebagai hijau pudar — sekarang nominal pengeluaran terracotta di
+ * pengeluaran sebagai hijau pudar - sekarang nominal pengeluaran terracotta di
  * SEMUA daftar, sesuai bahasa warna uang kanon.
  *
  * `badge` = lingkaran glyph arah di sudut tile (masuk ↙ mint, keluar ↗ plum,
- * pindah dana ⇄ tinta netral — net worth tidak berubah).
+ * pindah dana ⇄ tinta netral - net worth tidak berubah).
  */
 export const MONEY_ROW_VISUAL: Record<
   TransactionType,
@@ -120,7 +120,7 @@ export const MONEY_ROW_VISUAL: Record<
   },
 }
 
-/** visual nominal/badge satu tipe — total, tidak pernah `undefined` */
+/** visual nominal/badge satu tipe - total, tidak pernah `undefined` */
 export function moneyRowVisualFor(type: TransactionType) {
   return MONEY_ROW_VISUAL[type]
 }

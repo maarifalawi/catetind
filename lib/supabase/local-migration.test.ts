@@ -48,7 +48,7 @@ function fakeClient({
 
 afterEach(() => vi.clearAllMocks())
 
-describe('migrateLocalDataToServer — gerbang kepemilikan data', () => {
+describe('migrateLocalDataToServer - gerbang kepemilikan data', () => {
   it('data tanpa pemilik TIDAK diunggah tanpa persetujuan', async () => {
     const fake = fakeClient()
     client.mockReturnValue(fake)

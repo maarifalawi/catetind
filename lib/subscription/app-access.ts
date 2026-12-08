@@ -4,7 +4,7 @@ import { restConfigured, restFetch } from '@/lib/supabase/rest'
 /* ── GERBANG MASUK APP: HANYA PEMILIK PAKET AKTIF ───────────────────────────
    ATURAN PRODUK YANG MENGIKAT: halaman app (`/app`, `/wallet`, `/budget`,
    `/settings`, dst.) TIDAK BOLEH dirender untuk user yang belum membayar.
-   Sebelum file ini, middleware hanya memeriksa SESI — akibatnya user yang baru
+   Sebelum file ini, middleware hanya memeriksa SESI - akibatnya user yang baru
    mendaftar (belum berlangganan) tetap masuk Dashboard, dan itulah yang
    dilaporkan. Gerbang ini adalah pemeriksaan KEDUA setelah sesi:
 
@@ -36,7 +36,7 @@ export interface SubscriptionAccessRow {
   is_lifetime?: boolean | null
 }
 
-/** jawaban pembacaan akses — bentuknya sama dengan `CallerPlan` yang relevan */
+/** jawaban pembacaan akses - bentuknya sama dengan `CallerPlan` yang relevan */
 export interface CallerAccess {
   /** backend Supabase terkonfigurasi? kalau false, jawabannya "tidak tahu" */
   configured: boolean
@@ -86,7 +86,7 @@ export function appAccessDecision(access: CallerAccess): AppAccessDecision {
  * tetap harus bisa memantau bisnisnya; yang menjaga halaman itu adalah daftar
  * email admin di `lib/admin/access.ts`, bukan status langganannya.
  *
- * ⚠️ Jangan pindahkan rute ini ke `PUBLIC_ROUTES` — itu akan membukanya untuk
+ * ⚠️ Jangan pindahkan rute ini ke `PUBLIC_ROUTES` - itu akan membukanya untuk
  * pengunjung anonim, dan gerbang sesi di middleware ikut hilang.
  */
 const OWNER_ONLY_ROUTES = ['/admin'] as const
@@ -97,7 +97,7 @@ const OWNER_ONLY_ROUTES = ['/admin'] as const
  * Aturan produknya: yang berlangganan cukup PEMBUAT dompet. Anggota yang
  * diundang (akun gratis) harus bisa membuka `/joint` untuk memasukkan kode dan
  * memakai seluruh fitur dompet bersama selama dompetnya aktif. Isi data tetap
- * dijaga RLS (`joint_members`) — halaman ini hanya menampilkan pilihan
+ * dijaga RLS (`joint_members`) - halaman ini hanya menampilkan pilihan
  * "Buat / Gabung" bagi yang bukan anggota.
  */
 const MEMBER_ACCESS_ROUTES = ['/joint'] as const
@@ -105,7 +105,7 @@ const MEMBER_ACCESS_ROUTES = ['/joint'] as const
 /**
  * true = halaman ini bagian dari APP dan wajib punya paket aktif.
  *
- * Kebalikannya adalah `PUBLIC_ROUTES` (`lib/public-routes.ts`) — daftar yang
+ * Kebalikannya adalah `PUBLIC_ROUTES` (`lib/public-routes.ts`) - daftar yang
  * sama yang dipakai gerbang sesi. Jadi tidak ada daftar rute kedua: apa pun
  * yang boleh dibuka anonim (landing, login, checkout, bantuan publik, …) juga
  * boleh dibuka user yang belum membayar.

@@ -24,7 +24,7 @@ import { usePrivacy } from './privacy-provider'
    tautannya terpaksa menunjuk `/budget` generik, karena menautkan goal tampilan
    ke `/budget/1` ("Tiket Konser Coldplay") akan jadi tautan yang berbohong.
    Masalahnya cuma pindah, belum selesai: user menekan tautan yang menjanjikan
-   satu celengan, lalu tidak menemukan celengan itu di halaman tujuan — persis
+   satu celengan, lalu tidak menemukan celengan itu di halaman tujuan - persis
    pola yang dilarang kanon "jujur di setiap klaim" (PRD 244).
 
    Sekarang kartu membaca daftar yang SAMA dengan /budget & /budget/<id>:
@@ -36,13 +36,13 @@ import { usePrivacy } from './privacy-provider'
                             Baru" (sheet itu milik state `funds` di /budget;
                             menulis celengan dari Home = janji palsu).
 
-   Kartu ini sengaja GLOBAL (tanpa saringan `useMoneyContext()`) — alasannya
+   Kartu ini sengaja GLOBAL (tanpa saringan `useMoneyContext()`) - alasannya
    ditulis di `HOME_GOALS_COPY` (lib/data/home.ts), berdampingan dengan copy-nya
    supaya keputusan itu tidak bisa hilang dari konteksnya. */
 
 /* ── Tahap untuk Sinking Fund (PRD Domain 2C & 3B) ───────────────────────────
    Sebelumnya Tabungan Impian digambar sebagai circular progress bar biasa,
-   sementara widget terpisah berdiri sendiri tanpa konteks — jadi gamifikasi
+   sementara widget terpisah berdiri sendiri tanpa konteks - jadi gamifikasi
    terasa gimmick dan user tidak tahu APA yang menentukan tahapnya.
 
    Sekarang satu sumber: progress tabungan = TAHAP. Setiap setoran = satu
@@ -50,12 +50,12 @@ import { usePrivacy } from './privacy-provider'
 
    Dua helper di bawah tinggal di sini (bukan disalin ke kartu lain) supaya
    tabel tahap Home hanya ada SATU: kartu Tabungan Impian memakai keduanya untuk
-   badge & bar, dan kartu "Puzzle kamu" memakainya untuk papan puzzle — pada
+   badge & bar, dan kartu "Puzzle kamu" memakainya untuk papan puzzle - pada
    layar yang sama keduanya harus menyebut tahap yang sama untuk celengan yang
    sama. (Papannya sendiri sekarang HANYA di "Puzzle kamu"; kartu ini tidak lagi
-   menggambar papan kembar — lihat catatan di `HeroFund`.) */
+   menggambar papan kembar - lihat catatan di `HeroFund`.) */
 
-/** batas bawah tiap tahap dalam persen — SATU tabel untuk `stageFromPercent()`
+/** batas bawah tiap tahap dalam persen - SATU tabel untuk `stageFromPercent()`
  *  dan `stageBandProgress()`, jadi keduanya tidak mungkin berbeda pendapat */
 const STAGE_FLOOR = [0, 25, 50, 80] as const
 
@@ -66,7 +66,7 @@ export function stageFromPercent(pct: number): PlantStage {
   return 4 // Puzzle lengkap
 }
 
-/** progres DI DALAM tahap yang sedang berjalan (0–100) — jarak ke tahap
+/** progres DI DALAM tahap yang sedang berjalan (0–100) - jarak ke tahap
  *  berikutnya. Dipakai bar "menuju tahap berikutnya" di kartu Puzzle kamu supaya
  *  angkanya TURUNAN dari progres celengan, bukan angka pajangan terpisah yang
  *  bisa bertabrakan dengan persen di kartu sebelahnya. Tahap 4 = tahap terakhir
@@ -87,7 +87,7 @@ const SHORT_STAGE: Record<PlantStage, string> = {
   4: 'Lengkap',
 }
 
-/* warna pastel yang benar-benar berbeda per goal (olive · daisy · plum) —
+/* warna pastel yang benar-benar berbeda per goal (olive · daisy · plum) -
    senada dengan palet distribusi pengeluaran, jadi bahasa warna app konsisten */
 const TINTS = [
   'bg-hud-sage/25 text-forest',
@@ -96,7 +96,7 @@ const TINTS = [
 ]
 
 /** jalur tahap papan: awal tersusun → setengah jalan → hampir lengkap →
- *  puzzle lengkap. Warnanya menanjak dari terracotta ke olive lalu leaf —
+ *  puzzle lengkap. Warnanya menanjak dari terracotta ke olive lalu leaf -
  *  "kepingan yang makin terpasang", bukan progress bar generik. */
 function GrowthTrack({ pct, stage }: { pct: number; stage: PlantStage }) {
   return (
@@ -208,7 +208,7 @@ function EmptyGoals() {
   )
 }
 
-/** Hero — NOMINAL + TAHAP dari celengan yang paling perlu diingatkan
+/** Hero - NOMINAL + TAHAP dari celengan yang paling perlu diingatkan
  *  (`heroFundOf()` di lib/data/budget.ts). Nama, nominal, persen, dan tahap di
  *  sini TURUNAN dari `fund`; tidak ada satu pun angka yang ditulis manual, jadi
  *  bagian mana pun bisa ditelusuri ke /budget/<id>-nya.
@@ -216,7 +216,7 @@ function EmptyGoals() {
  *  REVISI (permintaan pemilik produk): PAPAN PUZZLE DICABUT dari kartu ini.
  *  Dulu kartu ini menggambar papan puzzle kecil sebagai "wajah" progres, padahal
  *  di sebelahnya ada kartu "Puzzle kamu" yang menggambar papan dari angka YANG
- *  SAMA — jadi satu layar punya dua papan kembar. Sekarang pembagiannya tegas:
+ *  SAMA - jadi satu layar punya dua papan kembar. Sekarang pembagiannya tegas:
  *    · kartu ini  → angka, badge tahap, dan bar progres (ringkas, tanpa papan);
  *    · Puzzle kamu → SATU-SATUNYA papan puzzle di Dashboard. */
 function HeroFund({ fund }: { fund: SinkingFundItem }) {
@@ -240,13 +240,13 @@ function HeroFund({ fund }: { fund: SinkingFundItem }) {
         </Link>
       </div>
 
-      {/* bar progres — tanpa badge tahap (diminta dihapus) dan tanpa ilustrasi,
+      {/* bar progres - tanpa badge tahap (diminta dihapus) dan tanpa ilustrasi,
           jadi seluruh lebar kartu terpakai oleh informasi yang benar-benar
           dibaca: seberapa jauh celengan ini jalan. */}
       <div className="relative mt-3">
         {/* kalimat penyemangat HANYA saat celengannya sudah penuh (tahap 4):
             teks berulang "Tiap setoran bikin celengan ini naik tahap…" DIHAPUS
-            (permintaan pemilik produk) — bar progres di bawah sudah mengatakan
+            (permintaan pemilik produk) - bar progres di bawah sudah mengatakan
             hal yang sama tanpa mengulanginya tiap kali. */}
         {stage === 4 && (
           <p className="mb-2 text-[12.5px] leading-snug text-forest-muted">
@@ -256,7 +256,7 @@ function HeroFund({ fund }: { fund: SinkingFundItem }) {
         <GrowthTrack pct={pct} stage={stage} />
       </div>
 
-      {/* NOMINAL — gaya minimalis (revisi pemilik produk): TIDAK ada lagi dua
+      {/* NOMINAL - gaya minimalis (revisi pemilik produk): TIDAK ada lagi dua
           baris berlabel "TERKUMPUL / TARGET" yang saling menyaingi. Satu label
           kecil di atas, satu angka besar sebagai pahlawan, dan target disebut
           sekali sebagai konteks ("dari Rp 30.000.000"). Nominalnya tetap milik
@@ -279,7 +279,7 @@ function HeroFund({ fund }: { fund: SinkingFundItem }) {
 }
 
 
-/** Baris mini — satu celengan lain di daftar yang sama. SELURUH baris jadi
+/** Baris mini - satu celengan lain di daftar yang sama. SELURUH baris jadi
  *  tautan ke `/budget/<id>` celengan itu (sasaran tap ibu jari jadi jauh lebih
  *  lapang daripada ikon panah 24px), dan panahnya tinggal penanda arah. */
 function MiniGoalRow({ fund, tintIndex }: { fund: SinkingFundItem; tintIndex: number }) {
@@ -308,7 +308,7 @@ function MiniGoalRow({ fund, tintIndex }: { fund: SinkingFundItem; tintIndex: nu
           <span className="text-[11.5px] font-medium text-forest">{SHORT_STAGE[stage]}</span>
           <span className="text-xs font-medium text-forest-muted tabular-nums">{pct}%</span>
           {/* ArrowUpRight (bukan ChevronDown): ikon ini MENUJU halaman, bukan
-              membuka baris — chevron ke bawah dulu menjanjikan expand yang
+              membuka baris - chevron ke bawah dulu menjanjikan expand yang
               tidak pernah ada */}
           <ArrowUpRight className="size-3.5 text-forest-muted" strokeWidth={2.2} aria-hidden />
         </div>
@@ -329,7 +329,7 @@ function MiniGoalRow({ fund, tintIndex }: { fund: SinkingFundItem; tintIndex: nu
   )
 }
 
-/** Kartu Tabungan Impian — daftarnya sekarang datang dari STORE celengan
+/** Kartu Tabungan Impian - daftarnya sekarang datang dari STORE celengan
  *  (`useLiveFunds()`), bukan konstanta `INITIAL_SINKING_FUNDS`:
  *  celengan yang ditanam di /budget dan setoran dari /budget/<id> langsung
  *  terlihat di sini, dan sebaliknya. Sebelum paket 46 kartu ini membaca
@@ -337,7 +337,7 @@ function MiniGoalRow({ fund, tintIndex }: { fund: SinkingFundItem; tintIndex: nu
  *  Sejak paket 60.2 daftarnya juga sudah disaring TOMBSTONE: celengan yang
  *  dihapus user tidak lagi tampil (dan tidak ikut dipotong di Jatah Hari Ini).
  *  Daftar awalnya tetap `INITIAL_SINKING_FUNDS` (lihat `SERVER_SNAPSHOT` di
- *  `lib/money/funds-store.ts`) — render server & render pertama client identik. */
+ *  `lib/money/funds-store.ts`) - render server & render pertama client identik. */
 export const MyGoalsCard = memo(function MyGoalsCard() {
   const funds = useLiveFunds()
   const hero = heroFundOf(funds)
@@ -345,7 +345,7 @@ export const MyGoalsCard = memo(function MyGoalsCard() {
   /* baris mini = SEMUA celengan selain hero; urutannya prioritas → progres
      (`sortFundsByUrgency`). Kurang dari 3 celengan ⇒ tampil apa adanya. */
   const rest = sortFundsByUrgency(funds).filter((fund) => fund.id !== hero?.id)
-  /* kewajiban setoran bulanan celengan hero — angka NYATA dari target/tenggat
+  /* kewajiban setoran bulanan celengan hero - angka NYATA dari target/tenggat
      (`monthlyNeeded()` yang sama dengan halaman detail), dipakai sebagai baris
      pendukung supaya dasar kartu tidak kosong saat dipasangkan dengan puzzle. */
   const monthlySetAside = hero ? monthlyNeeded(hero.target, hero.current, hero.deadline) : 0
@@ -365,7 +365,7 @@ export const MyGoalsCard = memo(function MyGoalsCard() {
                   bahasa visualnya sama dengan hero di atas & papan puzzle.
                   `justify-start` + `flex-1`: saat kartu dipasangkan dengan
                   tetangga yang lebih tinggi, ruang sisa dibagi sebagai jarak
-                  antar-baris — bukan menumpuk jadi satu lubang di dasar. */}
+                  antar-baris - bukan menumpuk jadi satu lubang di dasar. */}
               <div className="mt-2 flex flex-1 flex-col justify-start gap-2">
                 {rest.map((fund, i) => (
                   <MiniGoalRow key={fund.id} fund={fund} tintIndex={i} />
@@ -373,7 +373,7 @@ export const MyGoalsCard = memo(function MyGoalsCard() {
               </div>
             </div>
           )}
-          {/* SETORAN BULAN INI — baris pendukung (bukan hiasan): angka dari
+          {/* SETORAN BULAN INI - baris pendukung (bukan hiasan): angka dari
               `monthlyNeeded()` celengan hero, statusnya dari
               `contributedThisMonth`. Ditempatkan SEBELUM tautan penutup supaya
               dasar kartu terisi informasi, bukan ruang kosong. */}
@@ -388,7 +388,7 @@ export const MyGoalsCard = memo(function MyGoalsCard() {
               </span>
             </span>
           </div>
-          {/* PINTU KELUAR — tautan halaman penuh, dipaku di dasar kartu. Dulu
+          {/* PINTU KELUAR - tautan halaman penuh, dipaku di dasar kartu. Dulu
               dasar kartu ini kosong saat tingginya mengikuti pasangan di sebelah;
               sekarang baris ini yang menutup kartu, jadi tidak ada ruang mati. */}
           <Link

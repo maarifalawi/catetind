@@ -9,14 +9,14 @@
 -- (migrasi `20260927120100_catetind_domains.sql`). Fungsi ini dipanggil
 -- `lib/supabase/joint-remote.ts` → `readMemberNames()`, yang gagal-sunyi
 -- (mengembalikan `{}`). Akibat yang dilihat user: di dompet bersama, nama
--- pasangan SELALU tampil "Pasangan" walau profilnya sudah diisi — di kedua
+-- pasangan SELALU tampil "Pasangan" walau profilnya sudah diisi - di kedua
 -- perangkat.
 --
 -- Dua perbaikan di fungsi yang sama:
 --
 --   1. urutan memakai `m.joined_at` (kolom yang benar);
 --   2. nama KOSONG dikembalikan `null`, bukan 'Kamu'. Dulu `coalesce(..., 'Kamu')`
---      membuat pasangan tanpa nickname tampil sebagai "Kamu" — dua orang di
+--      membuat pasangan tanpa nickname tampil sebagai "Kamu" - dua orang di
 --      layar yang sama-sama bernama "Kamu". Pemetaan "Kamu"/"Pasangan" adalah
 --      keputusan tampilan dan tinggal di klien (`readMemberNames`), karena hanya
 --      klien yang tahu siapa pemilik sesi.

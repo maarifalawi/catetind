@@ -44,9 +44,9 @@ if (!dmarc) {
   const policy = /\bp\s*=\s*(none|quarantine|reject)\b/i.exec(dmarc)?.[1]?.toLowerCase()
   const pct = Number(/\bpct\s*=\s*(\d+)/i.exec(dmarc)?.[1] ?? '100')
   if (!policy || policy === 'none') {
-    add('DMARC', 'fail', `p=${policy ?? '?'} — BIMI butuh p=quarantine atau p=reject (pct=100)`)
+    add('DMARC', 'fail', `p=${policy ?? '?'} - BIMI butuh p=quarantine atau p=reject (pct=100)`)
   } else if (pct < 100) {
-    add('DMARC', 'fail', `p=${policy} tapi pct=${pct} — BIMI butuh pct=100`)
+    add('DMARC', 'fail', `p=${policy} tapi pct=${pct} - BIMI butuh pct=100`)
   } else {
     add('DMARC', 'pass', `p=${policy}, pct=${pct}`)
   }
@@ -66,7 +66,7 @@ if (!bimi) {
   else if (!logoSrc) add('BIMI record', 'fail', 'Record tidak memuat l=<url svg>')
   else add('BIMI record', 'pass', logoSrc)
   if (!certSrc || certSrc === ';' || certSrc === '') {
-    add('Evidence Document', 'fail', 'a= kosong — Gmail mensyaratkan VMC/CMC (self-asserted tidak cukup)')
+    add('Evidence Document', 'fail', 'a= kosong - Gmail mensyaratkan VMC/CMC (self-asserted tidak cukup)')
   }
 }
 
@@ -76,7 +76,7 @@ if (logoSrc) {
     const res = await fetch(logoSrc, { redirect: 'follow' })
     const body = await res.arrayBuffer()
     const type = res.headers.get('content-type') ?? ''
-    if (!res.ok) add('URL SVG', 'fail', `HTTP ${res.status} — ${logoSrc}`)
+    if (!res.ok) add('URL SVG', 'fail', `HTTP ${res.status} - ${logoSrc}`)
     else if (!/svg/i.test(type)) add('URL SVG', 'warn', `HTTP 200 tapi content-type "${type}"`)
     else if (body.byteLength > MAX_BYTES) add('URL SVG', 'fail', `${(body.byteLength / 1024).toFixed(1)} KB > 32 KB`)
     else add('URL SVG', 'pass', `HTTP 200 · ${type} · ${(body.byteLength / 1024).toFixed(1)} KB`)
@@ -90,7 +90,7 @@ if (certSrc && certSrc !== ';' && certSrc !== '') {
   try {
     const res = await fetch(certSrc, { redirect: 'follow' })
     const body = await res.text()
-    if (!res.ok) add('Sertifikat', 'fail', `HTTP ${res.status} — ${certSrc}`)
+    if (!res.ok) add('Sertifikat', 'fail', `HTTP ${res.status} - ${certSrc}`)
     else if (!/BEGIN CERTIFICATE/.test(body)) add('Sertifikat', 'fail', 'File tidak berisi PEM certificate')
     else add('Sertifikat', 'pass', certSrc)
   } catch (error) {
@@ -98,7 +98,7 @@ if (certSrc && certSrc !== ';' && certSrc !== '') {
   }
 }
 
-console.log(`\nBIMI readiness — ${domain}`)
+console.log(`\nBIMI readiness - ${domain}`)
 for (const { label, status, detail } of checks) {
   const icon = status === 'pass' ? '✓' : status === 'warn' ? '!' : '✗'
   console.log(`  ${icon} ${label}: ${detail}`)

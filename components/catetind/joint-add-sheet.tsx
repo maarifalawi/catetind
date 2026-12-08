@@ -24,21 +24,21 @@ import type { JointSplitDraft } from './joint-split-sheet'
 import { ChoicePills } from './budget-sheet'
 
 /**
- * Tipe yang ditawarkan form Catat Bareng: hanya pengeluaran & pemasukan —
+ * Tipe yang ditawarkan form Catat Bareng: hanya pengeluaran & pemasukan -
  * "Tabungan"/"Transfer" punya arti berbeda di kas pribadi dan tidak punya
  * padanan di buku besar patungan.
  *
  * WAJIB berupa konstanta MODUL, bukan literal di dalam render: prop `types`
  * engine dipakai sebagai dependensi effect reset form (`transaction-input-engine.tsx`),
  * jadi array baru di setiap render akan mengosongkan isian user saat halaman
- * Joint render ulang — dan halaman itu render ulang di SETIAP digit nominal
+ * Joint render ulang - dan halaman itu render ulang di SETIAP digit nominal
  * (`onDraftChange`). Itu bug "catatan yang gue tulis ke-delete terus".
  */
 const JOINT_ENGINE_TYPES: readonly TransactionTypeId[] = ['expense', 'income']
 
 /* ── Add Joint Transaction (Section 9) ──────────────────────────────────────
    FAB (+) di halaman Joint memakai Transaction Input Engine yang SAMA dengan
-   halaman lain — jadi perilaku input tidak pernah divergen — tapi ada DUA field
+   halaman lain - jadi perilaku input tidak pernah divergen - tapi ada DUA field
    tambahan khas halaman ini. Keduanya berada DI ATAS tombol "Catat"
    (Stage 2 #4): user melihat opsinya lebih dulu, baru mencatat.
 
@@ -51,13 +51,13 @@ const JOINT_ENGINE_TYPES: readonly TransactionTypeId[] = ['expense', 'income']
 
    JENIS catatan (Pengeluaran/Pemasukan) memakai pemilih tipe bawaan engine dan
    diteruskan ke store sebagai `kind`. Toggle "Sembunyikan dari pasangan"
-   DIHAPUS atas permintaan pemilik produk — dompet bersama sekarang transparan
+   DIHAPUS atas permintaan pemilik produk - dompet bersama sekarang transparan
    untuk semua anggotanya.
 
    "SUMBER DANA" DIHAPUS (permintaan pemilik produk, 11 Nov 2026). Kantong
    bersama kembali murni buku besar: mencatat di sini TIDAK menggeser saldo
    dompet pribadi mana pun, dan tidak memunculkan baris di Riwayat/Budget/
-   Dashboard. Itu aturan awalnya (paket 37/49 — lihat catatan model akuntansi
+   Dashboard. Itu aturan awalnya (paket 37/49 - lihat catatan model akuntansi
    di `lib/data/joint.ts`). Dukungan `cashWalletId` di STORE tetap ada untuk
    mencabut baris kas data lama saat catatannya dihapus.
    ────────────────────────────────────────────────────────────────────────── */
@@ -78,11 +78,11 @@ export function JointAddSheet({
 }: {
   open: boolean
   onClose: () => void
-  /** nama dompet bersama — ditampilkan sebagai banner dompet di atas form */
+  /** nama dompet bersama - ditampilkan sebagai banner dompet di atas form */
   walletName: string
   /** pembagian yang sedang dipilih (null = default bagi rata) */
   splitDraft: JointSplitDraft | null
-  /** kantong yang keluar uang (id anggota) — default "Aku" */
+  /** kantong yang keluar uang (id anggota) - default "Aku" */
   paidBy: string
   /**
    * isian yang sedang berjalan, dilaporkan engine ke halaman. Halaman
@@ -101,11 +101,11 @@ export function JointAddSheet({
   /**
    * SELURUH anggota kantong (2 orang atau lebih), pemilik sesi di urutan
    * pertama. Pemilih "Siapa yang nalangin?" membaca daftar ini, jadi orang
-   * ketiga/keempat bisa dicatat sebagai pembayar — bukan cuma aku & satu orang.
+   * ketiga/keempat bisa dicatat sebagai pembayar - bukan cuma aku & satu orang.
    */
   people: JointPerson[]
   onPaidByChange: (userId: string) => void
-  /** transaksi selesai dicatat — halaman menyisipkannya ke timeline */
+  /** transaksi selesai dicatat - halaman menyisipkannya ke timeline */
   onSubmitted: (input: {
     description: string
     amount: number
@@ -114,7 +114,7 @@ export function JointAddSheet({
      * pemanggil lama; store-nya sendiri jatuh ke `JOINT_DEFAULT_CATEGORY`.
      */
     category?: string
-    /** `expense` (bawaan) atau `income` — dibaca dari tipe yang dipilih user */
+    /** `expense` (bawaan) atau `income` - dibaca dari tipe yang dipilih user */
     kind: 'expense' | 'income'
     split: JointSplitDraft | null
     paidByUserId: string
@@ -129,7 +129,7 @@ export function JointAddSheet({
   /* Keyboard virtual × bottom sheet: shell ini memakai pola yang SAMA dengan
      `transaction-bottom-sheet.tsx` (kandang visual viewport + latar dibekukan +
      hitungan keyboard Vaul dimatikan). Tanpa ini, di iOS Safari bagian bawah
-     sheet — termasuk tombol Catat — tertinggal di belakang keyboard. */
+     sheet - termasuk tombol Catat - tertinggal di belakang keyboard. */
   const isBottomSheet = useIsBottomSheet()
   const cageRef = useSheetViewportCage(open && isBottomSheet)
   useSheetBackgroundIsolation(open)
@@ -155,7 +155,7 @@ export function JointAddSheet({
         </button>
       </div>
 
-      {/* 2. pemilih "Siapa yang nalangin?" — chip sebanyak ANGGOTA kantong
+      {/* 2. pemilih "Siapa yang nalangin?" - chip sebanyak ANGGOTA kantong
              (2 orang atau lebih), default Aku (Stage 2 #3) */}
       <div className="rounded-2xl bg-cream px-4 py-3 ring-1 ring-soil/12">
         <p className="flex items-center gap-2 text-[13.5px] font-medium text-forest">
@@ -233,13 +233,13 @@ export function JointAddSheet({
                   description:
                     payload.note || (kind === 'income' ? JOINT_DEFAULT_INCOME_DESCRIPTION : JOINT_DEFAULT_DESCRIPTION),
                   amount: payload.amount,
-                  /* kategori pilihan user diteruskan apa adanya (paket 54) —
+                  /* kategori pilihan user diteruskan apa adanya (paket 54) -
                      kalau dibuang di sini, pemilih kategori di form jadi kontrol
                      mati, dan rincian kategori halaman ini selalu "Lainnya" */
                   category: payload.category,
                   kind,
                   split: kind === 'income' ? null : splitDraft,
-                  /* kantong yang keluar uang dikirim EKSPLISIT — inilah yang
+                  /* kantong yang keluar uang dikirim EKSPLISIT - inilah yang
                      membedakan "pasangan yang nalangin" dari "aku yang mengetik" */
                   paidByUserId: paidBy,
                   /* TIDAK ada `cashWalletId` lagi: catatan bersama murni buku
@@ -259,7 +259,7 @@ export function JointAddSheet({
 
 /** label singkat pembagian untuk baris "Split: ..." di form. Dibaca dari
  *  `SplitSpec` (bukan `splits`), jadi bahasa form = bahasa timeline = bahasa
- *  ledger — dan persen tidak akan pernah tampil sebagai rupiah.
+ *  ledger - dan persen tidak akan pernah tampil sebagai rupiah.
  *
  *  `people` = SELURUH anggota (2 orang atau lebih), supaya label pembagian
  *  tetap masuk akal kalau kantongnya dipakai tiga/empat orang. */

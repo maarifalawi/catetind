@@ -7,7 +7,7 @@
    - Pesannya 100% TEMPLATE client-side yang diisi dari data lokal, jadi NOL
      panggilan API ke penyedia model (PRD 2046–2049: ~95% apresiasi dari template,
      hanya 4–6 pesan/bulan yang benar-benar AI). Slot `{days}`/`{activeDays}`
-     diisi dari state — bukan dari model.
+     diisi dari state - bukan dari model.
    - Tidak ada satu pun copy yang menakut-nakuti soal streak (CONTEXT §5.3 no.1):
      kalimat seperti "streak-mu putus" DILARANG ada di file ini.
    - Perayaan hanya dipicu kondisi NYATA yang bisa dihitung dari data
@@ -23,7 +23,7 @@
    ─────────────────────────────────────────────────────────────────────────── */
 
 /** jenis perayaan yang dikenal sistem (inventaris #k) */
-/* Ambang tahap papan puzzle dipakai ULANG dari rekap bulanan — satu kebiasaan
+/* Ambang tahap papan puzzle dipakai ULANG dari rekap bulanan - satu kebiasaan
    mencatat tidak boleh melahirkan dua tahap berbeda di dua layar. */
 import { recapPuzzleStage } from './monthly-review'
 
@@ -39,12 +39,12 @@ export type MilestonePlantStage = 1 | 2 | 3 | 4
 export const MILESTONE_DAYS = [7, 14, 21, 30] as const
 export type MilestoneDay = (typeof MILESTONE_DAYS)[number]
 
-/** "Naik tahap" baru layak dirayakan dari tahap 3 ke atas — hari-hari pertama
+/** "Naik tahap" baru layak dirayakan dari tahap 3 ke atas - hari-hari pertama
  *  itu masa menyusun awal, terlalu cepat untuk disebut pencapaian. */
 export const STAGE_UP_MIN_STAGE: MilestonePlantStage = 3
 
 export interface Milestone {
-  /** id stabil — dipakai sebagai penanda "sudah dirayakan" di localStorage */
+  /** id stabil - dipakai sebagai penanda "sudah dirayakan" di localStorage */
   id: string
   kind: MilestoneKind
   title: string
@@ -55,11 +55,11 @@ export interface Milestone {
 }
 
 export interface MilestoneState {
-  /** hari berturut-turut catat — di produk streak tidak pernah "reset ke 0",
+  /** hari berturut-turut catat - di produk streak tidak pernah "reset ke 0",
    *  hanya pause (PRD 1778–1780); angka ini tidak pernah ditampilkan sebagai
    *  skor besar, cuma dipakai untuk memilih kalimat perayaan. */
   streakDays: number
-  /** hari aktif catat bulan ini — bahan apresiasi, bukan bahan hukuman */
+  /** hari aktif catat bulan ini - bahan apresiasi, bukan bahan hukuman */
   activeDays: number
   plantStage: MilestonePlantStage
   /** true = setoran yang barusan dilakukan MELUNASI target celengan */
@@ -69,10 +69,10 @@ export interface MilestoneState {
 /* ── STATE MOCK (pengganti `user_plant` di produksi) ─────────────────────────
    Di produksi angka-angka ini datang dari `user_plant` (PRD 3B): streak,
    active_days, dan stage yang direcompute server. Nilai di bawah dipilih supaya
-   demo Home benar-benar memicu perayaan "hari ke-7" SEKALI — sesuai acceptance
-   criteria — jadi bukan angka hiasan. */
+   demo Home benar-benar memicu perayaan "hari ke-7" SEKALI - sesuai acceptance
+   criteria - jadi bukan angka hiasan. */
 /*
- * PAKET 109 — komentar di atas sudah TIDAK berlaku untuk Home: konstanta ini
+ * PAKET 109 - komentar di atas sudah TIDAK berlaku untuk Home: konstanta ini
  * berhenti menjadi default hook perayaan (dulu akun baru disambut "Minggu
  * pertama!" untuk streak 7 hari yang tidak pernah terjadi). Sekarang ia hanya
  * BAHAN test/demo; angka yang ditampilkan dihitung dari ledger nyata lewat
@@ -122,11 +122,11 @@ export function milestoneStateFromRecords(
   if (days.size === 0) return { ...EMPTY_MILESTONE_STATE }
 
   /* `todayISO` kosong = belum mount (hidrasi). Hari aktif tetap dihitung, tapi
-     streak belum bisa dinilai — jangan menebak "hari ini" dari jam perangkat
+     streak belum bisa dinilai - jangan menebak "hari ini" dari jam perangkat
      saat render pertama (bisa berbeda dari server). */
   let streakDays = 0
   if (todayISO) {
-    /* hari ini belum mencatat bukan berarti streak putus — hitung dari kemarin */
+    /* hari ini belum mencatat bukan berarti streak putus - hitung dari kemarin */
     let cursor = days.has(todayISO) ? todayISO : previousDay(todayISO)
     while (days.has(cursor)) {
       streakDays += 1
@@ -142,7 +142,7 @@ export function milestoneStateFromRecords(
 }
 
 /** State untuk perayaan "target tercapai" (dipakai halaman detail celengan
- *  SETELAH setoran benar-benar melunasi target — bukan saat halaman dibuka).
+ *  SETELAH setoran benar-benar melunasi target - bukan saat halaman dibuka).
  *  Tanaman ditampilkan di tahap 4 (Puzzle lengkap) karena targetnya sudah penuh. */
 export const MILESTONE_TARGET_STATE: MilestoneState = {
   streakDays: 0,
@@ -152,7 +152,7 @@ export const MILESTONE_TARGET_STATE: MilestoneState = {
 }
 
 /* ── PESAN TEMPLATE (PRD 3C · "Template-Based, Zero API Cost") ───────────────
-   Nada yang dipakai: seperti sahabat yang bangga — bukan guru yang menilai.
+   Nada yang dipakai: seperti sahabat yang bangga - bukan guru yang menilai.
    Kata yang DILARANG (PRD 2124): "harus", "seharusnya", "jangan", "salah". */
 
 export interface MilestoneCopy {
@@ -160,7 +160,7 @@ export interface MilestoneCopy {
   title: string
   /** judul khusus streak: hari ke-7 beda rasanya dari hari ke-30 */
   titlesByDay?: Partial<Record<MilestoneDay, string>>
-  /** beberapa variasi pesan — dipilih DETERMINISTIK dari `id` (lihat
+  /** beberapa variasi pesan - dipilih DETERMINISTIK dari `id` (lihat
    *  `pickMilestoneMessage`), bukan Math.random, supaya HTML server &
    *  render pertama client identik (tanpa hydration mismatch). */
   messages: readonly string[]
@@ -176,7 +176,7 @@ export const MILESTONE_MESSAGES: Record<MilestoneKind, MilestoneCopy> = {
       30: 'Sebulan penuh!',
     },
     messages: [
-      /* contoh kanon PRD 2062 — judul "Minggu pertama!" + kalimat ini */
+      /* contoh kanon PRD 2062 - judul "Minggu pertama!" + kalimat ini */
       'Kamu udah catat {days} hari, puzzle-mu mulai tersusun 🧩',
       '{days} hari berturut-turut! Konsisten banget, dan itu yang bikin puzzle-mu cepat lengkap 🧩',
       'Udah {days} hari kamu jalan bareng. Kecil-kecilan tapi terus, ya 💚',
@@ -201,7 +201,7 @@ export const MILESTONE_MESSAGES: Record<MilestoneKind, MilestoneCopy> = {
   },
 }
 
-/** slot yang boleh muncul di template — isinya dari data lokal, bukan model */
+/** slot yang boleh muncul di template - isinya dari data lokal, bukan model */
 export interface MilestoneSlots {
   days: number
   activeDays: number
@@ -218,7 +218,7 @@ export function fillMilestoneTemplate(template: string, slots: MilestoneSlots): 
 /**
  * Pilih variasi pesan secara DETERMINISTIK dari id: id yang sama selalu dapat
  * kalimat yang sama (aman untuk hydration & untuk "tidak muncul dua kali"),
- * sementara milestone berbeda tidak selalu berbunyi identik — bagian dari
+ * sementara milestone berbeda tidak selalu berbunyi identik - bagian dari
  * variable reward (PRD 1823), bukan janji keacakan di runtime.
  */
 export function pickMilestoneMessage(messages: readonly string[], seed: string): string {
@@ -259,9 +259,9 @@ function buildMilestone(
 
 /**
  * Semua perayaan yang LAYAK untuk state ini, urut prioritas:
- *   1. target celengan tercapai (momen paling besar — PRD 2095),
+ *   1. target celengan tercapai (momen paling besar - PRD 2095),
  *   2. naik tahap tanaman (PRD 2089),
- *   3. streak 7/14/21/30 — hari TERTINGGI yang sudah dilewati, bukan yang pertama
+ *   3. streak 7/14/21/30 - hari TERTINGGI yang sudah dilewati, bukan yang pertama
  *      (streak 21 yang belum pernah dirayakan tidak perlu mampir ke hari ke-7).
  */
 export function eligibleMilestones(state: MilestoneState): Milestone[] {
@@ -291,7 +291,7 @@ export function bestMilestone(state: MilestoneState): Milestone | null {
 /**
  * Perayaan berikutnya yang MASIH layak ditampilkan, atau `null` kalau semua yang
  * layak sudah pernah dirayakan. Murni: hasilnya cuma bergantung pada `state` dan
- * `seenIds` — tidak menyentuh localStorage/DOM, jadi gampang diuji.
+ * `seenIds` - tidak menyentuh localStorage/DOM, jadi gampang diuji.
  */
 export function pendingMilestone(
   state: MilestoneState,
@@ -301,7 +301,7 @@ export function pendingMilestone(
   return eligibleMilestones(state).find((milestone) => !seen.has(milestone.id)) ?? null
 }
 
-/* ── PENANDA "SUDAH DIRAYAKAN" — perayaan yang sama tidak muncul dua kali ──── */
+/* ── PENANDA "SUDAH DIRAYAKAN" - perayaan yang sama tidak muncul dua kali ──── */
 
 export function milestoneStorageKey(): string {
   return 'catet-ind-milestone:seen'
@@ -319,7 +319,7 @@ export function readSeenMilestones(): string[] {
     const parsed: unknown = JSON.parse(raw)
     return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : []
   } catch {
-    /* localStorage diblokir (mode privat) atau isinya rusak — anggap belum pernah */
+    /* localStorage diblokir (mode privat) atau isinya rusak - anggap belum pernah */
     return []
   }
 }
@@ -330,19 +330,19 @@ export function writeSeenMilestone(id: string): string[] {
   try {
     window.localStorage.setItem(milestoneStorageKey(), JSON.stringify(next))
   } catch {
-    /* storage diblokir — perayaan tetap ditandai untuk sesi ini lewat state
+    /* storage diblokir - perayaan tetap ditandai untuk sesi ini lewat state
        React, cuma tidak "ingat" antar reload */
   }
   return next
 }
 
-/* ── HAPTIC — pola kanon PRD 563 + graceful degradation PRD 566 ───────────── */
+/* ── HAPTIC - pola kanon PRD 563 + graceful degradation PRD 566 ───────────── */
 
 export const HAPTIC_PATTERN = [30, 50, 30] as const
 
 /**
  * `navigator.vibrate` TIDAK ada di iOS Safari PWA (PRD 566). Karena itu haptic
- * selalu lewat dua pagar: cek dukungan dulu, lalu bungkus `try` — getaran itu
+ * selalu lewat dua pagar: cek dukungan dulu, lalu bungkus `try` - getaran itu
  * bonus, bukan syarat, dan tidak boleh sampai bikin overlay error.
  */
 export function canVibrate(): boolean {
@@ -368,7 +368,7 @@ export function triggerMilestoneHaptic(pattern: readonly number[] = HAPTIC_PATTE
 export const CELEBRATION_COPY = {
   /** label dialog untuk screen reader */
   dialogLabel: 'Perayaan pencapaian',
-  /** aksi primer — langsung bisa ditekan, tidak menunggu animasi selesai */
+  /** aksi primer - langsung bisa ditekan, tidak menunggu animasi selesai */
   continueLabel: 'Lanjut',
   /** pintu meninjau ulang di Plant Detail (inventaris #j) */
   replayLabel: 'Lihat perayaan',
@@ -376,14 +376,14 @@ export const CELEBRATION_COPY = {
   /**
    * Kalimat JUJUR saat belum ada perayaan yang bisa diputar.
    *
-   * Tombol "Lihat perayaan" dulu selalu dirender — juga untuk akun yang belum
+   * Tombol "Lihat perayaan" dulu selalu dirender - juga untuk akun yang belum
    * punya satu pun milestone (streak < 7 hari, tahap < 3, target belum lunas).
    * Menekannya memang tidak melakukan apa pun karena `bestMilestone()` bernilai
    * `null`, dan itu terbaca sebagai tombol rusak. Sekarang tombolnya hanya
    * muncul kalau ada isi; kalau tidak, pintunya menjelaskan dirinya.
    */
   replayEmpty:
-    'Belum ada momen buat dirayakan. Catat 7 hari berturut-turut atau penuhi satu target celengan — nanti pintu ini hidup sendiri.',
+    'Belum ada momen buat dirayakan. Catat 7 hari berturut-turut atau penuhi satu target celengan - nanti pintu ini hidup sendiri.',
   closeBackdropLabel: 'Tutup perayaan',
   /** caption tahap puzzle di bawah ilustrasi */
   stageCaption: (stageName: string) => `Puzzle-mu, ${stageName}`,

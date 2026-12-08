@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi, type Mock } from 'vitest'
 /* ── PENGAMBILAN SNAPSHOT (TANPA JALUR DATA CONTOH) ──────────────────────────
    Satu hal yang dikunci di sini: kalau backend tidak bisa dipakai, dashboard
    TIDAK mengarang angka. Ia mengembalikan `ok:false` supaya layar menampilkan
-   pesan jujur — bukan total palsu yang terlihat seperti data nyata.
+   pesan jujur - bukan total palsu yang terlihat seperti data nyata.
    ────────────────────────────────────────────────────────────────────────── */
 
 vi.mock('@/lib/supabase/admin', () => ({ adminSupabase: vi.fn() }))

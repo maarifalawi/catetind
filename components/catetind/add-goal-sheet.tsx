@@ -22,12 +22,12 @@ import {
   type SinkingFundItem,
 } from '@/lib/data/budget'
 
-/* ── 4C. Buat Celengan Baru — 3 langkah (PRD 2C.3) ──────────────────────────
+/* ── 4C. Buat Celengan Baru - 3 langkah (PRD 2C.3) ──────────────────────────
    Step 1 wajib: nama + target. Step 2 auto-reveal setelah keduanya terisi:
    deadline + prioritas + auto-kalkulasi "nabung Rp X/bulan". Step 3 opsional
    (accordion tertutup): catatan, dompet tertaut, pengingat.
 
-   Placeholder sengaja "menjual" (Biaya Operasi Mama / Rp 15.000.000) — contoh
+   Placeholder sengaja "menjual" (Biaya Operasi Mama / Rp 15.000.000) - contoh
    nyata bikin target terasa mungkin, bukan form kosong yang menakutkan.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -83,7 +83,7 @@ export function AddGoalSheet({
   /* ── buka pemilih tanggal native ─────────────────────────────────────────────
      Field ini adalah `<input type="date">` yang benar-benar bisa DITAP (lapisan
      transparan penuh di atas pill visual). Dulu seluruh area adalah `role="button"`
-     yang memanggil `showPicker()`, dan input-nya `pointer-events-none` — di
+     yang memanggil `showPicker()`, dan input-nya `pointer-events-none` - di
      sebagian browser mobile (iOS Safari & beberapa WebView Android) tap di situ
      tidak membuka apa pun, jadi field terasa "mati". Sekarang browser asli yang
      membuka pemilihnya (paling andal di iOS/Android); `showPicker()` tetap
@@ -108,7 +108,7 @@ export function AddGoalSheet({
       title="Buat Celengan Baru"
       footer={<SheetSubmit onClick={submit} disabled={!ready} gate>Buat Celengan 🧩</SheetSubmit>}
     >
-      {/* ── STEP 1 — nama + target ─────────────────────────────────────── */}
+      {/* ── STEP 1 - nama + target ─────────────────────────────────────── */}
       <label className="block">
         <span className="text-[14px] font-medium leading-snug text-forest">Mau nabung buat apa?</span>
         <input
@@ -128,7 +128,7 @@ export function AddGoalSheet({
         inputRef={targetRef}
       />
 
-      {/* ── STEP 2 — deadline + prioritas + auto-kalkulasi ─────────────── */}
+      {/* ── STEP 2 - deadline + prioritas + auto-kalkulasi ─────────────── */}
       <RevealStep show={stepOneDone}>
         <div className="mt-5">
           <span className="text-[14px] font-medium leading-snug text-forest">
@@ -137,7 +137,7 @@ export function AddGoalSheet({
           {/* field tanggal: INPUT native yang jadi lapisan tap penuh (paling
               andal di iOS/Android), pill visual murni hiasan `pointer-events-none`
               sehingga tidak pernah menghalangi tap. Urutan DOM: input dulu, baru
-              pill — supaya `peer-focus-visible` bisa menyalakan ring fokus. */}
+              pill - supaya `peer-focus-visible` bisa menyalakan ring fokus. */}
           <div className="relative mt-2">
             <input
               ref={dateRef}
@@ -185,7 +185,7 @@ export function AddGoalSheet({
             />
           </div>
 
-          {/* auto-kalkulasi real-time — inti Step 2 */}
+          {/* auto-kalkulasi real-time - inti Step 2 */}
           {perMonth > 0 && (
             <p className="mt-4 rounded-2xl bg-sage/60 px-4 py-3 text-[13.5px] leading-relaxed text-forest-soft">
               Kamu perlu nabung{' '}
@@ -196,7 +196,7 @@ export function AddGoalSheet({
         </div>
       </RevealStep>
 
-      {/* ── STEP 3 — pengaturan lanjutan (accordion, tertutup default) ──── */}
+      {/* ── STEP 3 - pengaturan lanjutan (accordion, tertutup default) ──── */}
       <RevealStep show={ready}>
         <div className="mt-5 pb-1">
           <button

@@ -164,7 +164,7 @@ describe('POST /api/auth/owner', () => {
   })
 
 
-  it('menolak email lain walau kodenya benar — tanpa menyentuh Admin API', async () => {
+  it('menolak email lain walau kodenya benar - tanpa menyentuh Admin API', async () => {
     const res = await POST(request({ email: 'admin@catetind.com', code: CODE }))
 
     expect(res.status).toBe(401)
@@ -179,7 +179,7 @@ describe('POST /api/auth/owner', () => {
     expect(create).not.toHaveBeenCalled()
   })
 
-  it('body yang bukan JSON diperlakukan sebagai probe kosong — tanpa sesi', async () => {
+  it('body yang bukan JSON diperlakukan sebagai probe kosong - tanpa sesi', async () => {
     const res = await POST(request('{bukan-json'))
 
     expect(res.status).toBe(200)

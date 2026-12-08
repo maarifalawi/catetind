@@ -1,18 +1,18 @@
 /* ── Syarat & Ketentuan (/terms, inventaris #5) · PRD Domain 5E & 5A ──────────
    Dokumen kembar `lib/legal/privacy.ts`. Bentuk datanya SAMA (`LegalDocument`)
    supaya `/privacy` dan `/terms` tidak pernah tampil sebagai dua desain
-   berbeda — keduanya disusun oleh `components/catetind/legal-shell.tsx` yang
+   berbeda - keduanya disusun oleh `components/catetind/legal-shell.tsx` yang
    sama, dan sengaja tidak ada satu pun warna/layout yang ditulis di file ini.
 
    Kenapa halaman ini ada (bukan formalitas): positioning produk kita adalah
    "jujur di setiap klaim" (PRD 244), dan audiensnya orang yang sudah skeptis
    pada produk finansial. ToS ini adalah janji anti-dark-pattern yang ditulis
-   resmi — tanpa tagihan bulanan, tanpa harga yang berubah diam-diam, tanpa data
+   resmi - tanpa tagihan bulanan, tanpa harga yang berubah diam-diam, tanpa data
    yang hilang karena paketnya berakhir.
 
    ATURAN ISI:
      1. Yang WAJIB PERSIS dari PRD ditulis persis (lihat penanda "verbatim" di
-        tiap bagian) — terutama 4 poin "CatetInd BUKAN" (PRD 5085–5089), karena
+        tiap bagian) - terutama 4 poin "CatetInd BUKAN" (PRD 5085–5089), karena
         itulah batas legalnya terhadap OJK.
      2. Angka ditulis dalam bahasa manusia, tidak disembunyikan: aturan kuota
         dasar sekali pakai dan aturan token add-on disebut terang-terangan.
@@ -22,7 +22,7 @@
         kedua yang bisa basi. Yang ditulis adalah ATURANNYA (satu harga per
         paket, sekali bayar untuk akses selamanya, upgrade = bayar selisih,
         tanpa biaya tersembunyi).
-     4. Yang tidak ada di PRD TIDAK dikarang — ditandai kotak `tone: 'review'`
+     4. Yang tidak ada di PRD TIDAK dikarang - ditandai kotak `tone: 'review'`
         (`REVIEW LEGAL`) yang terbaca user, bukan disembunyikan di komentar.
 
    ── REVIEW LEGAL ──────────────────────────────────────────────────────────
@@ -39,7 +39,7 @@
    PENYANGKALAN yang diminta verbatim oleh PRD 5091–5094 & 5106–5114
    ("BUKAN merupakan saran keuangan…", "❌ Memberikan saran investasi
    spesifik"). Di luar kutipan itu, semua deskripsi kemampuan AI memakai
-   "insight/informasi" — kanon copy PRD 5033–5040 & CONTEXT-WAJIB §5.6.
+   "insight/informasi" - kanon copy PRD 5033–5040 & CONTEXT-WAJIB §5.6.
    ────────────────────────────────────────────────────────────────────────── */
 
 import type { LegalDocument } from './types'
@@ -59,7 +59,7 @@ export const TERMS_VERSION_LABEL = 'Versi 1.0'
 /**
  * Nama dokumen ini hanya ditulis SEKALI di sini. Dipakai kaki Pusat Bantuan,
  * kartu "Dokumen Legal" di Pengaturan, dan kaki `/privacy` (sebagai dokumen
- * kembarnya) — supaya satu dokumen tidak pernah disebut dengan dua nama.
+ * kembarnya) - supaya satu dokumen tidak pernah disebut dengan dua nama.
  */
 export const TERMS_LINK_COPY = {
   label: 'Syarat & Ketentuan',
@@ -99,7 +99,7 @@ export const TERMS_DOC: LegalDocument = {
       },
     },
 
-    /* ── 2. APA ITU CATETIND — verbatim PRD 5082–5084 ─────────────────────── */
+    /* ── 2. APA ITU CATETIND - verbatim PRD 5082–5084 ─────────────────────── */
     {
       id: 'apa-itu',
       title: 'Apa itu CatetInd',
@@ -114,7 +114,7 @@ export const TERMS_DOC: LegalDocument = {
       },
     },
 
-    /* ── 3. YANG CATETIND BUKAN — VERBATIM PENUH (PRD 5085–5089) ─────────────
+    /* ── 3. YANG CATETIND BUKAN - VERBATIM PENUH (PRD 5085–5089) ─────────────
        Ini bagian yang paling tidak boleh diubah satu kata pun: inilah batas
        legal kami terhadap OJK (PRD Domain 5E, 5077–5099). */
     {
@@ -138,7 +138,7 @@ export const TERMS_DOC: LegalDocument = {
       },
     },
 
-    /* ── 4. INSIGHT INFORMATIF — VERBATIM PRD 5091–5094 & 5096–5098 ─────────
+    /* ── 4. INSIGHT INFORMATIF - VERBATIM PRD 5091–5094 & 5096–5098 ─────────
        Dipisah jadi bagian sendiri supaya klaimnya punya tempat yang bisa
        dirujuk (dicari orang, dipakai jawab pertanyaan "ini saran bukan?"), dan
        supaya urutan PRD tetap terjaga: definisi → BUKAN → informatif →
@@ -148,7 +148,7 @@ export const TERMS_DOC: LegalDocument = {
       title: 'Insight kami informatif & edukatif',
       paragraphs: [
         /* VERBATIM PRD 5091–5094; kata "saran"/"rekomendasi" di sini ADA
-           SENGAJA karena kalimatnya berbentuk penyangkalan — lihat catatan
+           SENGAJA karena kalimatnya berbentuk penyangkalan - lihat catatan
            bahasa di kepala file. */
         'Seluruh informasi, insight, dan konten edukasi yang disediakan oleh CatetInd (termasuk AI Financial Coach) bersifat informatif dan edukatif, BUKAN merupakan saran keuangan, saran investasi, atau rekomendasi pembelian/penjualan produk keuangan apapun.',
         /* VERBATIM PRD 5096–5098 */
@@ -229,7 +229,7 @@ export const TERMS_DOC: LegalDocument = {
         'Kuota dasar hanya diberikan SEKALI di bulan pertama paket aktif dan TIDAK diisi ulang otomatis setiap bulan. Sisa kuota tidak kembali penuh saat bulan berganti.',
         'Kalau kuotanya habis, fitur AI berhenti sampai kamu menambah token. Mencatat manual TIDAK terbatas, app tetap berfungsi penuh tanpa AI.',
         'Isi ulang (add-on) tersedia dalam tiga ukuran: 200.000 token, 400.000 token, dan 800.000 token. Harganya tampil apa adanya sebelum kamu membayar, dan tidak ada harga berbeda di halaman lain.',
-        'Token isi ulang TIDAK hangus dan berlaku sampai benar-benar terpakai — inilah cara melanjutkan AI setelah kuota dasar habis.',
+        'Token isi ulang TIDAK hangus dan berlaku sampai benar-benar terpakai - inilah cara melanjutkan AI setelah kuota dasar habis.',
         'Sisa kuotamu bisa dilihat kapan saja di Pengaturan → Langganan, di kartu "Bahan Bakar AI". Framingnya sisa bahan bakar, bukan hitungan mundur, kami sengaja tidak memakai warna alarm untuk hal ini.',
       ],
       note: {
@@ -353,7 +353,7 @@ export const TERMS_DOC: LegalDocument = {
       },
     },
 
-    /* ── 14. KONTAK — jalan yang benar-benar ada, bukan alamat karangan ──── */
+    /* ── 14. KONTAK - jalan yang benar-benar ada, bukan alamat karangan ──── */
     {
       id: 'kontak',
       title: 'Kontak',
@@ -367,7 +367,7 @@ export const TERMS_DOC: LegalDocument = {
   /* ── KAKI DOKUMEN ─────────────────────────────────────────────────────────
      Tiga hal yang harus jujur di sini: (1) status hukumnya, (2) bahwa build ini
      masih demo, (3) tautan ke halaman yang BENAR-BENAR ada di repo. Semuanya
-     disebut apa adanya — sama seperti yang dilakukan `/privacy`. */
+     disebut apa adanya - sama seperti yang dilakukan `/privacy`. */
   reviewNote: {
     label: 'REVIEW LEGAL, belum lewat tinjauan hukum',
     body: 'CatetInd masih di tahap awal dan syarat ini disusun oleh tim produk, bukan advokat. Setiap bagian yang masih menunggu keputusan ditandai terang-terangan di atas, dan bagian yang belum ada aturannya sengaja kami kosongkan daripada diisi klausul karangan. Nomor versi dan tanggal di atas naik setiap kali isinya berubah.',

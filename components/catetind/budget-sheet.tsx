@@ -27,7 +27,7 @@ import { SubscriptionLockNote } from './subscription-lock-note'
 
    Form-nya sendiri memakai progressive disclosure: tiap langkah dibungkus
    <RevealStep> sehingga muncul mengembang halus setelah langkah sebelumnya
-   selesai — layar tetap terasa lega meskipun fiturnya banyak.
+   selesai - layar tetap terasa lega meskipun fiturnya banyak.
    ────────────────────────────────────────────────────────────────────────── */
 
 /** cubic-bezier khas app: masuk cepat lalu settle lembut */
@@ -49,19 +49,19 @@ export function BudgetSheet({
    *
    * Dipakai sheet yang dibuka dari langkah sebelumnya (mis. "Atur Pembagian"
    * yang datang dari form Catat Bareng). Tanpa ini user hanya punya tombol
-   * tutup, dan menutup terasa seperti keluar dari alurnya — bukan kembali.
+   * tutup, dan menutup terasa seperti keluar dari alurnya - bukan kembali.
    */
   onBack?: () => void
   title: string
   description?: string
   children: ReactNode
-  /** area aksi tetap di bawah sheet — tidak ikut scroll */
+  /** area aksi tetap di bawah sheet - tidak ikut scroll */
   footer?: ReactNode
 }) {
   /* ── Input focus lifecycle (mobile) ───────────────────────────────────────
      Shell ini dipakai SEMUA sheet CatetInd (~18 berkas: registrasi di /checkout
      dan tiap form tambah di /app/*), jadi perilaku keyboard virtual-nya dijaga
-     di satu tempat ini saja — lihat hooks/use-sheet-viewport-cage.ts.
+     di satu tempat ini saja - lihat hooks/use-sheet-viewport-cage.ts.
        • `useSheetViewportCage` menyematkan sheet ke visual viewport; cuma perlu
          saat sheet benar-benar tampil sebagai bottom sheet (yaitu < lg).
        • `useSheetBackgroundIsolation` membekukan latar (overflow hidden + inert)
@@ -77,11 +77,11 @@ export function BudgetSheet({
         if (!next) onClose()
       }}
       autoFocus={false}
-      /* KEYBOARD VIRTUAL — sengaja BUKAN `repositionInputs` (pendekatan paket 64
+      /* KEYBOARD VIRTUAL - sengaja BUKAN `repositionInputs` (pendekatan paket 64
          yang lama). Bawaan Vaul itu hanya mendengarkan `visualViewport` *resize*,
          lalu menulis `style.height` + `style.bottom` relatif ke LAYOUT viewport.
          Di iOS Safari keyboard TIDAK menyusutkan layout viewport dan visual
-         viewport juga BERGESER lewat event `scroll` — kombinasi itu yang melepas
+         viewport juga BERGESER lewat event `scroll` - kombinasi itu yang melepas
          footer sheet dari dasarnya sampai mengambang di tengah layar. Kita ambil
          alih total: kandang setinggi visual viewport + sheet `bottom-0` di
          dalamnya, jadi geometrinya benar di iOS Safari maupun Chrome Android. */
@@ -93,26 +93,26 @@ export function BudgetSheet({
           className="fixed inset-0 z-[70] bg-ink/60"
         />
 
-        {/* KANDANG VISUAL VIEWPORT — `top` & tingginya diisi dari
+        {/* KANDANG VISUAL VIEWPORT - `top` & tingginya diisi dari
             `window.visualViewport` (event `resize` + `scroll`); gaya
             `position`/`transform` ada di app/globals.css
             (`[data-catetind-sheet-cage]`). Karena kandang punya `transform`,
-            sheet `fixed` di dalamnya berhenti di dasar KANDANG — bukan di dasar
+            sheet `fixed` di dalamnya berhenti di dasar KANDANG - bukan di dasar
             layout viewport yang tidak ikut menyusut di iOS. */}
         <div ref={cageRef} data-catetind-sheet-cage="true">
           <Drawer.Content
             data-catetind-sheet="true"
             aria-label={title}
             className={cn(
-              /* mobile — bottom sheet menempel DASAR KANDANG. `max-h-full`
+              /* mobile - bottom sheet menempel DASAR KANDANG. `max-h-full`
                  adalah satu-satunya batas tinggi yang benar-benar mengikuti
                  ruang di atas keyboard (100vh/dvh statis di iOS). */
               'pointer-events-auto fixed inset-x-0 bottom-0 z-[70] mx-auto flex max-h-full w-full max-w-md flex-col overflow-hidden rounded-t-[2rem] bg-cream shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.55)] outline-none',
-              /* desktop — dialog tengah (translate = properti terpisah dari transform Vaul) */
+              /* desktop - dialog tengah (translate = properti terpisah dari transform Vaul) */
               'lg:inset-x-auto lg:bottom-auto lg:top-1/2 lg:left-1/2 lg:max-h-[86dvh] lg:max-w-lg lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-[2rem] lg:shadow-[0_28px_70px_-24px_rgba(0,0,0,0.5)]',
             )}
           >
-            {/* drag handle khas Vaul — di desktop panel mengambang, jadi tak perlu */}
+            {/* drag handle khas Vaul - di desktop panel mengambang, jadi tak perlu */}
             <div className="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-ink/10 lg:hidden" />
             {/* glow mint tipis di bibir atas sheet */}
             <div
@@ -120,7 +120,7 @@ export function BudgetSheet({
               className="pointer-events-none absolute inset-x-0 top-0 h-24 rounded-t-[2rem] bg-gradient-to-b from-mint/[0.18] to-transparent"
             />
 
-            {/* HEADER — dipaku ke atas sheet: `shrink-0`, tidak pernah ikut
+            {/* HEADER - dipaku ke atas sheet: `shrink-0`, tidak pernah ikut
                 mengecil maupun menggulir saat keyboard muncul */}
             <div className="relative flex shrink-0 items-start justify-between gap-3 px-5 pt-4 lg:px-6">
               {onBack && (
@@ -155,7 +155,7 @@ export function BudgetSheet({
               </button>
             </div>
 
-            {/* BODY — satu-satunya area yang boleh MENYUSUT & menggulir saat
+            {/* BODY - satu-satunya area yang boleh MENYUSUT & menggulir saat
                 keyboard terbuka. `min-h-0` wajib: tanpa itu flex item menolak
                 mengecil di bawah tinggi kontennya (Safari), sehingga footer
                 terdorong keluar layar. `data-catetind-sheet-body` dipakai
@@ -169,7 +169,7 @@ export function BudgetSheet({
               {children}
             </div>
 
-            {/* FOOTER — relatif terhadap tinggi DINAMIS sheet, bukan `fixed
+            {/* FOOTER - relatif terhadap tinggi DINAMIS sheet, bukan `fixed
                 bottom-0`. Karena sheet menempel dasar kandang (visual viewport),
                 footer otomatis menempel tepat di atas keyboard dan tidak pernah
                 mengambang di tengah area input. */}
@@ -208,7 +208,7 @@ export function RevealStep({
   const [clipped, setClipped] = useState(false)
   /* `prefers-reduced-motion` dihormati (pola yang sama dengan
      `joint-balance-scale`/`shield-meter`): langkahnya tetap MUNCUL, tapi tanpa
-     gerak mengembang — yang berubah cuma kedatangannya, bukan informasinya. */
+     gerak mengembang - yang berubah cuma kedatangannya, bukan informasinya. */
   const reduceMotion = useReducedMotion()
 
   return (
@@ -235,15 +235,15 @@ export function RevealStep({
  * Input nominal Rupiah: satu state `digits` (angka mentah) → tampilan otomatis
  * berformat `1.500.000`. `inputMode="numeric"` memunculkan keypad angka di HP.
  *
- * PAKET 53 — satu aturan pengelompokan untuk seluruh app: tampilannya dihitung
+ * PAKET 53 - satu aturan pengelompokan untuk seluruh app: tampilannya dihitung
  * `groupDigits()` dari `lib/money/amount-input.ts`, modul yang sama dengan field
  * nominal engine. Sebelumnya baris ini memakai `Number(digits).toLocaleString('id-ID')`
- * — hasilnya sama untuk angka biasa, tapi itu artinya app punya DUA cara
+ * - hasilnya sama untuk angka biasa, tapi itu artinya app punya DUA cara
  * mengelompokkan ribuan (dan cara kedua itu bergantung ICU mesin, padahal pola
  * repo ini menuntut hasil deterministik yang sama di server & klien).
  *
  * Bobot & ritme angkanya ikut token `AMOUNT_INPUT_FIELD` supaya nominal yang
- * diketik terasa sama dengan yang diketik di engine — hanya ukurannya yang
+ * diketik terasa sama dengan yang diketik di engine - hanya ukurannya yang
  * berbeda karena kolomnya lebih kecil.
  *
  * Beda yang DISENGAJA dari engine: batasnya 12 digit (`Rp 999.999.999.999`),
@@ -262,7 +262,7 @@ export function RupiahField({
   className,
 }: {
   label?: string
-  /** digit mentah tanpa pemisah — satu-satunya sumber kebenaran nilai */
+  /** digit mentah tanpa pemisah - satu-satunya sumber kebenaran nilai */
   digits: string
   onDigitsChange: (digits: string) => void
   placeholder?: string
@@ -315,7 +315,7 @@ export function RupiahField({
   )
 }
 
-/** Deret pill pilih-satu (periode budget, prioritas, reminder) — mikro, hemat ruang */
+/** Deret pill pilih-satu (periode budget, prioritas, reminder) - mikro, hemat ruang */
 export function ChoicePills<T extends string>({
   options,
   value,
@@ -373,7 +373,7 @@ export function formatDateLabel(iso: string, placeholder = 'Pilih tanggal'): str
  *
  * Kenapa bukan `<input type="date" opacity-0>` yang ditumpuk di atas `<span>`:
  * di sebagian browser (terutama iOS Safari & beberapa WebView Android) input
- * transparan BUKAN sasaran klik yang andal — tap di badan field tidak membuka
+ * transparan BUKAN sasaran klik yang andal - tap di badan field tidak membuka
  * apa pun, jadi user merasa "kolom tanggal tidak bisa dipencet". Sekarang
  * seluruh area adalah kontrol yang memanggil `showPicker()` (API native), dan
  * kalau API itu tidak ada, jatuh ke fokus + klik bawaan input-nya.
@@ -477,11 +477,11 @@ export function useFocusOnOpen(
   }, [open, ref, delay])
 }
 
-/** Tombol aksi utama sheet — satu gaya untuk semua alur supaya konsisten.
+/** Tombol aksi utama sheet - satu gaya untuk semua alur supaya konsisten.
  *
  *  `gate` = tombol ini MENAMBAH data keuangan, jadi ia ikut terkunci saat masa
  *  aktif langganan habis (task 23). Opt-in, bukan default: `SheetSubmit` juga
- *  dipakai alur yang HARUS tetap jalan — registrasi & pembayaran di `/checkout`
+ *  dipakai alur yang HARUS tetap jalan - registrasi & pembayaran di `/checkout`
  *  (halaman publik), serta "lanjut ngobrol sama Minca" di review pengeluaran.
  *  Kuncinya diambil dari provider global, jadi tidak ada boolean yang perlu
  *  dioper berlapis-lapis dari halaman. */
@@ -495,7 +495,7 @@ interface SheetSubmitProps {
   gate?: boolean
   /**
    * atribut tambahan untuk <button> (mis. kait uji `data-catetind-*`).
-   * Hanya dilewatkan apa adanya — tidak mengubah perilaku tombol.
+   * Hanya dilewatkan apa adanya - tidak mengubah perilaku tombol.
    */
   submitAttrs?: Record<string, string>
 }
@@ -503,7 +503,7 @@ interface SheetSubmitProps {
 export function SheetSubmit(props: SheetSubmitProps) {
   /* `gate` = tombol ini MENAMBAH data keuangan, jadi ia ikut terkunci saat masa
      aktif langganan habis (task 23). Opt-in, bukan default: `SheetSubmit` juga
-     dipakai alur yang HARUS tetap jalan — registrasi & pembayaran di `/checkout`
+     dipakai alur yang HARUS tetap jalan - registrasi & pembayaran di `/checkout`
      (halaman publik), serta "lanjut ngobrol sama Minca" di review pengeluaran.
 
      KENAPA DUA KOMPONEN: halaman publik sengaja TIDAK memasang
@@ -511,19 +511,19 @@ export function SheetSubmit(props: SheetSubmitProps) {
      dipanggil tanpa syarat, membuka sheet registrasi di `/checkout` langsung
      melempar "useSubscriptionGate harus dipakai di dalam
      <SubscriptionGateProvider>" dan seluruh halaman diganti layar "Halaman ini
-     berhenti di tengah jalan" — persis bug yang dilaporkan pemilik produk.
+     berhenti di tengah jalan" - persis bug yang dilaporkan pemilik produk.
      Jadi hanya jalur bergerbang yang menyentuh context; jalur bebas gerbang
      tidak pernah menyentuhnya (dan tetap jalan di halaman publik). */
   return props.gate ? <GatedSheetSubmit {...props} /> : <SheetSubmitButton {...props} locked={false} />
 }
 
-/** jalur bergerbang — WAJIB berada di dalam `SubscriptionGateProvider` (halaman app) */
+/** jalur bergerbang - WAJIB berada di dalam `SubscriptionGateProvider` (halaman app) */
 function GatedSheetSubmit(props: SheetSubmitProps) {
   const { inputLocked } = useSubscriptionGate()
   return <SheetSubmitButton {...props} locked={inputLocked} />
 }
 
-/** tampilan tombol — satu gaya untuk semua alur; tidak menyentuh context apa pun */
+/** tampilan tombol - satu gaya untuk semua alur; tidak menyentuh context apa pun */
 function SheetSubmitButton({
   children,
   onClick,

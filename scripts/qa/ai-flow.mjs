@@ -1,5 +1,5 @@
 /**
- * scripts/qa/ai-flow.mjs — P5.2 · Minca AI (qa:ai).
+ * scripts/qa/ai-flow.mjs - P5.2 · Minca AI (qa:ai).
  *
  *   · Minca membalas dengan nada santai (bukan "Anda", tanpa menghakimi).
  *   · Jawaban memakai TANGGAL LOKAL hari ini (Asia/Jakarta).
@@ -137,7 +137,7 @@ try {
     mentionsDate,
     `input=${dateValue} · ${dateReply.slice(-200)}`,
   )
-  /* pesan "catat gajian" membuka draft konfirmasi — buang dulu supaya pesan
+  /* pesan "catat gajian" membuka draft konfirmasi - buang dulu supaya pesan
      berikutnya tidak diblokir ("Selesaikan dulu catatan di atas") */
   const discard = panel().getByRole('button', { name: 'Batal', exact: true }).last()
   if (await discard.count()) {
@@ -203,6 +203,6 @@ log(`\nRingkasan ai-flow: ${results.length - failed.length}/${results.length} lu
 fs.writeFileSync('qa-ai-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }

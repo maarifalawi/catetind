@@ -8,7 +8,7 @@ import { restFetch } from '@/lib/supabase/rest'
 
 /* ── GET /api/payment/status?order_id=…&method=… (paket 83) ──────────────────
    Yang ditanyakan UI tiap ±4 detik saat kartu pembayaran terbuka. Semua
-   panggilan ke Midtrans (server key!) terjadi di sini — browser tidak pernah
+   panggilan ke Midtrans (server key!) terjadi di sini - browser tidak pernah
    memegang kuncinya.
 
    Kepemilikan order diperiksa lewat DATABASE: baris `purchases` dibaca dengan
@@ -30,7 +30,7 @@ interface PurchaseRow {
   tier_name?: string | null
   billing_period?: string | null
   price_paid?: number | null
-  /** nominal yang SEHARUSNYA ditagih — dasar verifikasi rekonsiliasi */
+  /** nominal yang SEHARUSNYA ditagih - dasar verifikasi rekonsiliasi */
   expected_amount?: number | string | null
   paid_at?: string | null
 }
@@ -56,7 +56,7 @@ export async function GET(req: NextRequest) {
   }
 
   /* `method` opsional: dipakai untuk merender ulang instruksi (VA/QRIS/…) dari
-     status. Kalau tidak dikirim, UI tetap dapat statusnya — hanya instruksinya
+     status. Kalau tidak dikirim, UI tetap dapat statusnya - hanya instruksinya
      yang tidak digambar ulang. */
   const method = paymentMethod(params.get('method'))
 
@@ -118,7 +118,7 @@ export async function GET(req: NextRequest) {
       order,
       note: settledInDb
         ? null
-        : 'Pembayaran belum dibuka di Midtrans. Tagihanmu masih menunggu — selesaikan di halaman pembayaran.',
+        : 'Pembayaran belum dibuka di Midtrans. Tagihanmu masih menunggu - selesaikan di halaman pembayaran.',
     })
   }
 
@@ -126,7 +126,7 @@ export async function GET(req: NextRequest) {
   const state: PaymentState = purchase.status === 'settlement' ? 'settled' : detail.state
 
   /* ── PEMULIHAN OTOMATIS (paket 99) ─────────────────────────────────────────
-     Provider bilang LUNAS, tetapi baris `purchases` masih `pending` — artinya
+     Provider bilang LUNAS, tetapi baris `purchases` masih `pending` - artinya
      webhook belum sampai. Dulu kartu pembayaran cuma menampilkan “Pembayaran
      diterima · aksesmu sedang diaktifkan…” lalu pindah ke `/checkout/selesai`
      yang selamanya bilang “belum tercatat”. Sekarang di titik ini juga order

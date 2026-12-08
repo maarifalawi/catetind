@@ -11,7 +11,7 @@ import { restConfigured, restRpc } from '@/lib/supabase/rest'
    Inilah "backend MUST query the database" sebelum registrasi difinalkan:
      1. bentuk kode diperiksa lebih dulu (murah, tanpa jaringan);
      2. lalu kode dicari di DATABASE lewat RPC `security definer`
-        (`validate_referral_code`) — bukan di daftar mock di klien;
+        (`validate_referral_code`) - bukan di daftar mock di klien;
      3. kalau kode SAH, relasinya DIPERSIST lewat `record_referral`
         (idempotent per email), sehingga reward pengundang tidak hilang kalau
         user baru belum mengonfirmasi emailnya saat itu;
@@ -19,12 +19,12 @@ import { restConfigured, restRpc } from '@/lib/supabase/rest'
         state dan tidak melanjutkan pendaftaran).
 
    Endpoint ini memang `anon`: validasinya terjadi SEBELUM user punya sesi. Yang
-   dijaga bukan endpoint-nya, melainkan database — klien tidak punya policy tulis
+   dijaga bukan endpoint-nya, melainkan database - klien tidak punya policy tulis
    ke `referrals`, jadi satu-satunya jalan adalah RPC di atas.
 
    JALUR DEMO/TEST (tanpa `NEXT_PUBLIC_SUPABASE_*`): kode tidak bisa diverifikasi
    ke database. Jawabannya jujur `{ ok:true, verified:false }` supaya alur
-   checkout tidak mati di build tanpa backend — TAPI ia tidak mengaku terverifikasi.
+   checkout tidak mati di build tanpa backend - TAPI ia tidak mengaku terverifikasi.
    ────────────────────────────────────────────────────────────────────────── */
 
 interface ValidateBody {
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
   const code = typeof body.code === 'string' ? body.code.trim() : ''
   const email = typeof body.email === 'string' ? body.email.trim() : ''
 
-  /* 1 — bentuk kode (juga menahan input kosong/asing sebelum menyentuh DB) */
+  /* 1 - bentuk kode (juga menahan input kosong/asing sebelum menyentuh DB) */
   if (!isValidReferralCode(code)) {
     return NextResponse.json(
       { ok: false, error: REFERRAL_VALIDATE_COPY.invalid },
@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  /* 2 — tanpa backend: tidak ada yang bisa diverifikasi; katakan apa adanya */
+  /* 2 - tanpa backend: tidak ada yang bisa diverifikasi; katakan apa adanya */
   if (!restConfigured()) {
     return NextResponse.json({ ok: true, verified: false, discountPct: REFERRAL_DISCOUNT_PCT })
   }
@@ -77,7 +77,7 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  /* 3 — kode sah: PERSIST relasinya (hanya kalau email ikut dikirim) */
+  /* 3 - kode sah: PERSIST relasinya (hanya kalau email ikut dikirim) */
   if (email) {
     const recorded = await restRpc<boolean>(
       'record_referral',

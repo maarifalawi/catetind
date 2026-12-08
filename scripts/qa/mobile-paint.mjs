@@ -1,10 +1,10 @@
 /**
- * scripts/qa/mobile-paint.mjs — P7 · Dashboard di HP: kartu dompet OPAK & cepat tampil (qa:paint).
+ * scripts/qa/mobile-paint.mjs - P7 · Dashboard di HP: kartu dompet OPAK & cepat tampil (qa:paint).
  *
  * Latar (keluhan pemilik produk, 6 Des 2026):
  *   · "pas buka website selalu kaya gini kalo di mobile, padahal loadingnya udah
  *     selesai, tapi gambarnya dan elemennya belum muncul semua";
- *   · "dashboard juga seperti ini, ngelag" — dengan kartu dompet yang saling
+ *   · "dashboard juga seperti ini, ngelag" - dengan kartu dompet yang saling
  *     tembus pandang sehingga teks tiap kartu bertumpuk.
  *
  * Akar yang dijaga skrip ini:
@@ -13,7 +13,7 @@
  *      terbaca menimpanya. Sekarang kartu lahir settled (opacity 1) dan hanya
  *      kartu yang benar-benar berpindah slot yang dianimasikan.
  *   2. `recharts` (Arus Uang & Distribusi Pengeluaran) dulu ikut chunk halaman.
- *      Sekarang dimuat dinamis — halaman harus tetap tampil lebih dulu, dan
+ *      Sekarang dimuat dinamis - halaman harus tetap tampil lebih dulu, dan
  *      grafiknya menyusul.
  *
  * Pakai: node scripts/qa/mobile-paint.mjs [--base=http://localhost:3000]
@@ -170,7 +170,7 @@ try {
   record('grafik', 'kartu Arus Uang (recharts, dimuat dinamis) tetap ter-render', chartMounted)
 
   /* ── 3. KONTEN UTAMA TIDAK MENUNGGU GRAFIK ───────────────────────────────
-     Jatah Hari Ini & Transaksi Terakhir harus sudah tampil saat deck siap —
+     Jatah Hari Ini & Transaksi Terakhir harus sudah tampil saat deck siap -
      bukan menunggu grafik datang. */
   const jatahVisible = await page.getByText('Jatah Hari Ini').first().isVisible()
   const transaksiVisible = await page.getByText('Transaksi Terakhir').first().isVisible()
@@ -213,6 +213,6 @@ log(`\nRingkasan paint: ${results.length - failed.length}/${results.length} lulu
 fs.writeFileSync('qa-paint-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }

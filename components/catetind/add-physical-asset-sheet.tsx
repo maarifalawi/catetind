@@ -10,12 +10,12 @@ import {
   type PhysicalAssetCategory,
 } from '@/lib/data/wealth'
 
-/* ── MODAL `u` · TAMBAH / EDIT ASET FISIK (inventaris) — paket 63 ────────────
+/* ── MODAL `u` · TAMBAH / EDIT ASET FISIK (inventaris) - paket 63 ────────────
    Form sesuai inventaris: Nama aset, Kategori, Harga beli, Nilai sekarang.
    Memakai primitif sheet yang SUDAH ada (`BudgetSheet`, `RupiahField`,
    `ChoicePills`, `SheetSubmit`) supaya tidak ada gaya form baru. Satu komponen
    untuk Tambah & Edit; `editing` mengisi nilai awal. Semua teks dari
-   `PHYSICAL_TAB_COPY.form` — nol string di JSX. */
+   `PHYSICAL_TAB_COPY.form` - nol string di JSX. */
 
 export interface PhysicalSaveInput {
   name: string

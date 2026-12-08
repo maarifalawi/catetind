@@ -2,10 +2,10 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-/* ── MARK AI (Minca) — RINGAN, BUKAN PNG 1916 px ─────────────────────────────
+/* ── MARK AI (Minca) - RINGAN, BUKAN PNG 1916 px ─────────────────────────────
    Kenapa aset ikut diuji: avatar ini dipakai di setiap layar app (kepala bubble
    chat 28 px, header panel 36 px, FAB 48 px). Sebelum paket 111 komponennya
-   memuat `public/logo-ai.png` / `public/Buka AI Coach.png` apa adanya — dua file
+   memuat `public/logo-ai.png` / `public/Buka AI Coach.png` apa adanya - dua file
    1916 px berukuran ±2,6 MB. Di HP itu berarti nav/menu sudah tampil sementara
    gambarnya masih diunduh (keluhan "gambarnya delay").
 
@@ -23,13 +23,13 @@ const ROOT = process.cwd()
 const read = (relative: string) => readFileSync(path.join(ROOT, relative), 'utf8')
 const sizeKb = (relative: string) => statSync(path.join(ROOT, relative)).size / 1024
 
-describe('mark AI — varian WebP 192 px', () => {
+describe('mark AI - varian WebP 192 px', () => {
   const assets = ['public/brand/minca-mark-192.webp', 'public/brand/minca-fab-192.webp']
 
   it.each(assets)('%s ada, WebP, dan ringan', (asset) => {
     expect(
       existsSync(path.join(ROOT, asset)),
-      `${asset} tidak ada — jalankan \`pnpm brand:mark\``,
+      `${asset} tidak ada - jalankan \`pnpm brand:mark\``,
     ).toBe(true)
     expect(asset.endsWith('.webp')).toBe(true)
     /* 192 px untuk 48 px × layar 3×; hasil skrip ±6 KB, beri ruang sampai 60 KB

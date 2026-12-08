@@ -1,19 +1,19 @@
 ﻿/* ── Pusat Bantuan (/app/help, inventaris #30) · Domain 4C ───────────────────
    Satu sumber data + logika MURNI (tanpa React) untuk halaman bantuan:
 
-    1. TOPIK + ARTIKEL — 9 grup topik, masing-masing punya `blurb` (sapaan
+    1. TOPIK + ARTIKEL - 9 grup topik, masing-masing punya `blurb` (sapaan
        Minca) dan artikel berisi langkah bernomor + `proTip` ("Perlu Tahu").
        Gaya copy WAJIB suara Minca: santai, hangat, bahasa sehari-hari.
-    2. QUICK ANSWERS — 5 pertanyaan yang paling sering bikin panik. Ini konten
+    2. QUICK ANSWERS - 5 pertanyaan yang paling sering bikin panik. Ini konten
        DEFAULT saat belum ada topik yang dipilih.
-    3. PENCARIAN — `searchHelp()` mencocokkan judul + isi (langkah, proTip,
+    3. PENCARIAN - `searchHelp()` mencocokkan judul + isi (langkah, proTip,
        pertanyaan, jawaban) secara real-time, tanpa index eksternal.
 
    Yang DIHAPUS dari file ini: `buildHelpExportPayload()`. Fungsi itu menyusun
    JSON ekspor dari KONSTANTA contoh (`WALLET_SEED`, `ALL_TRANSACTIONS`,
    `INITIAL_*`), dan setelah tombol "Export Data Saya" memakai
    `downloadMoneyExport()` (`lib/money/export.ts`, membaca store hidup) fungsi
-   itu tidak punya pemanggil lagi — hanya test yang memakainya, dan itulah cara
+   itu tidak punya pemanggil lagi - hanya test yang memakainya, dan itulah cara
    data contoh bisa hidup kembali. Satu jalur ekspor saja: `money/export.ts`.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -25,13 +25,13 @@ import { SITE_DOMAIN } from '../site'
 /* ── 2. TOPIK + ARTIKEL ───────────────────────────────────────────────────── */
 
 export interface HelpArticle {
-  /** id stabil — dipakai sebagai key React & penanda state feedback per artikel */
+  /** id stabil - dipakai sebagai key React & penanda state feedback per artikel */
   id: string
   /** mis. "Cara Catet Transaksi dalam 4 Tap" */
   title: string
   /** langkah bernomor, ditulis dengan suara Minca (nomornya digambar oleh <ol>) */
   steps: string[]
-  /** opsional — kotak "💡 Perlu Tahu" di bawah langkah */
+  /** opsional - kotak "💡 Perlu Tahu" di bawah langkah */
   proTip?: string
 }
 
@@ -310,6 +310,7 @@ export const HELP_TOPICS: HelpTopic[] = [
         title: 'Token AI Habis, Ngapain?',
         steps: [
           'Buka Pengaturan → AI Token → pilih paket isi ulang.',
+          'Token yang kamu beli nggak hangus: sisa kuota tetap ada sampai kepakai, dan label "estimasi 1/3/6 bulan" cuma perkiraan pemakaian, bukan masa berlaku.',
           'Atau lebih hemat: buka halaman "Ajak Teman" dan bagikan link referralmu.',
           '1 teman yang membeli paket = Token AI gratis 1 bulan, masuk otomatis tanpa klaim.',
           'Token dan Voice dihitung terpisah, jadi kamu bisa lihat mana yang lebih cepat habis.',
@@ -421,7 +422,7 @@ export const HELP_TOPICS: HelpTopic[] = [
   },
 ]
 
-/* ── 3. QUICK ANSWERS — konten DEFAULT "Sering Bikin Bingung" ─────────────── */
+/* ── 3. QUICK ANSWERS - konten DEFAULT "Sering Bikin Bingung" ─────────────── */
 
 export interface QuickAnswer {
   id: string
@@ -429,7 +430,7 @@ export interface QuickAnswer {
   answer: string
   /** label topik tujuan (dicocokkan ke `HELP_TOPICS[].label` lewat `topicByLabel`) */
   topic: string
-  /** H11-3 — kartu keamanan/privasi ditandai "Paling Sering Ditanya" & lebih besar */
+  /** H11-3 - kartu keamanan/privasi ditandai "Paling Sering Ditanya" & lebih besar */
   mostAsked?: boolean
 }
 
@@ -467,7 +468,7 @@ export const HELP_QUICK_ANSWERS: QuickAnswer[] = [
     id: 'token-habis',
     question: 'Token AI aku habis, beli lagi di mana?',
     answer:
-      'Buka Pengaturan -> Kuota AI -> pilih paket isi ulang, atau naik ke Paket Sultan biar tanpa batas. Mau gratis? Ajak teman pakai kode referral kamu di halaman Ajak Teman buat dapet bonus kuota AI!',
+      'Buka Pengaturan -> Kuota AI -> pilih paket isi ulang, atau naik ke Paket Sultan biar tanpa batas. Sisa token yang kamu beli nggak hangus, jadi tetap ada sampai kepakai. Mau gratis? Ajak teman pakai kode referral kamu di halaman Ajak Teman buat dapet bonus kuota AI!',
     topic: 'Minca',
   },
 ]
@@ -477,7 +478,7 @@ export function topicByLabel(label: string): HelpTopic | undefined {
   return HELP_TOPICS.find((topic) => topic.label === label)
 }
 
-/** total artikel — dipakai chip meta di header (biar user tahu seberapa lengkap) */
+/** total artikel - dipakai chip meta di header (biar user tahu seberapa lengkap) */
 export function totalHelpArticles(topics: HelpTopic[] = HELP_TOPICS): number {
   return topics.reduce((sum, topic) => sum + topic.articles.length, 0)
 }
@@ -503,7 +504,7 @@ export interface HelpSearchResult {
 
 /**
  * Pecah query jadi kata kunci. Tanda baca & spasi jadi pemisah, dan kata
- * satu huruf dibuang karena terlalu umum ("e", "a") — kecuali query-nya
+ * satu huruf dibuang karena terlalu umum ("e", "a") - kecuali query-nya
  * memang cuma itu, maka dipakai apa adanya.
  */
 function queryWords(needle: string): string[] {
@@ -512,10 +513,10 @@ function queryWords(needle: string): string[] {
 }
 
 /**
- * Cocok kalau SEMUA kata kunci ada di haystack (AND) — bukan harus satu frasa
+ * Cocok kalau SEMUA kata kunci ada di haystack (AND) - bukan harus satu frasa
  * utuh. Ini yang bikin contoh di placeholder benar-benar bekerja:
  * "cara sembunyiin transaksi" tetap ketemu walau kalimat itu tidak pernah
- * ditulis persis — "cara" dari judul artikel, "sembunyiin" & "transaksi" dari
+ * ditulis persis - "cara" dari judul artikel, "sembunyiin" & "transaksi" dari
  * langkahnya. Tanpa ini, user yang meniru contoh placeholder akan selalu
  * mendapat "0 hasil" dan langsung curiga halamannya rusak.
  */
@@ -527,7 +528,7 @@ function matchesAllWords(haystack: string, words: string[]): boolean {
  * Pencarian sederhana tapi jujur: mencocokkan JUDUL + ISI (langkah, proTip,
  * pertanyaan, jawaban) per kata kunci. Urutannya judul dulu (skor 2), lalu isi
  * (skor 1), supaya yang paling relevan selalu naik ke atas. Tanpa index, tanpa
- * backend — cukup untuk 26 artikel + 5 quick answer.
+ * backend - cukup untuk 26 artikel + 5 quick answer.
  */
 export function searchHelp(query: string, topics: HelpTopic[] = HELP_TOPICS): HelpSearchResult {
   const needle = query.trim().toLowerCase()
@@ -552,7 +553,7 @@ export function searchHelp(query: string, topics: HelpTopic[] = HELP_TOPICS): He
     matchesAllWords(`${item.question} ${item.answer} ${item.topic}`.toLowerCase(), words),
   )
 
-  /* judul dulu, lalu isi — urutan asli tetap terjaga untuk skor yang sama
+  /* judul dulu, lalu isi - urutan asli tetap terjaga untuk skor yang sama
      karena `Array.prototype.sort` stabil, jadi topik tetap dalam urutan sidebar */
   articles.sort((a, b) => b.score - a.score)
 
@@ -585,7 +586,7 @@ export const HELP_SUPPORT_FOOTNOTE = 'Balasan langsung dari founder, bukan bot, 
 export const HELP_EXPORT_LABEL = 'Export Data Saya (JSON)'
 export const HELP_CONTACT_LABEL = 'Hubungi Founder'
 /* Revisi 11 Nov 2026 (pemilik produk): pintu kontak berhenti jadi tombol
-   MELAYANG di pojok layar — ia menutupi navigasi bawah & terasa menempel di
+   MELAYANG di pojok layar - ia menutupi navigasi bawah & terasa menempel di
    atas konten. Sekarang ia blok biasa di KAKI halaman, jadi tetap ada tetapi
    tidak menghalangi apa pun. Judulnya dipisah dari label tombol supaya blok
    itu punya kalimat pembuka sendiri. */
@@ -598,13 +599,13 @@ export const HELP_EXPORT_TOAST =
 /* ── 7. KAKI HALAMAN: jalan ke dokumen legal ────────────────────────────────
    Pusat Bantuan menjawab pertanyaan "data aku aman nggak?" (topik "Keamanan &
    Privasi"), jadi jawabannya harus bisa ditelusuri sampai dokumen tertulisnya.
-   Tanpa tautan ini, `/privacy` & `/terms` hanya bisa ditempuh dari Pengaturan —
+   Tanpa tautan ini, `/privacy` & `/terms` hanya bisa ditempuh dari Pengaturan -
    padahal orang yang paling skeptis justru sampai ke sini lebih dulu.
 
    Nama tiap dokumen diambil dari file datanya masing-masing
    (`lib/legal/privacy.ts` & `lib/legal/terms.ts`) supaya satu dokumen tidak
    pernah disebut dengan dua nama berbeda. `/terms` baru ditautkan di sini
-   SETELAH route-nya benar-benar ada (prompt 13) — bukan lebih dulu. */
+   SETELAH route-nya benar-benar ada (prompt 13) - bukan lebih dulu. */
 export const HELP_LEGAL_NOTE = 'Dokumen resmi:'
 export const HELP_LEGAL_LINKS: { href: string; label: string }[] = [
   { href: '/privacy', label: PRIVACY_LINK_COPY.label },
@@ -618,7 +619,7 @@ export const HELP_LEGAL_LINKS: { href: string; label: string }[] = [
                     menampilkan sidebar + navigasi app (Dompet, Budget, Insight,
                     …) dan tombol "Export Data Saya". Halaman ini WAJIB di balik
                     login (lihat `lib/public-routes.ts`).
-     · `/bantuan` → halaman ini. Untuk pengunjung yang BELUM masuk — termasuk
+     · `/bantuan` → halaman ini. Untuk pengunjung yang BELUM masuk - termasuk
                     orang yang menekan "Emailmu nggak ketemu? Kabarin kami di
                     Pusat Bantuan" di halaman masuk. Isinya hanya artikel bantuan
                     + jalan kontak: TIDAK ada sidebar, TIDAK ada data keuangan,

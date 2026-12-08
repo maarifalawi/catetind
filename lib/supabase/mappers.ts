@@ -1,7 +1,7 @@
 /* ── MAPPER BARIS DATABASE ↔ BENTUK DOMAIN (paket 45) ────────────────────────
    Database memakai `snake_case` (`opening`, `client_tx_id`, `paid_by_user_id`)
    sementara seluruh app memakai camelCase (`opening`, `clientTxId`, `paidByUserId`).
-   Selisih nama itu terlihat sepele sampai ada satu kolom yang tertukar — dan
+   Selisih nama itu terlihat sepele sampai ada satu kolom yang tertukar - dan
    kolom yang tertukar di aplikasi uang artinya saldo yang salah.
 
    Karena itu pemetaannya dikumpulkan di SATU file murni (tanpa React, tanpa
@@ -11,7 +11,7 @@
 
      · `wallet_id` NULL di database = `''` di domain ("belum terhubung dompet");
      · `date` (`2026-09-27`) → `dateISO`, dan `time_label` → `time`;
-     · kolom anonim (mis. `user_id`) TIDAK dipetakan ke domain — identitas tidak
+     · kolom anonim (mis. `user_id`) TIDAK dipetakan ke domain - identitas tidak
        pernah dibawa bolak-balik lewat payload klien. */
 
 import type { LedgerRow, LedgerRowType } from '@/lib/money/ledger'
@@ -133,7 +133,7 @@ export function toWalletDbRow(wallet: WalletSeed, sortIndex = 0): WalletDbRow {
   }
 }
 
-/** daftar jenis baris ledger — HARUS sama dengan `LedgerRowType` di `lib/money/ledger.ts`.
+/** daftar jenis baris ledger - HARUS sama dengan `LedgerRowType` di `lib/money/ledger.ts`.
  *  Enum di database punya satu nilai tambahan (`refund`) yang belum punya arti di
  *  klien: `walletDelta()` tidak menanganinya, jadi memetakannya di sini hanya akan
  *  membuat baris "tak dikenal" lolos ke perhitungan saldo. */
@@ -282,7 +282,7 @@ export interface JointTransactionDbRow {
   joint_wallet_id?: string | null
   /** siapa yang MENGETIK catatannya (izin & privasi) */
   user_id?: string | null
-  /** kantong yang KELUAR uang — dipakai timbangan settlement */
+  /** kantong yang KELUAR uang - dipakai timbangan settlement */
   paid_by_user_id?: string | null
   description?: string | null
   amount: number | string
@@ -302,7 +302,7 @@ export interface JointTransactionDbRow {
   settle_to_user_id?: string | null
   month_key?: string | null
   client_tx_id?: string | null
-  /** `expense` (bawaan) atau `income` — kolom dari migrasi multi-member */
+  /** `expense` (bawaan) atau `income` - kolom dari migrasi multi-member */
   kind?: string | null
 }
 
@@ -310,7 +310,7 @@ export interface JointTransactionDbRow {
  * Baris bersama → `JointTransaction`.
  *
  * `viewerId` dipakai HANYA untuk satu keputusan: apakah ISI catatan privat ini
- * boleh terlihat (`maskPrivateDescription`). Nominalnya selalu ikut — aturan
+ * boleh terlihat (`maskPrivateDescription`). Nominalnya selalu ikut - aturan
  * produk `PRIVATE_EXPENSE_POLICY = 'shared'` di `lib/data/joint-ledger.ts`:
  * pasangan menanggung sebagiannya, jadi angkanya tidak disembunyikan (yang
  * disembunyikan hanya isi catatannya).
@@ -336,7 +336,7 @@ export function toJointTransaction(
     category: row.category ?? JOINT_DEFAULT_CATEGORY,
     date: row.date ?? '',
     time: row.time_label ?? '00:00',
-    /* bentuk kanonik: satu `SplitSpec` dari kolom-kolom split — jalur migrasi
+    /* bentuk kanonik: satu `SplitSpec` dari kolom-kolom split - jalur migrasi
        data lama hidup di `toSplitSpec()`, bukan di komponen */
     split,
     ...(row.is_private

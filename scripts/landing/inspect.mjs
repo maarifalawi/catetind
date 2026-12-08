@@ -2,7 +2,7 @@
  * scripts/landing/inspect.mjs
  * ─────────────────────────────────────────────────────────────────────────────
  * Membaca COMPUTED STYLE elemen penting di halaman asli (atau hasil port),
- * supaya angka di komponen diambil dari browser — bukan ditebak dari CSS
+ * supaya angka di komponen diambil dari browser - bukan ditebak dari CSS
  * generated yang penuh variant & media query.
  *
  * Pakai:

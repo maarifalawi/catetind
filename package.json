@@ -46,6 +46,8 @@
     "qa:ai": "node scripts/qa/ai-flow.mjs",
     "qa:settings": "node scripts/qa/settings-flow.mjs",
     "qa:snap": "node scripts/qa/snap-flow.mjs",
+    "qa:topup": "node scripts/qa/topup-audit.mjs",
+    "qa:topup-ui": "node scripts/qa/topup-ui.mjs",
     "qa:plan": "node scripts/qa/plan-state.mjs",
     "qa:perf": "node scripts/qa/perf-tabs.mjs",
     "qa:paint": "node scripts/qa/mobile-paint.mjs",

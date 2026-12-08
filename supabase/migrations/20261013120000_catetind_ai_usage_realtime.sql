@@ -1,13 +1,13 @@
 -- ── METER PEMAKAIAN AI SECARA REALTIME (paket 86) ────────────────────────────
 -- Sebelum ini angka pemakaian AI hanya dibaca SEKALI per pemuatan halaman
 -- (`hydrateAiUsage()` di lib/ai-usage-store.ts). Akibatnya kuota tidak bergerak
--- kalau user memakai AI di tab/perangkat LAIN sampai halaman di-refresh —
+-- kalau user memakai AI di tab/perangkat LAIN sampai halaman di-refresh -
 -- "meter" yang tidak pernah naik di layar lain bukan meter.
 --
 -- Migrasi ini memasukkan `ai_usage` (pemakaian per bulan) dan `ai_addons`
 -- (saldo token yang dibeli) ke publication realtime, supaya klien bisa
 -- berlangganan Postgres Changes lewat `subscribeAiUsageChanges()`
--- (lib/supabase/realtime.ts) — jalur yang SAMA dengan tabel kekayaan (migrasi
+-- (lib/supabase/realtime.ts) - jalur yang SAMA dengan tabel kekayaan (migrasi
 -- 20261009120000). Yang dikirim ke klien cuma SINYAL "ada yang berubah"; angka
 -- barunya dibaca ulang lewat REST (RLS tetap menyaring user_id = auth.uid()).
 --

@@ -55,7 +55,7 @@ interface ChargeResponse {
   state?: 'pending' | 'settled' | 'expired' | 'failed' | 'unknown'
   expiresAt?: string | null
   instructions?: ActiveInvoice['instructions']
-  /** halaman pembayaran Midtrans (Snap) — tautan cadangan kalau embed diblokir */
+  /** halaman pembayaran Midtrans (Snap) - tautan cadangan kalau embed diblokir */
   redirectUrl?: string | null
   /** token Snap + konfigurasi `snap.js` untuk EMBED halaman pembayaran */
   token?: string | null
@@ -76,7 +76,7 @@ export function PaymentStartScreen({
   sandbox,
 }: {
   plan: PlanDefinition
-  /** paket yang SUDAH dimiliki (dari server) — dasar hitung selisih upgrade */
+  /** paket yang SUDAH dimiliki (dari server) - dasar hitung selisih upgrade */
   ownedPlanId: PlanId | null
   /** true = paket yang dimiliki adalah lifetime */
   ownedIsLifetime: boolean
@@ -114,11 +114,11 @@ export function PaymentStartScreen({
   const [notice, setNotice] = useState<string | null>(null)
   /** tagihan aktif yang instruksinya sedang ditampilkan */
   const [invoice, setInvoice] = useState<ActiveInvoice | null>(null)
-  /** kartu instruksi — dipakai untuk membawa kartu ke layar setelah dibuat */
+  /** kartu instruksi - dipakai untuk membawa kartu ke layar setelah dibuat */
   const invoiceRef = useRef<HTMLDivElement>(null)
 
   /* Nominal memakai `priceFor()` dari PAKET YANG SUDAH DIMILIKI (dibaca server di
-     `app/checkout/bayar/page.tsx`) — jadi angka yang user lihat di sini persis
+     `app/checkout/bayar/page.tsx`) - jadi angka yang user lihat di sini persis
      angka yang diverifikasi `/api/payment/charge`. Bukan angka kiriman klien. */
   const basePrice = priceFor(plan, { period: 'lifetime', ownedPlanId, ownedIsLifetime })
   const total = verifiedCode ? applyReferralDiscount(basePrice) : basePrice
@@ -166,7 +166,7 @@ export function PaymentStartScreen({
   }, [referralCode])
   /* Setelah "Bayar sekarang", kartu metode (8 baris) diganti kartu instruksi yang
      jauh lebih pendek. Di ponsel posisi gulir lama bisa menyisakan kartu baru di
-     luar layar, jadi bawa ke atas — tapi hanya kalau memang perlu, supaya desktop
+     luar layar, jadi bawa ke atas - tapi hanya kalau memang perlu, supaya desktop
      tidak ikut melompat. */
   useEffect(() => {
     if (!invoice) return
@@ -183,7 +183,7 @@ export function PaymentStartScreen({
 
 
   const handlePay = useCallback(async () => {
-    /* Tanpa kanal aktif tidak ada yang bisa ditagih — tombolnya juga tidak
+    /* Tanpa kanal aktif tidak ada yang bisa ditagih - tombolnya juga tidak
        dirender, jadi cabang ini hanya jaring aman. Paket yang sudah dimiliki
        tidak pernah ditagih (halaman ini menampilkan kartu keadaan, bukan tombol). */
     if (paying || !method || alreadyOwned) return
@@ -200,7 +200,7 @@ export function PaymentStartScreen({
           amount: total,
           planId: plan.id,
           method,
-          /* kode yang sudah diverifikasi — server MEMERIKSA ULANG ke database
+          /* kode yang sudah diverifikasi - server MEMERIKSA ULANG ke database
              sebelum menerima nominal diskon. Tanpa kode, server menolak
              nominal diskon (bukan sekadar percaya angka dari klien). */
           code: verifiedCode,
@@ -288,7 +288,7 @@ export function PaymentStartScreen({
   return (
     <section className="w-full bg-canvas px-5 pt-[116px] pb-20 text-forest landing-tab:px-10 landing-tab:pt-[148px] landing:pt-[160px] landing:pb-[120px]">
       <div className="mx-auto w-full max-w-[1200px]">
-        {/* kepala halaman — lebar & padding sama dengan header situs */}
+        {/* kepala halaman - lebar & padding sama dengan header situs */}
         <header className="flex w-full flex-col gap-4">
           <div className="flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-canvas py-0.5 pr-4 pl-0.5 ring-1 ring-soil/10">
@@ -312,7 +312,7 @@ export function PaymentStartScreen({
               {isUpgrade ? PAY_START_COPY.upgradeTitle : PAY_START_COPY.title}
             </h1>
             {/* Subjudul umum ("Instruksi bayarnya muncul di halaman ini.")
-                dihapus atas permintaan desain — judulnya sudah cukup. Keterangan
+                dihapus atas permintaan desain - judulnya sudah cukup. Keterangan
                 UPGRADE tetap tampil karena ia menambah informasi. */}
             {isUpgrade && (
               <p className="mt-2 text-[16px] leading-[1.55] text-forest-muted landing-tab:text-[17px]">
@@ -325,7 +325,7 @@ export function PaymentStartScreen({
         {/* desktop: ringkasan di kiri (sticky) + pembayaran di kanan; ponsel menumpuk */}
         <div className="mt-8 grid w-full grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-8">
           {/* Ponsel: begitu tagihan aktif (VA/e-wallet), ringkasan dipadatkan
-              jadi SATU baris — supaya instruksi bayarnya dapat layar penuh.
+              jadi SATU baris - supaya instruksi bayarnya dapat layar penuh.
               QRIS TIDAK memakai ringkasan sama sekali: kartunya digantikan satu
               layar QR (nominal + sisa waktu sudah ada di sana), jadi menampilkan
               ringkasan di belakangnya berarti informasi dobel. */}

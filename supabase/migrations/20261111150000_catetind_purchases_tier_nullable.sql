@@ -9,7 +9,7 @@
 --
 --     "Tagihan tidak bisa dicatat, jadi pembayaran belum dibuat."
 --
--- Persis pesan yang dilihat pemilik produk saat menambah token AI — padahal
+-- Persis pesan yang dilihat pemilik produk saat menambah token AI - padahal
 -- Midtrans sama sekali belum dipanggil (bukan masalah koneksi pembayaran).
 --
 -- Kenapa NULL diizinkan, bukan diisi paket pembeli

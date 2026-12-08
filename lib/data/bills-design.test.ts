@@ -80,7 +80,7 @@ describe('redesain Tagihan Rutin (render nyata)', () => {
     expect(unpaidHtml).toContain('Bayar')
     expect(unpaidHtml).not.toContain('>Lunas</span>')
     expect(paidHtml).toContain('bg-mint/[0.14]')
-    /* baris lunas tidak lagi membawa label "Lunas" — hanya tombol batal */
+    /* baris lunas tidak lagi membawa label "Lunas" - hanya tombol batal */
     expect(paidHtml).not.toContain('>Lunas</span>')
     expect(paidHtml).not.toContain('Lunas ✓')
     expect(paidHtml).toContain('Batalkan status lunas Kos Bulanan')
@@ -90,7 +90,7 @@ describe('redesain Tagihan Rutin (render nyata)', () => {
     expect(overdueHtml).not.toContain('ring-plum')
   })
 
-  it('saat semua lunas, ringkasan hanya berubah angka — tanpa kalimat tambahan', () => {
+  it('saat semua lunas, ringkasan hanya berubah angka - tanpa kalimat tambahan', () => {
     const html = render(
       createElement(BillsOverview, {
         bills: INITIAL_BILLS.map((bill) => ({ ...bill, isPaidThisMonth: true })),

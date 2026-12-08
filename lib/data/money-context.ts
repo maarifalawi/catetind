@@ -1,32 +1,32 @@
 import type { MoneyContext } from '../types'
 import type { BudgetScope } from './budget'
 
-/* ── KONTEKS UANG — LABEL, PENANDA, & COPY (paket 47) ────────────────────────
+/* ── KONTEKS UANG - LABEL, PENANDA, & COPY (paket 47) ────────────────────────
    Konteks uang (Pribadi/Keluarga/Bersama, PRD Domain 2C.2) dipakai di hampir
    semua halaman sejak paket 47. Dulu labelnya ditulis ulang di tiap tempat
    (Home punya `SCOPE_LABEL` sendiri, halaman Budget menulis caption `if/else`,
-   halaman lain tidak menulis apa-apa) — persis jenis duplikat yang bikin satu
+   halaman lain tidak menulis apa-apa) - persis jenis duplikat yang bikin satu
    konteks punya dua nama di dua layar.
 
    File ini SATU-SATUNYA sumber teksnya:
 
-     1. `CONTEXT_LABEL`        — nama tampil konteks (Pribadi/Keluarga/Bersama).
-     2. `contextName()`        — bentuk huruf kecil untuk di tengah kalimat.
-     3. `UNKNOWN_CONTEXT_COPY` — penanda baris yang konteksnya tak bisa
+     1. `CONTEXT_LABEL`        - nama tampil konteks (Pribadi/Keluarga/Bersama).
+     2. `contextName()`        - bentuk huruf kecil untuk di tengah kalimat.
+     3. `UNKNOWN_CONTEXT_COPY` - penanda baris yang konteksnya tak bisa
                                  dipastikan (aturan kanon #2 paket 47).
-     4. `SCOPE_NOTE`           — kalimat cakupan untuk angka TOTAL yang memang
+     4. `SCOPE_NOTE`           - kalimat cakupan untuk angka TOTAL yang memang
                                  tidak disaring konteks (aturan kanon #1).
-     5. `CONTEXT_EMPTY_COPY`   — empty state per konteks per halaman: konteks
+     5. `CONTEXT_EMPTY_COPY`   - empty state per konteks per halaman: konteks
                                  yang belum punya data harus BILANG apa adanya,
                                  bukan layar kosong (PRD "state" tiap halaman).
-     6. `scopedItems()`        — satu implementasi penyaring `scope` untuk
+     6. `scopedItems()`        - satu implementasi penyaring `scope` untuk
                                  tagihan / kalender / hutang / aset.
 
    Angka tidak ada di sini: semua nominal tetap dibaca dari store & data mock
    (`lib/money/*`, `lib/data/*`) supaya angka demo tidak pernah bergeser.
    ────────────────────────────────────────────────────────────────────────── */
 
-/** nama konteks untuk tampilan (huruf kapital di awal — "Pribadi") */
+/** nama konteks untuk tampilan (huruf kapital di awal - "Pribadi") */
 export const CONTEXT_LABEL: Record<MoneyContext, string> = {
   pribadi: 'Pribadi',
   keluarga: 'Keluarga',
@@ -37,7 +37,7 @@ export const CONTEXT_LABEL: Record<MoneyContext, string> = {
  * Urutan tampil konteks (Pribadi → Keluarga → Bersama).
  *
  * SATU tempat: dipakai pemilih pill di Dashboard mobile, menu dropdown desktop,
- * dan panel Pengaturan "Konteks Uang" — jadi tiga wajah itu tidak pernah punya
+ * dan panel Pengaturan "Konteks Uang" - jadi tiga wajah itu tidak pernah punya
  * urutan yang berbeda.
  */
 export const CONTEXT_ORDER: readonly MoneyContext[] = ['pribadi', 'keluarga', 'bersama']
@@ -52,7 +52,7 @@ export const CONTEXT_OPTIONS: { id: MoneyContext; label: string }[] = CONTEXT_OR
  *
  * = `enabled` (pilihan user) ∪ `walletContexts` (konteks yang MASIH berisi
  * dompet) ∪ `pribadi`. Dua aturan di belakang sengaja mengikat:
- *   • `pribadi` selalu ada — ia titik berangkat seluruh app;
+ *   • `pribadi` selalu ada - ia titik berangkat seluruh app;
  *   • konteks yang masih punya dompet TIDAK BOLEH disembunyikan, karena
  *     dompetnya jadi tidak bisa dijangkau (pelajaran audit uang: uang user tidak
  *     boleh tersembunyi). Panel Pengaturan menolak mematikan konteks berisi
@@ -84,7 +84,7 @@ export function contextOptionsFor(
  *
  * Konteks uang BUKAN fitur semua orang: user yang cuma mengelola uangnya sendiri
  * tidak perlu melihat tombol "Keluarga"/"Bersama" sama sekali. Teks di sini
- * (bukan di JSX — aturan repo) menjelaskan pilihan itu apa adanya, termasuk
+ * (bukan di JSX - aturan repo) menjelaskan pilihan itu apa adanya, termasuk
  * kenapa sebuah saklar bisa terkunci.
  */
 export const CONTEXT_SETTINGS_COPY = {
@@ -118,7 +118,7 @@ export function contextName(ctx: MoneyContext): string {
  */
 /** keterangan satu baris per konteks di PANEL pemilih konteks (paket 95).
  *  Dipakai pemilih konteks (mobile & desktop) supaya tiap opsi menjelaskan
- *  dirinya di baris kedua — bukan cuma satu kata yang harus ditebak. */
+ *  dirinya di baris kedua - bukan cuma satu kata yang harus ditebak. */
 export const CONTEXT_MENU_HELPER: Record<MoneyContext, string> = {
   pribadi: 'Uangmu sendiri',
   keluarga: 'Uang tanggungan & keluarga',
@@ -136,13 +136,13 @@ export const CONTEXT_MENU_COPY = {
  * Penanda baris yang konteksnya TIDAK bisa dipastikan.
  *
  * Ada supaya baris itu tidak "hilang" diam-diam saat konteks aktif (aturan
- * kanon #2): ia tetap tampil di semua konteks, tapi diberi nama apa adanya —
- * "Belum berkonteks" — plus satu kalimat yang menjelaskan kenapa dan apa yang
+ * kanon #2): ia tetap tampil di semua konteks, tapi diberi nama apa adanya -
+ * "Belum berkonteks" - plus satu kalimat yang menjelaskan kenapa dan apa yang
  * harus dilakukan user (tambah dompetnya, maka barisnya ikut terkelompok).
  */
 export const UNKNOWN_CONTEXT_COPY = {
   badge: 'Belum berkonteks',
-  /** tooltip/aria — menjelaskan kenapa baris ini muncul di konteks mana pun */
+  /** tooltip/aria - menjelaskan kenapa baris ini muncul di konteks mana pun */
   hint:
     'Dompet catatan ini belum ada di daftar dompetmu, jadi ia tetap tampil di semua konteks. Tambah dompetnya biar masuk ke konteks yang benar.',
 } as const
@@ -151,7 +151,7 @@ export const UNKNOWN_CONTEXT_COPY = {
  * Kalimat cakupan untuk angka TOTAL.
  *
  * Aturan kanon #1 paket 47: konteks menyaring DAFTAR & ARUS, bukan total.
- * Karena itu setiap angka total wajib menyebut cakupannya di sebelah angkanya —
+ * Karena itu setiap angka total wajib menyebut cakupannya di sebelah angkanya -
  * bukan dikecilkan, dan bukan dibiarkan ambigu. (`Total Saldo` dipakai bersama
  * Home lewat `HOME_TOTAL_COPY.scopeNote` supaya hanya ada SATU kalimat untuk
  * satu angka.)
@@ -175,7 +175,7 @@ export function contextCaption(ctx: MoneyContext): string {
 }
 
 /**
- * Satu implementasi penyaring `scope` — dipakai tagihan (`lib/data/bills.ts`),
+ * Satu implementasi penyaring `scope` - dipakai tagihan (`lib/data/bills.ts`),
  * entri kalender, hutang, dan aset investasi. Semua model itu menyimpan
  * `scope: BudgetScope` yang sama dengan konteks uang global, jadi tidak pernah
  * ada tipe konteks kedua (larangan paket 47).
@@ -188,7 +188,7 @@ export function scopedItems<T extends { scope: BudgetScope }>(
 }
 
 /**
- * Empty state PER KONTEKS — copy nurturing + CTA, satu definisi per halaman.
+ * Empty state PER KONTEKS - copy nurturing + CTA, satu definisi per halaman.
  *
  * Semua bentuknya menerima nama konteks supaya kalimatnya menyebut konteks yang
  * sedang dibaca ("Belum ada dompet di konteks Keluarga"). Halaman yang memanggil
@@ -196,38 +196,38 @@ export function scopedItems<T extends { scope: BudgetScope }>(
  * tinggal di `lib/data/*`).
  */
 export const CONTEXT_EMPTY_COPY = {
-  /** /wallet — konteks tanpa dompet (mis. Bersama sebelum user menambah dompet) */
+  /** /wallet - konteks tanpa dompet (mis. Bersama sebelum user menambah dompet) */
   wallet: {
     title: (label: string) => `Belum ada dompet di konteks ${label} 🧩`,
     body:
       'Dompet dipisah per konteks supaya laporan pribadi dan keluarga tidak bercampur. Dompet yang kamu tambah di sini langsung ikut dihitung di Total Saldo.',
     cta: (label: string) => `Tambah dompet ${label.toLowerCase()}`,
   },
-  /** /history — tidak ada catatan di konteks ini */
+  /** /history - tidak ada catatan di konteks ini */
   history: {
     title: (label: string) => `Belum ada catatan di konteks ${label} 🧩`,
     body:
       'Catatan yang kamu buat sekarang masuk ke konteks yang sedang aktif. Catatan lama tetap aman di konteksnya masing-masing, pindah konteks untuk melihatnya.',
     cta: 'Catat Sekarang',
   },
-  /** /calendar — periode yang dibaca tidak punya entri di konteks ini */
+  /** /calendar - periode yang dibaca tidak punya entri di konteks ini */
   calendar: {
     title: (label: string) => `Kalender konteks ${label} masih kosong`,
     cta: 'Catat di tanggal ini',
   },
-  /** /bills — konteks tanpa tagihan rutin */
+  /** /bills - konteks tanpa tagihan rutin */
   bills: {
     title: (label: string) => `Belum ada tagihan rutin di konteks ${label} 📋`,
     cta: 'Tambah tagihan',
   },
-  /** /wealth tab Investasi — tidak ada aset di konteks ini */
+  /** /wealth tab Investasi - tidak ada aset di konteks ini */
   investments: {
     title: (label: string) => `Belum ada aset investasi di konteks ${label} 📈`,
     body:
       'Aset yang kamu catat di sini masuk ke konteks aktif. Net Worth di atas tetap menghitung seluruh aset & hutang.',
     cta: 'Tambah aset pertama',
   },
-  /** /wealth tab Hutang — tidak ada hutang/piutang di konteks ini */
+  /** /wealth tab Hutang - tidak ada hutang/piutang di konteks ini */
   debts: {
     title: (label: string) => `Belum ada hutang atau piutang di konteks ${label} 💳`,
     cta: 'Catat hutang/piutang',
@@ -240,7 +240,7 @@ export const CONTEXT_EMPTY_COPY = {
  * Halaman itu tidak punya versi "pribadi" maupun "keluarga", jadi jawabannya
  * bukan daftar kosong tanpa penjelasan: user diberi tahu halaman ini milik
  * konteks Bersama, lalu SATU tombol untuk berpindah ke sana
- * (`setContext('bersama')`) — satu ketukan, tidak perlu cari-cari switcher.
+ * (`setContext('bersama')`) - satu ketukan, tidak perlu cari-cari switcher.
  */
 export const JOINT_CONTEXT_COPY = {
   title: 'Dompet Bersama itu konteks Bersama',

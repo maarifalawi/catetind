@@ -5,14 +5,14 @@ import { supabaseAnonKey, supabaseUrl } from './config'
    `Authorization: Bearer <access_token>` MILIK PEMANGGIL. Dua konsekuensi yang
    membuatnya layak dipakai:
 
-     1. RLS ditegakkan server pada SETIAP query — route handler tidak perlu (dan
+     1. RLS ditegakkan server pada SETIAP query - route handler tidak perlu (dan
         tidak boleh) menyaring `user_id` sendiri. Kalau kode route salah, database
         tetap menolak.
      2. Token yang tidak sah/kedaluwarsa ditolak Auth → route meneruskan status
         aslinya (401/403), bukan "sepertinya berhasil".
 
    Implementasi sengaja `fetch` polos, bukan klien supabase-js: fungsi ini dipakai
-   di server, dan tidak butuh realtime/storage/auth-refresh — kebutuhan yang
+   di server, dan tidak butuh realtime/storage/auth-refresh - kebutuhan yang
    membuat `@supabase/supabase-js` lebih berat. */
 
 export interface RestResult<T> {

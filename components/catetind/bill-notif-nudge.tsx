@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 import { NOTIF_NUDGE_COPY, NOTIF_NUDGE_KEY } from '@/lib/data/bills'
 
 /* ── Nudge aktivasi notifikasi ───────────────────────────────────────────────
-   Muncul HANYA saat izin notifikasi belum pernah diminta (`default`) — jadi
+   Muncul HANYA saat izin notifikasi belum pernah diminta (`default`) - jadi
    banner ini tidak pernah muncul untuk user yang sudah bilang ya, dan tidak
    pernah memaksa yang sudah memblokir (mereka dapat penjelasan singkat saja).
 
@@ -19,7 +19,7 @@ import { NOTIF_NUDGE_COPY, NOTIF_NUDGE_KEY } from '@/lib/data/bills'
    kalimat penjelas kedua dicabut supaya tidak memakan tinggi daftar.
 
    Izin dibaca SETELAH mount (`permission` mulai 'loading') supaya HTML server
-   dan client identik — `Notification.permission` tidak ada saat SSR.
+   dan client identik - `Notification.permission` tidak ada saat SSR.
    ────────────────────────────────────────────────────────────────────────── */
 
 type Permission = 'loading' | 'default' | 'granted' | 'denied' | 'unsupported'
@@ -45,7 +45,7 @@ export function BillNotifNudge({ className }: { className?: string }) {
     setPermission(Notification.permission as Permission)
   }, [])
 
-  /** 'Aktifkan' — minta izin; kalau ditolak, jangan diganggu lagi */
+  /** 'Aktifkan' - minta izin; kalau ditolak, jangan diganggu lagi */
   async function activate() {
     if (typeof window === 'undefined' || !('Notification' in window)) return
     try {
@@ -59,21 +59,21 @@ export function BillNotifNudge({ className }: { className?: string }) {
         try {
           localStorage.setItem(NOTIF_NUDGE_KEY, '1')
         } catch {
-          /* storage diblokir — cukup sembunyikan banner sesi ini */
+          /* storage diblokir - cukup sembunyikan banner sesi ini */
         }
         setDismissed(true)
       }
     } catch {
-      /* browser tanpa Notification API — tidak ada yang bisa dilakukan */
+      /* browser tanpa Notification API - tidak ada yang bisa dilakukan */
     }
   }
 
-  /** 'Nanti' — ditolak permanen (localStorage) */
+  /** 'Nanti' - ditolak permanen (localStorage) */
   function dismiss() {
     try {
       localStorage.setItem(NOTIF_NUDGE_KEY, '1')
     } catch {
-      /* storage diblokir — minimal banner hilang untuk sesi ini */
+      /* storage diblokir - minimal banner hilang untuk sesi ini */
     }
     setDismissed(true)
   }

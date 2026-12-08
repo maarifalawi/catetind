@@ -3,10 +3,10 @@ import { requireUser } from '@/lib/session'
 import { readCallerPlan, subscriptionPayload } from '@/lib/subscription/plan'
 import { reconcileCallerPurchases } from '@/lib/subscription/reconcile'
 
-/* ── POST|GET /api/payment/reconcile (paket 99) — “CEK LAGI” YANG BEKERJA ────
+/* ── POST|GET /api/payment/reconcile (paket 99) - “CEK LAGI” YANG BEKERJA ────
    Halaman `/checkout/selesai` dulu menekan tombol “Cek lagi” yang hanya membaca
    ulang `user_subscriptions`. Kalau webhook Midtrans belum masuk (localhost,
-   atau notifikasi gagal terkirim), hasilnya SELALU “belum tercatat” — tombolnya
+   atau notifikasi gagal terkirim), hasilnya SELALU “belum tercatat” - tombolnya
    terasa mati karena memang tidak ada yang berubah.
 
    Route ini menutup celah itu: ia mencocokkan order `pending` milik PEMANGGIL
@@ -40,7 +40,7 @@ async function handle(req: NextRequest, rawOrderId: unknown) {
   const reconcile = await reconcileCallerPurchases(auth.token, { orderId })
 
   /* Dibaca SETELAH pemenuhan supaya jawabannya mencerminkan hasil rekonsiliasi
-     pada request ini juga — bukan snapshot sebelum uang dicocokkan. */
+     pada request ini juga - bukan snapshot sebelum uang dicocokkan. */
   const caller = await readCallerPlan(auth.token)
   if (caller.failed) {
     return NextResponse.json(

@@ -10,7 +10,7 @@ import {
    menggulir ke bawah → nav menyingkir, menggulir ke atas → nav muncul lagi,
    dan di dekat puncak halaman nav tidak pernah ikut menyingkir (jitter iOS,
    overscroll negatif, dan address bar yang menggeser viewport semua berhenti
-   di aturan pertama). Fungsi murni dipakai langsung oleh hook-nya — bukan
+   di aturan pertama). Fungsi murni dipakai langsung oleh hook-nya - bukan
    salinan aturannya. */
 
 /** helper: menjalankan urutan posisi gulir lewat aturan yang sama dengan hook. */
@@ -84,7 +84,7 @@ describe('nextNavAutoHide', () => {
     const hidden = runScroll([0, 240, 480, 900], false)
     expect(hidden).toBe(true)
 
-    // naik sedikit (masih di bawah ambang) — tidak boleh berkedip muncul
+    // naik sedikit (masih di bawah ambang) - tidak boleh berkedip muncul
     expect(nextNavAutoHide({ hidden: true, scrollY: 900 - 4, lastScrollY: 900 })).toBe(true)
 
     // naik jauh → tampil

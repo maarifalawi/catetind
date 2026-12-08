@@ -6,10 +6,10 @@ import { SegmentErrorScreen } from '@/components/catetind/segment-error-screen'
 /**
  * Error boundary AKAR (paket 43 · audit Stage 6 #3).
  *
- * Menangkap error di route mana pun yang TIDAK punya `error.tsx` sendiri —
+ * Menangkap error di route mana pun yang TIDAK punya `error.tsx` sendiri -
  * termasuk `/app` (Dashboard), halaman yang paling sering dibuka.
  *
- * PERBAIKAN AUDIT: komentar lama menyebut "`/` (Beranda) … halaman uang" —
+ * PERBAIKAN AUDIT: komentar lama menyebut "`/` (Beranda) … halaman uang" -
  * padahal sejak landing pindah ke root, `/` adalah halaman PEMASARAN.
  *
  * Sengaja `withShell={false}`: kalau yang gagal ternyata sidebar

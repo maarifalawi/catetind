@@ -5,7 +5,7 @@ landing lebih tinggi dari batas gambar**, jadi hasilnya ditolak pembaca gambar
 dengan pesan `You have uploaded an unsupported image`.
 
 Landing CatetInd tingginya **±11.400 px** di desktop (1440×11425). File-nya cuma
-±0.8 MB, tapi **tinggi 11 ribuan piksel** itulah yang bikin gagal — bukan ukuran
+±0.8 MB, tapi **tinggi 11 ribuan piksel** itulah yang bikin gagal - bukan ukuran
 file, dan bukan formatnya.
 
 ## Aturan pakai
@@ -52,7 +52,7 @@ bisa dibaca.
 
 Pesan `You have uploaded an unsupported image` **juga** muncul untuk gambar yang
 kamu kirim ke chat, sebelum gambarnya sampai ke siapa pun. Formatnya biasanya
-sebenarnya sah (PNG/JPEG) — yang ditolak adalah **ukuran/dimensinya**.
+sebenarnya sah (PNG/JPEG) - yang ditolak adalah **ukuran/dimensinya**.
 
 Pemicu yang paling sering:
 
@@ -86,7 +86,7 @@ $i=[System.Drawing.Image]::FromFile("C:\path\gambar.png"); "$($i.Width)x$($i.Hei
 Kalau angkanya di atas ±2000 px di salah satu sisi, kecilkan/potong dulu.
 
 **Paling praktis:** kalau yang mau dilihat adalah UI CatetInd, tidak perlu upload
-sama sekali — minta screenshot lewat `pnpm shots --clip=...` (bagian atas
+sama sekali - minta screenshot lewat `pnpm shots --clip=...` (bagian atas
 dokumen ini). Hasilnya selalu kecil dan pasti terbaca.
 
 ## Yang **jangan** dilakukan

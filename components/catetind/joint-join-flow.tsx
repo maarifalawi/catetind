@@ -11,14 +11,14 @@ import { cn } from '@/lib/utils'
 /* ── DUA PINTU KE DOMPET BERSAMA: BUAT ATAU GABUNG ───────────────────────────
    Halaman `/joint` dulu hanya menawarkan satu jalan: "Buat Dompet & Ajak
    Pasangan". Orang yang DIUNDANG (sisi B) karena itu tidak punya tempat
-   memasukkan kode 6 karakter di dalam aplikasi — satu-satunya jalan adalah
+   memasukkan kode 6 karakter di dalam aplikasi - satu-satunya jalan adalah
    membuka tautan `/join/<kode>` dari chat. Kalau yang dikirim cuma kodenya,
    akun kedua buntu dan mengira fiturnya tidak ada.
 
    Dua komponen di bawah menutupnya tanpa jalur simulasi:
 
-     · `JointEntryChoice` — pilihan peran (membuat / bergabung);
-     · `JointJoinCodeForm` — input kode yang memanggil
+     · `JointEntryChoice` - pilihan peran (membuat / bergabung);
+     · `JointJoinCodeForm` - input kode yang memanggil
        `joinJointPocketByCode()` → RPC `catetind_accept_invite` di server.
        Hasilnya dibedakan apa adanya: bergabung, sudah anggota, atau kode milik
        sendiri (tidak ada yang ditulis untuk kasus terakhir).
@@ -77,7 +77,7 @@ export function JointEntryChoice({
   )
 }
 
-/** satu kartu pilihan — seluruh kartu adalah tap target, bukan hanya teks CTA */
+/** satu kartu pilihan - seluruh kartu adalah tap target, bukan hanya teks CTA */
 function ChoiceCard({
   icon,
   title,
@@ -141,7 +141,7 @@ function ChoiceCard({
 }
 
 /**
- * Form "Gabung pakai kode" — sisi B di dalam aplikasi.
+ * Form "Gabung pakai kode" - sisi B di dalam aplikasi.
  *
  * Yang benar-benar terjadi saat tombol ditekan: keanggotaan ditulis SERVER
  * (`joint_members`) lalu kantong dibaca ulang. Karena itu layar ini tidak punya
@@ -154,7 +154,7 @@ export function JointJoinCodeForm({
 }: {
   /** kembali ke pilihan "Buat / Gabung" */
   onBack: () => void
-  /** keanggotaan SUDAH ditulis di server — halaman boleh menampilkan kantongnya */
+  /** keanggotaan SUDAH ditulis di server - halaman boleh menampilkan kantongnya */
   onJoined: () => void
 }) {
   const [code, setCode] = useState('')
@@ -171,7 +171,7 @@ export function JointJoinCodeForm({
    * Satu browser hanya punya satu sesi Supabase: dua tab dengan dua akun
    * berbeda tidak didukung (`lib/account-scope.ts`). Saat kode yang dimasukkan
    * ternyata milik akun ini sendiri, menampilkan alamat emailnya membuat
-   * penyebabnya langsung terlihat — bukan tuduhan "server salah".
+   * penyebabnya langsung terlihat - bukan tuduhan "server salah".
    */
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null)
 
@@ -264,7 +264,7 @@ export function JointJoinCodeForm({
           name="kode-undangan"
           value={code}
           onChange={(event) => {
-            /* kode kanon: huruf besar & alfanumerik saja — spasi/typo dari
+            /* kode kanon: huruf besar & alfanumerik saja - spasi/typo dari
                tempel WhatsApp tidak membuat kodenya ditolak server */
             const next = event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)
             setCode(next)

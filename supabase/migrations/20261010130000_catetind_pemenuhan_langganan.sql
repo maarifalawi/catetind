@@ -3,13 +3,13 @@
 --
 -- Migrasi 08 mengaktifkan langganan SEUMUR HIDUP untuk satu produk. Keputusan
 -- produk berubah: yang dijual adalah 3 tier langganan (`PLANS`), masing-masing
--- dua periode — bulanan 30 hari, tahunan 365 hari. Paket "seumur hidup"
+-- dua periode - bulanan 30 hari, tahunan 365 hari. Paket "seumur hidup"
 -- (Founding Member) tidak dijual.
 --
 -- Yang berubah di sini:
 --   · `purchases.billing_period` ditambahkan;
 --   · fungsi pemenuhan membaca PAKET (`tier_name`) + PERIODE (`billing_period`)
---     dari baris `purchases` yang sudah ditulis route create — jadi webhook tetap
+--     dari baris `purchases` yang sudah ditulis route create - jadi webhook tetap
 --     hanya perlu `order_id`;
 --   · perpanjangan MENUMPUK: masa aktif baru dihitung dari `expires_at` yang ada
 --     (atau dari sekarang kalau sudah kedaluwarsa), bukan menimpanya.

@@ -5,12 +5,12 @@ import { Info } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 /* ── PERANGKAT TAMPILAN DASHBOARD ADMIN (versi ringkas) ──────────────────────
-   Aturan tampilan yang dipegang di sini — satu tempat, bukan di tiap halaman:
+   Aturan tampilan yang dipegang di sini - satu tempat, bukan di tiap halaman:
 
      · ANGKA DULU. Kotak = judul 1–4 kata + angka/baris. Tidak ada paragraf
        penjelasan; konteks yang benar-benar perlu hidup di `note` (ikon ⓘ).
      · SATU ANGKA, SATU TEMPAT. Tidak ada nilai yang diulang jadi pill di
-       beberapa kotak — pill hanya untuk STATUS (lunas, tanpa paket, …).
+       beberapa kotak - pill hanya untuk STATUS (lunas, tanpa paket, …).
      · ANGKA RATA. Semua nominal & hitungan memakai `tabular-nums`, jadi kolom
        angka tidak "bergoyang" antar baris.
      · TANPA SHADOW. Pemisah = garis rambut (`ring-soil/[0.08]`,
@@ -77,7 +77,7 @@ export function AdminPill({
 }
 
 /**
- * Konteks singkat di balik judul kotak — pengganti `description` yang dulu
+ * Konteks singkat di balik judul kotak - pengganti `description` yang dulu
  * memakan 2–4 baris di setiap kartu. Teks panjangnya hidup di tooltip, jadi
  * layar tetap "satu pandang" tanpa kehilangan artinya.
  */
@@ -129,7 +129,7 @@ export function AdminSection({
   )
 }
 
-/** daftar baris tanpa kotak per item — pemisah cukup garis rambut */
+/** daftar baris tanpa kotak per item - pemisah cukup garis rambut */
 export function AdminList({ children, className }: { children: ReactNode; className?: string }) {
   return <ul className={cn('divide-y divide-soil/[0.06]', className)}>{children}</ul>
 }
@@ -143,7 +143,7 @@ export function AdminListRow({
 }: {
   left: ReactNode
   right?: ReactNode
-  /** baris kedua yang lebih kecil (tanggal/keadaan) — maksimal satu */
+  /** baris kedua yang lebih kecil (tanggal/keadaan) - maksimal satu */
   meta?: ReactNode
   className?: string
 }) {
@@ -164,7 +164,7 @@ export function AdminListRow({
 
 /**
  * Satu angka ringkas: label kecil di atas, nilai besar, satu keterangan pendek.
- * Tidak punya latar sendiri — kelompoknya yang memberi permukaan (panel),
+ * Tidak punya latar sendiri - kelompoknya yang memberi permukaan (panel),
  * supaya layar tidak penuh kotak-kotak kecil.
  */
 export function AdminStat({
@@ -191,7 +191,7 @@ export function AdminStat({
   )
 }
 
-/** bar tipis (bukan donut) — membandingkan porsi dalam satu garis pandang */
+/** bar tipis (bukan donut) - membandingkan porsi dalam satu garis pandang */
 export function AdminBar({
   percent,
   tone = 'forest',
@@ -248,9 +248,9 @@ export function formatPercent(value: number): string {
 }
 
 export function formatDate(iso: string | null | undefined): string {
-  if (!iso) return '—'
+  if (!iso) return '-'
   const time = Date.parse(iso)
-  if (!Number.isFinite(time)) return '—'
+  if (!Number.isFinite(time)) return '-'
   return new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
     month: 'short',
@@ -258,10 +258,10 @@ export function formatDate(iso: string | null | undefined): string {
   }).format(new Date(time))
 }
 
-/** `2026-10` → "Okt 2026" — label kolom bulan (tanpa hari) */
+/** `2026-10` → "Okt 2026" - label kolom bulan (tanpa hari) */
 export function formatMonth(monthKey: string): string {
   const [year, month] = monthKey.split('-').map(Number)
-  if (!year || !month) return '—'
+  if (!year || !month) return '-'
   return new Intl.DateTimeFormat('id-ID', {
     month: 'short',
     year: 'numeric',
@@ -270,9 +270,9 @@ export function formatMonth(monthKey: string): string {
 }
 
 export function formatDateTime(iso: string | null | undefined): string {
-  if (!iso) return '—'
+  if (!iso) return '-'
   const time = Date.parse(iso)
-  if (!Number.isFinite(time)) return '—'
+  if (!Number.isFinite(time)) return '-'
   return new Intl.DateTimeFormat('id-ID', {
     day: 'numeric',
     month: 'short',
@@ -283,14 +283,14 @@ export function formatDateTime(iso: string | null | undefined): string {
 }
 
 /**
- * "baru saja" · "12 mnt lalu" · "3 jam lalu" · "5 hr lalu" — dipakai di top bar
+ * "baru saja" · "12 mnt lalu" · "3 jam lalu" · "5 hr lalu" - dipakai di top bar
  * supaya kesegaran snapshot terbaca tanpa kalimat "Snapshot dibuat …".
  * Nama bulan tetap muncul untuk data yang lebih tua dari 30 hari.
  */
 export function formatRelative(iso: string | null | undefined, nowMs = Date.now()): string {
-  if (!iso) return '—'
+  if (!iso) return '-'
   const time = Date.parse(iso)
-  if (!Number.isFinite(time)) return '—'
+  if (!Number.isFinite(time)) return '-'
   const minutes = Math.round((nowMs - time) / 60_000)
   if (minutes < 1) return 'baru saja'
   if (minutes < 60) return `${minutes} mnt lalu`

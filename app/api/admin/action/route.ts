@@ -3,7 +3,7 @@ import { requireAdminApi } from '@/lib/admin/guard'
 import { parseAdminAction } from '@/lib/admin/actions'
 import { applyAdminAction } from '@/lib/admin/server-actions'
 
-/* ── POST /api/admin/action — FOUNDER TOOLS (PAKET, MASA AKTIF, KUOTA AI) ────
+/* ── POST /api/admin/action - FOUNDER TOOLS (PAKET, MASA AKTIF, KUOTA AI) ────
    Satu pintu untuk seluruh aksi manual pemilik:
 
      set-plan      → beri/ubah paket (30 hari atau selamanya)

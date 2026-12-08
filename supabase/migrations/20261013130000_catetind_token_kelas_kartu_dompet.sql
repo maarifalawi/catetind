@@ -4,15 +4,15 @@
 -- muncul di source code. Baris dompet yang lahir SEBELUM paket tokenisasi palet
 -- masih memuat kelas warna arbitrer seperti `from-[#52685c]`. Selama source-nya
 -- masih memakai hex itu, kelasnya ikut digenerate; begitu source berganti jadi
--- `from-forest-soft`, kelas lama itu HILANG dari CSS — gradien muka kartu tidak
+-- `from-forest-soft`, kelas lama itu HILANG dari CSS - gradien muka kartu tidak
 -- tergambar, dan yang terlihat user adalah kartu terang/transparan dengan
 -- nominal putih yang nyaris tidak terbaca.
 --
 -- Migrasi ini merapikan DATA-nya, dan idempotent: baris yang sudah bertoken
 -- tidak disentuh sama sekali (`where ... like '%[#%'`).
 --
--- Penambal di sisi app TETAP ada — `lib/wallet-card-colors.ts` plus
--- `toWalletAccount()`/`toHomeWallet()` di `lib/wallets.ts` — sehingga pemasangan
+-- Penambal di sisi app TETAP ada - `lib/wallet-card-colors.ts` plus
+-- `toWalletAccount()`/`toHomeWallet()` di `lib/wallets.ts` - sehingga pemasangan
 -- yang belum menjalankan migrasi ini pun tidak melihat kartu tanpa warna.
 --
 -- Fungsi bantu di bawah cuma dipakai di dalam migrasi ini lalu DIBUANG, supaya
@@ -78,7 +78,7 @@ where face like '%[#%'
 
 -- `face` kosong padahal `face_class` terisi: muka kartu `/wallet` memang arah +
 -- stop yang SAMA dengan muka kartu deck, jadi kolomnya bisa diisi dari data yang
--- sudah ada — bukan tebakan warna baru.
+-- sudah ada - bukan tebakan warna baru.
 update public.wallets
 set face = 'bg-gradient-to-br ' || face_class
 where face = '' and face_class <> '';

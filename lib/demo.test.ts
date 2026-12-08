@@ -13,7 +13,7 @@ import { DEMO_DAY_OVERRIDE } from './data/monthly-review'
    Temuan auditnya: `DEMO_PARTNER_JOINED` / `DEMO_FORCE_WEEKLY_RECAP` /
    `DEMO_FORCE_MONTHLY_RECAP` = `true` KERAS. Kalau di-ship, SETIAP user melihat
    rekap bulanan setiap hari, rekap mingguan di hari Selasa, dan "transaksi baru
-   dari partner" yang tidak pernah ia undang — di rilis pertama.
+   dari partner" yang tidak pernah ia undang - di rilis pertama.
 
    Kontraknya sekarang satu pintu: `NEXT_PUBLIC_DEMO`.
 
@@ -22,7 +22,7 @@ import { DEMO_DAY_OVERRIDE } from './data/monthly-review'
 
    Test ini bisa dijalankan di dua mode itu, jadi bukan cuma membuktikan
    "sekarang false", tapi juga membuktikan SAKLARNYA benar-benar bisa dinyalakan
-   lewat env — kalau tidak, kolom "review desain" di atas cuma klaim. */
+   lewat env - kalau tidak, kolom "review desain" di atas cuma klaim. */
 
 describe('saklar demo · satu gerbang NEXT_PUBLIC_DEMO', () => {
   it('nilai saklar selalu mengikuti env, di kedua mode', () => {

@@ -9,13 +9,13 @@ import { usePrivacy } from './privacy-provider'
 import { LockedFeatureNote } from './locked-feature-note'
 import { useSubscriptionGate } from './subscription-gate-provider'
 
-/* paksa tampil untuk kebutuhan review desain — perilaku produksi (default):
+/* paksa tampil untuk kebutuhan review desain - perilaku produksi (default):
    banner HANYA muncul Jumat-Sabtu-Minggu, PRD Domain 3A Habit Loop 2.
    Saklarnya ikut `NEXT_PUBLIC_DEMO` (paket 42). */
 const DEMO_FORCE_SHOW = DEMO_MODE
 
 /** banner conditional "Recap minggu ini siap" - trigger modal 5 slide (inventaris g) */
-/** Dibungkus `memo` — props-nya cuma `onOpen` yang di HomeScreen sudah
+/** Dibungkus `memo` - props-nya cuma `onOpen` yang di HomeScreen sudah
  *  distabilkan dengan useCallback, jadi banner ini tidak ikut re-render saat
  *  state popup di HomeScreen berubah. */
 export const WeeklyRecapBanner = memo(function WeeklyRecapBanner({
@@ -38,7 +38,7 @@ export const WeeklyRecapBanner = memo(function WeeklyRecapBanner({
   const day = new Date().getDay() // 0=Min ... 5=Jum 6=Sab
   if (!DEMO_FORCE_SHOW && day !== 0 && day !== 5 && day !== 6) return null
 
-  /* Paket tanpa rekap AI (mis. Catet Aja): JANGAN ajak membuka rekap AI —
+  /* Paket tanpa rekap AI (mis. Catet Aja): JANGAN ajak membuka rekap AI -
      tampilkan ajakan upgrade apa adanya (sumber nominal yang sama dengan titik
      terkunci lain). Kalau paket belum diketahui, perilaku lama dipertahankan. */
   if (planKnown && !canUse('ai-report')) {

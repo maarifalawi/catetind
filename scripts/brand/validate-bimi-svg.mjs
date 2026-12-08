@@ -12,7 +12,7 @@
      • ukuran file ≤ 32 KB;
      • root <svg> dengan namespace SVG;
      • SVG Tiny 1.2 (`version="1.2"` + `baseProfile="tiny"`);
-     • viewBox persegi (rasio 1:1) — Gmail memotongnya jadi lingkaran;
+     • viewBox persegi (rasio 1:1) - Gmail memotongnya jadi lingkaran;
      • TIDAK ada <text>/<tspan>/<foreignObject>/<script>/<image>/animasi;
      • TIDAK ada referensi eksternal (http, //, url(http), @import);
      • TIDAK ada raster/base64 di dalam SVG;
@@ -112,14 +112,14 @@ const forbiddenTags = [
 ]
 for (const tag of forbiddenTags) {
   if (new RegExp(`<\\s*${tag}[\\s>/]`, 'i').test(src)) {
-    fail(`Elemen <${tag}> tidak diizinkan — outline semua teks / buang elemen ini.`)
+    fail(`Elemen <${tag}> tidak diizinkan - outline semua teks / buang elemen ini.`)
   }
 }
 if (/<\s*style[\s>]/i.test(src)) {
   warn('Ada <style>. Sebagian validator BIMI menolaknya; pindahkan gaya ke atribut elemen.')
 }
 if (/\bfont-family\s*=|\bfont-size\s*=/i.test(src)) {
-  warn('Ada atribut font-family/font-size — biasanya tanda masih ada teks yang belum di-outline.')
+  warn('Ada atribut font-family/font-size - biasanya tanda masih ada teks yang belum di-outline.')
 }
 if (/<\s*(filter|mask)[\s>]/i.test(src)) {
   warn('Ada <filter>/<mask>; tidak semua renderer BIMI mendukung. Sebaiknya dibuang.')
@@ -140,9 +140,9 @@ if (/data:image\//i.test(src)) {
 } else {
   ok('Tidak ada raster tertanam.')
 }
-if (/<!ENTITY/i.test(src)) fail('Ada <!ENTITY> — tidak diizinkan dan berisiko (XXE).')
+if (/<!ENTITY/i.test(src)) fail('Ada <!ENTITY> - tidak diizinkan dan berisiko (XXE).')
 
-console.log(`\nBIMI SVG check — ${file}`)
+console.log(`\nBIMI SVG check - ${file}`)
 for (const line of oks) console.log(`  ✓ ${line}`)
 for (const line of warnings) console.log(`  ! ${line}`)
 for (const line of errors) console.log(`  ✗ ${line}`)

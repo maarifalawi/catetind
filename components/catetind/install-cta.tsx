@@ -10,7 +10,7 @@ import { INSTALL_CTA_COPY } from '@/lib/data/install'
 // beforeinstallprompt is supported on Chrome (Android, Windows, Mac), Edge, and Samsung Internet. Not supported on Safari/iOS.
 
 /**
- * InstallCta — tombol install 1-klik (Android & desktop saja).
+ * InstallCta - tombol install 1-klik (Android & desktop saja).
  *
  * Tiga keadaan yang mungkin:
  * 1. `isInstalled`   → app sudah jalan sebagai aplikasi terpasang (standalone)
@@ -21,7 +21,7 @@ import { INSTALL_CTA_COPY } from '@/lib/data/install'
  * tampil adalah penjelasan + langkah manual di bawah.
  * CATATAN PENTING (revisi copy): keadaan ketiga TIDAK selalu berarti browser
  * user "kurang". Di iPhone/iPad tombol install otomatis memang tidak pernah
- * bisa ada — Apple tidak menyediakan API-nya. Karena itu kalimatnya dibaca dari
+ * bisa ada - Apple tidak menyediakan API-nya. Karena itu kalimatnya dibaca dari
  * `INSTALL_CTA_COPY.unavailable(device)` supaya user tahu batas platformnya,
  * bukan mengira aplikasinya yang rusak.
  */
@@ -41,7 +41,7 @@ export function InstallCta({
   device: DeviceType
   className?: string
 }) {
-  /* hasil prompt terakhir — buat copy saat user dismiss */
+  /* hasil prompt terakhir - buat copy saat user dismiss */
   const [outcome, setOutcome] = useState<InstallOutcome | null>(null)
 
   async function handleInstall() {

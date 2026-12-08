@@ -5,7 +5,7 @@ import type { PurchaseHistoryItem } from '@/lib/subscription/purchases'
 
 /* ── RIWAYAT PEMBAYARAN (klien) ──────────────────────────────────────────────
    Membaca `/api/billing/purchases` SETELAH mount (bukan saat render) supaya HTML
-   server & render pertama klien identik — pola yang sama dengan
+   server & render pertama klien identik - pola yang sama dengan
    `subscription-gate-provider` dan `useSessionUser`.
 
    Empat keadaan, semuanya jujur:
@@ -50,7 +50,7 @@ export function usePurchaseHistory(): {
   reload: () => void
 } {
   const [state, setState] = useState<PurchaseHistoryState>(LOADING)
-  /** penanda permintaan terakhir — jawaban lama tidak boleh menimpa yang baru */
+  /** penanda permintaan terakhir - jawaban lama tidak boleh menimpa yang baru */
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {

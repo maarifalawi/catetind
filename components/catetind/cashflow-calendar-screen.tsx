@@ -42,33 +42,33 @@ import { parseISO } from 'date-fns'
 /* ── Kalender Cashflow (/app/calendar) ───────────────────────────────────────
    Halaman ini punya DUA kolom yang saling terikat:
 
-     KIRI  (7/12) Kalender      — grid bulan/siklus gajian; warna selnya
+     KIRI  (7/12) Kalender      - grid bulan/siklus gajian; warna selnya
                                   menunjukkan perilaku uang harian.
-     KANAN (5/12) Panel Detail  — tanggal terpilih + tombol catat (sticky).
+     KANAN (5/12) Panel Detail  - tanggal terpilih + tombol catat (sticky).
 
    Keputusan arsitektur penting:
 
    1. `periodMode` mengubah BATAS grid, bukan cuma label. Di mode 'payday',
       grid mulai tanggal gajian BULAN SEBELUMNYA dan berakhir (gajian − 1)
-      bulan berjalan — lihat `periodBounds()` di lib/data/calendar.ts.
+      bulan berjalan - lihat `periodBounds()` di lib/data/calendar.ts.
    2. Saat mode ditukar, jangkar bulan dihitung ulang lewat `defaultAnchorFor()`
       dan tanggal terpilih di-“snap” ke dalam periode baru, jadi panel detail
       tidak pernah menampilkan tanggal yang tidak ada di grid.
    3. `paydayDate` dibaca dari Pengaturan (localStorage hasil onboarding)
-      SETELAH mount — render pertama selalu memakai default 25 supaya HTML
+      SETELAH mount - render pertama selalu memakai default 25 supaya HTML
       server & client identik (tidak ada hydration mismatch).
    4. Nominal diformat lewat `maskMoney(value, masked)` sehingga tombol mata
       global menyensor halaman ini sama seperti halaman lain.
    5. REDESIGN: tap tanggal tidak menggulirkan layar dan tidak memunculkan
       tooltip. Panel detail di bawah kalender langsung mengikuti tanggal yang
       dipilih; sel kalender sendiri tidak pernah menampilkan nominal.
-   6. PAKET 49 — halaman ini TIDAK menyimpan daftar catatannya sendiri. Entri
+   6. PAKET 49 - halaman ini TIDAK menyimpan daftar catatannya sendiri. Entri
       satu hari = konstanta demo `CALENDAR_ENTRIES` + baris ledger sungguhan
       (`calendarEntriesFromLedger()`), sementara catatan baru ditulis lewat
       `useTransactionSubmit()` → `recordDraftTransaction()` → store uang. Jadi
       catatan dari kalender benar-benar muncul di Riwayat, kartu Home, dan saldo
-      dompetnya — dan tombol hapus di Riwayat juga menghapusnya dari sini.
-   7. PAKET 56 — halaman ini tidak lagi menyimpan `paidForecastIds` (ramalan yang
+      dompetnya - dan tombol hapus di Riwayat juga menghapusnya dari sini.
+   7. PAKET 56 - halaman ini tidak lagi menyimpan `paidForecastIds` (ramalan yang
       "ditandai lunas" tanpa membayar) dan tidak lagi punya aksi [Bayar Sekarang].
       Tidak ada penanda ramalan di localStorage/sesi: yang tersisa hanya state
       tampilan (tanggal terpilih, mode periode, jangkar, sheet). Isi grid = entri
@@ -90,28 +90,28 @@ function snapSelection(iso: string, anchor: Date, bounds: PeriodBounds): string 
   return localISODate(bounds.start)
 }
 
-/* Catatan: `nowTime()` lokal DIHAPUS di paket 49 — jam catatan tidak lagi
+/* Catatan: `nowTime()` lokal DIHAPUS di paket 49 - jam catatan tidak lagi
    dirakit halaman ini, melainkan dibaca dari baris ledger (`row.time`) lewat
    `toHistoryTransaction()`, jadi jam di kalender & Riwayat mustahil berbeda. */
 
 export function CashflowCalendarScreen() {
   /* privasi nominal: state GLOBAL (PrivacyProvider) */
   const { masked } = usePrivacy()
-  /* konteks uang (Pribadi/Keluarga/Bersama) — state GLOBAL yang sama dengan
+  /* konteks uang (Pribadi/Keluarga/Bersama) - state GLOBAL yang sama dengan
      switcher di halaman lain (paket 47). Sebelumnya halaman ini tidak membacanya
      sama sekali: entri bersama tetap tampil walau konteks aktif "Pribadi". */
   const { context, setContext } = useMoneyContext()
 
   /* ── SATU PINTU TULIS (paket 49) ──────────────────────────────────────────
      Hook yang sama dengan FAB & modal web: hook ini yang MENULIS catatannya,
-     menutup panel, lalu menembak toast — dalam urutan itu. `backdated: true`
+     menutup panel, lalu menembak toast - dalam urutan itu. `backdated: true`
      karena form tambah di sini memang membawa tanggal sendiri (tanggal terkunci
      dari kalender); tanpa pernyataan itu draft bertanggal dianggap draft MODE
      EDIT dan tidak ditulis (lihat `shouldWriteDraft`).
 
      Dompet: `defaultWalletNameFor(context)` = dompet pertama di konteks uang
      aktif. Sheet catatan tidak punya pemilih dompet (form tambah engine memang
-     tanpa dompet), jadi dompet itu DITAMPILKAN di sheet — bukan disimpan
+     tanpa dompet), jadi dompet itu DITAMPILKAN di sheet - bukan disimpan
      diam-diam seperti dulu (`wallet: 'Tunai'` hardcoded). */
   const snapshot = useMoneyStore()
   const defaultWallet = defaultWalletNameFor(context)
@@ -125,7 +125,7 @@ export function CashflowCalendarScreen() {
      "Hari Ini", dan label periode bisa menunjuk 25 Sep padahal hari ini 28 Sep. */
   const today = useTodayISO()
   const todayIso = today || CALENDAR_TODAY_ISO
-  /** pemasukan & gajian user (paket 57) — pengganti `readOnboardingResult()` */
+  /** pemasukan & gajian user (paket 57) - pengganti `readOnboardingResult()` */
   const settings = useUserMoneySettings()
 
   /* ── STATE (kontrak dari PRD) ───────────────────────────────────────────── */
@@ -139,14 +139,14 @@ export function CashflowCalendarScreen() {
 
   /* tanggal gajian dibaca SETELAH mount (hidrasi aman): sumbernya konfigurasi
      uang user (`lib/user-money-settings.ts`, yang mengambil nilai awal dari hasil
-     onboarding) — bukan lagi hanya `readOnboardingResult()`, supaya perubahan di
+     onboarding) - bukan lagi hanya `readOnboardingResult()`, supaya perubahan di
      Pengaturan ikut terbaca di sini. */
   useEffect(() => {
     if (settings.paydayDate) setPaydayDate(settings.paydayDate)
   }, [settings.paydayDate])
 
   /* begitu tanggal perangkat diketahui: pindah ke periode yang memuat HARI INI
-     dan pilih tanggal itu — bukan tanggal seed */
+     dan pilih tanggal itu - bukan tanggal seed */
   useEffect(() => {
     if (!today) return
     setAnchor(parseISO(today))
@@ -154,7 +154,7 @@ export function CashflowCalendarScreen() {
   }, [today])
 
   /* ── DATA TURUNAN ───────────────────────────────────────────────────────── */
-  /** batas periode yang sedang dibaca — dipakai grid & jendela entri ledger */
+  /** batas periode yang sedang dibaca - dipakai grid & jendela entri ledger */
   const bounds = useMemo(() => periodBounds(anchor, periodMode, paydayDate), [
     anchor,
     periodMode,
@@ -164,7 +164,7 @@ export function CashflowCalendarScreen() {
   /**
    * Isi satu hari = catatan SUNGGUHAN dari store (revisi "tanpa seed").
    * `recordedTransactions()` sudah menyaring tombstone & menerapkan override
-   * edit, jadi baris yang dihapus/diedit di Riwayat ikut berubah di sini — bukan
+   * edit, jadi baris yang dihapus/diedit di Riwayat ikut berubah di sini - bukan
    * daftar kedua yang bisa bercerita beda. Entri demo `CALENDAR_ENTRIES` TIDAK
    * lagi disuntikkan: kalau user belum punya catatan, grid kosong dan halaman
    * menampilkan empty state per konteks (lihat `periodEmpty` di bawah).
@@ -199,11 +199,11 @@ export function CashflowCalendarScreen() {
     [visibleEntries, anchor, periodMode, paydayDate, todayIso],
   )
   /**
-   * Ringkasan periode DARI SEMUA ENTRI — bukan dari daftar tersaring.
+   * Ringkasan periode DARI SEMUA ENTRI - bukan dari daftar tersaring.
    *
    * Aturan kanon paket 47 #1: konteks menyaring daftar & arus, bukan total.
    * Angka ringkasan (pemasukan/belanja/net periode) adalah total, jadi ia
-   * dihitung dari himpunan penuh lewat grid kedua — bukan dikecilkan diam-diam
+   * dihitung dari himpunan penuh lewat grid kedua - bukan dikecilkan diam-diam
    * mengikuti konteks. Kalimat cakupannya ikut ditampilkan di bawah strip angka
    * supaya user tahu kenapa angkanya bisa lebih besar dari sel yang ia lihat.
    */
@@ -233,7 +233,7 @@ export function CashflowCalendarScreen() {
 
   /* ── HANDLER ────────────────────────────────────────────────────────────── */
 
-  /** pindah tab [Bulan Standar] ↔ [Siklus Gajian] — grid SHIFT, bukan cuma label */
+  /** pindah tab [Bulan Standar] ↔ [Siklus Gajian] - grid SHIFT, bukan cuma label */
   function handleModeChange(next: PeriodMode) {
     if (next === periodMode) return
     const nextAnchor = defaultAnchorFor(parseISO(selectedDate), next, paydayDate)
@@ -243,7 +243,7 @@ export function CashflowCalendarScreen() {
     setSelectedDate(snapSelection(selectedDate, nextAnchor, bounds))
   }
 
-  /** navigator ‹ › — geser satu bulan/satu siklus */
+  /** navigator ‹ › - geser satu bulan/satu siklus */
   function handleShift(months: number) {
     const nextAnchor = shiftAnchor(anchor, months)
     const bounds = periodBounds(nextAnchor, periodMode, paydayDate)
@@ -251,7 +251,7 @@ export function CashflowCalendarScreen() {
     setSelectedDate(snapSelection(selectedDate, nextAnchor, bounds))
   }
 
-  /** tombol "Hari Ini" — kembali ke periode yang memuat hari ini (tanggal perangkat) */
+  /** tombol "Hari Ini" - kembali ke periode yang memuat hari ini (tanggal perangkat) */
   function handleToday() {
     const nextAnchor = defaultAnchorFor(parseISO(todayIso), periodMode, paydayDate)
     setAnchor(nextAnchor)
@@ -263,7 +263,7 @@ export function CashflowCalendarScreen() {
    *
    * Redesign: tidak ada lagi auto-scroll ke panel detail. Umpan balik instan
    * sudah diberikan bubble di atas sel, dan di mobile panel detail persis ada
-   * di bawah kartu kalender — jadi layar tidak perlu "melompat" setiap kali
+   * di bawah kartu kalender - jadi layar tidak perlu "melompat" setiap kali
    * sebuah tanggal disentuh.
    */
   function handleSelectDate(iso: string) {
@@ -271,7 +271,7 @@ export function CashflowCalendarScreen() {
   }
 
   /**
-   * PAKET 56 — [Bayar Sekarang] DIHAPUS dari halaman ini.
+   * PAKET 56 - [Bayar Sekarang] DIHAPUS dari halaman ini.
    *
    * Aksi itu menandai tagihan ramalan "lunas" tanpa menulis satu baris pun ke
    * ledger: saldo dompet tidak bergerak, tagihan di `/bills` tidak berubah, dan
@@ -283,18 +283,18 @@ export function CashflowCalendarScreen() {
    */
 
   /**
-   * Simpan catatan dari modal — SATU PINTU TULIS (paket 49).
+   * Simpan catatan dari modal - SATU PINTU TULIS (paket 49).
    *
    * Tidak ada entri yang dirakit di sini. Catatannya ditulis lewat
    * `useTransactionSubmit()` (hook yang sama dengan FAB & modal web) ke store
    * uang, lalu grid membacanya kembali dari ledger. Toast pun milik hook itu dan
-   * baru berbunyi SETELAH tulisannya berhasil — jadi "tersimpan" untuk catatan
+   * baru berbunyi SETELAH tulisannya berhasil - jadi "tersimpan" untuk catatan
    * yang tidak ada mustahil diucapkan lagi.
    */
   function handleSaveNote(input: CalendarNoteInput) {
     /* TULIS → TUTUP PANEL → toast, seluruhnya di dalam hook. Dompetnya diisi
-       EKSPLISIT dari dompet konteks aktif — persis dompet yang ditampilkan di
-       sheet — supaya catatan ini tidak bergantung pada default tersembunyi */
+       EKSPLISIT dari dompet konteks aktif - persis dompet yang ditampilkan di
+       sheet - supaya catatan ini tidak bergantung pada default tersembunyi */
     const written = submit({ ...input, wallet: defaultWallet }, () => setNoteSheetOpen(false))
     /* tidak ada yang ditulis (draft ditolak) → jangan gerakkan layar seolah ada
        catatan baru; hook sudah menutup panelnya */
@@ -313,7 +313,7 @@ export function CashflowCalendarScreen() {
     <ScreenShell>
       {/* ── BARIS KONTEKS (mobile) ────────────────────────────────────────────
           PAKET 75: header mobile (wordmark + tombol mata) DIHAPUS dari halaman
-          ini — kini ada SATU header mobile GLOBAL di `ScreenShell`. Yang
+          ini - kini ada SATU header mobile GLOBAL di `ScreenShell`. Yang
           tersisa di sini cuma pemilih konteks, dan itu memakai dropdown
           label-penuh (`ContextMenu`) yang sama dengan semua halaman lain. */}
       <div className="mt-4 flex justify-center lg:hidden">
@@ -371,7 +371,7 @@ export function CashflowCalendarScreen() {
           />
 
           {/* ── TANGGAL GAJIAN MASIH DEFAULT? DIKATAKAN (paket 60.5) ────────
-              Siklus gajian di atas tetap benar walau `paydayDate` belum diatur —
+              Siklus gajian di atas tetap benar walau `paydayDate` belum diatur -
               ia jatuh ke `DEFAULT_PAYDAY_DATE`. Yang TIDAK boleh: user mengira
               angka tanggal itu berasal dari datanya. Karena itu catatan ini
               muncul persis saat keadaan itu terjadi, lengkap dengan satu tautan
@@ -402,7 +402,7 @@ export function CashflowCalendarScreen() {
       {/* modal catatan: tanggal terpilih dibawa masuk dalam keadaan terkunci,
           dan dompet tujuan ditampilkan (sheet-nya tanpa pemilih dompet).
           `''` = konteks aktif belum punya dompet (paket 59 · 59.4): yang tampil
-          kalimat jujur dari data, bukan nama dompet kosong — dan penulisannya
+          kalimat jujur dari data, bukan nama dompet kosong - dan penulisannya
           ditolak oleh hook submit dengan arahan yang sama. */}
       <AddCalendarNoteSheet
         open={noteSheetOpen}

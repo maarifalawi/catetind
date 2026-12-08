@@ -1,7 +1,7 @@
 /**
  * scripts/qa/landing-shots.mjs
  * ─────────────────────────────────────────────────────────────────────────
- * Screenshot QA landing per-SECTION — sengaja TIDAK pernah memotret halaman
+ * Screenshot QA landing per-SECTION - sengaja TIDAK pernah memotret halaman
  * utuh dalam satu gambar.
  *
  * KENAPA: landing ini tingginya ±9.000–11.000px. `page.screenshot({
@@ -26,7 +26,7 @@ import path from 'node:path'
 import { chromium } from 'playwright-core'
 import { chromiumPath } from './harness.mjs'
 
-/** batas aman satu gambar — jauh di bawah 8192px supaya semua alat bisa buka */
+/** batas aman satu gambar - jauh di bawah 8192px supaya semua alat bisa buka */
 const MAX_HEIGHT = 3000
 const MAX_WIDTH = 2000
 
@@ -80,7 +80,7 @@ for (const viewport of VIEWPORTS) {
   await page.waitForTimeout(1500)
 
   /* navbar `fixed` ikut terpotret di posisi scroll terakhir dan bisa menutupi
-     bagian atas section — sembunyikan HANYA untuk QA. */
+     bagian atas section - sembunyikan HANYA untuk QA. */
   await page.addStyleTag({ content: 'header{visibility:hidden!important}' })
 
   for (const [name, selector] of SECTIONS) {

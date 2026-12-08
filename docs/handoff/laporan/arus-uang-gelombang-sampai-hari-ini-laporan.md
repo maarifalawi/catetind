@@ -1,4 +1,4 @@
-# Laporan — Grafik "Arus Uang" Bergelombang Sampai Hari Ini
+# Laporan - Grafik "Arus Uang" Bergelombang Sampai Hari Ini
 
 > **Sifat pekerjaan:** murni **DATA seed demo** (`lib/money/demo-bootstrap.ts`) +
 > satu blok test baru. Tidak ada perubahan bentuk kartu, rumus, atau warna:
@@ -10,7 +10,7 @@
 ## 1. Keluhan yang ditutup
 
 Screenshot kartu **"Arus Uang"** (Home): kurvanya bergelombang **hanya di awal
-bulan** — satu puncak tinggi di tanggal 1, lalu garis rata sampai ujung kanan.
+bulan** - satu puncak tinggi di tanggal 1, lalu garis rata sampai ujung kanan.
 
 Permintaan pemilik produk: **buat gelombangnya jalan sampai hari ini, jangan
 cuma di awal.**
@@ -35,7 +35,7 @@ pengeluaran bulan berjalan keluar begini:
 
 Sumbu-Y kartu dipatok gaji **Rp 7,3 jt → `niceAxisMax` = 10 jt**. Di kanvas
 setinggi ±300px itu, Rp 60 rb ≈ **2 px** dan Rp 294 rb ≈ **9 px**, sementara
-puncak tanggal 1 ≈ **56 px**. Jadi secara matematis kurvanya memang rata —
+puncak tanggal 1 ≈ **56 px**. Jadi secara matematis kurvanya memang rata -
 bukan karena datanya nol, tapi karena nominal hariannya tenggelam oleh satu
 tagihan raksasa di tanggal 1.
 
@@ -48,7 +48,7 @@ Dua keputusan di `seedExpenses` (`lib/money/demo-bootstrap.ts`):
 **a. Tagihan dipasang lewat RASIO bulan berjalan, bukan tanggal tetap.**
 Helper baru `anchorDayISO(ratio)`: `0` = tanggal 1, `1` = hari ini (dijepit
 `dayOfMonthISO`). Tanggal tetap ("tanggal 12") akan menumpuk SEMUA di tanggal 3
-kalau demo dibuka tanggal 3 — gelombangnya balik lagi ke awal. Dengan rasio,
+kalau demo dibuka tanggal 3 - gelombangnya balik lagi ke awal. Dengan rasio,
 puncaknya selalu jatuh di ~⅓ · ~⅔ · ~⅞ bulan **yang sudah berjalan**, di tanggal
 berapa pun demo dibuka.
 
@@ -68,7 +68,7 @@ Hasilnya (tanggal yang sama):
 | **(baru)** Rp | 1.182.000 | 157.000 | 146.000 | 93.500 | **433.000** | 157.000 | 166.000 | 93.500 | **780.000** | 157.000 | 157.500 | 93.500 | **1.152.000** | 207.000 | 205.000 |
 
 Empat puncak (±37px · 13px · 24px · 36px) tersebar tiap ~4 hari, dengan lembah
-Rp 94–166 rb — gelombangnya berjalan dari tanggal 1 **sampai hari ini**, dan
+Rp 94–166 rb - gelombangnya berjalan dari tanggal 1 **sampai hari ini**, dan
 tanggal setelah hari ini tetap nol (ekor rata itu jujur: sisa bulan belum jalan).
 
 ### Yang TIDAK berubah (dikunci test lama, tetap lulus)
@@ -79,7 +79,7 @@ tanggal setelah hari ini tetap nol (ekor rata itu jujur: sisa bulan belum jalan)
 - Saldo tiap dompet: BCA 1.650.000 · GoPay 320.000 · ShopeePay 85.000 · Tunai
   65.000.
 - Celengan Bali 25% (Tunas), donut distribusi, dan cermin angka di
-  `lib/data/landing.ts` — semuanya ikut utuh karena totalnya tidak bergerak.
+  `lib/data/landing.ts` - semuanya ikut utuh karena totalnya tidak bergerak.
 
 
 ---
@@ -108,10 +108,10 @@ baru. Tanpa itu, demo yang sudah pernah dibuka tetap menampilkan grafik lama.
 - `pnpm exec vitest run lib/money/demo-bootstrap.test.ts` → **12 passed**
   (9 lama utuh + 3 kasus gelombang baru).
 - `pnpm exec vitest run` (seluruh suite) → **89 file, 1228 test, semua lulus**
-  (baseline sebelum perubahan: 1225 test — +3 kasus gelombang baru).
+  (baseline sebelum perubahan: 1225 test - +3 kasus gelombang baru).
 - `pnpm exec tsc --noEmit` → bersih.
 - Profil harian di atas dicetak dari ledger NYATA hasil `seedDemoDataOnce()`
-  lewat `homeCashFlowSeries()`/`cashFlowSeriesPeak()` — bukan dari konstanta di
+  lewat `homeCashFlowSeries()`/`cashFlowSeriesPeak()` - bukan dari konstanta di
   test (probe sementara sudah dihapus setelah dipakai).
 
 ## 7. Cara melihat
@@ -122,9 +122,9 @@ pnpm dev
 ```
 
 Browser yang sudah pernah membuka demo akan **memuat ulang sekali sendiri**
-(versi seed baru) — setelah itu grafiknya bergelombang dari tanggal 1 sampai
+(versi seed baru) - setelah itu grafiknya bergelombang dari tanggal 1 sampai
 penanda "Hari ini". Paksa mulai ulang kapan saja: DevTools → Application →
 Storage → **Clear site data** → refresh.
 
 **Catatan:** kalau dibuka di awal bulan (tanggal ≤ 5), gelombangnya otomatis
-memadat di hari-hari yang sudah berjalan — itu memang jujur, bukan regresi.
+memadat di hari-hari yang sudah berjalan - itu memang jujur, bukan regresi.

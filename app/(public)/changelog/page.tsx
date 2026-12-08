@@ -6,10 +6,10 @@ import { CHANGELOG_META } from '@/lib/data/changelog'
 import { SITE_ORIGIN } from '@/lib/site'
 
 /**
- * Changelog (/changelog) — halaman PUBLIK.
+ * Changelog (/changelog) - halaman PUBLIK.
  *
  * Sumber struktur: export Framer `LP CATETIND_files/BAGIAN CHANGELOG/index.html`
- * (route `/changelog` template). Isinya sudah diadaptasi ke fitur CatetInd —
+ * (route `/changelog` template). Isinya sudah diadaptasi ke fitur CatetInd -
  * lihat `lib/data/changelog.ts`. Route ini tipis: metadata + navbar landing +
  * komponen changelog + footer landing.
  *

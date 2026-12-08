@@ -1,9 +1,9 @@
 /**
- * scripts/qa/wealth-flow.mjs — P2 · Kekayaan, Celengan, Investasi, Aset, Hutang,
+ * scripts/qa/wealth-flow.mjs - P2 · Kekayaan, Celengan, Investasi, Aset, Hutang,
  * dan rekonsiliasi Net Worth (tiga lapis: layar × tabel Supabase × reload).
  *
  * Skenario (sesuai §6.2 laporan audit):
- *   1. Celengan target Rp 1.000.000 — setor 400.000, tolak setoran > saldo
+ *   1. Celengan target Rp 1.000.000 - setor 400.000, tolak setoran > saldo
  *      dompet, tarik 100.000, setor sampai 100%, ubah nama/target, lalu hapus.
  *   2. Investasi 10 unit × Rp 100.000 → harga manual Rp 112.500/unit =
  *      +12,5% imbal hasil; tercatat di layar & server.
@@ -163,7 +163,7 @@ try {
   /* ══ 1. CELENGAN ═══════════════════════════════════════════════════════════ */
   await page.goto(`${BASE}/budget`, { waitUntil: 'networkidle' })
   await wait(1200)
-  /* mobile menampilkan SATU zona per tab — Celengan Impian ada di zona B.
+  /* mobile menampilkan SATU zona per tab - Celengan Impian ada di zona B.
      Kontrol zonanya `role="tab"` (bukan button biasa), sama seperti /wealth. */
   await page.getByRole('tab', { name: 'Celengan Impian' }).first().click()
   await wait(700)
@@ -501,6 +501,6 @@ log(`\nRingkasan wealth-flow: ${results.length - failed.length}/${results.length
 fs.writeFileSync('qa-wealth-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} — ${row.detail}`)
+  for (const row of failed) log(`  ✗ [${row.area}] ${row.name} - ${row.detail}`)
   process.exit(1)
 }

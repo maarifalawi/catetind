@@ -24,7 +24,7 @@ function makeRow(
   return { id, walletId, type, amount, dateISO: '2026-09-27', note: `baris ${id}`, ...extra }
 }
 
-describe('balanceOf — saldo = opening + Σ baris', () => {
+describe('balanceOf - saldo = opening + Σ baris', () => {
   it('menambah untuk income dan mengurangi untuk expense', () => {
     const rows = [
       makeRow('a', 'bca', 'income', 500_000),
@@ -85,7 +85,7 @@ describe('assertLedgerInvariant', () => {
     makeRow('d', 'bca', 'balance_adjustment', -25_000),
   ]
 
-  it('lolos untuk ledger yang sehat — termasuk kesamaan Σ baris = Σ saldo − Σ opening', () => {
+  it('lolos untuk ledger yang sehat - termasuk kesamaan Σ baris = Σ saldo − Σ opening', () => {
     const balances = {
       bca: balanceOf(healthy, 'bca', openings.bca),
       gopay: balanceOf(healthy, 'gopay', openings.gopay),
@@ -155,7 +155,7 @@ describe('assertLedgerInvariant', () => {
 
 /* ── Baris kas utang/piutang (paket 41) ─────────────────────────────────────
    `debt_payment` selalu keluar, `receivable_payment` selalu masuk, dan `change`
-   BERTANDA — itu satu-satunya jenis di paket ini yang bisa mengalir dua arah,
+   BERTANDA - itu satu-satunya jenis di paket ini yang bisa mengalir dua arah,
    karena kembalian memang bisa datang maupun pergi. */
 
 describe('baris debt_payment / receivable_payment / change', () => {

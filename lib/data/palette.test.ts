@@ -15,7 +15,7 @@ import {
 
 const HEX = /^#[0-9a-f]{6}$/
 
-/** 10 hex palet kanon — harus ada di grup pertama, apa pun urutannya */
+/** 10 hex palet kanon - harus ada di grup pertama, apa pun urutannya */
 const CANON_HEXES = [
   '#000000',
   '#45594e',
@@ -29,7 +29,7 @@ const CANON_HEXES = [
   '#ecd768',
 ]
 
-describe('PALETTE_GROUPS — arsitektur tampil lengkap', () => {
+describe('PALETTE_GROUPS - arsitektur tampil lengkap', () => {
   it('lima lapis dengan jumlah warna yang dikunci', () => {
     expect(PALETTE_GROUPS.map((group) => group.id)).toEqual([
       'kanon',
@@ -72,7 +72,7 @@ describe('PALETTE_GROUPS — arsitektur tampil lengkap', () => {
   })
 })
 
-describe('PALETTE_MEANINGS & PALETTE_LAYERS — konteks tidak hilang', () => {
+describe('PALETTE_MEANINGS & PALETTE_LAYERS - konteks tidak hilang', () => {
   it('enam arti warna, tiap titik swatch memakai token', () => {
     expect(PALETTE_MEANINGS).toHaveLength(6)
     for (const meaning of PALETTE_MEANINGS) {

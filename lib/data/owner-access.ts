@@ -1,7 +1,7 @@
 /* ── AKSES PEMILIK: KODE TETAP, TANPA EMAIL ──────────────────────────────────
    Login normal CatetInd memakai OTP 6 angka yang dikirim Supabase ke inbox.
    Pemilik aplikasi butuh SATU pintu masuk yang tidak bergantung pada kotak
-   masuk email sama sekali — mis. untuk menguji build produksi dari perangkat
+   masuk email sama sekali - mis. untuk menguji build produksi dari perangkat
    yang inboxnya tidak bisa dibuka. File ini adalah satu-satunya tempat aturan
    itu didefinisikan.
 
@@ -11,7 +11,7 @@
         `OWNER_TEST_OTP`. Repo ini publik, jadi kredensial tidak boleh ikut
         ter-commit. Env kosong = jalur ini MATI (tidak ada nilai cadangan).
      2. EMAIL TETAP. Hanya email di `OWNER_TEST_EMAIL` (persis, case-insensitive)
-        yang boleh memakai jalur ini — bukan domain/subdomain/alias turunannya.
+        yang boleh memakai jalur ini - bukan domain/subdomain/alias turunannya.
      3. KODE TETAP. Hanya `OWNER_TEST_OTP` (6 angka). Kode ini BUKAN password
         kedua: ia hanya membuka akun pemilik yang datanya tetap tunduk pada RLS.
      4. TANPA EMAIL. Kode ini tidak pernah dikirim ke mana pun dan tidak
@@ -22,11 +22,11 @@
 
    ⚠️ RISIKO YANG HARUS DISADARI: siapa pun yang tahu alamat email ini DAN kode
    aksesnya bisa masuk ke akun tersebut. Karena itu jalur ini hanya pantas untuk
-   akun pemilik/uji — bukan akun pelanggan. Cara memasang & mematikannya ada di
+   akun pemilik/uji - bukan akun pelanggan. Cara memasang & mematikannya ada di
    `docs/OWNER-FAST-LOGIN.md`.
 
    File ini murni data + validasi (tanpa React, tanpa jaringan) dan HANYA boleh
-   diimpor dari server — nilainya dibaca dari `process.env` yang tidak
+   diimpor dari server - nilainya dibaca dari `process.env` yang tidak
    ber-awalan `NEXT_PUBLIC_`. */
 
 /**
@@ -68,7 +68,7 @@ export const OWNER_DISABLED_MESSAGE = 'Masuk cepat pemilik sedang dimatikan di s
 export const OWNER_UNAVAILABLE_MESSAGE =
   'Masuk cepat pemilik belum bisa dipakai sekarang. Hubungi admin CatetInd ya.'
 
-/** email/kode tidak cocok — sengaja TIDAK menyebut bagian mana yang salah */
+/** email/kode tidak cocok - sengaja TIDAK menyebut bagian mana yang salah */
 export const OWNER_CREDENTIALS_MESSAGE = 'Email atau kode akses pemilik tidak cocok.'
 
 /** Supabase menolak pembuatan sesi (jangan bocorkan pesan mentahnya) */
@@ -84,7 +84,7 @@ export function normalizeOwnerEmail(value: string | null | undefined): string {
   return (value ?? '').trim().toLowerCase()
 }
 
-/** true HANYA untuk email di `OWNER_TEST_EMAIL` — bukan domain/subdomain lain */
+/** true HANYA untuk email di `OWNER_TEST_EMAIL` - bukan domain/subdomain lain */
 export function isOwnerTestEmail(value: string | null | undefined): boolean {
   const configured = ownerTestEmail()
   return configured.length > 0 && normalizeOwnerEmail(value) === configured
@@ -93,7 +93,7 @@ export function isOwnerTestEmail(value: string | null | undefined): boolean {
 /**
  * true kalau pasangan email + kode adalah kredensial pemilik yang sah.
  * Dipakai di server (satu-satunya gerbang sebelum Admin API dipanggil).
- * Selalu `false` kalau env belum diisi — jadi tidak ada kode cadangan.
+ * Selalu `false` kalau env belum diisi - jadi tidak ada kode cadangan.
  */
 export function isOwnerTestCode(
   email: string | null | undefined,
@@ -109,7 +109,7 @@ export function isOwnerTestCode(
  *
  * Default AKTIF supaya pemilik bisa memakainya tanpa konfigurasi tambahan;
  * nilai `0` / `false` / `off` mematikannya. Nilai env diterima sebagai parameter
- * (bukan dibaca di sini) supaya modul ini tetap aman diimpor komponen klien —
+ * (bukan dibaca di sini) supaya modul ini tetap aman diimpor komponen klien -
  * `process.env` rahasia tidak boleh tersentuh bundel browser.
  */
 export function ownerLoginEnabled(rawFlag: string | null | undefined): boolean {

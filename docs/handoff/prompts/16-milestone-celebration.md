@@ -1,6 +1,6 @@
-# 16 — Milestone Celebration
+# 16 - Milestone Celebration
 
-**Paket:** overlay penuh (inventaris #k) · **Fase 6** · **Depends on:** —
+**Paket:** overlay penuh (inventaris #k) · **Fase 6** · **Depends on:** -
 
 > Baca `docs/handoff/CONTEXT-WAJIB.md` sampai habis + pembuka di `ROADMAP-HALAMAN.md` §0.
 
@@ -8,37 +8,37 @@
 
 **PRD:**
 
-- **1819–1823** — **tiga jenis reward**: *Delayed* (tanaman makin subur, tiap save),
-  *Surprise* (AI apresiasi acak), ***Milestone — Celebration*** (hari ke-7, 14, 21, 30
+- **1819–1823** - **tiga jenis reward**: *Delayed* (tanaman makin subur, tiap save),
+  *Surprise* (AI apresiasi acak), ***Milestone - Celebration*** (hari ke-7, 14, 21, 30
   → celebration full-screen, pesan AI personal, tanaman naik tahap) + catatan
   **Variable Ratio Schedule**
-- **2024–2033** — Milestone Flowering & Fruiting (tahap tanaman & momen perayaannya)
-- **2034–2132** — 3C AI Appreciation Engine: **template-based client-side (zero API cost)**,
+- **2024–2033** - Milestone Flowering & Fruiting (tahap tanaman & momen perayaannya)
+- **2034–2132** - 3C AI Appreciation Engine: **template-based client-side (zero API cost)**,
   contoh pesan apresiasi spesifik, dan aturan 4–6 pesan AI-generated per bulan
-- **1945–1990** — tabel 7 tahap tanaman + Health Point (batas: HP **tidak pernah**
+- **1945–1990** - tabel 7 tahap tanaman + Health Point (batas: HP **tidak pernah**
   ditampilkan sebagai angka)
-- **2253–2265** — rotasi copy toast (8 variasi) — sumber nada bahasa
-- **562–566** — haptic `navigator.vibrate([30, 50, 30])` + **graceful degradation**
+- **2253–2265** - rotasi copy toast (8 variasi) - sumber nada bahasa
+- **562–566** - haptic `navigator.vibrate([30, 50, 30])` + **graceful degradation**
   (`'vibrate' in navigator`; iOS Safari PWA tidak mendukung)
-- **1746–1752** — filosofi Domain 3: *"Zero poin, zero badge generik, zero leaderboard."*
+- **1746–1752** - filosofi Domain 3: *"Zero poin, zero badge generik, zero leaderboard."*
 
-**Inventaris:** baris 107 (#k) — *"Lottie confetti (2.5 detik), AI-generated personal
+**Inventaris:** baris 107 (#k) - *"Lottie confetti (2.5 detik), AI-generated personal
 message, haptic feedback pattern"*.
 
 **Kode acuan:**
 
 - `components/catetind/plant-detail-modal.tsx` + `plant-widget.tsx` + `plant-illustration.tsx`
-  — sistem tanaman yang sudah ada (**tanpa Lottie di repo ini** — pakai SVG + Framer Motion)
-- `components/catetind/my-goals-card.tsx` — `stageFromPercent()` & tahap tanaman
-- `lib/data/budget.ts` — `PLANT_STAGES`, `PLANT_STAGE_INDEX`, `plantStageFrom()`
-- `components/catetind/weekly-recap-modal.tsx` — pola overlay penuh + auto-dismiss
-- `lib/ai-chat.ts` / `hooks/use-ai-chat.ts` — nada pesan "AI" (mock, template-based)
-- `components/catetind/contribute-sheet.tsx` — jalur "target tercapai" (setoran yang menyelesaikan target)
+  - sistem tanaman yang sudah ada (**tanpa Lottie di repo ini** - pakai SVG + Framer Motion)
+- `components/catetind/my-goals-card.tsx` - `stageFromPercent()` & tahap tanaman
+- `lib/data/budget.ts` - `PLANT_STAGES`, `PLANT_STAGE_INDEX`, `plantStageFrom()`
+- `components/catetind/weekly-recap-modal.tsx` - pola overlay penuh + auto-dismiss
+- `lib/ai-chat.ts` / `hooks/use-ai-chat.ts` - nada pesan "AI" (mock, template-based)
+- `components/catetind/contribute-sheet.tsx` - jalur "target tercapai" (setoran yang menyelesaikan target)
 
 ## Kenapa paket ini ada
 
 Ini puncak loop kebiasaan: **satu momen yang membuat user merasa dihargai**, bukan
-dinilai. Reward-nya sengaja tidak berbentuk poin/badge/leaderboard — ia berbentuk
+dinilai. Reward-nya sengaja tidak berbentuk poin/badge/leaderboard - ia berbentuk
 **perayaan tanaman + satu kalimat personal**.
 
 Pagar psikologis (CONTEXT-WAJIB §5.3 no.1 & 4):
@@ -47,7 +47,7 @@ Pagar psikologis (CONTEXT-WAJIB §5.3 no.1 & 4):
 - **Tidak boleh mengarang pencapaian.** Perayaan hanya dipicu kondisi nyata
   (streak 7/14/21/30, naik tahap, target tercapai) yang bisa dihitung dari data.
 - **Tidak berlebihan.** PRD membatasi pesan AI personal 4–6/bulan dan menyarankan
-  template client-side (zero API cost) — jadi pakai template, bukan panggilan model.
+  template client-side (zero API cost) - jadi pakai template, bukan panggilan model.
 
 ## Yang harus dibangun
 
@@ -57,17 +57,17 @@ Pagar psikologis (CONTEXT-WAJIB §5.3 no.1 & 4):
    - `type MilestoneState = { streakDays, activeDays, plantStage, targetAchieved? }` (mock).
    - `pendingMilestone(state, seenIds)` → milestone berikutnya yang layak dirayakan
      **atau** `null` (murni, mudah diuji).
-   - `MILESTONE_MESSAGES` — pesan **template-based** per jenis, nada PRD 3C
-     (contoh kanon: *"Minggu pertama! Kamu udah catat 7 hari — tanamanmu mulai tumbuh 🌿"*).
+   - `MILESTONE_MESSAGES` - pesan **template-based** per jenis, nada PRD 3C
+     (contoh kanon: *"Minggu pertama! Kamu udah catat 7 hari - tanamanmu mulai tumbuh 🌿"*).
      **Dilarang** memanggil API AI.
    - `HAPTIC_PATTERN = [30, 50, 30]` + `canVibrate()`.
    - `milestoneStorageKey()` supaya perayaan yang sama tidak muncul dua kali.
-2. **`components/catetind/confetti-overlay.tsx`** — partikel ringan dengan Framer Motion
+2. **`components/catetind/confetti-overlay.tsx`** - partikel ringan dengan Framer Motion
    (durasi **~2.5 detik**, sesuai inventaris), otomatis berhenti setelah selesai.
    - **`prefers-reduced-motion` → tampilkan versi statis** (tanpa animasi partikel),
      jangan mengabaikan preferensi user.
    - Warna partikel HANYA dari token palet.
-3. **`components/catetind/milestone-celebration.tsx`** — overlay penuh:
+3. **`components/catetind/milestone-celebration.tsx`** - overlay penuh:
    - Tanaman versi terbaru (dari `plant-illustration`), judul milestone, **satu pesan
      personal**, dan tombol `"Lanjut"` (tidak memaksa menunggu animasi selesai).
    - Haptic dipanggil **hanya bila** `canVibrate()` → `navigator.vibrate(HAPTIC_PATTERN)`.
@@ -76,7 +76,7 @@ Pagar psikologis (CONTEXT-WAJIB §5.3 no.1 & 4):
    - Dari Home saat streak mencapai 7/14/21/30 (data mock di `lib/data/milestones.ts`).
    - Setelah setoran yang **melunasi** target di alur Setor (kaitkan ke
      `contribute-sheet.tsx` / halaman detail celengan bila sudah ada dari prompt 02).
-   - **Cara meninjau ulang**: sediakan satu pintu yang masuk akal — mis. tombol
+   - **Cara meninjau ulang**: sediakan satu pintu yang masuk akal - mis. tombol
      `"Lihat perayaan"` di `plant-detail-modal.tsx` (tempat stats tanaman dibuka).
      Jangan menyembunyikan fitur sampai tidak bisa dilihat sama sekali.
 5. **Yang TIDAK dikerjakan di task ini** (tulis di komentar laporan): seluruh sistem

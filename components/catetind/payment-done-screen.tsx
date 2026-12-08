@@ -12,10 +12,10 @@ import { ONBOARDING_ROUTE, POST_ONBOARDING_ROUTE } from '@/lib/onboarding'
    (`GET /api/subscription`), bukan disimpulkan dari `?status=` - jadi user tidak
    pernah dibilang "aktif" sebelum pembayarannya benar-benar tercatat.
 
-   PAKET 99 — “CEK LAGI” YANG BENAR-BENAR BEKERJA:
+   PAKET 99 - “CEK LAGI” YANG BENAR-BENAR BEKERJA:
    dulu tombol ini hanya membaca ulang database. Kalau webhook Midtrans belum
    masuk (localhost pasti begitu; di produksi pun notifikasi bisa gagal), hasilnya
-   SELAMANYA “belum tercatat” — tombol yang tidak mengubah apa pun terasa mati.
+   SELAMANYA “belum tercatat” - tombol yang tidak mengubah apa pun terasa mati.
    Sekarang setiap percobaan memanggil `POST /api/payment/reconcile`: server
    mencocokkan order `pending` ke Midtrans dan memenuhinya kalau sudah lunas.
    Jadi halaman ini bisa menyembuhkan dirinya sendiri, tanpa menunggu webhook.
@@ -27,7 +27,7 @@ import { ONBOARDING_ROUTE, POST_ONBOARDING_ROUTE } from '@/lib/onboarding'
 
 type PayState = 'checking' | 'active' | 'pending'
 
-/** balasan `/api/payment/reconcile` — bentuknya sama dengan `/api/subscription` */
+/** balasan `/api/payment/reconcile` - bentuknya sama dengan `/api/subscription` */
 interface SubscriptionResponse {
   ok?: boolean
   active?: boolean
@@ -42,7 +42,7 @@ const MAX_AUTO_ATTEMPTS = 20
 const REDIRECT_MS = 1800
 /**
  * Batas tunggu jawaban `/api/onboarding` sebelum tujuan diputuskan.
- * Kalau backend lambat/tidak terjangkau, user TIDAK ditahan di halaman ini —
+ * Kalau backend lambat/tidak terjangkau, user TIDAK ditahan di halaman ini -
  * ia tetap diantar ke Dashboard, dan gerbang onboarding yang memindahkannya.
  */
 const ONBOARDING_LOOKUP_MS = 2500
@@ -77,7 +77,7 @@ export function PaymentDoneScreen({ orderId, failed }: { orderId: string | null;
    *
    * Urutannya sengaja: rekonsiliasi DULU (server ↔ Midtrans → pemenuhan), baru
    * membaca paket. Kalau route rekonsiliasi tidak tersedia/gagal (mis. sesi
-   * sudah habis di tab lain), jatuh ke pembacaan paket biasa — halaman tetap
+   * sudah habis di tab lain), jatuh ke pembacaan paket biasa - halaman tetap
    * jujur, tidak pernah mengaku aktif tanpa bukti.
    */
   const check = useCallback(
@@ -142,7 +142,7 @@ export function PaymentDoneScreen({ orderId, failed }: { orderId: string | null;
 
   /* Akses aktif → tujuannya DIPUTUSKAN DARI SERVER, bukan ditebak.
      `/app` tetap dijaga middleware, jadi kalau sesinya sudah habis user mendarat
-     di `/login?next=…` — bukan halaman kosong. */
+     di `/login?next=…` - bukan halaman kosong. */
   useEffect(() => {
     if (state !== 'active') return
     let active = true
@@ -236,7 +236,7 @@ export function PaymentDoneScreen({ orderId, failed }: { orderId: string | null;
           />
 
           <div className="relative" aria-live="polite">
-            {/* ikon status dengan cincin lembut — satu-satunya ornamen di kartu */}
+            {/* ikon status dengan cincin lembut - satu-satunya ornamen di kartu */}
             <span className="relative mx-auto flex size-20 items-center justify-center">
               {state === 'active' ? (
                 <span

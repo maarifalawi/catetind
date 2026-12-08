@@ -9,7 +9,7 @@
  * Kenapa begini: `next.config.mjs` memakai `images.unoptimized`, `sharp` tidak
  * terpasang, dan tidak ada ImageMagick di mesin ini. Chromium (lewat
  * `playwright-core`) sudah tersedia untuk QA, jadi canvas-nya dipakai untuk
- * resize + encode WebP — pola yang sama dengan `make-hero-webp.mjs`, hanya saja
+ * resize + encode WebP - pola yang sama dengan `make-hero-webp.mjs`, hanya saja
  * skrip ini TIDAK butuh dev server: ia menyalakan server statis kecil sendiri
  * untuk folder `public/` supaya gambar bisa digambar ke canvas tanpa
  * mengotori (taint) canvas.
@@ -17,7 +17,7 @@
  * Pakai:
  *   pnpm landing:webp
  *
- * File sumber PNG sengaja TIDAK dihapus/ditimpa — ia yang jadi bahan regenerasi
+ * File sumber PNG sengaja TIDAK dihapus/ditimpa - ia yang jadi bahan regenerasi
  * (sama seperti `logoAI.png` untuk ikon PWA).
  */
 import fs from 'node:fs'
@@ -32,7 +32,7 @@ const JOBS = [
   /* ── visual hero ────────────────────────────────────────────────────────────
      Desktop board dirender maksimal 1200 px; ponsel/tablet SELALU 333 px
      (kelas `w-[333px]` di hero.tsx). Karena itu varian 1200/480/768 sudah
-     cukup — sebelumnya ponsel tetap mengunduh 1000 px (107 KB) untuk kotak
+     cukup - sebelumnya ponsel tetap mengunduh 1000 px (107 KB) untuk kotak
      333 px, dan tablet ikut. `srcSet` di hero.tsx memilih yang pas. */
   { src: '/GAMBARDEPAN.png', out: 'public/GAMBARDEPAN-1200.webp', width: 1200, quality: 0.82 },
   {
@@ -47,13 +47,13 @@ const JOBS = [
     width: 768,
     quality: 0.82,
   },
-  /* avatar hero — 96 px cukup untuk layar 3× (avatar terbesar 36 px) */
+  /* avatar hero - 96 px cukup untuk layar 3× (avatar terbesar 36 px) */
   { src: '/AVA 1.png', out: 'public/avatars/ava-1.webp', width: 96, quality: 0.86 },
   { src: '/AVA 2.png', out: 'public/avatars/ava-2.webp', width: 96, quality: 0.86 },
   { src: '/AVA 3.png', out: 'public/avatars/ava-3.webp', width: 96, quality: 0.86 },
   { src: '/AVA 4.png', out: 'public/avatars/ava-4.webp', width: 96, quality: 0.86 },
   { src: '/AVA 5.png', out: 'public/avatars/ava-5.webp', width: 96, quality: 0.86 },
-  /* kartu fitur landing — 1280 px = ±2× lebar kartu desktop.
+  /* kartu fitur landing - 1280 px = ±2× lebar kartu desktop.
 
      DUA sumber di bawah adalah PNG yang SUDAH dikoreksi teksnya oleh
      `scripts/landing/make-dialog-preview.mjs` (tombol "Catet" dan kata ganti

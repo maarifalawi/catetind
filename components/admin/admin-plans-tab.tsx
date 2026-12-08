@@ -19,11 +19,11 @@ import {
    Menjawab dua pertanyaan pemilik: "paket apa yang sedang dipakai user?" dan
    "siapa yang harus segera dihubungi sebelum masa aktifnya habis?".
 
-   Angka & daftar berasal dari snapshot server — layar ini tidak menghitung.
+   Angka & daftar berasal dari snapshot server - layar ini tidak menghitung.
    PENTING: sistem ini TIDAK punya paket gratis. Yang ditampilkan hanya tiga
    paket berbayar (`PLANS`); akun tanpa langganan dihitung terpisah.
 
-   Catatan paket (30 hari = baris prabayar lama) hidup di tooltip ⓘ judul —
+   Catatan paket (30 hari = baris prabayar lama) hidup di tooltip ⓘ judul -
    bukan paragraf 3 baris di atas daftar.
    ────────────────────────────────────────────────────────────────────────── */
 

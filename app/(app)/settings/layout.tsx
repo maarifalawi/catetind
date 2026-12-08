@@ -6,7 +6,7 @@ import { SettingsShell } from '@/components/catetind/settings-shell'
    `/settings/billing`, …) tapi layout ini TIDAK ikut unmount saat segmen
    halaman berganti. Next.js hanya menukar isi kolom kanan, jadi:
 
-     • Sidebar global (Dashboard, Wallet, …) selalu ter-render — tidak pernah
+     • Sidebar global (Dashboard, Wallet, …) selalu ter-render - tidak pernah
        hilang, tidak pernah diganti halaman full-screen.
      • Menu pengaturan di kolom kiri tetap di posisinya (termasuk posisi
        scroll & status expand/collapse sidebar).

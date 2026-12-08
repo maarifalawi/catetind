@@ -4,9 +4,9 @@ import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { maskMoney, isBillCompleted, type Bill } from '@/lib/data/bills'
 
-/* ── RINGKASAN TAGIHAN — SATU BARIS TIPIS ─────────────────────────────────────
+/* ── RINGKASAN TAGIHAN - SATU BARIS TIPIS ─────────────────────────────────────
    Redesain "ultra-compact": satu kartu setipis mungkin yang hanya membawa tiga
-   fakta — total tagihan bulan ini, jumlah lunas, jumlah belum lunas — plus
+   fakta - total tagihan bulan ini, jumlah lunas, jumlah belum lunas - plus
    bilah progres ramping. Cincin persentase dan baris penjelasan panjang
    dicabut karena angka yang sama sudah dibaca dari tempat lain.
 
@@ -21,9 +21,9 @@ export function BillsOverview({
 }: {
   bills: Bill[]
   masked: boolean
-  /** hari berjalan — dipertahankan demi pemanggil lama (status telat pindah ke pil) */
+  /** hari berjalan - dipertahankan demi pemanggil lama (status telat pindah ke pil) */
   currentDay: number
-  /** hari terakhir bulan berjalan — dipertahankan demi pemanggil lama */
+  /** hari terakhir bulan berjalan - dipertahankan demi pemanggil lama */
   daysInMonth?: number
   className?: string
 }) {

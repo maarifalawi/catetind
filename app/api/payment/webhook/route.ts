@@ -4,21 +4,21 @@ import { supabaseServiceKey } from '@/lib/supabase/config'
 import { restFetch, restRpc } from '@/lib/supabase/rest'
 import { grantReferralReward } from '@/lib/payments/referral-reward'
 import { referralRewardFor } from '@/lib/data/referral'
-import { isAmountMismatch } from '@/lib/subscription/fulfillment'
+import { isAmountMismatch, topupTokensCredited } from '@/lib/subscription/fulfillment'
 
-/* ── POST /api/payment/webhook (paket 63) — RAIL NOTIFIKASI MIDTRANS ─────────
+/* ── POST /api/payment/webhook (paket 63) - RAIL NOTIFIKASI MIDTRANS ─────────
    Fail-closed tiga lapis:
      1. tanpa `MIDTRANS_SERVER_KEY` → **503** (belum ada yang bisa diverifikasi);
      2. tanda tangan SHA512 diperiksa; tidak cocok → **403** (JANGAN percaya klaim
         pembayaran dari pemanggil anonim);
      3. setelah tanda tangan SAH, nominal notifikasi DIBANDINGKAN dengan nominal
         yang seharusnya ditagih (`purchases.expected_amount`, dihitung server dari
-        `lib/data/pricing.ts` / `lib/ai-quota.ts`) — notifikasi bernominal beda
+        `lib/data/pricing.ts` / `lib/ai-quota.ts`) - notifikasi bernominal beda
         TIDAK dipenuhi. Baru setelah itu baris `purchases` milik order itu dipenuhi
         lewat RPC `catetind_fulfill_purchase` (kunci peran server): status →
         `settlement`, langganan user diaktifkan, token add-on (top-up) dicatat.
 
-   Semuanya idempoten by `order_id` — Midtrans memang bisa mengirim notifikasi yang
+   Semuanya idempoten by `order_id` - Midtrans memang bisa mengirim notifikasi yang
    sama lebih dari sekali, dan itu tidak boleh mengaktifkan dua kali. Kalau
    pemenuhan tidak bisa dicatat (mis. kunci peran server kosong), balasannya jujur
    `handled:false`, bukan mengaku "langganan diaktifkan". */
@@ -49,6 +49,10 @@ interface FulfillRow {
 interface PurchaseProbeRow {
   expected_amount?: unknown
   status?: unknown
+  /** 'subscribe' | 'upgrade' | 'topup' - topup mengkreditkan token, bukan paket */
+  purpose?: unknown
+  addon_package_id?: unknown
+  addon_tokens?: unknown
 }
 
 /**
@@ -57,7 +61,7 @@ interface PurchaseProbeRow {
  * klien, dan idempoten: `referral_rewards` unik per `referral_id` DAN `order_id`,
  * jadi notifikasi Midtrans yang terkirim dua kali tidak memberi reward dua kali.
  *
- * Kegagalan di sini TIDAK menggagalkan pemenuhan — akses pembeli sudah benar,
+ * Kegagalan di sini TIDAK menggagalkan pemenuhan - akses pembeli sudah benar,
  * dan reward yang gagal bisa dicoba lagi saat notifikasi diulang.
  */
 async function grantReferralForOrder(orderId: string, serviceKey: string): Promise<void> {
@@ -119,7 +123,7 @@ export async function POST(req: NextRequest) {
      (sha512(order_id + status_code + gross_amount + serverKey)); yang berbeda
      hanya kunci yang dibaca dari `MIDTRANS_SERVER_KEY`. Jadi begitu kunci ke
      kunci Production, verifikasi di bawah otomatis memeriksa notifikasi
-     Production — tidak ada jalur kedua yang perlu diaktifkan. */
+     Production - tidak ada jalur kedua yang perlu diaktifkan. */
   const verified = verifyMidtransSignature({
     orderId,
     statusCode: String(body.status_code ?? ''),
@@ -144,7 +148,7 @@ export async function POST(req: NextRequest) {
   /* ── CAPTURE YANG BELUM LOLOS TINJAUAN FRAUD BUKAN PEMBAYARAN SAH ──────────
      Kartu mengirim `transaction_status: 'capture'` dengan `fraud_status`
      `accept` / `challenge` / `deny`. Hanya `accept` yang boleh mengaktifkan
-     paket — sama dengan `paymentStateFromTransaction()` di
+     paket - sama dengan `paymentStateFromTransaction()` di
      `lib/payments/midtrans.ts`. Notifikasi `challenge`/`deny` TIDAK menyentuh
      baris `purchases` sama sekali: balas 200 supaya Midtrans tidak me-retry
      tanpa henti, lalu tunggu notifikasi berikutnya saat hasil tinjauan keluar. */
@@ -159,7 +163,7 @@ export async function POST(req: NextRequest) {
     })
   }
 
-  /* ── Verifikasi NOMINAL (paket 85) — sebelum memenuhi apa pun ──
+  /* ── Verifikasi NOMINAL (paket 85) - sebelum memenuhi apa pun ──
      Bandingkan `gross_amount` notifikasi dengan nominal yang SEHARUSNYA ditagih
      (`purchases.expected_amount`, dihitung server saat charge). Notifikasi yang
      nominalnya beda → pembelian TIDAK dipenuhi, statusnya dicatat `amount_mismatch`.
@@ -167,13 +171,15 @@ export async function POST(req: NextRequest) {
      Balasannya tetap **HTTP 200** walau mismatch: Midtrans me-retry notifikasi
      yang dijawab non-2xx, dan retry tanpa henti untuk notifikasi yang memang tidak
      akan pernah cocok hanya membanjiri webhook. Jadi 200 + `{ ok:false }` adalah
-     jawaban paling tepat — jelas ke audit, tanpa banjir retry. */
+     jawaban paling tepat - jelas ke audit, tanpa banjir retry. */
   const probe = await restFetch<PurchaseProbeRow[]>(
-    `purchases?order_id=eq.${encodeURIComponent(orderId)}&select=expected_amount,status&limit=1`,
+    `purchases?order_id=eq.${encodeURIComponent(orderId)}&select=expected_amount,status,purpose,addon_package_id,addon_tokens&limit=1`,
     { accessToken: serviceKey, apiKey: serviceKey },
   )
-  if (probe.ok && Array.isArray(probe.data) && probe.data.length > 0) {
-    const expectedRaw = probe.data[0]?.expected_amount
+  /** baris order ini (dipakai juga untuk melaporkan token top up yang dikreditkan) */
+  const probeRow = probe.ok && Array.isArray(probe.data) ? (probe.data[0] ?? null) : null
+  if (probeRow) {
+    const expectedRaw = probeRow.expected_amount
     const expected = typeof expectedRaw === 'number' ? expectedRaw : Number(expectedRaw)
     if (isAmountMismatch(Number.isFinite(expected) ? expected : null, amount)) {
       await restFetch(`purchases?order_id=eq.${encodeURIComponent(orderId)}`, {
@@ -208,7 +214,7 @@ export async function POST(req: NextRequest) {
 
   if (!result.ok) {
     /* Order tidak dikenal = tidak ada yang bisa dipenuhi; jangan minta Midtrans
-       mengulang selamanya — katakan apa adanya. Kegagalan lain (DB) → 502 supaya
+       mengulang selamanya - katakan apa adanya. Kegagalan lain (DB) → 502 supaya
        Midtrans mengulang; fungsi pemenuhan idempoten, jadi aman diulang. */
     if (result.status === 400 || result.status === 404) {
       return NextResponse.json({
@@ -225,6 +231,30 @@ export async function POST(req: NextRequest) {
 
   const row = Array.isArray(result.data) ? result.data[0] : null
   const settled = status === 'settlement' || status === 'capture'
+  const alreadyProcessed = row?.already_processed ?? false
+
+  /* ── TOKEN TOP UP YANG DIKREDITKAN (audit jujur) ──────────────────────────
+     RPC yang menulis `ai_addons` (satu baris per `order_id`, `on conflict do
+     nothing`). Angka di bawah = token yang BENAR-BENAR masuk pada notifikasi
+     ini: 0 kalau belum lunas atau kalau notifikasi yang sama terkirim ulang.
+     Jadi balasan webhook tidak pernah mengaku mengkreditkan dua kali. */
+  const tokensCredited = topupTokensCredited({
+    purpose: typeof probeRow?.purpose === 'string' ? probeRow.purpose : null,
+    addonTokens:
+      typeof probeRow?.addon_tokens === 'number' || typeof probeRow?.addon_tokens === 'string'
+        ? probeRow.addon_tokens
+        : null,
+    settled,
+    alreadyProcessed,
+  })
+  const topupReport =
+    probeRow?.purpose === 'topup'
+      ? {
+          packageId:
+            typeof probeRow.addon_package_id === 'string' ? probeRow.addon_package_id : null,
+          tokensCredited,
+        }
+      : null
 
   /* Reward referral (paket 85): hanya untuk pembelian paket yang SUDAH dibayar. */
   if (settled) await grantReferralForOrder(orderId, serviceKey)
@@ -235,7 +265,8 @@ export async function POST(req: NextRequest) {
     orderId,
     status,
     settled,
-    alreadyProcessed: row?.already_processed ?? false,
+    alreadyProcessed,
     slot: row?.claimed_slot ?? null,
+    ...(topupReport ? { topup: topupReport } : {}),
   })
 }

@@ -1,6 +1,6 @@
-# 47 — Konteks Uang (Pribadi/Keluarga/Bersama) Dihormati SELURUH Halaman
+# 47 - Konteks Uang (Pribadi/Keluarga/Bersama) Dihormati SELURUH Halaman
 
-**Paket:** temuan A dari laporan 46 · **Fase 13** · **Depends on:** — (lakukan ini PALING DULU;
+**Paket:** temuan A dari laporan 46 · **Fase 13** · **Depends on:** - (lakukan ini PALING DULU;
 50 & 51 memakai `scope` yang diperkenalkan di sini)
 
 > Baca `docs/handoff/CONTEXT-WAJIB.md` sampai habis + laporan
@@ -9,14 +9,14 @@
 ## Bukti gap (audit 28 Sep 2026)
 
 Konteks uang dipromosikan jadi **satu state global** (audit UX #6) dan switcher-nya kembali
-tampil di desktop (paket 46) — tapi yang benar-benar MEMBACA konteks itu hanya 4 berkas:
+tampil di desktop (paket 46) - tapi yang benar-benar MEMBACA konteks itu hanya 4 berkas:
 
 | Berkas | Bukti |
 |---|---|
 | `components/catetind/home-screen.tsx` | `useMoneyContext()` (`:51`) → deck dompet, jumlah transaksi, baris konteks |
 | `components/catetind/budget-screen.tsx` | `useMoneyContext()` (`:88`) → `visibleBudgets`/`visibleFunds` disaring `scope` |
-| `components/dashboard/transaction-bottom-sheet.tsx` | `:41` — dompet default ikut konteks |
-| `components/dashboard/transaction-web-modal.tsx` | `:42` — idem |
+| `components/dashboard/transaction-bottom-sheet.tsx` | `:41` - dompet default ikut konteks |
+| `components/dashboard/transaction-web-modal.tsx` | `:42` - idem |
 
 Halaman lain menampilkan **semua** konteks sekaligus, tanpa satu pun penyaring:
 
@@ -32,12 +32,12 @@ Halaman lain menampilkan **semua** konteks sekaligus, tanpa satu pun penyaring:
 
 Dan **model datanya memang belum punya konteks**: `Bill` (`lib/data/bills.ts:31`),
 `CalendarEntry` (`lib/data/calendar.ts:61`), `Investment` (`lib/data/wealth.ts:91`),
-`Debt` (`lib/data/wealth.ts:114`) — tidak ada field `scope`.
+`Debt` (`lib/data/wealth.ts:114`) - tidak ada field `scope`.
 
 ## Aturan kanon yang TIDAK boleh dilanggar
 
 1. **Konteks menyaring DAFTAR & ARUS, bukan total.** Angka berlabel "Total Saldo" / "Net Worth"
-   tetap seluruh dompet — lihat dokumentasi panjang di `lib/money/store.ts:557-573` dan laporan 44
+   tetap seluruh dompet - lihat dokumentasi panjang di `lib/money/store.ts:557-573` dan laporan 44
    §9.1. Halaman yang menampilkan total wajib menyebut cakupannya ("… = semua dompet"),
    bukan mengecilkan angkanya.
 2. **Jangan menyembunyikan data yang tidak bisa dipastikan konteksnya.** Baris tanpa dompet
@@ -46,38 +46,38 @@ Dan **model datanya memang belum punya konteks**: `Bill` (`lib/data/bills.ts:31`
 
 ## Peta baca
 
-- **PRD 2C.2** (Scope Pribadi/Keluarga/Bersama) — satu-satunya definisi resmi konteks.
-- `docs/handoff/laporan/44-perbaikan-uji-pemakaian-laporan.md` §9 — alasan kenapa total global.
+- **PRD 2C.2** (Scope Pribadi/Keluarga/Bersama) - satu-satunya definisi resmi konteks.
+- `docs/handoff/laporan/44-perbaikan-uji-pemakaian-laporan.md` §9 - alasan kenapa total global.
 - **Kode acuan (tiru, jangan bikin baru):**
-  - `components/catetind/context-switcher.tsx` + `money-context-provider.tsx` — kontrol & state-nya
-  - `components/catetind/home-screen.tsx:199-215` & `budget-screen.tsx:355-395` — pola penempatan
+  - `components/catetind/context-switcher.tsx` + `money-context-provider.tsx` - kontrol & state-nya
+  - `components/catetind/home-screen.tsx:199-215` & `budget-screen.tsx:355-395` - pola penempatan
     switcher: mobile di baris sendiri, desktop di cluster aksi baris judul
   - `lib/money/store.ts` → `homeWallets(snapshot, ctx)`, `cashTotalByContext()`,
-    `filterWalletsByContext()` (`lib/wallets.ts:224`) — penyaring yang SUDAH ada, pakai ini
-  - `components/catetind/budget-screen.tsx:132-139` — contoh penyaringan `scope` yang sudah benar
+    `filterWalletsByContext()` (`lib/wallets.ts:224`) - penyaring yang SUDAH ada, pakai ini
+  - `components/catetind/budget-screen.tsx:132-139` - contoh penyaringan `scope` yang sudah benar
 - Copy baru (label konteks di kartu, kalimat empty state, catatan cakupan) → `lib/data/*`,
   **bukan** di JSX.
 
 ## Yang dikerjakan (urutan)
 
-1. **Satu helper murni untuk konteks baris** — `lib/money/store.ts` (atau modul murni baru
+1. **Satu helper murni untuk konteks baris** - `lib/money/store.ts` (atau modul murni baru
    `lib/money/context-filter.ts` kalau lebih rapi):
    - baris ledger → konteks **diturunkan dari dompetnya** (`WalletSeed.context`). Jangan menambah
      kolom `context` kedua di baris: dompet sudah satu-satunya pemilik fakta itu.
    - `rowsForContext(snapshot, ctx)` + `hasUnknownContext(snapshot)` untuk baris yang dompetnya
-     tak dikenal (tetap tampil, ditandai "belum berkonteks" — aturan kanon #2 di atas).
+     tak dikenal (tetap tampil, ditandai "belum berkonteks" - aturan kanon #2 di atas).
    - test murni: baris BCA (pribadi) tidak muncul di "keluarga"; baris tanpa dompet tetap
      dikembalikan di SEMUA konteks dengan penanda.
-2. **`scope` pada model yang belum punya** — `Bill`, `CalendarEntry`, `Debt`, `Investment`
+2. **`scope` pada model yang belum punya** - `Bill`, `CalendarEntry`, `Debt`, `Investment`
    mendapat `scope: BudgetScope` (impor tipe dari `lib/data/budget.ts`, jangan bikin tipe konteks
    baru). Isi seed-nya: mayoritas `pribadi`, sisanya `keluarga`/`bersama` supaya ketiga konteks
-   benar-benar punya isi nyata dan bisa diuji (jangan bikin semua `pribadi` — itu menyembunyikan
+   benar-benar punya isi nyata dan bisa diuji (jangan bikin semua `pribadi` - itu menyembunyikan
    bug penyaring).
-3. **Switcher di header tiap halaman** — `/wallet`, `/history`, `/calendar`, `/bills`, `/wealth`,
+3. **Switcher di header tiap halaman** - `/wallet`, `/history`, `/calendar`, `/bills`, `/wealth`,
    `/insight`, `/joint`. Pakai `<ContextSwitcher/>` + `useMoneyContext()` yang sama; pola
    penempatan persis seperti Home/Budget (mobile: baris sendiri di bawah header; desktop: cluster
    aksi di baris judul). Header yang sekarang belum punya baris judul desktop (mis. `/wallet`)
-   **tidak perlu dirombak** — cukup tempatkan switcher di cluster aksi header yang sudah ada.
+   **tidak perlu dirombak** - cukup tempatkan switcher di cluster aksi header yang sudah ada.
 4. **Saring daftar & arus tiap halaman:**
    - `/wallet` → `homeWallets(snapshot, context)` untuk daftar kartu; total ringkasan tetap
      `cashTotal(snapshot)` + baris "Dompet {konteks}: Rp X" (persis pola Home, jangan bikin versi
@@ -91,19 +91,19 @@ Dan **model datanya memang belum punya konteks**: `Bill` (`lib/data/bills.ts:31`
      catatan jujur + tombol "Pindah ke Bersama" (satu tap ke `setContext('bersama')`), **bukan**
      daftar kosong tanpa penjelasan.
 5. **Empty state per konteks** (copy nurturing + CTA, dari `lib/data/*`): konteks yang memang
-   belum punya data harus bilang apa adanya ("Belum ada dompet di konteks Keluarga — tambah di
+   belum punya data harus bilang apa adanya ("Belum ada dompet di konteks Keluarga - tambah di
    sini", tombol ke form tambah), bukan layar kosong.
 6. **Badge konteks di kartu** yang muncul lintas konteks (tagihan, celengan, hutang/aset) supaya
-   user tahu item itu milik siapa — copy-nya di `lib/data/*`.
+   user tahu item itu milik siapa - copy-nya di `lib/data/*`.
 
 ## Larangan
 
-- **Menambah store baru** untuk tagihan/kekayaan/joint di paket ini — itu paket 50/51/52. Di sini
+- **Menambah store baru** untuk tagihan/kekayaan/joint di paket ini - itu paket 50/51/52. Di sini
   cukup menyaring + menambah `scope` pada model & seed.
 - Memfilter angka berlabel "Total Saldo"/"Net Worth"/"Total Kas" (aturan kanon #1).
 - Menyembunyikan catatan yang konteksnya tak bisa dipastikan (aturan kanon #2).
 - Menyentuh angka patokan demo / konstanta `DAILY_HUD` / `INITIAL_*` (selain menambah `scope`).
-- Membuat dua daftar konteks (duplikat `MoneyContext`/`BudgetScope`) — pakai yang ada.
+- Membuat dua daftar konteks (duplikat `MoneyContext`/`BudgetScope`) - pakai yang ada.
 
 ## Bukti yang harus ditunjukkan
 

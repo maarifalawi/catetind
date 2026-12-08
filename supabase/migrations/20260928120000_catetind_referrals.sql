@@ -4,9 +4,9 @@
 -- Integritas kode teman: sebelum sebuah registrasi dianggap sah, backend HARUS
 -- memeriksa ke DATABASE apakah kodenya benar-benar ada. Karena itu:
 --
---   · `referral_codes` — satu kode unik per user (dibuat otomatis oleh trigger
+--   · `referral_codes` - satu kode unik per user (dibuat otomatis oleh trigger
 --     saat `auth.users` lahir, sama polanya dengan `catetind_handle_new_user`).
---   · `referrals`      — relasi pengundang → yang diundang, ditulis lewat RPC
+--   · `referrals`      - relasi pengundang → yang diundang, ditulis lewat RPC
 --     `security definer` (klien TIDAK PUNYA policy insert di sini; fail-closed).
 --
 -- Kedua tabel RLS-nya aktif. Yang boleh dibaca lewat REST hanya baris milik
@@ -16,7 +16,7 @@
 -- ── 1. Skema ────────────────────────────────────────────────────────────────
 create table if not exists public.referral_codes (
   user_id    uuid primary key references auth.users (id) on delete cascade,
-  -- kode publik user (mis. `RINA-X7K`) — huruf besar, unik lintas akun
+  -- kode publik user (mis. `RINA-X7K`) - huruf besar, unik lintas akun
   code       text not null unique,
   created_at timestamptz not null default now()
 );
@@ -58,7 +58,7 @@ create policy referrals_party_select on public.referrals
 -- ── 3. RPC: validasi & pencatatan relasi ────────────────────────────────────
 /* `validate_referral_code` mengembalikan user_id pengundang (atau NULL kalau
    kodenya tidak ada). Dipanggil endpoint `/api/referral/validate` SEBELUM akun
-   baru difinalkan — kalau NULL, registrasi ditolak dengan error state. */
+   baru difinalkan - kalau NULL, registrasi ditolak dengan error state. */
 create or replace function public.validate_referral_code(p_code text)
 returns uuid
 language sql
@@ -145,7 +145,7 @@ create trigger catetind_on_auth_user_referral_code
   for each row execute function public.catetind_ensure_referral_code();
 
 -- ── 5. Hak eksekusi ─────────────────────────────────────────────────────────
-/* `anon` memang perlu: validasi kode terjadi SEBELUM user punya sesi — itulah
+/* `anon` memang perlu: validasi kode terjadi SEBELUM user punya sesi - itulah
    inti "integritas referral". Fungsi trigger tidak butuh grant (dijalankan
    sebagai trigger, pola sama dengan `catetind_handle_new_user`). */
 grant execute on function public.validate_referral_code(text) to anon, authenticated;

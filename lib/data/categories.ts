@@ -1,4 +1,4 @@
-﻿/* ── SISTEM KATEGORI TRANSAKSI — 9 GRUP (paket 69) ────────────────────────────
+﻿/* ── SISTEM KATEGORI TRANSAKSI - 9 GRUP (paket 69) ────────────────────────────
    Masalah yang ditutup file ini: pemilih kategori di form catat transaksi dulu
    cuma `<select>` berisi 12 label kanon (`TRANSACTION_CATEGORY_OPTIONS`). 12 item
    masih bisa dibaca, tapi begitu daftarnya tumbuh ke 40+ subkategori (yang
@@ -11,7 +11,7 @@
 
    ATURAN FILE (CONTEXT-WAJIB §2 · "data & logika murni, tanpa React"):
      · seluruh data & turunan murni (pencarian, quick pick) hidup di sini;
-     · seluruh kalimat yang dibaca user ada di `CATEGORY_PICKER_COPY` — nol string
+     · seluruh kalimat yang dibaca user ada di `CATEGORY_PICKER_COPY` - nol string
        user-facing ditulis di JSX komponen (kontrak §4);
      · komponen HANYA menyusun tampilan; urutan/skor/isi daftar ditentukan di sini
        supaya bisa diuji tanpa DOM (`lib/data/categories.test.ts`).
@@ -22,7 +22,7 @@
    TETAP label yang tersimpan di baris transaksi (bukan id), supaya Riwayat,
    donat distribusi, dan laporan AI membandingkan periode per nama yang sama. */
 
-/** warna aksen grup — nama token palet kanon (docs/theme/PALETTE.md) */
+/** warna aksen grup - nama token palet kanon (docs/theme/PALETTE.md) */
 export type CategoryTone = 'cantelope' | 'plum' | 'thistle' | 'daisy' | 'leaf' | 'forest'
 
 export type CategoryGroupId =
@@ -38,12 +38,12 @@ export type CategoryGroupId =
 
 /** satu subkategori yang benar-benar dipilih user (labelnya yang tersimpan) */
 export interface SubCategory {
-  /** slug stabil — dipakai sebagai React key & id a11y (bukan nilai tersimpan) */
+  /** slug stabil - dipakai sebagai React key & id a11y (bukan nilai tersimpan) */
   id: string
   /** label yang tersimpan di baris transaksi (mis. 'Kopi & Minuman') */
   name: string
   emoji: string
-  /** contoh isi (mis. 'Kopi, boba, jus') — ikut dicari saat user mengetik */
+  /** contoh isi (mis. 'Kopi, boba, jus') - ikut dicari saat user mengetik */
   examples: string
 }
 
@@ -53,16 +53,16 @@ export interface CategoryGroup {
   name: string
   emoji: string
   tone: CategoryTone
-  /** kata kunci grup — dipakai fuzzy search supaya "makan" tetap menemukan grupnya */
+  /** kata kunci grup - dipakai fuzzy search supaya "makan" tetap menemukan grupnya */
   keywords: string[]
   items: SubCategory[]
 }
 
-/** baris ringkas: [nama, emoji, contoh] — supaya daftar di bawah tetap terbaca */
+/** baris ringkas: [nama, emoji, contoh] - supaya daftar di bawah tetap terbaca */
 type Row = [name: string, emoji: string, examples: string]
 
 /**
- * slug dari label — sengaja bukan hash: dua label yang kebetulan sama tetap
+ * slug dari label - sengaja bukan hash: dua label yang kebetulan sama tetap
  * mendapat id yang sama, dan itu memang benar untuk React key.
  */
 export function slugify(label: string): string {
@@ -173,7 +173,7 @@ export const EXPENSE_GROUPS: CategoryGroup[] = [
   ]),
 ]
 
-/* ── KATEGORI PEMASUKAN (jauh lebih simpel — 7 item) ──────────────────────────
+/* ── KATEGORI PEMASUKAN (jauh lebih simpel - 7 item) ──────────────────────────
    Sengaja BUKAN grup: jumlahnya sedikit, jadi pemilihnya cukup satu daftar
    chips di dalam sheet yang sama (pemilih menyesuaikan `variant`). */
 export const INCOME_CATEGORIES: SubCategory[] = (
@@ -190,7 +190,7 @@ export const INCOME_CATEGORIES: SubCategory[] = (
 
 /* ── TURUNAN MURNI ─────────────────────────────────────────────────────────── */
 
-/** subkategori + grup induknya — bentuk yang dipakai Layer 2 & Layer 3 */
+/** subkategori + grup induknya - bentuk yang dipakai Layer 2 & Layer 3 */
 export interface FlatCategory extends SubCategory {
   groupId: CategoryGroupId
   groupName: string
@@ -198,7 +198,7 @@ export interface FlatCategory extends SubCategory {
   tone: CategoryTone
 }
 
-/** seluruh subkategori pengeluaran, rata — urutannya persis urutan grup */
+/** seluruh subkategori pengeluaran, rata - urutannya persis urutan grup */
 export const EXPENSE_CATEGORIES: FlatCategory[] = EXPENSE_GROUPS.flatMap((group) =>
   group.items.map((item) => ({
     ...item,
@@ -226,12 +226,12 @@ export function expenseCategoryByName(name: string): FlatCategory | null {
   return EXPENSE_CATEGORIES.find((item) => item.name.toLowerCase() === key) ?? null
 }
 
-/** id grup dari nama kategori — dipakai Riwayat untuk bucket filter kategori */
+/** id grup dari nama kategori - dipakai Riwayat untuk bucket filter kategori */
 export function categoryGroupIdOf(name: string): CategoryGroupId | null {
   return expenseCategoryByName(name)?.groupId ?? null
 }
 
-/** jarak edit Levenshtein — dipakai memberi toleransi typo ("kofi" ≈ "kopi") */
+/** jarak edit Levenshtein - dipakai memberi toleransi typo ("kofi" ≈ "kopi") */
 function editDistance(a: string, b: string): number {
   if (a === b) return 0
   const m = a.length
@@ -252,7 +252,7 @@ function editDistance(a: string, b: string): number {
 }
 
 /**
- * FUZZY MATCH (Layer 3) — sengaja toleran sama typo & singkatan orang. Urutan
+ * FUZZY MATCH (Layer 3) - sengaja toleran sama typo & singkatan orang. Urutan
  * jalurnya menentukan skor, dari yang paling yakin:
  *   1. sama persis                 → 1000;
  *   2. prefix                      → "kop" menemukan "Kopi & Minuman";
@@ -308,7 +308,7 @@ export interface CategorySearchHit {
 }
 
 /**
- * Hasil pencarian Layer 3 — sudah terurut dari yang paling cocok, dan dedup
+ * Hasil pencarian Layer 3 - sudah terurut dari yang paling cocok, dan dedup
  * kalau satu kategori cocok lewat lebih dari satu jalur (nama + contoh).
  * `query` kosong DILARANG dipakai memanggil ini; pemanggil yang menentukan
  * kapan Layer 3 hidup (`query.trim().length > 0`).
@@ -378,25 +378,25 @@ export function quickPickCategories(
   return picked
 }
 
-/* ── COPY PEMILIH KATEGORI (kontrak §4 — nol string user-facing di JSX) ─────── */
+/* ── COPY PEMILIH KATEGORI (kontrak §4 - nol string user-facing di JSX) ─────── */
 export const CATEGORY_PICKER_COPY = {
   /** label field di form + judul sheet */
   label: 'Kategori',
   sheetTitle: 'Pilih Kategori',
-  /** opsi kosong pada trigger — bukan kategori, jadi tidak boleh tersimpan */
+  /** opsi kosong pada trigger - bukan kategori, jadi tidak boleh tersimpan */
   placeholder: 'Pilih kategori…',
 
   /** Layer 1 */
   quickTitle: 'Sering dipakai',
   /* `quickHint` ("Ketuk buat langsung pakai.") DIHAPUS atas permintaan pemilik
-     produk — kartu Quick Pick sudah berbentuk tombol, jadi kalimat itu mengulang
+     produk - kartu Quick Pick sudah berbentuk tombol, jadi kalimat itu mengulang
      hal yang sudah jelas dan hanya menambah tinggi sheet. */
   viewAll: 'Lihat Semua Kategori',
 
   /** Layer 2 */
   allTitle: 'Semua Kategori',
   allHint: (groups: number, items: number) => `${groups} grup · ${items} kategori`,
-  /** subjudul per grup di Layer 2 — jumlah isinya disebut apa adanya */
+  /** subjudul per grup di Layer 2 - jumlah isinya disebut apa adanya */
   groupCount: (count: number) => `${count} kategori`,
   back: 'Kembali',
 
@@ -416,7 +416,7 @@ export const CATEGORY_PICKER_COPY = {
   closeLabel: 'Tutup pemilih kategori',
   groupToggleLabel: (name: string) => `Buka kategori ${name}`,
 
-  /** pemilih pemasukan — jumlahnya sedikit, jadi langsung chips (tanpa Layer 2/3) */
+  /** pemilih pemasukan - jumlahnya sedikit, jadi langsung chips (tanpa Layer 2/3) */
   incomeTitle: 'Pilih Kategori Pemasukan',
   incomeHint: 'Pemasukan nggak perlu dipecah detail, tujuh pilihan ini sudah cukup.',
 } as const

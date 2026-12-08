@@ -10,19 +10,19 @@ import {
 } from './history'
 
 /* ── Dompet Detail (/wallet/[id]) ────────────────────────────────────────────
-   Halaman ini menjawab SATU pertanyaan: "dompet INI kondisinya gimana?" —
+   Halaman ini menjawab SATU pertanyaan: "dompet INI kondisinya gimana?" -
    rekening yang mau dipakai bayar sesuatu. Karena itu semua angka di sini
    bersifat dompet-lokal: ringkasan 30 hari, arah saldo, dan daftar transaksi
    cuma berisi catatan milik dompet tersebut.
 
-   Arah produksi (saat Supabase aktif) — pengganti mock di bawah:
+   Arah produksi (saat Supabase aktif) - pengganti mock di bawah:
      SELECT id, name, amount, type, category, occurred_at
      FROM transactions
      WHERE wallet_id = $1 AND user_id = auth.uid()
      ORDER BY occurred_at DESC
      LIMIT 200;
    Yang TIDAK berubah saat pindah backend: saldo tetap dibaca dari tabel
-   `wallets` (`WalletAccount.balance`, lib/wallets.ts) — bukan dihitung ulang
+   `wallets` (`WalletAccount.balance`, lib/wallets.ts) - bukan dihitung ulang
    dari daftar transaksi. Saldo adalah sumber kebenaran (dikoreksi lewat Smart
    Sync), riwayat cuma penjelasnya.
 
@@ -38,7 +38,7 @@ export const WALLET_DETAIL_WINDOW_DAYS = 30
  * non-negotiable: "jangan pernah berikan false insight").
  *
  * 7 = ambang paling rendah di tabel PRD (category trend alert). Di bawah angka
- * itu halaman ini menampilkan KARTU SABAR (progress x/7) — bukan garis trend
+ * itu halaman ini menampilkan KARTU SABAR (progress x/7) - bukan garis trend
  * yang menyesatkan dari 2–3 transaksi.
  */
 export const INSIGHT_MIN_TRANSACTIONS = 7
@@ -48,7 +48,7 @@ export const INSIGHT_MIN_TRANSACTIONS = 7
  *
  * Bentuknya `HistoryTransaction` supaya komponen yang sudah ada
  * (`history-transaction-row`, `transaction-detail-sheet`) bisa dipakai ulang
- * tanpa adaptor — dan tiap dompet sengaja punya ketebalan data yang BERBEDA
+ * tanpa adaptor - dan tiap dompet sengaja punya ketebalan data yang BERBEDA
  * karena tiga state halaman ini harus bisa didemokan:
  *
  *   · `bca`   → 9 catatan → data cukup: ringkasan + garis arah saldo
@@ -58,7 +58,7 @@ export const INSIGHT_MIN_TRANSACTIONS = 7
  * SENGAJA TANPA `transfer`: tipe 'transfer' cuma bilang "pindah dana" tanpa
  * arah masuk/keluar, sehingga Net dompet bisa salah kalau catatannya top-up
  * MASUK ke dompet ini. Sejak paket 40 arah pindah dana MEMANG ada di ledger
- * (`counterWalletId`), tapi mock lama ini belum ikut dipindah ke ledger — jadi
+ * (`counterWalletId`), tapi mock lama ini belum ikut dipindah ke ledger - jadi
  * aturannya tetap: baris mock tidak berpindah dompet.
  */
 export const WALLET_DETAIL_TRANSACTIONS: Record<string, HistoryTransaction[]> = {
@@ -99,7 +99,7 @@ export function walletTransactions(walletId: string): HistoryTransaction[] {
 
 
 /**
- * Irisan 30 hari terakhir milik dompet ini — jendelanya dihitung MUNDUR DARI
+ * Irisan 30 hari terakhir milik dompet ini - jendelanya dihitung MUNDUR DARI
  * HARI INI (`todayIso`, sumber yang sama dengan seluruh halaman lain sejak paket
  * 57), BUKAN dari catatan terbaru.
  *
@@ -107,11 +107,11 @@ export function walletTransactions(walletId: string): HistoryTransaction[] {
  * kartunya berbohong: rentang "27 Sep – 28 Sep" tetap ditulis "Ringkas 30 Hari"
  * hanya karena catatan terbaru kebetulan 28 Sep (temuan audit 59.3). Sekarang
  * yang benar-benar dibaca = 30 hari terakhir dari hari ini, jadi judul & isinya
- * satu cerita: catatan yang lebih tua dari jendela itu memang tidak ikut —
+ * satu cerita: catatan yang lebih tua dari jendela itu memang tidak ikut -
  * sebagaimana arti "30 hari terakhir" bagi siapa pun.
  *
  * `todayIso` kosong (belum diketahui, mis. render pertama) ⇒ jendelanya belum
- * bisa ditentukan, dan itu dikatakan dengan daftar kosong — bukan dengan asumsi
+ * bisa ditentukan, dan itu dikatakan dengan daftar kosong - bukan dengan asumsi
  * "hari ini = tanggal catatan terbaru" yang cuma menutupi ketidaktahuan.
  */
 export function walletWindow(
@@ -141,7 +141,7 @@ export interface WalletPeriodSummary {
  * Ringkasan dompet untuk jendela 30 hari. `null` = belum ada catatan sama
  * sekali (halaman menampilkan empty state, bukan deretan angka nol).
  *
- * Perhitungannya memakai `summarizeTransactions()` dari lib/data/history.ts —
+ * Perhitungannya memakai `summarizeTransactions()` dari lib/data/history.ts -
  * SATU definisi uang masuk/keluar untuk seluruh app (pindah dana netral,
  * setoran tabungan ikut terhitung keluar), jadi halaman ini tidak mungkin
  * berbeda angka dengan Riwayat & Insight.
@@ -168,7 +168,7 @@ export function walletSummary30d(
 export interface WalletTrendPoint {
   /** `YYYY-MM-DD` */
   date: string
-  /** `27 Sep 2026` — dipakai sebagai label tooltip */
+  /** `27 Sep 2026` - dipakai sebagai label tooltip */
   label: string
   /** saldo dompet pada akhir hari itu */
   balance: number
@@ -191,10 +191,10 @@ function walletDelta(tx: HistoryTransaction): number {
  * Titik TERAKHIR selalu sama dengan `WalletAccount.balance`: saldo pembuka
  * dihitung mundur dari saldo asli, bukan dikarang lalu dipaksa cocok. Dua
  * efeknya: angka di grafik tidak pernah beradu dengan angka di kartu, dan
- * begitu Smart Sync mengoreksi saldo, seluruh garisnya ikut bergeser — grafik
+ * begitu Smart Sync mengoreksi saldo, seluruh garisnya ikut bergeser - grafik
  * dan kartu tetap satu cerita.
  *
- * Deterministik (tanpa angka acak) supaya HTML server & client identik — pola
+ * Deterministik (tanpa angka acak) supaya HTML server & client identik - pola
  * yang sama dengan heatmap di lib/data/history.ts.
  */
 export function walletSparkline(
@@ -216,7 +216,7 @@ export function walletSparkline(
 
   const net = windowTxs.reduce((sum, tx) => sum + walletDelta(tx), 0)
   /* lantai 0: saldo tidak pernah negatif. Kalau datanya sampai ke situ,
-     angka pembukanya yang salah — bukan grafiknya yang perlu menipu. */
+     angka pembukanya yang salah - bukan grafiknya yang perlu menipu. */
   let running = Math.max(0, wallet.balance - net)
 
   const points: WalletTrendPoint[] = []
@@ -235,7 +235,7 @@ export const WALLET_DETAIL_COPY = {
   backLabel: 'Kembali',
   heroLabel: 'Saldo',
   /* Baris "Dibaca dari catatanmu sendiri, bukan sambungan ke m-banking."
-     DIHAPUS atas permintaan pemilik produk — muka kartu hero jadi lebih bersih.
+     DIHAPUS atas permintaan pemilik produk - muka kartu hero jadi lebih bersih.
      Asal-usul angkanya tetap dikatakan di tempat yang memang membicarakannya
      (modal "Sesuaikan Saldo" & halaman Dompet & Akun), jadi tidak ada janji
      open-banking yang menggantung di kartu ini. */
@@ -243,7 +243,7 @@ export const WALLET_DETAIL_COPY = {
   heroScope: 'Saldo dompet ini saja.',
   /** kalau id di URL tidak ada dompetnya */
   notFoundTitle: 'Dompet tidak ditemukan',
-  /** penjelasan + jalan keluar — bukan halaman kosong */
+  /** penjelasan + jalan keluar - bukan halaman kosong */
   notFoundHint:
     'Dompet dengan id itu tidak ada di daftarmu. Mungkin tautannya sudah lama, atau dompetnya memang sudah dihapus.',
   notFoundAction: 'Kembali ke Dompet & Akun',
@@ -251,14 +251,14 @@ export const WALLET_DETAIL_COPY = {
 
 export const WALLET_PERIOD_COPY = {
   title: 'Ringkas 30 Hari',
-  /** label bebas istilah akuntansi — bukan debit/kredit */
+  /** label bebas istilah akuntansi - bukan debit/kredit */
   income: 'Masuk',
   expense: 'Keluar',
   net: 'Net',
   windowHint: (from: string, to: string, count: number) => `${from} – ${to} · ${count} catatan`,
   /**
    * Jendela 30 hari terakhir tidak punya catatan (mis. dompet yang isinya cuma
-   * catatan lama). Dikatakan apa adanya — kartu ringkasan tidak boleh hilang
+   * catatan lama). Dikatakan apa adanya - kartu ringkasan tidak boleh hilang
    * diam-diam sementara judul "30 hari" masih menggantung di layar.
    */
   emptyWindow: (days: number) =>
@@ -274,7 +274,7 @@ export const WALLET_PERIOD_COPY = {
 export const WALLET_PATIENT_COPY = {
   title: 'Aku lagi belajar pola dompet ini',
   body: 'Aku lagi belajar pola dompet ini. Terus catat ya, nanti aku kasih ringkasan yang beneran berguna 📊',
-  /** progress menuju ambang insight — engagement tanpa klaim prematur */
+  /** progress menuju ambang insight - engagement tanpa klaim prematur */
   progress: (count: number) =>
     `${Math.min(count, INSIGHT_MIN_TRANSACTIONS)}/${INSIGHT_MIN_TRANSACTIONS} transaksi`,
   progressHint: (remaining: number) =>
@@ -299,7 +299,7 @@ export const WALLET_QUICK_ACTION_COPY = {
   syncToastTitle: 'Saldo dikoreksi. Selisihnya tercatat otomatis. 🪄',
   /**
    * Aksi ketiga (paket 55): pindah dana DARI dompet halaman ini. Label & hint-nya
-   * dibaca dari `TRANSFER_DOOR_COPY` (`lib/data/add-wallet.ts`) — aksi ini sama
+   * dibaca dari `TRANSFER_DOOR_COPY` (`lib/data/add-wallet.ts`) - aksi ini sama
    * persis dengan entri menu “Lainnya” dan popover kartu di /wallet, jadi namanya
    * tidak boleh ditulis ulang di sini. Sebelum paket ini halaman detail dompet
    * hanya MENYEBUT “pindah dana” di komentar: tidak ada tombolnya sama sekali.
@@ -317,7 +317,7 @@ export const WALLET_QUICK_ACTION_COPY = {
  * Baris "Total Saldo semua dompet · N dompet aktif" DIHAPUS atas permintaan
  * pemilik produk: label "Total Saldo" + nominal besar sudah menjelaskan diri,
  * dan angka dompet aktif cuma mengulang kepala daftar. Cakupannya TETAP
- * dikatakan — bukan di bawah hero, tapi di kepala panel "Komposisi" lewat
+ * dikatakan - bukan di bawah hero, tapi di kepala panel "Komposisi" lewat
  * `compositionAccounts()` ("3 akun · semua dompet"), sehingga total di atas
  * tidak mungkin terbaca sebagai hanya dompet konteks aktif. Itu yang menutup
  * keluhan "angka saldo beda antar halaman": bedanya dulu bukan cakupan, tapi
@@ -327,30 +327,30 @@ export const WALLET_QUICK_ACTION_COPY = {
 export const WALLET_TOTAL_COPY = {
   /** aria-label nominal hero, supaya pembaca layar mendengar cakupannya */
   heroAmountLabel: (amount: string) => `Total Saldo semua dompet: ${amount}`,
-  /** eyebrow kecil di atas judul halaman — konteks, bukan pengulangan H1 */
+  /** eyebrow kecil di atas judul halaman - konteks, bukan pengulangan H1 */
   /**
    * Eyebrow & subjudul halaman DIHAPUS (permintaan pemilik produk): kepala
-   * halaman Dompet cukup satu H1 "Dompet & Akun" — dua baris kecil di atas dan
+   * halaman Dompet cukup satu H1 "Dompet & Akun" - dua baris kecil di atas dan
    * di bawahnya hanya mengulang hal yang sudah jelas dari daftar kartunya.
    */
 
   /** eyebrow kecil di atas judul panel Komposisi */
   compositionEyebrow: 'Sebaran saldo',
   /**
-   * Kepala panel "Komposisi" — jumlah akun + cakupannya.
+   * Kepala panel "Komposisi" - jumlah akun + cakupannya.
    *
    * Komposisi memecah TOTAL SALDO, jadi ia memuat SELURUH dompet walaupun daftar
    * kartu di bawahnya disaring konteks (paket 47). Menuliskan cakupannya di sini
    * membuat dua angka di satu layar tidak terasa bertentangan.
    */
   compositionAccounts: (count: number) => `${count} akun · semua dompet`,
-  /* H4-2 (audit UI/UX) — toggle "komposisi tanpa dompet terbesar". */
+  /* H4-2 (audit UI/UX) - toggle "komposisi tanpa dompet terbesar". */
   compositionHideLargest: 'Tanpa dompet terbesar',
   compositionShowAll: 'Semua dompet',
 } as const
 
 /**
- * Nama baris yang lahir dari Koreksi Saldo (Smart Sync) — SATU sumber untuk
+ * Nama baris yang lahir dari Koreksi Saldo (Smart Sync) - SATU sumber untuk
  * modal, toast, DAN baris ledger yang benar-benar ditulis
  * (`postBalanceAdjustment` di `lib/money/store.ts`).
  *
@@ -358,7 +358,7 @@ export const WALLET_TOTAL_COPY = {
  * ditambahkan otomatis ke catatanmu" sementara yang terjadi cuma saldo lokal
  * yang berubah: janji yang tidak ditepati, dan tidak ada satu pun baris di
  * Riwayat (temuan audit #4 & #5). Sekarang teks yang sama dipakai sebagai NAMA
- * baris ledger-nya, jadi kalimat modal itu benar apa adanya — bukan janji
+ * baris ledger-nya, jadi kalimat modal itu benar apa adanya - bukan janji
  * kosong, dan bukan dua catatan untuk satu koreksi (yang bikin saldo terpotong
  * dua kali).
  */
@@ -367,7 +367,7 @@ export const WALLET_SYNC_ADJUSTMENT_COPY = {
   untrackedExpense: 'Pengeluaran Tak Tercatat',
   /** selisih positif: ada uang masuk yang belum pernah dicatat */
   untrackedIncome: 'Pemasukan Tak Tercatat',
-  /** kategori barisnya di Riwayat — bukan "koreksi" yang bikin bingung */
+  /** kategori barisnya di Riwayat - bukan "koreksi" yang bikin bingung */
   adjustmentCategory: 'Koreksi Saldo',
   /** toast setelah koreksi benar-benar menulis baris (satu per arah selisih) */
   toastExpense: 'Saldo dikoreksi. Pengeluaran Tak Tercatat ditambahkan. 🪄',
@@ -381,7 +381,7 @@ export const WALLET_SYNC_ADJUSTMENT_COPY = {
 } as const
 
 /**
- * Warna garis & isian grafik arah saldo — diambil dari palet kanon
+ * Warna garis & isian grafik arah saldo - diambil dari palet kanon
  * (Evergreen #45594e sebagai garis, Leaf #91bb9e sebagai isian;
  * rujukan docs/theme/PALETTE.md). Ditaruh di lapis data mengikuti pola
  * `ASSET_TYPE_META.color` di lib/data/wealth.ts supaya tidak ada hex yang
@@ -395,7 +395,7 @@ export const WALLET_TREND_COLORS = {
 
 /* ── HAPUS DOMPET (paket 62) ─────────────────────────────────────────────────
    Sampai paket 61 user bisa MENAMBAH dompet, mengoreksi saldonya, dan
-   memindahkan dananya — tapi tidak bisa membuangnya: `DELETE /api/wallets/:id`
+   memindahkan dananya - tapi tidak bisa membuangnya: `DELETE /api/wallets/:id`
    sudah ada di server, hanya saja tidak punya satu pun pemanggil di UI (temuan
    audit #2). Copy di bawah ini yang dipakai dua pintunya (`/wallet` lewat popover
    kartu, `/wallet/[id]` lewat tombol di bar aksi) supaya kalimat konfirmasinya
@@ -407,19 +407,19 @@ export const WALLET_TREND_COLORS = {
      2. sebut DAMPAK UANGNYA: nominal saldo yang berhenti dihitung di Total Saldo,
         Net Worth, dan Jatah Harian;
      3. sebut APA YANG TIDAK DIKEMBALIKAN: uang yang sudah keluar tidak kembali,
-        dan catatannya tetap ada di Riwayat (kanon §4.5 — yang dihapus dompetnya,
+        dan catatannya tetap ada di Riwayat (kanon §4.5 - yang dihapus dompetnya,
         bukan pengeluarannya). */
 
 export const WALLET_DELETE_COPY = {
   /** label aksi di popover kartu `/wallet` dan tombol di `/wallet/[id]` */
   action: 'Hapus dompet',
   actionHint: 'Keluar dari daftar & Total Saldo',
-  /** aria-label tombol — menyebut dompetnya supaya pembaca layar tahu konteksnya */
+  /** aria-label tombol - menyebut dompetnya supaya pembaca layar tahu konteksnya */
   actionA11y: (name: string) => `Hapus dompet ${name}`,
   /** overlay = tombol "batal" tak terlihat di belakang dialog */
   overlay: 'Batal hapus dompet',
   title: (name: string) => `Hapus dompet ${name}?`,
-  /** awal kalimat — nominalnya ditebalkan di tengah (pola CONFIRM_DELETE_COPY) */
+  /** awal kalimat - nominalnya ditebalkan di tengah (pola CONFIRM_DELETE_COPY) */
   bodyLead: (name: string) => `Dompet ${name} keluar dari daftar dompetmu, dan saldo `,
   /** sisa kalimat: dampak + jumlah catatan yang menyentuh dompet ini */
   bodyTail: (records: number) =>
@@ -445,7 +445,7 @@ export const WALLET_DELETE_COPY = {
  * Label aksi ini dipakai dua pintu (popover kartu `/wallet` dan bar aksi
  * `/wallet/[id]`), dan keduanya membuka sheet yang SAMA dengan Tambah Dompet
  * dalam mode ubah. Copy isi sheet-nya hidup di `EDIT_WALLET_SHEET_COPY`
- * (`lib/data/add-wallet.ts`) — satu tempat, karena sheet-nya satu.
+ * (`lib/data/add-wallet.ts`) - satu tempat, karena sheet-nya satu.
  */
 export const WALLET_RENAME_COPY = {
   action: 'Ubah dompet',
@@ -456,7 +456,7 @@ export const WALLET_DELETE_TOAST = {
   title: (name: string) => `Dompet ${name} dihapus`,
   description:
     'Saldo dompet ini tidak lagi ikut dihitung. Catatan lamanya tetap ada di Riwayat.',
-  /** label aksi di toast (Sonner) — jaring pengaman 5 detik (PRD 2251) */
+  /** label aksi di toast (Sonner) - jaring pengaman 5 detik (PRD 2251) */
   undo: 'Undo',
   undoneTitle: 'Dompet dikembalikan 🧩',
   undoneDescription: 'Dompetnya balik ke daftar beserta saldonya.',
@@ -469,7 +469,7 @@ export const WALLET_DELETE_TOAST = {
  *
  * Lewat `maskMoney()` (definisi sensor kanon `MASKED_AMOUNT`), bukan formatter
  * kedua: kalau tombol mata app sedang ON, dialog konfirmasi TIDAK boleh menjadi
- * satu-satunya tempat yang membocorkan nominal (§5.7 — yang dibaca disensor,
+ * satu-satunya tempat yang membocorkan nominal (§5.7 - yang dibaca disensor,
  * yang disunting tidak; dialog ini bukan form).
  */
 export function walletDeleteBalanceLabel(balance: number, masked: boolean): string {
@@ -481,7 +481,7 @@ export function walletDeleteBalanceLabel(balance: number, masked: boolean): stri
  *
  * Ikut ditaruh di lapis data karena ia satu domain dengan halaman ini: aksi
  * "Buka detail" adalah pintu masuk ke /wallet/[id], dan labelnya tidak boleh
- * ditulis ulang di dalam JSX kartu — supaya penamaan aksi dompet konsisten di
+ * ditulis ulang di dalam JSX kartu - supaya penamaan aksi dompet konsisten di
  * seluruh app. Label "Sesuaikan Saldo" memakai WALLET_QUICK_ACTION_COPY.sync
  * (satu literal, dipakai popover /wallet DAN tombol sticky halaman detail).
  */
@@ -489,11 +489,11 @@ export const WALLET_CARD_MENU_COPY = {
   openDetail: 'Buka detail',
   openDetailHint: 'Saldo & riwayat dompet ini',
   /**
-   * Nama aksi diseragamkan jadi “Pindah Dana” (paket 55) — labelnya dibaca dari
+   * Nama aksi diseragamkan jadi “Pindah Dana” (paket 55) - labelnya dibaca dari
    * `TRANSFER_DOOR_COPY` di `lib/data/add-wallet.ts`, sumber yang sama dengan
    * entri menu “Lainnya”, sidebar desktop, dan judul sheetnya. Sebelumnya
    * popover ini bilang “Pindah Saldo” sementara halaman lain menyebut aksi yang
-   * sama dengan nama berbeda — dan satu aksi dengan dua nama adalah bentuk
+   * sama dengan nama berbeda - dan satu aksi dengan dua nama adalah bentuk
    * paling halus dari navigasi paralel yang dilarang PRD 2A.6.
    */
   transfer: TRANSFER_DOOR_COPY.menuLabel,

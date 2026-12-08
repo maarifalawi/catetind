@@ -27,12 +27,12 @@ import {
 } from '@/lib/transaction-ai'
 import type { MoneyContext } from '@/lib/types'
 
-/* ── useTransactionCapture — mesin dua pintu masuk "AI-conversational-first" ──
+/* ── useTransactionCapture - mesin dua pintu masuk "AI-conversational-first" ──
    prompt 20: 📸 scan struk & 🎤 voice di dalam widget AI Coach.
 
    Yang diurus hook ini (bukan widget):
      1. membaca file struk → "AI" mengisi draft (mock, PRD 385–412);
-     2. menjalankan Web Speech API `lang='id-ID'` (PRD A3 — tanpa layanan
+     2. menjalankan Web Speech API `lang='id-ID'` (PRD A3 - tanpa layanan
         berbayar) dan menyimpan transkrip SEBELUM diproses (PRD 516);
      3. menyusun kartu konfirmasi yang semua fieldnya bisa diedit (PRD 409);
      4. mengaku jujur saat gagal: perangkat tanpa Speech API, izin mikrofon
@@ -41,21 +41,21 @@ import type { MoneyContext } from '@/lib/types'
    Yang TIDAK dilakukannya: menyimpan tanpa konfirmasi user. `confirmCapture()`
    hanya jalan kalau user benar-benar menekan "Catat".
 
-   PAKET 54: draft yang datang dari AI melewati `withCapturePrefs()` dulu —
+   PAKET 54: draft yang datang dari AI melewati `withCapturePrefs()` dulu -
    itulah tempat dua saklar di Pengaturan ("Kategorisasi/Penamaan Otomatis oleh
    AI", `lib/ai-prefs.ts`) benar-benar bekerja. Saklar mati = field itu
    dikosongkan supaya user yang mengisi di kartu konfirmasi; jalur manual tidak
    membaca preferensi ini sama sekali karena di sana tidak ada tebakan.
 
    Widget-nya hidup di root layout (tidak unmount saat pindah halaman), jadi
-   draft yang belum diputuskan tetap ada saat panel ditutup & dibuka lagi —
+   draft yang belum diputuskan tetap ada saat panel ditutup & dibuka lagi -
    sama seperti riwayat percakapan. Refresh halaman mengosongkannya.
 
-   PAKET 79 — TIGA PINTU, SATU MESIN. Ketikan transaksi di chat
+   PAKET 79 - TIGA PINTU, SATU MESIN. Ketikan transaksi di chat
    (`startChatDraft`) sekarang masuk jalur yang sama dengan struk & suara:
    mula-mula MODEL di server (`POST /api/parse-voice`), lalu parser aturan lokal
    sebagai jaring aman. Sumbernya ditandai (`'chat'`) supaya kartu konfirmasi
-   memakai kalimat yang benar — tidak lagi "ucapanmu"/"yang aku denger" untuk
+   memakai kalimat yang benar - tidak lagi "ucapanmu"/"yang aku denger" untuk
    teks yang user ketik. Dompet draft juga SELALU dompet milik user
    (`withCaptureWallet()`): tebakan AI yang tak ada di daftar diganti dompet
    konteks aktif + disebutkan apa adanya di kartu, sehingga tidak ada lagi baris
@@ -63,7 +63,7 @@ import type { MoneyContext } from '@/lib/types'
 
 export type CapturePhase = 'idle' | 'reading' | 'parsing' | 'listening' | 'confirm' | 'problem'
 
-/* PAKET 101 — mesin STT pindah ke `hooks/use-voice-transcript.ts` supaya form
+/* PAKET 101 - mesin STT pindah ke `hooks/use-voice-transcript.ts` supaya form
    Catat memakai mesin yang SAMA (dulu ia punya timer mock sendiri). Tipe
    `VoiceSupport` di-re-export dari sini karena `ai-capture-bubble.tsx` sudah
    mengimpornya dari pintu ini. */
@@ -75,21 +75,21 @@ export type { VoiceSupport } from '@/hooks/use-voice-transcript'
    pekerjaan "berkas → JPEG → route → ExtractedTransaction" tinggal di
    `lib/ai-capture-client.ts`, karena form Catat memakai jalur yang sama:
 
-     · STRUK — mock "OCR" (menebak merchant dari NAMA FILE) sudah TIDAK ada di
+     · STRUK - mock "OCR" (menebak merchant dari NAMA FILE) sudah TIDAK ada di
        repo ini. Gagal = state problem jujur + ajakan foto ulang / isi manual.
-     · UCAPAN — transkripnya NYATA (dari Web Speech API), jadi parser aturan lokal
+     · UCAPAN - transkripnya NYATA (dari Web Speech API), jadi parser aturan lokal
        tetap jujur dipakai sebagai jaring aman saat provider mati. */
 
 /* Normalisasi foto struk (HEIC → JPEG di browser) tinggal di
-   `lib/ai-capture-client.ts` sejak paket 101, bersama pemanggilan route-nya —
+   `lib/ai-capture-client.ts` sejak paket 101, bersama pemanggilan route-nya -
    dipakai jalur ini DAN form Catat, jadi tidak ada dua cara membaca foto. */
 
 /**
- * Dompet draft = DOMPET MILIK USER (paket 79) — bukan nama kanon tebakan AI.
+ * Dompet draft = DOMPET MILIK USER (paket 79) - bukan nama kanon tebakan AI.
  *
  * Temuan yang ditutup di sini: kartu konfirmasi AI dulu menulis nama dompet dari
  * daftar statis (`BCA/GoPay/OVO/Tunai`). Begitu nama itu tidak ada di ledger
- * user, barisnya lahir dengan `walletId: ''` — tampil di SEMUA konteks dengan
+ * user, barisnya lahir dengan `walletId: ''` - tampil di SEMUA konteks dengan
  * badge **"Belum berkonteks"** dan tidak memotong saldo dompet mana pun.
  *
  * Aturannya sekarang: tebakan AI dipakai KALAU dompetnya memang dimiliki user;
@@ -104,19 +104,19 @@ function withCaptureWallet(draft: TransactionDraftForm, ctx: MoneyContext): Tran
   return {
     ...draft,
     wallet: choice.value,
-    /* paket 102: default yang dipakai juga punya ID — nama saja ambigu kalau
+    /* paket 102: default yang dipakai juga punya ID - nama saja ambigu kalau
        user punya beberapa dompet bernama sama */
     walletId: choice.value ? walletIdOfName(getMoneySnapshot(), choice.value) : undefined,
     unknownWalletGuess: choice.unknownGuess,
     walletOutsideContext: choice.outsideContext,
-    /* dompetnya diisi app dari konteks aktif, bukan disebut user — kartu
+    /* dompetnya diisi app dari konteks aktif, bukan disebut user - kartu
        mengatakannya (paket 81). Dihitung di store (`captureWalletChoice`), bukan
        di sini: keputusannya murni dan sudah diuji di `lib/money/store.test.ts`. */
     walletFromContext: choice.fromContext,
   }
 }
 
-/** preferensi AI + dompet nyata — dua penyesuaian yang SELALU berlaku bersama */
+/** preferensi AI + dompet nyata - dua penyesuaian yang SELALU berlaku bersama */
 function prepareDraft(
   extracted: ExtractedTransaction,
   transcript: string | undefined,
@@ -130,7 +130,7 @@ export function useTransactionCapture({
   context,
 }: {
   /** dipanggil saat user mengirim sesuatu (foto / suara) supaya jejaknya muncul
-   *  sebagai bubble user — percakapan jadi transparan: user bisa melihat persis
+   *  sebagai bubble user - percakapan jadi transparan: user bisa melihat persis
    *  apa yang AI terima */
   onUserEcho: (text: string) => void
   /**
@@ -151,15 +151,15 @@ export function useTransactionCapture({
   const [formError, setFormError] = useState<string | null>(null)
   /**
    * Sumber yang sedang dirapikan saat fase `parsing` (paket 101): "ucapanmu"
-   * dan "tulisanmu" bukan kalimat yang sama — bubble memilih judulnya dari sini
+   * dan "tulisanmu" bukan kalimat yang sama - bubble memilih judulnya dari sini
    * alih-alih menebak.
    */
   const [parsingSource, setParsingSource] = useState<'voice' | 'chat' | null>(null)
-  /** aksi terakhir (struk/ucapan) — tombol "Coba lagi" di state problem mengulanginya */
+  /** aksi terakhir (struk/ucapan) - tombol "Coba lagi" di state problem mengulanginya */
   const retryRef = useRef<(() => void) | null>(null)
   /** pembatalan permintaan struk yang sedang jalan (paket 101) */
   const scanAbort = useRef<AbortController | null>(null)
-  /** pembatalan "rapikan transkrip" (voice/chat) — supaya hasil yang datang
+  /** pembatalan "rapikan transkrip" (voice/chat) - supaya hasil yang datang
    *  setelah user menutup panel tidak menulis draft ke panel yang sudah hilang */
   const parseAbort = useRef<AbortController | null>(null)
 
@@ -170,13 +170,13 @@ export function useTransactionCapture({
   const voice = useVoiceTranscript({
     onFinal: (transcript) => {
       /* METERING AI (paket 42): hanya transkrip yang BERHASIL diterima yang
-         dihitung — percobaan tanpa suara tidak mengambil kuota user */
+         dihitung - percobaan tanpa suara tidak mengambil kuota user */
       recordAiUsage('voice')
       onUserEcho(transcript)
       /* draft dibentuk ASINKRON: transkrip → model di server (atau parser aturan
          lokal saat provider tak bisa dihubungi). Fasenya pindah ke `parsing`
          supaya bubble tidak bilang "mendengar" saat yang terjadi adalah
-         "merapikan" — paket 79/101. */
+         "merapikan" - paket 79/101. */
       setPhase('parsing')
       setParsingSource('voice')
       void resolveVoiceDraft(transcript)
@@ -189,7 +189,7 @@ export function useTransactionCapture({
   })
   const liveTranscript = voice.transcript
   const voiceSupport = voice.support
-  /* `cancel` stabil (useCallback di hook) — dipakai beberapa alur di bawah tanpa
+  /* `cancel` stabil (useCallback di hook) - dipakai beberapa alur di bawah tanpa
      membuat callback-nya ikut berubah tiap render */
   const cancelVoice = voice.cancel
 
@@ -254,7 +254,7 @@ export function useTransactionCapture({
      Transkripnya NYATA (Web Speech API). Di sini ia dikirim ke
      `POST /api/parse-voice` (model di server) untuk diubah jadi draft; kalau
      provider tak bisa dihubungi, parser aturan lokal merapikan transkrip yang
-     sama — hasilnya tetap jujur karena tidak ada yang dikarang. */
+     sama - hasilnya tetap jujur karena tidak ada yang dikarang. */
   const resolveVoiceDraft = useCallback(
     async (transcript: string) => {
       parseAbort.current?.abort()
@@ -294,7 +294,7 @@ export function useTransactionCapture({
     setPhase('listening')
   }, [voice])
 
-  /** tombol "Selesai" — hentikan mendengar, hasilnya diproses oleh `onend` */
+  /** tombol "Selesai" - hentikan mendengar, hasilnya diproses oleh `onend` */
   const finishVoice = useCallback(() => {
     voice.stop()
   }, [voice])
@@ -319,7 +319,7 @@ export function useTransactionCapture({
     [],
   )
 
-  /** keluar dari alur tanpa menyimpan — tidak ada apa pun yang ditulis */
+  /** keluar dari alur tanpa menyimpan - tidak ada apa pun yang ditulis */
   const cancelCapture = useCallback(() => {
     cancelVoice()
     scanAbort.current?.abort()
@@ -336,7 +336,7 @@ export function useTransactionCapture({
    *
    * Kalimat transaksi yang DIKETIK user ("gua habis makan 50k, catet ya") dirapikan
    * dengan sudut yang sama dengan input suara: mula-mula lewat MODEL di server
-   * (`POST /api/parse-voice`, `source: 'chat'`) — supaya kemampuan AI-nya benar-
+   * (`POST /api/parse-voice`, `source: 'chat'`) - supaya kemampuan AI-nya benar-
    * benar dipakai, bukan cuma aturan kata kunci. Kalau provider tak bisa
    * dihubungi, `parseTypedTransaction()` merapikan teks yang sama di klien; tidak
    * ada nilai yang dikarang di jalur mana pun.
@@ -377,7 +377,7 @@ export function useTransactionCapture({
       setDraft(null)
       setProblem(null)
       setFormError(null)
-      /* fase 'parsing' (bukan 'reading'): kartu di layar mengatakan yang benar —
+      /* fase 'parsing' (bukan 'reading'): kartu di layar mengatakan yang benar -
          tulisan user sedang dirapikan, bukan struk sedang dibaca */
       setPhase('parsing')
       setParsingSource('chat')
@@ -392,7 +392,7 @@ export function useTransactionCapture({
   )
 
   /**
-   * Simpan hasil konfirmasi. HANYA di sini transaksi benar-benar ditulis —
+   * Simpan hasil konfirmasi. HANYA di sini transaksi benar-benar ditulis -
    * dan hanya karena user menekan "Catat" (prompt 20: dilarang menyimpan
    * tanpa konfirmasi). Nominal wajib > 0: tanpa angka, catatannya tidak berarti.
    *
@@ -406,11 +406,11 @@ export function useTransactionCapture({
       return null
     }
 
-    /* KATEGORI (paket 54): draft bisa datang tanpa kategori — keadaan sah saat
+    /* KATEGORI (paket 54): draft bisa datang tanpa kategori - keadaan sah saat
        user mematikan "Kategorisasi Otomatis oleh AI" di Pengaturan. Kartu
        konfirmasi sudah meminta pilihan itu (opsi kosong, bukan kategori yang
        disembunyikan); penjaganya di sini supaya catatan yang kategori belum
-       diputuskan tidak tersimpan sebagai 'Lainnya' — di Riwayat itu terbaca
+       diputuskan tidak tersimpan sebagai 'Lainnya' - di Riwayat itu terbaca
        seolah user memilih, padahal ia belum memilih apa pun. */
     if (!draft.category) {
       setFormError(AI_CAPTURE_COPY.needCategory)
@@ -419,7 +419,7 @@ export function useTransactionCapture({
 
     /* PINDAH DANA (paket 55): parser suara bisa menghasilkan tipe `transfer`
        (mis. "transfer 200 ribu ke gopay"), tapi kartu konfirmasi ini tidak punya
-       dompet TUJUAN — jalur ini hanya bisa mencatat satu sisi. Store pun menolak
+       dompet TUJUAN - jalur ini hanya bisa mencatat satu sisi. Store pun menolak
        baris seperti itu (`postTransaction` → `null`), dan dulu penolakan itu
        muncul sebagai "nominalnya tidak sah" yang tidak masuk akal. Jadi
        ditahan di sini dengan kalimat yang benar + arahan ke alur Pindah Dana. */
@@ -433,7 +433,7 @@ export function useTransactionCapture({
        nyata user dan mengganti tebakan AI yang tidak ada di daftar, tapi pagar ini
        memastikan TIDAK ADA baris yang lahir tanpa dompet dari jalur ini: baris
        seperti itu tampil "Belum berkonteks" di semua konteks dan tidak memotong
-       saldo dompet mana pun — persis yang dikeluhkan user. Kalau user belum punya
+       saldo dompet mana pun - persis yang dikeluhkan user. Kalau user belum punya
        dompet sama sekali, yang dikatakan adalah cara menambahkannya (bukan
        menuliskan catatan ke dompet karangan). */
     const snapshot = getMoneySnapshot()
@@ -463,7 +463,7 @@ export function useTransactionCapture({
     })
 
     /* METERING AI (paket 42, disesuaikan paket 54): jalur INI benar-benar memakai
-       AI untuk mengisi kategori & menamai catatan — tapi hanya kalau saklarnya
+       AI untuk mengisi kategori & menamai catatan - tapi hanya kalau saklarnya
        menyala. Dicatat setelah barisnya tertulis (bukan saat draft dibuat),
        supaya yang dihitung cuma catatan yang benar-benar tersimpan; sementara
        jalur MANUAL tidak lagi menghitung apa pun karena AI tidak dipanggil di
@@ -480,7 +480,7 @@ export function useTransactionCapture({
     return transaction
   }, [cancelVoice, context, draft])
 
-  /** ulangi aksi AI terakhir (foto struk atau mendengarkan) — tombol "Coba lagi" */
+  /** ulangi aksi AI terakhir (foto struk atau mendengarkan) - tombol "Coba lagi" */
   const retryCapture = useCallback(() => {
     retryRef.current?.()
   }, [])

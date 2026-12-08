@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 /* ── PAGAR PEMISAHAN CANGKANG APP (paket 108) ────────────────────────────────
    Landing (`/`) hanya boleh memakai `app/layout.tsx`. Kalau ada yang menaruh
    kembali satu impor `@/components/catetind/*` (atau `Toaster`, provider,
-   navigasi, AI chat) di layout akar, seluruh app — termasuk @supabase — ikut
+   navigasi, AI chat) di layout akar, seluruh app - termasuk @supabase - ikut
    terunduh oleh pengunjung anonim dan request `/api/session` + `/api/data`
    yang 401 muncul lagi.
 

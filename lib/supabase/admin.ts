@@ -1,17 +1,17 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { hasSupabaseConfig, hasSupabaseServiceRole, supabaseServiceKey, supabaseUrl } from './config'
 
-/* ── KLIEN PERAN SERVER (SERVICE ROLE) — HANYA UNTUK ROUTE TERAUTENTIKASI ─────
+/* ── KLIEN PERAN SERVER (SERVICE ROLE) - HANYA UNTUK ROUTE TERAUTENTIKASI ─────
    Kenapa file ini ada: sesi bisa SAH di server (cookie `sb-…-auth-token`) tapi
-   klien Supabase di BROWSER tidak bisa memakainya — cookie ber-chunk, cookie
+   klien Supabase di BROWSER tidak bisa memakainya - cookie ber-chunk, cookie
    pihak ketiga diblokir (Safari ITP), atau token kedaluwarsa di tab yang lama
    terbuka. Dalam keadaan itu setiap tulis ke `wallets`/`ledger_rows` ditolak
-   RLS (`auth.uid()` kosong) dan barisnya tertahan di satu perangkat — persis
+   RLS (`auth.uid()` kosong) dan barisnya tertahan di satu perangkat - persis
    gejala "transaksi ada di HP, tidak ada di laptop".
 
    Aturan yang TIDAK boleh dilanggar di file ini:
      1. HANYA dipanggil dari route handler yang SUDAH memverifikasi sesi
-        (`requireUser(req)`), dan `user_id` SELALU diambil dari sesi itu —
+        (`requireUser(req)`), dan `user_id` SELALU diambil dari sesi itu -
         tidak pernah dari body request.
      2. Tidak boleh dipakai untuk membaca data lintas user: setiap query di
         route pemakainya wajib menyertakan `user_id = <sesi>`.

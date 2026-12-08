@@ -1,6 +1,6 @@
 /* ── KONFIGURASI SUPABASE (paket 45) ─────────────────────────────────────────
-   Satu tempat yang tahu nilai `NEXT_PUBLIC_SUPABASE_URL` / `..._ANON_KEY`, dan —
-   yang lebih penting — satu tempat yang menjawab pertanyaan "apakah backend-nya
+   Satu tempat yang tahu nilai `NEXT_PUBLIC_SUPABASE_URL` / `..._ANON_KEY`, dan -
+   yang lebih penting - satu tempat yang menjawab pertanyaan "apakah backend-nya
    ada?". Tiga hal bergantung pada jawaban itu:
 
      · `lib/session.ts`  → tanpa konfigurasi, tidak ada sesi nyata yang bisa dibaca
@@ -13,7 +13,7 @@
    memang boleh sampai ke browser karena yang melindungi data adalah RLS di
    database (`user_id = auth.uid()`), bukan kerahasiaan kunci.
    Kunci RAHASIA (prefix `sb_` + `secret_`, atau kunci peran server) TIDAK PERNAH
-   dibaca di file ini — kalau suatu saat ada yang menambahkannya, ia akan
+   dibaca di file ini - kalau suatu saat ada yang menambahkannya, ia akan
    ter-bundle ke klien lewat awalan `NEXT_PUBLIC_`. */
 
 const URL_VALUE = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
@@ -37,7 +37,7 @@ export function supabaseAnonKey(): string {
  * memang tidak ada sesi user yang bisa dipakai: Midtrans memanggil server, bukan
  * browser. Nilainya TIDAK PERNAH `NEXT_PUBLIC_` dan tidak ikut ke bundel klien;
  * karena ia mem-BYPASS RLS, satu-satunya pemakainya adalah
- * `app/api/payment/webhook/route.ts` — dan baris pertama route itu adalah
+ * `app/api/payment/webhook/route.ts` - dan baris pertama route itu adalah
  * verifikasi tanda tangan SHA512 dari Midtrans.
  *
  * Kosong = pemenuhan lewat kunci peran server tidak tersedia; webhook tetap
@@ -54,7 +54,7 @@ export function hasSupabaseServiceRole(): boolean {
 }
 
 /**
- * Project ref (`wmswtoyikvgzcvbgdceo`) — dipakai sebagai bagian nama cookie sesi
+ * Project ref (`wmswtoyikvgzcvbgdceo`) - dipakai sebagai bagian nama cookie sesi
  * Supabase (`sb-<ref>-auth-token`). Diambil dari HOST, bukan dari variabel
  * terpisah, supaya tidak ada dua nilai yang bisa berbeda.
  */
@@ -69,7 +69,7 @@ export function supabaseProjectRef(): string {
 
 /**
  * Nama cookie sesi Auth. Kalau konfigurasi belum diisi, namanya memakai ref
- * cadangan (`local`) supaya modul ini tetap bisa diuji & dibaca tanpa env — dan
+ * cadangan (`local`) supaya modul ini tetap bisa diuji & dibaca tanpa env - dan
  * cookie itu memang tidak akan pernah ada di browser user.
  */
 export function supabaseAuthStorageKey(): string {

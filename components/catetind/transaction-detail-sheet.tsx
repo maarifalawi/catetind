@@ -16,7 +16,7 @@ import { categoryEmoji, transactionAmountLabel } from './history-transaction-row
    gesture geser di baris daftar. */
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
-const DISMISS_DRAG = 110 // px — geser ke bawah sejauh ini = tutup
+const DISMISS_DRAG = 110 // px - geser ke bawah sejauh ini = tutup
 
 const TYPE_LABEL: Record<TransactionType, string> = {
   income: 'Pemasukan',
@@ -63,7 +63,7 @@ export function TransactionDetailSheet({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
-          {/* overlay — klik untuk tutup */}
+          {/* overlay - klik untuk tutup */}
           <button
             type="button"
             aria-label="Tutup detail transaksi"
@@ -143,7 +143,7 @@ function DetailBody({
           className="flex h-8 flex-1 cursor-grab touch-none items-center active:cursor-grabbing sm:cursor-default"
           aria-hidden
         >
-          {/* grabber khas sheet — hanya di mobile */}
+          {/* grabber khas sheet - hanya di mobile */}
           <span className="mx-auto h-1.5 w-12 rounded-full bg-ink/15 sm:hidden" />
         </div>
         <button
@@ -175,7 +175,7 @@ function DetailBody({
         </div>
       </div>
 
-      {/* nominal raksasa — ikut mode privasi halaman; warnanya dari `MONEY_TONE`
+      {/* nominal raksasa - ikut mode privasi halaman; warnanya dari `MONEY_TONE`
           (hijau masuk · terracotta keluar · tinta netral untuk pindah dana) */}
       <p
         className={cn(
@@ -224,7 +224,7 @@ function DetailBody({
         </p>
       )}
 
-      {/* aksi — sama seperti gesture geser di daftar: Edit = hijau brand,
+      {/* aksi - sama seperti gesture geser di daftar: Edit = hijau brand,
           Hapus = rose (satu-satunya pemakaian merah, karena memang merusak) */}
       <div className="mt-5 grid grid-cols-2 gap-3">
         <button

@@ -1,12 +1,12 @@
 import type { MetadataRoute } from 'next'
 
 /**
- * PWA Manifest — syarat install ke Home Screen (precondition push notif iOS).
+ * PWA Manifest - syarat install ke Home Screen (precondition push notif iOS).
  * Ikon Home Screen/Android memakai aset kotak penuh di `public/icons/`
  * (digenerate scripts/generate-icons.mjs dari wordmark resmi), jadi logo selalu
  * terlihat baik dipakai sebagai ikon biasa maupun ikon maskable.
  *
- * PAKET 84 — dua keputusan yang sengaja diambil:
+ * PAKET 84 - dua keputusan yang sengaja diambil:
  *
  *   1. `orientation: 'portrait'` DIHAPUS. Seluruh halaman sudah punya tata letak
  *      lanskap (`lg:`): Dashboard berbentuk bento grid, `/login` & `/checkout`
@@ -41,7 +41,7 @@ export default function manifest(): MetadataRoute.Manifest {
     /* `theme_color` putih (dulu `#45594e`): warna ini dipakai browser untuk
        chrome/status bar mode standalone DAN sebagai warna sekitar splash saat
        PWA dibuka di Android. Hijau tua di sini membuat app terpasang terasa
-       "APK hijau" padahal seluruh app putih — permintaan pemilik produk:
+       "APK hijau" padahal seluruh app putih - permintaan pemilik produk:
        polos putih + logo CatetInd. Ikonnya sendiri kini kanvas putih dengan
        wordmark resmi (lihat scripts/generate-icons.mjs). */
     theme_color: '#ffffff',

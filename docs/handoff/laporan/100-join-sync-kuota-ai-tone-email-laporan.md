@@ -1,4 +1,4 @@
-# Laporan 100 — Dompet bersama nyambung, kuota AI tidak "balik 100%", AI pakai bahasa tongkrongan, email clean
+# Laporan 100 - Dompet bersama nyambung, kuota AI tidak "balik 100%", AI pakai bahasa tongkrongan, email clean
 
 Tanggal: 11 Nov 2026 · Empat temuan pemilik produk dari uji pakai dua akun.
 
@@ -23,14 +23,14 @@ Perbaikan: migrasi baru
 `supabase/migrations/20261111130000_catetind_joint_owner_is_member.sql`
 1. `catetind_is_joint_member` menganggap **pemilik** sebagai anggota;
 2. backfill baris `joint_members (role='owner')` untuk semua dompet lama;
-3. policy tidak disentuh — semuanya memanggil fungsi yang sama.
+3. policy tidak disentuh - semuanya memanggil fungsi yang sama.
 
 **b. Catatan bisa “hidup lokal selamanya”.**
-`addJointTransaction()` mengirim baris dengan `void syncJointRow(tx)` — gagal
+`addJointTransaction()` mengirim baris dengan `void syncJointRow(tx)` - gagal
 kirim ditelan tanpa jejak. Policy insert mewajibkan
 `is_joint_member(joint_wallet_id, paid_by_user_id)`, jadi selama pemilik belum
 punya baris keanggotaan (poin a), **setiap catatan yang dibayar pemilik ditolak
-server** — sementara di perangkat pengirim barisnya tetap tampil. Kalau dompet
+server** - sementara di perangkat pengirim barisnya tetap tampil. Kalau dompet
 server juga belum terbaca saat catatan dibuat (hidrasi belum selesai), hasilnya
 sama: baris hanya ada di perangkat pengirim dan tidak pernah sampai ke akun
 pasangan. Di layar ia terlihat sama persis dengan catatan yang sudah tersinkron.
@@ -39,14 +39,14 @@ Perbaikan (`lib/money/joint-store.ts`, `components/catetind/joint-screen.tsx`,
 `components/catetind/joint-timeline.tsx`):
 - baris yang gagal dikirim ditandai `pendingSync`, muncul chip **“Belum tersinkron”**
   di timeline, dan user diberi tahu sekali (toast) bahwa pasangannya belum
-  melihatnya — bukan diam-diam tampil seolah sudah sinkron;
+  melihatnya - bukan diam-diam tampil seolah sudah sinkron;
 - `retryPendingJointRows()` mengirim ulang baris tersebut saat halaman dibuka,
   tab kembali terlihat, jaringan online kembali, dan sekali setelah gagal;
 - jalur tulis lain (ubah pembagian, pindah kantong, undo hapus, settle) memakai
   jalur yang sama sehingga tidak ada lagi kiriman “tembak-lupakan”;
 - **“gagal memuat” dibedakan dari “kosong”**: kalau dompet sudah pernah tersinkron
   tapi bacaan server gagal, empty state TIDAK lagi berkata “Dompet bersama kalian
-  masih kosong” (klaim palsu yang dilaporkan) — layar menampilkan “Data belum
+  masih kosong” (klaim palsu yang dilaporkan) - layar menampilkan “Data belum
   kebaca dari server” + tombol “Coba muat ulang”;
 - bonus temuan: catatan privat dulu diberi `privateForUser = 'user_a'` (id contoh),
   jadi catatan privat akun nyata tersembunyi dari pembuatnya sendiri. Sekarang
@@ -118,7 +118,7 @@ ditolak.
 SUPABASE_ACCESS_TOKEN=sbp_xxx pnpm supabase:emails
 ```
 
-Tanpa langkah ini, template baru hanya ada di repo — Supabase masih mengirim
+Tanpa langkah ini, template baru hanya ada di repo - Supabase masih mengirim
 versi lama (isinya tersimpan di konfigurasi project, bukan di git).
 
 ---
@@ -133,7 +133,7 @@ versi lama (isinya tersimpan di konfigurasi project, bukan di git).
 
 ---
 
-## Hasil eksekusi (11 Nov 2026 — sudah dijalankan, bukan instruksi)
+## Hasil eksekusi (11 Nov 2026 - sudah dijalankan, bukan instruksi)
 
 ```bash
 pnpm supabase:migrate   # ✓ 20261111130000_catetind_joint_owner_is_member.sql
@@ -162,7 +162,7 @@ Ada **dua dompet bersama**, bukan satu:
 
 Tiga catatan itu **bukan data hantu**: `created_by` & `paid_by` = **shiimaify**,
 dibuat 10 Nov 14:08–14:10 WIB, semuanya di dompet **Barengan**. Alawi melihatnya
-karena ia bergabung ke dompet itu pukul 19:23 WIB — bukan karena data “muncul
+karena ia bergabung ke dompet itu pukul 19:23 WIB - bukan karena data “muncul
 sendiri”. Yang sebelumnya salah: layar Alawi bisa memilih dompetnya sendiri yang
 kosong (“Dompet Kita”), dan layar Shimaify sempat menampilkan 0 catatan seolah
 dompet kosong.
@@ -171,7 +171,7 @@ Satu catatan tambahan: ketiga baris itu bertanggal **2026-09-25** (bukan 10 Nov)
 karena dibuat oleh build dev lama yang masih memakai jangkar tanggal contoh.
 Build di repo sekarang memberi tanggal hari ini saat mencatat, jadi catatan baru
 akan masuk ke bulan berjalan. Kalau mau, tanggal 3 baris lama itu bisa
-dirapikan lewat SQL satu baris — datanya milik kalian, jadi tidak diubah tanpa
+dirapikan lewat SQL satu baris - datanya milik kalian, jadi tidak diubah tanpa
 izin.
 
 ### Bukti untuk isu kuota AI
@@ -184,7 +184,7 @@ izin.
 | maarifalaawii | chat | 3 |
 | shiimaify | chat | 2 |
 
-Artinya meter tidak mungkin sah menampilkan 100% lagi setelah pemakaian itu —
+Artinya meter tidak mungkin sah menampilkan 100% lagi setelah pemakaian itu -
 kecuali bacaan server gagal (persis yang ditutup cache perangkat di §2). RPC
 `catetind_record_ai_usage(p_month_key, p_activity, p_calls, p_addon_tokens)`
 juga ada dan sesuai dengan pemanggil di klien; belum ada pembelian add-on.

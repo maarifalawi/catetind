@@ -5,14 +5,14 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, Info, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-/* ── InfoNote — progresif disclosure untuk teks penjelas ──────────────────────
+/* ── InfoNote - progresif disclosure untuk teks penjelas ──────────────────────
    Audit "Clean UI": layar-layar penting (error, 404, install, privasi) dulu
-   membuang paragraf penjelas teknis ke mata user dalam keadaan default — terasa
+   membuang paragraf penjelas teknis ke mata user dalam keadaan default - terasa
    seperti manual, bukan dashboard. Pola yang sudah ada di repo (accordion
    `<Reveal>` di `help-center-screen.tsx` & `budget-sheet.tsx`) kini dijadikan
    SATU primitif supaya aturannya seragam:
 
-     · default COLLAPSED — yang tampil hanya judul + SATU baris ringkas;
+     · default COLLAPSED - yang tampil hanya judul + SATU baris ringkas;
      · dibuka dengan satu tap, `aria-expanded` + `aria-controls` untuk a11y;
      · tinggi 0 → auto memakai framer-motion yang sudah jadi dependensi.
 
@@ -42,7 +42,7 @@ export function InfoNote({
   children,
 }: {
   icon?: LucideIcon
-  /** baris tebal yang selalu terlihat — tulis ≤ 6 kata kalau bisa */
+  /** baris tebal yang selalu terlihat - tulis ≤ 6 kata kalau bisa */
   title?: string
   /** satu baris ringkas yang selalu terlihat (opsional) */
   summary?: string

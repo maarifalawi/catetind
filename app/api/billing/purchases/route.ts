@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireUser } from '@/lib/session'
 import { readCallerPurchases } from '@/lib/subscription/purchases'
 
-/* ── GET /api/billing/purchases — RIWAYAT PEMBAYARAN PEMANGGIL ────────────────
+/* ── GET /api/billing/purchases - RIWAYAT PEMBAYARAN PEMANGGIL ────────────────
    Sumber data: tabel `purchases` milik akun ini. RLS (`user_id = auth.uid()`)
-   yang menyaring, jadi route ini TIDAK bisa melihat pembelian akun lain — tidak
+   yang menyaring, jadi route ini TIDAK bisa melihat pembelian akun lain - tidak
    ada parameter `userId` yang bisa dipakai untuk mengintip.
 
    Bentuk balasan:

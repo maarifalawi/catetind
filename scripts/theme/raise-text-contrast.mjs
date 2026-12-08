@@ -15,14 +15,14 @@
  *
  * Tapi aturan itu tidak pernah ditegakkan: ratusan komponen masih memakai
  * `text-forest/45`, `text-forest/50`, `text-forest/55`, … Akibatnya label kecil,
- * tanggal, keterangan kartu, dan catatan di hampir semua halaman terbaca samar —
+ * tanggal, keterangan kartu, dan catatan di hampir semua halaman terbaca samar -
  * terutama di layar HP dengan cahaya ruangan.
  *
  * Apa yang diubah
  * ───────────────
  * HANYA utility warna TEKS (`text-*`), termasuk variannya (`hover:`,
  * `focus:`, `group-hover:`, `peer-checked:`, `placeholder:`, `sm:`, `lg:`, …).
- * `bg-*`, `ring-*`, `border-*`, `divide-*`, `fill-*`, `stroke-*` TIDAK disentuh —
+ * `bg-*`, `ring-*`, `border-*`, `divide-*`, `fill-*`, `stroke-*` TIDAK disentuh -
  * jadi permukaan, hairline, dan dekorasi tetap persis seperti sebelumnya.
  *
  *   text-forest/25…60  → text-forest-muted   (#5a6a61 · 5,7:1 di putih)
@@ -35,7 +35,7 @@
  *   text-hud-terracotta/* → text-hud-terracotta
  *
  * Opacity di bawah 25% SENGAJA dibiarkan: itu pemisah dekoratif (`/`, `·`,
- * titik status) — bukan teks yang harus dibaca, dan menaikkannya justru membuat
+ * titik status) - bukan teks yang harus dibaca, dan menaikkannya justru membuat
  * garis pemisah terlihat seperti teks.
  *
  * Pakai:
@@ -114,7 +114,7 @@ for (const file of files) {
 }
 
 console.log(
-  `${DRY ? '◇ DRY RUN' : '✓ selesai'} — ${replacements} penggantian di ${touchedFiles} berkas (${files.length} diperiksa).`,
+  `${DRY ? '◇ DRY RUN' : '✓ selesai'} - ${replacements} penggantian di ${touchedFiles} berkas (${files.length} diperiksa).`,
 )
 for (const [token, count] of [...perToken.entries()].sort((a, b) => b[1] - a[1])) {
   console.log(`  ${String(count).padStart(5)} × ${token}`)

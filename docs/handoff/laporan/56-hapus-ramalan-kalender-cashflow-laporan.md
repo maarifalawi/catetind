@@ -1,7 +1,7 @@
-# Laporan 56 — Ramalan Dihapus dari Kalender Cashflow
+# Laporan 56 - Ramalan Dihapus dari Kalender Cashflow
 
 **Status:** selesai diimplementasikan & divalidasi · **Paket:** temuan uji pemakaian 28 Sep 2026 · **Fase 13**
-· **Depends on:** — (mandiri) · **Berkaitan dengan:** 49 (satu jalur tulis kalender), 51 ("Lunas" di `/bills`
+· **Depends on:** - (mandiri) · **Berkaitan dengan:** 49 (satu jalur tulis kalender), 51 ("Lunas" di `/bills`
 benar-benar menggerakkan uang), 47 (konteks uang & `scope`)
 
 > Ringkas: kalender berhenti **menaksir**. `CalendarEntryStatus` + `statusFor()` dihapus, keranjang
@@ -9,7 +9,7 @@ benar-benar menggerakkan uang), 47 (konteks uang & `scope`)
 > aksi **[Bayar Sekarang]** hilang dari panel detail. Sisa isi kalender hanya uang yang sudah terjadi:
 > catatan user, transaksi store (paket 49), dan riwayat demo yang **dipotong di hari ini**. Hari mendatang
 > yang kosong tampil netral (`tone: 'none'`, muka `empty`) dan diberi empty state jujur yang mengarahkan
-> user ke tombol catat — bukan lagi janji "Belum ada tagihan terjadwal".
+> user ke tombol catat - bukan lagi janji "Belum ada tagihan terjadwal".
 
 ---
 
@@ -29,7 +29,7 @@ benar-benar menggerakkan uang), 47 (konteks uang & `scope`)
 | 10 | *(temuan tambahan saat mengerjakan)* `periodEmpty` ikut membaca `cell.forecast` | periode masa depan tanpa catatan dianggap berpenghuni → grid kosong tanpa penjelasan | ✅ FIXED | `periodEmpty` sekarang hanya melihat entri tercatat (`cashflow-calendar-screen.tsx:201-211`) |
 
 **Akar masalahnya satu:** kalender menyimpan **dua arti** untuk satu daftar (fakta vs ramalan) dan
-menampilkan keduanya dengan bahasa visual yang sama. Begitu ramalan dihapus, sisa satu arti — dan semua
+menampilkan keduanya dengan bahasa visual yang sama. Begitu ramalan dihapus, sisa satu arti - dan semua
 turunan warna, bubble, legenda, judul, sampai aksi di panel detail ikut menyesuaikan tanpa perlu pengecualian.
 
 ## 2. Keputusan desain & alasannya
@@ -37,16 +37,16 @@ turunan warna, bubble, legenda, judul, sampai aksi di panel detail ikut menyesua
 ### 2.1 `status` entri dihapus, bukan disisakan `'cleared'` saja
 Prompt membolehkan dua pilihan (tinggal `'cleared'` atau hapus tipenya). Dipilih **hapus total**: field yang
 nilainya cuma bisa satu akan tetap dibaca sebagai "ada kemungkinan lain" oleh orang berikutnya yang membaca
-kode — dan justru di situlah ramalan akan tumbuh lagi. Bukti: test `expect('status' in entry).toBe(false)`.
+kode - dan justru di situlah ramalan akan tumbuh lagi. Bukti: test `expect('status' in entry).toBe(false)`.
 
 ### 2.2 Entri demo dipotong di hari ini (dan kenapa ini bukan "mengubah seed")
 Prompt melarang mengubah seed selain status & `scope`. Yang dijaga dari larangan itu tetap dijaga: **tidak
-satu pun** definisi demo disentuh — nama, nominal, tanggal jatuh, kategori, dompet, `scope`, urutan, bahkan
+satu pun** definisi demo disentuh - nama, nominal, tanggal jatuh, kategori, dompet, `scope`, urutan, bahkan
 seed PRNG (`mulberry32(20260925)`) sama persis. Yang berubah hanya **rentang tanggal** yang dihasilkan
 (`monthlyDates()` berhenti di `todayIso`), dan itu wajib:
 
 1. Kalau entri masa depan tetap dihasilkan, setelah `status` dihapus ia berubah dari "ramalan berlabel"
-   menjadi **"fakta palsu"** — Kredivo Rp 420.000 tanggal 28 Sep (hari ini 25 Sep) akan tampil seperti uang
+   menjadi **"fakta palsu"** - Kredivo Rp 420.000 tanggal 28 Sep (hari ini 25 Sep) akan tampil seperti uang
    yang sudah keluar. Itu lebih buruk daripada temuan awalnya.
 2. Kanon paket ini sendiri: *"kalender hanya menampilkan uang yang benar-benar ada … yang belum terjadi tidak
    digambar"*, dan bukti layar yang diminta: *"tidak memuat angka tagihan masa depan yang belum dibayar"*.
@@ -55,11 +55,11 @@ seed PRNG (`mulberry32(20260925)`) sama persis. Yang berubah hanya **rentang tan
    catatan bertanggal masa depan tetap sah sebagai uang tercatat). Dengan pemotongan di sumber, batasnya
    jelas: *demo* hanya berisi riwayat, *catatan user* tetap muncul di tanggalnya.
 4. Preseden di berkas yang sama: bagian B (belanja rutin & hari kalap) sudah lebih dulu dibatasi `≤ hari ini`;
-   sekarang seri A mengikuti aturan yang sama — tidak ada lagi dua aturan rentang yang berbeda di satu berkas.
+   sekarang seri A mengikuti aturan yang sama - tidak ada lagi dua aturan rentang yang berbeda di satu berkas.
 
 ### 2.3 Tone `'planned'` dipertahankan, artinya diubah; `plannedCount`/`plannedDays` dibuang
 `planned` sekarang **hanya** lahir dari satu cabang: hari yang pengeluarannya murni tagihan tetap
-(`fixedSpend > 0 && variableSpend === 0`) — mis. tanggal 1 (Kos) yang sudah tercatat. Artinya "hari yang
+(`fixedSpend > 0 && variableSpend === 0`) - mis. tanggal 1 (Kos) yang sudah tercatat. Artinya "hari yang
 isinya cuma uang yang sudah direncanakan", bukan "rencana". `plannedCount`/`plannedDays` dihapus karena
 satu-satunya pembacanya adalah ringkasan periode (tidak ada UI yang menampilkannya) → itu jalur mati.
 
@@ -67,12 +67,12 @@ satu-satunya pembacanya adalah ringkasan periode (tidak ada UI yang menampilkann
 Label lama berbunyi "Terencana" dan dipakai untuk menandai rencana masa depan. Karena label itu masih
 dipakai untuk hal yang nyata (baris tagihan tetap di daftar hari + muka sel), namanya ikut diganti supaya
 tidak ada lagi kata `planned` yang bermakna "masa depan". Sekaligus chip baris harian dipindah ke
-`CALENDAR_ENTRY_CHIP` di `lib/data/calendar.ts` — dulu label-labelnya hidup di JSX komponen, jadi legenda
+`CALENDAR_ENTRY_CHIP` di `lib/data/calendar.ts` - dulu label-labelnya hidup di JSX komponen, jadi legenda
 kalender dan daftar hari bisa berbeda kalimat tanpa ada yang sadar.
 
 ### 2.5 [Bayar Sekarang] tidak diganti tombol apa pun
 Tombol itu "pembayaran" yang tidak membayar apa pun (tanpa baris kas, tanpa saldo bergerak, tandanya hilang
-saat halaman ditutup — batas yang sudah jujur ditulis di paket 49). Rumah tagihan adalah `/bills`, dan sejak
+saat halaman ditutup - batas yang sudah jujur ditulis di paket 49). Rumah tagihan adalah `/bills`, dan sejak
 paket 51 tombol "Tandai Lunas" di sana membuka pemilih dompet lalu **benar-benar mengeluarkan uang**.
 Menambahkan tombol apa pun di kalender hanya akan membuat "pintu kedua" lagi, jadi jalurnya ditutup, bukan
 dijembatani.
@@ -91,7 +91,7 @@ tinggal di `CALENDAR_DAY_COPY`. Tidak ada string copy baru yang ditulis langsung
 
 ---
 
-## 3. Penyimpangan dari PRD — wajib diumumkan
+## 3. Penyimpangan dari PRD - wajib diumumkan
 
 **Ini menyimpang dari PRD 3C yang memang menyebut "Ramalan Tagihan" untuk kalender cashflow.** Permintaan
 pemilik produk ("hilangin ramalan … gak usah ada ramal-ramal") diambil sebagai keputusan produk yang
@@ -99,13 +99,13 @@ menggantikan bagian PRD itu: kalender **tidak lagi** menjadi tempat melihat kewa
 
 Yang menyertainya (supaya penyimpangan ini tidak menghapus fungsi):
 
-1. **Kewajiban yang belum dibayar tetap punya rumah:** `/bills` — daftar + timeline + "7 Hari ke Depan" —
+1. **Kewajiban yang belum dibayar tetap punya rumah:** `/bills` - daftar + timeline + "7 Hari ke Depan" -
    lengkap dengan "Tandai Lunas" yang menggerakkan uang dari dompet yang dipilih (paket 51).
 2. **Perubahan brief yang perlu ditulis di dokumen PRD/brief:** kalimat "Ramalan Tagihan" pada brief halaman
    Kalender (bagian 3C) sudah tidak berlaku; gantinya: *"Kalender hanya menampilkan uang yang sudah tercatat."*
 3. **Usulan lanjutan (TIDAK dikerjakan di paket ini, sengaja tidak setengah-setengah):** kalau nanti
    dikehendaki baris tagihan yang dibayar di `/bills` ikut muncul di tanggalnya di kalender, itu berarti
-   menulis baris kas bertipe `fixed_bill` (atau menandai barisnya sebagai milik tagihan) — pekerjaan
+   menulis baris kas bertipe `fixed_bill` (atau menandai barisnya sebagai milik tagihan) - pekerjaan
    tersendiri (butuh kolom asal-tagihan di baris ledger + aturan konteks uangnya), bukan tambalan di grid.
 
 ## 4. File yang dibuat / diubah
@@ -122,7 +122,7 @@ Yang menyertainya (supaya penyimpangan ini tidak menghapus fungsi):
 | `docs/handoff/laporan/56-hapus-ramalan-kalender-cashflow-laporan.md` | **baru** | laporan ini |
 
 Bukti data diambil lewat probe sementara `lib/data/zz-probe.test.ts` (pola yang sama dengan paket 51);
-berkas probe **sudah dihapus** — yang tertinggal hanya JSON buktinya.
+berkas probe **sudah dihapus** - yang tertinggal hanya JSON buktinya.
 
 ---
 
@@ -132,7 +132,7 @@ berkas probe **sudah dihapus** — yang tertinggal hanya JSON buktinya.
 |---|---|---|
 | 1 | *entri demo tidak punya status ramalan & tidak ada yang bertanggal masa depan* | `'status' in entry === false` untuk **semua** 159 entri demo + `buildCalendarEntries()` (dipanggil ulang) tidak menghasilkan satu pun tanggal `> hari ini` |
 | 2 | *hari masa depan yang kosong → tone `none`, tanpa forecast/plannedCount* | 28 Sep 2026 (hari masa depan di periode September): `tone 'none'`, muka `empty`, `'forecast' in cell === false`, `'plannedCount' in cell === false` |
-| 3 | *catatan bertanggal masa depan tetap tampil sebagai entri biasa (bukan ramalan)* | entri tanggal 28 Sep ikut dihitung (`variableSpend` 50rb) dan tidak dikategorikan "planned" (muka `spend`) — ramalan dihapus tanpa ikut menghapus kemampuan user mencatat |
+| 3 | *catatan bertanggal masa depan tetap tampil sebagai entri biasa (bukan ramalan)* | entri tanggal 28 Sep ikut dihitung (`variableSpend` 50rb) dan tidak dikategorikan "planned" (muka `spend`) - ramalan dihapus tanpa ikut menghapus kemampuan user mencatat |
 | 4 | *hari berisi entri nyata → tone & muka sel sesuai isinya* | ambang defisit 800rb (rerata 500rb × 1,6), hari 900rb `deficit`, hari tagihan tetap 1,5jt `planned` ("The Rent Penalty Fix" utuh), hari gaji `surplus`, hari kecil `none` |
 | 5 | *ringkasan periode hanya berisi fakta* | `income`/`fixedSpend`/`variableSpend`/`moved`/`net` benar; `'plannedDays' in summary === false`, `'forecastTotal'`/`'forecastCount'` juga |
 
@@ -153,7 +153,7 @@ Hasil: **`lib/data/calendar.test.ts` 15 test hijau** (10 test paket 49 lama + 5 
 | `forecast` | **0** | tidak ada sisa istilah itu di markup |
 | `Belum ada tagihan terjadwal` | **0** | janji masa depan hilang |
 | `Keterangan · Boros · Surplus · Nol jajan · Ada belanja · Tagihan Tetap` | 1 tiap label | legenda menjelaskan lima muka yang memang masih dipakai |
-| aria-label `26/27/28 Sep — belum ada catatan` | 1 tiap tanggal | hari mendatang kosong = netral, tanpa taksiran |
+| aria-label `26/27/28 Sep - belum ada catatan` | 1 tiap tanggal | hari mendatang kosong = netral, tanpa taksiran |
 | `Transaksi Hari Ini` + `Gaji Bulanan` | 1 | panel hari terpilih (25 Sep) menampilkan uang yang memang tercatat |
 
 Bukti data (`56-calendar-entri-contoh.json`): `jumlahEntri: 159`,
@@ -165,7 +165,7 @@ Bukti data (`56-calendar-entri-contoh.json`): `jumlahEntri: 159`,
 ## 7. Hasil validasi (apa adanya)
 
 ```
-pnpm theme:audit          → ✓ palet bersih — 336 file diperiksa, tidak ada warna di luar palet.
+pnpm theme:audit          → ✓ palet bersih - 336 file diperiksa, tidak ada warna di luar palet.
 pnpm exec tsc --noEmit    → (tanpa output) exit code 0
 pnpm test                 → Test Files 34 passed (34) · Tests 511 passed (511)
 pnpm build                → exit code 0 · route `/calendar` ○ (Static) prerendered as static content
@@ -176,11 +176,11 @@ pnpm build                → exit code 0 · route `/calendar` ○ (Static) prer
 ## 8. Yang belum bisa diverifikasi
 
 1. **Klik sungguhan di browser** (memilih tanggal 28 Sep, mencatat dari panel hari kosong, lalu melihat
-   tanggalnya muncul di Riwayat/kalender) — bukti di atas diambil dari HTML `next start` (server-rendered) +
+   tanggalnya muncul di Riwayat/kalender) - bukti di atas diambil dari HTML `next start` (server-rendered) +
    test murni; interaksi client belum diuji di perangkat.
 2. **Nilai `moved`/`income` di bulan-bulan awal jendela data (Juli–Agustus)** hanya terverifikasi lewat fungsi
    murni, bukan lewat navigasi grid di layar.
-3. **Perilaku periode masa depan (Oktober–November 2026)** — sekarang periode itu tampil kosong + empty state
+3. **Perilaku periode masa depan (Oktober–November 2026)** - sekarang periode itu tampil kosong + empty state
    per konteks (tidak ada entri demo di masa depan). Tampilan empty state itu belum dilihat di layar; yang
    diuji baru logikanya (`periodEmpty`).
 4. **Penyelarasan dokumen PRD**: kalimat "Ramalan Tagihan" pada brief halaman Kalender **belum** diubah di

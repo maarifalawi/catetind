@@ -13,7 +13,7 @@ import {
    "gagal MEMUAT BERKAS" (chunk hilang setelah deploy / jaringan putus) vs
    "gagal MERENDER komponen".
 
-   Untuk yang pertama, `reset()` tidak akan pernah berhasil — ia meminta chunk
+   Untuk yang pertama, `reset()` tidak akan pernah berhasil - ia meminta chunk
    dengan URL lama yang sudah 404. Itulah sebabnya layar error di `/checkout`
    dulu terasa "nyangkut" walau tombol "Muat ulang" ditekan berkali-kali. */
 
@@ -64,7 +64,7 @@ describe('isStaleAssetError()', () => {
     for (const error of cases) expect(isStaleAssetError(error), error.message).toBe(true)
   })
 
-  it('tidak menyala untuk error render biasa — kasus itu cukup `reset()`', () => {
+  it('tidak menyala untuk error render biasa - kasus itu cukup `reset()`', () => {
     const cases = [
       new Error("Cannot read properties of undefined (reading 'length')"),
       new TypeError('x is not a function'),

@@ -33,21 +33,21 @@ import {
   type ShareCard,
 } from '@/lib/data/share'
 
-/* ── Share Preview Publik (/share/[id]) — inventaris #16 · PRD 6547–6633 ──────
+/* ── Share Preview Publik (/share/[id]) - inventaris #16 · PRD 6547–6633 ──────
    Satu-satunya halaman CatetInd yang dibuka orang yang belum kenal produknya,
    dan ia datang karena rasa bangga seseorang. Tiga aturan mengikat layout ini:
 
-     1. BISA DIBANGGAKAN, TAPI BUNTU — kartu harus estetis & layak di-screenshot
+     1. BISA DIBANGGAKAN, TAPI BUNTU - kartu harus estetis & layak di-screenshot
         ulang, dan boleh dibuka siapa pun TANPA login (justru itu pintunya).
         Privacy guard-nya bukan di tampilan, tapi di tipe data: `ShareCard`
         memang tidak punya field uang (lihat `lib/data/share.ts`).
-     2. JUJUR — kalau catatannya masih sedikit, kartunya tampil apa adanya
+     2. JUJUR - kalau catatannya masih sedikit, kartunya tampil apa adanya
         sebagai "masih disusun". Tidak ada testimoni atau angka sosial karangan.
-     3. HANGAT, BUKAN HARD-SELL — satu CTA, satu kalimat, tanpa hitungan mundur.
+     3. HANGAT, BUKAN HARD-SELL - satu CTA, satu kalimat, tanpa hitungan mundur.
 
    Komponen ini TANPA `'use client'` dengan sengaja (pola `not-found-screen`):
    seluruh isinya statis, jadi tidak ada state/tanggal hidup yang bisa memicu
-   hydration mismatch — dan halaman publik ini jadi seringan mungkin saat dibuka
+   hydration mismatch - dan halaman publik ini jadi seringan mungkin saat dibuka
    dari tautan WhatsApp orang lain.
 
    Halaman PUBLIK: `PhoneStage plain` di route, tanpa sidebar/FAB, dan
@@ -81,7 +81,7 @@ function CardView({ card }: { card: ShareCard }) {
 
   return (
     <div className="mx-auto w-full max-w-[480px] px-5 pb-16 pt-9 lg:max-w-[1180px] lg:px-10 lg:pb-20 lg:pt-14">
-      {/* identitas pemilik kartu — nama dulu, baru produknya */}
+      {/* identitas pemilik kartu - nama dulu, baru produknya */}
       <header>
         <LogoWordmark className="h-6" />
         <EyebrowLine className="mt-5" />
@@ -94,7 +94,7 @@ function CardView({ card }: { card: ShareCard }) {
       </header>
 
       <div className="mt-7 grid grid-cols-1 gap-6 lg:mt-9 lg:grid-cols-12 lg:gap-9">
-        {/* ── KOLOM KARTU (kiri) — plus dua lapis catatan privasi di bawahnya ── */}
+        {/* ── KOLOM KARTU (kiri) - plus dua lapis catatan privasi di bawahnya ── */}
         <div className="flex flex-col gap-3 lg:col-span-5">
           <ShareAchievementCard card={card} />
 
@@ -105,7 +105,7 @@ function CardView({ card }: { card: ShareCard }) {
           <p className="text-[12px] leading-relaxed text-forest-muted">{SHARE_PRIVACY_NOTE}</p>
         </div>
 
-        {/* ── KOLOM AJAKAN (kanan) — keadaan kartu dulu, baru CTA ─────────── */}
+        {/* ── KOLOM AJAKAN (kanan) - keadaan kartu dulu, baru CTA ─────────── */}
         <div className="flex flex-col gap-5 lg:col-span-6 lg:col-start-7">
           {thin && (
             <section className="rounded-[1.75rem] bg-sage/45 p-5 ring-1 ring-soil/10">
@@ -131,8 +131,8 @@ function CardView({ card }: { card: ShareCard }) {
 
 /* ── CTA + janji privasi untuk pengunjung ─────────────────────────────────────
    Tombol utama satu-satunya, diletakkan di ujung kolom (zona ibu jari di mobile)
-   dan dibungkus `next/link` — pola CTA navigasi repo. Produk ini tidak memakai
-   auto-renew paksa, jadi fakta itu dipakai sebagai penutup yang menenangkan —
+   dan dibungkus `next/link` - pola CTA navigasi repo. Produk ini tidak memakai
+   auto-renew paksa, jadi fakta itu dipakai sebagai penutup yang menenangkan -
    bukan klaim diskon atau urgensi palsu. */
 function InviteCard({ thin, ownerName }: { thin: boolean; ownerName: string }) {
   return (
@@ -160,7 +160,7 @@ function InviteCard({ thin, ownerName }: { thin: boolean; ownerName: string }) {
         {SEKALI_BAYAR_BADGE}
       </p>
 
-      {/* janji privasi pengunjung — CONTEXT-WAJIB §5.3: halaman yang menyentuh
+      {/* janji privasi pengunjung - CONTEXT-WAJIB §5.3: halaman yang menyentuh
           data orang lain wajib mengulang janji ini */}
       <p className="mt-3 flex items-start gap-1.5 text-[12.5px] leading-relaxed text-forest-muted">
         <ShieldCheck className="mt-[1px] size-3.5 shrink-0" strokeWidth={2.2} aria-hidden />

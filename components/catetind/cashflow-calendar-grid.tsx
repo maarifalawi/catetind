@@ -14,14 +14,14 @@ import {
   type PeriodSummary,
 } from '@/lib/data/calendar'
 
-/* ── 2B. Kalender Grid — navigasi, bukan tabel data ─────────────────────────
+/* ── 2B. Kalender Grid - navigasi, bukan tabel data ─────────────────────────
    Satu sel hanya membawa tiga hal: angka tanggal, tint status keuangan, dan
    satu titik kecil bila ada tagihan terjadwal. Tidak ada nominal, tidak ada
    chip, tidak ada legenda. Detail uang selalu dibuka lewat tap di panel hari
    (CashflowInspector).
 
    Warna sel tetap memakai `calendarCellLook()` dan token palet kanon yang
-   sudah dipakai seluruh app (terracotta, forest, mint, ink, soil, cream) —
+   sudah dipakai seluruh app (terracotta, forest, mint, ink, soil, cream) -
    tidak ada warna atau hex baru di sini.
 
    Hari terpilih memakai pola yang sama dengan kalender Tagihan: cincin
@@ -228,14 +228,14 @@ function CalendarDayCell({
       style={{ animationDelay: `${(row * 7 + col) * 10}ms` }}
     >
       {cell.day}
-      {/* akhir pekan — overlay tipis, bukan warna kedua */}
+      {/* akhir pekan - overlay tipis, bukan warna kedua */}
       {cell.isWeekend && (
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 rounded-[10px] bg-forest/[0.06]"
         />
       )}
-      {/* satu titik untuk tagihan terjadwal — pola titik kalender Tagihan */}
+      {/* satu titik untuk tagihan terjadwal - pola titik kalender Tagihan */}
       {hasFixedBill && (
         <span
           aria-hidden

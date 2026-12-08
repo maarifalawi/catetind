@@ -4,19 +4,19 @@ import { assertLedgerInvariant, balanceOf } from './ledger'
 import { WALLET_SEED } from '@/lib/wallets'
 
 /* ── Test penggabungan SERVER ⇄ LOKAL (paket 45) ─────────────────────────────
-   Saat login, server yang jadi sumber data — tapi baris yang lahir OFFLINE di
+   Saat login, server yang jadi sumber data - tapi baris yang lahir OFFLINE di
    perangkat ini belum tentu ada di sana. Fungsi yang menggabungkan keduanya
    (`mergeWithRemote`) murni supaya bisa diuji tanpa jaringan, dan aturannya
    sengaja diperiksa satu per satu karena salah sedikit = data user hilang dari
    layar (atau muncul dua kali):
 
-     1. dompet: MILIK SERVER apa adanya — termasuk saat server kosong (user baru
+     1. dompet: MILIK SERVER apa adanya - termasuk saat server kosong (user baru
         tidak diberi saldo contoh yang bukan miliknya);
      2. baris: gabungan, dedup per `id`, terurut terbaru dulu;
      3. antrean: baris lokal yang belum sampai server TETAP dihitung belum
         tersinkron (`syncedIds` hanya berisi yang diketahui server);
      4. tombstone tidak hilang (hapus catatan mock tetap berlaku);
-     5. override hasil edit baris mock ikut bertahan (paket 48) — server tidak
+     5. override hasil edit baris mock ikut bertahan (paket 48) - server tidak
         menyimpannya, jadi yang di perangkat tetap yang sah;
      6. nomor urut lanjut dari yang tertinggi supaya id baru tidak menabrak. */
 
@@ -104,7 +104,7 @@ describe('mergeWithRemote · server jadi sumber, antrean lokal tidak hilang', ()
     }
     const merged = mergeWithRemote({ wallets: [...WALLET_SEED], rows: [] }, persisted, current)
 
-    /* server tidak menyimpan override (kolomnya tidak ada) — yang tersimpan di
+    /* server tidak menyimpan override (kolomnya tidak ada) - yang tersimpan di
        perangkat tetap berlaku, dan tulisan sesi ini menang kalau kuncinya sama */
     expect(merged.rowOverrides).toEqual({
       'seed-2': { amount: 9_000_000 },
@@ -119,7 +119,7 @@ describe('mergeWithRemote · server jadi sumber, antrean lokal tidak hilang', ()
       EMPTY,
     )
     expect(merged.rows[0].seq).toBe(9200)
-    /* urutan tertinggi + 1 dipakai `appendRow` lewat `nextSeq` internal — diuji
+    /* urutan tertinggi + 1 dipakai `appendRow` lewat `nextSeq` internal - diuji
        lewat perilaku: baris baru setelah hidrasi tidak memakai nomor yang sudah ada */
     expect(Math.max(...merged.rows.map((item) => item.seq))).toBe(9200)
   })
@@ -132,10 +132,10 @@ describe('mergeWithRemote · server jadi sumber, antrean lokal tidak hilang', ()
    user. Dua konsekuensinya dikunci di sini:
 
      1. isi cache akun yang sedang login SELALU ikut digabung (baris antrean,
-        tombstone, override) — itu data user sendiri;
+        tombstone, override) - itu data user sendiri;
      2. jawaban server yang TIDAK memuat dompet/baris apa pun tidak boleh
         dianggap bukti "dompet ini sudah dihapus di perangkat lain". Dulu
-        rekonsiliasi otoritatif membuang dompet lokal di keadaan itu — itulah
+        rekonsiliasi otoritatif membuang dompet lokal di keadaan itu - itulah
         penyebab "dompet baru hilang setelah refresh". */
 describe('mergeWithRemote · satu akun, satu cache', () => {
   const serverRow = row({ id: 'session-9001', seq: 9001, clientTxId: 'srv-1' })

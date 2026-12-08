@@ -68,7 +68,7 @@ export function SettingsSync() {
      Tanpa ini, mengubah pemasukan/gajian/limit budget di HP baru terlihat di
      laptop setelah reload. Sinyalnya hanya memicu hidrasi ulang lewat jalur yang
      SAMA dengan boot (`hydrateMoneySettingsFromServer` / `hydrateBudgetsFromServer`
-     — keduanya last-write-wins lewat `updatedAt`), jadi tidak ada aturan kedua. */
+     - keduanya last-write-wins lewat `updatedAt`), jadi tidak ada aturan kedua. */
   useEffect(() => {
     if (isPublicRoute(pathname)) return
     if (settingsRealtimeStarted || typeof window === 'undefined') return
@@ -143,7 +143,7 @@ export function restoreLocalOnlySettings(
       if (settings.monthlyTargets && typeof settings.monthlyTargets === 'object') {
         writeIfEmpty(TARGET_STORE_KEY, JSON.stringify(settings.monthlyTargets))
       }
-      /* preferensi kategori (kustom + yang disembunyikan) — data akun */
+      /* preferensi kategori (kustom + yang disembunyikan) - data akun */
       if (settings.categories && typeof settings.categories === 'object') {
         writeIfEmpty(CATEGORY_PREFS_STORAGE_KEY, JSON.stringify(settings.categories))
       }

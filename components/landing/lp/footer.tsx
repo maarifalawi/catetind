@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 /* ── FOOTER LANDING ──────────────────────────────────────────────────────────
    Penutup halaman versi ringan: satu panel besar bertinta sage → putih, sudut
    sangat lembut, dan tiga kolom tautan yang tenang. Warna gelap lama (nuansa
-   evergreen pekat di luar palet kanon) sudah dihapus — footer ini memakai palet
+   evergreen pekat di luar palet kanon) sudah dihapus - footer ini memakai palet
    kanon yang sama dengan kartu landing (canvas/sage/mint/forest), jadi tidak
    terasa seperti blok terpisah yang ditempel di bawah halaman.
 
@@ -20,13 +20,13 @@ import { cn } from '@/lib/utils'
      · mailto memakai <a> agar aplikasi email terbuka tanpa router.
 
    `basePath` dipakai halaman legal/kontak/changelog: anchor section diarahkan
-   ke `/#…` supaya tidak mati. `#top` sengaja TIDAK diberi basePath — setiap
+   ke `/#…` supaya tidak mati. `#top` sengaja TIDAK diberi basePath - setiap
    halaman yang memakai footer ini punya `<main id="top">` sendiri, jadi tombol
    "Ke atas" selalu menggulir halaman yang sedang dibaca.
 
    Target sentuh: semua tautan `min-h-11` (44px). Fokus terlihat di permukaan
    terang lewat ring forest. Footer ini TIDAK lagi `data-nav-theme="dark"`,
-   karena permukaannya terang — navbar tidak perlu berubah warna di atasnya.
+   karena permukaannya terang - navbar tidak perlu berubah warna di atasnya.
    ────────────────────────────────────────────────────────────────────────── */
 
 const FOCUS_RING =
@@ -85,7 +85,7 @@ export function LandingFooterLp({ basePath = '' }: { basePath?: string }) {
     <footer className="w-full bg-canvas px-4 pt-14 pb-6 landing-tab:px-8 landing-tab:pt-20 landing:px-10 landing:pb-8">
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="relative overflow-hidden rounded-[30px] bg-gradient-to-br from-mint-soft/45 via-sage/30 to-cream px-6 py-9 ring-1 ring-soil/[0.06] shadow-landing-soft landing-tab:px-10 landing-tab:py-12 landing:rounded-[36px] landing:px-14">
-          {/* aksen lembut — dekorasi saja, tidak menutupi teks */}
+          {/* aksen lembut - dekorasi saja, tidak menutupi teks */}
           <div
             aria-hidden
             className="pointer-events-none absolute -top-24 right-0 size-64 rounded-full bg-mint/15 blur-3xl"
@@ -123,7 +123,7 @@ export function LandingFooterLp({ basePath = '' }: { basePath?: string }) {
               </p>
             </div>
 
-            {/* tiga kolom menu — judul kecil, tautan lapang */}
+            {/* tiga kolom menu - judul kecil, tautan lapang */}
             <div className="grid grid-cols-2 gap-x-8 gap-y-7 landing-tab:grid-cols-3 landing:gap-x-12">
               {LP_FOOTER.columns.map((column, index) => (
                 <nav
@@ -132,7 +132,7 @@ export function LandingFooterLp({ basePath = '' }: { basePath?: string }) {
                   className={cn(
                     'min-w-0',
                     /* Legal memakai lebar penuh di mobile, lalu tautannya dibagi
-                       dua kolom — jadi tidak ada sel kosong di sebelah kanan. */
+                       dua kolom - jadi tidak ada sel kosong di sebelah kanan. */
                     index === 2 && 'col-span-2 landing-tab:col-span-1',
                   )}
                 >
@@ -161,7 +161,7 @@ export function LandingFooterLp({ basePath = '' }: { basePath?: string }) {
             </div>
           </div>
 
-          {/* bottom bar — satu garis tipis, tanpa kotak tambahan */}
+          {/* bottom bar - satu garis tipis, tanpa kotak tambahan */}
           <div className="relative mt-9 border-t border-soil/[0.07] pt-5">
             <p className="text-[11.5px] leading-[1.6] text-forest-muted">
               {LP_FOOTER.copyright}

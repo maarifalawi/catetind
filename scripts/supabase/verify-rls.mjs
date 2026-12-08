@@ -6,7 +6,7 @@
        node scripts/supabase/verify-rls.mjs
 
    Skrip ini hanya butuh kunci PUBLISHABLE (dibaca dari env atau `.env.local`),
-   jadi bisa dijalankan siapa pun tanpa rahasia project — dan sengaja TIDAK
+   jadi bisa dijalankan siapa pun tanpa rahasia project - dan sengaja TIDAK
    memakai kunci peran server: kalau hasilnya "aman" karena kunci rahasia, itu
    bukan bukti apa-apa.
 
@@ -60,7 +60,7 @@ const PROTECTED = [
 ]
 
 /** RPC yang harus DITOLAK tanpa sesi (kecuali `resolve_invite` yang memang publik).
- *  Argumennya diisi supaya PostgREST benar-benar memanggil fungsinya — tanpa itu
+ *  Argumennya diisi supaya PostgREST benar-benar memanggil fungsinya - tanpa itu
  *  ia menjawab `PGRST202` ("function tidak ketemu") dan pemeriksaannya jadi palsu.
  *
  *  `catetind_handle_new_user` ikut diperiksa di sini bukan karena haknya dicabut,
@@ -125,7 +125,7 @@ async function main() {
   }
 
   /* `catetind_resolve_invite` memang boleh tanpa login (halaman /join menampilkan
-     status undangan sebelum user masuk) — jadi yang diperiksa di sini bukan
+     status undangan sebelum user masuk) - jadi yang diperiksa di sini bukan
      "ditolak", tapi "tidak membocorkan apa pun": kode tak dikenal → not_found. */
   const resolve = await fetch(`${url}/rest/v1/rpc/catetind_resolve_invite`, {
     method: 'POST',

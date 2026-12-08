@@ -1,14 +1,14 @@
 /* ── PERSIST STATE UANG TANPA DEPENDENCY (paket 40) ──────────────────────────
    Ini BUKAN backend dan tidak boleh diklaim sebagai sinkronisasi antar-perangkat:
-   IndexedDB hanya milik browser ini, di perangkat ini. Fungsinya satu — supaya
+   IndexedDB hanya milik browser ini, di perangkat ini. Fungsinya satu - supaya
    baris ledger & dompet yang baru dibuat user tidak hilang saat halaman
    di-refresh, karena `lib/money/store.ts` hidup di memory modul.
 
    LIMA KEY DI SATU DATABASE (paket 46, 50, 51, & 52): selain snapshot uang
    (`money`), database ini juga menyimpan state celengan impian (`funds`),
-   state kekayaan — hutang/piutang/investasi (`wealth`), daftar tagihan
-   rutin (`bills`), dan kantong bersama `/joint` — dompet + buku besar bersama
-   (`joint`). Lima key — bukan lima database — supaya satu "Hapus Akun"
+   state kekayaan - hutang/piutang/investasi (`wealth`), daftar tagihan
+   rutin (`bills`), dan kantong bersama `/joint` - dompet + buku besar bersama
+   (`joint`). Lima key - bukan lima database - supaya satu "Hapus Akun"
    (`clearMoneyState()`) benar-benar membersihkan SEMUA state keuangan
    perangkat, tanpa ada database kedua yang bisa terlupa.
 
@@ -39,7 +39,7 @@ const STORE_NAME = 'state'
  */
 const MONEY_KEY_PREFIX = 'snapshot'
 /**
- * key LAMA (`snapshot`, satu untuk seluruh perangkat). Tidak ditulis lagi —
+ * key LAMA (`snapshot`, satu untuk seluruh perangkat). Tidak ditulis lagi -
  * hanya dibaca sekali oleh `lib/money/store.ts` untuk memindahkan data yang
  * sudah ada ke key akun pemiliknya.
  */
@@ -49,7 +49,7 @@ export const LEGACY_MONEY_STATE_KEY = MONEY_KEY_PREFIX
 export function moneyStateKey(userId: string | null | undefined): string {
   return userId ? `${MONEY_KEY_PREFIX}:${userId}` : `${MONEY_KEY_PREFIX}:anon`
 }
-/** key state celengan impian — store kedua di database yang SAMA (paket 46) */
+/** key state celengan impian - store kedua di database yang SAMA (paket 46) */
 export const FUNDS_STATE_KEY = 'funds'
 
 /**
@@ -58,7 +58,7 @@ export const FUNDS_STATE_KEY = 'funds'
  *
  * Kenapa perlu: satu browser boleh dipakai beberapa akun. Sebelum ini kelima
  * store itu memakai SATU key global (`funds`, `wealth`, …), jadi akun B yang
- * baru masuk di perangkat yang sama langsung mewarisi celengan/tagihan akun A —
+ * baru masuk di perangkat yang sama langsung mewarisi celengan/tagihan akun A -
  * persis kebocoran yang dilaporkan pemilik produk ("tabungan impian akun lama
  * muncul di akun baru"). Bentuk key-nya sengaja SAMA dengan snapshot uang
  * (`snapshot:<userId>`): satu pola, satu cara membaca.
@@ -67,17 +67,17 @@ export function accountStateKey(base: string, userId: string | null | undefined)
   /* Tanpa sesi (anon) key lama DIPERTAHANKAN: data anonim yang sudah ada di
      perangkat tidak boleh jadi yatim hanya karena pemisahan ini, dan test yang
      mengunci nama key tetap sah. Yang dipisah adalah akun yang benar-benar
-     login — di situlah kebocoran antar-akun terjadi. */
+     login - di situlah kebocoran antar-akun terjadi. */
   return userId ? `${base}:${userId}` : base
 }
-/** key state kekayaan (hutang/piutang/investasi) — store ketiga, database yang SAMA (paket 50) */
+/** key state kekayaan (hutang/piutang/investasi) - store ketiga, database yang SAMA (paket 50) */
 export const WEALTH_STATE_KEY = 'wealth'
-/** key state tagihan rutin — store keempat, database yang SAMA (paket 51) */
+/** key state tagihan rutin - store keempat, database yang SAMA (paket 51) */
 export const BILLS_STATE_KEY = 'bills'
-/** key state kantong bersama `/joint` (dompet + buku besar bersama) — store
+/** key state kantong bersama `/joint` (dompet + buku besar bersama) - store
  *  kelima, database yang SAMA (paket 52) */
 export const JOINT_STATE_KEY = 'joint'
-/** key state aset fisik / properti (tab `/wealth`) — store keenam, database yang
+/** key state aset fisik / properti (tab `/wealth`) - store keenam, database yang
  *  SAMA (paket 63). Satu database supaya "Hapus Akun" tetap membersihkan semua. */
 export const PHYSICAL_STATE_KEY = 'physical'
 
@@ -103,13 +103,13 @@ function openDb(): Promise<IDBDatabase | null> {
   return dbPromise
 }
 
-/** state terakhir yang pernah dibaca/ditulis — jaring pengaman kalau IDB mati.
+/** state terakhir yang pernah dibaca/ditulis - jaring pengaman kalau IDB mati.
  *  PER KEY: state celengan tidak boleh menimpa snapshot uang saat IDB diblokir. */
 const memory = new Map<string, unknown>()
 
 /**
  * Baca satu key state perangkat. `null` = belum pernah ditulis / state tidak
- * bisa dibaca — pemanggil yang memutuskan apa artinya (untuk store uang: pakai
+ * bisa dibaca - pemanggil yang memutuskan apa artinya (untuk store uang: pakai
  * data seed; untuk celengan: pakai `INITIAL_SINKING_FUNDS`).
  */
 export async function loadDeviceState<T>(key: string): Promise<T | null> {
@@ -136,7 +136,7 @@ export function saveDeviceState<T>(key: string, state: T): void {
     try {
       db.transaction(STORE_NAME, 'readwrite').objectStore(STORE_NAME).put(state, key)
     } catch {
-      /* gagal menyimpan bukan alasan menghentikan user — state di layar sudah sah */
+      /* gagal menyimpan bukan alasan menghentikan user - state di layar sudah sah */
     }
   })
 }
@@ -147,7 +147,7 @@ export function saveDeviceState<T>(key: string, state: T): void {
  * Kalau sesi klien Supabase tidak terbaca sesaat setelah refresh (cookie sesi
  * sah di middleware, tetapi klien browser belum/tidak bisa membacanya),
  * `browserUserId()` menjawab `null` dan hidrasi akan membaca key anonim yang
- * kosong — data yang baru dibuat seolah hilang. Fungsi ini mengingat id akun
+ * kosong - data yang baru dibuat seolah hilang. Fungsi ini mengingat id akun
  * terakhir di perangkat dan memakainya HANYA ketika sesi benar-benar kosong.
  * Sesi yang ada selalu menang, jadi berganti akun tetap membaca key akun baru.
  */
@@ -173,7 +173,7 @@ export function saveMoneyState<T>(state: T, userId?: string | null): void {
 }
 
 /**
- * HAPUS SELURUH STATE UANG DARI PERANGKAT (paket 43 — alur "Hapus Akun").
+ * HAPUS SELURUH STATE UANG DARI PERANGKAT (paket 43 - alur "Hapus Akun").
  *
  * Ini satu-satunya fungsi di file ini yang membuang data, dan ia sengaja
  * MENGHAPUS DATABASE-nya (bukan cuma mengosongkan satu key): kalau nanti ada
@@ -183,7 +183,7 @@ export function saveMoneyState<T>(state: T, userId?: string | null): void {
  *
  * Mengembalikan `true` kalau database benar-benar terhapus. `false` bukan
  * kegagalan yang boleh disembunyikan: artinya permintaan hapus DIBLOKIR (tab lain
- * masih memegang koneksi, atau mode privat) — dan `lib/account.ts` menyampaikan
+ * masih memegang koneksi, atau mode privat) - dan `lib/account.ts` menyampaikan
  * hasilnya apa adanya ke user.
  */
 export function clearMoneyState(): Promise<boolean> {
@@ -206,7 +206,7 @@ export function clearMoneyState(): Promise<boolean> {
       }
     }
 
-    /* koneksi yang masih terbuka MENGHALANGI deleteDatabase — tutup dulu */
+    /* koneksi yang masih terbuka MENGHALANGI deleteDatabase - tutup dulu */
     if (!pending) {
       drop()
       return
@@ -216,7 +216,7 @@ export function clearMoneyState(): Promise<boolean> {
         try {
           db?.close()
         } catch {
-          /* koneksi sudah tertutup — tidak apa-apa */
+          /* koneksi sudah tertutup - tidak apa-apa */
         }
         drop()
       })

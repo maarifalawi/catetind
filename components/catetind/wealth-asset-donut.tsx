@@ -11,7 +11,7 @@ import {
 } from '@/lib/data/wealth'
 
 /* ── DONUT ALOKASI ASET (Section 5B) ────────────────────────────────────────
-   Recharts `PieChart` dengan inner radius 62% — cukup tebal untuk terasa
+   Recharts `PieChart` dengan inner radius 62% - cukup tebal untuk terasa
    "mahal", cukup tipis untuk tidak terasa seperti pie chart bawaan:
 
    - `cornerRadius` + `paddingAngle` → ujung potongan membulat, ada jeda antar
@@ -22,7 +22,7 @@ import {
    - tooltip custom memakai palet app & ikut privasi (nominal dimask).
 
    DUA PEMANGKASAN PENTING (permintaan desain):
-   1. Dengan SATU aset donut cuma menggambar lingkaran penuh berisi "1 ASET" —
+   1. Dengan SATU aset donut cuma menggambar lingkaran penuh berisi "1 ASET" -
       nol informasi di luar satu baris teks. Karena itu donut DISEMBUNYIKAN saat
       jumlah aset ≤ 1, dan daftar aset langsung tampil.
    2. Legenda di bawah donut ("● Saham · 100% · Rp 900.000") DIHAPUS: ia
@@ -46,7 +46,7 @@ export function WealthAssetDonut({
 
   /* satu aset (atau nol) = tidak ada alokasi untuk dibandingkan; satu JENIS
      (mis. dua reksadana) juga menghasilkan lingkaran penuh yang sama
-     tidak informatifnya — donut hanya tampil kalau ada ≥ 2 potongan */
+     tidak informatifnya - donut hanya tampil kalau ada ≥ 2 potongan */
   if (investments.length <= 1 || slices.length <= 1) return null
 
   return (
@@ -133,7 +133,7 @@ export function WealthAssetDonut({
   )
 }
 
-/* tooltip donut — nama jenis + nominal + porsi (ikut toggle privasi) */
+/* tooltip donut - nama jenis + nominal + porsi (ikut toggle privasi) */
 type TooltipEntry = { payload?: AllocationSlice }
 
 function DonutTooltip({

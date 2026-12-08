@@ -3,7 +3,7 @@ import { readSupabaseSession } from '@/lib/supabase/session-cookie'
 
 /* ── IDENTITAS PEMANGGIL RUTE AI (PAKET 70) ──────────────────────────────────
    Rute AI dulu memakai `requireUser()` sebagai baris pertama, sama seperti rute
-   data lain. Konsekuensinya: TANPA sesi Supabase, semuanya menjawab 401 — dan
+   data lain. Konsekuensinya: TANPA sesi Supabase, semuanya menjawab 401 - dan
    Dashboard CatetInd memang bisa dipakai tanpa login (rutenya tidak dijaga
    middleware apa pun). Hasil yang dilihat user: mengirim pertanyaan bebas ke AI
    Coach selalu berakhir di balasan jujur "aku belum tersambung ke model AI",
@@ -16,7 +16,7 @@ import { readSupabaseSession } from '@/lib/supabase/session-cookie'
        (`anon:<ip>`), diambil dari header proxy.
 
    PENTING, batas jujurnya: nilai ini HANYA dipakai sebagai KUNCI PEMBATAS LAJU
-   (`allowAiCall`) dan label — TIDAK PERNAH sebagai izin akses data user. Data
+   (`allowAiCall`) dan label - TIDAK PERNAH sebagai izin akses data user. Data
    keuangan tetap tidak bisa disentuh dari sini: rute AI tidak menerima/mengirim
    satu baris ledger pun, dan semua rute data tetap dijaga `requireUser()`.
    Pembatas lajunya pun nyata (10 permintaan/menit per kunci), jadi endpoint ini

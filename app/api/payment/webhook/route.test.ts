@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto'
        (`handled:false` saat pemenuhan belum bisa dicatat).
 
    Pemenuhan dipanggil lewat RPC `catetind_fulfill_purchase` dengan KUNCI PERAN
-   SERVER — jadi ia di-stub di sini, bukan dijalankan sungguhan. */
+   SERVER - jadi ia di-stub di sini, bukan dijalankan sungguhan. */
 
 const probe = vi.hoisted(() => ({
   serviceKey: { value: '' },
@@ -46,7 +46,7 @@ const ORDER = 'subscribe-abc123-1700000000000'
 const CODE = '200'
 const GROSS = '129000.00'
 
-/** sha512(order_id + status_code + gross_amount + serverKey) — sama dengan Midtrans */
+/** sha512(order_id + status_code + gross_amount + serverKey) - sama dengan Midtrans */
 function signature(orderId = ORDER, statusCode = CODE, gross = GROSS, key = KEY): string {
   return createHash('sha512').update(`${orderId}${statusCode}${gross}${key}`).digest('hex')
 }
@@ -81,13 +81,13 @@ afterEach(() => {
 })
 
 describe('POST /api/payment/webhook', () => {
-  it('503 tanpa MIDTRANS_SERVER_KEY — belum ada yang bisa diverifikasi', async () => {
+  it('503 tanpa MIDTRANS_SERVER_KEY - belum ada yang bisa diverifikasi', async () => {
     delete process.env.MIDTRANS_SERVER_KEY
     const res = await POST(notify())
     expect(res.status).toBe(503)
   })
 
-  it('403 saat tanda tangan tidak cocok — klaim pembayaran tidak dipercaya', async () => {
+  it('403 saat tanda tangan tidak cocok - klaim pembayaran tidak dipercaya', async () => {
     const res = await POST(notify({ signature_key: 'tanda-tangan-palsu' }))
     expect(res.status).toBe(403)
   })
@@ -276,7 +276,7 @@ describe('POST /api/payment/webhook', () => {
         ],
       }
     }
-    /* 79.000 - 10% = 71.100 — nominal inilah yang ditagih & disimpan charge */
+    /* 79.000 - 10% = 71.100 - nominal inilah yang ditagih & disimpan charge */
     probe.fetch.value = () => ({
       ok: true,
       status: 200,
@@ -356,5 +356,137 @@ describe('POST /api/payment/webhook', () => {
     const res = await POST(notify({ gross_amount: '129000.00' }))
     expect(res.status).toBe(200)
     expect(inserts).toHaveLength(0)
+  })
+
+  /* ── TOP UP TOKEN AI: TOKEN BENAR-BENAR MASUK & TIDAK DOBEL ────────────────
+     Webhook memenuhi lewat RPC yang sama; cabang `topup` menulis `ai_addons`.
+     Yang dikunci di sini: balasan webhook melaporkan token yang dikreditkan
+     sesuai paket, dan notifikasi ulang TIDAK mengkreditkan dua kali. */
+  describe('topup token AI', () => {
+    const TOPUP_ORDER = 'topup-abc123-1700000000000'
+    const TOPUP_GROSS = '39000.00'
+
+    function topupNotify(overrides: Record<string, unknown> = {}): NextRequest {
+      return notify({
+        order_id: TOPUP_ORDER,
+        gross_amount: TOPUP_GROSS,
+        signature_key: signature(TOPUP_ORDER, CODE, TOPUP_GROSS),
+        ...overrides,
+      })
+    }
+
+    function topupFetch(purpose = 'topup', tokens: number | null = 800_000) {
+      probe.fetch.value = (path) => {
+        if (path.includes('select=user_id,purpose')) {
+          return { ok: true, status: 200, data: [{ user_id: 'buyer-1', purpose }] }
+        }
+        if (path.startsWith('referrals?')) return { ok: true, status: 200, data: [] }
+        return {
+          ok: true,
+          status: 200,
+          data: [
+            {
+              expected_amount: purpose === 'topup' ? 39_000 : 99_000,
+              status: 'pending',
+              purpose,
+              addon_package_id: 'gede',
+              addon_tokens: tokens,
+            },
+          ],
+        }
+      }
+    }
+
+    it('settlement pertama → token Full Tank (800.000) dikreditkan & dilaporkan', async () => {
+      probe.serviceKey.value = 'service-key-palsu'
+      const calls: [string, Record<string, unknown>][] = []
+      probe.rpc.value = (fn, args) => {
+        calls.push([fn, args])
+        return {
+          ok: true,
+          status: 200,
+          data: [{ claimed_slot: null, claimed_price: 39_000, claimed_tier: null, already_processed: false }],
+        }
+      }
+      topupFetch('topup', 800_000)
+
+      const res = await POST(topupNotify())
+      expect(res.status).toBe(200)
+      const body = await res.json()
+      expect(body.handled).toBe(true)
+      expect(body.settled).toBe(true)
+      expect(body.alreadyProcessed).toBe(false)
+      expect(body.topup).toEqual({ packageId: 'gede', tokensCredited: 800_000 })
+
+      /* RPC pemenuhan menerima order & status yang benar - dialah yang menulis
+         `ai_addons` (on conflict order_id do nothing). */
+      expect(calls[0][0]).toBe('catetind_fulfill_purchase')
+      expect(calls[0][1].p_order_id).toBe(TOPUP_ORDER)
+      expect(calls[0][1].p_status).toBe('settlement')
+      expect(calls[0][1].p_amount).toBe(39_000)
+    })
+
+    it('notifikasi SAMA dikirim 2x → tokensCredited 0 (tidak dobel)', async () => {
+      probe.serviceKey.value = 'service-key-palsu'
+      probe.rpc.value = () => ({
+        ok: true,
+        status: 200,
+        data: [{ claimed_slot: null, claimed_price: 39_000, claimed_tier: null, already_processed: true }],
+      })
+      topupFetch('topup', 800_000)
+
+      const res = await POST(topupNotify())
+      const body = await res.json()
+      expect(body.handled).toBe(true)
+      expect(body.alreadyProcessed).toBe(true)
+      expect(body.topup.tokensCredited).toBe(0)
+    })
+
+    it('capture + fraud accept → token dikreditkan', async () => {
+      probe.serviceKey.value = 'service-key-palsu'
+      probe.rpc.value = () => ({
+        ok: true,
+        status: 200,
+        data: [{ claimed_slot: null, claimed_price: 39_000, claimed_tier: null, already_processed: false }],
+      })
+      topupFetch('topup', 800_000)
+
+      const res = await POST(topupNotify({ transaction_status: 'capture', fraud_status: 'accept' }))
+      const body = await res.json()
+      expect(body.settled).toBe(true)
+      expect(body.topup.tokensCredited).toBe(800_000)
+    })
+
+    it('belum lunas (pending) → tokensCredited 0', async () => {
+      probe.serviceKey.value = 'service-key-palsu'
+      probe.rpc.value = () => ({
+        ok: true,
+        status: 200,
+        data: [{ claimed_slot: null, claimed_price: null, claimed_tier: null, already_processed: false }],
+      })
+      topupFetch('topup', 800_000)
+
+      const res = await POST(topupNotify({ transaction_status: 'pending' }))
+      const body = await res.json()
+      expect(body.settled).toBe(false)
+      expect(body.topup.tokensCredited).toBe(0)
+    })
+
+    it('pembelian PAKET tidak membawa laporan token top up', async () => {
+      probe.serviceKey.value = 'service-key-palsu'
+      probe.rpc.value = () => ({
+        ok: true,
+        status: 200,
+        data: [{ claimed_slot: null, claimed_price: 99_000, claimed_tier: 'waras', already_processed: false }],
+      })
+      topupFetch('subscribe', null)
+
+      const res = await POST(
+        notify({ gross_amount: '99000.00', signature_key: signature(ORDER, CODE, '99000.00') }),
+      )
+      const body = await res.json()
+      expect(body.handled).toBe(true)
+      expect(body.topup).toBeUndefined()
+    })
   })
 })

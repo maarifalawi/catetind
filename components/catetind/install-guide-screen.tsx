@@ -10,7 +10,7 @@ import { INSTALL_HERO, TUTORIALS } from '@/lib/data/install'
 import { InstallCta } from './install-cta'
 import { ScreenShell } from './screen-shell'
 
-/* ── /install — SATU LAYAR, TIGA LANGKAH ──────────────────────────────────────
+/* ── /install - SATU LAYAR, TIGA LANGKAH ──────────────────────────────────────
    Redesain: halaman ini dulu memuat hero + tiga kartu manfaat + CTA + panduan
    manual yang bisa dilipat + kartu batasan + serah-terima QR + panduan
    perangkat lain + dua baris kaki. Sekarang tinggal SATU alur:
@@ -18,7 +18,7 @@ import { ScreenShell } from './screen-shell'
      judul → pemilih tab (iPhone / Android) → 3 langkah bernomor.
 
    Tombol install 1-klik tetap dipakai saat browser menawarkannya
-   (`beforeinstallprompt`) — itu aksi fungsional, bukan hiasan. Tidak ada
+   (`beforeinstallprompt`) - itu aksi fungsional, bukan hiasan. Tidak ada
    ilustrasi SVG, tidak ada paragraf penjelasan tambahan. */
 
 const TABS: DeviceType[] = ['ios', 'android']
@@ -29,7 +29,7 @@ export function InstallGuideScreen() {
   const [pickedTab, setPickedTab] = useState<DeviceType | null>(null)
   const activeTab: DeviceType = pickedTab ?? (device === 'ios' ? 'ios' : 'android')
   const tutorial = TUTORIALS[activeTab]
-  /* 3 langkah pertama saja — sisanya variasi browser yang jarang dipakai */
+  /* 3 langkah pertama saja - sisanya variasi browser yang jarang dipakai */
   const steps = tutorial.steps.slice(0, 3)
 
   return (
@@ -66,7 +66,7 @@ export function InstallGuideScreen() {
           })}
         </div>
 
-        {/* CTA install — baru dirender setelah perangkat terdeteksi, supaya
+        {/* CTA install - baru dirender setelah perangkat terdeteksi, supaya
             kalimat "install otomatis belum bisa" tidak pernah salah sasaran
             (mis. kalimat desktop sempat tampil sekejap di iPhone). */}
         {isReady && !isInstalled && (

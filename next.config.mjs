@@ -1,11 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   devIndicators: false,
-  /* ── `/welcome` DIHAPUS SEBAGAI HALAMAN — 301 KE BERANDA ────────────────────
+  /* ── `/welcome` DIHAPUS SEBAGAI HALAMAN - 301 KE BERANDA ────────────────────
      `/welcome` dulu halaman depan editorial gelap, tetapi sejak landing baru
      hidup di `/` ia tidak dipakai satu tautan pun: `PublicNavbar` (satu-satunya
      komponen yang logo-nya menunjuk ke sana) sudah tidak dipakai halaman mana
-     pun. Yang tersisa hanyalah entri sitemap `priority 0.9` — akibatnya Google
+     pun. Yang tersisa hanyalah entri sitemap `priority 0.9` - akibatnya Google
      mengindeksnya sebagai halaman merek KEDUA dan menampilkannya di hasil
      pencarian "catetind" alih-alih beranda.
 
@@ -29,7 +29,7 @@ const nextConfig = {
   typescript: {
     // Gerbang tipe ikut nyala di build (task 25). `pnpm exec tsc --noEmit` sudah
     // bersih, jadi build tidak boleh lolos dengan tipe rusak. Kalau build nanti
-    // gagal karena tipe, PERBAIKI tipenya — jangan matikan gerbang ini lagi.
+    // gagal karena tipe, PERBAIKI tipenya - jangan matikan gerbang ini lagi.
     ignoreBuildErrors: false,
   },
   images: {

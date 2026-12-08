@@ -4,13 +4,13 @@
    sama sekali. Fungsi di sini menjepit setiap nilai ke nilai kanon app:
    kategori harus salah satu `TRANSACTION_CATEGORY_OPTIONS`, dompet salah satu
    `TRANSACTION_WALLET_OPTIONS`, nominal integer > 0, tanggal `YYYY-MM-DD`.
-   Nilai yang tidak bisa dipercaya TIDAK dipakai apa adanya — ditandai
+   Nilai yang tidak bisa dipercaya TIDAK dipakai apa adanya - ditandai
    `lowFields` supaya kartu konfirmasi meminta user memeriksanya (PRD A11).
 
-   PAKET 79 — dompet di sini adalah TEBAKAN, bukan keputusan akhir: `wallet`
+   PAKET 79 - dompet di sini adalah TEBAKAN, bukan keputusan akhir: `wallet`
    yang keluar dari fungsi ini masih nama kanon (bisa saja tidak dimiliki user).
-   Yang mengubahnya jadi dompet MILIK user — dan menyebutkan tebakan aslinya apa
-   adanya — adalah `captureWalletChoice()` (`lib/money/store.ts`) di
+   Yang mengubahnya jadi dompet MILIK user - dan menyebutkan tebakan aslinya apa
+   adanya - adalah `captureWalletChoice()` (`lib/money/store.ts`) di
    `hooks/use-transaction-capture.ts`. Pemisahan itu disengaja: fungsi ini murni
    (tidak tahu ledger user), sedangkan pencocokan dompet butuh snapshot nyata. */
 
@@ -61,7 +61,7 @@ function isIsoDate(value: unknown): value is string {
 
 /* ── TANGGAL: HANYA DIPERCAYA KALAU MASUK AKAL (dan disebut user) ─────────────
    Temuan pemilik produk: mengetik "Warteg 20k, catet" di AI Coach menghasilkan
-   catatan bertanggal 29 Juni 2026 — tanggal yang TIDAK pernah disebut siapa pun
+   catatan bertanggal 29 Juni 2026 - tanggal yang TIDAK pernah disebut siapa pun
    dan tidak ada di HP user. Sumbernya model: prompt meminta field `date`, jadi
    model "mengarang" tanggal ISO supaya JSON-nya lengkap, dan
    `normalizeExtraction` dulu menerimanya apa adanya (`isIsoDate`).
@@ -75,7 +75,7 @@ function isIsoDate(value: unknown): value is string {
      · tanggal harus ISO yang benar-benar ada di kalender (2026-02-31 ditolak);
      · tidak boleh di MASA DEPAN (transaksi belum terjadi);
      · untuk teks yang DIKETIK/DIUCAPKAN, tanggal model hanya dipakai kalau
-       user memang menyebut tanggal ("kemarin", "3 Okt", "03/10", …) — kalau
+       user memang menyebut tanggal ("kemarin", "3 Okt", "03/10", …) - kalau
        tidak, hari inilah jawabannya. Untuk struk, tanggal memang tercetak di
        kertas, jadi yang dipakai hanya batas masuk akal (≤ 180 hari ke belakang). */
 const MONTH_WORDS =
@@ -93,7 +93,7 @@ export function textMentionsDate(text: string): boolean {
   )
 }
 
-/** selisih hari (tanggal ISO) — positif = `later` lebih baru */
+/** selisih hari (tanggal ISO) - positif = `later` lebih baru */
 function daysBetween(earlier: string, later: string): number {
   const a = Date.parse(`${earlier}T00:00:00Z`)
   const b = Date.parse(`${later}T00:00:00Z`)
@@ -131,7 +131,7 @@ const MAX_DAYS_BACK = { receipt: 180, chat: 31, voice: 31 } as const
  * Nominal dari model → integer rupiah (paket 101).
  *
  * Kenapa perlu, padahal prompt sudah minta `number`: model vision tetap sering
- * mengembalikan nominal dalam bentuk yang dibacanya dari struk —
+ * mengembalikan nominal dalam bentuk yang dibacanya dari struk -
  * `"Rp 200.000.000"`, `"200.000.000"`, `"200,000,000"`, bahkan `"87500,00"`.
  * Dulu `Number(raw.amount)` mengubah semua itu jadi `NaN` → 0, sehingga struk
  * yang TOTALNYA JELAS terbaca berakhir sebagai "nominal belum kebaca".
@@ -204,7 +204,7 @@ export function normalizeExtraction(
   /**
    * teks/ucapan ASLI user (opsional, tapi sangat dianjurkan untuk chat & voice).
    * Dipakai hanya untuk memastikan tanggal yang disebut model memang ada di
-   * kalimat user — tanpa itu, tanggal karangan model dipakai apa adanya.
+   * kalimat user - tanpa itu, tanggal karangan model dipakai apa adanya.
    */
   text = '',
 ): ExtractedTransaction {
@@ -219,7 +219,7 @@ export function normalizeExtraction(
   const wallet =
     matchCanonical(TRANSACTION_WALLET_OPTIONS, raw.wallet) || TRANSACTION_FALLBACK_WALLET
 
-  /* Tanggal: hanya dipakai kalau masuk akal — dan untuk teks yang diketik/
+  /* Tanggal: hanya dipakai kalau masuk akal - dan untuk teks yang diketik/
      diucapkan, hanya kalau user menyebutnya sendiri (lihat `trustedDate`). */
   const modelDate = isIsoDate(raw.date) ? trustedDate(String(raw.date), today, MAX_DAYS_BACK[source]) : ''
   const date =

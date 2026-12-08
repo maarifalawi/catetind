@@ -16,20 +16,20 @@ import { stageBandProgress, stageFromPercent } from './my-goals-card'
    celengan (`stageFromPercent()` di bawah), bukan state kedua yang bisa berbeda
    dari kartu Tabungan Impian di layar yang sama. */
 /* ── STATE PUZZLE = TURUNAN, BUKAN MOCK (paket 58 · temuan AKAR A) ───────────
-   Dulu di sini hidup `MOCK { hp: 82, activeDays: 21, wilted: false }` — dua
+   Dulu di sini hidup `MOCK { hp: 82, activeDays: 21, wilted: false }` - dua
    angka yang tidak berasal dari data user mana pun (audit 2026-09: "82% / 21
    hari"). Sekarang keduanya turunan:
-     · `hp`         = progres celengan hero (`fundPercentRounded()`) — kepingan
+     · `hp`         = progres celengan hero (`fundPercentRounded()`) - kepingan
                       terpasang karena celengan yang benar-benar dikejar;
      · `activeDays` = jumlah TANGGAL UNIK di ledger bulan berjalan
                       (`activeLedgerDays()`, tombstone sudah disaring store);
      · `wilted`     = hp ≤ 20, dan hanya muncul kalau memang ada celengan yang
-                      tertinggal — akun tanpa celengan tidak dihukum.
+                      tertinggal - akun tanpa celengan tidak dihukum.
    `stage` tetap dari celengan yang sama (paket 30). Tanpa data, widget tidak
    menampilkan angka contoh: barisnya jatuh ke copy jujur ("Belum ada…"). */
 
 /** kartu "Puzzle kamu" di homescreen - "teman visual", tap -> Puzzle Detail (modal j) */
-/** Dibungkus `memo` — kartu ini cuma menerima SATU prop opsional berupa callback
+/** Dibungkus `memo` - kartu ini cuma menerima SATU prop opsional berupa callback
  *  stabil (`useCallback` di HomeScreen), jadi ia tetap tidak ikut re-render saat
  *  HomeScreen mengubah state popup. State lokalnya sendiri (buka/tutup detail
  *  puzzle) tetap bekerja normal karena state itu ada DI DALAM komponen ini. */
@@ -37,7 +37,7 @@ export const PlantWidget = memo(function PlantWidget({
   onReplayCelebration,
   canReplayCelebration = true,
 }: {
-  /** pintu "Lihat perayaan" di Plant Detail — perayaan otomatis memang hanya
+  /** pintu "Lihat perayaan" di Plant Detail - perayaan otomatis memang hanya
    *  muncul sekali (inventaris #k), jadi meninjau ulang butuh jalan yang wajar */
   onReplayCelebration?: () => void
   /** false = belum ada perayaan untuk diputar (detail menjelaskan, bukan diam) */
@@ -53,11 +53,11 @@ export const PlantWidget = memo(function PlantWidget({
      "Apa yang bikin kepingan ini nambah?" dijawab celengan yang jadi wajah kartu
      Tabungan Impian (`heroFundOf()` dari STORE, bukan konstanta). Persen, tahap
      papan, dan bar "menuju tahap berikutnya" semuanya turunan dari satu angka
-     itu — tidak ada mock kedua, dan tidak ada angka pajangan seperti 68% yang
+     itu - tidak ada mock kedua, dan tidak ada angka pajangan seperti 68% yang
      dulu tidak berasal dari mana pun. Belum ada celengan ⇒ 0% ⇒ tahap 1
      (Awal tersusun), yang jujur: belum ada yang dikejar.
 
-     Sejak paket 46 sumbernya `useFundsStore()` — sama dengan kartu di
+     Sejak paket 46 sumbernya `useFundsStore()` - sama dengan kartu di
      sebelahnya, jadi setoran dari halaman detail langsung menambah kepingan
      di kartu ini tanpa perlu refresh. */
   const funds = useLiveFunds()
@@ -65,21 +65,21 @@ export const PlantWidget = memo(function PlantWidget({
   const nutritionPct = nutrition ? fundPercentRounded(nutrition) : 0
   const stage = stageFromPercent(nutritionPct)
   const bandPct = stageBandProgress(nutritionPct)
-  /* jumlah kepingan yang sudah terpasang — SATU turunan dari persen celengan */
+  /* jumlah kepingan yang sudah terpasang - SATU turunan dari persen celengan */
   const filledPieces = piecesForProgress(nutritionPct)
-  /* PAKET 58 — hp & hari aktif kini TURUNAN, lihat blok di atas komponen */
+  /* PAKET 58 - hp & hari aktif kini TURUNAN, lihat blok di atas komponen */
   const snapshot = useMoneyStore()
   const today = useTodayISO()
   /* hari aktif = tanggal unik di LEDGER (bukan mock 21): catatan yang dihapus
      ikut hilang karena `recordedTransactions()` membuang tombstone */
   const ledger = useMemo(() => recordedTransactions(snapshot), [snapshot])
   const activeDays = useMemo(() => activeLedgerDays(ledger, today), [ledger, today])
-  /* HP = progres celengan hero — satu-satunya sumber progres puzzle sekarang */
+  /* HP = progres celengan hero - satu-satunya sumber progres puzzle sekarang */
   const hp = nutritionPct
   const wilted = hp > 0 && hp <= 20
   /* PUZZLE LENGKAP (tahap 4): BENTUK papan di dalam kartu berubah jadi latar
      penuh yang bercahaya. Kartunya TETAP setengah lebar (sepasang dengan
-     Tabungan Impian) — tata letak grid-nya sudah final, jadi yang diperkaya di
+     Tabungan Impian) - tata letak grid-nya sudah final, jadi yang diperkaya di
      sini murni tampilan papannya. Status lengkap dibaca dari DATA yang sama
      dengan tahap di atas (`stage`), jadi tidak ada perhitungan kedua. */
   const fullBloom = stage === 4 && !sleeping && !wilted
@@ -99,8 +99,8 @@ export const PlantWidget = memo(function PlantWidget({
           'relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-cream p-6 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] ring-1 ring-soil/12',
         )}
       >
-        {/* PUZZLE LENGKAP (tahap 4): kartunya diberi cahaya — hangat dari atas,
-            mint dari bawah — TANPA lagi memasang papan sebagai poster latar.
+        {/* PUZZLE LENGKAP (tahap 4): kartunya diberi cahaya - hangat dari atas,
+            mint dari bawah - TANPA lagi memasang papan sebagai poster latar.
             Dulu di sini ada `PlantIllustration` raksasa (`absolute h-[120%]`)
             karena ilustrasinya masih berupa siluet tanaman yang bisa dipotong
             tepi kartu. Papan puzzle tidak boleh diperlakukan begitu: kepingan
@@ -150,7 +150,7 @@ export const PlantWidget = memo(function PlantWidget({
               )}
             </div>
           </div>
-          {/* Progres visual halus — jumlah kepingan, bukan angka streak. Saat
+          {/* Progres visual halus - jumlah kepingan, bukan angka streak. Saat
               menunggu, indikatornya disembunyikan sama sekali: tidak ada yang
               "menurun". */}
           {!sleeping && (
@@ -176,11 +176,11 @@ export const PlantWidget = memo(function PlantWidget({
               : 'bg-gradient-to-b from-sage/50 via-cream to-cream ring-soil/8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] hover:from-sage/70 hover:shadow-[0_8px_32px_-4px_rgba(0,0,0,0.12)]',
           )}
         >
-          {/* papan + glow SELALU digambar di sini — juga saat tahap 4. Satu-
+          {/* papan + glow SELALU digambar di sini - juga saat tahap 4. Satu-
               satunya tempat papan muncul, jadi tidak ada poster latar kedua yang
               kepingannya terpotong tepi kartu. */}
           <>
-              {/* glow mint lembut di belakang papan — dimatikan saat menunggu
+              {/* glow mint lembut di belakang papan - dimatikan saat menunggu
                   supaya tidak ada kesan "siap" yang menyesatkan */}
               {!sleeping && (
                 <span
@@ -196,7 +196,7 @@ export const PlantWidget = memo(function PlantWidget({
                 className={cn(
                   /* PAPAN FULL SATU KOTAK (revisi pemilik produk): dulu `w-40`
                      / `w-48` / `w-56` sehingga papannya mengambang kecil di
-                     tengah kotak. Sekarang `w-full` — papan mengisi seluruh
+                     tengah kotak. Sekarang `w-full` - papan mengisi seluruh
                      kotak ilustrasi, dan padding kotaknya dirapatkan supaya
                      ruang kosong di atas/bawah ikut hilang. Di desktop kartu
                      ini selebar ~500px, jadi papannya dibatasi 420px: masih
@@ -218,9 +218,9 @@ export const PlantWidget = memo(function PlantWidget({
           )}
         </button>
 
-        {/* baris konteks: HANYA saat puzzle sedang "menunggu" (paket belum aktif) —
+        {/* baris konteks: HANYA saat puzzle sedang "menunggu" (paket belum aktif) -
             satu-satunya keadaan yang memang perlu dijelaskan. Baris nutrisi
-            "Tumbuh dari <celengan> (n%) — setor lagi biar naik tahap" DIHAPUS
+            "Tumbuh dari <celengan> (n%) - setor lagi biar naik tahap" DIHAPUS
             (permintaan pemilik produk, paket 66): badge tahap di header + bar
             "menuju tahap berikutnya" di kaki kartu sudah menceritakan hal yang
             sama, dan kalimat itu terpampang di setiap kunjungan. */}
@@ -233,7 +233,7 @@ export const PlantWidget = memo(function PlantWidget({
 
         {/* footer - progress menuju tahap berikutnya, mengisi bawah kartu.
             Angkanya jarak ke tahap berikutnya, diturunkan dari persen celengan
-            yang sama (`stageBandProgress`) — dulu di sini tertulis 68% yang tidak
+            yang sama (`stageBandProgress`) - dulu di sini tertulis 68% yang tidak
             berasal dari data mana pun dan bertabrakan dengan persen di baris
             atasnya. Tahap terakhir tidak punya "tahap berikutnya": labelnya
             diganti kalimat target, bukan "menuju tahap 4 - Puzzle lengkap". */}

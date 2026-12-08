@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils'
 /**
  * Shell halaman app: sidebar desktop (fixed) + kolom konten.
  *
- * PAKET 64 — DRAWER NAVIGASI MOBILE: tombol hamburger di header Dashboard butuh
+ * PAKET 64 - DRAWER NAVIGASI MOBILE: tombol hamburger di header Dashboard butuh
  * jalan membuka konten sidebar yang SAMA. `MobileNavProvider` mengangkat state
  * "drawer terbuka" ke atas supaya header (anak di dalam shell) dan drawer (milik
  * shell) membaca satu nilai. Drawer-nya sendiri adalah `MobileNavDrawer`.
@@ -31,13 +31,13 @@ export function ScreenShell({
   /* ── GERBANG HALAMAN (akses per paket) ──────────────────────────────────────
      Halaman terkunci TIDAK PERNAH dirender:
 
-       · `waitingForPlan` — halaman ini berbayar dan paket belum diperiksa →
+       · `waitingForPlan` - halaman ini berbayar dan paket belum diperiksa →
          isi halaman ditahan (null), jadi HTML awal tidak membocorkan halaman;
-       · `lockedCapability` — paket terbaca & tidak berhak → popup upgrade
+       · `lockedCapability` - paket terbaca & tidak berhak → popup upgrade
          dibuka, lalu user dipindahkan ke halaman aman (Dashboard / Pengaturan).
 
      `lockedPageCapability()` mengembalikan `null` saat paket belum terbaca ATAU
-     backend tidak bisa diperiksa; dalam kedua kasus halaman akhirnya terbuka —
+     backend tidak bisa diperiksa; dalam kedua kasus halaman akhirnya terbuka -
      aturan lama "jangan menuduh karena ketidaktahuan" tetap dipegang. */
   const { lockedPageCapability, planReady } = useSubscriptionGate()
   const { openUpgradeForPage } = useUpgradeGate()
@@ -67,7 +67,7 @@ export function ScreenShell({
           layar penuh dan menyisakan ruang kosong panjang di bawah. Sekarang
           tinggi halaman mengikuti ISI-nya; latar tetap putih (`bg-canvas` di
           PhoneStage) dan navigasi/sidebar tetap `fixed`, jadi tidak ada yang
-          bergeser — hanya ruang kosong di bawah yang hilang. */}
+          bergeser - hanya ruang kosong di bawah yang hilang. */}
       <section className={cn('relative flex w-full max-w-full overflow-x-clip', className)}>
         <DesktopSidebar />
         {/* Kolom konten digeser sebesar lebar sidebar (`--catet-sidebar-w`, di-set
@@ -97,7 +97,7 @@ export function ScreenShell({
                 masing-masing screen. Dulu Dashboard & Kekayaan & Hutang punya
                 pembungkus sendiri `mx-auto max-w-[1400px]`, sementara Budget,
                 Tagihan, Riwayat, Dompet, Joint, dan Kalender memakai lebar penuh
-                kolom ini — akibatnya di layar lebar kedua kelompok halaman itu
+                kolom ini - akibatnya di layar lebar kedua kelompok halaman itu
                 punya margin kiri-kanan yang BEDA (Dashboard terlihat menyempit
                 dan ter-center, halaman lain melebar sampai tepi). Pindah halaman
                 jadi terasa seperti pindah aplikasi.
@@ -113,11 +113,11 @@ export function ScreenShell({
                 kiri-kanan isi = padding itu + (kalau ada) sisa ruang tengah. */}
             <div className="mx-auto flex w-full max-w-[1800px] flex-1 flex-col">
               {/* HEADER MOBILE GLOBAL (paket 75): satu bar atas untuk semua
-                  halaman app di mobile — lihat `app-mobile-header.tsx` untuk
+                  halaman app di mobile - lihat `app-mobile-header.tsx` untuk
                   isinya (logo, lonceng, tombol mata KONDISIONAL, hamburger).
                   Dulu tiap halaman menggambar header mobile sendiri sehingga
                   posisi & isinya beda-beda; sekarang lewat shell ini seragam.
-                  Di desktop header ini `lg:hidden` — sidebar + header halaman
+                  Di desktop header ini `lg:hidden` - sidebar + header halaman
                   sendiri yang berlaku. */}
               <MobileAppHeader />
               {waitingForPlan || lockedCapability ? null : children}
@@ -125,7 +125,7 @@ export function ScreenShell({
           </div>
         </div>
       </section>
-      {/* drawer konten sidebar untuk mobile — di luar <section> supaya overlay-nya
+      {/* drawer konten sidebar untuk mobile - di luar <section> supaya overlay-nya
           menutupi seluruh layar, bukan hanya kolom konten */}
       <MobileNavDrawer />
     </MobileNavProvider>

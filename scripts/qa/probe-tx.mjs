@@ -1,5 +1,5 @@
 /**
- * scripts/qa/probe-tx.mjs — di mana form transaksi yang BENAR-BENAR terlihat?
+ * scripts/qa/probe-tx.mjs - di mana form transaksi yang BENAR-BENAR terlihat?
  * Mencetak posisi tiap input "Nominal transaksi" dan tombol "Catat" beserta
  * induk dialognya, supaya skrip uji tidak menulis ke shell bayangan.
  */

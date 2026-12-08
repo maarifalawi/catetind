@@ -8,7 +8,7 @@ import { EMPTY_ATTEMPT_STATE, isValidPin, type PinAttemptState } from './data/ap
    Di mana: `localStorage` perangkat ini. Di produksi (kalau PIN tetap dipakai)
    ia harus jadi kredensial perangkat yang disimpan platform (WebAuthn passkey /
    Secure Enclave / Keychain) atau minimal IndexedDB + kunci yang di-derive dari
-   biometrik — bukan localStorage yang bisa dibaca DevTools. Batas ini dinyatakan
+   biometrik - bukan localStorage yang bisa dibaca DevTools. Batas ini dinyatakan
    di UI (`LOCK_SCREEN_COPY.deviceOnlyNote`) dan di laporan paket.
 
    Modul ini SENGAJA tidak memakai `'use client'`: ia hanya menyentuh browser
@@ -19,7 +19,7 @@ import { EMPTY_ATTEMPT_STATE, isValidPin, type PinAttemptState } from './data/ap
 const LOCK_STORAGE_KEY = 'catet-ind-app-lock'
 const ATTEMPT_STORAGE_KEY = 'catet-ind-app-lock-attempts'
 
-/** iterasi PBKDF2 — angka standar OWASP 2023 untuk SHA-256 */
+/** iterasi PBKDF2 - angka standar OWASP 2023 untuk SHA-256 */
 export const PBKDF2_ITERATIONS = 210_000
 
 export interface LockRecord {
@@ -81,7 +81,7 @@ function storage(): Storage | null {
   try {
     return window.localStorage
   } catch {
-    /* localStorage diblokir (mode privat) — app tetap jalan, PIN tidak persist */
+    /* localStorage diblokir (mode privat) - app tetap jalan, PIN tidak persist */
     return null
   }
 }
@@ -122,7 +122,7 @@ export function lockIsEnabled(): boolean {
 }
 
 /**
- * Buat/ganti PIN. Angka PIN divalidasi `isValidPin` (6 digit) — pemanggil yang
+ * Buat/ganti PIN. Angka PIN divalidasi `isValidPin` (6 digit) - pemanggil yang
  * salah bentuk akan mendapat `null`, bukan record setengah jadi.
  */
 export async function createLockRecord(pin: string): Promise<LockRecord | null> {
@@ -174,7 +174,7 @@ export function readBiometricCredentialId(): string | null {
 
 /* ── STATE PERCOBAAN SALAH (anti brute-force) ───────────────────────────────
    SENGAJA dipersist: kalau hanya hidup di memori, menutup tab akan mengembalikan
-   5 percobaan baru — dan anti brute-force-nya tinggal di-refresh. */
+   5 percobaan baru - dan anti brute-force-nya tinggal di-refresh. */
 
 export function readAttemptState(): PinAttemptState {
   const store = storage()

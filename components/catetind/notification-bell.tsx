@@ -15,7 +15,7 @@ import {
 } from '@/lib/money/notification-store'
 
 /* ── LONCENG NOTIFIKASI + PANEL (hidup) ───────────────────────────────────────
-   Sumber item: `lib/money/notification-store.ts` — diisi otomatis oleh lapisan
+   Sumber item: `lib/money/notification-store.ts` - diisi otomatis oleh lapisan
    data (kas, tagihan, celengan, dompet bersama, budget). Komponen ini hanya
    menyajikan: lencana jumlah belum dibaca, daftar rapi, "Tandai semua dibaca",
    "Bersihkan", dan tautan ke halaman terkait saat item diketuk.

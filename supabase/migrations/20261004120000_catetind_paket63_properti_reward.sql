@@ -5,12 +5,12 @@
 --   · `physical_assets`  → tab "Properti & Aset Fisik" di /wealth (inventaris
 --                          modal `u`, halaman #29). Aturan yang sama dengan
 --                          `investments`/`debts`: TIDAK ada kolom nilai
---                          "turunan" yang bisa ditulis bebas — `current_value`
+--                          "turunan" yang bisa ditulis bebas - `current_value`
 --                          memang nilai TERAKHIR yang diisi user (bukan saldo).
 --   · `referral_rewards` → ledger reward referral. Karena pembayaran (Midtrans)
 --                          belum aktif, tabel ini SENGAJA kosong; reward hanya
 --                          masuk dari webhook pembayaran (idempoten per
---                          `referral_id`) — bukan dikarang di klien.
+--                          `referral_id`) - bukan dikarang di klien.
 --
 -- Idempotent: aman dijalankan berkali-kali.
 -- ══════════════════════════════════════════════════════════════════════════════
@@ -61,7 +61,7 @@ create policy physical_assets_owner_all on public.physical_assets
   with check (user_id = auth.uid());
 
 /* Reward hanya BISA DIBACA pemiliknya; yang menulis adalah webhook pembayaran
-   (kunci peran server) — klien tidak punya jalur tulis, jadi tidak bisa
+   (kunci peran server) - klien tidak punya jalur tulis, jadi tidak bisa
    mengarang reward untuk dirinya sendiri. */
 drop policy if exists referral_rewards_owner_select on public.referral_rewards;
 create policy referral_rewards_owner_select on public.referral_rewards

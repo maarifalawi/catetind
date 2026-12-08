@@ -21,21 +21,21 @@ import {
 } from '@/lib/data/pricing'
 import { pageLockCapability as pageCapabilityFor } from '@/lib/subscription/page-access'
 
-/* ── GERBANG PAKET GLOBAL (paket 84 — pengganti gerbang masa aktif) ──────────
+/* ── GERBANG PAKET GLOBAL (paket 84 - pengganti gerbang masa aktif) ──────────
    Satu provider di root (`app/layout.tsx`) memegang SATU fakta: paket apa yang
    dimiliki user, dan kemampuan apa yang terbuka karenanya. Semua titik yang
-   menampilkan fitur berbayar — widget AI Coach, tombol scan struk, rekap AI,
-   Joint Wallet, kartu Billing — membaca dari sini, jadi mustahil ada dua layar
+   menampilkan fitur berbayar - widget AI Coach, tombol scan struk, rekap AI,
+   Joint Wallet, kartu Billing - membaca dari sini, jadi mustahil ada dua layar
    yang berbeda pendapat soal "fitur ini terbuka atau tidak".
 
    Kenapa Context, bukan props: titiknya tersebar di bottom nav, sidebar, engine
    input, dan belasan sheet. Mengoper satu nilai dari setiap layar berarti setiap
-   layar baru wajib ingat mengoper ulang — kegagalan yang tidak terlihat sampai
+   layar baru wajib ingat mengoper ulang - kegagalan yang tidak terlihat sampai
    produksi.
 
    SUMBER DATANYA `/api/subscription`. Nilainya dibaca SETELAH mount (efek),
    sehingga HTML server & client identik lebih dulu (pola yang sama dengan
-   `MoneyContextProvider`/`PrivacyProvider`) — tidak ada hydration mismatch.
+   `MoneyContextProvider`/`PrivacyProvider`) - tidak ada hydration mismatch.
 
    BENTUK JAWABAN YANG JUJUR (dan kenapa begitu):
      · `configured:false` (build demo/test, tanpa Supabase) → kita memang TIDAK
@@ -45,12 +45,12 @@ import { pageLockCapability as pageCapabilityFor } from '@/lib/subscription/page
      · `configured:true` + `planId:null` → user memang belum pernah beli →
        fitur berbayar terkunci dan pencatatan ditahan sampai ada paket.
      · gagal baca (401/jaringan) → diperlakukan "tidak tahu", bukan "belum
-       beli" — jangan menuduh user belum bayar hanya karena satu request gagal.
+       beli" - jangan menuduh user belum bayar hanya karena satu request gagal.
 
    CATATAN TENTANG `inputLocked`: dulu ini berarti "masa aktif habis" (grace
    period 7 hari). Sejak paket 84 TIDAK ADA masa aktif, jadi pemicunya tinggal
    satu: belum ada paket sama sekali. Nama variabelnya dipertahankan supaya
-   puluhan titik input yang sudah memakainya tidak perlu berubah — tapi artinya
+   puluhan titik input yang sudah memakainya tidak perlu berubah - tapi artinya
    sudah berbeda, dan itu ditulis di komentar ini supaya tidak disalahpahami
    sebagai sisa sistem lama. */
 
@@ -104,14 +104,14 @@ type SubscriptionGateValue = {
    * true = paket user BENAR-BENAR diketahui (backend terkonfigurasi & jawaban
    * `/api/subscription` sudah datang). Dipakai titik fitur berbayar untuk
    * memutuskan "terkunci atau tidak": kalau paketnya belum diketahui, JANGAN
-   * dikunci — mengunci berdasarkan ketidaktahuan adalah menuduh.
+   * dikunci - mengunci berdasarkan ketidaktahuan adalah menuduh.
    */
   planKnown: boolean
   /**
    * true = jawaban `/api/subscription` sudah datang (apa pun hasilnya).
    *
    * Dipakai gerbang halaman untuk MENAHAN render halaman berbayar selama paket
-   * belum diperiksa — supaya isi halaman terkunci tidak sempat tampil di HTML
+   * belum diperiksa - supaya isi halaman terkunci tidak sempat tampil di HTML
    * awal. Kalau jawabannya "tidak tahu" (`configured:false`), halaman dibuka
    * seperti biasa; `planReady` hanya menandai pemeriksaan selesai.
    */
@@ -127,7 +127,7 @@ type SubscriptionGateValue = {
   /** true = paket yang diketahui boleh membuka halaman ini */
   canAccessPage: (pathname: string) => boolean
   /**
-   * true = tombol yang MENAMBAH data keuangan harus non-aktif — user belum
+   * true = tombol yang MENAMBAH data keuangan harus non-aktif - user belum
    * punya paket ATAU masa aktif prabayarnya sudah habis.
    * Pembacaan data, ekspor, navigasi, dokumen legal, dan pembayaran TIDAK
    * pernah ikut terkunci.
@@ -159,7 +159,7 @@ export function SubscriptionGateProvider({ children }: { children: ReactNode }) 
     try {
       const res = await fetch('/api/subscription', { cache: 'no-store' })
       if (!res.ok) {
-        /* 401/jaringan = TIDAK TAHU, bukan "belum beli" — lihat catatan di atas */
+        /* 401/jaringan = TIDAK TAHU, bukan "belum beli" - lihat catatan di atas */
         setState({ ...UNKNOWN_PLAN, ready: true })
         return
       }
@@ -203,7 +203,7 @@ export function SubscriptionGateProvider({ children }: { children: ReactNode }) 
   /* ── GERBANG HALAMAN (peta `PAGE_ACCESS`) ──────────────────────────────────
      Dipakai `ScreenShell`, sidebar, dan menu Pengaturan. Aturan "jangan mengunci
      karena ketidaktahuan" dipegang di sini: selama paket belum terbaca, hasilnya
-     `null` (terbuka) — sama seperti `LockedFeatureNote` yang hanya dirender saat
+     `null` (terbuka) - sama seperti `LockedFeatureNote` yang hanya dirender saat
      `planKnown` true. */
   const lockedPageCapability = useCallback(
     (pathname: string) => {

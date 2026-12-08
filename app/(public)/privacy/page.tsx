@@ -6,17 +6,17 @@ import { PRIVACY_DOC } from '@/lib/legal/privacy'
 import { SITE_ORIGIN } from '@/lib/site'
 
 /**
- * Kebijakan Privasi (/privacy) — inventaris #4, halaman PUBLIK.
+ * Kebijakan Privasi (/privacy) - inventaris #4, halaman PUBLIK.
  *
  * Isinya bukan teks di JSX: dokumennya ada di `lib/legal/privacy.ts` sebagai
  * data, dan `LegalShell` (dipakai juga oleh `/terms`) yang menyusunnya. Route
- * ini tipis — metadata + rangka halaman landing.
+ * ini tipis - metadata + rangka halaman landing.
  *
  * SEJAK REDESAIN: halaman memakai navbar + footer landing seperti `/contact`,
  * jadi pembaca dokumen bisa langsung pindah ke Beranda/Harga/FAQ. Anchor
  * navbar diarahkan ke `/#…` lewat `basePath="/"` supaya tidak ada tautan mati
  * di halaman ini. `MobileBottomNav` dan widget AI Coach tetap menyembunyikan
- * diri di prefix `/privacy` (FOCUS_ROUTES) — orang boleh membaca dokumen ini
+ * diri di prefix `/privacy` (FOCUS_ROUTES) - orang boleh membaca dokumen ini
  * sebelum punya akun, jadi tidak ada navigasi app yang menabraknya.
  *
  * Tanpa `generateMetadata` dinamis: tidak ada parameter, tidak ada data per

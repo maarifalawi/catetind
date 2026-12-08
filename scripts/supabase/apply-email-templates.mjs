@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ── TERAPKAN TEMPLATE EMAIL AUTH SUPABASE ───────────────────────────────────
-   Template email Supabase TIDAK hidup di repo ini — isinya tersimpan di
+   Template email Supabase TIDAK hidup di repo ini - isinya tersimpan di
    konfigurasi project (Auth → Emails). Supaya desainnya tidak "hilang" saat
    ada yang menyalin ulang dari dashboard, sumber kebenarannya ada di:
 
@@ -16,7 +16,7 @@
    Token dibaca dari ENV (sama seperti apply-migrations.mjs), tidak pernah dari
    berkas. Skrip ini TIDAK menyentuh SMTP, site_url, atau kunci rahasia apa pun;
    ia hanya menulis lima field: subjek + isi Magic Link, subjek + isi
-   Confirmation, dan masa berlaku OTP (10 menit — sama dengan copy di email).
+   Confirmation, dan masa berlaku OTP (10 menit - sama dengan copy di email).
    ────────────────────────────────────────────────────────────────────────── */
 
 import { readFile } from 'node:fs/promises'
@@ -26,7 +26,7 @@ import path from 'node:path'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const TEMPLATES_DIR = path.join(ROOT, 'supabase', 'email-templates')
 
-/** Subjek yang dipakai BOTH alur — kode OTP adalah bintangnya, bukan tautan.
+/** Subjek yang dipakai BOTH alur - kode OTP adalah bintangnya, bukan tautan.
  *  Versi minimal: nomor kode + nama fitur. Emoji dibuang supaya baris inbox
  *  terbaca tenang di samping notifikasi lain. */
 const SUBJECT = '{{ .Token }} · Kode masuk CatetInd'
@@ -87,7 +87,7 @@ async function main() {
   console.log(`Template: magic-link ${magicLink.length} char · confirmation ${confirmation.length} char`)
 
   if (dryRun) {
-    console.log('DRY RUN — tidak ada yang dikirim ke Supabase.')
+    console.log('DRY RUN - tidak ada yang dikirim ke Supabase.')
     return
   }
 

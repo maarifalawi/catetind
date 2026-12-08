@@ -1,8 +1,8 @@
-# 41 — Stage 4B · Utang/Piutang Menyentuh Kas + Net Worth & Kebijakan Privasi
+# 41 - Stage 4B · Utang/Piutang Menyentuh Kas + Net Worth & Kebijakan Privasi
 
 **Paket:** audit fintech lanjutan · **Depends on:** #40 (ledger kas & store harus ada dulu)
 
-> Baca `docs/handoff/CONTEXT-WAJIB.md` + `FIXPLAN-AUDIT.md` Stage 4. Semua pergerakan kas WAJIB lewat `lib/money/store.ts` dari paket #40 — jangan bikin jalur kedua.
+> Baca `docs/handoff/CONTEXT-WAJIB.md` + `FIXPLAN-AUDIT.md` Stage 4. Semua pergerakan kas WAJIB lewat `lib/money/store.ts` dari paket #40 - jangan bikin jalur kedua.
 
 ## Bukti gap
 
@@ -28,14 +28,14 @@
 
 - [ ] Bayar utang Rp 500.000 dari BCA → saldo BCA turun Rp 500.000 **dan Net Worth tidak berubah** (tempel angka sebelum/sesudah).
 - [ ] Piutang Rp 50.000 dilunasi → kas bertambah Rp 50.000; bar Aset ikut naik; piutang hilang dari sisi liabilitas.
-- [ ] Kasus kembalian Rp 100.000 untuk utang Rp 50.000 tercatat utuh (piutang lunas + kembalian tercatat) — ada test-nya.
+- [ ] Kasus kembalian Rp 100.000 untuk utang Rp 50.000 tercatat utuh (piutang lunas + kembalian tercatat) - ada test-nya.
 - [ ] `PRIVATE_EXPENSE_POLICY` punya test untuk kedua nilai; default `'shared'` + disclosure; slice nominal privat tidak lagi bocor di breakdown bersama.
 - [ ] Invariant ledger tetap lulus (`Σ baris = Σ saldo − Σ opening`) setelah pembayaran utang/piutang/kembalian.
 - [ ] **23 test lama tetap hijau**; `pnpm test` · `pnpm exec tsc --noEmit` · `pnpm build` hijau.
 
 ## Dilarang
 
-- Menulis saldo langsung (`setState` saldo) — semua lewat baris ledger.
+- Menulis saldo langsung (`setState` saldo) - semua lewat baris ledger.
 - Menambah dependency/backend; mengubah angka test joint yang sudah dikunci.
 - Menghapus fitur piutang atau menyembunyikan hutang dari user supaya angkanya "kelihatan bagus".
 

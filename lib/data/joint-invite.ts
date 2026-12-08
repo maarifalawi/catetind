@@ -1,14 +1,14 @@
 /* ── Kode undangan dompet bersama (paket 39) ──────────────────────────────────
    Sebelumnya kode undangan adalah SATU konstanta global `INVITE_CODE = 'A7K2M9'`
    di `lib/data/joint.ts` yang ikut ter-bundle ke seluruh halaman, sementara
-   copy-nya menjanjikan "berlaku 24 jam, cuma bisa dipakai 1x" — janji yang tidak
+   copy-nya menjanjikan "berlaku 24 jam, cuma bisa dipakai 1x" - janji yang tidak
    pernah diverifikasi siapa pun. Sekarang:
 
      • kode dibuat PER WALLET (dua dompet → dua kode berbeda), 6 karakter,
        digenerate `crypto.getRandomValues` (tanpa dependency baru);
      • tiap kode punya state `{ code, walletId, createdAt, expiresAt, usedBy }`;
      • `resolveInviteFrom()` memvalidasi single-use + kedaluwarsa 24 jam dari
-       state itu — fungsi murni, jadi bisa diuji tanpa browser;
+       state itu - fungsi murni, jadi bisa diuji tanpa browser;
      • penyimpanannya di `lib/invite-store.ts` (memory + localStorage). Di
        produksi status invite HARUS dibaca server (`GET /api/joint/invite/:code`)
        karena ia otorisasi, bukan dekorasi.
@@ -17,14 +17,14 @@
    baru boleh tampil di layar yang kodenya memang divalidasi dengan cara itu.
 
    Yang SENGAJA tidak ada di halaman /join: angka/transaksi milik pengundang
-   (PRD 921 — data historis masing-masing user tidak boleh terganggu, dan
+   (PRD 921 - data historis masing-masing user tidak boleh terganggu, dan
    2D.1 melarang kebocoran lintas-user).
    ────────────────────────────────────────────────────────────────────────── */
 
 import { SITE_ORIGIN } from '../site'
 import { INITIAL_JOINT_WALLET, INVITE_VALIDITY_COPY, JOINT_ME, JOINT_PARTNER } from './joint'
 
-/** masa berlaku kode undangan — angka kanon PRD AC1 (24 jam) */
+/** masa berlaku kode undangan - angka kanon PRD AC1 (24 jam) */
 export const INVITE_TTL_MS = 24 * 60 * 60 * 1000
 
 export const INVITE_CODE_LENGTH = 6
@@ -32,11 +32,11 @@ export const INVITE_CODE_LENGTH = 6
 /**
  * Alfabet kode: tanpa `O/0`, `I/1/L` yang sering tertukar saat kode dibacakan
  * lewat telepon atau diketik ulang dari screenshot. 31 karakter × 6 posisi ≈
- * 8,8 × 10⁸ kombinasi — cukup untuk kode berumur 24 jam yang sekali pakai.
+ * 8,8 × 10⁸ kombinasi - cukup untuk kode berumur 24 jam yang sekali pakai.
  */
 const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'
 
-/** state satu kode undangan — bentuknya sama dengan tabel `joint_wallet_invites` di PRD */
+/** state satu kode undangan - bentuknya sama dengan tabel `joint_wallet_invites` di PRD */
 export interface InviteRecord {
   code: string
   /** dompet yang ditawarkan (satu kode = satu dompet) */
@@ -44,7 +44,7 @@ export interface InviteRecord {
   /** epoch ms */
   createdAt: number
   expiresAt: number
-  /** id user yang sudah memakai kode ini — `null` = masih bisa dipakai */
+  /** id user yang sudah memakai kode ini - `null` = masih bisa dipakai */
   usedBy: string | null
 }
 
@@ -125,7 +125,7 @@ export interface ValidInvite {
   status: 'valid'
   /**
    * nama panggilan pengundang. `null` = belum terbaca (backend tidak menjawab
-   * atau kode hanya ada di perangkat ini) — layar memakai sebutan "Pasanganmu",
+   * atau kode hanya ada di perangkat ini) - layar memakai sebutan "Pasanganmu",
    * BUKAN nama karangan.
    */
   inviterName: string | null
@@ -136,9 +136,9 @@ export interface ValidInvite {
 
 export interface InvalidInvite {
   status: InvalidInviteStatus
-  /** nama pengundang — `null` kalau kodenya tidak dikenal (jangan mengarang nama) */
+  /** nama pengundang - `null` kalau kodenya tidak dikenal (jangan mengarang nama) */
   inviterName: string | null
-  /** dompet yang ditawarkan — `null` kalau kodenya tidak dikenal */
+  /** dompet yang ditawarkan - `null` kalau kodenya tidak dikenal */
   walletName: string | null
   /** invite non-valid tidak punya masa berlaku untuk ditampilkan */
   validUntilLabel: null
@@ -159,7 +159,7 @@ export function inviteWalletName(walletId: string): string | null {
 
 /* ── STATE DEMO UNTUK REVIEW (kaki halaman /join) ────────────────────────────
    Empat state halaman /join harus bisa diperiksa desainer tanpa menebak URL, dan
-   tiga di antaranya adalah keadaan yang MEMANG ada di store — bukan kode ajaib
+   tiga di antaranya adalah keadaan yang MEMANG ada di store - bukan kode ajaib
    yang cuma "kelihatan" invalid:
 
      • valid    → record baru, kedaluwarsa 24 jam dari sekarang;
@@ -177,7 +177,7 @@ export function inviteWalletName(walletId: string): string | null {
 export const DEMO_VALID_CODE = 'K4M2P9'
 export const DEMO_EXPIRED_CODE = 'B3X9Q1'
 export const DEMO_USED_CODE = 'C8P4T7'
-/** kode yang pasti tidak dikenal — dipakai tautan review `unknown` */
+/** kode yang pasti tidak dikenal - dipakai tautan review `unknown` */
 export const DEMO_UNKNOWN_CODE = 'ZZZZZZ'
 
 export function demoInviteRecords(now = Date.now()): InviteRecord[] {
@@ -214,7 +214,7 @@ export const DEMO_INVITE_STATES: { status: InviteStatus; label: string; code: st
   { status: 'unknown', label: 'Kode asing', code: DEMO_UNKNOWN_CODE },
 ]
 
-/** `/join/<kode>` — dipakai halaman ini sendiri & tautan pratinjau dari /joint */
+/** `/join/<kode>` - dipakai halaman ini sendiri & tautan pratinjau dari /joint */
 export function buildJoinHref(code: string): string {
   return `/join/${code.trim().toUpperCase()}`
 }
@@ -225,7 +225,7 @@ export function buildJoinHref(code: string): string {
    jalan: user mendarat di `/app` dan undangan tidak pernah diterima. `next`
    sekarang membawa halaman undangannya lagi PLUS penanda `terima=1`, sehingga
    layar /join tahu kapan ia harus MENULIS keanggotaan (baru kembali dari masuk)
-   dan kapan harus menunggu tombol (pengunjung yang sudah punya sesi — termasuk
+   dan kapan harus menunggu tombol (pengunjung yang sudah punya sesi - termasuk
    pengundang yang sedang memeriksa pratinjaunya sendiri).
 
    Penanda ini sengaja eksplisit: auto-join diam-diam pada SETIAP kunjungan akan
@@ -233,7 +233,7 @@ export function buildJoinHref(code: string): string {
 
 export const JOIN_CLAIM_PARAM = 'terima'
 
-/** `/join/<kode>?terima=1` — tujuan setelah user berhasil masuk */
+/** `/join/<kode>?terima=1` - tujuan setelah user berhasil masuk */
 export function buildJoinClaimHref(code: string): string {
   return `${buildJoinHref(code)}?${JOIN_CLAIM_PARAM}=1`
 }
@@ -279,7 +279,7 @@ export function resolveInviteFrom(
     status: 'valid',
     /* Nama pengundang HANYA diketahui server (`catetind_resolve_invite`
        mengembalikan `invite_inviter_name`). Jalur perangkat ini tidak bisa
-       mengetahuinya, jadi nilainya `null` — layar memakai sebutan "pasanganmu",
+       mengetahuinya, jadi nilainya `null` - layar memakai sebutan "pasanganmu",
        bukan nama karangan. */
     inviterName: null,
     /* dompet yang sudah dihapus/di-rename tetap harus menyebut sesuatu yang jelas */
@@ -289,14 +289,14 @@ export function resolveInviteFrom(
 }
 
 /**
- * Pakai kode (single-use) — menandai `usedBy`.
+ * Pakai kode (single-use) - menandai `usedBy`.
  *
  * Dipanggil saat orang yang diundang BENAR-BENAR bergabung: di produksi setelah
  * login berhasil (server), di demo saat tombol "gabung (demo)" ditekan supaya
  * sekali-pakai-nya bisa dibuktikan di layar.
  *
  * Mengembalikan record yang sudah ditandai, atau `null` kalau kodenya tidak
- * bisa dipakai (tidak ada / sudah dipakai / kedaluwarsa) — jadi pemanggil tidak
+ * bisa dipakai (tidak ada / sudah dipakai / kedaluwarsa) - jadi pemanggil tidak
  * pernah salah menganggap undangan berhasil.
  */
 export function consumeInviteIn(
@@ -314,7 +314,7 @@ export function consumeInviteIn(
 }
 
 /* ── COPY UNTUK MODAL KODE DI /joint (Section 8B) ───────────────────────────
-   Semua kalimat yang dilihat user tinggal di sini — komponennya nol string.
+   Semua kalimat yang dilihat user tinggal di sini - komponennya nol string.
    Satu aturan yang mengikat: jangan pernah menyebut masa berlaku untuk kode yang
    statusnya sudah bukan `valid`; pemanggil membaca `resolveInvite()` dulu. */
 
@@ -330,7 +330,7 @@ export const INVITE_CODE_COPY = {
    *  biarkan user membagikan tautan yang tidak akan bisa dibuka orang lain */
   offlineNote:
     'Kode ini belum tersambung ke server, jadi baru bisa dibuka di perangkat ini. Coba buat ulang sebentar ya.',
-  /** kode SEDANG dikirim ke `invite_codes` — jangan tawarkan bagikan dulu */
+  /** kode SEDANG dikirim ke `invite_codes` - jangan tawarkan bagikan dulu */
   syncingNote: 'Menyiapkan kode di server…',
   /** pengiriman ke server GAGAL: tawarkan percobaan ulang, bukan kode yang tidak bisa dipakai */
   syncFailedNote: 'Kode belum tercatat di server, jadi belum bisa dipakai pasanganmu.',
@@ -340,14 +340,14 @@ export const INVITE_CODE_COPY = {
 
 /* ── PILIHAN DI HALAMAN /joint: BUAT ATAU GABUNG ─────────────────────────────
    Sebelum ini `/joint` hanya menawarkan SATU jalan: membuat dompet baru. Orang
-   yang DIUNDANG (sisi B) tidak punya tempat memasukkan kode sama sekali —
+   yang DIUNDANG (sisi B) tidak punya tempat memasukkan kode sama sekali -
    satu-satunya jalan adalah membuka tautan `/join/<kode>` dari chat. Kalau
    undangannya dikirim sebagai KODE saja (bukan tautan), akun kedua buntu dan
    mengira fitur join-nya tidak ada.
 
    Dua copy di bawah menutupnya: yang mengajak membuat, yang diundang
    menempelkan kode. Keduanya menulis ke server lewat RPC yang sama
-   (`catetind_ensure_joint_pocket` / `catetind_accept_invite`) — tidak ada
+   (`catetind_ensure_joint_pocket` / `catetind_accept_invite`) - tidak ada
    simulasi keanggotaan di perangkat. */
 export const JOIN_CODE_COPY = {
   choiceEyebrow: 'Dompet bersama',
@@ -372,15 +372,15 @@ export const JOIN_CODE_COPY = {
   memberToast: 'Kamu memang sudah anggota dompet ini.',
   /** kode yang dimasukkan adalah kode buatan sendiri: JANGAN klaim berhasil gabung */
   ownCodeTitle: 'Itu kode undanganmu sendiri',
-  ownCodeBody: 'Bagikan kode ini ke pasanganmu — mereka yang memasukkan kode untuk gabung.',
-  /** akun yang SEDANG login — kasus "satu browser = satu sesi" jadi langsung kelihatan */
+  ownCodeBody: 'Bagikan kode ini ke pasanganmu - mereka yang memasukkan kode untuk gabung.',
+  /** akun yang SEDANG login - kasus "satu browser = satu sesi" jadi langsung kelihatan */
   ownCodeAccount: (email: string) => `Kamu sedang masuk sebagai ${email}.`,
   /** tautan sekunder di Pengaturan → Dompet Bersama (sisi B) */
   settingsJoinLink: 'Punya kode dari pasangan? Gabung di sini',
 } as const
 
 /**
- * Query string `/joint?kode=1` — pintu masuk langsung ke form "Gabung pakai
+ * Query string `/joint?kode=1` - pintu masuk langsung ke form "Gabung pakai
  * kode". Dipakai tautan dari Pengaturan supaya orang yang diundang tidak perlu
  * mencari tombolnya sendiri (keluhan nyata: "input kodenya di mana?").
  */
@@ -392,7 +392,7 @@ export function isJoinIntentParam(value: string | string[] | undefined): boolean
   return raw === '1' || raw === 'true' || raw === 'yes'
 }
 
-/** `https://catetind.com/join/<kode>` — bentuk absolute untuk dibagikan lewat chat
+/** `https://catetind.com/join/<kode>` - bentuk absolute untuk dibagikan lewat chat
  *  (domain diambil dari `lib/site.ts`; dulu file ini menulis `catetind.app`
  *  sehingga undangan mendarat di domain yang berbeda dari sisa produk) */
 export function buildInviteUrl(code: string): string {
@@ -400,7 +400,7 @@ export function buildInviteUrl(code: string): string {
 }
 
 /**
- * Teks share (Web Share API / clipboard). Kodenya parameternya — dulu fungsi ini
+ * Teks share (Web Share API / clipboard). Kodenya parameternya - dulu fungsi ini
  * membaca konstanta global, sehingga dua dompet yang berbeda selalu membagikan
  * kode yang sama.
  */
@@ -441,7 +441,7 @@ export function inviteExpiryLabel(record: InviteRecord): string {
    Akibatnya kode yang dibuat di perangkat lain (kondisi NORMAL: pengundang dan
    yang diundang tidak berbagi localStorage) ditampilkan "Kodenya nggak ketemu".
    Fungsi murni ini menyalin jawaban server ke bentuk `ResolvedInvite` yang sudah
-   dipakai layar — copy-nya tetap tinggal di SATU file ini, bukan disusun ulang di
+   dipakai layar - copy-nya tetap tinggal di SATU file ini, bukan disusun ulang di
    komponen. */
 
 export interface RemoteInviteViewInput {
@@ -449,7 +449,7 @@ export interface RemoteInviteViewInput {
   walletName: string | null
   /** ISO dari server; `null` kalau kode tidak dikenal */
   expiresAt: string | null
-  /** nama panggilan pembuat kode — `null` = jangan mengarang */
+  /** nama panggilan pembuat kode - `null` = jangan mengarang */
   inviterName: string | null
 }
 
@@ -490,7 +490,7 @@ export function resolveRemoteInviteView(remote: RemoteInviteViewInput): Resolved
 
 export const JOIN_COPY = {
   eyebrow: 'Undangan dompet bersama',
-  /** pola persis PRD 915 — nama pengundang jadi subjek kalimat, bukan "Anda diundang" */
+  /** pola persis PRD 915 - nama pengundang jadi subjek kalimat, bukan "Anda diundang" */
   headline: (inviter: string | null) =>
     inviter
       ? `Halo! ${inviter} mengajakmu kelola uang bareng di CatetInd 💚`
@@ -500,14 +500,14 @@ export const JOIN_COPY = {
    *  H9-1 (audit UI/UX): dipendekkan jadi SATU kalimat; detailnya pindah ke
    *  `learnMoreBody` di balik "Pelajari lebih lanjut". */
   /* NADA (revisi ToV): halaman undangan Dompet Bersama ini dibaca oleh ORANG
-     YANG BARU PERTAMA KALI membuka link — sering tanpa konteks apa pun selain
+     YANG BARU PERTAMA KALI membuka link - sering tanpa konteks apa pun selain
      "ada link dari pacar". Karena itu pembukanya memakai alasan yang paling
      manusiawi (biar nggak ada drama siapa yang bayar), bukan istilah akuntansi.
      Detailnya tetap jujur & lengkap di balik "Pelajari lebih lanjut". */
   subtitle: 'Biar nggak ada drama siapa bayar makan malam: patungan bareng tanpa rasa canggung.',
-  /** H9-1 — label disclosure detail */
+  /** H9-1 - label disclosure detail */
   learnMore: 'Pelajari lebih lanjut',
-  /** H9-1 + H9-4 — detail + tiga bullet singkat di balik disclosure */
+  /** H9-1 + H9-4 - detail + tiga bullet singkat di balik disclosure */
   learnMoreLead: 'Mulai dari Rp0 dan tanpa mindahin uang ke mana-mana.',
   learnMoreBullets: [
     'Catat pengeluaran bersama',
@@ -532,17 +532,17 @@ export const JOIN_COPY = {
       desc: 'Uang pribadimu nggak pindah ke mana-mana. Yang dibagi cuma catatan bersama ini.',
     },
   ],
-  /** jaminan privasi 2D.1 — WAJIB tampil SEBELUM CTA primer (urutan visual) */
+  /** jaminan privasi 2D.1 - WAJIB tampil SEBELUM CTA primer (urutan visual) */
   privacyTitle: 'Transaksi pribadimu tetap pribadi.',
   privacyBody:
     'Yang dibagi cuma dompet bersama ini. Catatan pribadimu, dompet pribadimu, dan riwayat yang sudah ada nggak ikut kelihatan atau tercampur.',
   /** catatan diskon referral satu arah untuk yang diundang (PRD 2D.6) */
   referralNote: (inviter: string) => `Bonus buat kamu: diskon referral dari ${inviter}.`,
-  /** CTA primer — mengarah ke /login (belum ada sesi = masuk dulu, lalu auto-join) */
+  /** CTA primer - mengarah ke /login (belum ada sesi = masuk dulu, lalu auto-join) */
   ctaJoin: 'Gabung Dompet Ini',
   ctaJoinHint:
     'Masuk dulu pakai tautan email, tanpa password. Belum punya akun? Tautan itu sekaligus bikin akunmu.',
-  /** CTA sekunder — nyata, sopan, tanpa rasa bersalah (tanpa countdown/urgensi) */
+  /** CTA sekunder - nyata, sopan, tanpa rasa bersalah (tanpa countdown/urgensi) */
   ctaLater: 'Nanti aja',
   ctaLaterHint: 'Nggak ada pengingat beruntun dan nggak ada batas waktu yang dipaksa.',
 } as const
@@ -561,7 +561,7 @@ export const INVALID_INVITE_COPY: Record<
   used: {
     emoji: '✅',
     title: 'Tautan ini sudah tidak berlaku',
-    body: 'Tautan undangan lama sudah ditutup. Minta tautan baru dari anggota dompetnya ya — satu tautan baru bisa dipakai beberapa orang.',
+    body: 'Tautan undangan lama sudah ditutup. Minta tautan baru dari anggota dompetnya ya - satu tautan baru bisa dipakai beberapa orang.',
   },
   unknown: {
     emoji: '🧐',
@@ -570,7 +570,7 @@ export const INVALID_INVITE_COPY: Record<
   },
 } as const
 
-/** judul kartu "minta link baru" — personal kalau pengundangnya diketahui */
+/** judul kartu "minta link baru" - personal kalau pengundangnya diketahui */
 export function askAgainLead(inviterName: string | null): string {
   return inviterName ? `Minta link baru ke ${inviterName}` : 'Minta link baru ke yang mengundangmu'
 }
@@ -583,7 +583,7 @@ export const ASK_AGAIN_COPY = {
 
 /**
  * Pesan siap-tempel untuk meminta undangan baru. Ditulis dari sudut pandang
- * yang DIUNDANG dan tanpa nada menuntut — ini jalan keluar, bukan pengaduan.
+ * yang DIUNDANG dan tanpa nada menuntut - ini jalan keluar, bukan pengaduan.
  */
 export function buildAskAgainMessage(inviterName: string | null): string {
   const sapaan = inviterName ? `Hei ${inviterName}` : 'Hei'
@@ -593,7 +593,7 @@ export function buildAskAgainMessage(inviterName: string | null): string {
 /* ── MODE DEMO (build TANPA backend) ─────────────────────────────────────────
    Dipakai layar /join hanya ketika `hasSupabaseConfig()` false: kode undangan
    hidup di localStorage perangkat, jadi tombol gabung mensimulasikan
-   keanggotaan lokal. Di build ber-backend, copy ini TIDAK pernah tampil —
+   keanggotaan lokal. Di build ber-backend, copy ini TIDAK pernah tampil -
    penggabungannya ditulis ke `joint_members` lewat RPC. */
 export const JOIN_DEMO_COPY = {
   title: 'Mode demo',
@@ -602,7 +602,7 @@ export const JOIN_DEMO_COPY = {
 
 
 /* ── STATUS SETELAH TOMBOL GABUNG DITEKAN (paket 100) ────────────────────────
-   Sebelumnya layar ini selalu bilang "berhasil" — bahkan saat `acceptInviteRemote`
+   Sebelumnya layar ini selalu bilang "berhasil" - bahkan saat `acceptInviteRemote`
    gagal dan tidak ada satu baris keanggotaan pun yang ditulis. Copy di bawah
    memisahkan tiga keadaan yang memang berbeda: sedang menulis, gagal (dengan
    alasan dari server), dan pratinjau milik pengundang. */
@@ -612,7 +612,7 @@ export const JOIN_CLAIM_COPY = {
   retry: 'Coba lagi',
   failedTitle: 'Belum berhasil gabung',
   /** sesi sudah ada: tombol ini yang benar-benar menulis keanggotaan */
-  signedInHint: 'Kamu sudah masuk. Tekan tombol di bawah untuk gabung — tanpa isi data lagi.',
+  signedInHint: 'Kamu sudah masuk. Tekan tombol di bawah untuk gabung - tanpa isi data lagi.',
   /** pengundang membuka pratinjau kodenya sendiri: menekan tombol TIDAK membakar kode */
   previewBadge: 'Pratinjau pengundang',
   previewNote:
@@ -640,7 +640,7 @@ export const JOIN_SUCCESS_COPY = {
 export const JOIN_PREVIEW_COPY = {
   linkLabel: 'Pratinjau halaman undangan',
   hint: 'Tampilan yang dilihat pasanganmu saat membuka link undangan ini.',
-  /** belum ada kode aktif untuk dompet ini — jangan tampilkan tautan palsu */
+  /** belum ada kode aktif untuk dompet ini - jangan tampilkan tautan palsu */
   emptyLead: 'Belum ada kode undangan aktif untuk dompet ini.',
   emptyCta: 'Buat kode di halaman Dompet Bersama',
 } as const

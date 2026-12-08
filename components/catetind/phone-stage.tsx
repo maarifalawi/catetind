@@ -4,7 +4,7 @@ import { LogoWordmark } from './logo-wordmark'
 /**
  * Bingkai "panggung ponsel" untuk halaman-halaman app.
  *
- * Dasar halaman PUTIH RATA (`bg-canvas`) — tanpa gradien — dan kartu juga
+ * Dasar halaman PUTIH RATA (`bg-canvas`) - tanpa gradien - dan kartu juga
  * putih (`bg-cream`), jadi latar harus netral supaya aksen palet yang
  * berbicara. Batas antar-kartu dibawa hairline `ring-soil` + shadow lembut.
  *
@@ -23,13 +23,13 @@ export function PhoneStage({
   /* `min-h-[100dvh]` SENGAJA dilepas: dulu panggung ini selalu setinggi layar,
      sehingga halaman pendek ditarik penuh dan menyisakan ruang kosong panjang
      di bawah (terlihat di semua halaman). Kini panggung mengikuti tinggi
-     isinya — latar tetap putih (`bg-canvas`, sama dengan `--background` body),
+     isinya - latar tetap putih (`bg-canvas`, sama dengan `--background` body),
      jadi tidak ada perubahan warna, hanya ruang kosong ekstra yang hilang.
      Halaman yang memang butuh tinggi penuh (welcome, login) mengaturnya
      sendiri. */
   return (
     <main className="relative w-full bg-canvas">
-      {/* giant background wordmark — versi gambar: lebar relatif (vw) + opasitas
+      {/* giant background wordmark - versi gambar: lebar relatif (vw) + opasitas
           sangat rendah supaya tetap terasa seperti watermark, bukan logo */}
       {!plain && (
         <div

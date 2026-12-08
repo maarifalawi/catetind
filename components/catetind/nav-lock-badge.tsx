@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 /* ── GEMBOK NAVIGASI (paket 99) ───────────────────────────────────────────────
    Penanda “halaman ini belum terbuka di paketmu” untuk item navigasi. Dulu
    sidebar desktop hanya menaruh ikon `Lock` abu-abu 12 px di ujung kanan, dan
-   laci “Lainnya” di mobile TIDAK punya penanda sama sekali — jadi satu-satunya
+   laci “Lainnya” di mobile TIDAK punya penanda sama sekali - jadi satu-satunya
    cara tahu sebuah menu terkunci adalah menekannya lalu melihat popup upgrade.
 
    Sekarang penandanya satu komponen, dua bentuk:
@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
      · `dot`   → sidebar yang sedang diciutkan: lencana bulat kecil menempel
                  di pojok ikon, karena tidak ada ruang untuk teks.
 
-   Warna memakai token (`daisy`, `daisy-light`, `daisy-deep`, `cream`) — tidak
+   Warna memakai token (`daisy`, `daisy-light`, `daisy-deep`, `cream`) - tidak
    ada hex lepas, jadi tetap ikut tema. Efek “logam” dibuat dari inset
    highlight atas + bayangan tipis bawah, bukan gradient acak.
 

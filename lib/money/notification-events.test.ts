@@ -14,8 +14,8 @@ import {
 
 /* ── LONCENG HIDUP: SEMUA AKTIVITAS MENINGGALKAN ITEM ─────────────────────────
    Lonceng dulu cuma pintu ke halaman pengaturan. Test ini mengunci empat
-   sumber yang diminta produk — kas, tagihan, celengan, dan aktivitas Dompet
-   Bersama (diuji terpisah di `joint-contribution.test.ts`) — plus dua aksi
+   sumber yang diminta produk - kas, tagihan, celengan, dan aktivitas Dompet
+   Bersama (diuji terpisah di `joint-contribution.test.ts`) - plus dua aksi
    daftar: "tandai semua dibaca" dan "bersihkan". */
 
 function kinds() {

@@ -19,33 +19,33 @@ export { formatIDR }
 /* ── Budget & Target Nabung (/app/budget) ────────────────────────────────────
    Satu sumber data + logika murni (tanpa React) untuk dua zona halaman:
 
-   Zona A — Budget Kategori (batas pengeluaran per kategori)
-   Zona B — Celengan Impian (sinking fund dengan metafora tanaman)
+   Zona A - Budget Kategori (batas pengeluaran per kategori)
+   Zona B - Celengan Impian (sinking fund dengan metafora tanaman)
 
    Catatan tanggal: "hari ini" dipatok KONSTAN (TODAY_ISO / CURRENT_DAY), bukan
    `new Date()`. Alasannya dua: (1) HTML hasil render server & render pertama
-   client jadi identik — tidak ada hydration mismatch pada teks turunan seperti
+   client jadi identik - tidak ada hydration mismatch pada teks turunan seperti
    pacing ideal, bulan tersisa, dan "nabung Rp X/bulan"; (2) demo bisa
    dipindah-pindah tanggal dengan mengubah satu baris. Nanti saat data datang
    dari Supabase, ganti dua konstanta ini dengan tanggal server.
    ────────────────────────────────────────────────────────────────────────── */
 
 export type BudgetPeriod = 'weekly' | 'monthly' | 'custom'
-/** Konteks keuangan halaman ini — sama dengan Scope di Context Switcher app
+/** Konteks keuangan halaman ini - sama dengan Scope di Context Switcher app
  *  (PRD 2C.2: Pribadi / Keluarga / Bersama). `bersama` sengaja ikut
  *  didefinisikan supaya halaman bisa membaca KONTEKS GLOBAL (sidebar) tanpa
  *  cast; item mock hari ini baru punya 'pribadi' & 'keluarga', jadi konteks
- *  'bersama' akan menampilkan empty state — bukan data milik konteks lain. */
+ *  'bersama' akan menampilkan empty state - bukan data milik konteks lain. */
 export type BudgetScope = 'pribadi' | 'keluarga' | 'bersama'
 export type GoalPriority = 'rendah' | 'sedang' | 'tinggi' | 'kritis'
 export type PlantStage = 'seed' | 'sprout' | 'plant' | 'flower' | 'bloom'
-/** tiga warna kanon status pacing (PRD 2B.2) — resolusi: BUKAN merah */
+/** tiga warna kanon status pacing (PRD 2B.2) - resolusi: BUKAN merah */
 export type PacingTone = 'sage' | 'amber' | 'terracotta'
 
 export interface BudgetItem {
   id: number
   category: string
-  /** emoji kategori (mock icon — nanti dari icon set) */
+  /** emoji kategori (mock icon - nanti dari icon set) */
   icon: string
   limit: number
   spent: number
@@ -66,7 +66,7 @@ export interface SinkingFundItem {
   /** false = belum setor bulan ini → memicu nudge (Domain 2C.4) */
   contributedThisMonth: boolean
   /**
-   * id baris `goals` di Supabase (uuid) — `undefined` = baris lokal yang belum
+   * id baris `goals` di Supabase (uuid) - `undefined` = baris lokal yang belum
    * pernah dikirim (paket 64 · Paket D). Id domain celengan numerik, sedangkan
    * primary key tabelnya uuid; `remoteId` menjembatani keduanya TANPA mengubah
    * type `id` (yang dipakai puluhan test & komponen). Dibaca `funds-remote.ts`.
@@ -76,7 +76,7 @@ export interface SinkingFundItem {
 
 /* ── KONSTANTA WAKTU (MOCK) ──────────────────────────────────────────────────
    CURRENT_DAY 27 = mendekati akhir bulan. Kartu "Sapu Bersih" (3G) butuh
-   CURRENT_DAY >= SWEEP_TRIGGER_DAY (28) — ubah CURRENT_DAY jadi 28..30 kalau
+   CURRENT_DAY >= SWEEP_TRIGGER_DAY (28) - ubah CURRENT_DAY jadi 28..30 kalau
    mau melihat kartu sweep.
 
    Dua konstanta di bawah adalah jangkar BULAN KALENDER versi DATA SEED. Kartu
@@ -86,13 +86,13 @@ export interface SinkingFundItem {
    tersisa untuk `DAILY_HUD` (angka kanon demo di CONTEXT-WAJIB §10.1) dan untuk
    default test. */
 /* Tanggalnya SATU dengan data transaksi hari ini (`HISTORY_TODAY_ISO` di
-   lib/data/history.ts) — supaya "hari ini" di halaman Budget dan di Riwayat
+   lib/data/history.ts) - supaya "hari ini" di halaman Budget dan di Riwayat
    tidak pernah jatuh di hari yang berbeda. Literal tanggalnya tinggal di sana. */
 /* ── KONSTANTA WAKTU (jangkar DEFAULT, bukan lagi jangkar UI) ────────────────
    PAKET 57: sejak `lib/time.ts` ada, "hari ini" milik user = `todayISO()` dan
    layar mengisinya SETELAH mount lewat `useTodayISO()`. Konstanta di bawah
    tinggal di file ini sebagai jangkar DEFAULT untuk render server, test, dan
-   data seed (demo harus stabil & bebas hydration mismatch) — BUKAN lagi sumber
+   data seed (demo harus stabil & bebas hydration mismatch) - BUKAN lagi sumber
    tanggal yang dibaca user. Layar yang memakai fungsi-fungsi di file ini wajib
    mengirim `todayIso` hasil `useTodayISO()`. */
 export const TODAY_ISO = HISTORY_TODAY_ISO
@@ -128,25 +128,25 @@ export const MONTHLY_INCOME = 7_500_000
    SATU angka cicilan untuk SELURUH perhitungan Jatah Harian: `periodPool()`,
    `periodInstallments()`, dan prorata window non-bulanan semuanya membaca
    konstanta ini. Dulu ia ikut terduplikasi di beberapa mock (inventaris di
-   bawah) — sejak paket ini konstanta ini yang ditunjuk sebagai kanon.
+   bawah) - sejak paket ini konstanta ini yang ditunjuk sebagai kanon.
 
    Hasil sisir SEMUA angka cicilan yang di-hardcode di repo (`grep`):
      1. lib/data/budget.ts  → TOTAL_INSTALLMENTS = 800.000  ← KANON (dipakai hitungan)
      2. lib/data/wealth.ts  → `totalMonthInstallments(INITIAL_DEBTS)` = 1.070.000
-        (Kredivo 550.000 jatuh tempo tgl 10 + SPayLater 520.000 tgl 25) — halaman /wealth
+        (Kredivo 550.000 jatuh tempo tgl 10 + SPayLater 520.000 tgl 25) - halaman /wealth
      3. lib/data/calendar.ts → jadwal tagihan: Cicilan Motor 850.000 (tgl 5),
-        Cicilan HP 600.000 (tgl 22), Kredivo 420.000 (tgl 28) = 1.870.000 — Kalender
-     4. lib/data/bills.ts   → tagihan 'Cicilan HP' 450.000 & 'Kredivo' 350.000 — /bills
+        Cicilan HP 600.000 (tgl 22), Kredivo 420.000 (tgl 28) = 1.870.000 - Kalender
+     4. lib/data/bills.ts   → tagihan 'Cicilan HP' 450.000 & 'Kredivo' 350.000 - /bills
      5. lib/data/wealth.ts  → `hudDeductionCopy()` cuma menyebut nominalnya (bukan angka baru)
 
    Selisih 800.000 vs 1.070.000 SENGAJA tidak disatukan di paket ini: 800.000
    adalah angka patokan demo (PRD 678) yang sudah tampil di Home & tab Bulanan,
-   dan menggantinya berarti mengubah layar Home — di luar mandat paket ini
+   dan menggantinya berarti mengubah layar Home - di luar mandat paket ini
    (aturan paket: angka Home tidak boleh berubah). Jadi dilaporkan sebagai
    usulan, bukan dikerjakan.
 
    ARAH PRODUKSI (satu-satunya jalan yang benar): nominalnya DITURUNKAN dari tabel
-   hutang, bukan ditulis tangan —
+   hutang, bukan ditulis tangan -
      platformDebts(debts).reduce((sum, d) => sum + (d.monthlyInstallment ?? 0), 0)
    (sudah ada sebagai `totalMonthInstallments()` di lib/data/wealth.ts), dan
    `INSTALLMENT_DUE_DAYS` di bawah diambil dari `dueDate` tiap hutang. Sesudah itu
@@ -155,16 +155,16 @@ export const MONTHLY_INCOME = 7_500_000
 export const TOTAL_INSTALLMENTS = 800_000
 export const SPENT_THIS_MONTH = 2_300_000
 
-/** Tanggal jatuh tempo cicilan platform (mock) — dipakai aturan prorata
+/** Tanggal jatuh tempo cicilan platform (mock) - dipakai aturan prorata
  *  `periodInstallments()` (prompt 26): window yang memuat salah satu tanggal ini
  *  memotong cicilan PENUH, window lain memotong prorata harian.
  *  Dua tanggalnya diambil dari jadwal hutang mock yang memang ada di repo
  *  (`lib/data/wealth.ts`: Kredivo tgl 10, SPayLater tgl 25) supaya tidak
- *  mengarang tanggal baru — nominalnya sendiri tetap kanon HUD (Rp 800.000). */
+ *  mengarang tanggal baru - nominalnya sendiri tetap kanon HUD (Rp 800.000). */
 export const INSTALLMENT_DUE_DAYS = [10, 25]
 
 /* ── PERIODE BUDGET (Mingguan / Bulanan / Siklus Gajian) ─────────────────────
-   Modul 2B dibangun untuk income TIDAK tetap — justru orang seperti itu yang
+   Modul 2B dibangun untuk income TIDAK tetap - justru orang seperti itu yang
    berpikir dalam minggu & siklus gajian, bukan bulan kalender. Jadi "jatah
    harian" harus benar untuk TIGA model periode:
 
@@ -188,7 +188,7 @@ export const PERIOD_TABS: { id: PeriodTab; label: string }[] = [
   { id: 'payday', label: 'Siklus Gajian' },
 ]
 
-/** 'payday' hanya nama di UI — model datanya tetap `custom` (siklus gajian) */
+/** 'payday' hanya nama di UI - model datanya tetap `custom` (siklus gajian) */
 export function periodFromTab(tab: PeriodTab): BudgetPeriod {
   return tab === 'payday' ? 'custom' : tab
 }
@@ -203,7 +203,7 @@ export interface PeriodWindow {
   dayIndex: number
   /** panjang periode dalam hari (selalu ≥ 1) */
   daysInPeriod: number
-  /** sisa hari TERMASUK hari ini (selalu ≥ 1 — jaga pembagian nol) */
+  /** sisa hari TERMASUK hari ini (selalu ≥ 1 - jaga pembagian nol) */
   daysLeft: number
   /** label untuk chip/judul, mis. `Minggu ini · 21–27 Sep` */
   label: string
@@ -215,7 +215,7 @@ function pad2(value: number): string {
   return `${value}`.padStart(2, '0')
 }
 
-/** `2026-09-21` → `21 Sep` (tanpa tahun — dipakai label rentang periode) */
+/** `2026-09-21` → `21 Sep` (tanpa tahun - dipakai label rentang periode) */
 function dayMonth(iso: string): string {
   return formatDayLabel(iso).replace(/\s\d{4}$/, '')
 }
@@ -287,7 +287,7 @@ export function periodWindow(period: BudgetPeriod, todayIso: string = TODAY_ISO)
     }
   }
 
-  /* monthly — panjang bulan diambil dari kalender (bukan `DAYS_IN_MONTH`)
+  /* monthly - panjang bulan diambil dari kalender (bukan `DAYS_IN_MONTH`)
      supaya benar juga untuk Februari; untuk September nilainya sama: 30. */
   const daysInPeriod = new Date(Date.UTC(y, m, 0)).getUTCDate()
   const startISO = `${y}-${pad2(m)}-01`
@@ -325,8 +325,8 @@ export function periodLabel(period: BudgetPeriod, todayIso: string = TODAY_ISO):
  * Budget yang relevan untuk periode aktif.
  *
  * SATU daftar budget dipakai untuk semua tab (dilarang bikin daftar terpisah):
- * setiap budget punya `period` sendiri — limit mingguan tetap mingguan walau
- * tab sedang di bulanan — jadi tab hanya MENYARING daftar yang sama.
+ * setiap budget punya `period` sendiri - limit mingguan tetap mingguan walau
+ * tab sedang di bulanan - jadi tab hanya MENYARING daftar yang sama.
  */
 export function budgetsForPeriod(budgets: BudgetItem[], window: PeriodWindow): BudgetItem[] {
   return budgets.filter((budget) => budget.period === window.period)
@@ -354,15 +354,15 @@ export interface PeriodIncome {
 }
 
 /**
- * Pemasukan di dalam jendela periode — sumber state Dry Spell (PRD 2B.3) dan
+ * Pemasukan di dalam jendela periode - sumber state Dry Spell (PRD 2B.3) dan
  * catatan "pemasukan masuk di tengah periode".
  *
- * PAKET 57 — dua sumber, satu jawaban:
+ * PAKET 57 - dua sumber, satu jawaban:
  *
  *   1. baris LEDGER sungguhan di dalam jendela (`txs`; layar mengirim
  *      `recordedTransactions()` dari store uang, bukan konstanta seed), dan
  *   2. pemasukan bulanan yang DIKONFIGURASI user (`lib/user-money-settings.ts`)
- *      — dihitung sebagai pemasukan periode bulan kalender. Sebelum paket 57
+ *      - dihitung sebagai pemasukan periode bulan kalender. Sebelum paket 57
  *      angka ini tidak pernah terbaca: pemasukan yang diisi user saat onboarding
  *      dibuang, dan jatah harian dihitung dari konstanta demo.
  *
@@ -385,12 +385,12 @@ export function periodIncome(
 
   /* `configured` = "ADA dasar untuk menghitung", bukan cuma "form sudah diisi":
      kalau user sudah mencatat pemasukan NYATA (walau angka konfigurasi kosong),
-     jatah harian memang bisa dihitung — jadi kartu tidak boleh menyuruhnya "atur
+     jatah harian memang bisa dihitung - jadi kartu tidak boleh menyuruhnya "atur
      pemasukan dulu" padahal uangnya sudah tercatat di ledger. */
   const configured = configuredMonthlyIncome > 0 || logged > 0
 
   /* bulan kalender: konfigurasi user sudah cukup untuk menyatakan "ada
-     pemasukan" — dan ia dihitung sejak hari pertama periode (midPeriod false) */
+     pemasukan" - dan ia dihitung sejak hari pertama periode (midPeriod false) */
   const fromConfig = configured && window.period === 'monthly'
   return {
     hasIncome: latest !== null || fromConfig,
@@ -437,7 +437,7 @@ export function spentInWindow(txs: HistoryTransaction[], window: PeriodWindow): 
  * Uang keluar SATU kategori budget di dalam jendela periode.
  *
  * Ini pengganti perbandingan `tx.category === budget.category` yang dulu membuat
- * kartu budget selalu 0% (kategori budget kasar vs kategori transaksi rinci —
+ * kartu budget selalu 0% (kategori budget kasar vs kategori transaksi rinci -
  * lihat `budgetCategoryOfTransaction`). Hanya baris `expense` yang dihitung:
  * setoran tabungan & pemasukan bukan pengeluaran kategori, sedangkan transfer
  * memang netral.
@@ -470,12 +470,12 @@ export function spentOn(txs: HistoryTransaction[], iso: string): number {
 /* ── KOLAM UANG PER PERIODE (prompt 26) ─────────────────────────────────────
    Sebelum ini `computeDailyHud({ window })` cuma mengganti PANJANG PEMBAGI-nya,
    sementara pool uangnya tetap angka BULANAN. Akibatnya tab Mingguan membagi
-   sisa sebulan dengan 1 hari (mis. Rp 800.000/hari) — padahal seluruh modul 2B
+   sisa sebulan dengan 1 hari (mis. Rp 800.000/hari) - padahal seluruh modul 2B
    dirancang untuk income tidak tetap yang berpikir per minggu / per siklus
    gajian (PRD 655–681). Sekarang uangnya ikut window:
 
      • income       = Σ transaksi pemasukan yang MASUK di dalam window,
-     • spent        = uang keluar di dalam window — memakai definisi app-wide
+     • spent        = uang keluar di dalam window - memakai definisi app-wide
                       `summarizeTransactions` (pengeluaran + setoran tabungan;
                       transfer netral) supaya sama dengan `SPENT_TODAY` dan
                       angka "terpakai" di panel review,
@@ -485,7 +485,7 @@ export function spentOn(txs: HistoryTransaction[], iso: string): number {
                       dari cicilannya tidak lahir "jatah" dari angka minus.
 
    BULAN KALENDER tetap memakai konstanta kanon (`MONTHLY_INCOME` /
-   `SPENT_THIS_MONTH` / `TOTAL_INSTALLMENTS`) — angka itulah patokan demo
+   `SPENT_THIS_MONTH` / `TOTAL_INSTALLMENTS`) - angka itulah patokan demo
    (PRD 678) dan yang dibaca Home lewat `DAILY_HUD`; mengubahnya berarti
    mengubah layar Home, di luar paket ini. Di produksi kedua jalur datang dari
    tabel yang sama (transaksi + hutang bulan berjalan), jadi percabangan ini
@@ -497,18 +497,18 @@ export interface PeriodPool {
   spent: number
   /** cicilan yang jatuh / menjadi bagian window ini */
   installments: number
-  /** income − installments (selalu ≥ 0) — kolam yang dibagi ke sisa hari */
+  /** income − installments (selalu ≥ 0) - kolam yang dibagi ke sisa hari */
   available: number
   /** true = memakai konstanta kanon bulan kalender (bukan jumlah transaksi) */
   canonicalMonthly: boolean
 }
 
-/** jumlah hari satu bulan kalender — Februari ikut benar (bukan `DAYS_IN_MONTH`) */
+/** jumlah hari satu bulan kalender - Februari ikut benar (bukan `DAYS_IN_MONTH`) */
 function daysInMonthOf(year: number, month: number): number {
   return new Date(Date.UTC(year, month, 0)).getUTCDate()
 }
 
-/** potongan window per bulan kalender — dipakai prorata cicilan */
+/** potongan window per bulan kalender - dipakai prorata cicilan */
 function monthSpansOf(startISO: string, endISO: string): { firstISO: string; lastISO: string }[] {
   const spans: { firstISO: string; lastISO: string }[] = []
   let cursor = startISO
@@ -523,11 +523,11 @@ function monthSpansOf(startISO: string, endISO: string): { firstISO: string; las
 }
 
 /**
- * Potongan BULANAN untuk satu window — SATU rumus, dipakai bersama oleh cicilan
+ * Potongan BULANAN untuk satu window - SATU rumus, dipakai bersama oleh cicilan
  * (`periodInstallments()` di bawah) dan kewajiban celengan (`sinkingObligationFor()`).
  *
  * Paket 26 menulis aturan ini khusus untuk cicilan; paket 27 mengangkatnya jadi
- * helper bersama supaya celengan memakai aturan yang SAMA PERSIS — bukan aturan
+ * helper bersama supaya celengan memakai aturan yang SAMA PERSIS - bukan aturan
  * kedua yang mirip tapi beda di ujung pembulatan.
  *
  *   1. Kalau salah satu tanggal jatuh tempo (`dueDays`) jatuh di dalam window →
@@ -540,7 +540,7 @@ function monthSpansOf(startISO: string, endISO: string): { firstISO: string; las
  *
  * Hasilnya dibulatkan ke rupiah penuh (`Math.round`) supaya tidak ada pecahan
  * sen yang bocor ke copy. Untuk window SATU BULAN PENUH faktor proratanya 1
- * (30/30, 31/31, 28/28), jadi angka kanon bulan kalender tidak bergeser —
+ * (30/30, 31/31, 28/28), jadi angka kanon bulan kalender tidak bergeser -
  * itulah yang menjaga Home & tab Bulanan tetap identik setelah paket ini.
  */
 export function prorateMonthly(
@@ -550,7 +550,7 @@ export function prorateMonthly(
 ): number {
   const spans = monthSpansOf(window.startISO, window.endISO)
 
-  /* Poin 1 — ada tanggal jatuh tempo di dalam window ⇒ potong penuh. */
+  /* Poin 1 - ada tanggal jatuh tempo di dalam window ⇒ potong penuh. */
   if (dueDays.length > 0) {
     const dueInside = spans.some((span) => {
       const [y, m] = span.firstISO.split('-').map(Number)
@@ -563,7 +563,7 @@ export function prorateMonthly(
     if (dueInside) return amount
   }
 
-  /* Poin 2 — tidak ada: prorata per bulan yang disentuh window. */
+  /* Poin 2 - tidak ada: prorata per bulan yang disentuh window. */
   const prorated = spans.reduce((sum, span) => {
     const [y, m] = span.firstISO.split('-').map(Number)
     const daysInWindowMonth = daysBetween(span.firstISO, span.lastISO) + 1
@@ -573,12 +573,12 @@ export function prorateMonthly(
 }
 
 /**
- * Cicilan untuk satu window — memakai helper di atas dengan tanggal jatuh tempo
+ * Cicilan untuk satu window - memakai helper di atas dengan tanggal jatuh tempo
  * platform (`INSTALLMENT_DUE_DAYS`).
  *
  * Catatan asumsi: jadwal hutang mock di `lib/data/wealth.ts` punya tanggal
  * sendiri (Kredivo tgl 10, SPayLater tgl 25) dengan total berbeda
- * (Rp 1.070.000), sementara HUD memakai kanon PRD 678 (Rp 800.000) — lihat blok
+ * (Rp 1.070.000), sementara HUD memakai kanon PRD 678 (Rp 800.000) - lihat blok
  * "KANON CICILAN". Menyatukan dua mock itu akan mengubah angka Home, jadi TIDAK
  * dikerjakan di sini: `INSTALLMENT_DUE_DAYS` hanya meminjam TANGGAL-nya,
  * nominalnya tetap kanon HUD.
@@ -587,14 +587,14 @@ export function periodInstallments(window: PeriodWindow): number {
   return prorateMonthly(TOTAL_INSTALLMENTS, window, INSTALLMENT_DUE_DAYS)
 }
 
-/** kolam uang untuk window aktif — satu pintu, dipakai `computeDailyHud()` */
+/** kolam uang untuk window aktif - satu pintu, dipakai `computeDailyHud()` */
 export function periodPool(
   window: PeriodWindow,
   txs: HistoryTransaction[] = HISTORY_TRANSACTIONS,
 ): PeriodPool {
   if (window.period === 'monthly') {
     /* PAKET 57: cabang ini KANON DEMO (angka contoh repo), bukan lagi jalur yang
-       dipakai layar — `computeDailyHud()` hanya memakainya sebagai cadangan
+       dipakai layar - `computeDailyHud()` hanya memakainya sebagai cadangan
        untuk jendela NON-bulanan yang tidak dikirim `earned`. Bulan kalender
        sekarang memakai pemasukan/cicilan dari konfigurasi user + uang keluar
        dari ledger, jadi pertahankan blok ini sebagai patokan angka demo & test. */
@@ -615,7 +615,7 @@ export function periodPool(
     income,
     spent: expense,
     installments,
-    /* PRD 1154 — cicilan dipotong lebih dulu, dan tidak boleh negatif */
+    /* PRD 1154 - cicilan dipotong lebih dulu, dan tidak boleh negatif */
     available: Math.max(0, income - installments),
     canonicalMonthly: false,
   }
@@ -638,7 +638,7 @@ export function periodUnitWord(period: BudgetPeriod): string {
 export const MONTHLY_WINDOW = periodWindow('monthly')
 
 
-/* ── HUD HARIAN — formula kanon PRD 2B.1 (cicilan → celengan → sisa) ────────
+/* ── HUD HARIAN - formula kanon PRD 2B.1 (cicilan → celengan → sisa) ────────
    Audit UX #2: jatah harian WAJIB dihitung SETELAH sinking fund. Menampilkan
    "jatah aman" padahal celengan bulan ini belum disetor = ilusi palsu.
 
@@ -653,7 +653,7 @@ export interface BudgetHud {
   /** sisa bulan; BOLEH negatif = kurang sekian untuk penuhi celengan */
   remaining: number
   daysLeft: number
-  /** jatah harian — 0 saat `shortfall` (jatah ditahan, bukan ditawarkan) */
+  /** jatah harian - 0 saat `shortfall` (jatah ditahan, bukan ditawarkan) */
   dailyBudget: number
   /** cicilan platform aktif yang dipotong lebih dulu (PRD 2B.1). Untuk window
    *  non-bulanan ini cicilan milik window itu (prorata/penuh), bukan angka bulanan */
@@ -667,15 +667,15 @@ export interface BudgetHud {
   shortfall: boolean
   /* ── TURUNAN "HARI INI" (paket 66) ────────────────────────────────────────
      `dailyBudget` di atas = rata-rata sisa periode ÷ hari tersisa, jadi satu
-     pengeluaran Rp 600.000 hanya menggerakkannya ~600rb/daysLeft — di mata user
+     pengeluaran Rp 600.000 hanya menggerakkannya ~600rb/daysLeft - di mata user
      angkanya "tidak bergerak" (keluhan nyata: mencatat 600rb, jatah tampak
      sama). Tiga angka di bawah menjawab pertanyaan yang benar-benar dibaca di
      kartu Home: "hari ini aku masih boleh pakai berapa?" */
   /** porsi hari ini SEBELUM pengeluaran hari ini (sisa sebelum hari ini ÷ hari) */
   todayAllowance: number
-  /** `todayAllowance − spentToday`, dijaga ≥ 0 — angka utama kartu Jatah Hari Ini */
+  /** `todayAllowance − spentToday`, dijaga ≥ 0 - angka utama kartu Jatah Hari Ini */
   remainingToday: number
-  /** porsi JATAH HARI INI yang sudah terpakai (0..1) — dasar bar kartu Home */
+  /** porsi JATAH HARI INI yang sudah terpakai (0..1) - dasar bar kartu Home */
   todayUsedPct: number
   /** uang keluar HARI INI (yang benar-benar dikirim pemanggil) */
   spentToday: number
@@ -696,27 +696,27 @@ export function computeDailyHud({
   /** dipakai kalau `window` tidak diberikan (jangkar bulan kalender) */
   monthlyIncome?: number
   totalInstallments?: number
-  /* kewajiban celengan bulan ini — dipotong sebelum jatah harian dihitung.
+  /* kewajiban celengan bulan ini - dipotong sebelum jatah harian dihitung.
    *  Window non-bulanan memakai PRORATA dari angka ini (paket 27). */
   sinkingObligation?: number
-  /** daftar celengan sebagai sumber kewajiban — kalau diisi, `sinkingObligation`
+  /** daftar celengan sebagai sumber kewajiban - kalau diisi, `sinkingObligation`
    *  di atas DIABAIKAN dan kewajibannya dihitung dari `monthlyNeeded()` tiap
    *  celengan (`sinkingObligationOf()`). Dipakai /budget supaya celengan yang
    *  baru ditambahkan user langsung ikut terhitung. */
   sinkingFunds?: SinkingFundItem[]
   /**
-   * Uang keluar periode ini — SELALU dipakai apa adanya, termasuk untuk window
+   * Uang keluar periode ini - SELALU dipakai apa adanya, termasuk untuk window
    * bulan kalender (paket 57).
    *
    * Sebelum paket 57 argumen ini DIABAIKAN saat `window` diisi: cabang bulan
    * kalender mengambil `SPENT_THIS_MONTH` dari konstanta, jadi pengeluaran yang
    * baru dicatat user tidak pernah menurunkan jatah harian. Sekarang layar
-   * mengirim `spentInWindow(recordedTransactions(snapshot), window)` — angka
+   * mengirim `spentInWindow(recordedTransactions(snapshot), window)` - angka
    * NYATA dari ledger.
    */
   spent?: number
   /**
-   * Uang keluar HARI INI saja (paket 66) — bagian dari `spent` di atas yang
+   * Uang keluar HARI INI saja (paket 66) - bagian dari `spent` di atas yang
    * bertanggal hari ini. Dipakai kartu Home untuk menghitung "sisa jatah hari
    * ini" & bar "terpakai" yang benar-benar bergerak saat user mencatat
    * pengeluaran hari itu. Kosong (atau 0) = turunan hari-ini jatuh ke perilaku
@@ -724,7 +724,7 @@ export function computeDailyHud({
    */
   spentToday?: number
   /**
-   * Pemasukan NYATA di dalam window (paket 57) — dipakai HANYA untuk window
+   * Pemasukan NYATA di dalam window (paket 57) - dipakai HANYA untuk window
    * non-bulanan. Window bulan kalender memakai `monthlyIncome` (konfigurasi
    * user, angka bulanan). Kalau kosong, jendela non-bulanan jatuh ke kolam mock
    * `periodPool()` supaya pemakaian lama & test tetap jalan.
@@ -732,7 +732,7 @@ export function computeDailyHud({
   earned?: number
   currentDay?: number
   daysInMonth?: number
-  /** periode aktif — menimpa `currentDay`/`daysInMonth` DAN KOLAM UANG-nya
+  /** periode aktif - menimpa `currentDay`/`daysInMonth` DAN KOLAM UANG-nya
    *  (prompt 26: pemasukan & pengeluaran dihitung untuk window ini, bukan selalu
    *  sebulan). */
   window?: PeriodWindow
@@ -740,12 +740,12 @@ export function computeDailyHud({
   /* Kolam uang window aktif. Cicilan & pemasukan mengikuti ATURAN window
      (bulanan = angka konfigurasi user; non-bulanan = prorata cicilan + uang yang
      benar-benar masuk di jendela itu), sementara uang keluar SELALU nilai yang
-     dikirim pemanggil — itu yang membuat "catat Rp 50.000 → jatah harian turun"
+     dikirim pemanggil - itu yang membuat "catat Rp 50.000 → jatah harian turun"
      berlaku di semua tab, termasuk tab Bulanan. */
   const useMonthlyPool = !period || period.period === 'monthly'
   /* PEMASUKAN REAL MENANG (redesain paket 82 · round 3). Sebelum ini jendela
      bulan kalender SELALU memakai angka konfigurasi user, sehingga catatan
-     pemasukan yang BENAR-BENAR masuk di bulan itu DIABAIKAN — kartunya
+     pemasukan yang BENAR-BENAR masuk di bulan itu DIABAIKAN - kartunya
      menampilkan angka statis yang tidak sync dengan ledger (keluhan nyata:
      "kok ngga real time, jangan ada seed data"). Sekarang baris ledger NYATA
      (`earned`) dipakai lebih dulu bila ADA; angka konfigurasi hanya jadi
@@ -756,14 +756,14 @@ export function computeDailyHud({
   const installments = useMonthlyPool ? totalInstallments : periodInstallments(period)
   const spentInPeriod = spent
 
-  /* Kewajiban celengan untuk periode aktif. Ada DUA bentuk sumber yang setara —
+  /* Kewajiban celengan untuk periode aktif. Ada DUA bentuk sumber yang setara -
      daftar celengan (`sinkingFunds`, mis. state `funds` di /budget) atau angka
-     bulanannya saja (`sinkingObligation`, mis. kanon `SINKING_OBLIGATION_ALL`) —
+     bulanannya saja (`sinkingObligation`, mis. kanon `SINKING_OBLIGATION_ALL`) -
      dan dua-duanya lewat SATU rumus: `prorateMonthly()` (yang juga dipakai
      `sinkingObligationFor()` & cicilan). Tidak ada salinan logika di sini.
 
      Paket 27: sebelum ini nilainya selalu kewajiban BULAN PENUH, jadi tab
-     Mingguan memotong 3,6jt dari pemasukan seminggu — "benar menurut rumus",
+     Mingguan memotong 3,6jt dari pemasukan seminggu - "benar menurut rumus",
      tapi bukan uang minggu itu (PRD 655–681: pacing harus bisa dipercaya).
      Untuk window satu bulan penuh faktor proratanya 1, jadi `DAILY_HUD`
      (Home & tab Bulanan) tetap 3.600.000 apa adanya. */
@@ -774,7 +774,7 @@ export function computeDailyHud({
       : prorateMonthly(monthlyObligation, period, SINKING_FUND_DUE_DAYS)
     : monthlyObligation
 
-  /* PRD 2B.1/1154 — cicilan dipotong dari pool income SEBELUM dibagi hari;
+  /* PRD 2B.1/1154 - cicilan dipotong dari pool income SEBELUM dibagi hari;
      dijaga >= 0 supaya pemasukan periode yang lebih kecil dari cicilannya tidak
      berubah jadi jatah minus (dulu penjagaan ini ada di `periodPool()`) */
   const availablePool = Math.max(0, income - installments) - periodSinking
@@ -785,7 +785,7 @@ export function computeDailyHud({
   const periodDays = Math.max(1, period?.daysInPeriod ?? daysInMonth ?? DAYS_IN_MONTH)
   const daysLeft = Math.max(1, periodDays - activeDay + 1) // termasuk hari ini
   const shortfall = remaining < 0
-  // saat shortfall jatah DITAHAN (0) — jangan pernah tawarkan uang yang belum ada
+  // saat shortfall jatah DITAHAN (0) - jangan pernah tawarkan uang yang belum ada
   const dailyBudget = shortfall ? 0 : Math.max(0, Math.floor(remaining / daysLeft))
 
   /* ── TURUNAN "HARI INI" (paket 66) ────────────────────────────────────────
@@ -797,7 +797,7 @@ export function computeDailyHud({
 
      Kenapa begini: jatah yang tidak habis hari ini OTOMATIS menambah porsi
      besok (besok `spent − spentToday` bertambah & `daysLeft` berkurang), jadi
-     tetap "dinamis" — tapi pengeluarannya tidak lagi didilusi daysLeft, sehingga
+     tetap "dinamis" - tapi pengeluarannya tidak lagi didilusi daysLeft, sehingga
      mencatat Rp 600.000 langsung terlihat di angka utama. `spentToday` dijaga
      agar tidak pernah melebihi `spentInPeriod` (pengirim boleh saja hanya
      mengirim salah satunya). */
@@ -814,7 +814,7 @@ export function computeDailyHud({
     dailyBudget,
     installments,
     /* kewajiban yang BENAR-BENAR dipotong untuk window ini (prorata), bukan
-       angka bulanan — supaya copy "Setelah dipotong … & celengan …" cocok
+       angka bulanan - supaya copy "Setelah dipotong … & celengan …" cocok
        dengan kolom yang dihitung */
     sinkingObligation: periodSinking,
     spent: spentInPeriod,
@@ -827,14 +827,14 @@ export function computeDailyHud({
 }
 
 /**
- * Persentase kolam periode yang SUDAH terpakai (0..1) — dasar bar "terpakai" di
+ * Persentase kolam periode yang SUDAH terpakai (0..1) - dasar bar "terpakai" di
  * kartu Jatah Hari Ini.
  *
  * Bug yang ditutup (audit "Daily Budget Catastrophe"): kartu dulu menghitung
  * `spentToday / hud.dailyBudget`. Masalahnya `hud.dailyBudget` = `remaining /
  * daysLeft`, dan `remaining` SUDAH dikurangi `spent` (termasuk pengeluaran hari
  * ini). Pembilang ikut mengurangi penyebutnya sendiri, jadi persentasenya
- * melompat tak wajar — mis. "88% terpakai" di awal siklus padahal ruang periode
+ * melompat tak wajar - mis. "88% terpakai" di awal siklus padahal ruang periode
  * masih penuh.
  *
  * Yang benar-benar dibaca user adalah: "berapa bagian kolam uang periode ini
@@ -857,13 +857,13 @@ export function sinkingObligationOf(funds: SinkingFundItem[]): number {
 }
 
 /**
- * RINCIAN kewajiban celengan per fund — daftar yang sama dengan
+ * RINCIAN kewajiban celengan per fund - daftar yang sama dengan
  * `sinkingObligationOf()`, tapi tidak dijumlah: satu baris per celengan yang
  * masih menagih, urut dari yang paling besar.
  *
  * KENAPA ADA: satu angka gabungan ("Celengan periode ini Rp 10.666.667") tanpa
  * asal-usulnya membuat user tidak bisa berbuat apa-apa saat jatah hariannya
- * ditahan — ia tidak tahu celengan mana yang menagih, apalagi mana yang bisa
+ * ditahan - ia tidak tahu celengan mana yang menagih, apalagi mana yang bisa
  * disesuaikan. Kartu "jatah ditahan" memakai daftar ini (maks 3 baris) supaya
  * penyebabnya terbaca, bukan cuma akibatnya.
  *
@@ -889,22 +889,22 @@ export function sinkingFundBreakdown(
 
 /* ── MOCK BUDGET KATEGORI ────────────────────────────────────────────────────
    SATU daftar untuk ketiga tab periode. `period` milik tiap baris menentukan
-   dia muncul di tab mana (lihat `budgetsForPeriod`) — jadi tab Mingguan /
+   dia muncul di tab mana (lihat `budgetsForPeriod`) - jadi tab Mingguan /
    Bulanan / Siklus Gajian semuanya punya isi nyata tanpa daftar terpisah.
 
    `spent` menutup dua warna status pacing (sage & amber). Untuk melihat state
-   >= 100% — terracotta, banner over-budget, DAN tombol `Review Pengeluaran →`
-   yang membuka panel "Review Pengeluaran Hari Ini" (prompt 19) — naikkan mis.
+   >= 100% - terracotta, banner over-budget, DAN tombol `Review Pengeluaran →`
+   yang membuka panel "Review Pengeluaran Hari Ini" (prompt 19) - naikkan mis.
    `spent` Kopi jadi 310.000. */
 export const INITIAL_BUDGETS: BudgetItem[] = [
   { id: 1, category: 'Makanan', icon: '🍜', limit: 1_500_000, spent: 1_180_000, period: 'monthly', scope: 'keluarga' },
   { id: 2, category: 'Transportasi', icon: '🚗', limit: 500_000, spent: 320_000, period: 'monthly', scope: 'pribadi' },
   { id: 3, category: 'Kopi', icon: '☕', limit: 300_000, spent: 285_000, period: 'monthly', scope: 'pribadi' },
   { id: 4, category: 'Hiburan', icon: '🎮', limit: 400_000, spent: 150_000, period: 'monthly', scope: 'keluarga' },
-  /* tab Mingguan — limit per minggu (Senin–Minggu) */
+  /* tab Mingguan - limit per minggu (Senin–Minggu) */
   { id: 5, category: 'Belanja', icon: '🛍️', limit: 250_000, spent: 180_000, period: 'weekly', scope: 'pribadi' },
   { id: 6, category: 'Transportasi', icon: '🚗', limit: 200_000, spent: 96_000, period: 'weekly', scope: 'keluarga' },
-  /* tab Siklus Gajian — limit per siklus (tanggal 25 → 24) */
+  /* tab Siklus Gajian - limit per siklus (tanggal 25 → 24) */
   { id: 7, category: 'Tagihan', icon: '🧾', limit: 1_800_000, spent: 1_500_000, period: 'custom', scope: 'pribadi' },
   { id: 8, category: 'Kesehatan', icon: '💊', limit: 600_000, spent: 180_000, period: 'custom', scope: 'keluarga' },
 ]
@@ -913,19 +913,19 @@ export const INITIAL_BUDGETS: BudgetItem[] = [
    Target & current disetel supaya kewajiban celengan per bulan BULAT dan
    jumlahnya 3,6jt (lihat blok KONSTANTA UANG): Rp 400rb (Coldplay) +
    Rp 1,2jt (Dana Darurat) + Rp 2jt (iPhone). Dengan begitu jatah harian di
-   kartu Jatah Hari Ini jatuh di angka utuh — dan tetap bisa dibuat "ditahan"
+   kartu Jatah Hari Ini jatuh di angka utuh - dan tetap bisa dibuat "ditahan"
    dengan menaikkan `SPENT_THIS_MONTH`. */
 export const INITIAL_SINKING_FUNDS: SinkingFundItem[] = [
   { id: 1, name: 'Tiket Konser Coldplay', target: 3_000_000, current: 1_800_000, deadline: '2026-12-15', priority: 'tinggi', stage: 'plant', scope: 'pribadi', contributedThisMonth: false },
   { id: 2, name: 'Dana Darurat', target: 15_000_000, current: 4_200_000, deadline: '2027-06-01', priority: 'kritis', stage: 'sprout', scope: 'keluarga', contributedThisMonth: false },
-  /* deadline 4 bulan (bukan 3) supaya kewajibannya Rp 2jt — angka utuh */
+  /* deadline 4 bulan (bukan 3) supaya kewajibannya Rp 2jt - angka utuh */
   { id: 3, name: 'iPhone 16', target: 18_000_000, current: 10_000_000, deadline: '2027-01-15', priority: 'sedang', stage: 'plant', scope: 'pribadi', contributedThisMonth: false },
 ]
 
 /* ── HUD KANON (BULAN KALENDER) ─────────────────────────────────────────────
    Satu sumber untuk kartu Jatah Hari Ini di Home DAN tab Bulanan /budget:
 
-     • kewajiban celengan dihitung dari SEMUA fund — HUD ini metrik GLOBAL
+     • kewajiban celengan dihitung dari SEMUA fund - HUD ini metrik GLOBAL
        (audit UX #3), jadi ia tidak berubah-ubah mengikuti konteks uang;
      • `window: MONTHLY_WINDOW` membuat dayIndex/daysInPeriod = 27/30, persis
        seperti `CURRENT_DAY`/`DAYS_IN_MONTH`. Jadi `computeDailyHud({ window:
@@ -933,29 +933,29 @@ export const INITIAL_SINKING_FUNDS: SinkingFundItem[] = [
        IDENTIK dengan `DAILY_HUD` (acceptance: angka bulanan Home = /budget). */
 export const SINKING_OBLIGATION_ALL = sinkingObligationOf(INITIAL_SINKING_FUNDS)
 
-/** Tanggal "jatuh tempo" celengan — SENGAJA KOSONG, dan itu keputusan produk
+/** Tanggal "jatuh tempo" celengan - SENGAJA KOSONG, dan itu keputusan produk
  *  (paket 27), bukan kelalaian.
  *
  *  Celengan mock tidak punya tanggal setor wajib bulanan: `SinkingFundItem`
  *  cuma menyimpan `deadline` (kapan targetnya ingin dicapai), dan deadline itu
  *  TIDAK berarti "bayar penuh bulan ini". Kalau deadline dipakai sebagai pemicu
  *  "potong penuh", siklus gajian yang kebetulan memuat deadline akan memotong
- *  3,6jt sekaligus — persis jenis lompatan angka yang bikin user berhenti
+ *  3,6jt sekaligus - persis jenis lompatan angka yang bikin user berhenti
  *  percaya pada pacing (PRD 655–681, PRD 809–865).
  *
  *  Jadi kewajiban celengan memakai PRORATA MURNI: window membawa 1/(jumlah hari
  *  bulan itu) bagian tiap bulan yang disentuhnya. Asumsi ini yang paling
- *  mungkin direvisi saat ada fitur "tanggal setor rutin per celengan" — ubah
+ *  mungkin direvisi saat ada fitur "tanggal setor rutin per celengan" - ubah
  *  konstanta ini jadi daftar tanggalnya, dan rumusnya sudah siap (helper yang
  *  sama dengan cicilan). */
 export const SINKING_FUND_DUE_DAYS: number[] = []
 
 /**
- * Kewajiban celengan untuk satu WINDOW (paket 27) — satu pintu untuk pemanggil
+ * Kewajiban celengan untuk satu WINDOW (paket 27) - satu pintu untuk pemanggil
  * yang punya daftar celengan sendiri (mis. state `funds` di /budget).
  *
  * Isinya = `sinkingObligationOf(funds)` (kewajiban bulanan) dipotong dengan
- * `prorateMonthly()` — rumus yang SAMA dengan cicilan, jadi tidak ada dua
+ * `prorateMonthly()` - rumus yang SAMA dengan cicilan, jadi tidak ada dua
  * perhitungan yang bisa berbeda. `computeDailyHud()` memakai jalan yang sama
  * untuk argumen `sinkingObligation`-nya, sehingga angka kartu Jatah Hari Ini dan
  * angka yang dihitung halaman selalu identik.
@@ -968,7 +968,7 @@ export function sinkingObligationFor(
 }
 
 /**
- * KANON DEMO bulan kalender (`CONTEXT-WAJIB` §10.1) — HITUNGAN CONTOH, bukan
+ * KANON DEMO bulan kalender (`CONTEXT-WAJIB` §10.1) - HITUNGAN CONTOH, bukan
  * angka yang dibaca layar (paket 57).
  *
  * Isinya = `computeDailyHud()` dengan seluruh argumen kanon demo:
@@ -994,7 +994,7 @@ export const DAILY_HUD = computeDailyHud({
 /* ── RIWAYAT SETORAN CELENGAN (mock) ─────────────────────────────────────────
    Sumber kebenaran daftar setoran di halaman detail /budget/[id].
 
-   Arah produksi (saat Supabase aktif) — tabel `sinking_fund_contributions`:
+   Arah produksi (saat Supabase aktif) - tabel `sinking_fund_contributions`:
      id uuid pk · fund_id uuid fk→sinking_funds · user_id uuid fk
      wallet_id uuid fk→wallets · amount numeric · occurred_at date · note text
    Query halaman detail:
@@ -1007,10 +1007,10 @@ export const DAILY_HUD = computeDailyHud({
    bercerita beda dari halaman induk /budget:
      1. Jumlah `amount` tiap fund == `SinkingFundItem.current` fund itu, jadi
         "terkumpul" di hero dan daftar setoran selalu sinkron.
-     2. Semua setoran terakhir jatuh di BULAN SEBELUMNYA — itu penjelas jujur
+     2. Semua setoran terakhir jatuh di BULAN SEBELUMNYA - itu penjelas jujur
         kenapa `contributedThisMonth` masih false di halaman induk (yang memicu
         nudge Zona B + kewajiban celengan di Jatah Hari Ini).
-   Konsekuensinya semua celengan mock memang "telat" (≥ 2 minggu) — itu state
+   Konsekuensinya semua celengan mock memang "telat" (≥ 2 minggu) - itu state
    yang mau didemokan; begitu user setor dari halaman detail, nudge-nya hilang
    sendiri karena setoran baru bertanggal hari ini. */
 export interface FundContribution {
@@ -1019,30 +1019,30 @@ export interface FundContribution {
   /** tanggal lokal `YYYY-MM-DD` */
   date: string
   amount: number
-  /** id dompet sumber — cocok dengan `WALLET_SOURCES` */
+  /** id dompet sumber - cocok dengan `WALLET_SOURCES` */
   walletId: string
   /**
    * `in` = setor (uang keluar dari dompet), `out` = tarik (uang kembali ke
-   * dompet). Baris lama tidak punya field ini dan SELALU dibaca sebagai `in` —
+   * dompet). Baris lama tidak punya field ini dan SELALU dibaca sebagai `in` -
    * begitulah keadaannya dulu, dan menebak sebaliknya akan mengubah arti riwayat
    * yang sudah ada.
    */
   direction?: 'in' | 'out'
-  /** id baris `goal_contributions` di Supabase (uuid) — lihat `SinkingFundItem.remoteId` */
+  /** id baris `goal_contributions` di Supabase (uuid) - lihat `SinkingFundItem.remoteId` */
   remoteId?: string
 }
 
 export const FUND_CONTRIBUTIONS: FundContribution[] = [
-  /* 1 · Tiket Konser Coldplay — 4 setoran, total 1.800.000 (= current) */
+  /* 1 · Tiket Konser Coldplay - 4 setoran, total 1.800.000 (= current) */
   { id: 1, fundId: 1, date: '2026-05-20', amount: 300_000, walletId: 'bca' },
   { id: 2, fundId: 1, date: '2026-06-18', amount: 500_000, walletId: 'bca' },
   { id: 3, fundId: 1, date: '2026-07-15', amount: 500_000, walletId: 'gopay' },
   { id: 4, fundId: 1, date: '2026-08-22', amount: 500_000, walletId: 'bca' },
-  /* 2 · Dana Darurat — 3 setoran, total 4.200.000 (= current) */
+  /* 2 · Dana Darurat - 3 setoran, total 4.200.000 (= current) */
   { id: 5, fundId: 2, date: '2026-04-05', amount: 1_200_000, walletId: 'bca' },
   { id: 6, fundId: 2, date: '2026-06-15', amount: 1_500_000, walletId: 'bca' },
   { id: 7, fundId: 2, date: '2026-08-30', amount: 1_500_000, walletId: 'tunai' },
-  /* 3 · iPhone 16 — 4 setoran, total 10.000.000 (= current) */
+  /* 3 · iPhone 16 - 4 setoran, total 10.000.000 (= current) */
   { id: 8, fundId: 3, date: '2026-03-10', amount: 2_000_000, walletId: 'bca' },
   { id: 9, fundId: 3, date: '2026-05-12', amount: 2_000_000, walletId: 'bca' },
   { id: 10, fundId: 3, date: '2026-07-20', amount: 3_000_000, walletId: 'bca' },
@@ -1096,7 +1096,7 @@ export function budgetCategoryOfTransaction(category: string): string {
   if (!label) return 'Lainnya'
   if (label.toLowerCase() === 'kopi & minuman') return 'Kopi'
   /* label KASAR dari data lama / hasil AI ("Makanan", "Transportasi", …) sudah
-     sama dengan nama kategori budget — jangan dilempar ke grup lebih dulu. */
+     sama dengan nama kategori budget - jangan dilempar ke grup lebih dulu. */
   const direct = BUDGET_CATEGORY_OPTIONS.find(
     (option) => option.label.toLowerCase() === label.toLowerCase(),
   )
@@ -1121,19 +1121,19 @@ export const BUDGET_PERIOD_OPTIONS: { id: BudgetPeriod; label: string }[] = [
 
 /* ── JEMBATAN INSIGHT → SHEET TAMBAH BUDGET (prompt 24) ─────────────────────
    Insight "Spending Spike: Kopi" di /history mengajak user MENGATUR LIMIT, dan
-   itu harus jadi sheet tambah budget yang benar-benar terbuka — dulu aksinya
+   itu harus jadi sheet tambah budget yang benar-benar terbuka - dulu aksinya
    cuma toast "segera tersedia".
 
    Kenapa lewat URL (`/budget?add=Kopi`) dan bukan tulis ke localStorage:
    daftar budget mock hidup di state `BudgetScreen` (/budget). Budget yang
-   ditulis dari /history ke localStorage TIDAK dibaca halaman mana pun — user
+   ditulis dari /history ke localStorage TIDAK dibaca halaman mana pun - user
    akan menyimpan sesuatu yang tidak pernah muncul lagi (janji palsu, persis
    yang dilarang aturan "jangan ada tombol mati"). Dengan membawa kategorinya
    lewat URL, budget-nya mendarat di satu-satunya tempat yang memilikinya: sheet
    terbuka sudah terisi kategori, dan begitu disimpan barisnya langsung tampil. */
 export const BUDGET_ADD_PARAM = 'add'
 
-/** tautan `+ Tambah budget` untuk satu kategori — dipakai kartu Insight di /history */
+/** tautan `+ Tambah budget` untuk satu kategori - dipakai kartu Insight di /history */
 export function budgetAddHref(categoryLabel: string): string {
   return `/budget?${BUDGET_ADD_PARAM}=${encodeURIComponent(categoryLabel)}`
 }
@@ -1141,14 +1141,14 @@ export function budgetAddHref(categoryLabel: string): string {
 /* ── JEMBATAN HOME → SHEET CELENGAN (paket 29) ───────────────────────────────
    Tombol `+` di kartu "Tabungan Impian" Home dulu MATI. Pilihannya dua: buka
    `AddGoalSheet` langsung dari Home (tapi celengan itu milik state `funds` di
-   /budget — menyimpannya dari Home berarti menulis ke tempat yang tidak dibaca
+   /budget - menyimpannya dari Home berarti menulis ke tempat yang tidak dibaca
    halaman mana pun: janji palsu), atau bawa user ke halaman yang MEMILIKI
    datanya sambil membuka sheet-nya. Yang kedua dipakai, dan caranya sama persis
    dengan `budgetAddHref()` di atas: lewat URL, divalidasi di route, lalu
    diteruskan sebagai prop awal ke komponen halaman.
 
    Bedanya cuma satu: parameter ini tidak butuh nilai (tidak ada kategori yang
-   harus dibawa), jadi isinya `1` — "tolong buka sheet buat celengan". */
+   harus dibawa), jadi isinya `1` - "tolong buka sheet buat celengan". */
 export const BUDGET_PLANT_PARAM = 'tanam'
 
 /** tautan `+ Buat celengan` dari Home → /budget dengan sheet celengan terbuka */
@@ -1159,7 +1159,7 @@ export function budgetPlantHref(): string {
 /**
  * Jalan keluar dari kartu Jatah Hari Ini menuju konfigurasi uang user (paket 57).
  *
- * Rutenya `/settings/profile` — panel "Profil & Akun", tempat field PEMASUKAN
+ * Rutenya `/settings/profile` - panel "Profil & Akun", tempat field PEMASUKAN
  * BULANAN + TOTAL CICILAN BULANAN hidup. Sejak indeks `/settings` dipakai
  * sebagai DAFTAR MENU di mobile, menaut ke sana berarti mendarat di daftar yang
  * harus diketuk sekali lagi; deep-link ini langsung membuka panelnya di mobile
@@ -1168,7 +1168,7 @@ export function budgetPlantHref(): string {
  */
 export const MONEY_SETTINGS_HREF = '/settings/profile'
 
-/** baca parameter URL apa pun menjadi boolean — `?tanam=1` / `?tanam=true` */
+/** baca parameter URL apa pun menjadi boolean - `?tanam=1` / `?tanam=true` */
 export function flagParamOf(value: string | string[] | undefined): boolean {
   const raw = Array.isArray(value) ? value[0] : value
   const normalized = raw?.trim().toLowerCase()
@@ -1177,23 +1177,23 @@ export function flagParamOf(value: string | string[] | undefined): boolean {
 
 /* ── SATU KATEGORI = SATU LIMIT (paket 28) ───────────────────────────────────
    Insight "Spending Spike: Kopi" di /history mengajak user MENGATUR LIMIT lewat
-   `/budget?add=Kopi`, tetapi sheet-nya selalu mode TAMBAH — padahal
+   `/budget?add=Kopi`, tetapi sheet-nya selalu mode TAMBAH - padahal
    `INITIAL_BUDGETS` sudah punya baris Kopi. Hasilnya dua baris untuk kategori
    yang sama: limit jadi ambigu, pacing per kategori bercabang, dan user tidak
    punya cara menghapusnya dengan yakin. Menambah data yang bertentangan dengan
    data yang sudah ada adalah cara tercepat kehilangan kepercayaan user
-   (kanon "jujur di setiap klaim", PRD 244) — jadi aturannya ditetapkan di sini.
+   (kanon "jujur di setiap klaim", PRD 244) - jadi aturannya ditetapkan di sini.
 
    Aturannya: satu kategori = satu limit **per konteks uang** (pribadi /
    keluarga / bersama). Konteks jadi batasnya karena halaman Budget sendiri
-   menyaring daftar per konteks — dan mock repo ini memang begitu: 'Transportasi'
+   menyaring daftar per konteks - dan mock repo ini memang begitu: 'Transportasi'
    punya baris bulanan (pribadi) DAN baris mingguan (keluarga); kalau aturannya
    dibuat global, data mock-nya sendiri langsung melanggar. Yang benar-benar
    dilarang: kategori muncul DUA KALI di ruang yang sama-sama dilihat user.
 
    Konsekuensinya PERIODE tidak ikut jadi kunci: kalau Kopi cuma ada sebagai
    limit mingguan, mengatur ulang limitnya mengubah baris ITU (periodenya ikut
-   tampil & bisa diganti di sheet) — bukan menambah baris bulanan kedua. */
+   tampil & bisa diganti di sheet) - bukan menambah baris bulanan kedua. */
 
 /** cari baris budget satu kategori di dalam daftar yang diberikan.
  *  Perbandingan label tidak peduli huruf besar/kecil & spasi pinggir, karena
@@ -1208,7 +1208,7 @@ export function findBudgetByCategory(
 }
 
 /**
- * Keputusan mode sheet untuk satu kategori — inilah yang mencegah baris ganda.
+ * Keputusan mode sheet untuk satu kategori - inilah yang mencegah baris ganda.
  *
  * `budgets` yang dikirim adalah daftar yang SAMA dengan yang dibaca kartu
  * kategori (sudah disaring konteks uang), jadi "sudah ada" di sini berarti
@@ -1228,7 +1228,7 @@ export function budgetSheetMode(
  * Kategori yang sudah ada di konteks itu → barisnya DIPERBARUI (`id` & `spent`
  * tetap, jadi riwayat pengeluaran kategori itu tidak hilang); kategori baru →
  * baris ditambahkan dengan `spent` 0. Karena keputusan ini ada di satu fungsi
- * murni, tidak ada cabang di komponen yang bisa lupa memeriksanya — dan
+ * murni, tidak ada cabang di komponen yang bisa lupa memeriksanya - dan
  * aturannya bisa diuji tanpa browser (dipakai di validasi paket 28).
  *
  * `mode` yang dikembalikan adalah mode yang BENAR-BENAR terjadi. Komponen
@@ -1236,7 +1236,7 @@ export function budgetSheetMode(
  *
  * `takenIds` (paket 60): id yang PERNAH dipakai di sesi ini walau barisnya sudah
  * dicabut user (`removeBudget()`). Tanpa daftar itu, id baris yang baru saja
- * dihapus akan dipakai ulang oleh budget berikutnya — dan tombol Undo yang
+ * dihapus akan dipakai ulang oleh budget berikutnya - dan tombol Undo yang
  * masih hidup bisa memulihkan baris lama ke id yang sekarang milik kategori
  * lain. Daftarnya dikirim halaman sebagai argumen supaya aturannya tetap murni
  * dan bisa diuji tanpa browser; pemanggil lama tidak berubah (`[]` = perilaku
@@ -1261,7 +1261,7 @@ export function applyBudgetSave(
   }
 
   /* id tertinggi dihitung dari baris yang MASIH tampil DITAMBAH id yang sudah
-     dipensiunkan — inilah yang membuat id tidak pernah dipakai dua kali. */
+     dipensiunkan - inilah yang membuat id tidak pernah dipakai dua kali. */
   const id =
     Math.max(0, ...budgets.map((item) => item.id), ...takenIds) + 1
   return { budgets: [...budgets, { ...data, id, spent: 0 }], mode: 'create', id }
@@ -1270,7 +1270,7 @@ export function applyBudgetSave(
 /* ── HAPUS BUDGET KATEGORI (paket 60 · 60.1 · AUDIT §4 aturan hapus) ─────────
    Temuan audit: `applyBudgetSave()` cuma punya mode `create`/`edit`, dan di
    seluruh repo tidak ada satu pun fungsi hapus budget. Artinya user bisa
-   MEMBUAT target tapi tidak bisa mencabutnya — padahal kategori budget adalah
+   MEMBUAT target tapi tidak bisa mencabutnya - padahal kategori budget adalah
    janji yang dia pasang sendiri, dan janji yang tidak bisa dibatalkan bukan
    janji.
 
@@ -1280,7 +1280,7 @@ export function applyBudgetSave(
         `limit`/`spent` adalah batas tampilan + angka pacing; yang dihitung dari
         uang sungguhan adalah `lib/money/ledger.ts` (saldo) dan `computeDailyHud()`
         (jatah, dari pemasukan − cicilan − celengan − pengeluaran ledger). Jadi
-        mencabut budget hanya mencabut target user — kalimat itu wajib terbaca di
+        mencabut budget hanya mencabut target user - kalimat itu wajib terbaca di
         dialog (`BUDGET_DELETE_COPY.note`) supaya user tidak mengharapkan saldo
         naik.
      2. Undo memulihkan URUTAN aslinya. Karena itu `removed` menyimpan baris dan
@@ -1308,7 +1308,7 @@ export function removeBudget(budgets: BudgetItem[], id: number): BudgetRemoval {
 }
 
 /** Undo hapus: kembalikan baris ke POSISI aslinya. Baris yang id-nya sudah ada
- *  lagi (mis. tombol Undo ditekan dua kali) diabaikan — tidak ada duplikat. */
+ *  lagi (mis. tombol Undo ditekan dua kali) diabaikan - tidak ada duplikat. */
 export function restoreBudget(
   budgets: BudgetItem[],
   removal: { item: BudgetItem; index: number },
@@ -1328,7 +1328,7 @@ export function categoryOptionOf(label: string | undefined | null): { label: str
   return BUDGET_CATEGORY_OPTIONS.find((option) => option.label.toLowerCase() === wanted) ?? null
 }
 
-/* ── PRIORITAS CELENGAN — badge & dot, semua warna dari design system ─────── */
+/* ── PRIORITAS CELENGAN - badge & dot, semua warna dari design system ─────── */
 export const PRIORITY_OPTIONS: {
   id: GoalPriority
   label: string
@@ -1349,7 +1349,7 @@ export function priorityStyle(priority: GoalPriority) {
    Kartu "Tabungan Impian" di Home dan papan "Puzzle kamu" harus
    membaca daftar yang SAMA dengan /budget & /budget/<id>. Dulu dua-duanya punya
    daftar tampilan sendiri (nama & nominal yang tidak ada di
-   `INITIAL_SINKING_FUNDS`) — akibatnya tautannya cuma bisa menunjuk /budget
+   `INITIAL_SINKING_FUNDS`) - akibatnya tautannya cuma bisa menunjuk /budget
    generik, dan label yang tidak bisa ditemukan user di halaman tujuan itu persis
    yang dilarang kanon "jujur di setiap klaim" (PRD 244).
 
@@ -1357,7 +1357,7 @@ export function priorityStyle(priority: GoalPriority) {
    mini-nya. Keduanya logika murni di lapis data supaya aturan pemilihannya
    terbaca sekali dan bisa dipakai lebih dari satu kartu Home. */
 
-/** bobot "mendesak" prioritas celengan — makin besar makin mendesak. Ditulis
+/** bobot "mendesak" prioritas celengan - makin besar makin mendesak. Ditulis
  *  eksplisit (bukan mengandalkan urutan array pil `PRIORITY_OPTIONS`) supaya
  *  mengubah urutan tampilan pil tidak diam-diam mengubah pilihan kartu Home. */
 export const PRIORITY_RANK: Record<GoalPriority, number> = {
@@ -1379,7 +1379,7 @@ function highestProgress(funds: SinkingFundItem[]): SinkingFundItem | null {
  * Celengan yang jadi WAJAH kartu Tabungan Impian di Home.
  *
  * Aturannya (PRD 178–191: kartu ringkasan = nudge, bukan pajangan): prioritas
- * `'kritis'` lebih dulu — kalau ada beberapa, progres tertinggi yang menang;
+ * `'kritis'` lebih dulu - kalau ada beberapa, progres tertinggi yang menang;
  * kalau tidak ada yang kritis, progres tertinggi dari SELURUH daftar (bukan
  * "prioritas tertinggi yang ada", karena itu bisa memilih celengan yang baru
  * 10% hanya karena labelnya 'tinggi').
@@ -1392,7 +1392,7 @@ export function heroFundOf(
 }
 
 /** urutan baris mini di kartu Home: prioritas dulu (kritis → rendah), lalu
- *  progres tertinggi. Progresnya langsung dari `fundPercent()` — tidak ada
+ *  progres tertinggi. Progresnya langsung dari `fundPercent()` - tidak ada
  *  rumus kedua yang bisa berbeda dari halaman detail. */
 export function sortFundsByUrgency(
   funds: SinkingFundItem[] = INITIAL_SINKING_FUNDS,
@@ -1403,7 +1403,7 @@ export function sortFundsByUrgency(
   )
 }
 
-/* ── METAFORA PUZZLE — tahap susunan celengan (PRD 2C.3) ────────────────────
+/* ── METAFORA PUZZLE - tahap susunan celengan (PRD 2C.3) ────────────────────
    Dulu tabel ini bernama tahap "tanaman" (Baru ditanam → TERCAPAI). Sejak
    metaforanya berganti jadi puzzle, labelnya bicara soal KEPINGAN; nilai
    internalnya (`seed`/`sprout`/`plant`/`flower`/`bloom`) sengaja TIDAK diubah
@@ -1419,7 +1419,7 @@ export const PLANT_STAGES: Record<PlantStage, { icon: string; label: string }> =
 
 /** budget PlantStage → tahap ilustrasi SVG (plant-illustration: 1..4).
  *  Dipakai kartu Celengan di list view supaya progres digambar sebagai
- *  TANAMAN (kanon PRD 2C.3 — SVG statis di list), bukan progress bar generik. */
+ *  TANAMAN (kanon PRD 2C.3 - SVG statis di list), bukan progress bar generik. */
 export const PLANT_STAGE_INDEX: Record<PlantStage, 1 | 2 | 3 | 4> = {
   seed: 1,
   sprout: 2,
@@ -1438,10 +1438,10 @@ export function plantStageFrom(current: number, target: number): PlantStage {
   return 'seed'
 }
 
-/* ── SUMBER DOMPET untuk setoran (mock — disamakan dengan halaman Dompet) ───
+/* ── SUMBER DOMPET untuk setoran (mock - disamakan dengan halaman Dompet) ───
    Tile berwarna brand supaya pemilih dompet terasa hidup, bukan dropdown abu-abu.
    CATATAN (paket 46): daftar ini adalah PILIHAN yang bisa ditekan user di sheet
-   "Setor" & "Buat Celengan" — jangan tambahkan sumber yang bukan dompet di sini.
+   "Setor" & "Buat Celengan" - jangan tambahkan sumber yang bukan dompet di sini.
    Sumber non-dompet (mis. sisa budget dari Sapu Bersih) ada di
    `CONTRIBUTION_SOURCES` di bawah dan HANYA dipakai untuk membaca riwayat. */
 export const WALLET_SOURCES: { id: string; name: string; kind: string; tile: string; dot: string }[] = [
@@ -1450,11 +1450,11 @@ export const WALLET_SOURCES: { id: string; name: string; kind: string; tile: str
   { id: 'tunai', name: 'Tunai', kind: 'Uang cash', tile: 'bg-cantelope/15 text-cantelope ring-cantelope/15', dot: 'bg-cantelope' },
 ]
 
-/** id sumber setoran "Sisa budget" — dipakai `sweepIntoFund()` di funds-store */
+/** id sumber setoran "Sisa budget" - dipakai `sweepIntoFund()` di funds-store */
 export const SWEEP_SOURCE_ID = 'sweep'
 
 /**
- * Sumber setoran yang BUKAN dompet — hanya untuk menampilkan riwayat setoran.
+ * Sumber setoran yang BUKAN dompet - hanya untuk menampilkan riwayat setoran.
  *
  * Sapu Bersih (3G) memindahkan sisa limit kategori ke celengan; uangnya tidak
  * keluar dari satu dompet, jadi baris riwayatnya tidak boleh menyebut BCA/GoPay
@@ -1474,7 +1474,7 @@ export const CONTRIBUTION_SOURCES: { id: string; name: string; kind: string; til
 
 
 /* ── COPY TETAP (social proof & nudge) ─────────────────────────────────────
-   PAKET 78 — dua kalimat ini DIPENDEKKAN (bukan dihapus) mengikuti permintaan
+   PAKET 78 - dua kalimat ini DIPENDEKKAN (bukan dihapus) mengikuti permintaan
    pemilik produk: "strip out unnecessary text". Panjang aslinya dua baris di
    layar 375px, dan keduanya cuma mengulang hal yang sudah terbaca dari kartu
    celengan di atasnya. Nadanya tetap sama (PRD 2C.4: tidak menghakimi). */
@@ -1488,42 +1488,42 @@ export const NUDGE_COPY =
    Tidak boleh ada satu kalimat pun langsung di JSX. Nada PRD 2B.3: saat tidak
    ada pemasukan, angka jatah DISEMBUNYIKAN (jangan pernah "Rp 0/hari"), dan
    saat pemasukan masuk di tengah periode, user diberi tahu kenapa angkanya
-   berubah — tanpa menghakimi. */
+   berubah - tanpa menghakimi. */
 export const HUD_COPY = {
   title: 'Jatah Hari Ini',
   /**
-   * PAKET 60.3 — `pin`/`pinned` DIHAPUS dari sini beserta tombolnya.
+   * PAKET 60.3 - `pin`/`pinned` DIHAPUS dari sini beserta tombolnya.
    *
    * Tombol "Pin ke Dashboard" dulu hanya membalik `useState` di halaman
    * /budget: `DailyHudCard` di Home tidak menerima prop `pinned` dan tidak
    * membaca penyimpanan apa pun, jadi menekannya TIDAK mengubah satu piksel pun
-   * di Dashboard — pelanggaran kanon "jujur di setiap klaim" (PRD 244).
+   * di Dashboard - pelanggaran kanon "jujur di setiap klaim" (PRD 244).
    *
    * Dua jalan keluarnya: (a) menyimpan pin ke konfigurasi uang user dan membuat
    * Home benar-benar menaikkan kartunya, atau (b) menghapus tombolnya. Yang
-   * dipilih adalah (b) — lihat laporan 60 §3 untuk alasannya (paket 58 sudah
+   * dipilih adalah (b) - lihat laporan 60 §3 untuk alasannya (paket 58 sudah
    * memutuskan urutan kartu Home dan kartu ini memang TURUN ke baris kedua
    * dengan sengaja; pin yang bisa melawan keputusan itu = dua sumber kebenaran
    * untuk satu tata letak). */
   /** netral periode: benar untuk tab mingguan / bulanan / siklus gajian */
   remainingLead: 'Sisa periode:',
-  /** caption di bawah cincin — menegaskan angka itu PEMAKAIAN HARI INI (redesain 82) */
+  /** caption di bawah cincin - menegaskan angka itu PEMAKAIAN HARI INI (redesain 82) */
   todayCaption: 'hari ini',
-  /** label bar pemakaian PERIODE (bukan hari ini) — menjawab "kepakai berapa %" */
+  /** label bar pemakaian PERIODE (bukan hari ini) - menjawab "kepakai berapa %" */
   periodUsed: (pct: number) => `${pct}% terpakai periode ini`,
   /** aria-label cincin pemakaian jatah hari ini di kartu /budget (redesain 82) */
   ringAria: (pct: number) => `Jatah hari ini terpakai ${pct} persen`,
   poolNote: (installmentsLabel: string, obligationLabel: string) =>
     `Setelah dipotong cicilan ${installmentsLabel} & celengan ${obligationLabel}`,
-  /** Dry Spell — menggantikan SELURUH HUD (tanpa Rp 0/hari) */
+  /** Dry Spell - menggantikan SELURUH HUD (tanpa Rp 0/hari) */
   drySpellTitle: 'Belum ada pemasukan di periode ini.',
   drySpellCta: '+ Catat Pemasukan',
   drySpellA11y: 'Belum ada pemasukan di periode ini',
   /**
-   * "BELUM DIATUR" — keadaan yang paling sering terjadi sekarang (paket 57).
+   * "BELUM DIATUR" - keadaan yang paling sering terjadi sekarang (paket 57).
    *
    * Dibedakan dari Dry Spell: kalau pemasukan bulanan belum pernah diisi, jatah
-   * harian memang TIDAK BISA dihitung dari apa pun — dan menampilkan angka
+   * harian memang TIDAK BISA dihitung dari apa pun - dan menampilkan angka
    * contoh dari konstanta demo adalah klaim palsu yang jadi temuan audit AKAR D.
    * Jadi kartunya jujur menyebut kenapa kosong + satu jalan keluar (Pengaturan).
    */
@@ -1541,10 +1541,10 @@ export const HUD_COPY = {
    * ── KENAPA KALIMAT INI DIUBAH (keluhan pemilik produk: "maksud jatah ditahan
    *    tuh kaya gimana? apakah ada kesalahan disini?") ────────────────────────
    * Versi lama berbunyi "Saldo tidak cukup untuk penuhi target celengan bulan
-   * ini" — padahal `computeDailyHud()` TIDAK PERNAH membaca saldo dompet. Yang
+   * ini" - padahal `computeDailyHud()` TIDAK PERNAH membaca saldo dompet. Yang
    * dihitung: pemasukan periode ini − cicilan − kewajiban celengan −
    * pengeluaran. Akibatnya user yang dompetnya berisi puluhan juta tetap membaca
-   * "saldo tidak cukup" — kalimat yang salah menyebut SEBAB. Sekarang kalimatnya
+   * "saldo tidak cukup" - kalimat yang salah menyebut SEBAB. Sekarang kalimatnya
    * menyebut bahan yang benar-benar dipakai rumus; nominalnya dirinci di kartu
    * (`shortfallLedger`) supaya bisa dicocokkan sendiri oleh user.
    */
@@ -1574,13 +1574,13 @@ export const HUD_COPY = {
    Kartu Home memakai angka kanon yang SAMA (`DAILY_HUD` lewat `computeDailyHud`),
    tapi bentuknya ringkas: satu angka + satu bar.
 
-   PAKET 66 — kartu ini dipangkas sesuai permintaan pemilik produk:
+   PAKET 66 - kartu ini dipangkas sesuai permintaan pemilik produk:
      · subjudul "Budget harian dinamis"          → DIHAPUS (judul sudah jelas);
      · baris "Sisa bulan … · n hari lagi · Cicilan terpotong …" → DIHAPUS;
      · tautan "Atur pemasukan & cicilan"          → DIHAPUS (sudah bisa diatur di
        Pengaturan; tautan berulang di kartu cuma menambah teks);
      · angka utama = `remainingToday` ("sisa jatah HARI INI"), bar = `todayUsedPct`
-       — dua-duanya bergerak begitu user mencatat pengeluaran HARI INI;
+       - dua-duanya bergerak begitu user mencatat pengeluaran HARI INI;
      · caption "sisa jatah hari ini" di samping angka → DIHAPUS (judul kartu
        sudah menyebut hal yang sama). */
 export type HudStatus = 'onTrack' | 'approaching' | 'over'
@@ -1589,26 +1589,26 @@ export const HOME_HUD_COPY = {
   title: 'Jatah Hari Ini',
   /* bar mengukur PEMAKAIAN JATAH HARI INI (paket 66), bukan pemakaian kolam
      periode: pembilang & penyebutnya dari hari yang sama, jadi satu catatan
-     langsung terlihat menggerakkan bar — tanpa mengubah rumus periode yang
+     langsung terlihat menggerakkan bar - tanpa mengubah rumus periode yang
      dipakai /budget (`periodUsagePct` tetap ada & tetap diuji di sana). */
   usedCaption: 'terpakai',
   /* Label tiga angka pendukung (revisi "space kosong" di Dashboard): angka
      yang sudah keluar hari ini, jatah hari ini, dan sisa hari periode aktif.
-     Semuanya turunan `computeDailyHud()` — bukan angka baru. */
+     Semuanya turunan `computeDailyHud()` - bukan angka baru. */
   spentTodayLabel: 'Keluar hari ini',
   daysLeftLabel: 'Sisa periode',
   /** satuan setelah angka `hud.daysLeft` (label + satuan dipisah supaya
    *  angka & satuannya bisa diberi bobot berbeda) */
   daysLeftSuffix: 'hari',
   reviewCta: 'Review Pengeluaran Hari Ini',
-  /* TIGA NADA, TIGA KALIMAT — ditulis seperti sahabat yang menepuk pundak, bukan
+  /* TIGA NADA, TIGA KALIMAT - ditulis seperti sahabat yang menepuk pundak, bukan
      seperti alarm. Aturannya sama dengan kanon 2B.2: tidak ada kata "habis",
      tidak ada nada menghakimi, dan keadaan terburuk pun tetap punya jalan keluar.
      `label` sengaja pendek karena dipakai sebagai chip di samping cincin. */
   status: {
     onTrack: { label: 'Aman', ring: '#b5b987', copy: 'Masih banyak ruang hari ini! 🧩' },
     approaching: {
-      /* dulu "Hampir habis" — diganti supaya tidak ada kata "habis" (kanon 2B.2:
+      /* dulu "Hampir habis" - diganti supaya tidak ada kata "habis" (kanon 2B.2:
          nada nurturing, bukan mengancam) */
       label: 'Pelan-pelan',
       ring: '#ffb885',
@@ -1622,20 +1622,20 @@ export const HOME_HUD_COPY = {
   },
 } as const
 
-/* ── VISUALISASI JATAH HARIAN — METER SEGMEN (paket 76) ─────────────────────
+/* ── VISUALISASI JATAH HARIAN - METER SEGMEN (paket 76) ─────────────────────
    Permintaan pemilik produk: penjelasan teks yang berat diganti SATU visual
    premium. Dua kartu "Jatah Hari Ini" (Dashboard `daily-hud-card` & /budget
    `daily-hud-summary`) sekarang menggambar bar SEGMEN `h-2` yang sama, dan
-   keduanya membaca porsi yang SAMA (`todayUsedPct` dari `computeDailyHud`) —
+   keduanya membaca porsi yang SAMA (`todayUsedPct` dari `computeDailyHud`) -
    jadi tidak ada dua meter yang bisa bercerita beda.
 
    Aturan visualnya SENGAJA dipisah jadi fungsi MURNI di sini (bukan ditulis di
-   JSX komponen), supaya bisa diuji tanpa DOM — pola yang sama dengan
+   JSX komponen), supaya bisa diuji tanpa DOM - pola yang sama dengan
    `periodUsagePct` & `nextNavCompact`: satu aturan, satu tempat, satu test. */
 export const HUD_METER_SEGMENTS = 12
 
 /**
- * Status warna kanon PRD 2B.2 dari porsi terpakai (0..1) — SATU tempat.
+ * Status warna kanon PRD 2B.2 dari porsi terpakai (0..1) - SATU tempat.
  *
  * Ambangnya tidak berubah dari yang berlaku sebelumnya (kartu Home memakai
  * batas yang sama): < 75% aman (sage), < 100% mendekat (amber), ≥ 100% lewat
@@ -1662,7 +1662,7 @@ export interface HudMeterModel {
  *
  * `usedPct > 0` SELALU mengisi MINIMAL satu segmen: pengeluaran sekecil Apa pun
  * harus terlihat, jangan sampai bar tampak "kosong" padahal hari ini sudah ada
- * catatan (kanon "jujur di setiap klaim" — visual yang bohong = angka yang
+ * catatan (kanon "jujur di setiap klaim" - visual yang bohong = angka yang
  * bohong). Nilai di luar 0..1 (mis. over-budget) dijepit supaya meter tidak
  * pernah melebar keluar kontainernya.
  */
@@ -1674,7 +1674,7 @@ export function hudMeter(usedPct: number, total = HUD_METER_SEGMENTS): HudMeterM
 }
 
 /* ── COPY NUDGE CELENGAN DI BERANDA (banner `home-banner.tsx`) ──────────────
-   Dulu judul, badan, dan label tombol banner ini ditulis langsung di JSX —
+   Dulu judul, badan, dan label tombol banner ini ditulis langsung di JSX -
    satu-satunya banner Home yang copy-nya tidak lewat `lib/data/*`. Sekarang ikut
    aturan repo, dan CTA-nya menunjuk halaman yang benar-benar memegang aksi setor
    (/budget → kartu Celengan Impian, satu-satunya tempat state dana hidup),
@@ -1696,11 +1696,11 @@ export const SINKING_NUDGE_COPY = {
    ✨; sekarang panelnya benar-benar ada (`components/catetind/spending-review-sheet.tsx`)
    dan CTA di Zona A + kartu kategori membukanya. Kalimat per kondisi TIDAK
    dikarang: disalin apa adanya dari tabel PRD 2B.4 (AI Coach Responses) dan
-   PRD 2B.3 (Dry Spell) — termasuk baris "tiga hari terakhir", satu-satunya
+   PRD 2B.3 (Dry Spell) - termasuk baris "tiga hari terakhir", satu-satunya
    balasan over di tabel itu. */
 /** Ambang catatan sehari sebelum panel boleh menyimpulkan POLA (PRD 2A.5:
  *  "Jangan pernah berikan false insight"). Di bawah angka ini panel cuma bilang
- *  apa adanya — bukan menebak kategori paling boros dari satu-dua catatan. */
+ *  apa adanya - bukan menebak kategori paling boros dari satu-dua catatan. */
 export const SPENDING_REVIEW_MIN_NOTES = 3
 
 export const SPENDING_REVIEW_COPY = {
@@ -1713,17 +1713,17 @@ export const SPENDING_REVIEW_COPY = {
   daysLeftSuffix: 'hari lagi',
   /** jumlah catatan hari ini (ikut angka, bukan kalimat tetap) */
   notesLead: (count: number) => (count === 1 ? '1 catatan hari ini' : `${count} catatan hari ini`),
-  /** jatah harian tidak bisa di-pace (ditahan) — jangan gambar bar 0% yang bohong */
+  /** jatah harian tidak bisa di-pace (ditahan) - jangan gambar bar 0% yang bohong */
   heldPace: 'Jatah harianmu sedang ditahan, jadi pace-nya belum bisa dihitung.',
-  /** kartu pola — muncul HANYA kalau catatan hari ini sudah cukup */
+  /** kartu pola - muncul HANYA kalau catatan hari ini sudah cukup */
   topTitle: 'Paling besar hari ini',
   topShare: (pct: number) => `${pct}% dari pengeluaran hari ini`,
-  /** kartu sabar (PRD 2A.5) — data masih tipis, jadi tidak ada klaim pola */
+  /** kartu sabar (PRD 2A.5) - data masih tipis, jadi tidak ada klaim pola */
   thinTitle: 'Aku lagi belajar pola keuanganmu.',
   thinBody: 'Terus catat ya, nanti aku kasih insight yang beneran berguna! 📊',
   thinProgress: (count: number) => `${count}/${SPENDING_REVIEW_MIN_NOTES} catatan hari ini`,
   thinHint: 'Catatan baru langsung ikut kehitung di panel ini.',
-  /** catatan hari ini — bukti angka di atas, bukan opini */
+  /** catatan hari ini - bukti angka di atas, bukan opini */
   notesTitle: 'Catatan hari ini',
   notesMore: (count: number) => `+${count} catatan lainnya`,
   /** CTA lanjut ke AI Coach (PRD 649: CTA sekunder "Over" ujungnya memang AI Coach) */
@@ -1731,7 +1731,7 @@ export const SPENDING_REVIEW_COPY = {
   coachHint: 'Pertanyaanmu langsung terkirim ke Minca, kamu tinggal lanjut ngobrol.',
   /** pertanyaan seed yang dikirim ke AI Coach lewat lib/ai-chat-bus.ts */
   coachSeed: 'Boros nggak nih hari ini?',
-  /** satu kalimat per kondisi — apa adanya dari PRD (lihat catatan di atas) */
+  /** satu kalimat per kondisi - apa adanya dari PRD (lihat catatan di atas) */
   condition: {
     drySpell:
       'Bulan sepi itu wajar buat freelancer. Yang penting kita tetap catat pengeluaran biar nanti bisa review bareng.',
@@ -1741,7 +1741,7 @@ export const SPENDING_REVIEW_COPY = {
     normal:
       'Wah, kamu konsisten banget jaga pengeluaran! 💚 Selisihnya udah lumayan, mau kita masukin ke celengan tabungan?',
     /* jatah ditahan: memakai penjelasan HUD yang sama dengan kartu Jatah Hari
-       Ini — satu narasi, bukan kalimat kedua yang artinya sama */
+       Ini - satu narasi, bukan kalimat kedua yang artinya sama */
     shortfall: HUD_COPY.shortfallBody,
   },
 } as const
@@ -1749,12 +1749,12 @@ export const SPENDING_REVIEW_COPY = {
 /* ── COPY HALAMAN BUDGET & TARGET (paket 78) ─────────────────────────────────
    Judul halaman, DUA judul zona, caption konteks, dan label chip jumlah. Semua
    ini dulu ditulis langsung di JSX `budget-screen.tsx` (satu-satunya halaman
-   yang judulnya masih literal), jadi ia tidak bisa diaudit seperti copy lain —
+   yang judulnya masih literal), jadi ia tidak bisa diaudit seperti copy lain -
    padahal justru halaman inilah yang paling banyak diperiksa pemilik produk.
 
    `scopeCaption` SENGAJA hanya memuat konteks keluarga & bersama: untuk konteks
    `pribadi` captionnya DIHAPUS (permintaan pemilik produk: "Rencana uangmu
-   sendiri." → hilang), dan itu bukan cuma soal teks — barisnya juga tidak
+   sendiri." → hilang), dan itu bukan cuma soal teks - barisnya juga tidak
    dirender, jadi tidak ada paragraf kosong atau ruang sisa. Karena itu bentuknya
    fungsi yang boleh mengembalikan `null`, bukan peta yang selalu mengembalikan
    string. */
@@ -1770,7 +1770,7 @@ export const BUDGET_PAGE_COPY = {
   fundCount: (count: number) => `${count} celengan`,
   /** aria-label chip jumlah budget di periode aktif */
   budgetPeriodCount: (label: string) => `Budget pada periode ${label}`,
-  /** caption di bawah judul — hanya konteks keluarga & bersama */
+  /** caption di bawah judul - hanya konteks keluarga & bersama */
   scopeCaption: {
     keluarga: 'Rencana uang keluarga',
     bersama: 'Rencana uang bersama',
@@ -1779,7 +1779,7 @@ export const BUDGET_PAGE_COPY = {
 
 /**
  * Caption konteks halaman Budget: `null` untuk `pribadi` (tidak dirender sama
- * sekali — permintaan pemilik produk di paket 78), dan kalimat pendek untuk dua
+ * sekali - permintaan pemilik produk di paket 78), dan kalimat pendek untuk dua
  * konteks lainnya.
  */
 export function scopeCaptionFor(context: BudgetScope): string | null {
@@ -1788,7 +1788,7 @@ export function scopeCaptionFor(context: BudgetScope): string | null {
 
 /* ── COPY ZONA A (budget kategori) ───────────────────────────────────────── */
 export const BUDGET_ZONE_A_COPY = {
-  /** 3G Sapu Bersih — copy netral periode (dulu "Bulan ini") */
+  /** 3G Sapu Bersih - copy netral periode (dulu "Bulan ini") */
   sweepTitle: 'Sapu Bersih Sisa Budget!',
   sweepLead: 'Kamu hemat',
   sweepTail: 'dari budget! Mau disapu masuk ke celengan?',
@@ -1798,7 +1798,7 @@ export const BUDGET_ZONE_A_COPY = {
   /* ── RINGKASAN AGREGAT (redesain paket 82) ────────────────────────────────
      Strip tipis di atas daftar kategori yang menjawab satu pertanyaan dulu:
      "periode ini sudah kepakai berapa dari total limit?". Angkanya dari
-     `budgetTotals()` — fungsi murni yang menjumlah daftar yang SAMA dengan
+     `budgetTotals()` - fungsi murni yang menjumlah daftar yang SAMA dengan
      kartu-kartu di bawahnya, jadi ringkasan & kartu mustahil berbeda. */
   summaryLead: 'Terpakai periode ini',
   /** kata setelah angka persen di kaki ringkasan (mis. `60% terpakai`) */
@@ -1810,7 +1810,7 @@ export const BUDGET_ZONE_A_COPY = {
   overLead: (count: number, category: string) =>
     count > 1 ? `Ada ${count} kategori yang overbudget.` : `Kategori ${category} overbudget.`,
   /**
-   * PAKET 78 — kalimat tanya "Mau review bareng AI Coach? 🤖" TIDAK LAGI
+   * PAKET 78 - kalimat tanya "Mau review bareng AI Coach? 🤖" TIDAK LAGI
    * dirender di banner over-budget. Minimalisme yang diminta pemilik produk:
    * satu baris fakta + satu tombol lebih jelas daripada fakta + tanya + tombol.
    * Kalimatnya tetap hidup di sini (model copy tidak dihapus, cuma tidak
@@ -1829,7 +1829,7 @@ export const BUDGET_ZONE_A_COPY = {
 export const BUDGET_ADD_COPY = {
   title: 'Tambah Budget Baru',
   /**
-   * `description` ("Tiga langkah singkat…") & `footer` ("Rp 500.000 per minggu —
+   * `description` ("Tiga langkah singkat…") & `footer` ("Rp 500.000 per minggu -
    * bisa kamu ubah lagi kapan aja") DIHAPUS atas permintaan pemilik produk:
    * sheet-nya sudah progressive (kategori → nominal → periode), jadi kalimat
    * yang menjelaskan urutan itu hanya menambah tinggi tanpa menambah informasi.
@@ -1844,7 +1844,7 @@ export const BUDGET_ADD_COPY = {
 
 /* ── COPY MODE ATUR ULANG LIMIT (paket 28) ───────────────────────────────────
    Satu sheet, dua mode. Kalau kategorinya SUDAH punya limit, kalimatnya harus
-   berubah — bukan cuma angkanya: "Atur Ulang Limit" berarti user tidak sedang
+   berubah - bukan cuma angkanya: "Atur Ulang Limit" berarti user tidak sedang
    membuat baris kedua, dan deskripsinya menegaskan bahwa yang ia lihat memang
    limit yang sudah ada. Ini jawaban jujur untuk jalur insight "Spending Spike:
    Kopi" di /history, yang dulu selalu membuka mode tambah. */
@@ -1853,7 +1853,7 @@ export const BUDGET_EDIT_COPY = {
   submit: 'Simpan Limit',
 } as const
 
-/* ── TOAST SIMPAN BUDGET — create vs edit ────────────────────────────────────
+/* ── TOAST SIMPAN BUDGET - create vs edit ────────────────────────────────────
    Dua kalimat yang sengaja BEDA supaya user tahu baris barunya tidak digandakan:
    "dibuat" untuk kategori baru, "diperbarui" untuk limit yang diubah. Ditulis di
    sini (bukan di JSX) mengikuti aturan copy repo ini. */
@@ -1868,7 +1868,7 @@ export const BUDGET_SAVE_TOAST = {
    Pola yang sama dengan hapus tagihan (`CONFIRM_DELETE_BILL_COPY`): tolak dulu,
    baru boleh jalan, dan sesudahnya masih ada Undo.
 
-   BAGIAN TERPENTINGNYA adalah `note` — satu kalimat yang menjawab "apa yang
+   BAGIAN TERPENTINGNYA adalah `note` - satu kalimat yang menjawab "apa yang
    TIDAK hilang". Membaca "Hapus budget Kopi?" saja bisa membuat user menduga
    saldo/jatah hariannya berubah, padahal limit budget bukan uang. Kalimat itu
    tinggal di sini (bukan dikarang di JSX) supaya halaman mana pun yang kelak
@@ -1902,13 +1902,13 @@ export const BUDGET_CARD_ACTION_COPY = {
   delete: (category: string) => `Hapus budget ${category}`,
 } as const
 
-/* ── H5-4 (audit UI/UX) — kewajiban celengan PER HARI ───────────────────────
+/* ── H5-4 (audit UI/UX) - kewajiban celengan PER HARI ───────────────────────
    Angka bulanan (mis. Rp 3.061.225/bulan) terasa berat; per-hari terasa lebih
-   terjangkau secara psikologis. Pembaginya jumlah hari bulan berjalan (30) —
+   terjangkau secara psikologis. Pembaginya jumlah hari bulan berjalan (30) -
    angka turunan, bukan angka kedua yang ditulis manual. */
 export const SINKING_PER_DAY_DAYS = 30
 
-/* ── H5-2 (audit UI/UX) — saran kategori budget dari RIWAYAT transaksi ───────
+/* ── H5-2 (audit UI/UX) - saran kategori budget dari RIWAYAT transaksi ───────
    Halaman budget cuma punya satu kategori; audit meminta saran kategori yang
    memang sering dipakai user. Turunannya membaca baris ledger NYATA (tipe
    `expense`) dan mengabaikan kategori yang sudah punya limit. */
@@ -1930,7 +1930,7 @@ export function suggestedBudgetCategory(
     if (row.type !== 'expense') continue
     /* kategori transaksi dipetakan ke kategori BUDGET (Makanan, Transportasi, …)
        supaya tombol "Set budget" membuka sheet dengan pilihan yang benar-benar
-       ada di `BUDGET_CATEGORY_OPTIONS` — dulu label rinci seperti "Delivery
+       ada di `BUDGET_CATEGORY_OPTIONS` - dulu label rinci seperti "Delivery
        Makanan" diteruskan apa adanya dan sheet-nya terbuka tanpa kategori. */
     const key = budgetCategoryOfTransaction(row.category)
     /* "Lainnya" BUKAN saran yang berguna: kategori itu penampung, bukan pola
@@ -1949,7 +1949,7 @@ export function suggestedBudgetCategory(
   return best
 }
 
-/* ── H5-5 (audit UI/UX) — placeholder inviting untuk tombol tambah ───────────
+/* ── H5-5 (audit UI/UX) - placeholder inviting untuk tombol tambah ───────────
    Audit: "+ Tambah Budget Baru" & "+ Tambah Celengan Baru" terlalu subtle (cuma
    text link bergaris putus-putus). Diganti card placeholder berilustrasi kecil
    dengan copy yang mengajak. */
@@ -1959,8 +1959,8 @@ export const BUDGET_ADD_PLACEHOLDER = {
   goalBody: 'Kasih nama impianmu, mulai dari angka kecil juga sah.',
 } as const
 
-/* ── H5-3 (audit UI/UX) — keterangan "Sisa periode" ─────────────────────────
-   Audit: angka "Sisa periode: Rp 16.314.111" besar & bikin bingung — sisa dari
+/* ── H5-3 (audit UI/UX) - keterangan "Sisa periode" ─────────────────────────
+   Audit: angka "Sisa periode: Rp 16.314.111" besar & bikin bingung - sisa dari
    apa? Kalimat ini menjelaskan asalnya (pemasukan − cicilan − tagihan rutin) dan
    dipakai sebagai tooltip (`title`) + keterangan kecil di kartu. */
 export const BUDGET_REMAINING_HINT = (incomeLabel: string) =>
@@ -1968,8 +1968,8 @@ export const BUDGET_REMAINING_HINT = (incomeLabel: string) =>
 
 
 /* ── COPY HALAMAN DETAIL CELENGAN (/budget/[id]) ─────────────────────────────
-   Semua teks halaman detail tinggal di sini — tidak ada satu kalimat pun yang
-   ditulis langsung di JSX — supaya bisa diaudit & diganti sekali jalan.
+   Semua teks halaman detail tinggal di sini - tidak ada satu kalimat pun yang
+   ditulis langsung di JSX - supaya bisa diaudit & diganti sekali jalan.
    Nada WAJIB (PRD 2C.4, CONTEXT §5): ringan, memotivasi, TIDAK menyalahkan.
    Keterlambatan tidak pernah disebut "gagal"; papan puzzle tidak pernah dianggap rusak. */
 export const FUND_DETAIL_COPY = {
@@ -1988,30 +1988,30 @@ export const FUND_DETAIL_COPY = {
   planPerMonth: 'Nabung / bulan',
   /** pengganti angka saat target sudah lunas (monthlyNeeded = 0) */
   planDoneValue: 'Target penuh 🎉',
-  /** chip sisa waktu — tiga kata, bukan kalimat */
+  /** chip sisa waktu - tiga kata, bukan kalimat */
   monthsLeftShort: (months: number) => (months <= 1 ? 'Bulan ini' : `${months} bln lagi`),
   /** nilai proyeksi saat belum ada setoran sama sekali */
   projectionEmpty: 'Belum ada setoran',
-  /** chip ketepatan proyeksi — menggantikan kalimat "kalau ritmenya konsisten…" */
+  /** chip ketepatan proyeksi - menggantikan kalimat "kalau ritmenya konsisten…" */
   projectionAhead: 'Lebih cepat',
   projectionOnTime: 'Tepat waktu',
   projectionLate: 'Sedikit lewat',
-  /** label kolom di hero — "Target" = nominal tujuan, "Target tanggal" = deadline */
+  /** label kolom di hero - "Target" = nominal tujuan, "Target tanggal" = deadline */
   targetLabel: 'Target',
   deadlineLabel: 'Target tanggal',
   /** pembaca layar untuk pill prioritas */
   priorityA11y: (label: string) => `Prioritas ${label}`,
   setCta: 'Setor',
   setHint: 'Setoran langsung nambah progres & riwayat di halaman ini.',
-  /** toast setelah setor — pemisah `{amount}` & `{name}` diisi di handler.
+  /** toast setelah setor - pemisah `{amount}` & `{name}` diisi di handler.
    *
    *  NADA (revisi ToV): setoran sekecil apa pun dirayakan. Kalimatnya menyebut
-   *  dobel hal yang benar sekaligus — dari dompet mana uangnya keluar (fakta),
+   *  dobel hal yang benar sekaligus - dari dompet mana uangnya keluar (fakta),
    *  dan bahwa konsistensi itu sendiri sudah sebuah pencapaian (perasaan). */
   setToastTitle: (amountLabel: string, name: string) => `${amountLabel} disetor ke ${name}! 🧩`,
   setToastHint: (walletName: string) =>
-    `Dari ${walletName}. Dikit-dikit lama-lama kebeli — konsisten itu keren, celenganmu makin gendut 🧩`,
-  /** halaman detail dibuka dari id yang belum ada di perangkat ini — HOT di
+    `Dari ${walletName}. Dikit-dikit lama-lama kebeli - konsisten itu keren, celenganmu makin gendut 🧩`,
+  /** halaman detail dibuka dari id yang belum ada di perangkat ini - HOT di
    *  client (`useFundsStore`) karena celengan baru hidup di store perangkat,
    *  bukan di konstanta `lib/data/*`. Kopi jujur, bukan "Error 404". */
   notFoundBody:
@@ -2039,15 +2039,15 @@ export const FUND_SWEEP_TOAST = {
    "nabung Rp X/bulan" dari kolam SEBELUM jatah harian dibagi
    (`lib/data/budget.ts`: `computeDailyHud()`), jadi mencabut satu celengan
    MENAIKKAN Jatah Harian. Menghapus tanpa mengatakan itu = user melihat jatah
-   hariannya berubah tanpa sebab yang bisa ia baca — persis jenis "angka bohong"
+   hariannya berubah tanpa sebab yang bisa ia baca - persis jenis "angka bohong"
    yang diaudit paket 57–62.
 
    Tiga fakta yang harus terbaca SEBELUM user menekan Hapus:
      1. targetnya hilang dari daftar (badan dialog);
-     2. uang yang sudah disetor TIDAK kembali ke dompet (`cashNote`) — riwayat
+     2. uang yang sudah disetor TIDAK kembali ke dompet (`cashNote`) - riwayat
         setorannya tetap tersimpan karena uangnya memang sudah keluar;
      3. dampaknya ke Jatah Harian, dengan nominalnya (`obligationNote`), atau
-        alasannya kenapa TIDAK berubah (`noObligationNote` — kewajiban bulan ini
+        alasannya kenapa TIDAK berubah (`noObligationNote` - kewajiban bulan ini
         sudah disetor / targetnya sudah penuh). */
 export const FUND_DELETE_COPY = {
   overlay: 'Batal hapus celengan',
@@ -2065,7 +2065,7 @@ export const FUND_DELETE_COPY = {
   /**
    * Wajah ketiga halaman /budget/<id>: celengannya SUDAH dihapus user sementara
    * halaman ini masih terbuka (jendela Undo belum tutup). Tanpa kalimat ini,
-   * halaman detail akan jatuh ke "Celengan tidak ditemukan" — padahal user baru
+   * halaman detail akan jatuh ke "Celengan tidak ditemukan" - padahal user baru
    * saja menghapusnya sendiri, dan jalan kembalinya masih ada di toast Undo.
    */
   removedTitle: 'Celengan ini sudah dihapus',
@@ -2073,7 +2073,7 @@ export const FUND_DELETE_COPY = {
     'Targetnya sudah dilepas dari daftar. Kalau ini salah tekan, pakai tombol Undo di notifikasi bawah untuk mengembalikannya.',
   /**
    * Setoran ditolak karena celengannya sudah tidak ada (dihapus di tempat lain
-   * selagi sheet-nya terbuka). Store menolak menulis — dan penolakan itu HARUS
+   * selagi sheet-nya terbuka). Store menolak menulis - dan penolakan itu HARUS
    * terdengar, bukan diam-diam tidak terjadi apa-apa.
    */
   goneNote: 'Celengan ini sudah tidak ada di daftarmu, jadi setorannya tidak ditulis. Muat ulang halamannya ya 🧩',
@@ -2088,7 +2088,7 @@ export const FUND_DELETE_COPY = {
  * Uang setoran benar-benar keluar dari dompet (baris `saving` = transfer satu
  * sisi), jadi store menolak menulis progres celengan kalau saldonya tidak
  * menutup. Tanpa kalimat ini, penolakan itu jatuh ke copy "celengan sudah
- * dihapus" — dua sebab yang berbeda diucapkan dengan kalimat yang sama.
+ * dihapus" - dua sebab yang berbeda diucapkan dengan kalimat yang sama.
  *
  * Nominal saldo sengaja tidak dicantumkan: toast hidup di atas layar yang
  * mungkin sedang disensor tombol mata (§5.7). Arahan tindakannya yang penting.
@@ -2106,7 +2106,7 @@ export const FUND_CONTRIBUTE_INSUFFICIENT_COPY = {
  *
  * Kenapa dipisah dari `FUND_DELETE_COPY.goneNote`: dua sebab berbeda tidak boleh
  * diucapkan dengan kalimat yang sama. Dulu SEMUA penolakan store jatuh ke
- * "celengan ini sudah tidak ada di daftarmu" — padahal celengannya jelas-jelas
+ * "celengan ini sudah tidak ada di daftarmu" - padahal celengannya jelas-jelas
  * ada di layar, dan yang hilang justru dompetnya. Itu menuduh user menghapus
  * sesuatu yang tidak ia hapus.
  */
@@ -2160,7 +2160,7 @@ export const FUND_EDIT_COPY = {
 
 /* ── COPY KARTU CELENGAN & ZONA B (paket 78) ─────────────────────────────────
    Semua kalimat yang tadinya ditulis langsung di JSX kartu celengan & Zona B
-   (kartu nudge, empty state, tombol) pindah ke sini — kontrak repo §4: nol
+   (kartu nudge, empty state, tombol) pindah ke sini - kontrak repo §4: nol
    string user-facing di JSX.
 
    Sekaligus dipendekkan mengikuti permintaan pemilik produk ("budget & target
@@ -2168,9 +2168,9 @@ export const FUND_EDIT_COPY = {
    angka ringkas (lihat `FUND_DETAIL_COPY.planPerMonth/projectionTitle`),
    sedangkan KARTU hanya menampilkan angka + label mikro. */
 export const SINKING_FUND_CARD_COPY = {
-  /** nominal setoran bulanan — bentuk mikro, tanpa kalimat */
+  /** nominal setoran bulanan - bentuk mikro, tanpa kalimat */
   perMonth: (amountLabel: string) => `${amountLabel}/bulan`,
-  /** H5-4 — nominal yang sama per hari, supaya terasa lebih terjangkau */
+  /** H5-4 - nominal yang sama per hari, supaya terasa lebih terjangkau */
   perDay: (amountLabel: string) => `~${amountLabel}/hari`,
   /** keterangan pembaca layar untuk bar progres (persen + nominal, jujur apa adanya) */
   progressAria: (
@@ -2181,7 +2181,7 @@ export const SINKING_FUND_CARD_COPY = {
   ) => `Progres celengan ${name}: ${percentLabel}, ${amountLabel} dari ${targetLabel}.`,
   /** tombol setor cepat di kaki kartu */
   contribute: 'Setor',
-  /** nama aksesibel tombol setor — menyebut celengannya, karena di daftar ada
+  /** nama aksesibel tombol setor - menyebut celengannya, karena di daftar ada
    *  banyak tombol "Setor" berderet yang tak bisa dibedakan pembaca layar */
   contributeAria: (name: string) => `Setor ke celengan ${name}`,
 } as const
@@ -2191,7 +2191,7 @@ export const BUDGET_ZONE_B_COPY = {
   nudgeCta: 'Setor Sekarang',
   /* ── RINGKASAN AGREGAT (redesain paket 82) ────────────────────────────────
      Strip tipis di atas daftar celengan: total terkumpul dari total target.
-     Angkanya dari `fundsTotals()` — daftar yang SAMA dengan kartu di
+     Angkanya dari `fundsTotals()` - daftar yang SAMA dengan kartu di
      bawahnya, jadi ringkasan & bar tiap tanaman tidak bisa bertentangan. */
   summaryLead: 'Total terkumpul',
   /** kata setelah angka persen di kaki ringkasan (mis. `30% terkumpul`) */
@@ -2215,15 +2215,15 @@ export const FUND_PLAN_COPY = {
   lead: 'Kamu perlu nabung',
   tail: '/bulan biar tercapai tepat waktu.',
   full: (amountLabel: string) => `Kamu perlu nabung ${amountLabel}/bulan biar tercapai tepat waktu.`,
-  /** sisa waktu — menegaskan bahwa targetnya masih masuk akal untuk dikejar */
+  /** sisa waktu - menegaskan bahwa targetnya masih masuk akal untuk dikejar */
   monthsLeft: (months: number) =>
     months === 1 ? 'Deadline bulan ini juga.' : `Masih ada ${months} bulan lagi sampai deadline.`,
-  /** state 100%: `monthlyNeeded()` jadi 0 — jangan pernah tulis "nabung Rp 0/bulan" */
+  /** state 100%: `monthlyNeeded()` jadi 0 - jangan pernah tulis "nabung Rp 0/bulan" */
   done: 'Targetnya udah penuh, jadi nggak ada setoran bulanan yang ditunggu. Kalau mau nambah lagi, tetap boleh 🎉',
 } as const
 
 /** asumsi proyeksi DIKATAKAN, bukan disembunyikan (jangan pernah memberi
- *  false insight — CONTEXT §5.3). */
+ *  false insight - CONTEXT §5.3). */
 export const FUND_PROJECTION_COPY = {
   assumption: (count: number, avgLabel: string) =>
     `Dirata-ratakan dari ${count} setoran terakhir (${avgLabel}/bulan).`,
@@ -2247,16 +2247,16 @@ export const FUND_HISTORY_COPY = {
   /** nama kolom dompet sumber di tiap baris */
   walletLead: 'dari',
   emptyTitle: 'Belum ada setoran di sini 🧩',
-  /** empty state ringkas — satu baris pengantar, tanpa ajakan panjang (CTA-nya
+  /** empty state ringkas - satu baris pengantar, tanpa ajakan panjang (CTA-nya
    *  sudah ada di bar Setor yang menempel di bawah halaman) */
   emptyCompact: 'Setoran pertama kamu bakal muncul di sini.',
 } as const
 
-/** PRD 2C.4 (baris 857) — dipakai saat sisa ≤ FUND_NEAR_THRESHOLD */
+/** PRD 2C.4 (baris 857) - dipakai saat sisa ≤ FUND_NEAR_THRESHOLD */
 export const FUND_NEAR_COPY = (remainingLabel: string) =>
   `Dikit lagi! Tinggal kurang ${remainingLabel} dari target 💚 Kamu hebat udah sampai sini.`
 
-/** PRD 2C.4 (baris 861) — copy telat yang TIDAK menghakimi. Jumlah minggu ikut
+/** PRD 2C.4 (baris 861) - copy telat yang TIDAK menghakimi. Jumlah minggu ikut
  *  data (bukan template angka), tail-nya persis nada PRD. */
 export const FUND_LATE_COPY = {
   title: 'Gapapa kalau sempat jeda',
@@ -2266,7 +2266,7 @@ export const FUND_LATE_COPY = {
   dismiss: 'Tutup',
 } as const
 
-/** PRD 2C.4 (baris 859) — perayaan target tercapai, menyebut nama celengannya */
+/** PRD 2C.4 (baris 859) - perayaan target tercapai, menyebut nama celengannya */
 export const FUND_ACHIEVED_COPY = {
   body: (name: string) => `🎉 ${name} TERCAPAI! Kamu udah jaga impian ini dengan cara yang luar biasa.`,
   cta: 'Buat target baru',
@@ -2280,7 +2280,7 @@ export function maskNominal(value: number, masked: boolean): string {
   return masked ? MASKED_AMOUNT : formatIDR(value)
 }
 
-/** label "terpakai / limit" — saat privasi aktif cukup satu topeng (anti-berisik) */
+/** label "terpakai / limit" - saat privasi aktif cukup satu topeng (anti-berisik) */
 export function ratioLabel(part: number, whole: number, masked: boolean): string {
   if (masked) return MASKED_AMOUNT
   return `${formatIDR(part)} / ${formatIDR(whole)}`
@@ -2326,7 +2326,7 @@ export function fundsTotals(funds: SinkingFundItem[]): {
   }
 }
 
-/** posisi garis pacing ideal (%) — tempat pengeluaran SEHARUSNYA berada hari ini.
+/** posisi garis pacing ideal (%) - tempat pengeluaran SEHARUSNYA berada hari ini.
  *  `window` (periode aktif) menentukan pembaginya; tanpa `window` dipakai
  *  jangkar bulan kalender supaya pemakaian lama tidak berubah. */
 export function pacingPercent(
@@ -2341,7 +2341,7 @@ export function pacingPercent(
 
 /** hex warna bar progres kategori.
  *
- *  REDESAIN paket 99: nada "sage" (on-track) memakai MINT `#91bb9e` — warna
+ *  REDESAIN paket 99: nada "sage" (on-track) memakai MINT `#91bb9e` - warna
  *  progres yang sudah dipakai bar celengan & meter Jatah Harian. Olive
  *  `#b5b987` dulu membuat halaman Budget punya bahasa warna sendiri yang tidak
  *  dipakai di halaman lain. Amber (cantelope) & terracotta (plum) tetap hanya
@@ -2376,7 +2376,7 @@ export function pacingOf(
   return { tone, percent, copy, fasterThanPacing: percent > pacingPercent(window) }
 }
 
-/** copy mikro-UI garis pacing (dipakai kartu kategori) — tanpa string di JSX */
+/** copy mikro-UI garis pacing (dipakai kartu kategori) - tanpa string di JSX */
 export const PACING_HINT_COPY = {
   base: 'Garis abu-abu = target pacing ideal',
   faster: 'Garis abu-abu = target pacing ideal. Pengeluaran kategori ini lebih cepat dari ideal.',
@@ -2389,7 +2389,7 @@ export const PACING_HINT_COPY = {
  * (panel Review Pengeluaran), tapi kartu kategori tidak lagi menampilkannya:
  * kalimat seperti "Pelan-pelan ya, sisa tinggal Rp 120.000 🌤️" mengulang angka
  * yang sudah duduk di baris nominal, dan justru itu yang membuat halaman terasa
- * penuh. Yang tersisa di kartu hanya status tiga kata — maknanya sama, nol
+ * penuh. Yang tersisa di kartu hanya status tiga kata - maknanya sama, nol
  * pengulangan angka.
  */
 export const PACING_STATUS_LABEL: Record<PacingTone, string> = {
@@ -2405,11 +2405,11 @@ export function pacingStatusLabel(tone: PacingTone): string {
 
 /* ── REVIEW PENGELUARAN HARI INI (prompt 19) ─────────────────────────────────
    Satu fungsi murni untuk menjawab satu pertanyaan: "boros nggak nih hari
-   ini?". Semua masukannya data yang MEMANG sudah ada — tidak ada angka baru
+   ini?". Semua masukannya data yang MEMANG sudah ada - tidak ada angka baru
    yang ditulis di JSX:
 
      • catatan hari ini     → HISTORY_TRANSACTIONS (tanggal TODAY_ISO)
-     • uang keluar hari ini → summarizeTransactions() — definisi app-wide yang
+     • uang keluar hari ini → summarizeTransactions() - definisi app-wide yang
                               sama dengan halaman Riwayat (setoran tabungan ikut
                               terhitung keluar, transfer netral)
      • kategori terbesar    → topExpenseCategory(), HANYA kalau catatannya sudah
@@ -2423,7 +2423,7 @@ export function pacingStatusLabel(tone: PacingTone): string {
    data sehari (dilarang prompt 19 & PRD 2A.5 "jangan pernah berikan false
    insight"). Panel cuma menyebut nominal, pace, dan satu kalimat. */
 
-/** catatan pada satu tanggal — satu definisi filter tanggal, dipakai panel
+/** catatan pada satu tanggal - satu definisi filter tanggal, dipakai panel
  *  review & angka ring "terpakai" di kartu Jatah Hari Ini (Home) */
 export function transactionsOn(
   iso: string = TODAY_ISO,
@@ -2432,13 +2432,13 @@ export function transactionsOn(
   return txs.filter((tx) => tx.date === iso)
 }
 
-/** uang keluar HARI INI versi KANON DEMO — satu sumber untuk ring "terpakai" di
+/** uang keluar HARI INI versi KANON DEMO - satu sumber untuk ring "terpakai" di
  *  kartu Jatah Hari Ini (Home) dan panel review di /budget SEBELUM paket 57.
  *
  *  Sejak paket 57 kartu Home memakai uang keluar NYATA dari ledger
  *  (`spentOn(recordedTransactions(snapshot), todayIso)`) dan panel review menerima
  *  `txs` + `todayISO` dari halaman, jadi konstanta ini TIDAK lagi menjadi sumber
- *  angka di komponen — ia tinggal sebagai patokan angka demo (85.000/hari) dan
+ *  angka di komponen - ia tinggal sebagai patokan angka demo (85.000/hari) dan
  *  default test. */
 export const SPENT_TODAY = summarizeTransactions(transactionsOn()).expense
 
@@ -2456,7 +2456,7 @@ export interface TodayPace {
  *
  * Dibungkus lewat `pacingOf()` supaya warna & nada statusnya memakai SATU
  * definisi yang sama dengan kartu kategori (sage < 75%, amber 75–99%,
- * terracotta ≥ 100%) — bukan ambang kedua yang bisa menyimpang. `null` = jatah
+ * terracotta ≥ 100%) - bukan ambang kedua yang bisa menyimpang. `null` = jatah
  * hariannya sedang ditahan, jadi tidak ada yang bisa di-pace: panel menampilkan
  * penjelasannya, bukan bar 0% yang terbaca "aman".
  */
@@ -2485,7 +2485,7 @@ export function todayPace(
 
 export interface SpendingReview {
   todayISO: string
-  /** catatan hari ini — panel menampilkannya sebagai bukti, bukan kesimpulan */
+  /** catatan hari ini - panel menampilkannya sebagai bukti, bukan kesimpulan */
   notes: HistoryTransaction[]
   noteCount: number
   /** uang keluar hari ini (definisi `summarizeTransactions`) */
@@ -2493,7 +2493,7 @@ export interface SpendingReview {
   dailyBudget: number
   /** 0 kalau jatahnya sudah lewat / sedang ditahan */
   remainingToday: number
-  /** sisa hari periode aktif — angka yang sama dengan kartu Jatah Hari Ini */
+  /** sisa hari periode aktif - angka yang sama dengan kartu Jatah Hari Ini */
   daysLeft: number
   /** null = catatan hari ini masih < SPENDING_REVIEW_MIN_NOTES → nol klaim pola */
   topCategory: CategorySlice | null
@@ -2510,7 +2510,7 @@ export function spendingReview({
   txs = HISTORY_TRANSACTIONS,
   todayISO = TODAY_ISO,
 }: {
-  /** HUD periode AKTIF dari halaman — biar panel & kartu Jatah Hari Ini satu angka */
+  /** HUD periode AKTIF dari halaman - biar panel & kartu Jatah Hari Ini satu angka */
   hud: BudgetHud
   /** Dry Spell & "pemasukan cair hari ini" (PRD 2B.3) */
   income: PeriodIncome
@@ -2524,7 +2524,7 @@ export function spendingReview({
 
   /* Urutan kondisi = urutan kepentingan: belum ada pemasukan (dry spell) paling
      dulu, lalu pemasukan yang benar-benar CAIR HARI INI (bukan yang cair
-     beberapa hari lalu — kartu Jatah Hari Ini sudah menjelaskan yang itu), lalu
+     beberapa hari lalu - kartu Jatah Hari Ini sudah menjelaskan yang itu), lalu
      jatah yang sedang ditahan, baru pace hari ini. */
   const incomeJustIn = income.latestDateISO === todayISO
   const condition: SpendingReviewCondition = !income.hasIncome
@@ -2552,7 +2552,7 @@ export function spendingReview({
   }
 }
 
-/** total sisa (surplus) budget yang belum terpakai habis — inti fitur Sapu Bersih */
+/** total sisa (surplus) budget yang belum terpakai habis - inti fitur Sapu Bersih */
 export function totalSurplus(budgets: BudgetItem[]): number {
   return budgets.reduce((sum, b) => sum + Math.max(0, b.limit - b.spent), 0)
 }
@@ -2562,7 +2562,7 @@ export function surplusBudgets(budgets: BudgetItem[]): BudgetItem[] {
   return budgets.filter((b) => b.limit - b.spent > 0)
 }
 
-/** index bulan dari `YYYY-MM-DD` — dipakai untuk hitung bulan tersisa */
+/** index bulan dari `YYYY-MM-DD` - dipakai untuk hitung bulan tersisa */
 function monthIndex(iso: string): number {
   const [year, month] = iso.split('-').map(Number)
   return year * 12 + (month - 1)
@@ -2609,11 +2609,11 @@ export function formatDeadline(iso: string): string {
 }
 
 /* ── RIWAYAT, PROYEKSI & KETERLAMBATAN CELENGAN (logika murni) ──────────────
-   Semua hitungan halaman detail /budget/[id] ada di sini — komponennya hanya
+   Semua hitungan halaman detail /budget/[id] ada di sini - komponennya hanya
    merender. Persentase tetap lewat `fundPercent()`; halaman detail TIDAK boleh
    menghitung ulang persen, kenaikan bulanan, atau tanggal sendiri. */
 
-/** ambang "telat" — PRD 2C.4 memakai contoh 2 minggu tanpa setoran */
+/** ambang "telat" - PRD 2C.4 memakai contoh 2 minggu tanpa setoran */
 export const FUND_LATE_AFTER_DAYS = 14
 /** berapa setoran terakhir yang dirata-ratakan untuk proyeksi tanggal penuh */
 export const FUND_PROJECTION_SAMPLE = 3
@@ -2695,7 +2695,7 @@ export interface FundProjection {
  * ASUMSI YANG DIPAKAI (dan sengaja dikatakan ke user lewat
  * `FUND_PROJECTION_COPY.assumption`, bukan disembunyikan): ritme menabung ke
  * depan = rata-rata `FUND_PROJECTION_SAMPLE` setoran terakhir. Ini proyeksi
- * sederhana yang bisa dihitung dari data yang benar-benar ada — bukan prediksi
+ * sederhana yang bisa dihitung dari data yang benar-benar ada - bukan prediksi
  * AI, bukan janji. Di produksi perhitungan ini tetap client-side (data kecil,
  * hasilnya harus instan); `null` = belum ada setoran sama sekali / sudah penuh.
  */
@@ -2728,7 +2728,7 @@ export interface FundLateInfo {
   late: boolean
   /** umur setoran terakhir dalam hari (null = belum ada setoran sama sekali) */
   days: number | null
-  /** dibulatkan ke bawah, minimal 1 — dipakai copy "X minggu" */
+  /** dibulatkan ke bawah, minimal 1 - dipakai copy "X minggu" */
   weeks: number
   /** tanggal setoran terakhir (null = belum pernah setor) */
   lastDateISO: string | null

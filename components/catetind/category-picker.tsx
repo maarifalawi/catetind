@@ -35,9 +35,9 @@ import { IncomeGrid, SearchResults } from './category-search-results'
      - prefers-reduced-motion dihormati (animasi grup & sheet);
      - search bar SELALU elemen yang sama (tidak di-unmount) supaya fokus user
        tidak hilang di tengah mengetik;
-     - PAKET 81: nilai yang sedang terpakai tapi TIDAK ada di katalog ini — tebakan
+     - PAKET 81: nilai yang sedang terpakai tapi TIDAK ada di katalog ini - tebakan
        AI (`Makanan`, `Gaji Utama`), kategori tetap tipe (`Tabungan`, `Transfer`),
-       atau kategori lama yang dibuka di sheet Edit — ditampilkan APA ADANYA di
+       atau kategori lama yang dibuka di sheet Edit - ditampilkan APA ADANYA di
        trigger. Dulu semuanya terbaca "Pilih kategori…" padahal nilainya ada dan
        akan tersimpan; field yang sudah terisi tidak boleh terbaca kosong. */
 
@@ -46,11 +46,11 @@ const TRIGGER_CLASS =
   'flex w-full items-center justify-between gap-2 rounded-xl bg-soil/[0.09] px-3 py-2.5 text-left text-[13.5px] font-medium text-forest outline-none ring-1 ring-transparent transition-all hover:bg-soil/[0.12] focus-visible:bg-cream focus-visible:ring-forest/15'
 
 /**
- * TRIGGER RAPAT (mode rapat form transaksi — `lib/data/transaction-form-density.ts`).
+ * TRIGGER RAPAT (mode rapat form transaksi - `lib/data/transaction-form-density.ts`).
  *
  * Dipakai saat keyboard virtual terbuka dan kategori harus duduk BERDAMPINGAN
  * dengan pemilih dompet dalam satu baris (lebar ±separuh layar). Yang berubah
- * hanya bentuk pemicunya — daftar, pencarian, dan aturan pemilihan kategori di
+ * hanya bentuk pemicunya - daftar, pencarian, dan aturan pemilihan kategori di
  * dalamnya tetap sama persis, jadi tidak ada bahasa kedua yang lahir di sini.
  */
 const TRIGGER_COMPACT_CLASS =
@@ -84,7 +84,7 @@ export function CategoryPicker({
   const [view, setView] = useState<'quick' | 'all'>('quick')
   const [query, setQuery] = useState('')
   const [expanded, setExpanded] = useState<CategoryGroupId | null>(null)
-  /* tombol pemicu — dikirim ke `PickerSheet` supaya host overlay dicari dari
+  /* tombol pemicu - dikirim ke `PickerSheet` supaya host overlay dicari dari
      ancestor TOMBOL INI (`closest`), bukan dari dialog pertama di dokumen. */
   const triggerRef = useRef<HTMLButtonElement>(null)
 
@@ -105,7 +105,7 @@ export function CategoryPicker({
    * Katalog 9-grup adalah kosakata pemilih MANUAL, sedangkan nilai yang tersimpan
    * bisa datang dari tempat lain: tebakan AI (`Makanan`, `Gaji Utama`), kategori
    * tetap tipe (`Tabungan`, `Transfer`), atau kategori lama yang dibuka di sheet
-   * Edit. Dulu trigger-nya menampilkan "Pilih kategori…" untuk semua kasus itu —
+   * Edit. Dulu trigger-nya menampilkan "Pilih kategori…" untuk semua kasus itu -
    * padahal nilainya ADA dan akan tersimpan apa adanya, jadi user membaca field
    * kosong di tempat yang sebenarnya sudah terisi. Sekarang namanya ditampilkan
    * apa adanya; menggantinya tetap dua ketukan lewat sheet yang sama.
@@ -155,7 +155,7 @@ export function CategoryPicker({
               <span className="truncate">{selected.name}</span>
             </>
           ) : custom ? (
-            /* nilai di luar katalog ditampilkan APA ADANYA (paket 81) — lihat
+            /* nilai di luar katalog ditampilkan APA ADANYA (paket 81) - lihat
                catatan `custom` di atas badan komponen */
             <>
               <Tag

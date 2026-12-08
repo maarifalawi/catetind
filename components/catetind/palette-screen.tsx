@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
 import { ScreenShell } from './screen-shell'
 
 /* ── HALAMAN REVIEW DESAIN PALET (/palette) ───────────────────────────────────
-   Permukaan visual untuk memeriksa sistem warna kanon "Earth Pastel" — bukan
+   Permukaan visual untuk memeriksa sistem warna kanon "Earth Pastel" - bukan
    halaman fitur. Keputusan yang mengikat:
 
      1. TANPA DATA & TANPA HEX BARU DI SINI. Seluruh isi datang dari
@@ -65,7 +65,7 @@ export function PaletteScreen() {
           </p>
         </header>
 
-        {/* ── ARSITEKTUR 3 LAPIS — konteks sebelum grid warna ──────────────── */}
+        {/* ── ARSITEKTUR 3 LAPIS - konteks sebelum grid warna ──────────────── */}
         <section aria-label="Arsitektur token warna" className="mt-6 grid gap-3 sm:grid-cols-3">
           {PALETTE_LAYERS.map((layer) => (
             <div key={layer.step} className="rounded-2xl bg-sage/60 p-4 ring-1 ring-forest/10">

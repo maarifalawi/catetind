@@ -10,9 +10,9 @@ import {
 /* ── PENJAGA TEKS AKUN (produksi, bukan demo) ─────────────────────────────────
    App ini berjalan penuh dengan database sungguhan. Dua jenis kalimat lama tidak
    boleh kembali ke layar:
-     · klaim "masih pakai angka contoh" — tidak benar lagi: semua kartu membaca
+     · klaim "masih pakai angka contoh" - tidak benar lagi: semua kartu membaca
        dompet/catatan user sendiri;
-     · klaim "demo ini belum punya server" — tidak benar: dompet, catatan, dan
+     · klaim "demo ini belum punya server" - tidak benar: dompet, catatan, dan
        akun login tersimpan (dan dihapus) di database.
 
    Selain itu kartu keadaan kosong dijaga tetap ultra-ringkas: satu judul, satu
@@ -90,7 +90,7 @@ describe('kartu keadaan kosong: ultra-ringkas', () => {
   ] as const) {
     it(`${name}: judul pendek, satu kalimat, satu tombol`, () => {
       expect(copy.title.length).toBeLessThanOrEqual(30)
-      expect(copy.title).not.toContain('—')
+      expect(copy.title).not.toContain('\u2014')
 
       const sentences = copy.body
         .split(/[.!?]/)
@@ -98,10 +98,10 @@ describe('kartu keadaan kosong: ultra-ringkas', () => {
         .filter(Boolean)
       expect(sentences).toHaveLength(1)
       expect(copy.body.length).toBeLessThanOrEqual(70)
-      expect(copy.body).not.toContain('—')
+      expect(copy.body).not.toContain('\u2014')
 
       expect(copy.cta.trim().length).toBeGreaterThan(0)
-      expect(copy.cta).not.toContain('—')
+      expect(copy.cta).not.toContain('\u2014')
       /* tidak ada paragraf ketiga / hint tambahan */
       expect('hint' in copy).toBe(false)
     })

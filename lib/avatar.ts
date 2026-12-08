@@ -2,7 +2,7 @@
    Batas yang dipegang:
      · bingkai 160×160 (cukup untuk avatar 80px @2x), center-crop persegi;
      · WebP dulu (paling kecil), JPEG sebagai cadangan;
-     · hasil akhir HARUS ≤ 20 KB — kalau tidak, kualitasnya diturunkan bertahap
+     · hasil akhir HARUS ≤ 20 KB - kalau tidak, kualitasnya diturunkan bertahap
        dan kalau tetap tidak muat, user diberi tahu (bukan menyimpan 200 KB
        diam-diam ke database).
 
@@ -23,7 +23,7 @@ export const AVATAR_COPY = {
   read: 'Fotonya tidak bisa dibaca. Coba file lain ya.',
 } as const
 
-/** perkiraan ukuran biner dari data URL base64 (tanpa Buffer — jalan di browser & test) */
+/** perkiraan ukuran biner dari data URL base64 (tanpa Buffer - jalan di browser & test) */
 export function estimateDataUrlBytes(dataUrl: string): number {
   const comma = dataUrl.indexOf(',')
   const base64 = comma >= 0 ? dataUrl.slice(comma + 1) : ''

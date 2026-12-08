@@ -12,16 +12,16 @@ import {
 } from '@/lib/data/budget'
 import { getMoneySnapshot, useMoneyStore, walletFundsCheckById, walletSelectOptionsFor } from '@/lib/money/store'
 
-/* ── 4B. Setor ke Celengan — sheet kecil, satu ketukan selesai ───────────────
+/* ── 4B. Setor ke Celengan - sheet kecil, satu ketukan selesai ───────────────
    Isinya sengaja cuma tiga hal: nominal, dari dompet mana, lalu setor. Nominal
    cepat (chip) dipakai supaya mayoritas user tidak perlu mengetik sama sekali.
 
-   PAKET 104 — SUMBER DOMPET = LEDGER NYATA, BUKAN DAFTAR STATIS.
-   Dulu pilihan dompetnya `WALLET_SOURCES` (bca/gopay/tunai) — konstanta contoh.
+   PAKET 104 - SUMBER DOMPET = LEDGER NYATA, BUKAN DAFTAR STATIS.
+   Dulu pilihan dompetnya `WALLET_SOURCES` (bca/gopay/tunai) - konstanta contoh.
    Untuk akun yang dompetnya dibuat sendiri (id & nama apa pun), id itu tidak ada
    di ledger, sehingga `contributeToFund()` menolak dan sheet menampilkan
    "Celengan ini sudah tidak ada di daftarmu" padahal celengannya ada di layar.
-   Sekarang pilihannya dibaca dari `walletSelectOptionsFor(snapshot)` — daftar
+   Sekarang pilihannya dibaca dari `walletSelectOptionsFor(snapshot)` - daftar
    yang SAMA dengan pemilih dompet di engine input, lengkap dengan saldonya,
    jadi setoran selalu mendarat di dompet yang benar-benar dimiliki user.
    ────────────────────────────────────────────────────────────────────────── */
@@ -36,7 +36,7 @@ export function ContributeSheet({
   masked,
   mode = 'in',
 }: {
-  /** celengan yang sedang disetor — null sebelum pernah dibuka */
+  /** celengan yang sedang disetor - null sebelum pernah dibuka */
   fund: SinkingFundItem | null
   open: boolean
   onClose: () => void
@@ -55,7 +55,7 @@ export function ContributeSheet({
   const amountRef = useRef<HTMLInputElement>(null)
 
   /* snapshot celengan: Vaul masih beranimasi tutup setelah parent mengosongkan
-     `fund` — tanpa snapshot judul & progres akan berkedip kosong */
+     `fund` - tanpa snapshot judul & progres akan berkedip kosong */
   const [shown, setShown] = useState<SinkingFundItem | null>(fund)
   useEffect(() => {
     if (fund) setShown(fund)
@@ -68,7 +68,7 @@ export function ContributeSheet({
   useEffect(() => {
     if (!open) return
     setDigits('')
-    /* dompet pertama dipilihkan supaya mayoritas setoran tetap satu ketukan —
+    /* dompet pertama dipilihkan supaya mayoritas setoran tetap satu ketukan -
        dibaca dari daftar hidup (`getMoneySnapshot`, bukan state turunan), jadi
        id-nya selalu sah dan efek ini tidak ikut berjalan setiap kali saldo
        berubah (angka yang sudah diketik user tidak boleh di-reset). */
@@ -85,13 +85,13 @@ export function ContributeSheet({
      saat menyetor, nominal berapa pun bisa ditekan dan barisnya memotong saldo
      dompet sampai MINUS. Pemeriksaannya murni (`walletFundsCheckById`, rumus yang
      sama dengan pagar store) supaya alasannya bisa dibaca SEBELUM menekan
-     "Setor" — bukan toast yang hilang. */
+     "Setor" - bukan toast yang hilang. */
   const source = walletOptions.find((option) => option.id === walletId)
   const sourceName = source?.label ?? ''
   const funds = walletFundsCheckById(snapshot, walletId, amount)
   const notEnough = !withdrawing && funds.known && !funds.sufficient
 
-  /** proyeksi progres setelah setoran/penarikan — bikin aksinya terasa berdampak */
+  /** proyeksi progres setelah setoran/penarikan - bikin aksinya terasa berdampak */
   const afterPercent =
     shown && shown.target > 0
       ? Math.max(
@@ -162,7 +162,7 @@ export function ContributeSheet({
         inputRef={amountRef}
       />
 
-      {/* nominal cepat — mayoritas setoran tidak perlu mengetik */}
+      {/* nominal cepat - mayoritas setoran tidak perlu mengetik */}
       <div className="mt-2.5 flex flex-wrap gap-2">
         {QUICK_AMOUNTS.map((value) => (
           <button
@@ -181,7 +181,7 @@ export function ContributeSheet({
         ))}
       </div>
 
-      {/* ── dari dompet mana — tile dompet HIDUP dari ledger ── */}
+      {/* ── dari dompet mana - tile dompet HIDUP dari ledger ── */}
       <div className="mt-4 pb-1">
         <p className="text-[14px] font-medium text-forest">
           {withdrawing ? 'Kembalikan ke dompet' : 'Setor dari dompet'}

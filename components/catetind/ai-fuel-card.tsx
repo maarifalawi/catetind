@@ -16,7 +16,7 @@ import { useSubscriptionGate } from './subscription-gate-provider'
 import { useUpgradeGate } from './upgrade-gate-provider'
 import { NavTooltip } from './nav-tooltip'
 
-/* ── Bahan Bakar AI (sidebar) — SATU ANGKA, SATU BARIS MAKNA ─────────────────
+/* ── Bahan Bakar AI (sidebar) - SATU ANGKA, SATU BARIS MAKNA ─────────────────
    Sisa kuota AI di satu kartu kecil yang selalu terlihat. Prinsipnya: sekali
    lirik langsung terbaca.
 
@@ -27,19 +27,19 @@ import { NavTooltip } from './nav-tooltip'
     5. EKOR   → voice + aturan kuota dalam SATU baris kecil, tanpa ikon.
 
    Yang sengaja TIDAK ada di kartu ini: paragraf fair-use, rincian token mentah,
-   dan tautan "Top up" terpisah — SELURUH kartu sudah menuju /settings/billing,
+   dan tautan "Top up" terpisah - SELURUH kartu sudah menuju /settings/billing,
    tempat semua rincian itu hidup. Framing selalu "sisa" (tanpa kata limit/habis,
    tanpa merah); satuan voice = PANGGILAN (kanon PRD), bukan jam.
    Saat sidebar collapsed, kartu mengecil jadi angka + tooltip. */
 
 export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
-  /* NOL angka di komponen ini — semuanya dari satu snapshot kuota hidup
+  /* NOL angka di komponen ini - semuanya dari satu snapshot kuota hidup
      (`useAiQuota()` → `lib/ai-usage-store.ts` + `lib/ai-quota.ts`), jadi kartu
      sidebar tidak mungkin beda cerita dengan /settings/billing atau /terms,
      dan angkanya BENAR-BENAR turun setiap kali user memakai AI. */
   const quota = useAiQuota()
   const recordsLeft = quota.recordsLeft
-  /* Paket aktif dibaca dari gerbang global — labenya sama dengan /settings/billing
+  /* Paket aktif dibaca dari gerbang global - labenya sama dengan /settings/billing
      & /checkout, dan kuota yang berlaku ditentukan `planQuota()` (paket tanpa AI
      tidak punya kuota sama sekali; Paket Sultan tanpa batas). */
   const { plan, planId, planKnown, planReady, isLifetime } = useSubscriptionGate()
@@ -51,7 +51,7 @@ export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
      paket lalu berubah sendiri begitu jawaban server datang. */
   const planName = plan?.name ?? (planKnown ? AI_FUEL_COPY.planMissing : AI_FUEL_COPY.planUnknown)
 
-  /* satu label untuk tooltip (collapsed) & pembaca layar — versi ringkas dari
+  /* satu label untuk tooltip (collapsed) & pembaca layar - versi ringkas dari
      isi kartu, bukan daftar angka mentah. */
   const summary = pq.unlimited
     ? `${AI_FUEL_COPY.cardTitle} ${planName}: ${AI_UNLIMITED_BADGE}`
@@ -105,7 +105,7 @@ export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
   }
 
   /* PAKET TANPA AI (paket 84, diperkuat paket 100): kartu tidak menampilkan
-     tangki kosong. Dulu isinya cuma "AI belum aktif di paketmu" — user tidak
+     tangki kosong. Dulu isinya cuma "AI belum aktif di paketmu" - user tidak
      tahu APA yang hilang, jadi tidak punya alasan upgrade. Sekarang kartu ini
      menyebut fitur Waras yang terkunci + selisihnya, dari sumber yang sama
      dengan modal upgrade (`priceFor()` → `capabilityUpgradeOffer()`). */
@@ -171,7 +171,7 @@ export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
   }
 
   /* versi collapsed: cukup angkanya, detail lengkap lewat tooltip.
-     Paket tanpa batas memakai "∞" — bukan "100%" yang menyiratkan tangki penuh. */
+     Paket tanpa batas memakai "∞" - bukan "100%" yang menyiratkan tangki penuh. */
   if (collapsed) {
     return (
       <Link
@@ -195,11 +195,11 @@ export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
       href="/settings/billing"
       aria-label={summary}
       /* shrink-0: kartu ini tidak boleh ikut menyusut saat tinggi sidebar
-         terbatas — kalau menyusut, barisnya yang paling bawah yang "hilang"
+         terbatas - kalau menyusut, barisnya yang paling bawah yang "hilang"
          lebih dulu. Daftar menu di atasnya yang menggulir. */
       className="group/fuel mt-4 block shrink-0 rounded-[1.35rem] bg-cream p-4 ring-1 ring-ink/[0.06] transition-colors duration-200 hover:bg-sage/70"
     >
-      {/* 1 · KEPALA — judul + nama paket, satu baris, tanpa pill.
+      {/* 1 · KEPALA - judul + nama paket, satu baris, tanpa pill.
           Warna memakai `forest-muted`, bukan opasitas `forest/40`–`/45`:
           opasitas 40% di atas putih cuma ~2:1 (gagal WCAG AA) dan itulah yang
           membuat kartu ini terasa "pudar" di sidebar. */}
@@ -210,7 +210,7 @@ export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
         <span className="truncate text-[12px] font-medium text-forest-muted">{planName}</span>
       </span>
 
-      {/* 2 · ANGKA — satu nilai besar yang langsung terbaca */}
+      {/* 2 · ANGKA - satu nilai besar yang langsung terbaca */}
       <span className="mt-2 flex items-baseline gap-1.5 text-forest">
         {pq.unlimited ? (
           <span className="text-[20px] font-medium leading-none tracking-[-0.03em]">
@@ -230,12 +230,12 @@ export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
 
       {!pq.unlimited && (
         <>
-          {/* 3 · MAKNA — terjemahan angkanya, bukan istilah teknis */}
+          {/* 3 · MAKNA - terjemahan angkanya, bukan istilah teknis */}
           <span className="mt-1 block text-[12.5px] leading-snug tabular-nums text-forest-muted">
             {AI_FUEL_COPY.recordsLeft(recordsLeft)}
           </span>
 
-          {/* 4 · GARIS — arah isian = kuota yang MASIH tersisa */}
+          {/* 4 · GARIS - arah isian = kuota yang MASIH tersisa */}
           <span
             role="progressbar"
             aria-label={quota.exhausted ? AI_QUOTA_EXHAUSTED_COPY.progressLabel : 'Sisa kuota AI'}
@@ -252,7 +252,7 @@ export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
         </>
       )}
 
-      {/* 5 · EKOR — voice + aturan kuota dalam SATU baris kecil, tanpa ikon.
+      {/* 5 · EKOR - voice + aturan kuota dalam SATU baris kecil, tanpa ikon.
           PAKET TANPA BATAS (paket 104) memakai kalimatnya sendiri: angka
           panggilan sisa adalah milik paket BERKUOTA, jadi memasangnya di bawah
           "Tanpa batas" membuat satu kartu membantah dirinya sendiri.
@@ -272,7 +272,7 @@ export function AiFuelCard({ collapsed }: { collapsed: boolean }) {
                 ? AI_QUOTA_EXHAUSTED_COPY.badge
                 : AI_FUEL_COPY.baseTail}
             </span>
-            {/* Token tambahan NYATA (top-up dibayar atau bonus dari admin) —
+            {/* Token tambahan NYATA (top-up dibayar atau bonus dari admin) -
                 ditampilkan hanya kalau ada, supaya user melihat bahwa bensin
                 ekstra yang ia punya memang tercatat di akunnya. */}
             {quota.addon.purchasedTokens > 0 && (

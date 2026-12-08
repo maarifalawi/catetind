@@ -87,23 +87,23 @@ import {
   type WalletPeriodSummary,
 } from '@/lib/data/wallet-detail'
 
-/* ── Dompet Detail (/wallet/[id]) — inventaris #13 ────────────────────────────
+/* ── Dompet Detail (/wallet/[id]) - inventaris #13 ────────────────────────────
    Pertanyaan yang dijawab halaman ini bukan "berapa total uangku", tapi
-   "dompet INI gimana kondisinya?" — rekening yang sebentar lagi dipakai bayar
+   "dompet INI gimana kondisinya?" - rekening yang sebentar lagi dipakai bayar
    sesuatu. Karena itu isinya dompet-lokal semua:
 
-     1. HEADER — kembali ke /wallet, nama + jenis + nomor tersamarkan, dan
+     1. HEADER - kembali ke /wallet, nama + jenis + nomor tersamarkan, dan
         tombol mata privasi GLOBAL yang sama dengan halaman lain.
-     2. HERO — memakai <WalletFace/> yang SAMA dengan deck di /wallet (gradien
+     2. HERO - memakai <WalletFace/> yang SAMA dengan deck di /wallet (gradien
         `face` + motif batik + chip EMV). Saldonya dari `WalletAccount.balance`,
         bukan angka karangan; count-up-nya memakai hook bersama.
-     3. RINGKAS 30 HARI — Masuk / Keluar / Net (label bebas istilah akuntansi).
+     3. RINGKAS 30 HARI - Masuk / Keluar / Net (label bebas istilah akuntansi).
         Garis "Arah Saldo" HANYA muncul kalau catatannya >= 7 (PRD 574–590);
-        di bawah itu yang muncul KARTU SABAR berisi progress — bukan trend yang
+        di bawah itu yang muncul KARTU SABAR berisi progress - bukan trend yang
         diklaim dari 2–3 transaksi.
      4. DAFTAR TRANSAKSI dompet ini, dikelompokkan per hari (helper yang sama
         dengan Riwayat & Insight), tiap baris bisa dibuka detailnya.
-     5. AKSI CEPAT di STICKY BAWAH (zona ibu jari, PRD 2141–2145) — "Catat
+     5. AKSI CEPAT di STICKY BAWAH (zona ibu jari, PRD 2141–2145) - "Catat
         transaksi" & "Sesuaikan Saldo". Tidak ada aksi primer di header.
 
    Net minus sengaja ditulis netral (tinta biasa + tanda "−"), BUKAN merah:
@@ -117,7 +117,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
      termasuk angka di tooltip grafik */
   const { masked } = usePrivacy()
 
-  /* Dompet & saldonya dari SATU store uang (`lib/money/store.ts`) — bukan lagi
+  /* Dompet & saldonya dari SATU store uang (`lib/money/store.ts`) - bukan lagi
      prop yang dirender server dari konstanta. Sebabnya audit #6: koreksi saldo
      yang ditulis user di halaman lain tidak pernah terlihat di sini, karena
      halaman ini memegang salinan `wallet.balance` sejak HTML pertama. Sekarang
@@ -173,7 +173,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
 
   /* ── data turunan ──────────────────────────────────────────────────────── */
   /* Catatan yang tampil di halaman ini HANYA milik dompet ini, dan identitasnya
-     DOMPET-ID — bukan nama (`paket 59 · 59.3`):
+     DOMPET-ID - bukan nama (`paket 59 · 59.3`):
        · `walletTransactionsOf()`  → baris ledger ber-`walletId` dompet ini;
        · `incomingTransfersFor()`  → sisi MASUK pindah dana (baris `transfer`
          menyimpan dompet ASAL di kolom `wallet`, jadi tanpa ini halaman dompet
@@ -182,7 +182,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
          `lib/data/wallet-detail.ts`; kuncinya juga id dompet, jadi tidak pernah
          bocor ke dompet lain.
      Dulu baris sesi dicocokkan `tx.wallet === wallet.name`: dua dompet yang
-     namanya sama (kasus nyata — user menambah "BCA" kedua) saling menampilkan
+     namanya sama (kasus nyata - user menambah "BCA" kedua) saling menampilkan
      catatan satu sama lain. Baris lama tanpa `walletId` (dompetnya belum ada di
      ledger) SENGAJA tidak dipaksa masuk ke dompet mana pun; ia tetap tampil di
      Riwayat dengan penanda "Belum berkonteks". */
@@ -214,7 +214,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
   /**
    * Smart Sync: user menulis saldo ASLI yang ia baca sendiri di m-banking-nya.
    * Yang ditulis bukan cuma angka di layar, tapi BARIS LEDGER
-   * (`balance_adjustment` bertanda) — sehingga selisihnya benar-benar jadi
+   * (`balance_adjustment` bertanda) - sehingga selisihnya benar-benar jadi
    * catatan di Riwayat, persis seperti yang dijanjikan modal, dan Net Worth ikut
    * bergerak. Kalau saldonya sudah sama, tidak ada baris yang dibuat.
    */
@@ -255,7 +255,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
   }
 
   /**
-   * Simpan hasil edit lewat SATU pintu tulis (`editRow` di store uang) — baris
+   * Simpan hasil edit lewat SATU pintu tulis (`editRow` di store uang) - baris
    * store diperbarui di barisnya, baris mock lewat `rowOverrides` yang diterapkan
    * SEMUA halaman (Riwayat, Home, grafik arus uang). Dulu versi barunya hidup di
    * `useState` halaman ini saja, jadi halaman lain tetap menampilkan angka lama
@@ -296,7 +296,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
 
   /**
    * Undo hapus: hak mengembalikan catatan hidup selama UNDO_WINDOW_MS (PRD
-   * 2251). Sesudah jendelanya tutup, jejaknya dibuang — tombol yang datang
+   * 2251). Sesudah jendelanya tutup, jejaknya dibuang - tombol yang datang
    * terlambat ditolak dengan jujur, bukan diam-diam tidak bekerja.
    */
   function restoreTransaction(id: number) {
@@ -306,7 +306,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
     }
     undoRef.current = null
     /* kalau yang tadi dibatalkan adalah pindah dana, Undo-nya juga mencabut dua
-       baris koreksinya — bukan cuma mengembalikan catatannya (paket 55) */
+       baris koreksinya - bukan cuma mengembalikan catatannya (paket 55) */
     const cancellation = undoCancelRef.current
     undoCancelRef.current = null
     if (cancellation) {
@@ -328,7 +328,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
    * Baris pindah dana menggerakkan DUA dompet, jadi tombstone saja akan
    * menyisakan uang di dompet tujuan sementara dompet asal tetap kosong. Karena
    * itu `cancelTransferRow()` (store) menghapus barisnya SEKALIGUS menulis dua
-   * baris koreksi yang mengembalikan uangnya — dan mengembalikan `null` kalau
+   * baris koreksi yang mengembalikan uangnya - dan mengembalikan `null` kalau
    * barisnya bukan pindah dana (atau uangnya sudah terpakai di tujuan).
    * Kalau `null`, jatuh ke jalur hapus biasa: satu pintu, dua kemungkinan yang
    * dikatakan apa adanya lewat toast.
@@ -385,11 +385,11 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
   }
 
   /* ── HAPUS DOMPET (paket 62) ──────────────────────────────────────────────
-     Aksi yang sama dengan popover kartu di `/wallet` — hanya pintunya yang
+     Aksi yang sama dengan popover kartu di `/wallet` - hanya pintunya yang
      berbeda, jadi dialog, satu pintu tulis (`removeWalletAccount`), dan jendela
      Undo-nya juga sama persis. Bedanya satu: setelah dompetnya benar-benar
      hilang, halaman ini tidak punya bahan render lagi (store mengembalikan
-     `null`), jadi user diantar ke `/wallet` — dan tombol Undo di toast tetap
+     `null`), jadi user diantar ke `/wallet` - dan tombol Undo di toast tetap
      bekerja dari halaman itu. */
   function confirmWalletDelete() {
     if (!wallet) return
@@ -415,7 +415,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
     router.push('/wallet')
   }
 
-  /** Undo: dompetnya balik ke daftar — user tetap boleh balik ke halaman ini. */
+  /** Undo: dompetnya balik ke daftar - user tetap boleh balik ke halaman ini. */
   function undoWalletDelete(removal: WalletRemoval) {
     if (undoWalletRef.current?.walletId !== removal.walletId) {
       toast(WALLET_DELETE_TOAST.expired)
@@ -465,7 +465,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
 
   return (
     <ScreenShell>
-      {/* DEFINISI CORAK BATIK — dipakai muka kartu hero dompet ini lewat
+      {/* DEFINISI CORAK BATIK - dipakai muka kartu hero dompet ini lewat
           `url(#wallet-art-…)`, jadi motifnya sama persis dengan kartu di
           /wallet dan deck Dashboard. */}
       <WalletArtDefs />
@@ -476,7 +476,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
             gausah ikut kalau di-scroll". Dulu bar ini `sticky top-2 z-30` +
             backdrop-blur, jadi ia mengambang dan menutupi daftar transaksi saat
             user menggulir; sekarang ia mengalir bersama konten. Kartu latar +
-            bayangannya juga dicabut supaya tidak ada blok berat di atas hero —
+            bayangannya juga dicabut supaya tidak ada blok berat di atas hero -
             identitas dompet sudah dibawa muka kartu di bawahnya. */}
         <header className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
@@ -504,10 +504,10 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
 
         <div className="mt-5 grid grid-cols-1 gap-5 xl:mt-6 xl:grid-cols-2 xl:gap-6">
           {/* ── HERO (50/50): muka kartu dompet + saldo ─────────────────────
-              Muka kartunya SENGAJA memakai <WalletFace/> — resep yang sama
+              Muka kartunya SENGAJA memakai <WalletFace/> - resep yang sama
               dengan deck di /wallet. Kalau mau mengubah tampilan kartu dompet,
               ubah di wallet-card-face.tsx supaya dua halaman ikut berubah.
-              PAKET 82: kolomnya dulu 7/12 sehingga kartu terasa kegedean —
+              PAKET 82: kolomnya dulu 7/12 sehingga kartu terasa kegedean -
               sekarang dibelah rata dengan ringkasan 30 hari di sebelahnya, dan
               kartunya `h-full` supaya tidak menyisakan ruang kosong di kolom. */}
           <div className="group relative xl:col-span-1">
@@ -535,12 +535,12 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
               </div>
 
               <div className="relative mt-auto pt-7">
-                {/* label mikro "Saldo" DIHAPUS (paket 77) — sama seperti muka
+                {/* label mikro "Saldo" DIHAPUS (paket 77) - sama seperti muka
                     kartu di /wallet: nama dompet di atasnya + angka besar di
                     bawahnya sudah menjelaskan diri, dan label itu terulang di
                     setiap muka kartu. Kalimat "Dibaca dari catatanmu sendiri,
                     bukan sambungan ke m-banking." juga DIHAPUS (permintaan
-                    pemilik produk, paket 82 round 3) — muka kartu hero tinggal
+                    pemilik produk, paket 82 round 3) - muka kartu hero tinggal
                     identitas + saldo. */}
                 <MaskedAmount
                   value={formatIDR(counted)}
@@ -552,11 +552,11 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
           </div>
 
           {/* ── SISI KANAN (1/2): ringkas 30 hari + (kartu sabar) ────────────
-              `xl:col-span-1` — BUKAN nomor kolom grid 12. Induknya
+              `xl:col-span-1` - BUKAN nomor kolom grid 12. Induknya
               `xl:grid-cols-2` (dibelah rata dengan hero, paket 82). Sisa
               `col-span-5` dari tata letak lama (7/12 + 5/12, paket 40) membuat
               kolom ini melebar ke kolom implisit lalu TERDORONG ke baris
-              berikutnya — separuh kanan baris hero jadi kosong. Satu kolom = satu
+              berikutnya - separuh kanan baris hero jadi kosong. Satu kolom = satu
               kolom: kartu ringkasan duduk tepat di samping muka kartu. */}
           <div className="flex flex-col gap-4 xl:col-span-1">
             {summary ? (
@@ -570,7 +570,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
             ) : null}
             {/* kartu sabar hanya saat ADA catatan tapi belum cukup (0 < n < 7):
                 dompet yang benar-benar kosong sudah punya empty state + CTA di
-                bawah — dua blok yang menjelaskan hal yang sama cuma menambah
+                bawah - dua blok yang menjelaskan hal yang sama cuma menambah
                 bising (dan `0/7` bukan informasi, itu kebisingan). */}
             {txs.length > 0 && txs.length < INSIGHT_MIN_TRANSACTIONS && (
               <PatientInsightCard count={txs.length} />
@@ -600,7 +600,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
                 <section key={group.date}>
                   {/* kepala hari: label + garis + (pindah dana) + TOTAL HARIAN
                       dalam pill netral (tinta + tanda −/+), bukan merah untuk
-                      net minus — saldo turun bukan pelanggaran. */}
+                      net minus - saldo turun bukan pelanggaran. */}
                   <div className="flex items-center gap-2.5">
                     <p className="shrink-0 text-[12px] font-medium uppercase tracking-[0.12em] text-forest-muted">
                       {group.label}
@@ -646,14 +646,14 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
           )}
         </section>
 
-        {/* ── AKSI CEPAT — STICKY DI ZONA IBU JARI (PRD 2141–2145) ───────────
+        {/* ── AKSI CEPAT - STICKY DI ZONA IBU JARI (PRD 2141–2145) ───────────
             Tiga aksi primer halaman ini duduk di BAWAH, bukan di header: ibu jari
             menjangkau dasar layar, sedangkan header adalah hard-reach area.
 
             “Pindah Dana” (paket 55) ditambahkan di sini karena halaman inilah
             satu-satunya tempat yang tahu dompet MANA yang sedang dibaca:
             sebelumnya alur pindah dana hanya bisa dibuka dari popover kartu di
-            /wallet, dan halaman ini hanya menyebutnya di komentar — pintu yang
+            /wallet, dan halaman ini hanya menyebutnya di komentar - pintu yang
             benar-benar tidak ada.
 
             `bottom-[5.5rem]` di mobile = duduk TEPAT DI ATAS bottom nav
@@ -689,7 +689,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
             >
               <SlidersHorizontal className="size-[18px]" strokeWidth={2.4} aria-hidden />
             </IconAction>
-            {/* Ganti nama/pemegang/nomor — dulu identitas dompet hanya bisa
+            {/* Ganti nama/pemegang/nomor - dulu identitas dompet hanya bisa
                 ditulis SEKALI saat dibuat (salah ketik = permanen). */}
             <IconAction
               onClick={() => setRenameOpen(true)}
@@ -708,7 +708,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
               <ArrowLeftRight className="size-[18px]" strokeWidth={2.4} aria-hidden />
             </IconAction>
             {/* Aksi merusak: tetap TERLIHAT di bar aksi (bukan cuma di popover),
-                tapi ikon-saja bernada plum — ia tidak boleh tampil sebesar aksi
+                tapi ikon-saja bernada plum - ia tidak boleh tampil sebesar aksi
                 primer. `aria-label` menyebut dompetnya supaya pembaca layar tahu
                 apa yang akan dihapus (paket 62). */}
             <IconAction
@@ -730,7 +730,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
           menu “Lainnya”, dan sidebar desktop. `source` = dompet halaman ini. */}
       <TransferFlow open={transferOpen} onOpenChange={setTransferOpen} source={wallet} />
 
-      {/* ── SMART SYNC (Magic Vault) — koreksi saldo ke angka ASLI ──────────
+      {/* ── SMART SYNC (Magic Vault) - koreksi saldo ke angka ASLI ──────────
           Modal yang sama dengan halaman Dompet & Akun: user menulis saldo yang
           ia baca sendiri di m-banking-nya (tanpa open-banking), selisihnya
           dihitung live, lalu hero & grafik halaman ini ikut bergerak. */}
@@ -761,7 +761,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
         }}
       />
 
-      {/* detail transaksi — modal di desktop, bottom sheet di mobile */}
+      {/* detail transaksi - modal di desktop, bottom sheet di mobile */}
       <TransactionDetailSheet
         tx={selected}
         masked={masked}
@@ -770,7 +770,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
         onDelete={setPendingDelete}
       />
 
-      {/* sheet aksi titik tiga — wujud yang sama dengan Riwayat & Insight */}
+      {/* sheet aksi titik tiga - wujud yang sama dengan Riwayat & Insight */}
       <TransactionActionsSheet
         tx={menuTx}
         masked={masked}
@@ -780,7 +780,7 @@ export function WalletDetailScreen({ walletId }: { walletId: string }) {
         onDelete={menuDelete}
       />
 
-      {/* sheet EDIT transaksi (paket 03) — engine yang sama dengan tombol "+" */}
+      {/* sheet EDIT transaksi (paket 03) - engine yang sama dengan tombol "+" */}
       <EditTransactionSheet
         tx={editingTx}
         onSave={handleSaveEdit}
@@ -883,7 +883,7 @@ function IconAction({
 /**
  * Ringkas 30 hari: tiga angka (Masuk / Keluar / Net) + garis arah saldo.
  *
- * Net ditulis dengan tinta netral apa pun tandanya — turun bukan kesalahan.
+ * Net ditulis dengan tinta netral apa pun tandanya - turun bukan kesalahan.
  * "Masuk" memakai hijau uang-masuk & "Keluar" terracotta, konsisten dengan
  * MONEY_TONE di daftar transaksi (bahasa warna uang yang sama di seluruh app).
  */
@@ -913,7 +913,7 @@ function PeriodSummaryCard({
         </span>
       </div>
 
-      {/* tiga angka dipisah hairline, BUKAN tiga kotak abu — lebih tenang,
+      {/* tiga angka dipisah hairline, BUKAN tiga kotak abu - lebih tenang,
           lebih padat, dan angkanya jadi satu baris baca yang utuh */}
       <dl className="mt-4 grid grid-cols-3 divide-x divide-soil/[0.08]">
         <PeriodStat
@@ -945,7 +945,7 @@ function PeriodSummaryCard({
 }
 
 /**
- * Satu angka periode — rata kiri tanpa kotak latar, hanya dipisah hairline
+ * Satu angka periode - rata kiri tanpa kotak latar, hanya dipisah hairline
  * antar kolom (`divide-x` di induk). Nominalnya `truncate` supaya angka panjang
  * (Rp 1.234.567) tidak pernah mendorong kolom tetangga keluar barisnya.
  */
@@ -961,7 +961,7 @@ function PeriodStat({ label, value, tone }: { label: string; value: string; tone
 }
 
 /**
- * KARTU SABAR — "jujur soal data tipis" (celah kompetitif kita, PRD 572).
+ * KARTU SABAR - "jujur soal data tipis" (celah kompetitif kita, PRD 572).
  *
  * Muncul selama catatan dompet ini masih di bawah ambang insight. Isinya
  * progress menuju ambang, BUKAN kesimpulan finansial: klaim trend dari 2–3
@@ -986,7 +986,7 @@ function PatientInsightCard({ count }: { count: number }) {
         </div>
       </div>
 
-      {/* progress [x/7] — engagement tanpa klaim prematur */}
+      {/* progress [x/7] - engagement tanpa klaim prematur */}
       <div className="mt-4 flex items-center gap-3">
         <span
           role="progressbar"
@@ -1026,7 +1026,7 @@ function EmptyTransactions({ walletName, walletId }: { walletName: string; walle
       </p>
       <div className="mt-5">
         {/* `walletName` = dompet halaman ini, jadi CTA-nya benar-benar menulis ke
-            dompet ini (dulu catatan dari sini jatuh ke dompet default konteks —
+            dompet ini (dulu catatan dari sini jatuh ke dompet default konteks -
             paket 59 · 59.3/59.4) dan sheet-nya menampilkan tujuannya */}
         <TransactionBottomSheet
           walletName={walletName}

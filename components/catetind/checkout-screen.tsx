@@ -29,19 +29,19 @@ import { RegistrationSheet, type RegistrationOutcome, type RegistrationResult } 
 import { fetchSessionUser, registerAccount } from '@/lib/session-client'
 import { buildVerifyHref } from '@/lib/data/auth'
 
-/* ── Checkout (/checkout) — inventaris #3 · PRD 5887–5935 ─────────────────────
+/* ── Checkout (/checkout) - inventaris #3 · PRD 5887–5935 ─────────────────────
    Halaman pilih paket + daftar akun. Dua hal harus terasa sepanjang halaman:
    RINGAN (maksimal 3 langkah, 2 field, tanpa password) dan JUJUR (harga
    konsisten, tanpa auto-renew, tanpa countdown/social proof palsu).
 
-   Tata letak (revisi desain): BINGKAI LANDING dengan LEBAR HEADER — satu
+   Tata letak (revisi desain): BINGKAI LANDING dengan LEBAR HEADER - satu
    kolom `max-w-[1200px]` seperti navbar (tanpa footer landing), bukan kolom
    ponsel yang sempit. Di desktop isinya dua kolom: kartu paket di kiri dan
    ringkasan sticky di kanan; di layar kecil keduanya menumpuk.
 
    Teks dijaga sependek mungkin: judul + stepper label, kartu paket (nama,
    harga, 3 fitur teratas), lalu ringkasan. Kalimat penjelas hidup di
-   `lib/data/pricing.ts`, bukan di JSX (CONTEXT-WAJIB §4) — dan yang tidak
+   `lib/data/pricing.ts`, bukan di JSX (CONTEXT-WAJIB §4) - dan yang tidak
    perlu dikatakan tidak ditampilkan sama sekali.
 
    Yang TIDAK ada di sini, dan memang sengaja:
@@ -50,7 +50,7 @@ import { buildVerifyHref } from '@/lib/data/auth'
      • daftar harga sendiri: semua angka dibaca dari `lib/data/pricing.ts`
 
    Kenapa satu sumber harga: PRD 4594–4606 menuntut satu harga per tier di mana
-   pun. Hanya ada SATU periode yang dijual — lifetime — dan angkanya berasal
+   pun. Hanya ada SATU periode yang dijual - lifetime - dan angkanya berasal
    dari `PLANS` (harga `monthly` tinggal sebagai warisan baca, bukan tombol).
    ────────────────────────────────────────────────────────────────────────── */
 type OfferId = PlanId
@@ -68,7 +68,7 @@ export function CheckoutScreen({
    * Sebelum ini halaman selalu membuka paket hero, sehingga konteks user hilang
    * begitu ia keluar dari halaman ini (klik "Masuk", atau datang dari tautan
    * referral `/r/<kode>`): paket yang tadi dipilih harus dipilih ulang. Nilainya
-   * dipercaya HANYA setelah dicocokkan dengan katalog kanon — query string tidak
+   * dipercaya HANYA setelah dicocokkan dengan katalog kanon - query string tidak
    * boleh menentukan penawaran yang tidak dijual.
    */
   initialPlanId?: PlanId
@@ -161,7 +161,7 @@ export function CheckoutScreen({
 
   const plan: PlanDefinition = PLANS.find((item) => item.id === offerId) ?? HERO_PLAN
 
-  /* Keadaan penawaran & nominal — SATU sumber dengan server:
+  /* Keadaan penawaran & nominal - SATU sumber dengan server:
        · `planOfferState()` menentukan apakah ini pembelian, upgrade, atau paket
          yang sudah dimiliki;
        · `priceFor()` menghasilkan harga penuh / SELISIH upgrade / 0.
@@ -177,7 +177,7 @@ export function CheckoutScreen({
   /** true = CTA sedang menyiapkan navigasi (mencegah klik berulang) */
   const [starting, setStarting] = useState(false)
 
-  /** catatan kecil di kartu paket — keadaan nyata, bukan hiasan */
+  /** catatan kecil di kartu paket - keadaan nyata, bukan hiasan */
   const offerNote = offerNoteFor(plan)
   function offerNoteFor(item: PlanDefinition): string | null {
     const state = planOfferState(item, ownedPlanId, ownedIsLifetime)
@@ -269,7 +269,7 @@ export function CheckoutScreen({
   async function handleRegistered(result: RegistrationResult): Promise<RegistrationOutcome> {
     /* Halaman bayar tujuan dihitung DULU supaya ia ikut dibawa sebagai `next`:
        user yang baru memverifikasi email langsung mendarat di pembayaran (paket
-       yang sedang dipilih) — bukan Dashboard — dan tautan di emailnya pun
+       yang sedang dipilih) - bukan Dashboard - dan tautan di emailnya pun
        mengarah ke sana. */
     const payHref = buildPayHref(offerId, 'lifetime', appliedCode)
     const outcome = await registerAccount({
@@ -282,7 +282,7 @@ export function CheckoutScreen({
 
     /* navigasi di sini, bukan di sheet: satu tempat tahu ke mana user pergi.
        Auto-login langsung ke halaman BAYAR (paket yang sedang dipilih), supaya
-       paketnya benar-benar dibeli — bukan dilewati. */
+       paketnya benar-benar dibeli - bukan dilewati. */
     router.push(outcome.next === 'verify' ? buildVerifyHref(result.email, payHref) : payHref)
     return { ok: true }
   }
@@ -291,7 +291,7 @@ export function CheckoutScreen({
    * CTA utama. Tiga keadaan nyata, tiga tujuan berbeda:
    *
    *   · paket yang dipilih SUDAH dimiliki → Dashboard. Dulu jalurnya tetap ke
-   *     `/checkout/bayar`, yang langsung me-redirect balik ke sini — tab
+   *     `/checkout/bayar`, yang langsung me-redirect balik ke sini - tab
    *     terlihat bolak-balik dan halaman bayar tidak pernah terbuka;
    *   · sudah masuk (server sudah memastikan) + belum punya paket/upgrade →
    *     halaman bayar, TANPA round-trip `/api/session` tambahan;
@@ -332,7 +332,7 @@ export function CheckoutScreen({
     <>
       <section className="w-full bg-canvas px-5 pt-[116px] pb-20 landing-tab:px-10 landing-tab:pt-[148px] landing:pt-[160px] landing:pb-[120px]">
         <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 landing:gap-10">
-          {/* kepala halaman — judul saja; detail proses hidup di kartu paket */}
+          {/* kepala halaman - judul saja; detail proses hidup di kartu paket */}
           <header className="flex w-full flex-col items-start gap-3.5">
             <span className="inline-flex items-center gap-2 rounded-full bg-canvas py-0.5 pr-4 pl-0.5 ring-1 ring-soil/10">
               <span className="flex size-6 items-center justify-center rounded-full bg-sage">
@@ -349,7 +349,7 @@ export function CheckoutScreen({
             {/* ── KIRI: pilih paket ─────────────────────────────────────────── */}
             <div className="min-w-0">
               {/* SATU periode: akses selamanya. Toggle bulanan/lifetime sudah
-                  dihapus — paket 30 hari tidak dijual lagi. */}
+                  dihapus - paket 30 hari tidak dijual lagi. */}
               <div className="min-w-0">
                 <h2 className="font-display text-[22px] font-semibold tracking-[-0.02em] text-forest">
                   {CHECKOUT_COPY.planSectionTitle}
@@ -359,7 +359,7 @@ export function CheckoutScreen({
                 </p>
               </div>
 
-              {/* tiga kartu paket — memilih = klik kartu, bukan membaca tabel */}
+              {/* tiga kartu paket - memilih = klik kartu, bukan membaca tabel */}
               <ul
                 role="radiogroup"
                 aria-label={CHECKOUT_COPY.planSectionTitle}
@@ -429,7 +429,7 @@ export function CheckoutScreen({
                   )}
                 </dl>
 
-                {/* kode teman — opsional, hanya saat ada yang benar-benar dibayar */}
+                {/* kode teman - opsional, hanya saat ada yang benar-benar dibayar */}
                 {offerState !== 'owned' && (
                 <div className="mt-4 border-t border-soil/12 pt-4">
                   <label
@@ -505,7 +505,7 @@ export function CheckoutScreen({
                 </div>
                 )}
 
-                {/* total — satu angka besar, harga coret hanya kalau ada diskon */}
+                {/* total - satu angka besar, harga coret hanya kalau ada diskon */}
                 <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-soil/12 pt-4">
                   <span className="text-[13.5px] font-medium text-forest-muted">
                     {CHECKOUT_COPY.summaryTotal}
@@ -560,7 +560,7 @@ export function CheckoutScreen({
         onClose={() => setRegistrationOpen(false)}
         onContinue={handleRegistered}
         /* "Sudah punya akun? Masuk" harus mengembalikan user ke pilihan yang
-           SAMA setelah ia masuk — lihat `buildCheckoutHref()`. */
+           SAMA setelah ia masuk - lihat `buildCheckoutHref()`. */
         loginHref={buildCheckoutHref(offerId, 'lifetime', appliedCode)}
       />
     </>
@@ -773,7 +773,7 @@ function CheckoutCta({
   className?: string
   /** true = kode teman masih diperiksa / CTA sedang menyiapkan navigasi */
   disabled?: boolean
-  /** true = tombol sedang bekerja — label & spinner memberi tahu, bukan diam */
+  /** true = tombol sedang bekerja - label & spinner memberi tahu, bukan diam */
   busy?: boolean
   /** label per keadaan akun (lihat `CHECKOUT_COPY.cta*`) */
   label?: string

@@ -16,20 +16,20 @@ import {
 } from './joint-ledger'
 import { formatIDR } from '../wallets'
 
-/* ── Joint Wallet (/app/joint) — PRD Domain 2D ───────────────────────────────
+/* ── Joint Wallet (/app/joint) - PRD Domain 2D ───────────────────────────────
    "Multiplayer mode" CatetInd: satu dompet untuk dua orang (pasangan serius /
    menikah). Modul ini SENGAJA murni data + fungsi hitung (tanpa React) supaya:
 
    1. Settlement (siapa bayar lebih banyak, siapa harus transfer) bisa diuji
-      tanpa render — sama seperti `lib/data/history.ts`.
+      tanpa render - sama seperti `lib/data/history.ts`.
    2. Semua angka yang dipakai Balance Scale, stats row, dan timeline berasal
       dari SATU sumber, jadi tidak ada nominal yang berbeda antar-section.
 
-   MODEL AKUNTANSI (audit fintech #1–#3) — baca ini dulu sebelum ubah rumus:
+   MODEL AKUNTANSI (audit fintech #1–#3) - baca ini dulu sebelum ubah rumus:
    • Dompet ini SHARED LEDGER, bukan rekening bersama. Uang TIDAK dikumpulkan
      di satu tempat: tiap orang mengeluarkan dari kantongnya sendiri, lalu
      dihitung impas saat settle. Karena itu `JointWallet` sengaja TIDAK punya
-     field saldo — "saldo bersama" adalah angka fiktif (audit #1).
+     field saldo - "saldo bersama" adalah angka fiktif (audit #1).
    • `paidBy()`        → uang yang benar-benar keluar dari kantong satu orang
      untuk SELURUH catatan (traktiran & transaksi privat ikut). Dipakai hero
      "Total Pengeluaran Bersama" + Card Stats, supaya angka di kartu bisa
@@ -44,7 +44,7 @@ import { formatIDR } from '../wallets'
    • `myNet` / `partnerNet` → `bayar − kewajiban`, dihitung mesin ledger
      (`lib/data/joint-ledger.ts`). Arah & nominal transfer HANYA boleh dibaca
      dari sini: `net > 0` = berhak menerima, `net < 0` = harus transfer
-     (audit fintech #4 — split 60/40 wajib memengaruhi angka). Dengan model ini
+     (audit fintech #4 - split 60/40 wajib memengaruhi angka). Dengan model ini
      Σ net selalu 0 dan Σ porsi per transaksi selalu = nominal transaksi.
    • `paidByUserId` → kantong yang keluar uang, terpisah dari `userId` (pembuat
      catatan). Tanpa pemisahan ini, catatan yang ditulis atas nama pasangan
@@ -53,8 +53,8 @@ import { formatIDR } from '../wallets'
      pembacaannya kumulatif selamanya, padahal copy-nya menjanjikan reset
      "mulai dari nol" tiap bulan.
 
-   Waktu: JOINT_TODAY_ISO dipakai sebagai "hari ini" (konstan) — pola yang sama
-   dengan halaman Tagihan / Kekayaan — supaya render server & client identik
+   Waktu: JOINT_TODAY_ISO dipakai sebagai "hari ini" (konstan) - pola yang sama
+   dengan halaman Tagihan / Kekayaan - supaya render server & client identik
    (label "Hari ini"/"Kemarin" deterministik, bebas hydration mismatch). */
 
 /* ── SAKLAR DEMO (env-gate · paket 42) ──────────────────────────────────────
@@ -69,7 +69,7 @@ import { formatIDR } from '../wallets'
      · DEMO_REALTIME_MOCK=false   → tidak ada transaksi partner yang "muncul sendiri"
 
    Untuk review desain: jalankan dev dengan `NEXT_PUBLIC_DEMO=1` (lihat
-   `lib/demo.ts`), jangan mengubah nilai di file ini per-saklar lagi — dulu
+   `lib/demo.ts`), jangan mengubah nilai di file ini per-saklar lagi - dulu
    itulah cara dua rilis berbeda cerita tentang perilaku produksi. */
 import { DEMO_MODE } from '../demo'
 
@@ -79,7 +79,7 @@ import { DEMO_MODE } from '../demo'
  * CATATAN KEPUTUSAN (paket 84): saklar ini TETAP memakai `DEMO_MODE`, bukan
  * `SHOWS_SAMPLE_DATA`. Alasannya: seluruh saklar perilaku di file ini adalah
  * SAKlar REVIEW yang kontraknya dikunci `lib/demo.test.ts` ("nilai saklar selalu
- * mengikuti env, di kedua mode") — memindahkannya ke `SHOWS_SAMPLE_DATA` akan
+ * mengikuti env, di kedua mode") - memindahkannya ke `SHOWS_SAMPLE_DATA` akan
  * mematahkan kontrak itu dan membuat pasangan contoh muncul di setiap run test.
  * Yang penting untuk tugas ini sudah terpenuhi: build PRODUKSI (tanpa
  * `NEXT_PUBLIC_DEMO=1`) bernilai `false`, jadi user pertama melihat keadaan
@@ -89,7 +89,7 @@ import { DEMO_MODE } from '../demo'
  */
 export const DEMO_PARTNER_JOINED = DEMO_MODE
 /** paksa banner rekap mingguan tampil (produksi: hanya hari Minggu).
- *  Kalau rekap BULANAN juga aktif, banner mingguan disembunyikan —
+ *  Kalau rekap BULANAN juga aktif, banner mingguan disembunyikan -
  *  hierarki audit #8 lewat `recapBannerVisibility()`. */
 export const DEMO_FORCE_WEEKLY_RECAP = DEMO_MODE
 /** paksa banner rekap bulanan tampil (produksi: hanya tanggal 28–31).
@@ -102,19 +102,19 @@ export const DEMO_REALTIME_MOCK = DEMO_MODE
  *  ia tetap mati di kedua mode dan dinyalakan manual kalau sedang ditinjau. */
 export const DEMO_JOINED_CELEBRATION = false
 
-/** "hari ini" versi DATA SEED — jangkar DEFAULT untuk render server & test.
+/** "hari ini" versi DATA SEED - jangkar DEFAULT untuk render server & test.
  *
  *  PAKET 57: layar /joint mengirim tanggal perangkat (`useTodayISO()` di
  *  `joint-timeline.tsx`) untuk label "Hari ini"/"Kemarin". Konstanta ini tetap
  *  dipakai untuk data seed & kunci bulan settlement (`JOINT_MONTH_KEY`), yang
  *  memang harus stabil: catatan bersama contoh hidup di September 2026. */
 export const JOINT_TODAY_ISO = '2026-09-25'
-/** sehari sebelum `JOINT_TODAY_ISO` — dipakai label "Kemarin" versi seed */
+/** sehari sebelum `JOINT_TODAY_ISO` - dipakai label "Kemarin" versi seed */
 const JOINT_YESTERDAY_ISO = '2026-09-24'
 
 export type JointSplitType = 'equal' | 'percentage' | 'nominal' | 'single_payer'
 
-/** identitas satu orang di dompet bersama (mock — nanti dari profil user) */
+/** identitas satu orang di dompet bersama (mock - nanti dari profil user) */
 export type JointPerson = {
   id: string
   name: string
@@ -130,14 +130,14 @@ export type JointPerson = {
 
 export type JointTransaction = {
   id: string
-  /** id baris `joint_transactions` di Supabase (uuid) — `undefined` = belum dikirim (paket 64) */
+  /** id baris `joint_transactions` di Supabase (uuid) - `undefined` = belum dikirim (paket 64) */
   remoteId?: string
   /**
    * true = baris ini BELUM sampai ke server (kirim gagal / belum ada sesi saat
    * disimpan) sehingga hanya ada di perangkat ini.
    *
    * Kenapa ditandai, bukan disembunyikan: tanpa tanda ini, catatan yang gagal
-   * terkirim terlihat sama persis dengan catatan yang sudah tersinkron — user
+   * terkirim terlihat sama persis dengan catatan yang sudah tersinkron - user
    * mengira pasangannya sudah melihatnya padahal tidak (temuan "halaman join
    * ngga sync: di akun pertama ada transaksi, di akun kedua kosong"). Store
    * mencoba mengirim ulang otomatis; chip di timeline menyebut keadaannya apa
@@ -149,7 +149,7 @@ export type JointTransaction = {
   /**
    * KANTONG yang keluar uang (`audit fintech #4`).
    *
-   * Dulu utang disimpulkan dari `userId`, padahal itu pembuat catatan — jadi
+   * Dulu utang disimpulkan dari `userId`, padahal itu pembuat catatan - jadi
    * transaksi yang Dany talangi tetap tercatat sebagai pengeluaran Jon dan
    * timbangan bias ke arah pencatat. Sekarang pembayar eksplisit; kalau kosong
    * (data lama) dianggap sama dengan `userId`.
@@ -166,12 +166,12 @@ export type JointTransaction = {
    * Bentuk pembagian KANONIK (`SplitSpec` dari mesin ledger). Sejak Stage 2
    * inilah satu-satunya bentuk yang ditulis UI, sehingga persen (60) dan
    * rupiah (60.000) tidak lagi bisa menempati field yang sama seperti pada
-   * `splits` di bawah — ambiguitas itu sudah ditutup di layer ledger, dan
+   * `splits` di bawah - ambiguitas itu sudah ditutup di layer ledger, dan
    * sekarang ditutup juga di layar.
    */
   split?: SplitSpec
   /** @deprecated jalur MIGRASI data lama (seed & test) saja. Tidak ada
-   *  komponen yang boleh membacanya langsung — pakai `splitSpecOf(tx)`. */
+   *  komponen yang boleh membacanya langsung - pakai `splitSpecOf(tx)`. */
   splitType?: JointSplitType
   /** mode 'percentage' → persen per user (total 100) · mode 'nominal' → rupiah per user */
   splits?: Record<string, number>
@@ -184,8 +184,8 @@ export type JointTransaction = {
   privateForUser?: string
   /**
    * true = baris SETTLEMENT (transfer penyelesaian bulan), bukan pengeluaran.
-   * Uangnya memang pindah kantong — jadi lapisan net (`ledgerTotals`) WAJIB
-   * membacanya supaya utangnya benar-benar lunas — tapi ia tidak menambah
+   * Uangnya memang pindah kantong - jadi lapisan net (`ledgerTotals`) WAJIB
+   * membacanya supaya utangnya benar-benar lunas - tapi ia tidak menambah
    * "pengeluaran bersama", jadi lapisan pengeluaran (`paidBy`) mengabaikannya.
    */
   isSettlement?: boolean
@@ -204,7 +204,7 @@ export type JointTransaction = {
    * id baris kas di dompet PRIBADI yang lahir bersama catatan ini (opsional).
    *
    * Diisi hanya kalau user memilih "Sumber Dana" saat mencatat. Fungsinya satu:
-   * supaya menghapus catatan bareng juga mencabut baris kasnya — tanpa ini, uang
+   * supaya menghapus catatan bareng juga mencabut baris kasnya - tanpa ini, uang
    * yang sudah keluar tetap tercatat di dompet padahal catatannya hilang.
    * Baris lama tidak punya field ini.
    */
@@ -212,7 +212,7 @@ export type JointTransaction = {
   /** metode transfer di baris settlement (BCA/GoPay/Cash) */
   settlementMethod?: string
   /**
-   * BULAN yang diselesaikan baris settle (`YYYY-MM`) — bukan tanggal transfer.
+   * BULAN yang diselesaikan baris settle (`YYYY-MM`) - bukan tanggal transfer.
    *
    * Sejak settle mencatat waktu SUNGGUHAN (11 Nov), tanggal baris tidak lagi
    * selalu berada di bulan yang diselesaikan (bulan lama bisa disettle
@@ -225,13 +225,13 @@ export type JointTransaction = {
   justArrived?: boolean
 }
 
-/** kategori penanda transaksi privat — dipakai bersama oleh rincian kategori
+/** kategori penanda transaksi privat - dipakai bersama oleh rincian kategori
  *  dan label timeline supaya nama item privat tidak pernah bocor (2D.4) */
 export const PRIVATE_CATEGORY = '🔒'
 
 /** toast setelah transaksi bareng masuk timeline.
  *  Paket 33: panel input tidak lagi menembak toast sukses sendiri (ia tidak tahu
- *  catatannya tersimpan atau belum) — pemilik datanya yang mengabarkan. */
+ *  catatannya tersimpan atau belum) - pemilik datanya yang mengabarkan. */
 export const JOINT_ADDED_TOAST = 'Catatan bareng tersimpan 💚'
 
 /** deskripsi cadangan saat catatan bareng disimpan tanpa catatan (Section 9).
@@ -257,7 +257,7 @@ export type JointWallet = {
    * Tanpa bendera ini, dua keadaan yang sangat berbeda tampak sama: karena
    * `INITIAL_JOINT_WALLET` sudah punya nama ("Dompet Kita 💚"), halaman tidak
    * bisa membedakan "belum ada kantong" dari "kantong ada, pasangan belum
-   * gabung" — padahal langkah yang harus dilakukan user berbeda. Kantong seed
+   * gabung" - padahal langkah yang harus dilakukan user berbeda. Kantong seed
    * tidak punya bendera ini; `createJointPocket()` yang memasangnya.
    */
   created?: boolean
@@ -302,9 +302,9 @@ export const JOINT_PARTNER: JointPerson = {
   rail: 'border-hud-amber',
 }
 
-/** dompet bersama default — nama bisa diganti (editable on tap, Section 2).
+/** dompet bersama default - nama bisa diganti (editable on tap, Section 2).
  *  TIDAK ada `balance` di sini: dompet ini BUKU BESAR bersama, bukan rekening
- *  berisi uang (audit fintech #1 — "saldo bersama" itu angka fiktif). */
+ *  berisi uang (audit fintech #1 - "saldo bersama" itu angka fiktif). */
 export const INITIAL_JOINT_WALLET: JointWallet = {
   id: 'joint_1',
   name: 'Dompet Kita 💚',
@@ -406,7 +406,7 @@ export const INITIAL_JOINT_TRANSACTIONS: JointTransaction[] = [
 export const REALTIME_TYPING_DELAY = 2600
 /** jeda transaksi partner benar-benar masuk (spec: ~5 detik) */
 export const REALTIME_ARRIVAL_DELAY = 5000
-/** transaksi yang "datang" dari partner — nominal & copy persis spec Section 5C */
+/** transaksi yang "datang" dari partner - nominal & copy persis spec Section 5C */
 export const REALTIME_ARRIVAL: JointTransaction = {
   id: 'rt-1',
   userId: JOINT_PARTNER.id,
@@ -428,7 +428,7 @@ export const JOINT_MONTH_LABEL = 'September 2026'
  * Undangan TIDAK lagi sekali pakai (migrasi `20261110120000_catetind_joint_multi_member.sql`):
  * orang ketiga & keempat boleh memakai kode yang sama sampai kedaluwarsa. Batas
  * ini menjaga buku besar tetap bisa dibaca (dan mencegah tautan disalahgunakan
- * sebagai grup tak terbatas) — bukan karena mesinnya hanya sanggup dua orang.
+ * sebagai grup tak terbatas) - bukan karena mesinnya hanya sanggup dua orang.
  */
 export const JOINT_MAX_MEMBERS = 8
 
@@ -440,7 +440,7 @@ export function jointMonthLabel(monthKey: string): string {
 }
 
 /* ── HITUNGAN SETTLEMENT (Section 3) ─────────────────────────────────────── */
-/** ambang "perlu settle" — di atas ini baru muncul ajakan transfer (kanon 2D.3) */
+/** ambang "perlu settle" - di atas ini baru muncul ajakan transfer (kanon 2D.3) */
 export const SETTLEMENT_THRESHOLD = 100000
 
 /** ambang banner gaya push "pengeluaran besar" (Section 11: > Rp 500.000) */
@@ -452,7 +452,7 @@ export type SettlementLevel = 'equal' | 'close' | 'settle'
 export type SettlementState = {
   /* ── lapisan 1: seluruh catatan (hero + Card Stats + timeline) ─────────── */
   /** semua uang yang keluar dari kantong satu orang bulan ini (traktiran &
-   *  privat ikut) — angka di Card Stats */
+   *  privat ikut) - angka di Card Stats */
   myTotalSpent: number
   partnerTotalSpent: number
   /** Total Pengeluaran Bersama bulan ini = jumlah SELURUH catatan (hero) */
@@ -462,16 +462,16 @@ export type SettlementState = {
   partnerPct: number
 
   /* ── lapisan 2: yang benar-benar naik ke timbangan (patungan saja) ─────── */
-  /** pengeluaran patungan satu orang — inilah berat panci timbangan */
+  /** pengeluaran patungan satu orang - inilah berat panci timbangan */
   myWeighedSpent: number
   partnerWeighedSpent: number
   /** total yang ditimbang (tanpa traktiran) */
   weighedTotal: number
-  /** total traktiran bulan ini — dipakai copy "tidak ikut ditimbang" */
+  /** total traktiran bulan ini - dipakai copy "tidak ikut ditimbang" */
   treatTotal: number
   /** |net| pihak yang nombok kurang = NOMINAL TRANSFER (bukan setengahnya) */
   difference: number
-  /** alias `difference` — satu transfer menyelesaikan bulan ini */
+  /** alias `difference` - satu transfer menyelesaikan bulan ini */
   settlementAmount: number
   whoOwes: JointPerson
   whoIsOwed: JointPerson
@@ -479,10 +479,10 @@ export type SettlementState = {
    * Kemiringan beam dari angka yang DITIMBANG (audit #2: traktiran tidak boleh
    * menggerakkan palang). Konvensi: positif = panci AKU lebih berat → panci
    * kiri (aku) TURUN. Pihak yang nalangin lebih banyak memang harus lebih
-   * rendah — itu hukum berat dasar, bukan pilihan desain (audit #5).
+   * rendah - itu hukum berat dasar, bukan pilihan desain (audit #5).
    */
   tiltDeg: number
-  /* ── lapisan 3: NET per orang — dasar arah & nominal transfer ────────────
+  /* ── lapisan 3: NET per orang - dasar arah & nominal transfer ────────────
      `paid − kewajiban`. Inilah satu-satunya angka yang menentukan siapa
      mentransfer ke siapa; panci timbangan cuma pajangan nominal. */
   /** > 0 = aku berhak menerima · < 0 = aku harus transfer */
@@ -494,7 +494,7 @@ export type SettlementState = {
   level: SettlementLevel
   /** true = bulan ini sudah ditandai settle (scale dikunci rata) */
   settled: boolean
-  /** bulan yang dihitung (`YYYY-MM`) — settlement tidak lagi kumulatif */
+  /** bulan yang dihitung (`YYYY-MM`) - settlement tidak lagi kumulatif */
   month: string
   /** total PEMASUKAN bersama bulan ini (tidak menambah "pengeluaran") */
   totalIncome: number
@@ -528,7 +528,7 @@ export type JointSettlementMember = {
    * masing-masing Rp 650.000 (50%–50%), bukan lagi 100%–0%.
    */
   contribution: number
-  /** porsi kontribusi (persen, dibulatkan) — dipakai label bar */
+  /** porsi kontribusi (persen, dibulatkan) - dipakai label bar */
   contributionPct: number
   /** porsi belanja bulan ini (persen, dibulatkan) */
   pct: number
@@ -541,7 +541,7 @@ export type JointSettlementTransfer = {
   amount: number
 }
 
-/** dua anggota dompet bersama — dipakai mesin ledger sebagai daftar peserta */
+/** dua anggota dompet bersama - dipakai mesin ledger sebagai daftar peserta */
 export const JOINT_MEMBERS: string[] = [JOINT_ME.id, JOINT_PARTNER.id]
 
 /** bulan default yang dihitung settlement (`YYYY-MM` dari hari ini mock) */
@@ -605,7 +605,7 @@ export function isIncomeTx(tx: JointTransaction): boolean {
  * kosong, dipakai roster contoh (`JOINT_MEMBERS`) supaya test/seed tetap sah.
  *
  * `privatePolicy` ikut diteruskan supaya keputusan produk (`PRIVATE_EXPENSE_POLICY`
- * di `joint-ledger.ts`) berlaku di SELURUH angka halaman ini — bukan cuma di satu
+ * di `joint-ledger.ts`) berlaku di SELURUH angka halaman ini - bukan cuma di satu
  * tempat yang kebetulan ingat.
  */
 export function ledgerTotalsOf(
@@ -633,7 +633,7 @@ export function isTreat(tx: JointTransaction): boolean {
 
 /** true = transaksi ini ikut menimbang timbangan settlement.
  *  Traktiran keluar dari timbangan; transaksi privat SELALU masuk (audit #3)
- *  supaya nominalnya tetap dihitung sebagai beban, apa pun mode split-nya —
+ *  supaya nominalnya tetap dihitung sebagai beban, apa pun mode split-nya -
  *  KECUALI kalau kebijakan produk bilang `'excluded'` (paket 41): baris privat
  *  keluar dari buku besar bersama, jadi tidak menimbulkan utang. */
 export function countsForSettlement(
@@ -647,7 +647,7 @@ export function countsForSettlement(
 }
 
 /** uang yang KELUAR DARI KANTONG satu orang untuk seluruh catatan dompet
- *  bersama bulan ini — traktiran & transaksi privat ikut dihitung supaya
+ *  bersama bulan ini - traktiran & transaksi privat ikut dihitung supaya
  *  angka Card Stats bisa ditelusuri ke jumlah catatan di timeline (audit #3). */
 /** kantong yang keluar uang: `paidByUserId` kalau ada, kalau tidak pembuat catatan */
 export function pocketOf(tx: JointTransaction): string {
@@ -709,14 +709,14 @@ function clamp(value: number, min: number, max: number): number {
  *   • `myTotalSpent`/`partnerTotalSpent`/`totalSpent`  → seluruh catatan
  *     (hero + timeline). Pemasukan TIDAK ikut: ia bukan pengeluaran.
  *   • `myWeighedSpent`/`partnerWeighedSpent`/`difference` → yang benar-benar
- *     ditimbang (patungan saja; traktiran keluar, privat tetap masuk —
+ *     ditimbang (patungan saja; traktiran keluar, privat tetap masuk -
  *     kecuali `privatePolicy: 'excluded'`, lihat `joint-ledger.ts`).
- * `settled: true` memaksa skala kembali rata (0°) — dipakai setelah user
+ * `settled: true` memaksa skala kembali rata (0°) - dipakai setelah user
  * menekan "Tandai Sudah Settle".
  *
  * ROSTER NYATA (perbaikan penting): dulu fungsi ini selalu memakai
  * `JOINT_ME`/`JOINT_PARTNER` (id contoh `user_a`/`user_b`). Akibatnya di akun
- * sungguhan — yang catatannya memakai uuid — total selalu Rp 0, dan kartu
+ * sungguhan - yang catatannya memakai uuid - total selalu Rp 0, dan kartu
  * status menampilkan nama karangan "Jon"/"Dany". Sekarang pemanggil mengirim
  * `members` + `people` + `viewerId`, jadi angkanya menempel ke orang yang benar
  * dan kartu ini juga mendukung kantong 3–4 orang.
@@ -736,7 +736,7 @@ export function computeSettlement(
     privatePolicy?: PrivateExpensePolicy
     /** roster sungguhan (uuid). Kosong = roster contoh dua orang. */
     members?: string[]
-    /** tampilan tiap anggota (nama/avatar/warna) — dipakai di kartu */
+    /** tampilan tiap anggota (nama/avatar/warna) - dipakai di kartu */
     people?: JointPerson[]
     /** id pemilik sesi; menentukan `my*` dan arah transfer yang disorot */
     viewerId?: string
@@ -755,7 +755,7 @@ export function computeSettlement(
      Baris SETTLE punya satu pengecualian: yang menentukan bulannya adalah
      `settlementMonth` (bulan yang diselesaikan), bukan `date` (waktu tombol
      ditekan). Bulan lama yang baru disettle sekarang tanggalnya jatuh di bulan
-     berikutnya — menyaringnya dengan `date` membuat transfer itu hilang dari
+     berikutnya - menyaringnya dengan `date` membuat transfer itu hilang dari
      hitungan, persis bug "sudah settle tapi masih kelihatan berutang".
      Pengecualian ini TIDAK membuat baris settle terhitung di dua bulan: ia
      hanya cocok dengan SATU nilai `settlementMonth`. */
@@ -765,13 +765,13 @@ export function computeSettlement(
       (Boolean(tx.isSettlement) && tx.settlementMonth === month),
   )
 
-  /* lapisan 1 — seluruh PENGELUARAN: berapa uang yang keluar dari tiap kantong */
+  /* lapisan 1 - seluruh PENGELUARAN: berapa uang yang keluar dari tiap kantong */
   const myTotalSpent = paidBy(scoped, viewer)
   const partnerTotalSpent = partnerId ? paidBy(scoped, partnerId) : 0
   const totalSpent = roster.reduce((sum, id) => sum + paidBy(scoped, id), 0)
   const totalIncome = totalIncomeOf(scoped)
 
-  /* lapisan 2 — hanya pengeluaran patungan yang naik ke timbangan */
+  /* lapisan 2 - hanya pengeluaran patungan yang naik ke timbangan */
   const myWeighedSpent = weighedPaidBy(scoped, viewer, { privatePolicy })
   const partnerWeighedSpent = partnerId ? weighedPaidBy(scoped, partnerId, { privatePolicy }) : 0
   const weighedTotal = roster.reduce(
@@ -781,7 +781,7 @@ export function computeSettlement(
   /* selisih total vs yang ditimbang = traktiran (bukan utang pasangan) */
   const treatTotal = totalSpent - weighedTotal
 
-  /* lapisan 3 — NET: uang yang keluar DIKURANGI porsi yang seharusnya
+  /* lapisan 3 - NET: uang yang keluar DIKURANGI porsi yang seharusnya
      ditanggung (dibaca dari rasio split). Inilah angka yang menentukan arah &
      nominal transfer; sebelumnya arah dibaca dari "siapa bayar lebih banyak"
      sehingga split 60/40 tidak berpengaruh sama sekali. */
@@ -789,13 +789,13 @@ export function computeSettlement(
   const myNet = totals.net[viewer] ?? 0
   const partnerNet = partnerId ? (totals.net[partnerId] ?? 0) : 0
 
-  /* posisi tiap anggota — dipakai kartu settle & modal rekap (2 orang atau lebih) */
+  /* posisi tiap anggota - dipakai kartu settle & modal rekap (2 orang atau lebih) */
   /* ── KONTRIBUSI SETELAH PELUNASAN ─────────────────────────────────────────
      Bar kontribusi tidak boleh berhenti pada "siapa yang bayar di kasir":
      settle memindahkan beban. Baris settle (`isSettlement`) yang PAID BY satu
      anggota menambah kontribusinya, dan penerima manfaatnya (split
      `single_payer`) dikurangi sebesar itu. Baris PEMBUKA bulan (`isOpening`)
-     tidak dihitung — ia saldo awal, bukan transfer yang terjadi bulan ini. */
+     tidak dihitung - ia saldo awal, bukan transfer yang terjadi bulan ini. */
   const moved = new Map<string, number>()
   for (const tx of scoped) {
     if (!isSettlementTx(tx) || tx.isOpening) continue
@@ -843,7 +843,7 @@ export function computeSettlement(
      menalangi lebih dari porsiku / berhak menerima). */
   const rawTilt = weighedTotal === 0 ? 0 : ((myNet - partnerNet) / weighedTotal) * 24
   /**
-   * `settled` hanya berarti "bulan ini PERNAH disettle" — bukan "sekarang impas".
+   * `settled` hanya berarti "bulan ini PERNAH disettle" - bukan "sekarang impas".
    *
    * Dulu penanda settle memaksa `level: 'equal'` dan palang 0°, sehingga catatan
    * yang ditambahkan SETELAH settle (mis. belanja 100 jt sehari kemudian) tetap
@@ -871,12 +871,12 @@ export function computeSettlement(
     myOwed: totals.owed[viewer] ?? 0,
     partnerOwed: partnerId ? (totals.owed[partnerId] ?? 0) : 0,
     difference,
-    /* SATU transfer menyelesaikan bagian PEMILIK SESI — bukan setengah selisih */
+    /* SATU transfer menyelesaikan bagian PEMILIK SESI - bukan setengah selisih */
     settlementAmount: difference,
     whoOwes,
     whoIsOwed,
     tiltDeg,
-    /* impas HANYA kalau angkanya nol — penanda settle tidak boleh menutupi
+    /* impas HANYA kalau angkanya nol - penanda settle tidak boleh menutupi
        selisih yang lahir dari catatan setelahnya */
     level: balanced ? 'equal' : difference > SETTLEMENT_THRESHOLD ? 'settle' : 'close',
     settled,
@@ -931,12 +931,12 @@ function planTransfers(rows: JointSettlementMember[]): JointSettlementTransfer[]
 /**
  * Kanon PRD A7 + audit #6: ajakan settle (banner cokelat + tombol transfer)
  * BARU boleh muncul kalau selisih > Rp100.000. Selama statusnya "Gak perlu
- * settle" sistem harus diam — dua pesan yang bertabrakan di satu layar bikin
+ * settle" sistem harus diam - dua pesan yang bertabrakan di satu layar bikin
  * user kehilangan kepercayaan ke angkanya.
  *
  * Penanda settle TIDAK lagi mematikan ajakan ini: bulan yang sudah settle lalu
  * ditambah catatan baru punya selisih BARU yang tetap harus bisa dibayar.
- * Kalau `settled` ikut dicek di sini, tombol "Settle sisa" hilang dari modal —
+ * Kalau `settled` ikut dicek di sini, tombol "Settle sisa" hilang dari modal -
  * persis yang dilaporkan pemilik produk (11 Nov 2026): angka Rp 52.560.000
  * tampil tanpa satu pun tombol.
  */
@@ -957,7 +957,7 @@ export function isMonthlyRecapDay(day: Date): boolean {
 /**
  * Banner rekap mana yang boleh tampil (audit #8). Di produksi `forceMonthly` &
  * `forceWeekly` false → keputusan murni dari tanggal; dua-duanya true = saklar
- * demo. HIERARKI: rekap bulanan menang, rekap mingguan disembunyikan — dua
+ * demo. HIERARKI: rekap bulanan menang, rekap mingguan disembunyikan - dua
  * banner raksasa bertumpuk bikin layar penuh notifikasi dan justru bikin
  * keduanya diabaikan user.
  */
@@ -972,7 +972,7 @@ export function recapBannerVisibility(
 
 /* ── PENGELOMPOKAN & LABEL ───────────────────────────────────────────────── */
 
-/** singkatan bulan Indonesia — ditulis manual supaya label tanggal deterministik
+/** singkatan bulan Indonesia - ditulis manual supaya label tanggal deterministik
  *  (tidak bergantung ICU/locale mesin yang merender) */
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des']
 const MONTHS_LONG = [
@@ -999,7 +999,7 @@ function parseIso(iso: string): { year: number; month: number; day: number } {
 /** "Hari ini" · "Kemarin" · "22 Sep" (＋ tahun kalau beda tahun)
  *
  *  `todayIso` = tanggal perangkat yang dikirim layar (paket 57). Kalau kosong,
- *  jatuh ke jangkar seed supaya pemanggil lama & test tetap deterministik —
+ *  jatuh ke jangkar seed supaya pemanggil lama & test tetap deterministik -
  *  "Kemarin" dihitung dari jangkar yang dipakai, bukan dari konstanta kedua. */
 export function jointDateLabel(iso: string, todayIso: string = JOINT_TODAY_ISO): string {
   const yesterday = shiftISODate(todayIso, -1)
@@ -1054,7 +1054,7 @@ export function moneyLabel(value: number, masked: boolean): string {
 
 /** Label pembagian kecil di tiap kartu timeline: "Bagi rata" · "60/40" · "Jon yang bayar".
  *  Sejak Stage 2 label ini SELALU dibaca dari `SplitSpec` (`splitSpecOf`), jadi
- *  tidak ada lagi pembacaan `tx.splits` — persen dan rupiah hidup di field yang
+ *  tidak ada lagi pembacaan `tx.splits` - persen dan rupiah hidup di field yang
  *  berbeda dan tidak mungkin lagi tertukar di layar.
  *
  *  `people` boleh diisi roster sungguhan (2 orang atau lebih); kalau kosong
@@ -1119,7 +1119,7 @@ export function splitSpecLabelFor(
 }
 
 /**
- * Label satu `SplitSpec` tanpa perlu `JointTransaction` — dipakai form tambah
+ * Label satu `SplitSpec` tanpa perlu `JointTransaction` - dipakai form tambah
  * ("Split: …") dan timeline, jadi keduanya bicara bahasa yang sama.
  */
 export function splitSpecLabel(
@@ -1138,11 +1138,11 @@ export type JointCategorySlice = { category: string; amount: number; pct: number
  * `userId` kosong = seluruh dompet.
  *
  * Audit fintech #3: nominal transaksi privat IKUT dijumlahkan (dulu dibuang,
- * jadi Σ rincian ≠ angka di kartunya) — tapi identitas itemnya tetap rahasia.
+ * jadi Σ rincian ≠ angka di kartunya) - tapi identitas itemnya tetap rahasia.
  *
  * PAKET 41 menambal kebocoran yang tersisa (audit Stage 4 #6): irisan privat
  * milik ORANG LAIN dihapus dari rincian bersama. Dulu nominalnya tampil sebagai
- * satu irisan "🔒 Privat Rp 150.000" — pasangan bisa membaca nominal yang
+ * satu irisan "🔒 Privat Rp 150.000" - pasangan bisa membaca nominal yang
  * seharusnya rahasia, sementara ia tetap ditagih separuhnya tanpa tahu
  * alasannya. Sekarang: nominal privat milik viewer tetap tampil sebagai satu
  * irisan anonim, nominal milik orang lain tidak tampil sama sekali, dan beban
@@ -1162,7 +1162,7 @@ export function categoryBreakdown(
       /* pemasukan bukan belanja → tidak punya irisan kategori pengeluaran */
       !isIncomeTx(tx) &&
       (userId === undefined || tx.userId === userId) &&
-      /* catatan privat orang lain: isinya BUKAN hak viewer — sembunyikan total */
+      /* catatan privat orang lain: isinya BUKAN hak viewer - sembunyikan total */
       !isHiddenFrom(toLedgerTx(tx), viewerId),
   )
   const total = scoped.reduce((sum, tx) => sum + tx.amount, 0)
@@ -1190,7 +1190,7 @@ export function categoryBreakdown(
  *
  * Inilah pasangan dari `categoryBreakdown()` yang tidak lagi menampilkan
  * nominal privat: tanpa pengungkapan ini, user ditagih untuk sesuatu yang tidak
- * pernah ia ketahui — persis temuan audit Stage 4 #6.
+ * pernah ia ketahui - persis temuan audit Stage 4 #6.
  */
 export function hiddenPrivateBurdenOf(
   transactions: JointTransaction[],
@@ -1205,7 +1205,7 @@ export function hiddenPrivateBurdenOf(
 }
 
 /**
- * Kalimat pengungkapan di kartu rincian bersama — ikut tersensor saat privasi
+ * Kalimat pengungkapan di kartu rincian bersama - ikut tersensor saat privasi
  * halaman dinyalakan (nominalnya sama sensitifnya dengan angka lain di layar).
  */
 export function privateBurdenCopy(burden: HiddenPrivateBurden, masked: boolean): string {
@@ -1214,7 +1214,7 @@ export function privateBurdenCopy(burden: HiddenPrivateBurden, masked: boolean):
   return `Kamu menanggung ${moneyLabel(burden.amount, masked)} dari ${notes} yang tidak bisa kamu lihat.`
 }
 
-/** emoji kecil untuk pill kategori (mock — nanti dari katalog kategori) */
+/** emoji kecil untuk pill kategori (mock - nanti dari katalog kategori) */
 export function categoryEmoji(category: string): string {
   switch (category) {
     case 'Makanan':
@@ -1246,24 +1246,24 @@ export function categoryLabel(category: string): string {
    Sekarang kode dibuat per wallet & divalidasi sungguhan di
    `lib/data/joint-invite.ts` + `lib/invite-store.ts`. Yang tinggal di sini cuma
    copy masa berlaku supaya kalimatnya tetap satu sumber. */
-/** copy masa berlaku kode — kode TIDAK lagi sekali pakai: orang ketiga &
+/** copy masa berlaku kode - kode TIDAK lagi sekali pakai: orang ketiga &
  *  keempat boleh memakai tautan yang sama sampai kedaluwarsa */
 export const INVITE_VALIDITY_COPY = 'Kode berlaku 24 jam. Bisa dipakai beberapa orang.'
 
 /* ── COPY YANG DIPAKAI BERSAMA ───────────────────────────────────────────── */
 /** peringatan saat toggle privasi transaksi dinyalakan (Section 9).
  *  Audit #1 + #3: dompet ini bukan rekening bersama, dan nominal privat tetap
- *  ikut hitungan — jadi copy-nya tidak boleh lagi bilang "saldo berkurang". */
+ *  ikut hitungan - jadi copy-nya tidak boleh lagi bilang "saldo berkurang". */
 export const PRIVACY_WARNING_COPY =
   'Transaksi ini cuma kamu yang lihat detail itemnya. Pasanganmu tetap lihat nominalnya ikut dihitung di total bersama, tanpa tahu item & kategorinya.'
 /** kenapa kategori catatan privat tidak ikut tersimpan (paket 54).
  *  Pemilih kategori di form tambah dipakai bareng semua dompet, jadi user yang
  *  menyalakan 🔒 berhak tahu lebih dulu bahwa pilihannya tidak akan terpakai:
  *  store menulis lambang privasi sebagai kategorinya (`PRIVATE_CATEGORY`), dan
- *  itu memang aturan privasi — bukan bug yang disembunyikan. */
+ *  itu memang aturan privasi - bukan bug yang disembunyikan. */
 export const PRIVATE_CATEGORY_NOTE =
   'Kategori catatan privat disimpan anonim: di timeline tampil "🔒 Privat", bahkan buatmu, supaya pasangan nggak bisa nebak isinya dari kategori.'
-/** penjelasan aturan timbangan (audit #2 & #3) — dipakai di halaman & modal.
+/** penjelasan aturan timbangan (audit #2 & #3) - dipakai di halaman & modal.
  *  Stage 2: panci menampilkan POSISI BERSIH, jadi copy-nya tidak boleh lagi
  *  bilang "timbangan menimbang pengeluaran patungan" tanpa menyebut net. */
 export const SETTLEMENT_SCOPE_COPY =
@@ -1309,7 +1309,7 @@ export const JOINT_LEAVE_COPY = {
   action: 'Keluar dari dompet bersama',
   title: 'Keluar dari dompet bersama ini?',
   body: 'Kamu tidak akan bisa melihat atau mencatat di dompet ini lagi. Catatan yang sudah ada tetap menjadi milik anggota lain.',
-  note: 'Dompet & catatan bareng TIDAK terhapus — hanya keanggotaanmu yang dilepas.',
+  note: 'Dompet & catatan bareng TIDAK terhapus - hanya keanggotaanmu yang dilepas.',
   cancel: 'Batal',
   confirm: 'Ya, keluar',
   overlay: 'Konfirmasi keluar dari dompet bersama',
@@ -1328,20 +1328,20 @@ export const JOINT_REMOVE_MEMBER_COPY = {
 
 /* ── COPY PELUNASAN PER PASANGAN ─────────────────────────────────────────────
    Grup 3–4 orang bisa punya lebih dari satu transfer (B→A dan C→A). Melunasi
-   satu baris TIDAK boleh menutup utang anggota lain, jadi tombolnya per baris —
+   satu baris TIDAK boleh menutup utang anggota lain, jadi tombolnya per baris -
    dengan "lunasi semua" tetap tersedia sebagai jalan pintas. */
 export const JOINT_SETTLE_ROW_ACTION = 'Lunasi'
 export const JOINT_SETTLE_ROW_HINT = 'Tandai transfer ini sudah diterima.'
 export const JOINT_SETTLE_ALL_LABEL = 'Lunasi semua transfer'
 export const JOINT_SETTLE_ALL_HINT =
-  'Mencatat setiap baris transfer sebagai pelunasan terpisah — utang tiap pasangan tetap bisa ditelusuri.'
+  'Mencatat setiap baris transfer sebagai pelunasan terpisah - utang tiap pasangan tetap bisa ditelusuri.'
 export const JOINT_SETTLE_ROW_TOAST = (from: string, to: string) =>
   `Pelunasan ${from} → ${to} dicatat`
 export const JOINT_SETTLE_ROW_FAIL = 'Pelunasan gagal dicatat, coba lagi ya'
 /* ── SISA SETELAH SETTLE ──────────────────────────────────────────────────────
    Bulan yang sudah di-settle TIDAK terkunci dari catatan baru. Kalau catatan
    baru membuat posisi tidak seimbang lagi, selisihnya adalah utang BARU dan
-   harus bisa dilunasi — tanpa menghapus penanda settle yang sudah terjadi. */
+   harus bisa dilunasi - tanpa menghapus penanda settle yang sudah terjadi. */
 export const JOINT_SETTLE_REMAINDER_LABEL = 'Settle sisa'
 export const JOINT_SETTLE_REMAINDER_TOAST = 'Sisa settle tercatat'
 
@@ -1354,7 +1354,7 @@ export const JOINT_SPLIT_PERCENT_HINT = 'Total persentase harus tepat 100%.'
 export const JOINT_SPLIT_NOMINAL_LABEL = 'Nominal tiap orang'
 export const JOINT_SPLIT_NOMINAL_HINT = 'Total nominal harus tepat sama dengan nominal transaksi.'
 export const JOINT_SPLIT_TOTAL_LABEL = 'Total'
-export const JOINT_SPLIT_MISMATCH = (total: string) => `Belum pas — totalnya harus ${total}.`
+export const JOINT_SPLIT_MISMATCH = (total: string) => `Belum pas - totalnya harus ${total}.`
 
 /* ── CARD PEMASUKAN BERSAMA ──────────────────────────────────────────────────
    Pemasukan bersama BUKAN pengeluaran negatif: ia uang yang MASUK ke kas
@@ -1368,16 +1368,16 @@ export const JOINT_INCOME_CARD_EMPTY = 'Belum ada pemasukan bersama bulan ini.'
    Mesin ledger sudah bicara NET (`bayar − kewajiban`) sejak Stage 1, tapi
    panci timbangan & modal rekap masih menampilkan "uang yang keluar dari
    kantong" dan "patungan". Akibatnya satu komponen memakai dua bahasa angka:
-   palang dibaca dari net, sedangkan angkanya dari kas — dan user tidak bisa
+   palang dibaca dari net, sedangkan angkanya dari kas - dan user tidak bisa
    menelusuri utangnya. Mulai paket ini SEMUA permukaan memakai NET dengan
    label eksplisit: `+Rp X · berhak menerima` / `-Rp X · harus transfer`.
 
    Tidak ada satu pun tempat yang boleh menghitung ulang arti net: fungsi di
    bawah ini adalah satu-satunya penerjemahnya. */
 
-/** arti net positif — pihak ini menalangi lebih dari porsinya */
+/** arti net positif - pihak ini menalangi lebih dari porsinya */
 export const NET_RECEIVE_COPY = 'berhak menerima'
-/** arti net negatif — pihak ini menalangi kurang dari porsinya */
+/** arti net negatif - pihak ini menalangi kurang dari porsinya */
 export const NET_TRANSFER_COPY = 'harus transfer'
 /** arti net nol */
 export const NET_IMPAS_COPY = 'udah impas'
@@ -1385,7 +1385,7 @@ export const NET_IMPAS_COPY = 'udah impas'
 /** label baris sisa bulan lalu yang dibawa */
 export const SETTLE_CARRY_ROW_LABEL = 'Sisa bulan lalu dibawa'
 
-/** `+Rp 25.000` · `-Rp 25.000` · `Rp 0` — nominal net dengan tanda arah.
+/** `+Rp 25.000` · `-Rp 25.000` · `Rp 0` - nominal net dengan tanda arah.
  *  Tanda minus ditulis ASCII supaya hasilnya sama di semua font mesin. */
 export function signedMoneyLabel(value: number, masked: boolean): string {
   const rounded = Math.round(value)
@@ -1394,7 +1394,7 @@ export function signedMoneyLabel(value: number, masked: boolean): string {
   return moneyLabel(0, masked)
 }
 
-/** Label lengkap net (nominal + artinya) — nol nominal negatif yang tampil
+/** Label lengkap net (nominal + artinya) - nol nominal negatif yang tampil
  *  tanpa label. Dipakai panci timbangan, aria-label, modal, dan banner. */
 export function netPhrase(value: number, masked: boolean): string {
   const rounded = Math.round(value)
@@ -1445,17 +1445,17 @@ export function previousMonthKey(monthKey: string): string {
    `settlement {from, to, amount, method, month}` ke ledger DAN penanda per
    bulan di localStorage (pola `lib/data/monthly-review.ts`).
 
-   Baris settlement TIDAK butuh rumus baru — ia baris ledger biasa:
+   Baris settlement TIDAK butuh rumus baru - ia baris ledger biasa:
      bayar = kantong yang mengirim · kewajiban = kantong yang menerima
    → net pengirim naik, net penerima turun, Σ net tetap 0, dan timbangan
    otomatis bilang "impas". Ia cuma ditandai `isSettlement` supaya tidak ikut
    dihitung sebagai pengeluaran bersama.
 
    Sisa yang belum tertutup (`carryOver`) diposting sebagai baris PEMBUKA
-   bulan berikutnya dengan arah dibalik — jadi utangnya benar-benar
+   bulan berikutnya dengan arah dibalik - jadi utangnya benar-benar
    menyeberang bulan, bukan hilang saat penanda bulan berganti. */
 
-/** kategori penanda baris settlement — dipakai label & emoji di timeline */
+/** kategori penanda baris settlement - dipakai label & emoji di timeline */
 export const SETTLEMENT_CATEGORY = 'Settle'
 
 /** metode transfer yang bisa dipilih saat menandai settle (mock) */
@@ -1470,13 +1470,13 @@ export const SETTLE_METHOD_LABEL = 'Transfernya lewat mana?'
 export const SETTLE_ENTRY_LABEL = 'Settle'
 export const SETTLE_TRANSFER_PREFIX = 'Transfer '
 
-/** pemilih "Siapa yang nalangin?" di form tambah (Stage 2 #3) — mengisi
+/** pemilih "Siapa yang nalangin?" di form tambah (Stage 2 #3) - mengisi
  *  `paidByUserId`, jadi catatan yang uangnya keluar dari kantong pasangan tidak
  *  lagi tercatat sebagai pengeluaran pencatat. */
 export const PAID_BY_LABEL = 'Siapa yang nalangin?'
 export const PAID_BY_ME_LABEL = 'Aku'
 
-/** jam mock baris settlement — deterministik, pola tanggal/jam mock repo ini */
+/** jam mock baris settlement - deterministik, pola tanggal/jam mock repo ini */
 const SETTLE_ENTRY_TIME = '20:30'
 
 /** satu baris `settlement {from, to, amount, method, month}` yang disimpan per bulan */
@@ -1498,7 +1498,7 @@ export interface JointSettlementRecord {
   /**
    * KAPAN settle-nya benar-benar terjadi (`YYYY-MM-DD` + `HH:MM`), bukan tanggal
    * karangan. Dulu baris timeline selalu bertanggal `1 <bulan>` jam `20:30`
-   * karena dua konstanta mock — user yang baru menekan tombol hari ini melihat
+   * karena dua konstanta mock - user yang baru menekan tombol hari ini melihat
    * "1 Nov" dan mengira tanggalnya tidak tersinkron.
    *
    * Opsional supaya data lama (tanpa kolom ini) tetap terbaca: kalau kosong,
@@ -1517,7 +1517,7 @@ export interface JointSettlementRecord {
    *
    * Settle yang menyentuh dompet berarti uang benar-benar berpindah: pengirim
    * kehilangan `amount`, penerima menerimanya. Baris kasnya dicatat supaya
-   * Riwayat & saldo dompet bercerita sama — dan supaya "Batalkan settle" bisa
+   * Riwayat & saldo dompet bercerita sama - dan supaya "Batalkan settle" bisa
    * mencabutnya kembali.
    */
   cashWalletId?: string
@@ -1564,7 +1564,7 @@ export function buildSettlementEntry(
     time: record.settledTime ?? SETTLE_ENTRY_TIME,
     split: { type: 'single_payer', payerId: record.to },
     isSettlement: true,
-    /* BULAN yang diselesaikan — dipakai kunci anti-dobel & pengunci hapus;
+    /* BULAN yang diselesaikan - dipakai kunci anti-dobel & pengunci hapus;
        tanggal barisnya sendiri adalah waktu tombol ditekan. */
     settlementMonth: record.month,
     settlementMethod: record.method,
@@ -1597,7 +1597,7 @@ export function buildCarryOverEntry(
 }
 
 /**
- * Semua entri ledger yang lahir dari penanda settle tersimpan (fungsi MURNI —
+ * Semua entri ledger yang lahir dari penanda settle tersimpan (fungsi MURNI -
  * bisa diuji tanpa browser): pembuka dari sisa bulan lalu + baris settle bulan
  * ini.
  *
@@ -1622,16 +1622,16 @@ export function settlementCarryCopy(previous: JointSettlementRecord, masked: boo
   return `${SETTLE_CARRY_ROW_LABEL}: ${moneyLabel(previous.carryOver, masked)} (dari ${monthLabelOf(previous.month)}).`
 }
 
-/* ── Penanda settle per bulan — ⚠️ LEGACY (baca-saja, paket 52) ──────────────────────────
+/* ── Penanda settle per bulan - ⚠️ LEGACY (baca-saja, paket 52) ──────────────────────────
    Sejak paket 52 penanda settle MILIK `lib/money/joint-store.ts` (key IndexedDB
    `joint`). Fungsi di bawah ini tidak lagi dipakai untuk menulis: ia tinggal
-   sebagai jalur MIGRASI — dibaca SEKALI saat store hidrasi supaya penanda
+   sebagai jalur MIGRASI - dibaca SEKALI saat store hidrasi supaya penanda
    "bulan ini sudah settle" milik user lama tidak hilang saat aplikasi
    diperbarui. Tidak ada jalur baru yang boleh menulis ke localStorage.
    (Alasan lengkap ada di `lib/money/joint-store.ts` §migrasi.)
 
    Kuncinya memuat bulannya, jadi "sekali per bulan" terjadi dengan sendirinya
-   dan bulan depan tidak perlu menghapus apa pun — persis pola
+   dan bulan depan tidak perlu menghapus apa pun - persis pola
    `lib/data/monthly-review.ts`. Semua bacaan aman untuk SSR (mengembalikan
    null/kosong), jadi tidak ada risiko hydration mismatch. */
 
@@ -1669,7 +1669,7 @@ function parseJointSettlementRecord(raw: string | null): JointSettlementRecord |
   }
 }
 
-/** satu penanda bulan — ⚠️ LEGACY (jalur baca lama). Store kantong bersama
+/** satu penanda bulan - ⚠️ LEGACY (jalur baca lama). Store kantong bersama
  *  memakai map-nya sendiri (`settlementRecordFor()`), jadi fungsi ini tidak
  *  dipanggil UI; aman untuk SSR (mengembalikan `null` di luar browser). */
 export function readJointSettlementRecord(month: string): JointSettlementRecord | null {
@@ -1681,7 +1681,7 @@ export function readJointSettlementRecord(month: string): JointSettlementRecord 
   }
 }
 
-/** semua penanda settle tersimpan — ⚠️ LEGACY: dibaca SEKALI saat store
+/** semua penanda settle tersimpan - ⚠️ LEGACY: dibaca SEKALI saat store
  *  kantong bersama hidrasi (`lib/money/joint-store.ts`), lalu dipindahkan ke
  *  state store (key IndexedDB `joint`). Tidak ada pemanggil lain. */
 export function readJointSettlementRecords(): Record<string, JointSettlementRecord> {
@@ -1704,7 +1704,7 @@ export function readJointSettlementRecords(): Record<string, JointSettlementReco
  *
  *  Kantong bersama sekarang punya SATU penyimpanan (`lib/money/joint-store.ts`,
  *  key IndexedDB `joint`). Membiarkan fungsi penulis ini hidup berarti
- *  menyediakan jalur tulis KEDUA — sumber "state bersama hidup di dua tempat"
+ *  menyediakan jalur tulis KEDUA - sumber "state bersama hidup di dua tempat"
  *  yang justru ditutup paket ini. Pembacanya (`readJointSettlementRecords()`)
  *  tetap ada untuk migrasi satu kali. */
 
@@ -1715,7 +1715,7 @@ export function readJointSettlementRecords(): Record<string, JointSettlementReco
 export const JOINT_DELETE_COPY = {
   /** label tombol aksi di kartu timeline */
   action: 'Hapus',
-  /** aria-label tombol ikon — sebut catatannya supaya tidak ambigu */
+  /** aria-label tombol ikon - sebut catatannya supaya tidak ambigu */
   actionAria: (description: string) => `Hapus catatan ${description}`,
   overlay: 'Batal hapus catatan bareng',
   title: 'Hapus catatan ini?',

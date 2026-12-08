@@ -3,7 +3,7 @@ import { ArrowDown } from 'lucide-react'
 // This floating arrow guides iOS users to Safari's Share button, since iOS doesn't support beforeinstallprompt API.
 
 /**
- * IosInstallArrow — panah melayang khusus iOS Safari.
+ * IosInstallArrow - panah melayang khusus iOS Safari.
  *
  * Diposisikan dengan `env(safe-area-inset-bottom)` supaya duduk tepat di atas
  * toolbar Safari di semua model iPhone (termasuk yang ada notch/Dynamic Island),

@@ -15,17 +15,17 @@ import {
 import { BudgetSheet, SheetSubmit, useFocusOnOpen } from './budget-sheet'
 
 /* ── Sheet registrasi checkout (inventaris: "Registration / Identifikasi") ─────
-   PRD 5890–5905: langkah 1 checkout cuma minta DUA field — email + nama
+   PRD 5890–5905: langkah 1 checkout cuma minta DUA field - email + nama
    panggilan. ZERO password, telepon, alamat, gender, tanggal lahir. Verifikasi
    email TIDAK memblokir: user lanjut ke pembayaran, tautan masuk (magic link)
    dikirim ke emailnya dan bisa diklik kapan aja (PRD 5931–5933).
 
    Kenapa cuma 2 field: tiap field tambahan di halaman uang = satu alasan lagi
    buat kabur. Yang benar-benar dibutuhkan app di detik ini cuma "akun ini milik
-   siapa" — sisanya bisa dilengkapi di Pengaturan nanti.
+   siapa" - sisanya bisa dilengkapi di Pengaturan nanti.
 
    Catatan: tautan "Sudah punya akun? Masuk" → `/login` dipasang di sini oleh
-   prompt 09, setelah route `/login` benar-benar ada — prompt 08 sengaja
+   prompt 09, setelah route `/login` benar-benar ada - prompt 08 sengaja
    menundanya karena dilarang menautkan route yang belum ada.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -115,7 +115,7 @@ export function RegistrationSheet({
               <span>{formError}</span>
             </p>
           ) : null}
-          {/* tautan dua arah: dari daftar bisa langsung ke /login (prompt 09) —
+          {/* tautan dua arah: dari daftar bisa langsung ke /login (prompt 09) -
               drawer-nya ditutup dulu supaya tidak tersisa terbuka saat kembali */}
           <p className="mt-3 text-center text-[12.5px] leading-relaxed text-forest-muted">
             {REGISTRATION_COPY.hasAccountLead}{' '}

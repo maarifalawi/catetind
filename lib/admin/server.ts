@@ -25,7 +25,7 @@ import type { AdminPurchaseRecord, AdminSnapshot } from './types'
 
    BATAS YANG DISEBUT APA ADANYA: pembacaan dibatasi `MAX_ROWS` baris per tabel.
    Kalau jumlahnya menyentuh batas, layar menyebutkan bahwa angka bisa
-   terpotong — bukan menampilkan total palsu yang terlihat lengkap.
+   terpotong - bukan menampilkan total palsu yang terlihat lengkap.
    ────────────────────────────────────────────────────────────────────────── */
 
 const PAGE_SIZE = 1000
@@ -81,7 +81,7 @@ interface PurchaseRow {
   billing_period?: string | null
   created_at?: string | null
   paid_at?: string | null
-  /** nominal yang SEHARUSNYA ditagih — dipakai untuk transaksi yang belum lunas */
+  /** nominal yang SEHARUSNYA ditagih - dipakai untuk transaksi yang belum lunas */
   expected_amount?: number | string | null
 }
 
@@ -225,7 +225,7 @@ export async function loadAdminSnapshot(now = new Date()): Promise<AdminLoadResu
     }
 
     /* Onboarding: penanda tersimpan ATAU akun warisan yang sudah punya dompet /
-       catatan (aturan yang sama dengan `onboardingDecision()` — akun lama tidak
+       catatan (aturan yang sama dengan `onboardingDecision()` - akun lama tidak
        boleh dihitung "belum onboarding" hanya karena penandanya belum ada). */
     const onboardingUserIds = new Set<string>()
     for (const row of settings.rows) {

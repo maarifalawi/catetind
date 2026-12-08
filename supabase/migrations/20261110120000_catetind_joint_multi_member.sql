@@ -3,11 +3,11 @@
 --
 -- Dua masalah yang ditutup, keduanya dilaporkan pemilik produk:
 --
---   1. "Join wallet cuma bisa sama 1 orang" — kode undangan dibakar sekali pakai
+--   1. "Join wallet cuma bisa sama 1 orang" - kode undangan dibakar sekali pakai
 --      (`used_by`), jadi orang ketiga & keempat tidak punya jalan masuk walau
 --      tabel `joint_members` sudah mendukung banyak anggota (primary key
 --      `(joint_wallet_id, user_id)`).
---   2. "Nambahin pemasukan malah tercatat pengeluaran" — tidak ada kolom `kind`
+--   2. "Nambahin pemasukan malah tercatat pengeluaran" - tidak ada kolom `kind`
 --      di `joint_transactions`, jadi jenis catatan yang dipilih user di form
 --      hilang saat disimpan ke server.
 --
@@ -75,13 +75,13 @@ revoke all on public.joint_transactions_public from anon;
 /*
  * Urutan pemeriksaan SENGAJA: pembuat → sudah anggota → kedaluwarsa → penuh.
  *
- *   · `creator` — pemilik kode membuka pratinjaunya: tidak menulis apa pun.
- *   · `member`  — sudah anggota: idempoten (kode tidak disentuh).
- *   · `full`    — kantong sudah berisi 8 orang.
- *   · `joined`  — menulis `joint_members`; kode TIDAK dibakar supaya orang
+ *   · `creator` - pemilik kode membuka pratinjaunya: tidak menulis apa pun.
+ *   · `member`  - sudah anggota: idempoten (kode tidak disentuh).
+ *   · `full`    - kantong sudah berisi 8 orang.
+ *   · `joined`  - menulis `joint_members`; kode TIDAK dibakar supaya orang
  *                 ketiga/keempat bisa memakai tautan yang sama.
  *
- * `used_by`/`used_at` hanya diisi sebagai JEJAK pemakaian terakhir — bukan
+ * `used_by`/`used_at` hanya diisi sebagai JEJAK pemakaian terakhir - bukan
  * penanda kode mati. Kode mati karena kedaluwarsa (`expires_at`).
  */
 drop function if exists public.catetind_accept_invite(text);
@@ -143,7 +143,7 @@ begin
   values (found.joint_wallet_id, uid, 'member')
   on conflict (joint_wallet_id, user_id) do nothing;
 
-  /* jejak pemakaian terakhir saja — kode TETAP HIDUP sampai kedaluwarsa */
+  /* jejak pemakaian terakhir saja - kode TETAP HIDUP sampai kedaluwarsa */
   update public.invite_codes
     set used_by = uid, used_at = now()
     where code = found.code;
@@ -161,7 +161,7 @@ comment on column public.joint_transactions.kind is
 /*
  * Kolom keluaran SAMA dengan versi sebelumnya (migrasi joint_identity), jadi
  * `create or replace` sah. Perubahan perilaku hanya satu: kode yang `used_by`
- * terisi TIDAK lagi otomatis 'used' — selama belum kedaluwarsa ia masih bisa
+ * terisi TIDAK lagi otomatis 'used' - selama belum kedaluwarsa ia masih bisa
  * dipakai anggota berikutnya.
  */
 create or replace function public.catetind_resolve_invite(p_code text)

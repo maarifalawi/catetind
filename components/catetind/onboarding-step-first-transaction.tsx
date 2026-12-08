@@ -14,27 +14,27 @@ import { OnboardingPlantCeremony } from './onboarding-plant-ceremony'
 import type { TransactionTypeId } from '@/components/dashboard/transaction-input-engine'
 
 /**
- * Step 3 — "Catat Transaksi Pertamamu!" (mini input + upacara tanaman).
+ * Step 3 - "Catat Transaksi Pertamamu!" (mini input + upacara tanaman).
  *
  * Versi RINGKAS dari Transaction Input Engine, di-embed inline (bukan Vaul
  * bottom sheet) karena alurnya sudah full-screen: tipe, nominal, catatan, lalu
  * satu tombol di CTA bawah. Setelah tersimpan, form diganti Upacara Tanaman (4C).
  *
  * Redesign: pemilih tipe jadi SEGMENTED CONTROL satu baris (ikon + label kecil)
- * dengan satu warna aktif (forest) — warna status per tipe (plum/cantelope/
+ * dengan satu warna aktif (forest) - warna status per tipe (plum/cantelope/
  * olive) sengaja tidak dipakai di sini supaya layar onboarding tetap tenang.
  */
 
 /**
- * Tipe transaksi pertama — id, urutan, ikon, dan label sama dengan engine.
+ * Tipe transaksi pertama - id, urutan, ikon, dan label sama dengan engine.
  *
  * PAKET 54: field `suggested` DIHAPUS dari sini bersama baris "· tebakan AI"
  * di bawah nominal. Dua alasan:
- *   1. kategorinya memang TIDAK PERNAH disimpan — `OnboardingResult.firstTransaction`
+ *   1. kategorinya memang TIDAK PERNAH disimpan - `OnboardingResult.firstTransaction`
  *      cuma membawa tipe, nominal, dan deskripsi, jadi label itu mengaku-ngaku
  *      sesuatu yang tidak ada di data user (bukan sekadar tebakan: karangan);
  *   2. tebakan kategori di jalur manual sudah dicabut dari engine, dan form ini
- *      adalah versi ringkas dari engine yang sama — perilakunya tidak boleh
+ *      adalah versi ringkas dari engine yang sama - perilakunya tidak boleh
  *      berbeda cerita.
  * Kategori catatan pertama bisa dipilih user kapan saja lewat mode edit di
  * Riwayat (`EDIT_TRANSACTION_COPY`) setelah catatannya benar-benar tercatat.
@@ -82,7 +82,7 @@ export function OnboardingStepFirstTransaction({
    * pengeluaran untuk dicatat (mis. baru bikin akun, uangnya masih di rekening
    * orang tua, atau memang sedang tidak ada transaksi hari ini). Memaksa satu
    * catatan karangan demi lolos setup = data palsu di akun user sejak menit
-   * pertama — dan Dashboard yang menganggapnya nyata.
+   * pertama - dan Dashboard yang menganggapnya nyata.
    */
   onSkip: () => void
   /** true setelah transaksi pertama tersimpan → form diganti upacara tanaman */
@@ -92,7 +92,7 @@ export function OnboardingStepFirstTransaction({
 }) {
   const amountRef = useRef<HTMLInputElement>(null)
 
-  /* 5B — auto-focus nominal biar keyboard angka langsung muncul. Ditunda 220ms
+  /* 5B - auto-focus nominal biar keyboard angka langsung muncul. Ditunda 220ms
      supaya tidak berebut dengan animasi slide step (200ms). */
   useEffect(() => {
     if (done) return
@@ -155,7 +155,7 @@ export function OnboardingStepFirstTransaction({
       {/* ── nominal raksasa (center) ─────────────────────────────────────
           Prefix "Rp" dirender terpisah + spacer kembar di kanan supaya angka
           benar-benar center. Placeholder "0" tampil utuh saat kosong (Rp dari
-          prefix + 0 dari placeholder) — sengaja TIDAK kosong supaya user punya
+          prefix + 0 dari placeholder) - sengaja TIDAK kosong supaya user punya
           jangkar angka. Cangkang garis putus-putus menandai bahwa ini TEMPAT
           MENGISI, bukan angka yang sudah terisi (keluhan "placeholder terbaca
           seperti teks biasa"). */}
@@ -206,7 +206,7 @@ export function OnboardingStepFirstTransaction({
           aria-label="Catatan transaksi (opsional)"
           /* Placeholder sengaja dibuat LEBIH LEMBUT dari teks yang diketik
              (miring + warna pudar + bobot normal) supaya tidak terbaca sebagai
-             isian jadi — ia contoh, bukan keterangan transaksi. */
+             isian jadi - ia contoh, bukan keterangan transaksi. */
           className="mt-2 h-14 w-full rounded-[1.35rem] bg-cream px-4 text-[15px] font-medium tracking-[-0.01em] text-forest outline-none ring-1 ring-ink/[0.06] transition-all placeholder:font-normal placeholder:text-forest-muted/75 focus:ring-forest/25"
         />
       </label>

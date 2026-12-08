@@ -1,12 +1,12 @@
 // ---------------------------------------------------------------------------
-// Ekstraksi transaksi dari struk (OCR) & ucapan (voice) — Domain 2A.2 Mode 2 & 3.
+// Ekstraksi transaksi dari struk (OCR) & ucapan (voice) - Domain 2A.2 Mode 2 & 3.
 //
 // Yang ada di sini adalah MESIN MOCK, bukan model AI. Tujuannya satu: dua pintu
 // masuk (chat AI Coach & Transaction Input Engine) memakai SUMBER YANG SAMA,
-// jadi tidak ada dua logika OCR yang bisa saling menyimpang — persis yang
+// jadi tidak ada dua logika OCR yang bisa saling menyimpang - persis yang
 // dilarang prompt 20.
 //
-// Arah produksi (TIDAK dipanggil di repo demo ini) — nama mesin yang dilihat user
+// Arah produksi (TIDAK dipanggil di repo demo ini) - nama mesin yang dilihat user
 // hidup di `lib/ai/engine.ts`; berkas ini ikut ke bundel KLIEN, jadi merek
 // penyedia model TIDAK ditulis di sini (dulu justru inilah jalur bocornya):
 //   • struk → `POST /api/ai/ocr` (vision, server-side). Sistem prompt + aturan
@@ -45,31 +45,31 @@ export type ExtractedField = 'name' | 'amount' | 'date' | 'category' | 'wallet'
  */
 export type CaptureSource = 'receipt' | 'voice' | 'chat'
 
-/** hasil ekstraksi "AI" — satu bentuk untuk struk, ucapan, maupun ketikan */
+/** hasil ekstraksi "AI" - satu bentuk untuk struk, ucapan, maupun ketikan */
 export interface ExtractedTransaction {
   source: CaptureSource
   type: TransactionType
-  /** `ai_generated_name` — deskripsi manusiawi 3–6 kata (PRD 444/498) */
+  /** `ai_generated_name` - deskripsi manusiawi 3–6 kata (PRD 444/498) */
   name: string
   amount: number
   category: string
   wallet: string
   /** tanggal lokal `YYYY-MM-DD` */
   date: string
-  /** keyakinan 0.0–1.0 — menyalakan treatment A11 di kartu konfirmasi */
+  /** keyakinan 0.0–1.0 - menyalakan treatment A11 di kartu konfirmasi */
   confidence: number
   /** field yang keyakinannya rendah ⇒ ditandai amber + copy jujur */
   lowFields: ExtractedField[]
 }
 
 /* ── STRUK (OCR) ─────────────────────────────────────────────────────────────
-   PAKET 101 — MESIN MOCK STRUK DIHAPUS DARI REPO INI.
+   PAKET 101 - MESIN MOCK STRUK DIHAPUS DARI REPO INI.
    Dulu ada `mockReceiptScan()` + `MOCK_RECEIPT_AMOUNT` (selalu Rp 87.500) yang
    dipakai tombol 📸 di form Catat: hasil "baca struk" diturunkan dari NAMA
    BERKAS, bukan dari gambarnya. Akibatnya struk nyata bertotal Rp 200.000.000
    tetap tercatat Rp 87.500 dan kategorinya tidak pernah terisi. Sekarang dua
    pintu (form Catat & kartu AI Coach) membaca struk lewat model vision di
-   `POST /api/ai/ocr` — tidak ada lagi nilai struk yang dikarang di klien.
+   `POST /api/ai/ocr` - tidak ada lagi nilai struk yang dikarang di klien.
    Yang tersisa di sini hanya dua konstanta yang MASIH dipakai jalur lain. */
 
 /** dompet jatuh tempo saat ucapan tidak menyebut dompet (struk kertas ≈ tunai) */
@@ -82,7 +82,7 @@ export const FALLBACK_RECEIPT_NOTE = 'Belanja dari struk'
    Berbeda dari struk, input di sini NYATA: teksnya datang dari Web Speech API,
    jadi user bisa bilang apa pun. Parser ini benar-benar membaca kalimatnya
    (nominal, tipe, kategori, dompet) supaya angka di kartu konfirmasi bukan
-   karangan — dan kalau nominalnya tidak ketemu, keyakinannya rendah sehingga
+   karangan - dan kalau nominalnya tidak ketemu, keyakinannya rendah sehingga
    field itu ditandai "perlu dicek" (A11) alih-alih menebak diam-diam. */
 
 /** satuan nominal Indonesia (PRD 483): "25 ribu", "1.5jt" */
@@ -91,7 +91,7 @@ const AMOUNT_UNITS: { pattern: RegExp; factor: number }[] = [
   { pattern: /(\d+(?:[.,]\d+)?)\s*(?:rb|ribu|k)\b/, factor: 1_000 },
 ]
 
-/** nominal utuh dari kata slang — tidak ada angkanya, jadi dipetakan langsung */
+/** nominal utuh dari kata slang - tidak ada angkanya, jadi dipetakan langsung */
 const AMOUNT_SLANG: { pattern: RegExp; value: number }[] = [
   { pattern: /\bsejuta\b/, value: 1_000_000 },
   { pattern: /\bgopek\b/, value: 500_000 },
@@ -101,7 +101,7 @@ const AMOUNT_SLANG: { pattern: RegExp; value: number }[] = [
 
 /** kata kunci tipe transaksi (PRD 484–488); urutan = prioritas.
  *
- *  PAKET 55: `transfer` tetap DIDENGAR di sini — AI tidak boleh pura-pura tidak
+ *  PAKET 55: `transfer` tetap DIDENGAR di sini - AI tidak boleh pura-pura tidak
  *  mendengar kata "transfer"/"pindah dana" (itu membuat hasil bacanya meleset).
  *  Yang berubah adalah apa yang boleh DILAKUKAN dengan hasilnya: jalur capture
  *  (chat/voice) hanya bisa mencatat satu sisi, jadi kartu konfirmasi menahan
@@ -117,7 +117,7 @@ const TYPE_KEYWORDS: { type: TransactionType; pattern: RegExp }[] = [
   },
 ]
 
-/** kata kunci kategori — hasilnya memakai label kanon `TRANSACTION_CATEGORY_OPTIONS` */
+/** kata kunci kategori - hasilnya memakai label kanon `TRANSACTION_CATEGORY_OPTIONS` */
 const CATEGORY_KEYWORDS: { category: string; pattern: RegExp }[] = [
   {
     category: 'Makanan',
@@ -168,7 +168,7 @@ function parseSpokenAmount(text: string): number | null {
     if (pattern.test(text)) return value
   }
 
-  // "25.000" / "25 000" — pemisah ribuan gaya Indonesia
+  // "25.000" / "25 000" - pemisah ribuan gaya Indonesia
   const grouped = /(\d{1,3}(?:[.\s]\d{3})+)/.exec(text)
   if (grouped) {
     const value = Number(grouped[1].replace(/\D/g, ''))
@@ -274,11 +274,11 @@ function parseTextTransaction(
 
   /*
    * Bobot keyakinan sederhana: tiap bagian yang benar-benar terbaca menambah
-   * keyakinan, tapi tidak pernah sampai 1 — AI yang mengaku 100% yakin dari satu
+   * keyakinan, tapi tidak pernah sampai 1 - AI yang mengaku 100% yakin dari satu
    * kalimat pendek justru yang bikin user malas memeriksa (A11 minta sebaliknya).
    * Tanpa nominal, keyakinannya DIPAKSA di bawah ambang A11: jumlah uang adalah
    * inti catatannya, jadi kalau itu tidak terbaca, AI memang tidak boleh merasa
-   * yakin — apa pun yang terbaca di bagian lain.
+   * yakin - apa pun yang terbaca di bagian lain.
    */
   const confidence = Number(
     Math.min(
@@ -306,7 +306,7 @@ function parseTextTransaction(
 /**
  * Hasil "parse" ucapan: nominal, tipe, kategori, dompet, dan nama catatan dibaca
  * dari transkrip Web Speech API. Keyakinan tinggi hanya kalau nominalnya
- * benar-benar kedengeran — tanpa nominal, `lowFields` memuat `amount` supaya
+ * benar-benar kedengeran - tanpa nominal, `lowFields` memuat `amount` supaya
  * user ditunjukkan bagian mana yang wajib diisi (A11).
  */
 export function parseSpokenTransaction(
@@ -317,13 +317,13 @@ export function parseSpokenTransaction(
 }
 
 /**
- * Hasil "parse" KETIKAN user di chat (paket 79) — mesin yang sama dengan ucapan,
+ * Hasil "parse" KETIKAN user di chat (paket 79) - mesin yang sama dengan ucapan,
  * tapi sumbernya ditandai `'chat'` supaya kartu konfirmasi tidak bicara soal
  * suara, dan namanya boleh dirangkai dari SATU kata yang user tulis sendiri.
  *
  * Ini jaring aman LOKAL: jalur utamanya tetap model di server
  * (`POST /api/parse-voice`), persis seperti input suara. Aturan lokal dipakai
- * saat provider tak bisa dihubungi — hasilnya tetap jujur karena semua nilainya
+ * saat provider tak bisa dihubungi - hasilnya tetap jujur karena semua nilainya
  * dibaca dari teks yang user tulis, bukan dikarang.
  */
 export function parseTypedTransaction(
@@ -335,7 +335,7 @@ export function parseTypedTransaction(
 
 /* ── BENTUK FORM KONFIRMASI ──────────────────────────────────────────────────
    PRD 409/518: SEMUA field hasil AI bisa diedit user. `TransactionDraftForm`
-   memegang nilai yang sedang diedit (nominal sebagai digit mentah — pola yang
+   memegang nilai yang sedang diedit (nominal sebagai digit mentah - pola yang
    sama dengan `RupiahField` & engine), jadi kartu konfirmasi di chat memakai
    primitif input yang sudah ada, bukan input rupiah versi baru. */
 
@@ -343,7 +343,7 @@ export interface TransactionDraftForm {
   source: ExtractedTransaction['source']
   type: TransactionType
   name: string
-  /** digit mentah tanpa pemisah — satu-satunya sumber kebenaran nominal */
+  /** digit mentah tanpa pemisah - satu-satunya sumber kebenaran nominal */
   amountDigits: string
   category: string
   wallet: string
@@ -358,7 +358,7 @@ export interface TransactionDraftForm {
   date: string
   confidence: number
   lowFields: ExtractedField[]
-  /** transkrip mentah hasil STT (atau teks yang user ketik) — jejak jujur apa
+  /** transkrip mentah hasil STT (atau teks yang user ketik) - jejak jujur apa
    *  yang benar-benar diterima AI */
   transcript?: string
   /**
@@ -372,7 +372,7 @@ export interface TransactionDraftForm {
   unknownWalletGuess?: string
   /**
    * true = dompet draft ini ada di konteks LAIN daripada konteks yang dibuka
-   * (mis. switcher di "Bersama", tapi AI menebak `Tunai` — dompet Keluarga yang
+   * (mis. switcher di "Bersama", tapi AI menebak `Tunai` - dompet Keluarga yang
    * memang milik user). Kartu konfirmasi menyebutkannya supaya user tidak
    * menemukan sendiri di Riwayat bahwa catatannya masuk konteks lain.
    */
@@ -382,7 +382,7 @@ export interface TransactionDraftForm {
    * konteks uang yang sedang aktif (paket 81).
    *
    * Kenapa perlu dibedakan: user berhak tahu dari mana app mengambil "dompet
-   * default" — pertanyaan pemilik produk yang dijawab dengan kalimat di kartu,
+   * default" - pertanyaan pemilik produk yang dijawab dengan kalimat di kartu,
    * bukan dengan diam. Dipakai HANYA saat tidak ada keterangan lain yang lebih
    * spesifik (`unknownWalletGuess` / `walletOutsideContext` sudah menjelaskan
    * dompetnya dengan alasannya masing-masing, jadi tidak boleh dobel).

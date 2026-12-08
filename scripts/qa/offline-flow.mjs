@@ -1,5 +1,5 @@
 /**
- * scripts/qa/offline-flow.mjs — sinyal putus-nyambung (Bagian 7.3) + lonceng.
+ * scripts/qa/offline-flow.mjs - sinyal putus-nyambung (Bagian 7.3) + lonceng.
  *
  *   1. catat 1 transaksi saat browser OFFLINE → spanduk offline tampil, tombol
  *      tutupnya utuh di dalam layar 390px, dan server TIDAK menerima baris;
@@ -28,9 +28,9 @@ import {
 
 const BASE = (process.argv.find((a) => a.startsWith('--base=')) ?? '--base=http://localhost:3000').slice(7)
 /* WATCHDOG: skrip uji tidak boleh menggantung tanpa batas. Kalau lewat 150 detik,
-   proses keluar dengan kode 3 — log yang sudah tertulis jadi bukti fase terakhir. */
+   proses keluar dengan kode 3 - log yang sudah tertulis jadi bukti fase terakhir. */
 const watchdog = setTimeout(() => {
-  console.error('WATCHDOG: skrip melewati 150 detik — keluar paksa')
+  console.error('WATCHDOG: skrip melewati 150 detik - keluar paksa')
   process.exit(3)
 }, 150_000)
 watchdog.unref?.()
@@ -148,7 +148,7 @@ try {
   await context.setOffline(true)
   await wait(400)
   await addExpense(40000, NOTE)
-  log('  fase: offline — transaksi dibuat')
+  log('  fase: offline - transaksi dibuat')
   record('offline', 'spanduk offline tampil', /Offline, catatanmu aman|catatan nunggu/i.test(await screen()))
   const dismiss = page.getByRole('button', { name: /Tutup/ }).first()
   const dismissBox = (await dismiss.count()) ? await dismiss.boundingBox() : null
@@ -229,7 +229,7 @@ log(`\nRingkasan offline & lonceng: ${results.length - failed.length}/${results.
 fs.writeFileSync('qa-offline-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} — ${f.detail}`)
+  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} - ${f.detail}`)
   process.exit(1)
 }
 

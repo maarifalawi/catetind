@@ -16,7 +16,7 @@ import { localISODate } from '@/lib/data/history'
      · Jatah hari ini  → `spentOn` / `spentInWindow` → `computeDailyHud`
      · Saldo dompet    → `walletBalance(snapshot, id)`
 
-   Jalur tulisnya juga jalur asli: `recordDraftTransaction()` — fungsi yang
+   Jalur tulisnya juga jalur asli: `recordDraftTransaction()` - fungsi yang
    dipanggil shell input (`useTransactionSubmit`) saat user menekan "Catat". */
 
 beforeEach(() => resetMoneyStore())
@@ -40,14 +40,14 @@ describe('catat pengeluaran → Riwayat + Jatah Hari Ini + saldo bergerak bersam
     const after = getMoneySnapshot()
     const rowsAfter = recordedTransactionsForContext(after, 'pribadi')
 
-    /* 1) RIWAYAT — barisnya benar-benar masuk daftar, bukan cuma toast. */
+    /* 1) RIWAYAT - barisnya benar-benar masuk daftar, bukan cuma toast. */
     expect(rowsAfter.map((tx) => tx.name)).toContain('Kopi pagi')
 
-    /* 2) JATAH HARI INI — input kartu (`spent`/`spentToday`) naik persis nominal. */
+    /* 2) JATAH HARI INI - input kartu (`spent`/`spentToday`) naik persis nominal. */
     expect(spentOn(rowsAfter, today)).toBe(spentTodayBefore + 25_000)
     expect(spentInWindow(rowsAfter, window)).toBe(spentBefore + 25_000)
 
-    /* 3) SALDO — dompet sumber ikut terpotong. */
+    /* 3) SALDO - dompet sumber ikut terpotong. */
     expect(walletBalance(after, 'bca')).toBe(balanceBefore - 25_000)
 
     /* HUD yang dibaca kartu: sisa jatah hari ini turun, pemakaian naik. */
@@ -85,7 +85,7 @@ describe('catat pengeluaran → Riwayat + Jatah Hari Ini + saldo bergerak bersam
 
 /* ── NAMA CATATAN DARI KATEGORI (paket 86) ───────────────────────────────────
    Permintaan pemilik produk: Riwayat jangan berbunyi "Pengeluaran cepat" /
-   "Pemasukan cepat" — user harus langsung tahu catatannya buat apa. Form tambah
+   "Pemasukan cepat" - user harus langsung tahu catatannya buat apa. Form tambah
    SUDAH mewajibkan kategori ("Makanan", "Gaji", "Bonus"), jadi kategorinyalah
    yang menjadi nama barisnya saat catatan dibiarkan kosong. */
 describe('nama catatan kosong = KATEGORI pilihan user (paket 86)', () => {

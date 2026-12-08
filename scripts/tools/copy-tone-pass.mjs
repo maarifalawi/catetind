@@ -1,5 +1,5 @@
 /**
- * scripts/tools/copy-tone-pass.mjs — P1.2 · nada copy "kamu".
+ * scripts/tools/copy-tone-pass.mjs - P1.2 · nada copy "kamu".
  *
  * Aturan nada yang diminta pemilik produk:
  *   · sapa pembaca dengan **kamu** (bukan "lo"/"Anda");
@@ -9,14 +9,14 @@
  *
  * Skrip ini IDEMPOTEN: dijalankan dua kali hasilnya sama. Semua penggantian
  * ditulis eksplisit (bukan regex buta) supaya kalimat yang sudah benar tidak
- * ikut berubah — mis. "harus" di komentar kode tidak disentuh karena komentar
+ * ikut berubah - mis. "harus" di komentar kode tidak disentuh karena komentar
  * bukan teks layar.
  *
  * Pakai: node scripts/tools/copy-tone-pass.mjs
  */
 import fs from 'node:fs'
 
-/** [berkas, cari, ganti] — urut dari yang paling spesifik ke umum. */
+/** [berkas, cari, ganti] - urut dari yang paling spesifik ke umum. */
 const EDITS = [
   /* ── Pusat Bantuan ─────────────────────────────────────────────────────── */
   ['lib/data/help.ts', 'Puzzle Gue Ngapain Sih?', 'Puzzle Kamu Ngapain Sih?'],
@@ -81,7 +81,7 @@ const EDITS = [
   ['lib/data/landing.ts', ' lo.', ' kamu.'],
   ['lib/data/landing.ts', ' lo,', ' kamu,'],
   ['lib/data/landing.ts', ' lo?', ' kamu?'],
-  /* "Halo" bukan sapaan "lo" — dikembalikan kalau sempat tersentuh. */
+  /* "Halo" bukan sapaan "lo" - dikembalikan kalau sempat tersentuh. */
   ['lib/data/landing.ts', 'Hakamu Minca', 'Halo Minca'],
 
   /* ── Validasi form dompet (teks layar) ─────────────────────────────────── */

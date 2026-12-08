@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 /* ── PENJAGA EMPTY STATE (P1.3) ──────────────────────────────────────────────
    Setiap empty state yang tampil di layar wajib membawa kait
    `data-catetind-empty`. Tanpa kait itu, pemeriksaan browser harus menebak dari
-   teks dan tidak bisa membedakan "kosong" dari "gagal memuat" — persis kesalahan
+   teks dan tidak bisa membedakan "kosong" dari "gagal memuat" - persis kesalahan
    yang pernah lolos di sesi sebelumnya. */
 
 const MARKED = [

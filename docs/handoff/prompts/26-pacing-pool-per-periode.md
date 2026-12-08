@@ -1,4 +1,4 @@
-# 26 — Pacing per-Periode: Pool Uang Ikut Window (bukan pool bulanan)
+# 26 - Pacing per-Periode: Pool Uang Ikut Window (bukan pool bulanan)
 
 **Paket:** penyempurnaan modul Budget (dilaporkan sebagai keterbatasan di task 18) · **Fase 8** · **Depends on:** #18, #19
 
@@ -8,36 +8,36 @@
 
 > *"Pool uang pada tab Mingguan/Siklus tetap **pool bulanan** (yang berganti hanya panjang
 > pembagi). Versi produksi idealnya men-scope pemasukan/pengeluaran per window."*
-> — laporan task 18
+> - laporan task 18
 
 Artinya: `MONTHLY_INCOME` / `TOTAL_INSTALLMENTS` / `SPENT_THIS_MONTH` di `lib/data/budget.ts`
 masih konstanta **bulanan**, sementara `periodWindow()` (dari task 18) sudah mengganti
 **panjang pembagi** saja. Untuk tab Mingguan, jatah harian jadi tidak realistis
-(mis. `Rp 800.000/hari` karena sisa bulanan dibagi 1 hari) — padahal PRD 641–758 seluruhnya
+(mis. `Rp 800.000/hari` karena sisa bulanan dibagi 1 hari) - padahal PRD 641–758 seluruhnya
 dibangun untuk **income tidak tetap** yang berpikir per minggu/siklus gajian.
 
 ## Peta baca
 
 **PRD:**
 
-- **655–681** — 2B.1 Daily HUD / **Pacing Limits** — rumus intinya: `available_pool` dibagi
+- **655–681** - 2B.1 Daily HUD / **Pacing Limits** - rumus intinya: `available_pool` dibagi
   jumlah hari **periode yang berjalan**
-- **1146–1155** — integrasi DTI 2E → 2B: **cicilan dipotong dari income pool SEBELUM dibagi
+- **1146–1155** - integrasi DTI 2E → 2B: **cicilan dipotong dari income pool SEBELUM dibagi
   hari** (`available_pool = monthly_income − total_monthly_installments`). Ini yang harus
   dianalogikan untuk minggu/siklus.
-- **712–736** — 2B.3 edge case: **dry spell** & **income masuk di tengah periode**
-- **2282–2323** — Home: pacing bulan kalender (bukan diubah di task ini)
+- **712–736** - 2B.3 edge case: **dry spell** & **income masuk di tengah periode**
+- **2282–2323** - Home: pacing bulan kalender (bukan diubah di task ini)
 
 **Kode acuan (sudah ada dari task 18 & 19):**
 
-- `lib/data/budget.ts` — `periodWindow()`, `MONTHLY_WINDOW`, `computeDailyHud({ window })`,
+- `lib/data/budget.ts` - `periodWindow()`, `MONTHLY_WINDOW`, `computeDailyHud({ window })`,
   `pacingOf()`, `DAILY_HUD`, konstanta bulanan (`MONTHLY_INCOME`, `TOTAL_INSTALLMENTS`,
   `SPENT_THIS_MONTH`, `HAS_INCOME_THIS_MONTH`), `periodIncome()`
-- `components/catetind/spending-review-sheet.tsx` — panel review (task 19) memakai
+- `components/catetind/spending-review-sheet.tsx` - panel review (task 19) memakai
   `periodIncome(MONTHLY_WINDOW)` → harus ikut ikut window aktif
-- `lib/data/history.ts` — mock transaksi ber-tanggal `YYYY-MM-DD` (sumber pemasukan/
+- `lib/data/history.ts` - mock transaksi ber-tanggal `YYYY-MM-DD` (sumber pemasukan/
   pengeluaran per rentang) + helper tanggal (`localISODate`, filter rentang)
-- `components/catetind/budget-zone-a.tsx` — tab periode + kartu HUD/pacing
+- `components/catetind/budget-zone-a.tsx` - tab periode + kartu HUD/pacing
 
 ## Yang harus dibangun
 
@@ -49,13 +49,13 @@ dibangun untuk **income tidak tetap** yang berpikir per minggu/siklus gajian.
        komentar**: cicilan bulanan **diprorata** berdasarkan jumlah window yang tumpang
        tindih dengan bulan berjalan (mis. 1 bulan = 4 minggu → ¼ per minggu), kecuali
        tanggal jatuh temponya tepat di window tersebut (dipotong penuh).
-     - `available = income − installments` (kanon PRD 1154 — cicilan dipotong lebih dulu,
+     - `available = income − installments` (kanon PRD 1154 - cicilan dipotong lebih dulu,
        dan **tidak boleh negatif**: pakai `Math.max(0, …)`)
-   - `computeDailyHud({ window })` memakai `periodPool()` — bukan konstanta bulanan.
+   - `computeDailyHud({ window })` memakai `periodPool()` - bukan konstanta bulanan.
    - **Pertahankan** konstanta bulanan lama sebagai **fallback/dokumentasi** selama masih
      dipakai Home; jangan hapus sebelum semua konsumen pindah.
 2. **Konsistensi menyeluruh**: `spending-review-sheet.tsx`, kartu HUD, dan banner
-   over-budget memakai `periodWindow()` + `periodPool()` **yang aktif di tab itu** —
+   over-budget memakai `periodWindow()` + `periodPool()` **yang aktif di tab itu** -
    jadi angka panel review = angka HUD di layar yang sama (AC yang sudah dipegang task 19).
 3. **Edge case (wajib diuji)**:
    - **Dry spell** → tidak ada income di window ⇒ **pacing ditahan/hilang** + kartu khusus
@@ -67,12 +67,12 @@ dibangun untuk **income tidak tetap** yang berpikir per minggu/siklus gajian.
    `remaining 800000 · daysLeft 4 · dailyBudget 200000 · sinkingObligation 3600000 · shortfall false`
    dan Home tetap: `Rp 200.000 / Sisa bulan Rp 800.000 / 4 hari lagi`.
 5. **Copy** tetap di `lib/data/budget.ts`; tidak ada angka baru di JSX.
-6. **Catat asumsi prorata cicilan** di komentar (dan di laporan) — itu keputusan produk
+6. **Catat asumsi prorata cicilan** di komentar (dan di laporan) - itu keputusan produk
    yang paling mungkin direvisi nanti.
 
 ## Acceptance criteria
 
-- [ ] Tab Mingguan memakai pemasukan & pengeluaran **minggu itu saja** (bukan bulanan) — bukti cocokkan dengan Σ transaksi rentang minggu tersebut.
+- [ ] Tab Mingguan memakai pemasukan & pengeluaran **minggu itu saja** (bukan bulanan) - bukti cocokkan dengan Σ transaksi rentang minggu tersebut.
 - [ ] Tab Siklus Gajian memakai rentang siklus (mis. 25 Sep – 24 Okt), bukan bulan kalender.
 - [ ] Tab Bulanan **identik** dengan nilai sebelum task ini (angka patokan di atas).
 - [ ] Home (bulan kalender) **tidak berubah** sama sekali.

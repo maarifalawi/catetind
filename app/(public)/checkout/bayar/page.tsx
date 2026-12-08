@@ -9,17 +9,17 @@ import { readCallerPlan } from '@/lib/subscription/plan'
 import { readSupabaseSession } from '@/lib/supabase/session-cookie'
 
 /**
- * /checkout/bayar — mulai pembayaran.
+ * /checkout/bayar - mulai pembayaran.
  *
  * Bingkai halaman: `LandingNavbarLp` di dalam satu `<main id="top">`, TANPA
- * footer landing — halaman ini berakhir di kartu pembayaran (termasuk saat
+ * footer landing - halaman ini berakhir di kartu pembayaran (termasuk saat
  * instruksi QRIS tampil), bukan di menu pemasaran. Lebar & padding konten
  * disamakan dengan header (`max-w-[1200px]` + `px-5`/`landing-tab:px-10`)
  * supaya tepi kiri/kanan halaman lurus dengan logo dan CTA.
  *
  * Halaman ini membaca PAKET + kode teman dari query. Nominal TIDAK dititipkan di
  * URL dan identitas pembeli tidak pernah datang dari klien: keduanya ditentukan
- * server — paket yang sudah dimiliki dibaca dari `user_subscriptions`
+ * server - paket yang sudah dimiliki dibaca dari `user_subscriptions`
  * (`readCallerPlan`), lalu nominalnya dihitung `lib/data/pricing.ts` (`priceFor`).
  *
  * Satu-satunya periode yang dijual adalah `lifetime` (akses selamanya). Tidak
@@ -65,7 +65,7 @@ export default async function CheckoutPayPage({
      DULU di sini ada `redirect('/checkout')`. Bagi user yang sudah punya paket,
      itu berarti: /checkout → klik CTA → /checkout/bayar → redirect balik ke
      /checkout → klik lagi → … (tab terlihat bolak-balik, halaman pembayaran
-     tidak pernah terbuka). Sekarang keadaan itu RENDERED di tempat — halaman
+     tidak pernah terbuka). Sekarang keadaan itu RENDERED di tempat - halaman
      menjelaskan paketnya sudah aktif dan menyediakan jalan ke Dashboard /
      halaman paket, tanpa tagihan dan tanpa redirect. */
   const alreadyOwned = ownedIsLifetime && rankOf(ownedPlanId) >= plan.rank

@@ -3,7 +3,7 @@ import { requireUser } from '@/lib/session'
 import { adminSupabase } from '@/lib/supabase/admin'
 
 /* ── JALUR DATA SERVER UNTUK SESI COOKIE (jembatan split-brain) ───────────────
-   POST /api/data — satu pintu baca/tulis untuk tabel milik user, dipakai klien
+   POST /api/data - satu pintu baca/tulis untuk tabel milik user, dipakai klien
    HANYA ketika klien Supabase di BROWSER tidak punya sesi (atau ditolak RLS).
 
    Kenapa perlu: `middleware.ts` menerima user karena cookie sesi sah, tetapi
@@ -13,10 +13,10 @@ import { adminSupabase } from '@/lib/supabase/admin'
    berarti "bisa membaca & menulis datanya".
 
    KEAMANAN (kunci ini mem-BYPASS RLS):
-     · `requireUser(req)` baris pertama — tanpa sesi sah = 401;
+     · `requireUser(req)` baris pertama - tanpa sesi sah = 401;
      · tabel & operasi dari ALLOWLIST, tidak ada SQL bebas;
      · `user_id` SELALU dari sesi; setiap update/delete menambahkan filter
-       `user_id` — body request tidak bisa menyentuh akun lain;
+       `user_id` - body request tidak bisa menyentuh akun lain;
      · `match` hanya kolom sederhana (string/number);
      · ukuran payload dibatasi (avatar base64 ≤ 64 KB). */
 
@@ -29,7 +29,7 @@ const TABLES = new Set([
   'goal_contributions',
   'user_settings',
   'profiles',
-  /* VIEW turunan saldo — hanya dibaca (dijaga di bawah) */
+  /* VIEW turunan saldo - hanya dibaca (dijaga di bawah) */
   'wallet_balances',
   'goal_savings',
 ])
@@ -46,7 +46,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-/** `match` hanya kolom sederhana — bukan operator/filter PostgREST */
+/** `match` hanya kolom sederhana - bukan operator/filter PostgREST */
 function readMatch(value: unknown): Match | null {
   if (!isPlainObject(value)) return null
   const out: Match = {}
@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'filter tidak sah.' }, { status: 400 })
       }
       /* `user_settings` memakai `select('*')`: kolom baru (mis. `ai_prefs`,
-         `notif_prefs`, `categories`) otomatis ikut terbaca — tidak ada
+         `notif_prefs`, `categories`) otomatis ikut terbaca - tidak ada
          allowlist kolom yang perlu dirawat setiap kali preferensi bertambah. */
       let query = client.from(table).select('*').eq('user_id', userId)
       if (filter) query = query.match(filter)
@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
       }
       const scoped = rows.map((row) => {
         if (!isPlainObject(row)) throw new Error('baris harus objek')
-        /* `user_id` dari body SELALU ditimpa sesi — bukan dipercaya. */
+        /* `user_id` dari body SELALU ditimpa sesi - bukan dipercaya. */
         return { ...row, user_id: userId }
       })
       const onConflict = typeof body.onConflict === 'string' ? body.onConflict : undefined
@@ -160,7 +160,7 @@ export async function POST(req: NextRequest) {
        dua aksi itu hanya lewat klien browser; saat klien itu tidak punya sesi
        (cookie httpOnly / chunk hilang), keduanya diam-diam TIDAK menyentuh
        server dan daftar yang sudah dibersihkan hidup lagi di perangkat lain.
-       Filter `user_id` tetap dari sesi — body tidak bisa menyentuh akun lain. */
+       Filter `user_id` tetap dari sesi - body tidak bisa menyentuh akun lain. */
     if (op === 'updateAll') {
       const patch = isPlainObject(body.patch) ? body.patch : null
       if (!patch || Object.keys(patch).length === 0) {

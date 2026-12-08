@@ -1,4 +1,4 @@
-# Laporan Paket 108 — Cangkang App Dipisah Fisik, Landing Jadi Halaman Statis Ringan
+# Laporan Paket 108 - Cangkang App Dipisah Fisik, Landing Jadi Halaman Statis Ringan
 
 > **Tanggal:** 16 Nov 2026
 > **Pemicu (kutipan pemilik produk):** *“Lampu hijau penuh! Lanjutkan pemisahan cangkang aplikasi sekarang secara menyeluruh … agar skor Lighthouse Mobile di catetind.com benar-benar melonjak tembus 85-90+ tanpa merusak satu pun fitur yang sudah berjalan.”*
@@ -15,13 +15,13 @@
 | `app/layout.tsx` | **kerangka dokumen saja**: `<html>/<body>`, font lokal, metadata, Analytics | semua rute |
 | `app/(public)/layout.tsx` | hanya `<Toaster/>` (sonner) | `/login`, `/contact`, `/bantuan`, `/changelog`, `/privacy`, `/terms`, `/security`, `/checkout`, `/welcome`, `/registered`, `/join/[code]`, `/share/[id]`, `/r/[code]` |
 | `app/(app)/layout.tsx` | **seluruh cangkang app**: AccountScope → MoneyContext → Privacy → SubscriptionGate → UpgradeGate → AppLock → OnboardingGate, lalu `data-catetind-page-root` + DemoSeedGate + SettingsSync + SubscriptionBanner + OfflineBanner + MobileBottomNav + AIChatWidget + Toaster + OnboardingWelcomeToast + SmoothScrollProvider + ServiceWorkerRegistration | `/app`, `/wallet`, `/bills`, `/budget`, `/calendar`, `/wealth`, `/history`, `/insight`, `/joint`, `/settings/**`, `/admin`, `/help`, `/install`, `/referral`, `/palette` |
-| `app/page.tsx` (landing) | memakai layout akar saja — **nol provider app** | `/` |
+| `app/page.tsx` (landing) | memakai layout akar saja - **nol provider app** | `/` |
 
 Route group `(app)`/`(public)` tidak mengubah satu pun URL: `app/(app)/wallet/page.tsx` tetap `/wallet`. Pemindahan dilakukan dengan `git mv`/`Move-Item`; tidak ada impor relatif di dalam folder rute (semua `@/…`), jadi tidak ada tautan impor yang putus.
 
 ### Dua hal yang ikut diperbaiki karena ikut terangkat
 
-1. **404 akar** (`app/not-found.tsx`) memakai `NotFoundScreen` yang membungkus dirinya dengan `ScreenShell` → `ScreenShell` memanggil `useSubscriptionGate`. Begitu provider pindah, build gagal (`/_not-found` prerender). Solusinya mengikuti pola yang **sudah ada** di `SegmentErrorScreen`: prop `withShell` (default `true`), dan 404 akar memakai `withShell={false}`. 404 jadi halaman publik ringan — pengunjung anonim tidak perlu cangkang app untuk membaca “halaman tidak ditemukan”.
+1. **404 akar** (`app/not-found.tsx`) memakai `NotFoundScreen` yang membungkus dirinya dengan `ScreenShell` → `ScreenShell` memanggil `useSubscriptionGate`. Begitu provider pindah, build gagal (`/_not-found` prerender). Solusinya mengikuti pola yang **sudah ada** di `SegmentErrorScreen`: prop `withShell` (default `true`), dan 404 akar memakai `withShell={false}`. 404 jadi halaman publik ringan - pengunjung anonim tidak perlu cangkang app untuk membaca “halaman tidak ditemukan”.
 2. **`PlantArtDefs`** ternyata sudah mengembalikan `null` sejak “sapu bersih SVG hiasan” (sesi 3) dan hanya dipanggil layout akar → dihapus dari pohon render (berkasnya tetap ada supaya impor lama tidak rusak).
 
 ---
@@ -34,7 +34,7 @@ Route group `(app)`/`(public)` tidak mengubah satu pun URL: `app/(app)/wallet/pa
 | `/api/session` 401 × 2 terlihat di console landing | **0** permintaan `/api/session`, `/api/data`, `/api/onboarding` (diuji `scripts/qa/navigation.mjs`) |
 | Layout akar membaca penyimpanan lewat provider klien sebelum render | Layout akar tidak mengimpor `next/headers`/`cookies()` → tidak ada pembacaan cookie di server; `/` tetap `○ (Static)` dengan `revalidate = 3600` |
 
-Bukti tambahan: `hasBottomNav`/`data-catetind-page-root` **false** saat landing dimuat, dan `AIChatWidget` tidak muncul — cangkang app benar-benar tidak dijalankan, bukan sekadar disembunyikan.
+Bukti tambahan: `hasBottomNav`/`data-catetind-page-root` **false** saat landing dimuat, dan `AIChatWidget` tidak muncul - cangkang app benar-benar tidak dijalankan, bukan sekadar disembunyikan.
 
 ---
 
@@ -50,7 +50,7 @@ Bukti tambahan: `hasBottomNav`/`data-catetind-page-root` **false** saat landing 
 | `…-768.webp` | **baru** | 61 KB | ponsel 333 px @2×/3× |
 | `…-1000.webp` | ada | 107 KB | hanya jika layarnya memang butuh |
 
-Hero ponsel SELALU dirender 333 px (`w-[333px]`), jadi angka `sizes="333px"` bukan `100vw`: ponsel tidak lagi mengunduh berkas 1000 px. Hanya satu gambar yang berprioritas tinggi (`fetchPriority="high"`) — visual hero; **avatar pembeli** `loading="lazy"` + `fetchPriority="low"` (2 KB/berkas) dan **gambar kartu fitur** sudah `loading="lazy"` (19–38 KB/berkas).
+Hero ponsel SELALU dirender 333 px (`w-[333px]`), jadi angka `sizes="333px"` bukan `100vw`: ponsel tidak lagi mengunduh berkas 1000 px. Hanya satu gambar yang berprioritas tinggi (`fetchPriority="high"`) - visual hero; **avatar pembeli** `loading="lazy"` + `fetchPriority="low"` (2 KB/berkas) dan **gambar kartu fitur** sudah `loading="lazy"` (19–38 KB/berkas).
 
 ---
 
@@ -61,7 +61,7 @@ Hero ponsel SELALU dirender 333 px (`w-[333px]`), jadi angka `sizes="333px"` buk
 | `LandingReveal` + navbar memakai keyframes CSS (`landing-reveal-in`, `landing-nav-reveal`, `landing-menu-in`) | hero & menu tampil dari frame pertama; framer-motion tidak lagi di jalur kritis hero/nav |
 | Panel menu mobile: `motion.div` → `<div class="landing-menu-in">` | `framer-motion` **tidak lagi diimpor** `navbar.tsx` (dipakai di semua halaman publik) |
 | `app/page.tsx`: Pain Calculator, Mission, Pricing, FAQ, Purchase Toasts dimuat lewat `next/dynamic` | HTML tetap di-SSR (SEO aman), tetapi chunk JS-nya terpisah dari bundel awal |
-| Umpan pembeli tetap memanggil `/api/pricing/recent-purchases` | bukan endpoint sesi — tidak ada 401 |
+| Umpan pembeli tetap memanggil `/api/pricing/recent-purchases` | bukan endpoint sesi - tidak ada 401 |
 
 Catatan jujur: Turbopack (Next 16) tetap mengirim sebagian chunk bersama di `<script>` halaman; yang berubah nyata adalah **komposisi** (tidak ada lagi eksekusi cangkang app: `data-catetind-page-root` false di landing) dan **ukuran gambar**. Angka pasti ada di bagian 6.
 
@@ -69,7 +69,7 @@ Catatan jujur: Turbopack (Next 16) tetap mengirim sebagian chunk bersama di `<sc
 
 ## 5. Font & tampilan awal
 
-`next/font/local` dengan `display: 'swap'` (teks tampil seketika memakai fallback), `preload: true`, `fallback: ['system-ui','Segoe UI','Arial','Helvetica','sans-serif']`, dan `adjustFontFallback: 'Arial'`. Satu berkas variable `wght 100–900` (subset latin, 72 KB) tetap menjadi satu-satunya typeface — tidak ada permintaan ke Google Fonts.
+`next/font/local` dengan `display: 'swap'` (teks tampil seketika memakai fallback), `preload: true`, `fallback: ['system-ui','Segoe UI','Arial','Helvetica','sans-serif']`, dan `adjustFontFallback: 'Arial'`. Satu berkas variable `wght 100–900` (subset latin, 72 KB) tetap menjadi satu-satunya typeface - tidak ada permintaan ke Google Fonts.
 
 
 ---
@@ -104,7 +104,7 @@ Catatan jujur: Turbopack (Next 16) tetap mengirim sebagian chunk bersama di `<sc
 
 ---
 
-## 7. Lighthouse Mobile — sebelum vs sesudah
+## 7. Lighthouse Mobile - sebelum vs sesudah
 
 Metode: Lighthouse 12, `--form-factor=mobile --throttling-method=simulate` (metode yang sama dengan PageSpeed Insights), dijalankan **ke `https://catetind.com/`**. Empat run sesudah perbaikan diambil berurutan dengan pembersihan proses Chrome antar-run.
 
@@ -117,15 +117,15 @@ Metode: Lighthouse 12, `--form-factor=mobile --throttling-method=simulate` (meto
 | CLS | 0 | 0 | 0,047 | 0 | 0,047 | 0,024 |
 | Speed Index | 9.421 ms | 3.078 | 4.445 | **1.483** | 6.646 | 3.762 ms |
 | Berat halaman | 916 KB | 832 | 833 | 833 | 833 | **833 KB** |
-| JS transfer | 542 KB | — | — | — | — | **496 KB** |
-| Elemen LCP | logo navbar (`/Dashboard.png`) | gambar hero | h1 | h1 | h1 | — |
+| JS transfer | 542 KB | - | - | - | - | **496 KB** |
+| Elemen LCP | logo navbar (`/Dashboard.png`) | gambar hero | h1 | h1 | h1 | - |
 
 **Cara membaca angka ini dengan jujur.** Mesin uji ini (VM Windows tanpa GPU, jaringan kantor yang dipakai bersama proses `npx`/install) menghasilkan **varians besar antar-run**: FCP 1,4 s – 3,8 s untuk halaman yang sama. Skor 97 muncul saat jaringan+menganggur; 68 saat jaringan sedang sibuk. Yang bisa disimpulkan dengan aman:
 
-- **TBT turun drastis** (262 → median 150 ms, terbaik 56 ms) — cangkang app tidak lagi dihidrasi di landing.
+- **TBT turun drastis** (262 → median 150 ms, terbaik 56 ms) - cangkang app tidak lagi dihidrasi di landing.
 - **Elemen LCP sudah benar** (h1 / gambar hero, bukan lagi logo 24 px atau avatar 36 px).
 - **LCP terbaik 2,5 s** dan **Speed Index terbaik 1,5 s** pada run yang jaringannya sehat.
-- Skor median di mesin ini 76,5; **run bersih 97**. Diukur dari Indonesia (TTFB ke `sin1` ±50–150 ms, bukan 770–850 ms seperti dari VM ini) angka riil seharusnya berada di antara keduanya — untuk angka resmi, jalankan PageSpeed Insights pada `https://catetind.com/`.
+- Skor median di mesin ini 76,5; **run bersih 97**. Diukur dari Indonesia (TTFB ke `sin1` ±50–150 ms, bukan 770–850 ms seperti dari VM ini) angka riil seharusnya berada di antara keduanya - untuk angka resmi, jalankan PageSpeed Insights pada `https://catetind.com/`.
 
 ### Sisa hambatan struktural (bukan bug, tapi batas Next 16)
 
@@ -135,7 +135,7 @@ Untuk menembus median 85+ secara konsisten, langkah berikutnya adalah mengecilka
 
 1. cabut framer-motion dari seluruh komponen app (±32 berkas memakainya: bill-card, bills-screen, budget-*, wealth-*, weekly-recap, transaction-input-engine, …) dan ganti dengan keyframes CSS seperti yang sudah dilakukan di landing; atau
 2. pindahkan `AIChatWidget`, `MobileBottomNav`, dan sheet-sheet berat ke `next/dynamic` di dalam `app/(app)/layout.tsx` supaya tidak ikut graf klien awal; dan/atau
-3. evaluasi build webpack (`next build --webpack`) yang memecah per-entry — sudah dicoba, build-nya lolos setelah `lib/auth/owner-attempts.ts` dipisah, tetapi hasil chunk-nya sama besarnya (36 chunk / 1.551 KB), jadi tidak dipakai.
+3. evaluasi build webpack (`next build --webpack`) yang memecah per-entry - sudah dicoba, build-nya lolos setelah `lib/auth/owner-attempts.ts` dipisah, tetapi hasil chunk-nya sama besarnya (36 chunk / 1.551 KB), jadi tidak dipakai.
 
 Catatan teknis kecil yang ikut diperbaiki: `resetOwnerAttemptsForTest` dulu diekspor dari `app/api/auth/owner/route.ts`. File `route` hanya boleh mengekspor handler + opsi segmen; helper itu dipindah ke `lib/auth/owner-attempts.ts` (bersama penghitungnya) dan tes mengimpornya dari sana.
 

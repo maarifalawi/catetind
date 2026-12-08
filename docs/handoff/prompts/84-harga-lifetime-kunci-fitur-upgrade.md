@@ -1,7 +1,7 @@
-# HANDOFF — CatetInd paket 84: HARGA AKSES SELAMANYA · KUNCI FITUR PER TIER · UPGRADE
+# HANDOFF - CatetInd paket 84: HARGA AKSES SELAMANYA · KUNCI FITUR PER TIER · UPGRADE
 
 > **Prompt untuk TASK BARU.** Isinya sengaja lengkap: keputusan produk dari user, status repo
-> setelah audit terakhir, dan gotcha dari sesi sebelumnya — supaya task baru TIDAK kekurangan
+> setelah audit terakhir, dan gotcha dari sesi sebelumnya - supaya task baru TIDAK kekurangan
 > informasi dan TIDAK mengulang/mematahkan pekerjaan yang sudah jadi.
 > **Baca sampai habis dulu sebelum menulis kode.** Jangan mulai dari nol.
 
@@ -26,12 +26,12 @@
 - Perintah: `pnpm dev` · `pnpm build` · `pnpm start` · `pnpm test` · `pnpm exec tsc --noEmit` · `pnpm theme:audit`
 - Skrip DB: `pnpm supabase:migrate` · `pnpm supabase:verify`
 - **Line ending repo = CRLF** (`core.autocrlf=true`). Jangan menulis berkas baru dengan LF-only.
-- **Semua copy user-facing tinggal di `lib/data/*` dan `lib/legal/*`** — komponen harus NOL string JSX.
+- **Semua copy user-facing tinggal di `lib/data/*` dan `lib/legal/*`** - komponen harus NOL string JSX.
   `lib/data/*` wajib **bebas React** (tanpa hook/JSX) supaya bisa diuji tanpa DOM.
 
 ---
 
-## 2. KEPUTUSAN PRODUK DARI USER (WAJIB — jangan ditawar, jangan diinterpretasi ulang)
+## 2. KEPUTUSAN PRODUK DARI USER (WAJIB - jangan ditawar, jangan diinterpretasi ulang)
 
 ### 2.1 Harga = AKSES SELAMANYA (sekali bayar, bukan langganan)
 
@@ -73,7 +73,7 @@ alasan, dan **laporkan keputusanmu beserta alasannya** di akhir.
 
 ---
 
-## 3. STATUS REPO SEKARANG (INI SUDAH JADI — jangan diulang, jangan dirusak)
+## 3. STATUS REPO SEKARANG (INI SUDAH JADI - jangan diulang, jangan dirusak)
 
 Audit besar halaman + alur sudah dijalankan dan diperbaiki. Kalau kamu mengubah berkas di bawah,
 **jangan mengembalikannya** ke perilaku lama.
@@ -96,7 +96,7 @@ terdaftar di `.next/types/routes.d.ts`. `app/insight` = redirect ke `/history`.
 **Angka yang HARUS tetap benar sampai sekarang:** `pnpm exec tsc --noEmit` = 0 · `pnpm test` =
 **79 file / 1053 test lulus** · `pnpm build` sukses.
 
-**Utang yang SENGAJA ditinggalkan (dan jadi bagian tugas ini):** lihat §4 — harga landing masih
+**Utang yang SENGAJA ditinggalkan (dan jadi bagian tugas ini):** lihat §4 - harga landing masih
 99k/119k/299k "seumur hidup" sementara `PLANS` masih 49k/109k/199k tahunan, dan catatan
 `CATATAN HARGA` di `lib/data/landing.ts` menunggu keputusan yang sekarang SUDAH ADA (§2.1).
 
@@ -104,7 +104,7 @@ terdaftar di `.next/types/routes.d.ts`. `app/insight` = redirect ke `/history`.
 
 ## 4. YANG HARUS DIKERJAKAN
 
-### TUGAS 1 — Harga akses selamanya + kunci fitur per tier + jalur upgrade  *(prioritas tertinggi)*
+### TUGAS 1 - Harga akses selamanya + kunci fitur per tier + jalur upgrade  *(prioritas tertinggi)*
 
 **1a. `lib/data/pricing.ts` = SATU-SATUNYA sumber harga & kemampuan.**
 
@@ -122,7 +122,7 @@ export interface PlanDefinition {
   subtitle: string
   /** harga akses selamanya (rupiah, sekali bayar) */
   lifetime: number
-  /** tingkat akses — dipakai menghitung selisih upgrade */
+  /** tingkat akses - dipakai menghitung selisih upgrade */
   rank: 1 | 2 | 3
   features: string[]
   badge?: string
@@ -149,7 +149,7 @@ export function buildUpgradeHref(planId: PlanId, from?: PlanId | null): string
 `SELLABLE_PERIODS`, `BILLING_PERIOD_LABEL`, `PERIOD_CHOICE_LABEL`, `periodNote()`,
 `isSellablePeriod()`, properti `annual`, dan seluruh copy yang menjanjikan "hemat X% bayar tahunan",
 "perpanjangan", atau "auto-renew". Setelah itu **`grep -rn "annual\|monthly\|bulanan\|tahunan\|
-perpanjang\|auto-renew\|grace\|masa tengah\|kedaluwarsa"`** dan bersihkan SEMUA sisa — termasuk
+perpanjang\|auto-renew\|grace\|masa tengah\|kedaluwarsa"`** dan bersihkan SEMUA sisa - termasuk
 komentar yang menyatakan "`Founding Member` (seumur hidup) TIDAK dijual" (sekarang justru
 SEBALIKNYA), `lib/data/renewal.ts`, `lib/data/referral.ts` (`SubscriptionType`), `lib/legal/terms.ts`
 ("langganan prabayar tanpa auto-renew", "grace period 7 hari", "garansi 30 hari"),
@@ -181,12 +181,12 @@ Lalu **terapkan kuncinya dengan benar-benar berfungsi** (bukan hiasan):
   `components/catetind/subscription-gate-provider.tsx` supaya meng-expose
   `{ planId, capabilities, canUse }` dari satu tempat (dia sudah jadi gerbang global di `app/layout.tsx`).
 - **UI terkunci**: badge `🔒` + nama paket yang membukanya + CTA yang menyebut **selisihnya**
-  (mis. "Buka dengan upgrade — Rp20.000") → `/checkout/bayar?plan=waras`. Nominal di CTA dibaca
+  (mis. "Buka dengan upgrade - Rp20.000") → `/checkout/bayar?plan=waras`. Nominal di CTA dibaca
   dari `priceFor()`, bukan diketik.
 - Tempat yang perlu dikunci & diberi ajakan upgrade (cek satu per satu): widget AI Coach
   (`ai-chat-widget.tsx`), scan struk + voice (`ai-capture-bubble.tsx`), laporan/rekap AI
   (`weekly-recap-modal.tsx`), Joint Wallet (`joint-screen.tsx` + route API-nya), dan
-  kuota AI (`lib/ai-quota.ts` — tier 1 = 0, tier 2 = terbatas, tier 3 = tanpa batas).
+  kuota AI (`lib/ai-quota.ts` - tier 1 = 0, tier 2 = terbatas, tier 3 = tanpa batas).
 
 **1c. Sumber kebenaran paket user.**
 
@@ -203,12 +203,12 @@ Lalu **terapkan kuncinya dengan benar-benar berfungsi** (bukan hiasan):
 - Hapus `REGISTERED_PURCHASE_PERIOD` + seluruh parameter periode di `/registered`, `/checkout`,
   dan `/checkout/bayar`.
 - `app/checkout/bayar/page.tsx`: guard jadi `if (!plan) redirect('/checkout')` (tidak ada periode).
-- `components/catetind/checkout-screen.tsx`: **hapus toggle periode** & pemilih periode — satu
+- `components/catetind/checkout-screen.tsx`: **hapus toggle periode** & pemilih periode - satu
   pembelian, satu harga.
 - `components/catetind/annual-plan-modal.tsx` dan `snap-payment-sheet.tsx`: putuskan & LAPORKAN
   (hapus kalau memang mati; jangan biarkan komponen mati yang menyesatkan).
 
-### TUGAS 2 — Nasib alur PERPANJANGAN *(user: "atur aja gimana bagusnya")*
+### TUGAS 2 - Nasib alur PERPANJANGAN *(user: "atur aja gimana bagusnya")*
 
 Karena akses sekarang selamanya, **perpanjangan tidak punya arti lagi**. Rekomendasi saya (kamu boleh
 menggantinya, tapi wajib lapor):
@@ -219,7 +219,7 @@ menggantinya, tapi wajib lapor):
 2. `components/catetind/renewal-modal.tsx` → jadikan **modal upgrade** (terima `targetPlanId`,
    tampilkan selisih dari `priceFor()`, CTA ke `/checkout/bayar?plan=<target>`), ATAU komponen
    baru `upgrade-modal.tsx` + hapus yang lama. Pilih satu, jangan dua-duanya hidup.
-3. `components/catetind/subscription-banner.tsx` → banner **upgrade** ("Fitur AI masih terkunci —
+3. `components/catetind/subscription-banner.tsx` → banner **upgrade** ("Fitur AI masih terkunci -
    buka dengan Rp20.000") untuk user yang sudah beli tapi belum di tier tertinggi. Untuk user yang
    BELUM pernah beli, banner-nya jadi ajakan beli.
 4. Fase kedaluwarsa/grace di `lib/data/renewal.ts` + `subscription-gate-provider.tsx`: **jangan
@@ -228,36 +228,36 @@ menggantinya, tapi wajib lapor):
 5. Semua copy "masa tenggang", "H-1 reminder", "perpanjang sekarang" di `lib/legal/*` dan
    `lib/data/help.ts` harus ikut berubah.
 
-### TUGAS 3 — Identitas & data demo yang masih mengarang *(user: "atur aja gimana terbaiknya")*
+### TUGAS 3 - Identitas & data demo yang masih mengarang *(user: "atur aja gimana terbaiknya")*
 
 Rekomendasi: **turunkan dari data nyata, dan kalau tidak ada data → jangan tampilkan apa pun.**
 
-1. `components/catetind/settings-panel-account.tsx` — `MEMBER_BADGE = '🏆 Founding Member #47'`
+1. `components/catetind/settings-panel-account.tsx` - `MEMBER_BADGE = '🏆 Founding Member #47'`
    masih konstanta demo yang **mengarang nomor member**. Ganti jadi turunan paket nyata
    (mis. `Akses Selamanya · ${plan.name}` + tanggal beli dari `purchasedAt`). Kalau paket belum
    diketahui → **badge tidak dirender sama sekali**.
-2. `DEMO_PARTNER_JOINED` + `JOINT_PARTNER` (kartu "Dompet Bersama" di panel yang sama) — gerbangkan
+2. `DEMO_PARTNER_JOINED` + `JOINT_PARTNER` (kartu "Dompet Bersama" di panel yang sama) - gerbangkan
    dengan `SHOWS_SAMPLE_DATA` (`lib/demo.ts`) seperti store lain; produksi = keadaan kosong yang
    jujur + CTA "Undang pasangan" (pakai `JOIN_PREVIEW_COPY` yang sudah ada).
 3. `grep -rn "Jon Snow\|jon@snow\|Founding Member\|RINA-X7K"` → pastikan yang tersisa hanya seed
    demo yang **memang** bergerbang `SHOWS_SAMPLE_DATA`, dan `referralState` yang masih mock diberi
    komentar "produksi: dari endpoint referral" (sudah ada polanya di file itu).
 
-### TUGAS 4 — `app/manifest.ts` *(user: "atur aja gimana terbaiknya")*
+### TUGAS 4 - `app/manifest.ts` *(user: "atur aja gimana terbaiknya")*
 
 Rekomendasi: **hapus `orientation: 'portrait'`**. Alasannya: seluruh halaman sudah punya tata letak
 `lg:`/landscape (bento grid Dashboard, 2 kolom `/login` & `/checkout`), jadi memaksa portrait justru
 merusak tampilan tablet & foldable. `start_url: '/app'` dan `scope: '/'` **dibiarkan**.
 
 Nilai tambah opsional (kerjakan kalau murah & laporkan): tambahkan `shortcuts` PWA untuk aksi yang
-paling sering — mis. "Catat" (`/app`), "Wallet" (`/wallet`), "Budget" (`/budget`) — karena app ini
+paling sering - mis. "Catat" (`/app`), "Wallet" (`/wallet`), "Budget" (`/budget`) - karena app ini
 dipasang justru supaya cepat dipakai mencatat.
 
-### TUGAS 5 — Skeleton/loading *(user: "atur aja gimana terbaiknya")*
+### TUGAS 5 - Skeleton/loading *(user: "atur aja gimana terbaiknya")*
 
 **JANGAN membuat `app/loading.tsx` global.** Alasannya arsitektur: `PhoneStage` + `ScreenShell`
 (sidebar/bottom-nav) hidup DI DALAM tiap `components/catetind/*-screen.tsx`, bukan di layout. Jadi
-`app/loading.tsx` akan MENGHAPUS sidebar selama transisi — itu regresi UX, bukan perbaikan.
+`app/loading.tsx` akan MENGHAPUS sidebar selama transisi - itu regresi UX, bukan perbaikan.
 
 Rekomendasi yang benar:
 
@@ -281,7 +281,7 @@ Wajib dijalankan dan **hasilnya dilaporkan**:
 
 ```powershell
 pnpm exec tsc --noEmit      # harus 0 error
-pnpm test                   # sekarang 79 file / 1053 test — harus tetap hijau
+pnpm test                   # sekarang 79 file / 1053 test - harus tetap hijau
 pnpm build                  # harus sukses
 pnpm theme:audit            # lihat catatan di bawah
 ```
@@ -297,7 +297,7 @@ Test baru yang EXPECTED ada:
   tidak sah / target lebih rendah (403).
 - Route `/api/ai/*`: menolak (403) saat paket tidak punya kemampuan itu.
 
-**`pnpm theme:audit` masih GAGAL sekarang — dan itu BUKAN dari perubahan ini.** Penyebabnya 24 warna
+**`pnpm theme:audit` masih GAGAL sekarang - dan itu BUKAN dari perubahan ini.** Penyebabnya 24 warna
 di luar palet di DUA berkas yang belum tersentuh: `components/catetind/plant-illustration.tsx` (23
 hex) dan `components/catetind/payment-instruction-card.tsx` (1 `bg-white`). Perbaiki sekalian supaya
 audit bersih, atau laporkan kalau kamu sengaja menundanya. **Jangan** melonggarkan aturan audit hanya
@@ -305,9 +305,9 @@ supaya hijau.
 
 Setelah selesai, perbarui dokumentasi repo:
 
-- `docs/STATUS-HALAMAN.md` — status halaman ikut berubah (khusus #3 Checkout, #18 Billing,
+- `docs/STATUS-HALAMAN.md` - status halaman ikut berubah (khusus #3 Checkout, #18 Billing,
   #31 Referral, dan seluruh tabel harga/grace-period di dalamnya).
-- `docs/handoff/laporan/84-*.md` — laporan hasil (konvensi folder itu sudah ada; lihat berkas
+- `docs/handoff/laporan/84-*.md` - laporan hasil (konvensi folder itu sudah ada; lihat berkas
   laporan paket-paket sebelumnya).
 
 ---
@@ -320,7 +320,7 @@ Setelah selesai, perbarui dokumentasi repo:
   alur. CTA yang menyebut "Rp20.000" harus **membaca** dari `priceFor()`.
 - **Komentar tidak boleh bohong.** Banyak komentar saat ini menyatakan kebalikan dari keputusan baru
   ("seumur hidup TIDAK dijual", "tanpa auto-renew", "grace period 7 hari"). Semuanya HARUS diperbarui
-  di commit yang sama — itu bagian dari tugas, bukan kerapian opsional.
+  di commit yang sama - itu bagian dari tugas, bukan kerapian opsional.
 - **Selisih upgrade dihitung SERVER**, dari paket yang tersimpan. Klien hanya mengirim *tujuan*.
 - **Jangan menghidupkan kembali Snap/hosted Midtrans.** Paket 83 sudah memindahkan pembayaran ke
   `/checkout/bayar` (Core API) di dalam app.
@@ -329,7 +329,7 @@ Setelah selesai, perbarui dokumentasi repo:
 - **Jangan menghapus `middleware.ts`** dan jangan menyalakan gerbangnya secara paksa: ia sengaja
   hanya aktif kalau Supabase terkonfigurasi DAN `NEXT_PUBLIC_DEMO !== '1'`, supaya build demo tetap
   bisa dijelajahi.
-- `next-env.d.ts` berubah sendiri tiap `pnpm build` — itu normal, **jangan** diklaim sebagai
+- `next-env.d.ts` berubah sendiri tiap `pnpm build` - itu normal, **jangan** diklaim sebagai
   perbaikan (dan jangan di-restore berulang kali).
 - **Line ending CRLF.** Kalau menyunting lewat script, hormati EOL berkas.
 - `lib/data/*` **bebas React**; jangan mengimpor komponen/hook di sana.
@@ -340,16 +340,16 @@ Setelah selesai, perbarui dokumentasi repo:
 
 ## 7. PERTANYAAN TERBUKA (tanyakan ke user SEBELUM implementasi kalau jawabannya mengubah desain)
 
-1. **User yang belum pernah bayar** — pakai mode **baca-saja + CTA beli** (memanfaatkan gerbang yang
+1. **User yang belum pernah bayar** - pakai mode **baca-saja + CTA beli** (memanfaatkan gerbang yang
    SUDAH ada di `subscription-gate-provider.tsx`), atau app tetap terbuka penuh seperti demo
    sekarang dan yang baru dikunci hanya fitur tier di atasnya? Rekomendasi saya: yang pertama,
    karena itu satu-satunya cara "kunci fitur" jadi bermakna.
-2. **Daftar fitur per tier** — wajib diturunkan dari `PLANS[].features` yang sudah ada
+2. **Daftar fitur per tier** - wajib diturunkan dari `PLANS[].features` yang sudah ada
    (Catet Aja / Waras / Sultan). Kalau user punya daftar final yang berbeda, minta daftarnya dulu
    sebelum mengunci apa pun.
-3. **Pembeli lama** — kalau ada yang pernah membayar paket tahunan lama (49k/109k/199k), mereka
+3. **Pembeli lama** - kalau ada yang pernah membayar paket tahunan lama (49k/109k/199k), mereka
    dihormati sebagai pemilik tier mana saat upgrade?
-4. **`sultan` = AI tanpa batas** — batasnya benar-benar tanpa batas, atau ada fair-use (mis. X pesan
+4. **`sultan` = AI tanpa batas** - batasnya benar-benar tanpa batas, atau ada fair-use (mis. X pesan
    per hari) supaya biaya DeepSeek tidak meledak? Rekomendasi: tulis fair-use di copy, jangan
    diam-diam membatasi.
 
@@ -360,9 +360,9 @@ Setelah selesai, perbarui dokumentasi repo:
 1. TUGAS 1a + 1d (`pricing.ts` + landing + hapus periode) → jalankan tsc/test/build. **Ini fondasi
    semua tugas lain.**
 2. TUGAS 1b + 1c (kemampuan, kunci server, provider status) → test baru → verifikasi.
-3. TUGAS 2 (perpanjangan → upgrade) — bergantung pada 1a.
+3. TUGAS 2 (perpanjangan → upgrade) - bergantung pada 1a.
 4. TUGAS 3 (identitas & data demo).
-5. TUGAS 4 + 5 (manifest, skeleton) — paling kecil risikonya, bisa di akhir.
+5. TUGAS 4 + 5 (manifest, skeleton) - paling kecil risikonya, bisa di akhir.
 6. Perbarui `docs/STATUS-HALAMAN.md` + tulis laporan `docs/handoff/laporan/84-*.md`, lalu **laporkan
    seluruh keputusan yang kamu ambil sendiri** (§2.3) beserta alasannya.
 

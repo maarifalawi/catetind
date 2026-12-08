@@ -4,7 +4,7 @@ import { WALLET_SEED, type WalletSeed } from '@/lib/wallets'
 
 /* ── REKONSILIASI ANTAR-PERANGKAT (hapus harus benar-benar sampai) ───────────
    Masalah nyata: Perangkat A menghapus satu transaksi. Server tidak lagi punya
-   barisnya, tetapi Perangkat B menyimpannya di IndexedDB — dan penggabungan lama
+   barisnya, tetapi Perangkat B menyimpannya di IndexedDB - dan penggabungan lama
    menganggap SEMUA baris lokal "lebih baru", jadi baris yang sudah dihapus
    muncul lagi setiap refresh.
 
@@ -13,7 +13,7 @@ import { WALLET_SEED, type WalletSeed } from '@/lib/wallets'
        `syncedIds`) tapi TIDAK ADA di server = dihapus di perangkat lain →
        DIBUANG dari snapshot (dan karenanya dari IndexedDB lewat `commit`);
      · baris yang masih menunggu kiriman (`clientTxId` belum tersinkron) TETAP
-       dipertahankan — antrean offline tidak boleh hilang;
+       dipertahankan - antrean offline tidak boleh hilang;
      · tanpa `authoritative`, perilaku lama (union) dipertahankan untuk jalur
        yang belum punya server (mode lokal). */
 
@@ -105,7 +105,7 @@ describe('mergeWithRemote · rekonsiliasi hapus lintas perangkat', () => {
 /* ── OUTBOX DOMPET (dompet offline tidak boleh hilang) ───────────────────────
    Sebelum ini rekonsiliasi menimpa daftar dompet dengan jawaban server. Dompet
    yang dibuat / di-rename saat offline (kiriman gagal) langsung lenyap dari
-   layar sebelum sempat terkirim — itu kehilangan data, bukan "membersihkan".
+   layar sebelum sempat terkirim - itu kehilangan data, bukan "membersihkan".
 
    Kontrak sekarang:
      · dompet yang BELUM dikonfirmasi server (`syncedWalletIds`) = antrean →

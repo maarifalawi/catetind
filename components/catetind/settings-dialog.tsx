@@ -8,11 +8,11 @@ import { cn } from '@/lib/utils'
 /* ── Dialog konfirmasi halaman Pengaturan ─────────────────────────────────────
    Shell-nya sama dengan TopUpModal: bottom sheet di mobile, panel ngambang di
    tengah di desktop. Overlay hanya DIGELAPKAN (tanpa `backdrop-blur`) supaya
-   buka/tutupnya tidak drop frame — lihat catatan performa di app/globals.css.
+   buka/tutupnya tidak drop frame - lihat catatan performa di app/globals.css.
 
    Dipakai untuk tiga keputusan berisiko: putus koneksi dompet bersama,
    upgrade paket, dan hapus akun. Semuanya sengaja SATU klik dari panelnya
-   masing-masing (tanpa labirin menu — anti dark pattern). */
+   masing-masing (tanpa labirin menu - anti dark pattern). */
 
 export function ConfirmDialog({
   id,
@@ -128,7 +128,7 @@ export function ConfirmDialog({
   )
 }
 
-/** Tombol aksi di dalam dialog — tiga nada, lebar penuh supaya mudah dipencet. */
+/** Tombol aksi di dalam dialog - tiga nada, lebar penuh supaya mudah dipencet. */
 export function DialogButton({
   tone = 'primary',
   onClick,

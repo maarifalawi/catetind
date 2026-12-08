@@ -1,5 +1,5 @@
 /**
- * scripts/qa/crud.mjs — bukti tiga lapis (layar · tabel server · tahan refresh)
+ * scripts/qa/crud.mjs - bukti tiga lapis (layar · tabel server · tahan refresh)
  * untuk dua alur tulis paling dasar: transaksi pertama saat onboarding, lalu
  * tambah dompet dari halaman Dompet.
  *
@@ -138,7 +138,7 @@ log(`\nRingkasan CRUD: ${results.length - failed.length}/${results.length} lulus
 fs.writeFileSync('qa-crud-report.json', JSON.stringify(results, null, 2))
 if (failed.length) {
   log('\nGagal:')
-  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} — ${f.detail}`)
+  for (const f of failed) log(`  ✗ [${f.area}] ${f.name} - ${f.detail}`)
   process.exit(1)
 }
 

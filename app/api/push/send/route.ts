@@ -5,7 +5,7 @@ import { allSubscriptions, consumeRateSlot, dropEndpoint, subscriptionsOf } from
 
 /* ── KIRIM PUSH (paket 39) ───────────────────────────────────────────────────
    Sebelumnya handler ini menerima `title`/`body`/`url` dari siapa pun dan
-   mengirimnya ke SEMUA subscription yang tersimpan — satu request anonim cukup
+   mengirimnya ke SEMUA subscription yang tersimpan - satu request anonim cukup
    untuk mengirim notifikasi apa pun ke seluruh pengguna (vektor phishing
    massal). Sekarang:
 
@@ -14,7 +14,7 @@ import { allSubscriptions, consumeRateSlot, dropEndpoint, subscriptionsOf } from
         memilih penerima (`toUserId`/`endpoint`/`endpoints` → 403 eksplisit),
         supaya "kirim ke orang lain" bukan sekadar diabaikan, tapi ditolak.
      3. Broadcast lintas-user hanya lewat `INTERNAL_PUSH_TOKEN` di header
-        (`x-internal-push-token`) — jalur server-to-server untuk scheduler
+        (`x-internal-push-token`) - jalur server-to-server untuk scheduler
         pengingat 08:00/20:00 WIB. Karena itu token ini WAJIB di-set di
         produksi; kalau kosong, jalur internal mati (fail-closed), bukan terbuka.
         (Pengingat terjadwal sendiri TIDAK lewat endpoint ini, melainkan
@@ -26,7 +26,7 @@ import { allSubscriptions, consumeRateSlot, dropEndpoint, subscriptionsOf } from
 
    🔑 VAPID: private key HANYA dibaca dari `process.env.VAPID_PRIVATE_KEY`
    (tanpa awalan `NEXT_PUBLIC_`, jadi tidak pernah ikut ke bundle browser).
-   Pasangan kunci di `.env.local` repo ini adalah kunci DEMO — WAJIB dirotasi
+   Pasangan kunci di `.env.local` repo ini adalah kunci DEMO - WAJIB dirotasi
    sebelum produksi dan disimpan di secret manager, karena kunci yang pernah
    ada di repo harus dianggap bocor.
    ────────────────────────────────────────────────────────────────────────── */
@@ -36,7 +36,7 @@ const PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY ?? ''
 const SUBJECT = process.env.VAPID_SUBJECT ?? 'mailto:admin@catetind.example'
 const INTERNAL_PUSH_TOKEN = process.env.INTERNAL_PUSH_TOKEN ?? ''
 
-/** batas panjang teks notifikasi — notifikasi adalah permukaan brand, bukan kanal bebas */
+/** batas panjang teks notifikasi - notifikasi adalah permukaan brand, bukan kanal bebas */
 const MAX_TITLE_LENGTH = 80
 const MAX_BODY_LENGTH = 240
 
@@ -51,7 +51,7 @@ function ensureVapid() {
   }
 }
 
-/** hanya izinkan path internal — cegah notifikasi dipakai mengarahkan ke domain lain */
+/** hanya izinkan path internal - cegah notifikasi dipakai mengarahkan ke domain lain */
 function safeUrl(raw: unknown): string {
   if (typeof raw !== 'string') return '/'
   /* `//evil.example` juga bukan path internal, jadi diperiksa eksplisit */

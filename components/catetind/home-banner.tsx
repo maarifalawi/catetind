@@ -19,12 +19,12 @@ import { DEMO_MODE } from '@/lib/demo'
 import { useSubscriptionGate } from './subscription-gate-provider'
 import { TopUpModal } from './top-up-modal'
 
-/* ── mock kondisi — nanti dari backend (Domain 5A, 2C.3, 4B) ──
+/* ── mock kondisi - nanti dari backend (Domain 5A, 2C.3, 4B) ──
    Catatan: kondisi RENEWAL tidak lagi hidup di sini. Ia dibaca dari
    `lib/data/renewal.ts` (satu sumber dengan modal Renewal), supaya banner &
    modalnya tidak pernah beda cerita soal sisa hari.
    Sama untuk pemakaian AI: angkanya dibaca dari `lib/ai-quota.ts`, bukan
-   di-mock ulang di sini — soft-nudge ini menilai angka yang sama dengan yang
+   di-mock ulang di sini - soft-nudge ini menilai angka yang sama dengan yang
    tampil di kartu sidebar, halaman Billing, dan dokumen /terms. */
 const DEMO = {
   /* tanggal >5 & belum kontribusi (Domain 2C.3). Saklarnya ikut
@@ -36,7 +36,7 @@ const DEMO = {
 /** ambang soft-nudge ala PRD 4770/4894: muncul hanya saat pemakaian >70% */
 const SOFT_NUDGE_USAGE_PCT = 70
 
-/** shell banner kompak — ikon, copy, CTA opsional, tombol dismiss */
+/** shell banner kompak - ikon, copy, CTA opsional, tombol dismiss */
 function BannerShell({
   icon,
   tone,
@@ -65,7 +65,7 @@ function BannerShell({
     >
       {/* Ikon + copy + tombol tutup di baris pertama; tombol AKSI di baris
           sendiri (rata kanan). Dulu aksi duduk sebaris dengan judul, dan di
-          375px itu menyisakan ~140px untuk judul — judul pendek pun harus
+          375px itu menyisakan ~140px untuk judul - judul pendek pun harus
           dipotong ellipsis atau turun baris. Dengan aksi dipindah ke bawah,
           judul dapat seluruh lebar kartu dan tetap SATU baris tanpa dipotong. */}
       <div className="flex items-center gap-3">
@@ -89,12 +89,12 @@ function BannerShell({
 }
 
 /**
- * Stack banner conditional di Home — priority: AI Fuel Gauge > Sinking Fund.
+ * Stack banner conditional di Home - priority: AI Fuel Gauge > Sinking Fund.
  * Dismiss per-banner tersimpan di localStorage dan muncul lagi keesokan harinya.
  *
  * Banner RENEWAL sudah DIHAPUS di paket 84: pengingat perpanjangan tidak punya
  * arti lagi karena semua paket adalah akses selamanya. Ajakan upgrade sekarang
- * hidup di SATU tempat saja — `subscription-banner.tsx` di root layout — supaya
+ * hidup di SATU tempat saja - `subscription-banner.tsx` di root layout - supaya
  * tidak ada dua banner yang berbicara soal paket di satu layar.
  *
  * Banner KUOTA AI (prompt 24) tetap berfungsi penuh: CTA-nya membuka
@@ -103,20 +103,20 @@ function BannerShell({
  * Nudge yang tetap menagih beli SESUDAH user beli = dark pattern, dan repo ini
  * menolaknya (PRD 4507–4509/4594: transparan, tanpa dorongan berulang).
  */
-/** Dibungkus `memo` — props-nya primitif/stabil (state dari hook, callback
+/** Dibungkus `memo` - props-nya primitif/stabil (state dari hook, callback
  *  `useCallback`), jadi tidak perlu ikut re-render saat HomeScreen mengubah state
  *  popup lain (lihat catatan di cash-flow-card.tsx).
  *  State dismiss lokalnya tetap jalan normal. */
 export const HomeBanners = memo(function HomeBanners() {
-  /** modal Top Up AI — dibuka CTA banner kuota (reuse komponen yang sama
+  /** modal Top Up AI - dibuka CTA banner kuota (reuse komponen yang sama
    *  dengan /settings/billing; harga & token tetap dari `lib/ai-quota.ts`) */
   const [topUpOpen, setTopUpOpen] = useState(false)
   /** snapshot kuota AI hidup (paket 42): angka yang sama dengan kartu sidebar,
-   *  Fuel Gauge Billing, dan header AI Coach — dan angka itu TURUN saat dipakai */
+   *  Fuel Gauge Billing, dan header AI Coach - dan angka itu TURUN saat dipakai */
   const quota = useAiQuota()
 
   /* Kuota AI hanya berlaku untuk paket BERKUOTA (paket 85): paket tanpa AI
-     tidak punya tangki sama sekali, dan Paket Sultan tidak dibatasi — banner
+     tidak punya tangki sama sekali, dan Paket Sultan tidak dibatasi - banner
      "kuota menyusut" beserta ajakan top up TIDAK berlaku untuk keduanya.
      Kalau paket belum diketahui (`planKnown` false, mis. build demo / backend
      mati), perilaku lama DIPERTAHANKAN: jangan mengunci karena ketidaktahuan. */
@@ -125,7 +125,7 @@ export const HomeBanners = memo(function HomeBanners() {
   const quotaApplies = !planKnown || (planLimits.aiEnabled && !planLimits.unlimited)
 
   /* Persistensi nudge (paket 64): LINTAS RELOAD tanpa hydration mismatch & tanpa
-     flicker — nilai tersimpan sudah dipakai sejak render pertama client (lihat
+     flicker - nilai tersimpan sudah dipakai sejak render pertama client (lihat
      `lib/nudge-store.ts`). Gerbang `mounted` yang dulu bikin banner "pop-in"
      sesudah cat pertama sudah tidak ada. */
   const nudges = useNudgeState()
@@ -135,17 +135,17 @@ export const HomeBanners = memo(function HomeBanners() {
   const dismiss = (id: NudgeId) => dismissNudge(id, nudges.today)
 
   /* Semua gerbang tanggal menunggu `nudges.today` terisi (client). Sebelum itu
-     tidak ada yang dirender — dan pengisiannya terjadi SAAT hidrasi, bukan
+     tidak ada yang dirender - dan pengisiannya terjadi SAAT hidrasi, bukan
      sesudah paint, jadi tidak ada banner yang "melompat" masuk. */
   const ready = Boolean(nudges.today)
-  /** tanggal (1–31) bulan ini — ambang sinking fund `> 5` (mock) */
+  /** tanggal (1–31) bulan ini - ambang sinking fund `> 5` (mock) */
   const dayOfMonth = nudges.today ? Number(nudges.today.slice(8, 10)) : 0
 
   /* soft-nudge kuota: pemakaian kuota dasar >70% DAN user belum menambah token
-     di sesi ini — begitu sudah beli, ajakannya selesai (lihat catatan komponen).
+     di sesi ini - begitu sudah beli, ajakannya selesai (lihat catatan komponen).
      Saat kuota benar-benar habis, banner tetap muncul (persen sisa 0) tapi
      kalimatnya berganti jadi penjelasan + jalan keluar, bukan ajakan halus.
-     PAKET 64: dibatasi SATU kali per hari kalender — `wasNudgeShownTodayAtLoad`
+     PAKET 64: dibatasi SATU kali per hari kalender - `wasNudgeShownTodayAtLoad`
      membekukan keputusan itu saat halaman dimuat, jadi menandai "sudah tampil"
      tidak menyembunyikan banner di sesi yang sama. */
   const aiEligible =
@@ -156,7 +156,7 @@ export const HomeBanners = memo(function HomeBanners() {
 
   /* Catat "kuota AI sudah tampil hari ini" begitu banner-nya benar-benar tampil &
      belum ditutup user. Ditulis di effect (render tetap murni) dan tidak memicu
-     re-render — lihat catatan `shownAtLoad` di `lib/nudge-store.ts`. */
+     re-render - lihat catatan `shownAtLoad` di `lib/nudge-store.ts`. */
   useEffect(() => {
     if (!ready || !aiEligible) return
     if (isDismissed('ai-gauge')) return
@@ -167,7 +167,7 @@ export const HomeBanners = memo(function HomeBanners() {
 
   return (
     <>
-      {/* 1 — AI USAGE FUEL GAUGE (muncul saat >70% usage, berhenti setelah top up) */}
+      {/* 1 - AI USAGE FUEL GAUGE (muncul saat >70% usage, berhenti setelah top up) */}
       {showAiGauge && !isDismissed('ai-gauge') && (
         <BannerShell
           tone="white"
@@ -220,9 +220,9 @@ export const HomeBanners = memo(function HomeBanners() {
         />
       )}
 
-      {/* 2 — SINKING FUND NUDGE (tanggal >5, belum kontribusi).
+      {/* 2 - SINKING FUND NUDGE (tanggal >5, belum kontribusi).
           CTA-nya TAUTAN, bukan tombol diam: setoran dikerjakan di kartu Celengan
-          Impian (/budget) karena di sanalah daftar dana & sheet setornya hidup —
+          Impian (/budget) karena di sanalah daftar dana & sheet setornya hidup -
           Home tidak boleh menyimpan salinan state dana yang bisa beda cerita. */}
       {showFundNudge && !isDismissed('fund-nudge') && (
         <BannerShell
@@ -247,7 +247,7 @@ export const HomeBanners = memo(function HomeBanners() {
         />
       )}
 
-      {/* modal Top Up AI (prompt 24) — satu komponen untuk Home & Billing, jadi
+      {/* modal Top Up AI (prompt 24) - satu komponen untuk Home & Billing, jadi
           harga, token, dan aturan kuota tidak punya salinan kedua di repo ini */}
       <TopUpModal open={topUpOpen} onClose={() => setTopUpOpen(false)} />
     </>

@@ -5,14 +5,14 @@ import { TUTORIALS, tutorialAriaLabel, tutorialCardTitle } from '@/lib/data/inst
 import { InstallStepVisual } from './install-step-visual'
 
 /**
- * ManualTutorial — panduan install langkah-per-langkah.
+ * ManualTutorial - panduan install langkah-per-langkah.
  *
  * Ini jalur utama untuk iOS (Safari tidak punya beforeinstallprompt) dan
  * fallback Android/desktop saat dialog install otomatis tidak tersedia.
  *
  * Isi langkah tinggal di `lib/data/install.ts`. Langkah yang butuh ditunjukkan
  * mengambil diagram nyata dari InstallStepVisual; langkah tanpa visual jelas
- * jujur tampil tanpa blok gambar — bukan kotak dashed placeholder.
+ * jujur tampil tanpa blok gambar - bukan kotak dashed placeholder.
  */
 export function ManualTutorial({
   device,

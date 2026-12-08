@@ -23,7 +23,7 @@ import type { LegalDocument, LegalNote, LegalSection } from '@/lib/legal/types'
    dan lebih cepat dipindai daripada 14 kartu terpisah.
 
    Keputusan layout:
-     1. LEBAR TERKENDALI. Konten dibatasi `max-w-[1200px]` dan di tengah —
+     1. LEBAR TERKENDALI. Konten dibatasi `max-w-[1200px]` dan di tengah -
         sama seperti section landing. Bukan full-bleed; monitor lebar tetap
         punya margin yang enak dilihat.
      2. HALAMAN MEMBACA. Kolom teks `max-w-[68ch]`, paragraf 15–16px dengan

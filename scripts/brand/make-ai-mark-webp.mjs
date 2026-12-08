@@ -11,12 +11,12 @@
  *   Mark AI dipakai sebagai avatar bubble chat (size-7 = 28 px), header panel
  *   (size-9 = 36 px), dan tombol melayang (size-12 = 48 px). Sebelumnya
  *   komponen memuat PNG 1916 px apa adanya (±2,6 MB per file, dua file), jadi
- *   di HP menu/nav sudah tampil sementara gambarnya masih diunduh — persis
+ *   di HP menu/nav sudah tampil sementara gambarnya masih diunduh - persis
  *   keluhan "gambarnya delay" (paket 111). Pada 192 px (cukup untuk 48 px ×
  *   layar 3×) hasilnya belasan KB, jadi gambar ikut tampil di frame yang sama.
  *
  *   Yang TIDAK berubah: artwork-nya. Tidak ada crop, tidak ada latar tambahan,
- *   tidak ada ring/bentuk dari CSS — hanya diperkecil + di-encode WebP. PNG
+ *   tidak ada ring/bentuk dari CSS - hanya diperkecil + di-encode WebP. PNG
  *   sumber sengaja TIDAK dihapus/ditimpa: itu file yang ditaruh pemilik produk
  *   dan bahan regenerasi (`logoAI.png`, `AVA *.png` juga diperlakukan sama).
  *
@@ -24,7 +24,7 @@
  *   pnpm brand:mark
  *
  * Catatan: `sharp` bukan dependency langsung project (dia ikut bawaan Next),
- * jadi modulnya dicari dulu di node_modules, lalu di store pnpm (.pnpm) —
+ * jadi modulnya dicari dulu di node_modules, lalu di store pnpm (.pnpm) -
  * pola yang sama dengan `scripts/generate-icons.mjs`.
  */
 import { createRequire } from 'node:module'
@@ -43,7 +43,7 @@ function loadSharp() {
   }
   const store = path.join(root, 'node_modules', '.pnpm')
   const dir = readdirSync(store).find((name) => name.startsWith('sharp@'))
-  if (!dir) throw new Error('sharp tidak ditemukan di node_modules — jalankan pnpm install dulu.')
+  if (!dir) throw new Error('sharp tidak ditemukan di node_modules - jalankan pnpm install dulu.')
   return require(path.join(store, dir, 'node_modules', 'sharp'))
 }
 

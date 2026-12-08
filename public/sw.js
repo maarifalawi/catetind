@@ -1,8 +1,8 @@
-/* CatetInd Service Worker — penerima remote push (Web Push API) + shell offline.
+/* CatetInd Service Worker - penerima remote push (Web Push API) + shell offline.
    Notifikasi tetap muncul di tray HP meski tab app sudah ditutup.
 
    PAKET 42: handler `fetch` ditambahkan. Sebelumnya SW ini cuma tahu soal push,
-   jadi PWA yang sudah di-Install to Home Screen TIDAK bisa dibuka tanpa sinyal —
+   jadi PWA yang sudah di-Install to Home Screen TIDAK bisa dibuka tanpa sinyal -
    browser minta HTML ke server, gagal, dan tab-nya putih kosong.
 
    Tiga aturan cache-nya sengaja eksplisit:
@@ -17,22 +17,22 @@
      3. ASET STATIS (/_next/static, ikon, gambar, font) → STALE-WHILE-REVALIDATE.
         Namanya sudah ber-hash, jadi aset lama tidak pernah "salah versi".
      4. Versi cache di `CACHE_VERSION`: setiap deploy baru punya nama cache baru,
-        dan cache lama dihapus di `activate` — supaya user tidak tersangkut di
+        dan cache lama dihapus di `activate` - supaya user tidak tersangkut di
         bundel lama selamanya.
 
    Batas jujur: SW ini hanya menyediakan SHELL (HTML + aset). Data keuangan yang
-   tampil tetap dibaca dari IndexedDB (`lib/money/idb.ts`) — tidak ada API yang
+   tampil tetap dibaca dari IndexedDB (`lib/money/idb.ts`) - tidak ada API yang
    mengembalikan data keuangan dari cache. */
 
 /* v4 (paket cron pengingat): selain kenaikan versi bundel, handler push/klik
    di bawah kini MENGARAHKAN notifikasi ke halaman yang tepat (`/bills`, `/app`,
-   `/history`) dan mengidentifikasi pesan dengan `tag` — perubahan SW ini tidak
+   `/history`) dan mengidentifikasi pesan dengan `tag` - perubahan SW ini tidak
    menyentuh aset, tetapi versi cache tetap dinaikkan supaya PWA ter-install
    segera memakai SW baru (browser memeriksa isi file SW setiap kali app dibuka). */
 /* v5: nama cache dinaikkan setelah deploy checkout/paket 110. Dokumen HTML lama
    yang tersimpan di cache v4 (mis. `/checkout?period=lifetime&plan=waras` dari
    build sebelumnya) akan diminta ulang saat jaringan gagal sesaat, dan nama
-   chunk ber-hash di dalamnya sudah tidak ada di server — hasilnya
+   chunk ber-hash di dalamnya sudah tidak ada di server - hasilnya
    `ChunkLoadError` + layar "Halaman ini berhenti di tengah jalan". Menaikkan
    versi membuat cache lama dihapus di `activate` dan shell `/` diambil ulang
    dari build yang sedang aktif. */
@@ -113,7 +113,7 @@ async function networkFirstDocument(request) {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request
-  /* hanya GET: POST/PATCH/DELETE adalah mutasi uang — jangan pernah di-cache */
+  /* hanya GET: POST/PATCH/DELETE adalah mutasi uang - jangan pernah di-cache */
   if (request.method !== 'GET') return
 
   const url = new URL(request.url)
@@ -138,7 +138,7 @@ self.addEventListener('fetch', (event) => {
      { title, body, url, tag, kind }        kind = 'bills' | 'daily' | 'weekly'
 
    `url` WAJIB path internal. Kalau pengirim (atau pihak lain) mengirim URL
-   absolut/`//domain-lain`, SW mengabaikannya dan memakai `/` — notifikasi tidak
+   absolut/`//domain-lain`, SW mengabaikannya dan memakai `/` - notifikasi tidak
    boleh dipakai mengalihkan user ke situs lain, sekalipun push-nya sah. */
 
 const DEFAULT_NOTIFICATION_URL = '/'
@@ -168,7 +168,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
-      /* ikon aplikasi resmi — notifikasi adalah permukaan brand */
+      /* ikon aplikasi resmi - notifikasi adalah permukaan brand */
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',
       /* `tag` membuat pesan sejenis SALING MEMPERBARUI (tidak menumpuk liar);
