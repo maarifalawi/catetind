@@ -98,8 +98,16 @@ export function SpendingHeatmap({
     <section className="rounded-[2rem] bg-cream p-5 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] ring-1 ring-soil/12 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-full bg-sage text-forest">
-            </span>
+          {/* LOGO/IKON KEPALA KARTU. Slot lingkaran sage ini sudah ada sejak
+              awal, tetapi isinya kosong: codemod pencabut ikon hiasan mencabut
+              elemen `<Flame />`-nya saja dan menyisakan lingkaran kosong, jadi
+              kepala kartu tampak tanpa ikon sama sekali (padahal semua kepala
+              kartu lain di halaman Riwayat punya ikon: Catatan = struk,
+              Distribusi = pai, Skor = garis nadi). Api dikembalikan di sini
+              sebagai jangkar visual "boros", sepadan dengan saudaranya. */}
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-sage text-forest">
+            <Flame className="size-[18px]" strokeWidth={2.2} aria-hidden />
+          </span>
           <div>
             <h2 className="font-display text-[16px] font-semibold tracking-tight text-forest">
               Kapan Kamu Sering Boros?
